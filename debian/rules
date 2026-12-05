@@ -126,3 +126,7 @@ override_dh_gencontrol:
 # No need to touch "calibre-bin".
 override_dh_python3:
 	dh_python3 --no-package=calibre-bin --shebang=$(PYTHON_PATH)
+
+# add hack to disable byte-compilation on PyPy3
+execute_after_dh_python3:
+	sed --expression='s/pypy3compile/disable-pypy3compile/g' --in-place debian/calibre.postinst.debhelper
