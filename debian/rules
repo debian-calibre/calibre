@@ -129,4 +129,4 @@ override_dh_python3:
 
 # add hack to disable byte-compilation on PyPy3
 execute_after_dh_python3:
-	sed --expression='s/pypy3compile/disable-pypy3compile/g' --in-place debian/calibre.postinst.debhelper
+	sed --file=debian/tools/disable-pypy3compile.sed --in-place debian/calibre.postinst.debhelper
