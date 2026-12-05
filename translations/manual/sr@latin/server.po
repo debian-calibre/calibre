@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 02:55+0000\n"
+"POT-Creation-Date: 2026-12-02 11:20+0000\n"
 "PO-Revision-Date: 2014-06-17 08:36+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Serbian (Latin) (http://app.transifex.com/calibre/calibre/language/sr@latin/)\n"
@@ -293,11 +293,24 @@ msgid ""
 ":guilabel:`Sync`."
 msgstr "Ako ostavite Content server da radi, možete čak otvoriti istu knjigu na više uređaja i on će zapamtiti vašu poslednju pročitanu poziciju. Ako to ne učini, možete forsirati sinhronizaciju dodirom u gornjoj četvrtini i biranjem :guilabel:`Sync`."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:195
+#: ../../../__w/calibre/calibre/manual/server.rst:194
+msgid ""
+"You can also sync your highlights, bookmarks and last read position between "
+"the browser viewer and the calibre desktop :ref:`E-book viewer <viewer>`. In"
+" the desktop viewer, go to :guilabel:`Preferences->Miscellaneous` and enter "
+"the username of the Content server user you use in the browser in the "
+":guilabel:`Sync bookmarks/highlights with Content server user` field. Use "
+"the special value ``*`` if you access the Content server without logging in,"
+" as an anonymous user. Note that syncing only works for books opened in the "
+"desktop viewer from within the calibre program, as the data is synced via "
+"the calibre library, not for standalone files opened directly in the viewer."
+msgstr "Možete i da sinhronizujete istaknute delove, obeleživače i mesto do kog ste stigli sa čitanjem između pregledača knjiga na vebu i calibre :ref:`Pregledača e-knjiga <viewer>` za računar. U pregledaču za računar otvorite :guilabel:`Podešavanja->Razno` i u polje :guilabel:`Sinhronizuj obeleživače/istaknute delove sa korisnikom servera sadržaja` unesite korisničko ime koje koristite za pristup serveru sadržaja u veb-pregledaču. Ako serveru sadržaja pristupate bez prijavljivanja, kao anonimni korisnik, upotrebite posebnu vrednost ``*``. Imajte na umu da sinhronizacija radi samo za knjige otvorene u pregledaču za računar iz samog programa calibre, jer se podaci sinhronizuju preko calibre biblioteke. Ne radi za samostalne datoteke otvorene direktno u pregledaču."
+
+#: ../../../__w/calibre/calibre/manual/server.rst:205
 msgid "Searching book contents in OPDS applications"
 msgstr "Pretraživanje sadržaja knjiga u OPDS aplikacijama"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:197
+#: ../../../__w/calibre/calibre/manual/server.rst:207
 msgid ""
 "When full text indexing is enabled for a library, its OPDS catalog offers a "
 "catalog entry titled :guilabel:`Search book contents`. Open this entry and "
@@ -309,7 +322,7 @@ msgid ""
 " available to the current user are searched."
 msgstr "Kada je za biblioteku uključeno indeksiranje punog teksta, njen OPDS katalog nudi stavku pod nazivom :guilabel:`Pretraži sadržaj knjiga`. Otvorite ovu stavku i pomoću kontrole za pretragu u aplikaciji pronađite knjige prema rečima i frazama u njima, koristeći postojeći calibre indeks punog teksta. Svaki izvor ima jednu vezu za pretragu, pa klijenti ne moraju da biraju između više takvih veza. Rezultati sadrže uobičajene informacije o knjizi i veze za preuzimanje. Knjiga se prikazuje jednom čak i ako je podudaranje pronađeno u više njenih formata. Pretražuju se samo knjige dostupne trenutnom korisniku."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:206
+#: ../../../__w/calibre/calibre/manual/server.rst:216
 msgid ""
 "The original search continues to search book metadata. Content search uses "
 "the same SQLite full text query syntax as calibre's full text search window."
@@ -319,11 +332,11 @@ msgid ""
 "the normal search URL with ``full_text=y`` added to its query parameters."
 msgstr "Prvobitna pretraga i dalje pretražuje metapodatke knjiga. Pretraga sadržaja koristi istu SQLite sintaksu upita za pretragu punog teksta kao calibre prozor za pretragu punog teksta. Pretražuje se tekst koji je do tada indeksiran; knjige koje još čekaju na indeksiranje još se neće pojaviti. Stavka za pretragu sadržaja nije dostupna kada je indeksiranje isključeno. I OPDS 1 i OPDS 2 katalozi podržavaju pretragu sadržaja putem uobičajenog URL-a za pretragu, uz dodavanje ``full_text=y`` u parametre upita."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:215
+#: ../../../__w/calibre/calibre/manual/server.rst:225
 msgid "Reading comics in OPDS applications"
 msgstr "Čitanje stripova u OPDS aplikacijama"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:217
+#: ../../../__w/calibre/calibre/manual/server.rst:227
 msgid ""
 "Applications that support OPDS 2.0 and the `Readium Divina format "
 "<https://readium.org/webpub-manifest/profiles/divina>`_ can read CBZ comics "
@@ -332,7 +345,7 @@ msgid ""
 " the JSON catalog using ``Accept: application/opds+json``."
 msgstr "Aplikacije koje podržavaju OPDS 2.0 i `format Readium Divina <https://readium.org/webpub-manifest/profiles/divina>`_ mogu čitati CBZ stripove stranicu po stranicu, bez preuzimanja cele arhive. Povežite aplikaciju sa katalogom ``/opds`` na serveru. OPDS 2.0 aplikacije zahtevaju JSON katalog pomoću zaglavlja ``Accept: application/opds+json``."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:223
+#: ../../../__w/calibre/calibre/manual/server.rst:233
 msgid ""
 "Comic entries link to a Divina manifest. The server lists pages only when "
 "the application opens that manifest, using the same page order as calibre's "
@@ -343,7 +356,7 @@ msgid ""
 "the default for AVIF and JPEG XL pages when conversion is available."
 msgstr "Stavke stripova sadrže vezu ka Divina manifestu. Server prikazuje listu stranica tek kada aplikacija otvori taj manifest, koristeći isti redosled stranica kao pri pretvaranju stripova u calibre-u. Za svaku stranicu ponuđeni su njen izvorni format slike, uključujući AVIF i JPEG XL, i alternativni formati koje server može da napravi. GIF stranice, koje mogu biti animirane, nude se samo u izvornom formatu. Aplikacija iz ponuđenih veza bira format slike koji podržava. JPEG se nudi kao podrazumevani format za AVIF i JPEG XL stranice kada je pretvaranje dostupno."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:231
+#: ../../../__w/calibre/calibre/manual/server.rst:241
 msgid ""
 "For manga, a ``ComicInfo.xml`` file with ``Manga`` set to "
 "``YesAndRightToLeft`` tells the application to use right-to-left reading "
@@ -353,7 +366,7 @@ msgid ""
 " finding it requires opening the archive."
 msgstr "Za mange, datoteka ``ComicInfo.xml`` sa svojstvom ``Manga`` postavljenim na ``YesAndRightToLeft`` govori aplikaciji da koristi smer čitanja zdesna nalevo. Datoteka se može nalaziti u korenu arhive ili u fascikli koja sadrži slike stranica. Slike stranica ostaju u izvornom redosledu. Smer čitanja navodi se samo u manifestu stripa, a ne u OPDS izvorima, jer je za njegovo utvrđivanje potrebno otvoriti arhivu."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:238
+#: ../../../__w/calibre/calibre/manual/server.rst:248
 msgid ""
 "The normal username/password and library restrictions apply to manifests and"
 " page images. Complete archive downloads remain available. This feature "
@@ -361,11 +374,11 @@ msgid ""
 "complete files."
 msgstr "Uobičajena ograničenja u vezi sa korisničkim imenom, lozinkom i bibliotekama važe i za manifeste i slike stranica. Preuzimanje celih arhiva i dalje je dostupno. Ova funkcija podržava CBZ arhive; CBR i CB7 stripovi i dalje se mogu preuzeti kao cele datoteke."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:244
+#: ../../../__w/calibre/calibre/manual/server.rst:254
 msgid "Browser support"
 msgstr "Podrška za pregledače"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:246
+#: ../../../__w/calibre/calibre/manual/server.rst:256
 msgid ""
 "The new calibre server makes lots of use of advanced HTML 5 and CSS 3 "
 "features. As such it requires an up-to-date browser to use. It has been "
@@ -373,7 +386,7 @@ msgid ""
 " desktop."
 msgstr "Novi calibre server u velikoj meri koristi napredne HTML 5 i CSS 3 funkcije. Kao takav, zahteva ažuriran pregledač za korišćenje. Testiran je na Android Chrome-u i iOS Safari-ju, kao i na Chrome-u i Firefox-u na računaru."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:250
+#: ../../../__w/calibre/calibre/manual/server.rst:260
 msgid ""
 "The server is careful to use functionality that has either been already "
 "standardised or is on the standards track. As such if it does not currently "
@@ -381,14 +394,14 @@ msgid ""
 "caught up."
 msgstr "Server pažljivo koristi funkcionalnost koja je ili već standardizovana ili je na putu standardizacije. Kao takav, ako trenutno ne radi sa vašim omiljenim pregledačem, verovatno će raditi kada taj pregledač uhvati korak."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:255
+#: ../../../__w/calibre/calibre/manual/server.rst:265
 msgid ""
 "If you are using a particularly old or limited browser or you don't like to "
 "run JavaScript, you can use the *mobile* view, by simply adding ``/mobile`` "
 "to the server address."
 msgstr "Ako koristite posebno star ili ograničen pregledač ili ne želite da pokrećete JavaScript, možete koristiti *mobile* prikaz, jednostavnim dodavanjem ``/mobile`` na adresu servera."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:260
+#: ../../../__w/calibre/calibre/manual/server.rst:270
 msgid ""
 "On iOS, Apple allows only a single browser engine, so Firefox, Chrome and "
 "Safari are all actually the same browser under the hood. The new server "
@@ -396,11 +409,11 @@ msgid ""
 "tested with Chrome version 58 and newer."
 msgstr "Na iOS-u, Apple dozvoljava samo jedan endžin pregledača, tako da su Firefox, Chrome i Safari zapravo isti pregledač ispod haube. Novi interfejs servera zahteva iOS 10.3.2 ili noviji. Na Androidu, server je testiran sa Chrome verzijom 58 i novijim."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:266
+#: ../../../__w/calibre/calibre/manual/server.rst:276
 msgid "Enabling offline support"
 msgstr "Omogućavanje oflajn podrške"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:268
+#: ../../../__w/calibre/calibre/manual/server.rst:278
 msgid ""
 "The server has full support for offline mode, you can open a book and once "
 "it is loaded, continue reading it offline. However, typical browsers require"
@@ -410,17 +423,17 @@ msgid ""
 "offline mode."
 msgstr "Server ima punu podršku za oflajn režim, možete otvoriti knjigu i kada se učita, nastaviti da je čitate oflajn. Međutim, tipični pregledači zahtevaju upotrebu HTTPS konekcija da bi omogućili oflajn režim (service workers). Zato :ref:`podesite HTTPS podršku <cs_https_mode>` kao što je opisano iznad. Pomerite se do dna početne stranice i videćete poruku o statusu oflajn režima."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:275
+#: ../../../__w/calibre/calibre/manual/server.rst:285
 msgid ""
 "Alternately, you can open a book and keep the browser tab open. As long as "
 "the tab stays open you can continue reading the book, even when offline."
 msgstr "Alternativno, možete otvoriti knjigu i ostaviti karticu pregledača otvorenom. Sve dok kartica ostaje otvorena, možete nastaviti da čitate knjigu, čak i kada ste oflajn."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:279
+#: ../../../__w/calibre/calibre/manual/server.rst:289
 msgid "Managing user accounts from the command-line only"
 msgstr "Upravljanje korisničkim nalozima samo iz komandne linije"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:281
+#: ../../../__w/calibre/calibre/manual/server.rst:291
 msgid ""
 "The calibre program has a nice section in :guilabel:`Preferences` to allow "
 "you to manage user accounts for the server. However, if you want to run the "
@@ -429,28 +442,28 @@ msgid ""
 "line."
 msgstr "Program calibre ima odeljak u :guilabel:`Preferences` koja vam omogućava da upravljate korisničkim nalozima za server. Međutim, ako želite da pokrenete samostalni server i ne možete da pokrenete glavni calibre program na istom računaru/korisničkom nalogu, možete takođe upravljati korisnicima koristeći samo komandnu liniju."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:286
+#: ../../../__w/calibre/calibre/manual/server.rst:296
 msgid ""
 "You can manage user accounts using the ``--manage-users`` option to the "
 "standalone ``calibre-server`` program. Suppose you want to store the user "
 "database in the folder ``/srv/calibre``, then you create it by running::"
 msgstr "Možete upravljati korisničkim nalozima koristeći opciju ``--manage-users`` za samostalni program ``calibre-server``. Pretpostavimo da želite da sačuvate bazu korisnika u fascikli ``/srv/calibre``, onda je kreirate pokretanjem::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:293
+#: ../../../__w/calibre/calibre/manual/server.rst:303
 msgid ""
 "Just follow the prompts to create user accounts, set their permissions, etc."
 " Once you are done, you can run the server as::"
 msgstr "Samo pratite uputstva da kreirate korisničke naloge, postavite njihove dozvole, itd. Kada završite, možete pokrenuti server kao::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:298
+#: ../../../__w/calibre/calibre/manual/server.rst:308
 msgid "It will use the user accounts you created in the previous step."
 msgstr "Koristiće korisničke naloge koje ste kreirali u prethodnom koraku."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:301
+#: ../../../__w/calibre/calibre/manual/server.rst:311
 msgid "Syncing reading progress with KOReader"
 msgstr "Sinhronizacija napretka čitanja sa KOReader-om"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:303
+#: ../../../__w/calibre/calibre/manual/server.rst:313
 msgid ""
 "The Content server can act as a progress sync server for the `KOReader "
 "<https://koreader.rocks>`_ e-book reader, so that devices running KOReader "
@@ -459,7 +472,7 @@ msgid ""
 "of the Content server followed by ``/kosync``, for example::"
 msgstr "Server sadržaja može služiti kao server za sinhronizaciju napretka čitanja za pregledač e-knjiga `KOReader <https://koreader.rocks>`_, tako da uređaji na kojima se koristi KOReader mogu međusobno da sinhronizuju vaš položaj čitanja u knjigama. U KOReader-u otvorite :guilabel:`Alatke->Sinhronizacija napretka->Prilagođeni server za sinhronizaciju` i unesite adresu servera sadržaja, a zatim ``/kosync``, na primer::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:311
+#: ../../../__w/calibre/calibre/manual/server.rst:321
 msgid ""
 "If you are `Using a URL prefix`_, include it before ``/kosync``. Then use "
 ":guilabel:`Login` with the username and password of a user account on the "
@@ -476,7 +489,7 @@ msgid ""
 "user database of the server."
 msgstr "Ako koristite URL prefiks, kao što je opisano u odeljku `Korišćenje URL prefiksa`_, navedite ga ispred ``/kosync``. Zatim koristite :guilabel:`Prijava` sa korisničkim imenom i lozinkom korisničkog naloga na serveru sadržaja. Nalozi se ne mogu praviti iz KOReader-a; njima upravlja calibre, kao što je opisano iznad. Korisnici koji imaju samo pravo čitanja ne mogu sinhronizovati položaje čitanja. Ako korisnički nalozi nisu omogućeni na serveru, može se koristiti bilo koje korisničko ime i lozinka, ali se položaji čitanja mogu sinhronizovati samo sa uređaja kojima je dozvoljeno da prave izmene bez autentifikacije; pogledajte opcije :guilabel:`Dozvoli lokalnim vezama bez autentifikacije da prave izmene` i :guilabel:`Dozvoli vezama sa određenih IP adresa da prave izmene bez autentifikacije`. Položaji čitanja sinhronizovani dok korisnički nalozi nisu omogućeni čuvaju se odvojeno od položaja korisničkih naloga. Položaji čitanja svakog korisnika čuvaju se zasebno u bazi korisnika servera."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:324
+#: ../../../__w/calibre/calibre/manual/server.rst:334
 msgid ""
 "By default, KOReader identifies books by a checksum of the book file. The "
 "Content server can change the metadata embedded in books when they are "
@@ -493,11 +506,11 @@ msgid ""
 "file names of books the same."
 msgstr "KOReader podrazumevano prepoznaje knjige pomoću kontrolne sume datoteke knjige. Server sadržaja može promeniti metapodatke ugrađene u knjige prilikom preuzimanja, pa kopije knjige preuzete u različito vreme mogu imati različite kontrolne sume. Kada se KOReader sinhronizuje sa serverom, pamti kontrolne sume preuzetih knjiga i datoteka biblioteke od kojih su napravljene, tako da sve kopije istog formata knjige dele jedan položaj čitanja. Različiti formati knjige imaju zasebne položaje čitanja, jer se položaji iz jednog formata ne mogu koristiti u drugom. Kopije preuzete pre prve sinhronizacije KOReader-a sa serverom ili pribavljene na drugi način, a ne preuzimanjem sa servera, ne prepoznaju se. Ako se položaji čitanja za takve kopije ne sinhronizuju, na svim uređajima u podešavanjima sinhronizacije napretka u KOReader-u postavite :guilabel:`Metod prepoznavanja dokumenta` na :guilabel:`Ime datoteke` i zadržite ista imena datoteka knjiga."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:340
+#: ../../../__w/calibre/calibre/manual/server.rst:350
 msgid "Integrating the calibre Content server into other servers"
 msgstr "Integracija calibre Content servera u druge servere"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:342
+#: ../../../__w/calibre/calibre/manual/server.rst:352
 msgid ""
 "Here, we will show you how to integrate the calibre Content server into "
 "another server. The most common reason for this is to make use of SSL or to "
@@ -506,7 +519,7 @@ msgid ""
 "server."
 msgstr "Ovde ćemo vam pokazati kako da integrišete calibre Content server u drugi server. Najčešći razlog za to je korišćenje SSL-a ili omogućavanje pristupa calibre biblioteci preko većeg sajta. Osnovna tehnika je pokretanje calibre servera i postavljanje obrnutog proksija (reverse proxy) do njega sa glavnog servera."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:347
+#: ../../../__w/calibre/calibre/manual/server.rst:357
 msgid ""
 "A reverse proxy is when your normal server accepts incoming requests and "
 "passes them onto the calibre server. It then reads the response from the "
@@ -515,36 +528,36 @@ msgid ""
 "with your main server."
 msgstr "Obrnuti proksi je kada vaš glavni server prihvata dolazne zahteve i prosleđuje ih calibre serveru. Zatim čita odgovor sa calibre servera i prosleđuje ga klijentu. To znači da možete jednostavno pokrenuti calibre server kao i obično bez pokušaja da ga tesno povežete sa vašim glavnim serverom."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:354
+#: ../../../__w/calibre/calibre/manual/server.rst:364
 msgid "Using a full virtual host"
 msgstr "Korišćenje punog virtuelnog hosta"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:356
+#: ../../../__w/calibre/calibre/manual/server.rst:366
 msgid ""
 "The simplest configuration is to dedicate a full virtual host to the calibre"
 " server. In this case, run the calibre server as::"
 msgstr "Najjednostavnija konfiguracija je posvetiti pun virtuelni host calibre serveru. U ovom slučaju, pokrenite calibre server kao::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:361
+#: ../../../__w/calibre/calibre/manual/server.rst:371
 msgid ""
 "Now setup the virtual host in your main server, for example, for nginx::"
 msgstr "Sada postavite virtuelni host na vašem glavnom serveru, na primer, za nginx::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:376
+#: ../../../__w/calibre/calibre/manual/server.rst:386
 msgid "Or, for Apache::"
 msgstr "Ili, za Apache::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:391
+#: ../../../__w/calibre/calibre/manual/server.rst:401
 msgid "Using a URL prefix"
 msgstr "Korišćenje URL prefiksa"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:393
+#: ../../../__w/calibre/calibre/manual/server.rst:403
 msgid ""
 "If you do not want to dedicate a full virtual host to calibre, you can have "
 "it use a URL prefix. Start the calibre server as::"
 msgstr "Ako ne želite da posvetite pun virtuelni host za calibre, možete ga podesiti da koristi URL prefiks. Pokrenite calibre server kao::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:398
+#: ../../../__w/calibre/calibre/manual/server.rst:408
 msgid ""
 "The key parameter here is ``--url-prefix /calibre``. This causes the Content"
 " server to serve all URLs prefixed by ``/calibre``. To see this in action, "
@@ -552,17 +565,17 @@ msgid ""
 "normal Content server website, but now it will run under ``/calibre``."
 msgstr "Ključni parametar ovde je ``--url-prefix /calibre``. Ovo uzrokuje da Content server servira sve URL-ove sa prefiksom ``/calibre``. Da biste ovo videli na delu, posetite ``http://localhost:8080/calibre`` u vašem pregledaču. Trebalo bi da vidite normalan veb sajt Content servera, ali sada će raditi pod ``/calibre``."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:400
+#: ../../../__w/calibre/calibre/manual/server.rst:410
 msgid "With nginx, the required configuration is::"
 msgstr "Sa nginx-om, potrebna konfiguracija je::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:417
+#: ../../../__w/calibre/calibre/manual/server.rst:427
 msgid ""
 "For Apache, first enable the proxy modules in Apache, by adding the "
 "following to :file:`httpd.conf`::"
 msgstr "Za Apache, prvo omogućite proxy module u Apache-u, dodavanjem sledećeg u :file:`httpd.conf`::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:422
+#: ../../../__w/calibre/calibre/manual/server.rst:432
 msgid ""
 "The exact technique for enabling the proxy modules will vary depending on "
 "your Apache installation. Once you have the proxy modules enabled, add the "
@@ -570,7 +583,7 @@ msgid ""
 "the conf file for the virtual host in question)::"
 msgstr "Tačna tehnika za omogućavanje proxy modula će varirati u zavisnosti od vaše Apache instalacije. Kada omogućite proxy module, dodajte sledeća pravila u :file:`httpd.conf` (ili ako koristite virtuelne hostove u conf fajl za dotični virtuelni host)::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:429
+#: ../../../__w/calibre/calibre/manual/server.rst:439
 msgid ""
 "That's all, you will now be able to access the calibre Content server under "
 "the ``/calibre`` URL in your main server. The above rules pass all requests "
@@ -579,7 +592,7 @@ msgid ""
 "transparently."
 msgstr "To je sve, sada ćete moći da pristupite calibre Content serveru pod ``/calibre`` URL-om na vašem glavnom serveru. Gore navedena pravila prosleđuju sve zahteve pod ``/calibre`` calibre serveru koji radi na portu 8080 i zahvaljujući opciji ``--url-prefix`` iznad, calibre server ih transparentno obrađuje."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:434
+#: ../../../__w/calibre/calibre/manual/server.rst:444
 msgid ""
 "When using a reverse proxy, you should tell the calibre Content server to "
 "only listen on localhost, by using ``--listen-on 127.0.0.1``. That way, the "
@@ -587,7 +600,7 @@ msgid ""
 "from the reverse proxy."
 msgstr "Kada koristite obrnuti proksi, trebalo bi da kažete calibre Content serveru da sluša samo na localhost-u, koristeći ``--listen-on 127.0.0.1``. Na taj način, server će slušati samo konekcije koje dolaze sa istog računara, tj. sa obrnutog proksija."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:441
+#: ../../../__w/calibre/calibre/manual/server.rst:451
 msgid ""
 "If you have set up SSL for your main server, you should tell the calibre "
 "server to use basic authentication instead of digest authentication, as it "
@@ -595,11 +608,11 @@ msgid ""
 "server``."
 msgstr "Ako ste podesili SSL za vaš glavni server, trebalo bi da kažete calibre serveru da koristi osnovnu autentifikaciju umesto digest autentifikacije, jer je brža. Da biste to uradili, prosledite opciju ``--auth-mode=basic`` komandi ``calibre-server``."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:450
+#: ../../../__w/calibre/calibre/manual/server.rst:460
 msgid "Creating a service for the calibre server on a modern Linux system"
 msgstr "Pravljenje servisa za calibre server na savremenom Linux sistemu"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:452
+#: ../../../__w/calibre/calibre/manual/server.rst:462
 msgid ""
 "You can easily create a service to run calibre at boot on a modern (`systemd"
 " <https://www.freedesktop.org/wiki/Software/systemd/>`_) based Linux system."
@@ -607,7 +620,7 @@ msgid ""
 "the contents shown below::"
 msgstr "Možete lako kreirati servis za pokretanje calibre-a pri pokretanju na savremenom Linux sistemu zasnovanom na `systemd <https://www.freedesktop.org/wiki/Software/systemd/>`_. Samo kreirajte fajl ``/etc/systemd/system/calibre-server.service`` sa sadržajem prikazanim ispod::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:471
+#: ../../../__w/calibre/calibre/manual/server.rst:481
 msgid ""
 "Change ``mylinuxuser`` and ``mylinuxgroup`` to whatever user and group you "
 "want the server to run as. This should be the same user and group that own "
@@ -617,25 +630,25 @@ msgid ""
 "needed. See the help for the ``calibre-server`` command."
 msgstr "Promenite ``mylinuxuser`` i ``mylinuxgroup`` u korisnika i grupu pod kojima želite da se server pokreće. Ovo bi trebalo da bude isti korisnik i grupa koji poseduju fajlove u folderu calibre biblioteke. Imajte na umu da generalno nije dobra ideja pokretati server kao root. Takođe promenite putanju do foldera calibre biblioteke da odgovara vašem sistemu. Možete dodati više biblioteka ako je potrebno. Pogledajte pomoć za komandu ``calibre-server``."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:478
+#: ../../../__w/calibre/calibre/manual/server.rst:488
 msgid "Now run::"
 msgstr "Sada pokrenite::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:482
+#: ../../../__w/calibre/calibre/manual/server.rst:492
 msgid "to start the server. Check its status with::"
 msgstr "da biste pokrenuli server. Proverite njegov status sa::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:486
+#: ../../../__w/calibre/calibre/manual/server.rst:496
 msgid "To make it start at boot, run::"
 msgstr "Da biste ga podesili da se pokreće pri pokretanju sistema, pokrenite::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:492
+#: ../../../__w/calibre/calibre/manual/server.rst:502
 msgid ""
 "The calibre server *does not* need a running X server, but it does need the "
 "X libraries installed as some components it uses link against them."
 msgstr "calibre server *ne zahteva* pokrenut X server, ali zahteva instalirane X biblioteke jer se neke komponente koje koristi povezuju sa njima."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:497
+#: ../../../__w/calibre/calibre/manual/server.rst:507
 msgid ""
 "The calibre server also supports systemd socket activation, so you can use "
 "that, if needed, as well."

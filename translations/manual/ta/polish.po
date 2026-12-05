@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-24 03:34+0000\n"
+"POT-Creation-Date: 2026-12-02 11:20+0000\n"
 "PO-Revision-Date: 2014-07-05 16:50+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Tamil (http://app.transifex.com/calibre/calibre/language/ta/)\n"
@@ -335,12 +335,22 @@ msgid "The parsed OPF file"
 msgstr "பாகுபடுத்தப்பட்ட OPF கோப்பு"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.Container.opf_dir:1
+msgid "The absolute path to the folder containing the OPF file"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.opf_get_or_create:1
 msgid ""
 "Convenience method to either return the first XML element with the specified"
 " name or create it under the opf:package element and then return it, if it "
 "does not already exist."
 msgstr "முதல் எக்ஸ்எம்எல் உறுப்பை குறிப்பிட்ட பெயருடன் திருப்பித் தரவும் அல்லது OPF: தொகுப்பு உறுப்பின் கீழ் அதை உருவாக்கவும், பின்னர் அது ஏற்கனவே இல்லையென்றால் அதைத் திருப்பித் தரவும் வசதியான முறை."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.Container.opf_name:1
+msgid "The canonical name of the OPF file"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.opf_version:1
@@ -360,14 +370,30 @@ msgid ""
 msgstr "வசதியான முறை OPF கோப்பில் ஒரு எக்ஸ்பாத் வெளிப்பாட்டை மதிப்பிடுவதற்கான முறை, OPF: மற்றும் DC: பெயர்வெளி முன்னொட்டுகள் முன் வரையறுக்கப்பட்டுள்ளன."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
-#: of calibre.ebooks.oeb.polish.container.Container.parsed:1
+#: of calibre.ebooks.oeb.polish.container.Container.parsed_object:1
 msgid ""
 "Return a parsed representation of the file specified by name. For HTML and "
-"XML files an lxml tree is returned. For CSS files a css_parser stylesheet is"
-" returned. Note that parsed objects are cached for performance. If you make "
+"XML files an lxml tree is returned. For CSS files a kgcss stylesheet is "
+"returned. Note that parsed objects are cached for performance. If you make "
 "any changes to the parsed object, you must call :meth:`dirty` so that the "
 "container knows to update the cache. See also :meth:`replace`."
-msgstr "பெயரால் குறிப்பிடப்பட்ட கோப்பின் பாகுபடுத்தப்பட்ட பிரதிநிதித்துவத்தைத் தரவும். HTML மற்றும் எக்ஸ்எம்எல் கோப்புகளுக்கு எல்எக்ஸ்எம்எல் மரம் திரும்பும். CSS கோப்புகளுக்கு CSS_PARSER SLAYLESHEET திரும்பும். பாகுபடுத்தப்பட்ட பொருள்கள் செயல்திறனுக்காக தற்காலிகமாக சேமிக்கப்படுகின்றன என்பதை நினைவில் கொள்க. பாகுபடுத்தப்பட்ட பொருளில் நீங்கள் ஏதேனும் மாற்றங்களைச் செய்தால், நீங்கள் அழைக்க வேண்டும்: மெத்: `அழுக்கு` இதனால் கேச் புதுப்பிக்க கொள்கலன் தெரியும். மேலும் காண்க: மெத்: `மாற்றவும்`."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.Container.parsed_svg:1
+msgid ""
+"Return the parsed lxml tree for the SVG image specified by name or None, "
+"after logging a warning, if it cannot be parsed. Useful for processing links"
+" in SVG images, where a broken image should not prevent processing of the "
+"rest of the book."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.Container.path_to_ebook:1
+msgid ""
+"The path to the book file, implemented by the sub-classes that represent "
+"books"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.raw_data:1
@@ -432,9 +458,9 @@ msgstr "ஒரு கோப்பை Current_name இலிருந்து �
 #: of calibre.ebooks.oeb.polish.container.Container.replace:1
 msgid ""
 "Replace the parsed object corresponding to name with obj, which must be a "
-"similar object, i.e. an lxml tree for HTML/XML or a css_parser stylesheet "
-"for a CSS file."
-msgstr "OBJ உடன் பெயருடன் தொடர்புடைய பாகுபடுத்தப்பட்ட பொருளை மாற்றவும், இது ஒத்த பொருளாக இருக்க வேண்டும், அதாவது HTML/XML க்கான LXML மரம் அல்லது CSS கோப்பிற்கான CSS_PARSER SLAYLESHEET."
+"similar object, i.e. an lxml tree for HTML/XML or a kgcss stylesheet, or a "
+"css_parser-style view of one, for a CSS file."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.replace_links:1
@@ -445,6 +471,22 @@ msgid ""
 "ways of creating such callables are using the :class:`LinkReplacer` and "
 ":class:`LinkRebaser` classes."
 msgstr "Replace_func ஐப் பயன்படுத்தி பெயரில் உள்ள அனைத்து இணைப்புகளையும் மாற்றவும், இது ஒரு URL ஐ ஏற்றுக்கொண்டு மாற்றப்பட்ட URL ஐ திருப்பித் தரக்கூடிய அழைக்கப்பட வேண்டும். ஏதேனும் உண்மையான மாற்றீடு செய்யப்பட்டால் அது உண்மை என அமைக்கப்பட்ட ஒரு 'மாற்றப்பட்ட' பண்புக்கூறையும் கொண்டிருக்க வேண்டும். அத்தகைய அழைக்கக்கூடியவற்றை உருவாக்குவதற்கான வசதியான வழிகள்: வகுப்பு: `linkreplacer` மற்றும்: வகுப்பு:` லிங்க்ரெபேசர்` வகுப்புகளைப் பயன்படுத்துகின்றன."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.Container.replace_links:7
+msgid ""
+"In HTML files, attributes that refer to elements in the same file by id, "
+"such as aria-labelledby, are also replaced. Each id is passed to "
+"replace_func as a URL of the form #id with file_type set to 'idref' and is "
+"replaced only if replace_func returns a URL of the same form."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.Container.replace_links:12
+msgid ""
+"Links in SVG images, such as the href of <image> elements, are replaced with"
+" file_type set to 'svg'."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.serialize_item:1
@@ -485,6 +527,75 @@ msgid ""
 msgstr "புத்தகங்களின் முதுகெலும்பில் உள்ள ஒவ்வொரு பொருளுக்கும் ஒரு மறுசீரமைப்பு பெயர் மற்றும் IS_Linear. மேலும் காண்க:: attr: `ஸ்பைன்_ஐடிஆர்` மற்றும்: attr:` முதுகெலும்பு_இடெம்ஸ்`."
 
 #: ../../../__w/calibre/calibre/manual/polish.rst:36
+msgid "Parsed files and stylesheets"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/polish.rst:38
+msgid ""
+":meth:`~ContainerBase.parsed` gives the parsed form of a file: an lxml tree "
+"for HTML and XML files and a stylesheet object for CSS files. Stylesheets "
+"are parsed with `kgcss <https://kgcss.readthedocs.io>`_."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/polish.rst:42
+msgid ""
+"For compatibility with plugins written for older versions of calibre, which "
+"used the css_parser library, :meth:`~ContainerBase.parsed` and "
+":meth:`~ContainerBase.parse_css` give css_parser-style objects, with "
+"``cssRules``, ``getPropertyValue()``, ``setProperty()`` and so on. These are"
+" live views of kgcss objects: changing them changes the stylesheet of the "
+"book. See :mod:`kgcss.compat` for what they support."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/polish.rst:49
+msgid ""
+"New code should use the kgcss objects directly, from "
+":meth:`~ContainerBase.parsed_stylesheet`, "
+":meth:`~ContainerBase.parse_stylesheet` and "
+":meth:`~ContainerBase.parse_style`. To get the kgcss object of a view, use "
+"``kgcss.compat.unwrap(view)``. In both cases, call :meth:`~Container.dirty` "
+"after changing a stylesheet of the book."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parsed:1
+msgid ""
+"Return a parsed representation of the file specified by name. For HTML and "
+"XML files an lxml tree is returned. For CSS files a css_parser-style "
+"stylesheet is returned, a view of the kgcss stylesheet that "
+":meth:`parsed_stylesheet` returns (see :mod:`kgcss.compat`). Note that "
+"parsed objects are cached for performance. If you make any changes to the "
+"parsed object, you must call :meth:`dirty` so that the container knows to "
+"update the cache. See also :meth:`replace`."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parsed_stylesheet:1
+msgid ""
+"Return the kgcss stylesheet for the CSS file specified by name. See "
+":meth:`parsed`."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parse_stylesheet:1
+msgid "Parse CSS into a kgcss stylesheet. @import rules are not loaded."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parse_style:1
+msgid ""
+"Parse the contents of a style attribute into a kgcss declaration block."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parse_css:1
+msgid ""
+"Parse CSS, returning css_parser-style objects, which are views of kgcss "
+"objects (see :mod:`kgcss.compat`), for plugins written for css_parser. "
+"calibre's own code uses :meth:`parse_stylesheet` and :meth:`parse_style`."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/polish.rst:66
 msgid "Managing component files in a container"
 msgstr "ஒரு கொள்கலனில் கூறு கோப்புகளை நிர்வகித்தல்"
 
@@ -537,7 +648,7 @@ msgid ""
 "recommended folder is assumed to be the folder containing the OPF file."
 msgstr "கொடுக்கப்பட்ட கோப்பு பெயர்களுக்கு பரிந்துரைக்கப்பட்ட கோப்புறைகளைத் திருப்பித் தரவும். ஒரே வகையின் பெரும்பாலான கோப்புகள் கொள்கலனில் அமைந்துள்ள இடத்தை அடிப்படையாகக் கொண்டது. ஒரு குறிப்பிட்ட வகையின் கோப்புகள் எதுவும் இல்லை என்றால், பரிந்துரைக்கப்பட்ட கோப்புறை OPF கோப்பைக் கொண்ட கோப்புறையாக கருதப்படுகிறது."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:47
+#: ../../../__w/calibre/calibre/manual/polish.rst:77
 msgid "Pretty printing and auto fixing parse errors"
 msgstr "அழகான அச்சிடுதல் மற்றும் ஆட்டோ சரிசெய்தல் பாகுபடுத்தும் பிழைகள்"
 
@@ -577,7 +688,7 @@ msgstr "எக்ஸ்எம்எல் பச்சையாக ஒரு ச
 msgid "Pretty print all HTML/CSS/XML files in the container"
 msgstr "அனைத்து HTML/CSS/XML கோப்புகளையும் கொள்கலனில் அச்சிடுக"
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:65
+#: ../../../__w/calibre/calibre/manual/polish.rst:95
 msgid "Managing book jackets"
 msgstr "புத்தக ஜாக்கெட்டுகளை நிர்வகித்தல்"
 
@@ -595,7 +706,7 @@ msgid ""
 "jacket. Returns True if an existing jacket was replaced."
 msgstr "புத்தகத்தின் மெட்டாடேட்டாவிலிருந்து ஒரு புதிய ஜாக்கெட்டை உருவாக்கவும் அல்லது ஏற்கனவே உள்ள ஜாக்கெட்டை மாற்றவும். ஏற்கனவே இருக்கும் ஜாக்கெட் மாற்றப்பட்டால் உண்மை."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:74
+#: ../../../__w/calibre/calibre/manual/polish.rst:104
 msgid "Splitting and merging of files"
 msgstr "கோப்புகளைப் பிரித்தல் மற்றும் ஒன்றிணைத்தல்"
 
@@ -665,7 +776,7 @@ msgid ""
 "remain after merging."
 msgstr "இணைக்கப்பட்ட கோப்புகளில் எது * மாஸ்டர் * கோப்பு, அதாவது, ஒன்றிணைந்த பிறகு இருக்கும் கோப்பு."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:85
+#: ../../../__w/calibre/calibre/manual/polish.rst:115
 msgid "Managing covers"
 msgstr "மேலாண்மை கவர்கள்"
 
@@ -714,7 +825,7 @@ msgstr "குறிப்பிட்ட HTML கோப்பை EPUB இன்
 msgid "If True the HTML file is moved to the start of the spine"
 msgstr "உண்மை என்றால் HTML கோப்பு முதுகெலும்பின் தொடக்கத்திற்கு நகர்த்தப்படும்"
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:96
+#: ../../../__w/calibre/calibre/manual/polish.rst:126
 msgid "Working with CSS"
 msgstr "CSS உடன் பணிபுரிதல்"
 
@@ -782,7 +893,7 @@ msgid ""
 "files in the book."
 msgstr "பண்புகளை அகற்ற வேண்டிய கோப்புகள். புத்தகத்தில் உள்ள அனைத்து HTML மற்றும் CSS கோப்புகளுக்கும் இயல்புநிலை."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:108
+#: ../../../__w/calibre/calibre/manual/polish.rst:138
 msgid "Working with the Table of Contents"
 msgstr "உள்ளடக்க அட்டவணையுடன் பணிபுரிதல்"
 
@@ -817,7 +928,7 @@ msgstr "ஏற்கனவே உள்ள NCX உள்ளடக்க அட�
 msgid "The title for this table of contents."
 msgstr "இந்த உள்ளடக்க அட்டவணைக்கான தலைப்பு."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:122
+#: ../../../__w/calibre/calibre/manual/polish.rst:152
 msgid "Edit book tool"
 msgstr "புத்தக திருத்த கருவி"
 
@@ -881,6 +992,11 @@ msgid ""
 "The popup mode for the menu (if any) of the toolbar button. Possible values "
 "are 'delayed', 'instant', 'button'"
 msgstr "கருவிப்பட்டி பொத்தானின் மெனுவுக்கான பாப்அப் பயன்முறை (ஏதேனும் இருந்தால்). சாத்தியமான மதிப்புகள் 'தாமதமானது', 'உடனடி', 'பொத்தான்'"
+
+#: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/plugin.pydocstring
+#: of calibre.gui2.tweak_book.plugin.Tool.plugin:1
+msgid "Set by :func:`load_plugin_tools`"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/plugin.pydocstring
 #: of calibre.gui2.tweak_book.plugin.Tool.boss:1
@@ -959,11 +1075,11 @@ msgstr "`` For_toolbar`` ஐப் பொறுத்து செருகு�
 msgid "Method :meth:`register_shortcut`."
 msgstr "முறை: மெத்: `register_shortcut`."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:131
+#: ../../../__w/calibre/calibre/manual/polish.rst:161
 msgid "Controlling the editor's user interface"
 msgstr "எடிட்டரின் பயனர் இடைமுகத்தை கட்டுப்படுத்துதல்"
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:133
+#: ../../../__w/calibre/calibre/manual/polish.rst:163
 msgid ""
 "The e-book editor's user interface is controlled by a single global *Boss* "
 "object. This has many useful methods that can be used in plugin code to "

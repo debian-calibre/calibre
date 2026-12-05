@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-24 03:34+0000\n"
+"POT-Creation-Date: 2026-12-02 11:20+0000\n"
 "PO-Revision-Date: 2014-07-05 16:50+0000\n"
 "Last-Translator: RERBIN MA, 2026\n"
 "Language-Team: Chinese (China) (http://app.transifex.com/calibre/calibre/language/zh_CN/)\n"
@@ -338,12 +338,22 @@ msgid "The parsed OPF file"
 msgstr "解析后的OPF文件"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.Container.opf_dir:1
+msgid "The absolute path to the folder containing the OPF file"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.opf_get_or_create:1
 msgid ""
 "Convenience method to either return the first XML element with the specified"
 " name or create it under the opf:package element and then return it, if it "
 "does not already exist."
 msgstr "返回具有指定名称的第一个 XML 元素或在 opf:package 元素下创建它然后返回它的便捷方法，如果它尚不存在。"
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.Container.opf_name:1
+msgid "The canonical name of the OPF file"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.opf_version:1
@@ -363,14 +373,30 @@ msgid ""
 msgstr "计算 OPF 文件上的 XPath 表达式的便捷方法，具有预定义的 opf: 和 dc: 命名空间前缀。"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
-#: of calibre.ebooks.oeb.polish.container.Container.parsed:1
+#: of calibre.ebooks.oeb.polish.container.Container.parsed_object:1
 msgid ""
 "Return a parsed representation of the file specified by name. For HTML and "
-"XML files an lxml tree is returned. For CSS files a css_parser stylesheet is"
-" returned. Note that parsed objects are cached for performance. If you make "
+"XML files an lxml tree is returned. For CSS files a kgcss stylesheet is "
+"returned. Note that parsed objects are cached for performance. If you make "
 "any changes to the parsed object, you must call :meth:`dirty` so that the "
 "container knows to update the cache. See also :meth:`replace`."
-msgstr "返回按名称指定的文件的已解析表示形式。 对于 HTML 和 XML 文件，将返回 lxml 树。 对于 CSS 文件，会返回 css_parser 样式表。 请注意，已解析的对象会被缓存以提高性能。 如果对解析的对象进行任何更改，则必须调用“dirty”，以便容器知道更新缓存。 另请参阅“替换”。"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.Container.parsed_svg:1
+msgid ""
+"Return the parsed lxml tree for the SVG image specified by name or None, "
+"after logging a warning, if it cannot be parsed. Useful for processing links"
+" in SVG images, where a broken image should not prevent processing of the "
+"rest of the book."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.Container.path_to_ebook:1
+msgid ""
+"The path to the book file, implemented by the sub-classes that represent "
+"books"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.raw_data:1
@@ -435,9 +461,9 @@ msgstr "将文件从 current_name 重命名为 new_name。 如果文件所在的
 #: of calibre.ebooks.oeb.polish.container.Container.replace:1
 msgid ""
 "Replace the parsed object corresponding to name with obj, which must be a "
-"similar object, i.e. an lxml tree for HTML/XML or a css_parser stylesheet "
-"for a CSS file."
-msgstr "将 name 对应的已解析对象替换为 obj，它必须是相似的对象，即 HTML/XML 的 lxml 树或 CSS 文件的 css_parser 样式表。"
+"similar object, i.e. an lxml tree for HTML/XML or a kgcss stylesheet, or a "
+"css_parser-style view of one, for a CSS file."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.replace_links:1
@@ -448,6 +474,22 @@ msgid ""
 "ways of creating such callables are using the :class:`LinkReplacer` and "
 ":class:`LinkRebaser` classes."
 msgstr "使用replace_func替换名称中的所有链接，它必须是接受URL并返回替换的URL的可调用函数。 如果完成任何实际替换，它还必须具有设置为 True 的“replaced”属性。 创建此类可调用对象的便捷方法是使用“LinkReplacer”和“LinkRebaser”类。"
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.Container.replace_links:7
+msgid ""
+"In HTML files, attributes that refer to elements in the same file by id, "
+"such as aria-labelledby, are also replaced. Each id is passed to "
+"replace_func as a URL of the form #id with file_type set to 'idref' and is "
+"replaced only if replace_func returns a URL of the same form."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.Container.replace_links:12
+msgid ""
+"Links in SVG images, such as the href of <image> elements, are replaced with"
+" file_type set to 'svg'."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.serialize_item:1
@@ -488,6 +530,75 @@ msgid ""
 msgstr "一个迭代器，为书脊中的每个项目生成名称和 is_linear 。 另请参阅：“spine_iter”和“spine_items”。"
 
 #: ../../../__w/calibre/calibre/manual/polish.rst:36
+msgid "Parsed files and stylesheets"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/polish.rst:38
+msgid ""
+":meth:`~ContainerBase.parsed` gives the parsed form of a file: an lxml tree "
+"for HTML and XML files and a stylesheet object for CSS files. Stylesheets "
+"are parsed with `kgcss <https://kgcss.readthedocs.io>`_."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/polish.rst:42
+msgid ""
+"For compatibility with plugins written for older versions of calibre, which "
+"used the css_parser library, :meth:`~ContainerBase.parsed` and "
+":meth:`~ContainerBase.parse_css` give css_parser-style objects, with "
+"``cssRules``, ``getPropertyValue()``, ``setProperty()`` and so on. These are"
+" live views of kgcss objects: changing them changes the stylesheet of the "
+"book. See :mod:`kgcss.compat` for what they support."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/polish.rst:49
+msgid ""
+"New code should use the kgcss objects directly, from "
+":meth:`~ContainerBase.parsed_stylesheet`, "
+":meth:`~ContainerBase.parse_stylesheet` and "
+":meth:`~ContainerBase.parse_style`. To get the kgcss object of a view, use "
+"``kgcss.compat.unwrap(view)``. In both cases, call :meth:`~Container.dirty` "
+"after changing a stylesheet of the book."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parsed:1
+msgid ""
+"Return a parsed representation of the file specified by name. For HTML and "
+"XML files an lxml tree is returned. For CSS files a css_parser-style "
+"stylesheet is returned, a view of the kgcss stylesheet that "
+":meth:`parsed_stylesheet` returns (see :mod:`kgcss.compat`). Note that "
+"parsed objects are cached for performance. If you make any changes to the "
+"parsed object, you must call :meth:`dirty` so that the container knows to "
+"update the cache. See also :meth:`replace`."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parsed_stylesheet:1
+msgid ""
+"Return the kgcss stylesheet for the CSS file specified by name. See "
+":meth:`parsed`."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parse_stylesheet:1
+msgid "Parse CSS into a kgcss stylesheet. @import rules are not loaded."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parse_style:1
+msgid ""
+"Parse the contents of a style attribute into a kgcss declaration block."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parse_css:1
+msgid ""
+"Parse CSS, returning css_parser-style objects, which are views of kgcss "
+"objects (see :mod:`kgcss.compat`), for plugins written for css_parser. "
+"calibre's own code uses :meth:`parse_stylesheet` and :meth:`parse_style`."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/polish.rst:66
 msgid "Managing component files in a container"
 msgstr "管理容器中的组件文件"
 
@@ -540,7 +651,7 @@ msgid ""
 "recommended folder is assumed to be the folder containing the OPF file."
 msgstr "返回为给定文件名推荐的文件夹。 该建议基于大多数相同类型的文件在容器中的位置。 如果不存在特定类型的文件，则假定推荐的文件夹是包含 OPF 文件的文件夹。"
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:47
+#: ../../../__w/calibre/calibre/manual/polish.rst:77
 msgid "Pretty printing and auto fixing parse errors"
 msgstr "漂亮的打印和自动修复解析错误"
 
@@ -580,7 +691,7 @@ msgstr "漂亮地打印以原始字符串形式表示的 XML。 如果“name”
 msgid "Pretty print all HTML/CSS/XML files in the container"
 msgstr "漂亮地打印容器中的所有 HTML/CSS/XML 文件"
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:65
+#: ../../../__w/calibre/calibre/manual/polish.rst:95
 msgid "Managing book jackets"
 msgstr "管理书封"
 
@@ -598,7 +709,7 @@ msgid ""
 "jacket. Returns True if an existing jacket was replaced."
 msgstr "从书籍的元数据创建新的封面或替换现有的书籍封面。 如果替换了现有的书皮，则返回 True。"
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:74
+#: ../../../__w/calibre/calibre/manual/polish.rst:104
 msgid "Splitting and merging of files"
 msgstr "文件的分割和合并"
 
@@ -668,7 +779,7 @@ msgid ""
 "remain after merging."
 msgstr "合并后的文件中哪个是*主*文件，即合并后保留的文件。"
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:85
+#: ../../../__w/calibre/calibre/manual/polish.rst:115
 msgid "Managing covers"
 msgstr "管理封面"
 
@@ -717,7 +828,7 @@ msgstr "将指定的 HTML 文件标记为 EPUB 的标题页。"
 msgid "If True the HTML file is moved to the start of the spine"
 msgstr "如果为 True，则 HTML 文件将移动到书脊的开头"
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:96
+#: ../../../__w/calibre/calibre/manual/polish.rst:126
 msgid "Working with CSS"
 msgstr "使用 CSS"
 
@@ -785,7 +896,7 @@ msgid ""
 "files in the book."
 msgstr "要从中删除属性的文件。 默认为书中的所有 HTML 和 CSS 文件。"
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:108
+#: ../../../__w/calibre/calibre/manual/polish.rst:138
 msgid "Working with the Table of Contents"
 msgstr "使用目录"
 
@@ -820,7 +931,7 @@ msgstr "从现有 NCX 目录创建内联 (HTML) 目录。"
 msgid "The title for this table of contents."
 msgstr "此目录的标题。"
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:122
+#: ../../../__w/calibre/calibre/manual/polish.rst:152
 msgid "Edit book tool"
 msgstr "书籍编辑工具"
 
@@ -884,6 +995,11 @@ msgid ""
 "The popup mode for the menu (if any) of the toolbar button. Possible values "
 "are 'delayed', 'instant', 'button'"
 msgstr "工具栏按钮的菜单（如果有）的弹出模式。 可能的值为“延迟”、“即时”、“按钮”"
+
+#: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/plugin.pydocstring
+#: of calibre.gui2.tweak_book.plugin.Tool.plugin:1
+msgid "Set by :func:`load_plugin_tools`"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/plugin.pydocstring
 #: of calibre.gui2.tweak_book.plugin.Tool.boss:1
@@ -962,11 +1078,11 @@ msgstr "创建一个 QAction，根据“for_toolbar”将其添加到插件工�
 msgid "Method :meth:`register_shortcut`."
 msgstr "方法“register_shortcut”。"
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:131
+#: ../../../__w/calibre/calibre/manual/polish.rst:161
 msgid "Controlling the editor's user interface"
 msgstr "控制编辑器的用户界面"
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:133
+#: ../../../__w/calibre/calibre/manual/polish.rst:163
 msgid ""
 "The e-book editor's user interface is controlled by a single global *Boss* "
 "object. This has many useful methods that can be used in plugin code to "

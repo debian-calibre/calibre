@@ -10,15 +10,13 @@ import operator
 import re
 from collections import defaultdict
 from typing import TYPE_CHECKING, Self, cast
-from xml.dom import SyntaxErr
 
-import css_parser
-from css_parser.css import Property
+from kgcss import FontFaceRule, Stylesheet, is_color, parse_rule, parse_stylesheet, replace_urls, serialize_identifier
 from lxml import etree
 
 from calibre import guess_type
 from calibre.ebooks import unit_convert
-from calibre.ebooks.oeb.base import CSS_MIME, OEB_STYLES, SVG, SVG_NS, XHTML, XHTML_NS, XPath, barename, css_text, namespace
+from calibre.ebooks.oeb.base import CSS_MIME, OEB_STYLES, SVG, SVG_NS, XHTML, XHTML_NS, XPath, _css_logger, barename, namespace
 from calibre.ebooks.oeb.stylizer import Stylizer
 from calibre.utils.filenames import ascii_filename, ascii_text
 from calibre.utils.icu import numeric_sort_key
@@ -27,7 +25,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator, Sequence
     from optparse import Values
 
-    from css_parser.css import CSSRule, CSSStyleSheet
+    from kgcss import Rule as CSSRule
     from lxml.etree import _Element
 
     from calibre.ebooks.conversion.plumber import OptionValues
@@ -37,6 +35,18 @@ if TYPE_CHECKING:
 
 COLLAPSE = re.compile(r'[ \t\r\n\v]+')
 STRIPNUM = re.compile(r'[-0-9]+$')
+ABSOLUTE_LENGTH = re.compile(r'[0-9.](pt|px|in|cm|mm|pc|q)$', re.IGNORECASE)
+
+
+def declared_line_height(style: Style) -> tuple[Style | None, str]:
+    "The style that declares the line height used by this element and the declared value"
+    s: Style | None = style
+    while s is not None:
+        val = (s.get('line-height') or '').strip()
+        if val and val != 'inherit':
+            return s, val
+        s = s._get_parent()
+    return None, 'normal'
 
 
 def asfloat(value: object, default: float) -> float:
@@ -121,8 +131,17 @@ def FontMapper(sbase: float | None = None, dbase: float | None = None, dkey: Ite
         return NullMapper()
 
 
+def html_attribute_color(raw: str) -> str | None:
+    """The CSS color of the color or bgcolor attribute of an HTML element, None
+    if it is not a color. As in browsers, hex digits without # are accepted."""
+    val = raw.strip()
+    if not is_color(val) and re.fullmatch(r'[0-9a-fA-F]{3}|[0-9a-fA-F]{6}', val) is not None:
+        val = '#' + val
+    return val if is_color(val) else None
+
+
 class EmbedFontsCSSRules:
-    def __init__(self, body_font_family: str | None, rules: list[CSSStyleSheet]) -> None:
+    def __init__(self, body_font_family: str | None, rules: list[CSSRule]) -> None:
         self.body_font_family, self.rules = body_font_family, rules
         self.href: str | None = None
 
@@ -131,9 +150,7 @@ class EmbedFontsCSSRules:
             return None
         if not self.href:
             iid, href = oeb.manifest.generate('page_styles', 'page_styles.css')
-            rules = [css_text(x) for x in self.rules]
-            rules = '\n\n'.join(rules)
-            sheet = css_parser.parseString(rules, validate=False)
+            sheet = parse_stylesheet('\n\n'.join(x.css_text for x in self.rules), log=_css_logger)
             self.href = oeb.manifest.add(iid, href, cast('str', guess_type(href)[0]), data=sheet).href
         return self.href
 
@@ -149,8 +166,18 @@ class CSSFlattener:
         page_break_on_body: bool = False,
         specializer: Callable[[Manifest.Item, Stylizer], object] | None = None,
         transform_css_rules: Sequence[SerializedRule] = (),
+        root_font_size: float | None = None,
+        renderer_base_font_size: float | None = None,
     ) -> None:
         self.fbase = fbase
+        # The font size in pts of the root element that font sizes in the
+        # output are made relative to, defaults to the base font size of the
+        # output profile
+        self.root_font_size = root_font_size
+        # The font size in pts the renderer actually uses for the root element,
+        # when it is different from root_font_size, all font sizes are
+        # rendered scaled by renderer_base_font_size / root_font_size
+        self.renderer_base_font_size = renderer_base_font_size
         self.transform_css_rules: list[Rule] = []
         if transform_css_rules:
             from calibre.ebooks.css_transform_rules import compile_rules
@@ -175,6 +202,8 @@ class CSSFlattener:
         oeb.logger.info('Flattening CSS and remapping font sizes...')
         self.context = self.opts = context
         self.oeb = oeb
+        root_font_size = self.root_font_size or float(context.dest.fbase)
+        self.render_scale = (self.renderer_base_font_size / root_font_size) if self.renderer_base_font_size else 1.0
         self.items = list(self.oeb.spine)
         titlepage = self.oeb.guide.get('titlepage')
         if titlepage is not None:
@@ -203,7 +232,9 @@ class CSSFlattener:
             # Make all links to resources absolute, as these sheets will be
             # consolidated into a single stylesheet at the root of the document
             if item.media_type in OEB_STYLES:
-                css_parser.replaceUrls(item.data, item.abshref, ignoreImportRules=True)
+                sheet = item.data
+                assert isinstance(sheet, Stylesheet)  # OEB_STYLES items are parsed into stylesheets
+                replace_urls(sheet, item.abshref, ignore_imports=True)
 
         self.body_font_family, self.embed_font_rules = self.get_embed_font_info(self.opts.embed_font_family)
         # Store for use in output plugins/transforms that generate content,
@@ -235,8 +266,8 @@ class CSSFlattener:
                         body_font_size=stylizer.body_font_size,
                     )
 
-    def get_embed_font_info(self, family: str | None, failure_critical: bool = True) -> tuple[str | None, list[CSSStyleSheet]]:
-        efi: list[CSSStyleSheet] = []
+    def get_embed_font_info(self, family: str | None, failure_critical: bool = True) -> tuple[str | None, list[CSSRule]]:
+        efi: list[CSSRule] = []
         body_font_family = None
         if not family:
             return body_font_family, efi
@@ -288,9 +319,7 @@ class CSSFlattener:
             for k in ('font-weight', 'font-style', 'font-stretch'):
                 if font[k] != 'normal':
                     cfont[k] = font[k]
-            rule = '@font-face {{ {} }}'.format('; '.join(f'{k}:{v}' for k, v in cfont.items()))
-            rule = css_parser.parseString(rule)
-            efi.append(rule)
+            efi.append(parse_rule('@font-face {{ {} }}'.format('; '.join(f'{k}:{v}' for k, v in cfont.items()))))
 
         return body_font_family, efi
 
@@ -351,6 +380,30 @@ class CSSFlattener:
         self.oeb.logger.info(f'Source base font size is {sbase:0.5f}pt')
         return sbase
 
+    def rendered_line_height(self, style: Style, slh: float, font_size: float, rendered_fsize: float) -> float:
+        """
+        Convert the line height slh, computed from the font sizes in the source,
+        to the line height that is actually rendered when font sizes are
+        rescaled. Absolute line heights are not rescaled, unitless ones are
+        relative to the rendered font size of the element and em/% ones to the
+        rendered font size of the element they are declared on.
+        """
+        declared_on, val = declared_line_height(style)
+        if ABSOLUTE_LENGTH.search(val) is not None:
+            return slh
+        if val != 'normal':
+            try:
+                return float(val) * rendered_fsize
+            except ValueError:
+                pass
+            if declared_on is not None and declared_on is not style:
+                sfs = declared_on.fontSize
+                if isinstance(sfs, (int, float)) and sfs > 0:
+                    rfs = sfs if self.context.disable_font_rescaling else self.fmap[sfs]
+                    return slh * rfs * self.render_scale / sfs
+                return slh
+        return slh * rendered_fsize / font_size
+
     def clean_edges(self, cssdict: dict[str, str], style: Style, fsize: float) -> None:
         assert self.sbase is not None
         slineh = self.sbase * 1.26
@@ -386,10 +439,11 @@ class CSSFlattener:
         psize: float,
         item_id: str,
         recurse: bool = True,
-    ) -> None:
+    ) -> float:
+        "Flatten the CSS of node, returns the rescaled font size of node"
         node_tag = node.tag
         if not isinstance(node_tag, str) or namespace(node_tag) not in (XHTML_NS, SVG_NS):
-            return
+            return psize
         tag = barename(node_tag)
         style = stylizer.style(node)
         cssdict = style.cssdict()
@@ -460,16 +514,12 @@ class CSSFlattener:
                 cssdict['font-family'] = node.attrib['face']
                 del node.attrib['face']
         if 'color' in node.attrib:
-            try:
-                cssdict['color'] = Property('color', node.attrib['color']).value
-            except ValueError, SyntaxErr:
-                pass
+            if (color := html_attribute_color(node.attrib['color'])) is not None:
+                cssdict['color'] = color
             del node.attrib['color']
         if 'bgcolor' in node.attrib:
-            try:
-                cssdict['background-color'] = Property('background-color', node.attrib['bgcolor']).value
-            except ValueError, SyntaxErr:
-                pass
+            if (color := html_attribute_color(node.attrib['bgcolor'])) is not None:
+                cssdict['background-color'] = color
             del node.attrib['bgcolor']
         if tag == 'ol' and 'type' in node.attrib:
             del node.attrib['type']
@@ -523,12 +573,19 @@ class CSSFlattener:
                 except ZeroDivisionError:
                     cssdict['font-size'] = f'{fsize:.1f}pt'
                 psize = fsize
+            else:
+                # The font size is inherited, so it is the rescaled font size
+                # of the parent, not the font size in the source
+                fsize = psize
 
         try:
             minlh = self.context.minimum_line_height / 100.0
             slh = style['line-height']
-            if not is_drop_cap and isinstance(slh, numbers.Number) and slh < minlh * fsize:
-                cssdict['line-height'] = str(minlh)
+            if not is_drop_cap and isinstance(slh, (int, float)) and isinstance(font_size, (int, float)) and font_size > 0:
+                rendered_fsize = fsize * self.render_scale
+                slh = self.rendered_line_height(style, slh, font_size, rendered_fsize)
+                if slh < minlh * rendered_fsize - 1e-6:  # allow for floating point rounding
+                    cssdict['line-height'] = str(minlh)
         except Exception:
             self.oeb.logger.exception('Failed to set minimum line-height')
 
@@ -540,7 +597,7 @@ class CSSFlattener:
 
         if cssdict:
             if self.lineh and self.fbase and tag not in ('body', 'html'):
-                self.clean_edges(cssdict, style, psize)
+                self.clean_edges(cssdict, style, psize * self.render_scale)
             if 'display' in cssdict and cssdict['display'] == 'in-line':
                 cssdict['display'] = 'inline'
             if self.unfloat and 'float' in cssdict and cssdict.get('display', 'none') != 'none':
@@ -554,7 +611,7 @@ class CSSFlattener:
             if 'vertical-align' in cssdict and cssdict['vertical-align'] == 'sup':
                 cssdict['vertical-align'] = 'super'
         if self.lineh and 'line-height' not in cssdict and tag != 'html':
-            lineh = self.lineh / psize
+            lineh = self.lineh / (psize * self.render_scale)
             cssdict['line-height'] = f'{lineh:0.5f}em'
 
         if (self.context.remove_paragraph_spacing or self.context.insert_blank_line) and tag in ('p', 'div'):
@@ -618,6 +675,7 @@ class CSSFlattener:
         if recurse:
             for child in node:
                 self.flatten_node(child, stylizer, names, styles, pseudo_styles, psize, item_id)
+        return psize
 
     def flatten_head(self, item: Manifest.Item, href: str, global_href: str | None) -> None:
         html = item.data
@@ -651,7 +709,7 @@ class CSSFlattener:
             if item.media_type in OEB_STYLES:
                 manifest.remove(item)
         id, href = manifest.generate('css', 'stylesheet.css')
-        sheet = css_parser.parseString(css, validate=False)
+        sheet = parse_stylesheet(css, log=_css_logger)
         if self.transform_css_rules:
             from calibre.ebooks.css_transform_rules import transform_sheet
 
@@ -661,25 +719,13 @@ class CSSFlattener:
         return href
 
     def collect_global_css(self) -> dict[Manifest.Item, str | None]:
-        def rules_in(sheets: Iterable[CSSStyleSheet]) -> Iterator[CSSRule]:
-            for s in sheets:
-                yield from s.cssRules
-
-        def unique_font_face_rules(*rules: CSSRule) -> Iterator[CSSRule]:
-            seen: set[tuple[str, str, str, str]] = set()
+        def unique_font_face_rules(*rules: FontFaceRule) -> Iterator[FontFaceRule]:
+            seen: set[tuple[str, ...]] = set()
             for rule in rules:
-                try:
-                    ff = rule.style.getPropertyValue('font-family')
-                    src = rule.style.getPropertyValue('src')
-                    w = rule.style.getPropertyValue('font-weight')
-                    s = rule.style.getPropertyValue('font-style')
-                except Exception:
+                key = tuple(rule.style.get_value(x) for x in ('font-family', 'src', 'font-weight', 'font-style'))
+                if key not in seen:
+                    seen.add(key)
                     yield rule
-                else:
-                    key = ff, src, w, s
-                    if key not in seen:
-                        seen.add(key)
-                        yield rule
 
         global_css: defaultdict[str, list[Manifest.Item]] = defaultdict(list)
         for item in self.items:
@@ -691,7 +737,8 @@ class CSSFlattener:
             items = sorted(stylizer.page_rule.items())
             css = ';\n'.join(f'{key}: {val}' for key, val in items)
             css = (f'@page {{\n{css}\n}}\n') if items else ''
-            rules = [css_text(r) for r in unique_font_face_rules(*stylizer.font_face_rules, *rules_in(self.embed_font_rules))]
+            embed_font_rules = (r for r in self.embed_font_rules if isinstance(r, FontFaceRule))
+            rules = [r.css_text for r in unique_font_face_rules(*stylizer.font_face_rules, *embed_font_rules)]
             raw = '\n\n'.join(rules)
             css += '\n\n' + raw
             global_css[css].append(item)
@@ -702,7 +749,7 @@ class CSSFlattener:
             href = None
             if css.strip():
                 id_, href = manifest.generate('page_css', 'page_styles.css')
-                sheet = css_parser.parseString(css, validate=False)
+                sheet = parse_stylesheet(css, log=_css_logger)
                 if self.transform_css_rules:
                     from calibre.ebooks.css_transform_rules import transform_sheet
 
@@ -726,20 +773,22 @@ class CSSFlattener:
             stylizer = self.stylizers[item]
             if self.specializer is not None:
                 self.specializer(item, stylizer)
-            fsize = self.context.dest.fbase
+            fsize = self.root_font_size or float(self.context.dest.fbase)
             assert isinstance(html, etree._Element)  # self.items are all (X)HTML documents
-            self.flatten_node(html, stylizer, names, styles, pseudo_styles, fsize, item.id, recurse=False)
+            # The font size of body is relative to the font size of html
+            fsize = self.flatten_node(html, stylizer, names, styles, pseudo_styles, fsize, item.id, recurse=False)
             body = html.find(XHTML('body'))
             assert body is not None  # parse_html() ensures there is a <body>
             self.flatten_node(body, stylizer, names, styles, pseudo_styles, fsize, item.id)
-        items = sorted(((key, val) for (val, key) in styles.items()), key=lambda x: numeric_sort_key(x[0]))
+        # The class names come from the source and may need escaping, such as 2x
+        items = sorted(((serialize_identifier(key), val) for (val, key) in styles.items()), key=lambda x: numeric_sort_key(x[0]))
         # :hover must come after link and :active must come after :hover
         psels = sorted(pseudo_styles, key=lambda x: {'hover': 1, 'active': 2}.get(x, 0))
         for psel in psels:
             styles = pseudo_styles[psel]
             if not styles:
                 continue
-            x = sorted(((k + ':' + psel, v) for v, k in styles.items()))
+            x = sorted(((serialize_identifier(k) + ':' + psel, v) for v, k in styles.items()))
             items.extend(x)
 
         css = ''.join(f'.{key} {{\n{val};\n}}\n\n' for key, val in items)

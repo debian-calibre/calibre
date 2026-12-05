@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-POLISH" "1" "11月 21, 2026" "9.19.0" "calibre"
+.TH "EBOOK-POLISH" "1" "12月 04, 2026" "9.20.0" "calibre"
 .SH NAME
 ebook-polish \- ebook-polish
 .INDENT 0.0
@@ -53,6 +53,11 @@ ebook\-polish [options] input_file [output_file]
 .TP
 .B \-\-add\-soft\-hyphens, \-H
 本の中のすべての単語にソフトハイフンを追加します。これにより、テキストが 両端揃えのときにハイフンをサポートしていないリーダでもきれいに表示できるようになります。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-cleanup
+本の内部を整理します。次の処理を行います: 本の中のすべての HTML ファイルについて、閉じていないタグなどの HTML マークアップの誤りを修正します。 calibre の電子書籍エディタの HTML を修正 \- すべてのファイル ツールと同じです。 本の中のどの HTML ファイルからも、それらのファイルが使うどのスタイルシートからも 参照されていない画像をすべて削除します。表紙画像は常に残します。 本のエラーを検査し、自動的に修正できるエラーをすべて修正します。 calibre の電子書籍エディタで 本を検査 を実行してから すべての修正可能なエラーを自動的に修正 を使うのと同じです。エディタの 本を検査 ツールでスキップするように選んだルールは、ここでもスキップします。 自動的に修正できないエラーはレポートに一覧で示します。 本の中のすべての HTML・CSS・XML ファイルを整形（プリティプリント）し、読みやすく 編集しやすくします。calibre の電子書籍エディタの すべてのファイルを整形 ツールと同じです。 ほかの処理と違い、この処理は本のコードを整形し直し、ファイル名を変えることもあるため、 本の内部を大きく変更することに注意してください。
 .UNINDENT
 .INDENT 0.0
 .TP

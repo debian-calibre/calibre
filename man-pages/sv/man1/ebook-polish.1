@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-POLISH" "1" "november 21, 2026" "9.19.0" "calibre"
+.TH "EBOOK-POLISH" "1" "december 04, 2026" "9.20.0" "calibre"
 .SH NAME
 ebook-polish \- ebook-polish
 .INDENT 0.0
@@ -59,6 +59,11 @@ När du skickar argument som innehåller blanksteg till \fBebook\-polish\fP ska 
 .TP
 .B \-\-add\-soft\-hyphens, \-H
 Lägg till mjuka bindestreck i alla ord i boken. Detta gör att boken kan visas bättre med marginaljusterad text på läsenheter som inte stöder avstavning.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-cleanup
+Rensa bokens interna struktur. Följande åtgärder utförs: Reparera fel i HTML\-koden i bokens alla HTML\-filer, till exempel taggar som inte har avslutats. Det motsvarar verktyget Reparera HTML \- alla filer i calibres e\-bokredigerare. Ta bort alla bilder som varken används i någon av bokens HTML\-filer eller i någon av de stilmallar som HTML\-filerna använder. Omslagsbilden behålls alltid. Kontrollera boken och rätta automatiskt alla fel som går att åtgärda på det sättet. Det motsvarar att köra Kontrollera bok i calibres e\-bokredigerare och sedan välja Försök att rätta till alla korrigerbara fel automatiskt. Regler som du har valt att hoppa över i redigerarens verktyg Kontrollera bok hoppas över även här. Fel som inte kan rättas automatiskt listas i rapporten. Formatera koden i bokens alla HTML\-, CSS\- och XML\-filer så att den blir lättare att läsa och redigera. Det motsvarar verktyget Försköna alla filer i calibres e\-bokredigerare. Den här åtgärden formaterar om bokens kod och kan även byta namn på filer. Den ändrar därför bokens interna struktur i större utsträckning än de andra åtgärderna.
 .UNINDENT
 .INDENT 0.0
 .TP

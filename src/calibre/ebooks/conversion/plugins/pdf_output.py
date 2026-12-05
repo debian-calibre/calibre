@@ -94,7 +94,15 @@ class PDFOutput(OutputFormatPlugin):
             recommended_value='serif',
             help=_('The type of font family used to render font for which no font family is specified.'),
         ),
-        OptionRecommendation(name='pdf_default_font_size', recommended_value=20, help=_('The default font size (in pixels)')),
+        OptionRecommendation(
+            name='pdf_default_font_size',
+            recommended_value=20,
+            help=_(
+                'The default font size (in pixels). When the base font size in the Look & feel section is zero,'
+                ' this is used as the base font size, i.e. the size of the bulk of the text in the document.'
+                ' When the base font size is set, it is used for the text instead.'
+            ),
+        ),
         OptionRecommendation(
             name='pdf_mono_font_size',
             recommended_value=16,
@@ -215,6 +223,10 @@ class PDFOutput(OutputFormatPlugin):
         ),
     }
 
+    def renderer_base_font_size(self, opts: Values) -> float | None:
+        # The default font size of the HTML renderer, converted from px to pt
+        return float(opts.pdf_default_font_size) * 0.75
+
     def specialize_options(self, log: Log, opts: Values, input_fmt: str) -> None:
         # Ensure Qt is setup to be used with WebEngine
         # specialize_options is called early enough in the pipeline
@@ -275,7 +287,7 @@ class PDFOutput(OutputFormatPlugin):
 
     def process_fonts(self) -> None:
         """Make sure all fonts are embeddable"""
-        from css_parser.css import CSSStyleSheet
+        from kgcss import FontFaceRule, Stylesheet, iter_urls
 
         from calibre.ebooks.oeb.base import urlnormalize
         from calibre.utils.fonts.utils import remove_embed_restriction
@@ -283,14 +295,13 @@ class PDFOutput(OutputFormatPlugin):
         processed = set()
         for item in list(self.oeb.manifest):
             sheet = item.data
-            if not isinstance(sheet, CSSStyleSheet):
+            if not isinstance(sheet, Stylesheet):
                 continue
-            for i, rule in enumerate(sheet.cssRules):
-                if rule.type == rule.FONT_FACE_RULE:
-                    try:
-                        s = rule.style
-                        src = s.getProperty('src').propertyValue[0].uri
-                    except Exception:
+            for rule in sheet.rules:
+                if isinstance(rule, FontFaceRule):
+                    # The font file, local() fonts have no URL
+                    src = next(iter_urls(rule), None)
+                    if src is None:
                         continue
                     path = item.abshref(src)
                     ff = self.oeb.manifest.hrefs.get(urlnormalize(path), None)

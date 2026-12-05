@@ -46,7 +46,10 @@ class BaseTest(unittest.TestCase):
         for x in self.objects_to_close:
             x.close()
         self.objects_to_close = []
-        gc.collect(), gc.collect()
+        if iswindows:
+            # Release file handles held by unreachable objects, so that the
+            # library can be deleted. This is slow, so it is only done where needed.
+            gc.collect(), gc.collect()
         for x in self.paths_to_remove:
             try:
                 shutil.rmtree(x)
@@ -66,7 +69,7 @@ class BaseTest(unittest.TestCase):
 
         if LibraryDatabase2.exists_at(library_path):
             raise ValueError(f'A library already exists at {library_path!r}')
-        src = os.path.join(os.path.dirname(__file__), 'metadata.db')
+        src = P('test-data/metadata.db')
         dest = os.path.join(library_path, 'metadata.db')
         shutil.copyfile(src, dest)
         db = LibraryDatabase2(library_path)

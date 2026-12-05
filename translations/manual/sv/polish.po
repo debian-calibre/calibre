@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 03:11+0000\n"
+"POT-Creation-Date: 2026-12-02 11:20+0000\n"
 "PO-Revision-Date: 2014-07-05 16:50+0000\n"
 "Last-Translator: Jonatan Nyberg, 2026\n"
 "Language-Team: Swedish (http://app.transifex.com/calibre/calibre/language/sv/)\n"
@@ -42,7 +42,7 @@ msgstr "E-bokredigeringsverktygen består av ett :class:`calibre.ebooks.oeb.poli
 
 #: ../../../__w/calibre/calibre/manual/polish.rst:15
 msgid "You obtain a container object for a book at a path like this::"
-msgstr "Du erhåller ett behållarobjekt för en bok på en sökväg så här::"
+msgstr "Så här hämtar du ett behållarobjekt för en bok med en given sökväg::"
 
 #: ../../../__w/calibre/calibre/manual/polish.rst:20
 msgid ""
@@ -114,14 +114,14 @@ msgstr "Grundmappen. Som standard används roten till detta behållarobjekt."
 msgid ""
 "Add a file to this container. Entries for the file are automatically created"
 " in the OPF manifest and spine (if the file is a text document)"
-msgstr "Lägg till en fil i denna behållare. Poster för filen skapas automatiskt i OPF-manifestet och läsordningen (spine) (om filen är ett textdokument)"
+msgstr "Lägg till en fil i behållaren. En post för filen skapas automatiskt i OPF-manifestet. Om filen är ett textdokument läggs den även till i läsordningen (spine)."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.add_name_to_manifest:1
 msgid ""
 "Add an entry to the manifest for a file with the specified name. Returns the"
 " manifest id."
-msgstr "Lägg till en post i manifestet för en fil med det angivna namnet. Returnerar manifest-id."
+msgstr "Lägg till en post i manifestet för en fil med det angivna namnet. Returnerar postens id i manifestet."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.add_properties:1
@@ -206,7 +206,7 @@ msgstr "Lägg till en post i manifestet med ett href-värde som härleds från d
 msgid ""
 "Similar to open() except that it returns a file path, instead of an open "
 "file object."
-msgstr "Liknar open() förutom att den returnerar en sökväg, i stället för ett öppet filobjekt."
+msgstr "Liknar open() men returnerar en sökväg i stället för ett öppet filobjekt."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.guide_type_map:1
@@ -304,7 +304,7 @@ msgstr "Konvertera ett kanoniskt namn till en absolut OS-beroende sökväg"
 msgid ""
 "Convert a name to a href relative to base, which must be a name or None in "
 "which case self.root is used as the base"
-msgstr "Konvertera ett namn till en href relativt base, som måste vara ett namn eller None. Om värdet är None används self.root som bas"
+msgstr "Konvertera ett namn till ett href-värde relativt base. Ange ett namn som base eller välj None för att använda self.root som bas."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of
@@ -379,14 +379,30 @@ msgid ""
 msgstr "Hjälpmetod för att utvärdera ett XPath-uttryck i OPF-filen, med fördefinierade namnrymdsprefix opf: och dc:."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
-#: of calibre.ebooks.oeb.polish.container.Container.parsed:1
+#: of calibre.ebooks.oeb.polish.container.Container.parsed_object:1
 msgid ""
 "Return a parsed representation of the file specified by name. For HTML and "
-"XML files an lxml tree is returned. For CSS files a css_parser stylesheet is"
-" returned. Note that parsed objects are cached for performance. If you make "
+"XML files an lxml tree is returned. For CSS files a kgcss stylesheet is "
+"returned. Note that parsed objects are cached for performance. If you make "
 "any changes to the parsed object, you must call :meth:`dirty` so that the "
 "container knows to update the cache. See also :meth:`replace`."
-msgstr "Returnera en analyserad representation av filen med det angivna namnet. För HTML- och XML-filer returneras ett lxml-träd, och för CSS-filer en formatmall från css_parser. Analyserade objekt cachelagras av prestandaskäl. Om du ändrar ett analyserat objekt måste du anropa :meth:`dirty` så att behållaren vet att cachen ska uppdateras. Se även :meth:`replace`."
+msgstr "Returnera den analyserade representationen av filen med det angivna namnet. För HTML- och XML-filer returneras ett lxml-träd och för CSS-filer en kgcss-stilmall. Analyserade objekt lagras i en cache för bättre prestanda. Om du ändrar ett sådant objekt måste du anropa :meth:`dirty` så att behållaren uppdaterar cachen. Se även :meth:`replace`."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.Container.parsed_svg:1
+msgid ""
+"Return the parsed lxml tree for the SVG image specified by name or None, "
+"after logging a warning, if it cannot be parsed. Useful for processing links"
+" in SVG images, where a broken image should not prevent processing of the "
+"rest of the book."
+msgstr "Returnera det analyserade lxml-trädet för SVG-bilden med det angivna namnet. Om bilden inte kan analyseras loggas en varning och None returneras. Detta är användbart när du bearbetar länkar i SVG-bilder och en skadad bild inte ska hindra att resten av boken bearbetas."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.Container.path_to_ebook:1
+msgid ""
+"The path to the book file, implemented by the sub-classes that represent "
+"books"
+msgstr "Sökvägen till bokfilen. Egenskapen implementeras av de underklasser som representerar böcker."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.raw_data:1
@@ -398,14 +414,14 @@ msgstr "Returnera rådata motsvarande filen som anges med namn"
 msgid ""
 "If True and the file has a text based MIME type, decode it and return a "
 "unicode object instead of raw bytes."
-msgstr "Om True och filen har en textbaserad MIME-typ, avkoda den och returnera ett unicode-objekt i stället för råa byte."
+msgstr "Om värdet är True och filen har en textbaserad MIME-typ avkodas den och ett Unicode-objekt returneras i stället för råa byte."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.raw_data:4
 msgid ""
 "If True the returned unicode object is normalized to the NFC normal form as "
 "is required for the EPUB and AZW3 file formats."
-msgstr "Om True normaliseras det returnerade unicode-objektet till NFC-normalformen, som krävs för filformaten EPUB och AZW3."
+msgstr "Om värdet är True normaliseras det returnerade Unicode-objektet till normalformen NFC, vilket krävs för filformaten EPUB och AZW3."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.relpath:1
@@ -451,9 +467,9 @@ msgstr "Byter namn på en fil från current_name till new_name. Om filen flyttas
 #: of calibre.ebooks.oeb.polish.container.Container.replace:1
 msgid ""
 "Replace the parsed object corresponding to name with obj, which must be a "
-"similar object, i.e. an lxml tree for HTML/XML or a css_parser stylesheet "
-"for a CSS file."
-msgstr "Ersätt det analyserade objektet som motsvarar namnet med obj, som måste vara ett liknande objekt, dvs. ett lxml-träd för HTML/XML eller en css_parser-formatmall för en CSS-fil."
+"similar object, i.e. an lxml tree for HTML/XML or a kgcss stylesheet, or a "
+"css_parser-style view of one, for a CSS file."
+msgstr "Ersätt det analyserade objekt som motsvarar name med obj. Det nya objektet måste vara av motsvarande typ: ett lxml-träd för HTML eller XML, och för en CSS-fil antingen en kgcss-stilmall eller en vy av den i css_parser-format."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.replace_links:1
@@ -473,6 +489,13 @@ msgid ""
 "replace_func as a URL of the form #id with file_type set to 'idref' and is "
 "replaced only if replace_func returns a URL of the same form."
 msgstr "I HTML-filer ersätts även attribut som refererar till element i samma fil via id, till exempel aria-labelledby. Varje id skickas till replace_func som en URL på formen #id, med file_type satt till 'idref', och ersätts bara om replace_func returnerar en URL av samma form."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.Container.replace_links:12
+msgid ""
+"Links in SVG images, such as the href of <image> elements, are replaced with"
+" file_type set to 'svg'."
+msgstr "Länkar i SVG-bilder, till exempel href-attributet i <image>-element, ersätts med file_type satt till 'svg'."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.serialize_item:1
@@ -513,6 +536,75 @@ msgid ""
 msgstr "En iterator som returnerar name och is_linear för varje post i bokens läsordning. Se även: :attr:`spine_iter` och :attr:`spine_items`."
 
 #: ../../../__w/calibre/calibre/manual/polish.rst:36
+msgid "Parsed files and stylesheets"
+msgstr "Analyserade filer och stilmallar"
+
+#: ../../../__w/calibre/calibre/manual/polish.rst:38
+msgid ""
+":meth:`~ContainerBase.parsed` gives the parsed form of a file: an lxml tree "
+"for HTML and XML files and a stylesheet object for CSS files. Stylesheets "
+"are parsed with `kgcss <https://kgcss.readthedocs.io>`_."
+msgstr ":meth:`~ContainerBase.parsed` returnerar en fil i analyserad form: ett lxml-träd för HTML- och XML-filer och ett stilmallsobjekt för CSS-filer. Stilmallarna analyseras med `kgcss <https://kgcss.readthedocs.io>`_."
+
+#: ../../../__w/calibre/calibre/manual/polish.rst:42
+msgid ""
+"For compatibility with plugins written for older versions of calibre, which "
+"used the css_parser library, :meth:`~ContainerBase.parsed` and "
+":meth:`~ContainerBase.parse_css` give css_parser-style objects, with "
+"``cssRules``, ``getPropertyValue()``, ``setProperty()`` and so on. These are"
+" live views of kgcss objects: changing them changes the stylesheet of the "
+"book. See :mod:`kgcss.compat` for what they support."
+msgstr "För att stödja insticksmoduler skrivna för äldre calibre-versioner som använde biblioteket css_parser returnerar :meth:`~ContainerBase.parsed` och :meth:`~ContainerBase.parse_css` objekt med samma gränssnitt som i css_parser, bland annat ``cssRules``, ``getPropertyValue()`` och ``setProperty()``. Objekten är vyer av kgcss-objekt. Ändringar i vyerna påverkar bokens stilmall direkt. Se :mod:`kgcss.compat` för information om vad vyerna stöder."
+
+#: ../../../__w/calibre/calibre/manual/polish.rst:49
+msgid ""
+"New code should use the kgcss objects directly, from "
+":meth:`~ContainerBase.parsed_stylesheet`, "
+":meth:`~ContainerBase.parse_stylesheet` and "
+":meth:`~ContainerBase.parse_style`. To get the kgcss object of a view, use "
+"``kgcss.compat.unwrap(view)``. In both cases, call :meth:`~Container.dirty` "
+"after changing a stylesheet of the book."
+msgstr "Ny kod bör använda kgcss-objekten direkt via :meth:`~ContainerBase.parsed_stylesheet`, :meth:`~ContainerBase.parse_stylesheet` och :meth:`~ContainerBase.parse_style`. Använd ``kgcss.compat.unwrap(view)`` för att hämta kgcss-objektet bakom en vy. I båda fallen ska du anropa :meth:`~Container.dirty` när du har ändrat en av bokens stilmallar."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parsed:1
+msgid ""
+"Return a parsed representation of the file specified by name. For HTML and "
+"XML files an lxml tree is returned. For CSS files a css_parser-style "
+"stylesheet is returned, a view of the kgcss stylesheet that "
+":meth:`parsed_stylesheet` returns (see :mod:`kgcss.compat`). Note that "
+"parsed objects are cached for performance. If you make any changes to the "
+"parsed object, you must call :meth:`dirty` so that the container knows to "
+"update the cache. See also :meth:`replace`."
+msgstr "Returnera den analyserade representationen av filen med det angivna namnet. För HTML- och XML-filer returneras ett lxml-träd. För CSS-filer returneras en stilmall med samma gränssnitt som i css_parser. Den är en vy av kgcss-stilmallen som :meth:`parsed_stylesheet` returnerar (se :mod:`kgcss.compat`). Analyserade objekt lagras i en cache för bättre prestanda. Om du ändrar ett sådant objekt måste du anropa :meth:`dirty` så att behållaren uppdaterar cachen. Se även :meth:`replace`."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parsed_stylesheet:1
+msgid ""
+"Return the kgcss stylesheet for the CSS file specified by name. See "
+":meth:`parsed`."
+msgstr "Returnera kgcss-stilmallen för CSS-filen med det angivna namnet. Se :meth:`parsed`."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parse_stylesheet:1
+msgid "Parse CSS into a kgcss stylesheet. @import rules are not loaded."
+msgstr "Analysera CSS och returnera en kgcss-stilmall. Regler av typen @import läses inte in."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parse_style:1
+msgid ""
+"Parse the contents of a style attribute into a kgcss declaration block."
+msgstr "Analysera innehållet i ett style-attribut och returnera ett deklarationsblock för kgcss."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parse_css:1
+msgid ""
+"Parse CSS, returning css_parser-style objects, which are views of kgcss "
+"objects (see :mod:`kgcss.compat`), for plugins written for css_parser. "
+"calibre's own code uses :meth:`parse_stylesheet` and :meth:`parse_style`."
+msgstr "Analysera CSS och returnera objekt med samma gränssnitt som i css_parser. Objekten är vyer av kgcss-objekt (se :mod:`kgcss.compat`) och är avsedda för insticksmoduler som skrivits för css_parser. Calibres egen kod använder :meth:`parse_stylesheet` och :meth:`parse_style`."
+
+#: ../../../__w/calibre/calibre/manual/polish.rst:66
 msgid "Managing component files in a container"
 msgstr "Hantera komponentfiler i en behållare"
 
@@ -541,7 +633,7 @@ msgstr "Ett anropbart objekt som tar argumenten ``(name, anchor)`` och returnera
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/replace.pydocstring
 #: of calibre.ebooks.oeb.polish.replace.replace_links:7
 msgid "If False, links are not replaced in the OPF file."
-msgstr "Om False, ersätts inte länkar i OPF-filen."
+msgstr "Om värdet är False ersätts inga länkar i OPF-filen."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/replace.pydocstring
 #: of calibre.ebooks.oeb.polish.replace.rename_files:1
@@ -563,9 +655,9 @@ msgid ""
 "recommendation is based on where the majority of files of the same type are "
 "located in the container. If no files of a particular type are present, the "
 "recommended folder is assumed to be the folder containing the OPF file."
-msgstr "Returnera mapparna som rekommenderas för de givna filnamnen. Rekommendationen är baserad på var majoriteten av filer av samma typ finns i behållaren. Om inga filer av en viss typ är närvarande, antas den rekommenderade mappen vara den mapp som innehåller OPF-filen."
+msgstr "Returnera de rekommenderade mapparna för de angivna filnamnen. För varje filtyp rekommenderas den mapp som innehåller flest filer av samma typ i behållaren. Om det saknas filer av en viss typ rekommenderas mappen som innehåller OPF-filen."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:47
+#: ../../../__w/calibre/calibre/manual/polish.rst:77
 msgid "Pretty printing and auto fixing parse errors"
 msgstr "Formatering och automatisk rättning av tolkningsfel"
 
@@ -605,7 +697,7 @@ msgstr "Formatera XML-koden som representeras av strängen i raw så att den bli
 msgid "Pretty print all HTML/CSS/XML files in the container"
 msgstr "Formatera alla HTML-, CSS- och XML-filer i behållaren så att de blir lättlästa"
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:65
+#: ../../../__w/calibre/calibre/manual/polish.rst:95
 msgid "Managing book jackets"
 msgstr "Hantera metadatasidor"
 
@@ -623,7 +715,7 @@ msgid ""
 "jacket. Returns True if an existing jacket was replaced."
 msgstr "Skapa en ny metadatasida från bokens metadata eller ersätt en befintlig. Returnerar True om en befintlig metadatasida ersattes."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:74
+#: ../../../__w/calibre/calibre/manual/polish.rst:104
 msgid "Splitting and merging of files"
 msgstr "Delning och sammanslagning av filer"
 
@@ -693,7 +785,7 @@ msgid ""
 "remain after merging."
 msgstr "Vilken av filerna som är *huvudfilen*, det vill säga den fil som blir kvar efter sammanslagningen."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:85
+#: ../../../__w/calibre/calibre/manual/polish.rst:115
 msgid "Managing covers"
 msgstr "Hantera omslag"
 
@@ -742,7 +834,7 @@ msgstr "Markera den angivna HTML-filen som titelsidan för EPUB:en."
 msgid "If True the HTML file is moved to the start of the spine"
 msgstr "Om True flyttas HTML-filen till början av läsordningen"
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:96
+#: ../../../__w/calibre/calibre/manual/polish.rst:126
 msgid "Working with CSS"
 msgstr "Att arbeta med CSS"
 
@@ -753,7 +845,7 @@ msgid ""
 "the font family in stylesheets, style tags and style attributes. If the "
 "old_name refers to an embedded font, it is removed. You can set new_name to "
 "None to remove the font family instead of changing it."
-msgstr "Ändra en teckensnittsfamilj från old_name till new_name. Alla förekomster av teckensnittsfamiljen ändras i formatmallar, style-taggar och style-attribut. Om old_name hänvisar till ett inbäddat teckensnitt tas det bort. Du kan ange None för new_name om du vill ta bort teckensnittsfamiljen i stället för att ändra den."
+msgstr "Ändra en teckensnittsfamilj från old_name till new_name. Alla förekomster av teckensnittsfamiljen ändras i stilmallar, style-taggar och style-attribut. Om old_name hänvisar till ett inbäddat teckensnitt tas det bort. Du kan ange None för new_name om du vill ta bort teckensnittsfamiljen i stället för att ändra den."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/css.pydocstring
 #: of calibre.ebooks.oeb.polish.css.remove_unused_css:1
@@ -790,7 +882,7 @@ msgstr "Om True slås regler med identiska egenskaper samman."
 #: of calibre.ebooks.oeb.polish.css.remove_unused_css:7
 msgid ""
 "If True, stylesheets that are not referenced by any content are removed"
-msgstr "Om True tas formatmallar som inget innehåll refererar till bort"
+msgstr "Om True tas stilmallar som inget innehåll refererar till bort"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/css.pydocstring
 #: of calibre.ebooks.oeb.polish.css.filter_css:1
@@ -810,7 +902,7 @@ msgid ""
 "files in the book."
 msgstr "Filerna som egenskaperna ska tas bort från. Som standard används alla HTML- och CSS-filer i boken."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:108
+#: ../../../__w/calibre/calibre/manual/polish.rst:138
 msgid "Working with the Table of Contents"
 msgstr "Arbeta med innehållsförteckning"
 
@@ -845,7 +937,7 @@ msgstr "Skapa en inbäddad innehållsförteckning (HTML) från en befintlig NCX-
 msgid "The title for this table of contents."
 msgstr "Titel för denna innehållsförteckning."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:122
+#: ../../../__w/calibre/calibre/manual/polish.rst:152
 msgid "Edit book tool"
 msgstr "Bokredigeringsverktyg"
 
@@ -909,6 +1001,11 @@ msgid ""
 "The popup mode for the menu (if any) of the toolbar button. Possible values "
 "are 'delayed', 'instant', 'button'"
 msgstr "Öppningsläget för verktygsfältsknappens meny, om den har någon. Möjliga värden är 'delayed', 'instant' och 'button'."
+
+#: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/plugin.pydocstring
+#: of calibre.gui2.tweak_book.plugin.Tool.plugin:1
+msgid "Set by :func:`load_plugin_tools`"
+msgstr "Anges av :func:`load_plugin_tools`"
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/plugin.pydocstring
 #: of calibre.gui2.tweak_book.plugin.Tool.boss:1
@@ -987,11 +1084,11 @@ msgstr "Skapa en QAction som kommer att läggas till antingen i insticksmodulsve
 msgid "Method :meth:`register_shortcut`."
 msgstr "Metod :meth:`register_shortcut`."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:131
+#: ../../../__w/calibre/calibre/manual/polish.rst:161
 msgid "Controlling the editor's user interface"
 msgstr "Styra redigerarens användargränssnitt"
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:133
+#: ../../../__w/calibre/calibre/manual/polish.rst:163
 msgid ""
 "The e-book editor's user interface is controlled by a single global *Boss* "
 "object. This has many useful methods that can be used in plugin code to "

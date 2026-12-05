@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-POLISH" "1" "November 21, 2026" "9.19.0" "calibre"
+.TH "EBOOK-POLISH" "1" "Dezember 04, 2026" "9.20.0" "calibre"
 .SH NAME
 ebook-polish \- ebook-polish
 .INDENT 0.0
@@ -55,6 +55,11 @@ Wann immer Sie Argumente mit Leerzeichen an \fBebook\-polish\fP weitergeben, mü
 .TP
 .B \-\-add\-soft\-hyphens, \-H
 Weiche Trennzeichen zu allen Wörtern des Buchs hinzufügen. Bei bündig ausgerichtetem Text ermöglicht dies eine bessere Darstellung, falls das Lesegerät keine Silbentrennung unterstützt.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-cleanup
+Clean up the internals of the book. This performs the following actions: Fix any errors in the HTML markup of all HTML files in the book, such as unclosed tags. This is the same as the Fix HTML \- all files tool in the calibre e\-book editor. Remove all images that are not referenced by any HTML file in the book or by any stylesheet used by those files. The cover image is always kept. Check the book for errors and automatically fix all errors that can be fixed automatically. This is the same as running Check book in the calibre e\-book editor and then using Try to fix all fixable errors automatically. Rules that you have chosen to skip in the Check book tool of the editor are skipped here as well. Errors that cannot be fixed automatically are listed in the report. Beautify (pretty print) all HTML, CSS and XML files in the book, making them easier to read and edit. This is the same as the Beautify all files tool in the calibre e\-book editor. Note that unlike the other actions, this re\-formats the code of the book and can rename files, so it changes the internals of the book a lot more.
 .UNINDENT
 .INDENT 0.0
 .TP

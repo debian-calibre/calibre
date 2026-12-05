@@ -222,7 +222,8 @@ class Plumber:
                     'will be rescaled based on this size. By choosing a larger '
                     'size you can make the fonts in the output bigger and vice '
                     'versa. By default, when the value is zero, the base font size is chosen based on '
-                    'the output profile you chose.'
+                    'the output profile you chose, except for PDF output, where the default font size '
+                    'from the PDF output options is used.'
                 ),
             ),
             OptionRecommendation(
@@ -1235,11 +1236,6 @@ class Plumber:
         if self.opts.embed_all_fonts or self.opts.embed_font_family:
             # Start the threaded font scanner now, for performance
             from calibre.utils.fonts.scanner import font_scanner  # ruff: ignore[unused-import]
-        import logging
-
-        import css_parser
-
-        css_parser.log.setLevel(logging.WARNING)
         get_types_map()  # Ensure the mimetypes module is initialized
 
         if self.opts.debug_pipeline is not None:
@@ -1373,8 +1369,22 @@ class Plumber:
         from calibre.ebooks.oeb.transforms.flatcss import CSSFlattener
 
         fbase = self.opts.base_font_size
+        # The font size used by the renderer of the output format for the root
+        # element, if different from the base font size of the output profile
+        rbase = self.output_plugin.renderer_base_font_size(self.opts)
+        if self.opts.disable_font_rescaling:
+            # Font sizes are left as is, so there is no mapping that needs
+            # to account for the renderer
+            rbase = None
         if fbase < 1e-4:
             fbase = float(self.opts.dest.fbase)
+            # Font sizes are mapped relative to the output profile, and the
+            # renderer scales them by rbase / fbase
+            root_font_size = fbase
+        else:
+            # The user specified base font size must be the actual size of the
+            # rendered text
+            root_font_size = rbase or float(self.opts.dest.fbase)
         fkey = self.opts.font_size_mapping
         if fkey is None:
             fkey = self.opts.dest.fkey
@@ -1443,6 +1453,8 @@ class Plumber:
             page_break_on_body=self.output_plugin.file_type in ('mobi', 'lit'),
             transform_css_rules=transform_css_rules,
             specializer=partial(self.output_plugin.specialize_css_for_output, self.log, self.opts),
+            root_font_size=root_font_size,
+            renderer_base_font_size=rbase,
         )
         flattener(self.oeb, self.opts)
         self.opts._final_base_font_size = fbase

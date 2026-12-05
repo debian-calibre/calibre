@@ -18,7 +18,7 @@ if TYPE_CHECKING:
     import apsw
 
 __appname__ = 'calibre'
-numeric_version = (9, 19, 0)
+numeric_version = (9, 20, 0)
 __version__ = '.'.join(map(str, numeric_version))
 git_version = None
 __author__ = 'Kovid Goyal <kovid@kovidgoyal.net>'
@@ -296,7 +296,6 @@ class ExtensionsImporter:
             '_patiencediff_c',
             'bzzdec',
             'matcher',
-            'tokenizer',
             'certgen',
             'sqlite_extension',
             'uchardet',

@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 from qt.core import QCheckBox, QDialog, QDialogButtonBox, QGridLayout, QIcon, QLabel, QMenu, QSize, QStyle, Qt, QTabWidget, QTimer, QVBoxLayout, QWidget
 
+from calibre import prepare_string_for_xml
 from calibre.gui2 import JSONConfig, error_dialog, info_dialog
 from calibre.gui2.dialogs.choose_format import ChooseFormatDialog
 from calibre.gui2.ebook_download import show_download_info
@@ -18,9 +19,13 @@ from calibre.gui2.store.search.download_thread import CacheUpdateThreadPool, Sea
 from calibre.gui2.store.search.models import Matches
 from calibre.gui2.store.search.search_ui import Ui_Dialog
 from calibre.utils.filenames import ascii_filename
-from calibre.utils.localization import _
+from calibre.utils.localization import _, ngettext
 
 if TYPE_CHECKING:
+    from qt.core import QModelIndex
+
+    from calibre.gui2.store.search_result import SearchResult
+    from calibre.gui2.ui import Main
     from calibre.gui2.widgets2 import HistoryLineEdit2
 
 
@@ -35,7 +40,7 @@ class SearchDialog(QDialog, Ui_Dialog):
     SEARCH_TEXT = _('&Search')
     STOP_TEXT = _('&Stop')
 
-    def __init__(self, gui, parent=None, query='') -> None:
+    def __init__(self, gui: Main, parent: QWidget | None = None, query: str | dict[str, str] = '') -> None:
         QDialog.__init__(self, parent)
         self.setupUi(self)
         s = self.style()
@@ -145,9 +150,11 @@ class SearchDialog(QDialog, Ui_Dialog):
             cbox = QCheckBox(x)
             cbox.setChecked(existing.get(x, first_run))
             store_list_layout.addWidget(cbox, i, 0, 1, 1)
-            if self.gui.istores[x].base_plugin.affiliate:
+            base_plugin = self.gui.istores[x].base_plugin
+            assert base_plugin is not None
+            if base_plugin.affiliate:
                 iw = QLabel(self)
-                iw.setToolTip('<p>' + _('Buying from this store supports the calibre developer: %s</p>') % self.gui.istores[x].base_plugin.author + '</p>')
+                iw.setToolTip('<p>' + _('Buying from this store supports the calibre developer: %s</p>') % base_plugin.author + '</p>')
                 iw.setPixmap(icon.pixmap(16, 16))
                 store_list_layout.addWidget(iw, i, 1, 1, 1)
             self.store_checks[x] = cbox
@@ -219,6 +226,8 @@ class SearchDialog(QDialog, Ui_Dialog):
         if not query.strip():
             error_dialog(self, _('No query'), _('You must enter a title, author or keyword to search for.'), show=True)
             return
+        if not self.confirm_camoufox_download():
+            return
         self.searching = True
         self.search.setText(self.STOP_TEXT)
         # Give the query to the results model so it can do
@@ -245,7 +254,36 @@ class SearchDialog(QDialog, Ui_Dialog):
         self.checker.start(100)
         self.pi.startAnimation()
 
-    def clean_query(self, query):
+    def confirm_camoufox_download(self) -> bool:
+        """Ask the user for permission to download the Camoufox browser, if any
+        of the selected stores need it and it is not already installed. The user
+        can instead choose to not search those stores. Returns False if the user
+        cancelled, in which case nothing should be searched."""
+        from calibre.gui2.camoufox_prompt import Choice, ask_to_download_camoufox
+
+        names = sorted(
+            (n for n, cbox in self.store_checks.items() if cbox.isChecked() and (store := self.gui.istores.get(n)) is not None and store.uses_camoufox_worker),
+            key=lambda x: x.lower(),
+        )
+        if not names:
+            return True
+        n = len(names)
+        choice = ask_to_download_camoufox(
+            self,
+            ngettext(
+                'The store <b>{0}</b> needs the Camoufox web browser to search, as its website blocks other automated access.',
+                'The stores <b>{0}</b> need the Camoufox web browser to search, as their websites block other automated access.',
+                n,
+            ).format(prepare_string_for_xml(', '.join(names))),
+            ngettext('Or you can skip the store that needs it, for now.', 'Or you can skip the stores that need it, for now.', n),
+            ngettext('S&kip the store', 'S&kip the stores', n),
+        )
+        if choice is Choice.do_without:
+            for name in names:
+                self.store_checks[name].setChecked(False)
+        return choice is not Choice.cancel
+
+    def clean_query(self, query: str) -> bytes:
         query = query.lower()
         # Remove control modifiers.
         query = query.replace('\\', '')
@@ -380,7 +418,7 @@ class SearchDialog(QDialog, Ui_Dialog):
         self.gui.load_store_plugins()
         self.setup_store_checks()
 
-    def sizeHint(self):
+    def sizeHint(self) -> QSize:
         return QSize(800, 600)
 
     def config_changed(self) -> None:
@@ -423,30 +461,32 @@ class SearchDialog(QDialog, Ui_Dialog):
                 show_copy_button=False,
             )
 
-    def update_book_total(self, total) -> None:
+    def update_book_total(self, total: int) -> None:
         self.total.setText(f'{total}')
 
-    def result_item_activated(self, index) -> None:
+    def result_item_activated(self, index: QModelIndex) -> None:
         _ria_m = self.results_view.model()
         assert _ria_m is not None
         assert isinstance(_ria_m, Matches)
         result = _ria_m.get_result(index)
+        assert result is not None
 
         if result.downloads:
             self.download_book(result)
         else:
             self.open_store(result)
 
-    def download_book(self, result) -> None:
+    def download_book(self, result: SearchResult) -> None:
         d = ChooseFormatDialog(self, _('Choose format to download to your library.'), list(result.downloads.keys()))
         if d.exec() == QDialog.DialogCode.Accepted:
             ext = d.format()
+            assert ext is not None
             fname = result.title[:60] + '.' + ext.lower()
             fname = ascii_filename(fname)
             show_download_info(result.title, parent=self)
             self.gui.download_ebook(result.downloads[ext], filename=fname, create_browser=result.create_browser)
 
-    def open_store(self, result) -> None:
+    def open_store(self, result: SearchResult) -> None:
         self.gui.istores[result.store_name].open(
             gui=self.gui,
             parent=self,
@@ -481,7 +521,7 @@ class SearchDialog(QDialog, Ui_Dialog):
         for check in self.store_checks.values():
             check.setChecked(False)
 
-    def dialog_closed(self, result) -> None:
+    def dialog_closed(self, result: int) -> None:
         _dc_m = self.results_view.model()
         assert _dc_m is not None
         assert isinstance(_dc_m, Matches)
@@ -490,7 +530,7 @@ class SearchDialog(QDialog, Ui_Dialog):
         self.cache_pool.abort()
         self.save_state()
 
-    def exec(self):
+    def exec(self) -> int:
         if str(self.search_edit.text()).strip() or str(self.search_title.text()).strip() or str(self.search_author.text()).strip():
             self.do_search()
         return QDialog.exec(self)

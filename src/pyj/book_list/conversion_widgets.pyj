@@ -510,11 +510,22 @@ def fb2_input(container):
 @ep
 @no_prune
 def pdf_input(container):
+    add_listener('pdf_engine', def (name):
+        engine = get('pdf_engine')
+        # The images engine extracts no text or images, so these options do not apply to it
+        for dname in ('no_images', 'unwrap_factor'):
+            set_disabled(dname, engine is 'images')
+        set_disabled('pdf_image_size', engine is not 'images')
+        for dname in ('pdf_header_skip', 'pdf_footer_skip', 'pdf_header_regex', 'pdf_footer_regex'):
+            set_disabled(dname, engine is not 'calibre')
+    )
+
     g = E.div(class_='simple-group')
     container.appendChild(g)
     g.appendChild(float_spin('unwrap_factor', _('Line &un-wrapping factor:'), max=1, step=0.01))
     g.appendChild(checkbox('no_images', _('No &images')))
-    g.appendChild(choices('pdf_engine', _('PDF &engine:'), {'calibre': 'calibre', 'pdftohtml': 'pdftohtml'}))
+    g.appendChild(choices('pdf_engine', _('PDF &engine:'), {'calibre': 'calibre', 'pdftohtml': 'pdftohtml', 'images': 'images'}))
+    g.appendChild(int_spin('pdf_image_size', _('Page image &size:'), max=99999, step=100, unit='px'))
     g.appendChild(int_spin('pdf_header_skip', _('Remove headers at &top of page by:'), min=-1, max=999999, step=1))
     g.appendChild(int_spin('pdf_footer_skip', _('Remove footers at &bottom of page by:'), min=-1, max=999999, step=1))
     g.appendChild(lineedit('pdf_header_regex', _('Regular expression to remove &header at top of page:')))

@@ -230,6 +230,7 @@ class View:
         self.current_toc_node = self.current_toc_toplevel_node = self.current_toc_parent_node = None
         self.current_toc_families = []
         self.report_cfi_callbacks = {}
+        self.page_turn_old_rect = None
         self.get_cfi_counter = 0
         self.show_loading_callback_timer = None
         self.timer_ids = {'clock': 0}
@@ -259,6 +260,7 @@ class View:
             'human_scroll': self.on_human_scroll,
             'next_section': self.on_next_section,
             'next_spine_item': self.on_next_spine_item,
+            'page_turn': self.on_page_turn,
             'print': self.on_print,
             'ready': self.on_iframe_ready,
             'report_cfi': self.on_report_cfi,
@@ -696,6 +698,12 @@ class View:
         self.show_content_popup()
         self.content_popup_overlay.show_footnote(data)
 
+    def show_table(self, table_index):
+        if not self.currently_showing.name:
+            return
+        self.show_content_popup()
+        self.content_popup_overlay.show_table(self.currently_showing.name, table_index)
+
     def hide_overlays(self):
         self.overlay.hide()
         self.search_overlay.hide()
@@ -994,9 +1002,13 @@ class View:
                 hl = book.highlights
                 v'delete book.highlights'
             else:
+                bm = None
                 if unkey and book.annotations_map[unkey]:
                     hl = book.annotations_map[unkey].highlight
-                    self.annotations_manager.set_bookmarks(book.annotations_map[unkey].bookmark or [])
+                    bm = book.annotations_map[unkey].bookmark
+                # Always reset so bookmarks from a previously displayed book
+                # are not carried over to a book with no saved annotations
+                self.annotations_manager.set_bookmarks(bm or [])
             self.annotations_manager.set_highlights(hl or [])
             if runtime.is_standalone_viewer:
                 add_book_to_recently_viewed(book)
@@ -1081,6 +1093,8 @@ class View:
             'paged_wheel_scrolls_by_screen': sd.get('paged_wheel_scrolls_by_screen'),
             'paged_wheel_section_jumps': sd.get('paged_wheel_section_jumps'),
             'paged_pixel_scroll_threshold': sd.get('paged_pixel_scroll_threshold'),
+            'paged_turn_animation': sd.get('paged_turn_animation'),
+            'paged_turn_animation_duration': sd.get('paged_turn_animation_duration'),
             'lines_per_sec_auto': sd.get('lines_per_sec_auto'),
             'lines_per_sec_smooth': sd.get('lines_per_sec_smooth'),
             'scroll_auto_boundary_delay': sd.get('scroll_auto_boundary_delay'),
@@ -1090,7 +1104,7 @@ class View:
             'gesture_overrides': sd.get('gesture_overrides'),
         }
 
-    def show_name(self, name, initial_position=None):
+    def show_name(self, name, initial_position=None, animated=False):
         if self.currently_showing.loading:
             return
         self.processing_spine_item_display = False
@@ -1100,6 +1114,7 @@ class View:
         self.currently_showing = {
             'name': name, 'settings': self.iframe_settings(name), 'initial_position': initial_position,
             'loading': True, 'spine_index': idx, 'selection': {'empty': True}, 'on_load': [],
+            'animated': v'!!animated',
         }
         self.timers.set_chapter(name)
         self.show_loading()
@@ -1236,6 +1251,8 @@ class View:
                 if self.annotations_manager.merge_highlights(annotations_map.highlight):
                     hl = self.annotations_manager.highlights_for_currently_showing()
                     self.iframe_wrapper.send_message('replace_highlights', highlights=hl)
+            if annotations_map.bookmark:
+                self.annotations_manager.merge_bookmarks(annotations_map.bookmark)
         if reading_pos_cfi:
             self.goto_cfi(reading_pos_cfi)
 
@@ -1256,24 +1273,53 @@ class View:
             return self.selection_bar.add_notes_or_create_highlight(notes, style)
         self.show_error(_('No selection'), _('Cannot create highlight as there is no active selection'))
 
-    def show_next_spine_item(self, previous):
+    def show_next_spine_item(self, previous, animated=False):
         spine = self.book.manifest.spine
         idx = spine.indexOf(self.currently_showing.name)
         if previous:
             if idx is 0:
                 return False
             idx = min(spine.length - 1, max(idx - 1, 0))
-            self.show_name(spine[idx], initial_position={'type': 'frac', 'frac': 1, 'replace_history': True})
+            self.show_name(spine[idx], initial_position={'type': 'frac', 'frac': 1, 'replace_history': True}, animated=animated)
         else:
             if idx is spine.length - 1:
                 return False
             idx = max(0, min(spine.length - 1, idx + 1))
-            self.show_name(spine[idx], initial_position={'type': 'frac', 'frac': 0, 'replace_history': True})
+            self.show_name(spine[idx], initial_position={'type': 'frac', 'frac': 0, 'replace_history': True}, animated=animated)
         return True
 
     def on_next_spine_item(self, data):
-        if not self.show_next_spine_item(data.previous) and not data.previous:
+        if not self.show_next_spine_item(data.previous, v'!!data.animated') and not data.previous:
             self.on_end_of_book()
+
+    def iframe_rect(self):
+        r = self.iframe.getBoundingClientRect()
+        return [r.left, r.top, r.width, r.height]
+
+    def on_page_turn(self, data):
+        # Page turn animations drawn by the UI, see page_turn.pyj
+        if data.which is 'snapshot':
+            self.page_turn_old_rect = self.iframe_rect()
+            if ui_operations.page_turn:
+                ui_operations.page_turn('snapshot', {'id': data.id})
+            else:
+                self.page_turn_ready({'id': data.id})
+        elif data.which is 'animate' or data.which is 'cancel':
+            if ui_operations.page_turn:
+                params = data.params
+                if params:
+                    params.old_rect = self.page_turn_old_rect or self.iframe_rect()
+                    params.new_rect = self.iframe_rect()
+                ui_operations.page_turn(data.which, params)
+            self.page_turn_old_rect = None
+        elif data.which is 'load_timeout':
+            if self.currently_showing.loading:
+                # Hide the partially loaded spine item, as is done for loads
+                # that are not animated
+                self.iframe.style.visibility = 'hidden'
+
+    def page_turn_ready(self, data):
+        self.iframe_wrapper.send_message('page_turn_ready', id=data.id if data else None)
 
     def on_end_of_book(self):
         # Called when the user tries to go past the end of the book. Offer to
@@ -1493,7 +1539,10 @@ class View:
         # Blob objects which do not survive encryption
         self.processing_spine_item_display = True
         self.current_status_message = ''
-        self.iframe.style.visibility = 'hidden'
+        if not self.currently_showing.animated:
+            # When the page turn is animated, the iframe keeps showing the
+            # previous page until the new one is ready
+            self.iframe.style.visibility = 'hidden'
         fdata = self.book.manifest.files[self.currently_showing.name]
         smil_map = None
         if self.book.manifest.has_smil and fdata:
@@ -1561,7 +1610,7 @@ class View:
         if ui_operations.content_file_changed:
             ui_operations.content_file_changed(self.currently_showing.name)
         if self.read_aloud.is_visible:
-            self.read_aloud.play()
+            self.read_aloud.play_after_load()
         for x in self.currently_showing.on_load:
             x()
         self.currently_showing.on_load = []

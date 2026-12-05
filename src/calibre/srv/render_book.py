@@ -20,6 +20,7 @@ from calibre.customize.ui import plugin_for_input_format
 from calibre.ebooks.oeb.base import EPUB, OEB_DOCS, OEB_STYLES, OPF, SMIL, XHTML, XHTML_NS, XLINK, rewrite_links, urlunquote
 from calibre.ebooks.oeb.base import XPath as _XPath
 from calibre.ebooks.oeb.iterator.book import extract_book
+from calibre.ebooks.oeb.polish.accessibility import declared_accessibility_metadata
 from calibre.ebooks.oeb.polish.container import Container as ContainerBase
 from calibre.ebooks.oeb.polish.cover import find_cover_image, find_cover_image_in_page, find_cover_page
 from calibre.ebooks.oeb.polish.toc import from_xpaths, get_landmarks, get_toc
@@ -694,6 +695,9 @@ def process_exploded_book(
         'page_list': page_list,
         'page_list_anchor_map': pagelist_anchor_map(page_list),
     }
+    if input_fmt.lower() in {'epub', 'kepub', 'opf'}:
+        # Other formats have no accessibility metadata, their OPF is created by conversion
+        book_render_data['accessibility_metadata'] = declared_accessibility_metadata(container)
 
     names_that_need_work = tuple(n for n, mt in container.mime_map.items() if needs_work(mt))
     num_workers = calculate_number_of_workers(names_that_need_work, container, max_workers)

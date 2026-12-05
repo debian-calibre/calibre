@@ -976,7 +976,7 @@ class BasicNewsRecipe(Recipe):
             return
 
         src = src.replace('\\', '/')
-        if re.search(r'feed_\d+/article_\d+/images/img', src, flags=re.I) is None:
+        if re.search(r'feed_\d+/article_\d+/images/img', src, flags=re.IGNORECASE) is None:
             self.log.warn(f'Ignoring invalid TOC thumbnail image: {src!r}')
             return
         article.toc_thumbnail = re.sub(r'^.*?feed', 'feed', src, flags=re.IGNORECASE)
@@ -1159,7 +1159,7 @@ class BasicNewsRecipe(Recipe):
                 del o['onload']
 
         for attr in self.remove_attributes:
-            for x in soup.find_all(attrs={attr: True}):
+            for x in soup.find_all(None, attrs={attr: True}):
                 del x[attr]
         for bad_tag in list(
             soup.find_all([
@@ -1850,7 +1850,7 @@ class BasicNewsRecipe(Recipe):
 
     def error_in_article_download(self, request: WorkRequest, traceback: str) -> None:
         self.jobs_done += 1
-        if traceback and re.search(r'^AbortArticle:', traceback, flags=re.M) is not None:
+        if traceback and re.search(r'^AbortArticle:', traceback, flags=re.MULTILINE) is not None:
             self.log.warn('Aborted download of article:', request.article.title, 'from', request.article.url)
             self.report_progress(
                 float(self.jobs_done) / len(self.jobs),

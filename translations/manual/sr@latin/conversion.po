@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-21 15:20+0000\n"
+"POT-Creation-Date: 2026-12-02 11:20+0000\n"
 "PO-Revision-Date: 2014-06-17 08:34+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Serbian (Latin) (http://app.transifex.com/calibre/calibre/language/sr@latin/)\n"
@@ -500,19 +500,23 @@ msgstr ":guilabel:`Faktor odmotavanja linija`"
 #: ../../../__w/calibre/calibre/manual/conversion.rst:310
 msgid ""
 "This option controls the algorithm calibre uses to remove hard line breaks. "
-"For example, if the value of this option is 0.4, that means calibre will "
-"remove hard line breaks from the end of lines whose lengths are less than "
-"the length of 40% of all lines in the document. If your document only has a "
-"few line breaks which need correction, then this value should be reduced to "
-"somewhere between 0.1 and 0.2."
-msgstr "Ova opcija kontroliše algoritam koji calibre koristi za uklanjanje tvrdih preloma linija. Na primer, ako je vrednost ove opcije 0.4, to znači da će calibre ukloniti tvrde prelome linija sa kraja linija čije su dužine manje od dužine 40% svih linija u dokumentu. Ako vaš dokument ima samo nekoliko preloma linija koje treba ispraviti, onda bi ovu vrednost trebalo smanjiti na negde između 0.1 i 0.2."
+"calibre uses it to compute a threshold line length from the distribution of "
+"line lengths in the document. For example, if the value of this option is "
+"0.4, the threshold is the length at roughly the 40th percentile of line "
+"lengths. A hard line break is removed only if the line before it is at least"
+" as long as this threshold and does not end with sentence ending "
+"punctuation. Shorter lines are assumed to be genuine paragraph endings and "
+"are left alone. Lowering this value causes more lines to be unwrapped. If "
+"your document only has a few line breaks which need correction, then this "
+"value should be reduced to somewhere between 0.1 and 0.2."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:315
+#: ../../../__w/calibre/calibre/manual/conversion.rst:318
 msgid ""
 ":guilabel:`Detect and markup unformatted chapter headings and sub headings`"
 msgstr ":guilabel:`Otkrij i označi neformatirane naslove i podnaslove poglavlja`"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:316
+#: ../../../__w/calibre/calibre/manual/conversion.rst:319
 msgid ""
 "If your document does not have chapter headings and titles formatted "
 "differently from the rest of the text, calibre can use this option to "
@@ -521,7 +525,7 @@ msgid ""
 "detected."
 msgstr "Ako vaš dokument nema zaglavlja poglavlja i naslove formatirane drugačije od ostatka teksta, calibre može koristiti ovu opciju da pokuša da ih detektuje i okruži ih tagovima za zaglavlja. <h2> tagovi se koriste za zaglavlja poglavlja; <h3> tagovi se koriste za sve naslove koji su detektovani."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:320
+#: ../../../__w/calibre/calibre/manual/conversion.rst:323
 msgid ""
 "This function will not create a TOC, but in many cases it will cause "
 "calibre's default chapter detection settings to correctly detect chapters "
@@ -531,18 +535,18 @@ msgid ""
 "to create a TOC for the document."
 msgstr "Ova funkcija neće kreirati TOC (sadržaj), ali će u mnogim slučajevima omogućiti da podrazumevana podešavanja za detekciju poglavlja u programu calibre pravilno detektuju poglavlja i izgrade TOC. Prilagodite XPath pod Detekcija strukture ako se TOC ne kreira automatski. Ako se u dokumentu ne koriste druga zaglavlja, onda bi postavljanje \"//h:h2\" pod Detekcija strukture bio najlakši način da se kreira TOC za dokument."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:325
+#: ../../../__w/calibre/calibre/manual/conversion.rst:328
 msgid ""
 "The inserted headings are not formatted, to apply formatting use the "
 ":guilabel:`Extra CSS` option under the Look and Feel conversion settings.  "
 "For example, to center heading tags, use the following::"
 msgstr "Umetnuti naslovi nisu oblikovani. Za oblikovanje koristite opciju :guilabel:`Dodatni CSS` u podešavanjima konverzije Izgled i ponašanje. Na primer, za centriranje naslova unesite sledeće::"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:330
+#: ../../../__w/calibre/calibre/manual/conversion.rst:333
 msgid ":guilabel:`Renumber sequences of <h1> or <h2> tags`"
 msgstr ":guilabel:`Ponovo numeriši sekvence <h1> ili <h2> tagova`"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:331
+#: ../../../__w/calibre/calibre/manual/conversion.rst:334
 msgid ""
 "Some publishers format chapter headings using multiple <h1> or <h2> tags "
 "sequentially. calibre's default conversion settings will cause such titles "
@@ -550,11 +554,11 @@ msgid ""
 " prevent splitting."
 msgstr "Neki izdavači formatiraju zaglavlja poglavlja koristeći više <h1> ili <h2> tagova sekvencijalno. Podrazumevana podešavanja konverzije u programu calibre će dovesti do toga da se takvi naslovi podele na dva dela. Ova opcija će ponovo numerisati tagove zaglavlja kako bi se sprečilo deljenje."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:335
+#: ../../../__w/calibre/calibre/manual/conversion.rst:338
 msgid ":guilabel:`Delete blank lines between paragraphs`"
 msgstr ":guilabel:`Obriši prazne linije između pasusa`"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:336
+#: ../../../__w/calibre/calibre/manual/conversion.rst:339
 msgid ""
 "This option will cause calibre to analyze blank lines included within the "
 "document.  If every paragraph is interleaved with a blank line, then calibre"
@@ -567,11 +571,11 @@ msgid ""
 "blank line` option."
 msgstr "Ova opcija će naterati calibre da analizira prazne linije uključene u dokument. Ako je svaki pasus isprepletan praznom linijom, onda će calibre ukloniti sve te prazne pasuse. Sekvence od više praznih linija će se smatrati prekidima scena i zadržaće se kao jedan pasus. Ova opcija se razlikuje od opcije :guilabel:`Ukloni razmak između pasusa` pod :guilabel:`Izgled i ponašanje` po tome što zapravo menja HTML sadržaj, dok druga opcija menja stilove dokumenta. Ova opcija takođe može ukloniti pasuse koji su ubačeni koristeći calibre opciju :guilabel:`Ubaci praznu liniju`."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:346
+#: ../../../__w/calibre/calibre/manual/conversion.rst:349
 msgid ":guilabel:`Ensure scene breaks are consistently formatted`"
 msgstr ":guilabel:`Osiguraj da su prekidi scena dosledno formatirani`"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:347
+#: ../../../__w/calibre/calibre/manual/conversion.rst:350
 msgid ""
 "With this option calibre will attempt to detect common scene-break markers "
 "and ensure that they are center aligned. 'Soft' scene break markers, i.e. "
@@ -579,18 +583,18 @@ msgid ""
 "they will not be displayed in conjunction with page breaks."
 msgstr "Sa ovom opcijom calibre će pokušati da detektuje uobičajene markere za prekid scene i osigura da su centrirani. 'Meki' markeri za prekid scene, tj. prekidi scena definisani samo dodatnim praznim prostorom, stilizovani su tako da se osigura da neće biti prikazani zajedno sa prekidima stranica."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:351
+#: ../../../__w/calibre/calibre/manual/conversion.rst:354
 msgid ":guilabel:`Replace scene breaks`"
 msgstr ":guilabel:`Zameni prekide scena`"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:352
+#: ../../../__w/calibre/calibre/manual/conversion.rst:355
 msgid ""
 "If this option is configured then calibre will replace scene break markers "
 "it finds with the replacement text specified by the user.  Please note that "
 "some ornamental characters may not be supported across all reading devices."
 msgstr "Ako je ova opcija konfigurisana, calibre će zameniti markere preloma scene koje pronađe sa tekstom za zamenu koji je odredio korisnik. Imajte na umu da neki ukrasni karakteri možda neće biti podržani na svim uređajima za čitanje."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:355
+#: ../../../__w/calibre/calibre/manual/conversion.rst:358
 msgid ""
 "In general you should avoid using HTML tags, calibre will discard any tags "
 "and use pre-defined markup.  <hr /> tags, i.e. horizontal rules, and <img> "
@@ -601,31 +605,31 @@ msgid ""
 "conversion, this must be done after the fact using the 'Edit book' feature."
 msgstr "Uopšteno, trebalo bi da izbegavate korišćenje HTML oznaka, calibre će odbaciti sve oznake i koristiti unapred definisano označavanje. <hr /> oznake, tj. horizontalne linije, i <img> oznake su izuzeci. Horizontalne linije se opciono mogu navesti sa stilovima, ako odlučite da dodate sopstveni stil, obavezno uključite postavku 'width', inače će informacije o stilu biti odbačene. Oznake slika se mogu koristiti, ali calibre ne pruža mogućnost dodavanja slike tokom konverzije, to se mora uraditi naknadno koristeći funkciju 'Uredi knjigu'."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:361
+#: ../../../__w/calibre/calibre/manual/conversion.rst:364
 msgid ""
 "Example image tag (place the image within an 'Images' folder inside the EPUB"
 " after conversion):"
 msgstr "Primer oznake slike (stavite sliku u fasciklu 'Images' unutar EPUB-a nakon konverzije):"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:362
+#: ../../../__w/calibre/calibre/manual/conversion.rst:365
 msgid "<img style=\"width:10%\" src=\"../Images/scenebreak.png\" />"
 msgstr "<img style=\"width:10%\" src=\"../Images/scenebreak.png\" />"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:364
+#: ../../../__w/calibre/calibre/manual/conversion.rst:367
 msgid "Example horizontal rule with styles:"
 msgstr "Primer horizontalne linije sa stilovima:"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:365
+#: ../../../__w/calibre/calibre/manual/conversion.rst:368
 msgid ""
 "<hr style=\"width:20%;padding-top: 1px;border-top: 2px ridge black;border-"
 "bottom: 2px groove black;\"/>"
 msgstr "<hr style=\"width:20%;padding-top: 1px;border-top: 2px ridge black;border-bottom: 2px groove black;\"/>"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:367
+#: ../../../__w/calibre/calibre/manual/conversion.rst:370
 msgid ":guilabel:`Remove unnecessary hyphens`"
 msgstr ":guilabel:`Ukloni nepotrebne crtice`"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:368
+#: ../../../__w/calibre/calibre/manual/conversion.rst:371
 msgid ""
 "calibre will analyze all hyphenated content in the document when this option"
 " is enabled.  The document itself is used as a dictionary for analysis.  "
@@ -639,11 +643,11 @@ msgid ""
 "elsewhere in the document without a match."
 msgstr "calibre će analizirati sav sadržaj sa crticama u dokumentu kada je ova opcija omogućena. Sam dokument se koristi kao rečnik za analizu. Ovo omogućava calibre-u da precizno ukloni crtice za bilo koje reči u dokumentu na bilo kom jeziku, zajedno sa izmišljenim i opskurnim naučnim rečima. Glavni nedostatak je to što reči koje se pojavljuju samo jednom u dokumentu neće biti promenjene. Analiza se odvija u dva prolaza, prvi prolaz analizira krajeve redova. Redovi se odmotavaju samo ako reč postoji sa ili bez crtice u dokumentu. Drugi prolaz analizira sve reči sa crticama u celom dokumentu, crtice se uklanjaju ako reč postoji negde drugde u dokumentu bez podudaranja."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:375
+#: ../../../__w/calibre/calibre/manual/conversion.rst:378
 msgid ":guilabel:`Italicize common words and patterns`"
 msgstr ":guilabel:`Iskošavanje uobičajenih reči i obrazaca`"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:376
+#: ../../../__w/calibre/calibre/manual/conversion.rst:379
 msgid ""
 "When enabled, calibre will look for common words and patterns that denote "
 "italics and italicize them.  Examples are common text conventions such as "
@@ -651,22 +655,22 @@ msgid ""
 "like 'etc.' or 'et cetera'."
 msgstr "Kada je omogućeno, calibre će tražiti uobičajene reči i obrasce koji označavaju kurziv i iskositi ih. Primeri su uobičajene tekstualne konvencije kao što su ~reč~ ili fraze koje bi generalno trebalo da budu iskošene, npr. latinske fraze kao što su 'etc.' ili 'et cetera'."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:379
+#: ../../../__w/calibre/calibre/manual/conversion.rst:382
 msgid ":guilabel:`Replace entity indents with CSS indents`"
 msgstr ":guilabel:`Zameni uvlačenje entiteta sa CSS uvlačenjem`"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:380
+#: ../../../__w/calibre/calibre/manual/conversion.rst:383
 msgid ""
 "Some documents use a convention of defining text indents using non-breaking "
 "space entities.  When this option is enabled calibre will attempt to detect "
 "this sort of formatting and convert them to a 3% text indent using CSS."
 msgstr "Neki dokumenti koriste konvenciju definisanja uvlačenja teksta koristeći entitete neprekidnog razmaka. Kada je ova opcija omogućena, calibre će pokušati da detektuje ovu vrstu formatiranja i konvertuje ih u 3% uvlačenja teksta koristeći CSS."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:386
+#: ../../../__w/calibre/calibre/manual/conversion.rst:389
 msgid "Search & replace"
 msgstr "Pretraži i zameni"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:388
+#: ../../../__w/calibre/calibre/manual/conversion.rst:391
 msgid ""
 "These options are useful primarily for conversion of PDF documents or OCR "
 "conversions, though they can also be used to fix many document specific "
@@ -680,7 +684,7 @@ msgid ""
 "Successful matches will be highlighted in Yellow."
 msgstr "Ove opcije su korisne prvenstveno za konverziju PDF dokumenata ili OCR konverzije, iako se mogu koristiti i za rešavanje mnogih problema specifičnih za dokument. Na primer, neke konverzije mogu ostaviti zaglavlja i podnožja stranica u tekstu. Ove opcije koriste regularne izraze da pokušaju da detektuju zaglavlja, podnožja ili drugi proizvoljni tekst i uklone ih ili zamene. Zapamtite da one rade na prelaznom XHTML-u koji proizvodi cevovod za konverziju. Postoji čarobnjak koji će vam pomoći da prilagodite regularne izraze za vaš dokument. Kliknite na čarobni štapić pored polja za izraz i kliknite na dugme 'Test' nakon što sastavite svoj izraz za pretragu. Uspešna poklapanja će biti istaknuta žutom bojom."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:396
+#: ../../../__w/calibre/calibre/manual/conversion.rst:399
 msgid ""
 "The search works by using a Python regular expression. All matched text is "
 "simply removed from the document or replaced using the replacement pattern. "
@@ -689,11 +693,11 @@ msgid ""
 "regular expressions and their syntax at :ref:`regexptutorial`."
 msgstr "Pretraga funkcioniše korišćenjem Python regularnog izraza. Sav poklopljeni tekst se jednostavno uklanja iz dokumenta ili zamenjuje korišćenjem obrasca za zamenu. Obrazac za zamenu je opcioni, ako se ostavi prazan, tekst koji se poklapa sa obrascem za pretragu biće obrisan iz dokumenta. Možete saznati više o regularnim izrazima i njihovoj sintaksi na :ref:`regexptutorial`."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:404
+#: ../../../__w/calibre/calibre/manual/conversion.rst:407
 msgid "Structure detection"
 msgstr "Detekcija strukture"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:406
+#: ../../../__w/calibre/calibre/manual/conversion.rst:409
 msgid ""
 "Structure detection involves calibre trying its best to detect structural "
 "elements in the input document, when they are not properly specified. For "
@@ -704,11 +708,11 @@ msgid ""
 "effort."
 msgstr "Prepoznavanje strukture omogućava programu calibre da pronađe elemente koji u ulaznom dokumentu nisu pravilno označeni: poglavlja, prelome stranica, zaglavlja i podnožja. Postupak zavisi od knjige, a calibre nudi mnogo opcija da ga prilagodite. Njihovo upoznavanje traži malo vremena, ali se isplati."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:412
+#: ../../../__w/calibre/calibre/manual/conversion.rst:415
 msgid "Chapters and page breaks"
 msgstr "Poglavlja i prelomi stranica"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:414
+#: ../../../__w/calibre/calibre/manual/conversion.rst:417
 msgid ""
 "calibre has two sets of options for :guilabel:`chapter detection` and "
 ":guilabel:`inserting page breaks`. This can sometimes be slightly confusing,"
@@ -719,7 +723,7 @@ msgid ""
 "inserted into the auto generated Table of Contents."
 msgstr "calibre ima dva skupa opcija za :guilabel:`detekciju poglavlja` i :guilabel:`umetanje preloma stranica`. Ovo ponekad može biti malo zbunjujuće, jer će podrazumevano calibre umetnuti prelome stranica pre detektovanih poglavlja, kao i na lokacijama koje detektuje opcija preloma stranica. Razlog za to je što često postoje lokacije na kojima bi trebalo umetnuti prelome stranica, a koje nisu granice poglavlja. Takođe, detektovana poglavlja se mogu opciono umetnuti u automatski generisani Sadržaj."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:419
+#: ../../../__w/calibre/calibre/manual/conversion.rst:422
 msgid ""
 "calibre uses *XPath*, a powerful language to allow the user to specify "
 "chapter boundaries/page breaks. XPath can seem a little daunting to use at "
@@ -731,12 +735,12 @@ msgid ""
 "generation of simple XPath expressions."
 msgstr "calibre koristi *XPath*, moćan jezik koji omogućava korisniku da odredi granice poglavlja/prelome stranica. XPath u početku može izgledati malo zastrašujuće za korišćenje, srećom, postoji :ref:`XPath tutorijal <xpath-tutorial>` u Korisničkom priručniku. Zapamtite da detekcija strukture radi na prelaznom XHTML-u koji proizvodi cevovod za konverziju. Koristite opciju za otklanjanje grešaka opisanu u :ref:`conversion-introduction` da biste shvatili odgovarajuća podešavanja za vašu knjigu. Tu je i dugme za XPath čarobnjaka koji pomaže u generisanju jednostavnih XPath izraza."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:425
+#: ../../../__w/calibre/calibre/manual/conversion.rst:428
 msgid ""
 "By default, calibre uses the following expression for detecting chapters::"
 msgstr "Podrazumevano, calibre koristi sledeći izraz za detekciju poglavlja::"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:429
+#: ../../../__w/calibre/calibre/manual/conversion.rst:432
 msgid ""
 "This expression is rather complex, because it tries to handle a number of "
 "common cases simultaneously. What it means is that calibre will assume "
@@ -745,7 +749,7 @@ msgid ""
 "`class=\"chapter\"` attribute."
 msgstr "Ovaj izraz je prilično složen, jer pokušava da obradi više uobičajenih slučajeva istovremeno. To znači da će calibre pretpostaviti da poglavlja počinju ili sa `<h1>` ili `<h2>` oznakama koje imaju bilo koju od reči `(chapter, book, section or part)` u sebi ili koje imaju atribut `class=\"chapter\"`."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:433
+#: ../../../__w/calibre/calibre/manual/conversion.rst:436
 msgid ""
 "A related option is :guilabel:`Chapter mark`, which allows you to control "
 "what calibre does when it detects a chapter. By default, it will insert a "
@@ -753,35 +757,35 @@ msgid ""
 "of, or in addition to the page break. You can also have it do nothing."
 msgstr "Srodna opcija je :guilabel:`Oznaka poglavlja`, koja vam omogućava da kontrolišete šta calibre radi kada detektuje poglavlje. Podrazumevano, ubaciće prelom stranice pre poglavlja. Možete podesiti da ubaci liniju umesto, ili pored preloma stranice. Takođe možete podesiti da ne radi ništa."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:437
+#: ../../../__w/calibre/calibre/manual/conversion.rst:440
 msgid "The default setting for detecting page breaks is::"
 msgstr "Podrazumevano podešavanje za detektovanje preloma stranica je::"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:441
+#: ../../../__w/calibre/calibre/manual/conversion.rst:444
 msgid ""
 "which means that calibre will insert page breaks before every `<h1>` and "
 "`<h2>` tag by default."
 msgstr "što znači da će calibre podrazumevano ubaciti prelome stranica pre svake `<h1>` i `<h2>` oznake."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:445
+#: ../../../__w/calibre/calibre/manual/conversion.rst:448
 msgid ""
 "The default expressions may change depending on the input format you are "
 "converting."
 msgstr "Podrazumevani izrazi se mogu promeniti u zavisnosti od ulaznog formata koji konvertujete."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:448
+#: ../../../__w/calibre/calibre/manual/conversion.rst:451
 msgid "Miscellaneous"
 msgstr "Razno"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:450
+#: ../../../__w/calibre/calibre/manual/conversion.rst:453
 msgid "There are a few more options in this section."
 msgstr "Postoji još nekoliko opcija u ovom odeljku."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:452
+#: ../../../__w/calibre/calibre/manual/conversion.rst:455
 msgid ":guilabel:`Insert metadata as page at start of book`"
 msgstr ":guilabel:`Umetni metapodatke kao stranicu na početku knjige`"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:453
+#: ../../../__w/calibre/calibre/manual/conversion.rst:456
 msgid ""
 "One of the great things about calibre is that it allows you to maintain very"
 " complete metadata about all of your books, for example, a rating, tags, "
@@ -790,11 +794,11 @@ msgid ""
 "Think of it as a way to create your own customised book jacket."
 msgstr "Jedna od sjajnih stvari kod calibre-a je to što vam omogućava da održavate veoma kompletne metapodatke o svim vašim knjigama, na primer, ocenu, oznake, komentare, itd. Ova opcija će kreirati jednu stranicu sa svim ovim metapodacima i ubaciti je u konvertovanu e-knjigu, obično odmah posle korica. Zamislite to kao način da kreirate sopstveni prilagođeni omot knjige."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:458
+#: ../../../__w/calibre/calibre/manual/conversion.rst:461
 msgid ":guilabel:`Remove first image`"
 msgstr ":guilabel:`Ukloni prvu sliku`"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:459
+#: ../../../__w/calibre/calibre/manual/conversion.rst:462
 msgid ""
 "Sometimes, the source document you are converting includes the cover as part"
 " of the book, instead of as a separate cover. If you also specify a cover in"
@@ -803,11 +807,11 @@ msgid ""
 "that the converted book has only one cover, the one specified in calibre."
 msgstr "Ponekad izvorni dokument već sadrži korice kao prvu sliku. Ako korice posebno zadate i u programu calibre, konvertovana knjiga će ih imati dvaput. Ova opcija uklanja prvu sliku iz izvornog dokumenta, tako da ostanu samo korice zadate u programu calibre."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:466
+#: ../../../__w/calibre/calibre/manual/conversion.rst:469
 msgid "Table of Contents"
 msgstr "Sadržaj"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:468
+#: ../../../__w/calibre/calibre/manual/conversion.rst:471
 msgid ""
 "When the input document has a Table of Contents in its metadata, calibre "
 "will just use that. However, a number of older formats either do not support"
@@ -817,7 +821,7 @@ msgid ""
 "content in the input document."
 msgstr "Kada ulazni dokument ima Sadržaj u svojim metapodacima, calibre će ga jednostavno koristiti. Međutim, brojni stariji formati ili ne podržavaju Sadržaj zasnovan na metapodacima, ili ga pojedinačni dokumenti nemaju. U ovim slučajevima, opcije u ovom odeljku vam mogu pomoći da automatski generišete Sadržaj u konvertovanoj e-knjizi, na osnovu stvarnog sadržaja u ulaznom dokumentu."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:473
+#: ../../../__w/calibre/calibre/manual/conversion.rst:476
 msgid ""
 "Using these options can be a little challenging to get exactly right. If you"
 " prefer creating/editing the Table of Contents by hand, convert to the EPUB "
@@ -832,7 +836,7 @@ msgid ""
 "you want to edit and click the :guilabel:`ToC Editor` button."
 msgstr "Korišćenje ovih opcija može biti malo izazovno da se podesi tačno kako treba. Ako više volite da ručno kreirate/uređujete Sadržaj, konvertujte u EPUB ili AZW3 formate i označite polje za potvrdu na dnu odeljka Sadržaj u dijalogu za konverziju koje kaže :guilabel:`Ručno doradi sadržaj posle konverzije`. Ovo će pokrenuti alat ToC Editor nakon konverzije. On vam omogućava da kreirate unose u Sadržaju jednostavnim klikom na mesto u knjizi na koje želite da unos pokazuje. Takođe možete koristiti ToC Editor samostalno, bez vršenja konverzije. Idite na :guilabel:`Podešavanja->Interfejs->Trake sa alatkama` i dodajte :guilabel:`Uređivač sadržaja` na glavnu traku sa alatkama. Zatim samo izaberite knjigu koju želite da uredite i kliknite na dugme :guilabel:`Uređivač sadržaja`."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:485
+#: ../../../__w/calibre/calibre/manual/conversion.rst:488
 msgid ""
 "The first option is :guilabel:`Force use of auto-generated Table of "
 "Contents`. By checking this option you can have calibre override any Table "
@@ -840,7 +844,7 @@ msgid ""
 "generated one."
 msgstr "Prva opcija je :guilabel:`Obavezno koristi automatski napravljen sadržaj`. Označavanjem ove opcije možete naterati calibre da prepiše bilo koji Sadržaj pronađen u metapodacima ulaznog dokumenta sa automatski generisanim."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:489
+#: ../../../__w/calibre/calibre/manual/conversion.rst:492
 msgid ""
 "The default way that the creation of the auto generated Table of Contents "
 "works is that, calibre will first try to add any detected chapters to the "
@@ -850,7 +854,7 @@ msgid ""
 "the :guilabel:`Do not add detected chapters` option."
 msgstr "Podrazumevani način na koji funkcioniše kreiranje automatski generisanog Sadržaja je taj da će calibre prvo pokušati da doda sva detektovana poglavlja u generisani sadržaj. Možete naučiti kako da prilagodite detekciju poglavlja u odeljku :ref:`structure-detection` iznad. Ako ne želite da uključite detektovana poglavlja u generisani sadržaj, označite opciju :guilabel:`Ne dodaj prepoznata poglavlja`."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:494
+#: ../../../__w/calibre/calibre/manual/conversion.rst:497
 msgid ""
 "If less than the :guilabel:`Chapter threshold` number of chapters were "
 "detected, calibre will then add any hyperlinks it finds in the input "
@@ -861,7 +865,7 @@ msgid ""
 "most that number of links is added."
 msgstr "Ako je detektovano manje poglavlja od broja :guilabel:`Prag broja poglavlja`, calibre će zatim dodati sve hiperveze koje pronađe u ulaznom dokumentu u Sadržaj. Ovo često dobro funkcioniše: mnogi ulazni dokumenti uključuju hipervezani Sadržaj odmah na početku. Opcija :guilabel:`Broj veza` se može koristiti za kontrolu ovog ponašanja. Ako je postavljeno na nulu, veze se ne dodaju. Ako je postavljeno na broj veći od nule, dodaje se najviše taj broj veza."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:500
+#: ../../../__w/calibre/calibre/manual/conversion.rst:503
 msgid ""
 "calibre will automatically filter duplicates from the generated Table of "
 "Contents. However, if there are some additional undesirable entries, you can"
@@ -871,7 +875,7 @@ msgid ""
 "remove all entries titles \"Next\" or \"Previous\" use::"
 msgstr "calibre će automatski filtrirati duplikate iz generisanog Sadržaja. Međutim, ako postoje neki dodatni nepoželjni unosi, možete ih filtrirati pomoću opcije :guilabel:`Filter sadržaja`. Ovo je regularni izraz koji će se podudarati sa naslovom unosa u generisanom sadržaju. Kad god se pronađe podudaranje, ono će biti uklonjeno. Na primer, da biste uklonili sve unose sa naslovima \"Next\" ili \"Previous\" koristite::"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:507
+#: ../../../__w/calibre/calibre/manual/conversion.rst:510
 msgid ""
 "The :guilabel:`Level 1,2,3 TOC` options allow you to create a sophisticated "
 "multi-level Table of Contents. They are XPath expressions that match tags in"
@@ -883,59 +887,59 @@ msgid ""
 "illustrates how to use these options."
 msgstr "Opcije :guilabel:`Sadržaj nivoa 1, 2 i 3` vam omogućavaju da kreirate sofisticirani Sadržaj u više nivoa. To su XPath izrazi koji se podudaraju sa oznakama u prelaznom XHTML-u koji proizvodi cevovod za konverziju. Pogledajte :ref:`conversion-introduction` za to kako da dobijete pristup ovom XHTML-u. Takođe pročitajte :ref:`xpath-tutorial`, da biste naučili kako da konstruišete XPath izraze. Pored svake opcije nalazi se dugme koje pokreće čarobnjaka za pomoć pri kreiranju osnovnih XPath izraza. Sledeći jednostavan primer ilustruje kako se koriste ove opcije."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:513
+#: ../../../__w/calibre/calibre/manual/conversion.rst:516
 msgid ""
 "Suppose you have an input document that results in XHTML that looks like "
 "this:"
 msgstr "Pretpostavimo da imate ulazni dokument koji rezultira XHTML-om koji izgleda ovako:"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:535
+#: ../../../__w/calibre/calibre/manual/conversion.rst:538
 msgid "Then, we set the options as::"
 msgstr "Zatim, postavljamo opcije kao::"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:540
+#: ../../../__w/calibre/calibre/manual/conversion.rst:543
 msgid ""
 "This will result in an automatically generated two level Table of Contents "
 "that looks like::"
 msgstr "Ovo će rezultirati automatski generisanim Sadržajem u dva nivoa koji izgleda kao::"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:551
+#: ../../../__w/calibre/calibre/manual/conversion.rst:554
 msgid ""
 "Not all output formats support a multi level Table of Contents. You should "
 "first try with EPUB output. If that works, then try your format of choice."
 msgstr "Ne podržavaju svi izlazni formati Sadržaj u više nivoa. Prvo bi trebalo da pokušate sa EPUB izlazom. Ako to funkcioniše, onda pokušajte sa formatom po vašem izboru."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:555
+#: ../../../__w/calibre/calibre/manual/conversion.rst:558
 msgid "Using images as chapter titles when converting HTML input documents"
 msgstr "Korišćenje slika kao naslova poglavlja pri konverziji HTML ulaznih dokumenata"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:557
+#: ../../../__w/calibre/calibre/manual/conversion.rst:560
 msgid ""
 "Suppose you want to use an image as your chapter title, but still want "
 "calibre to be able to automatically generate a Table of Contents for you "
 "from the chapter titles. Use the following HTML markup to achieve this:"
 msgstr "Pretpostavimo da želite da koristite sliku kao naslov poglavlja, ali i dalje želite da calibre može automatski da generiše Sadržaj za vas iz naslova poglavlja. Koristite sledeći HTML kod da biste to postigli:"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:571
+#: ../../../__w/calibre/calibre/manual/conversion.rst:574
 msgid ""
 "Set the :guilabel:`Level 1 TOC` setting to ``//h:h2``. Then, for chapter "
 "two, calibre will take the title from the value of the ``title`` attribute "
 "on the ``<h2>`` tag, since the tag has no text."
 msgstr "Postavite :guilabel:`Sadržaj nivoa 1` podešavanje na ``//h:h2``. Zatim, za drugo poglavlje, calibre će uzeti naslov iz vrednosti ``title`` atributa na ``<h2>`` oznaci, pošto oznaka nema tekst."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:574
+#: ../../../__w/calibre/calibre/manual/conversion.rst:577
 msgid ""
 "Using tag attributes to supply the text for entries in the Table of Contents"
 msgstr "Korišćenje atributa oznaka za obezbeđivanje teksta za stavke u Sadržaju"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:576
+#: ../../../__w/calibre/calibre/manual/conversion.rst:579
 msgid ""
 "If you have particularly long chapter titles and want shortened versions in "
 "the Table of Contents, you can use the title attribute to achieve this, for "
 "example:"
 msgstr "Ako imate posebno dugačke naslove poglavlja i želite skraćene verzije u Sadržaju, možete koristiti atribut title da biste to postigli, na primer:"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:591
+#: ../../../__w/calibre/calibre/manual/conversion.rst:594
 msgid ""
 "Set the :guilabel:`Level 1 TOC` setting to ``//h:h2/@title``. Then calibre "
 "will take the title from the value of the ``title`` attribute on the "
@@ -944,11 +948,11 @@ msgid ""
 "to get the text from any attribute you like."
 msgstr "Postavite :guilabel:`Sadržaj nivoa 1` podešavanje na ``//h:h2/@title``. Tada će calibre uzeti naslov iz vrednosti ``title`` atributa na ``<h2>`` oznakama, umesto da koristi tekst unutar oznake. Obratite pažnju na završno ``/@title`` u XPath izrazu, možete koristiti ovaj oblik da kažete calibre-u da preuzme tekst iz bilo kog atributa koji želite."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:598
+#: ../../../__w/calibre/calibre/manual/conversion.rst:601
 msgid "How options are set/saved for conversion"
 msgstr "Kako se opcije postavljaju/čuvaju za konverziju"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:600
+#: ../../../__w/calibre/calibre/manual/conversion.rst:603
 msgid ""
 "There are two places where conversion options can be set in calibre. The "
 "first is in Preferences->Conversion. These settings are the defaults for the"
@@ -956,7 +960,7 @@ msgid ""
 "set here will be used by default."
 msgstr "Opcije konverzije u programu calibre možete podesiti na dva mesta. U meniju Podešavanja->Konverzija postavljaju se podrazumevane vrednosti koje se primenjuju pri konverziji svake nove knjige."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:605
+#: ../../../__w/calibre/calibre/manual/conversion.rst:608
 msgid ""
 "You can also change settings in the conversion dialog for each book "
 "conversion. When you convert a book, calibre remembers the settings you used"
@@ -970,28 +974,28 @@ msgid ""
 "dialog is an option to remove stored conversion settings."
 msgstr "Takođe možete promeniti podešavanja u dijalogu za konverziju za svaku konverziju knjige. Kada konvertujete knjigu, calibre pamti podešavanja koja ste koristili za tu knjigu, tako da ako je ponovo konvertujete, sačuvana podešavanja za pojedinačnu knjigu će imati prednost nad podrazumevanim postavljenim u :guilabel:`Podešavanja`. Možete vratiti pojedinačna podešavanja na podrazumevana korišćenjem dugmeta :guilabel:`Vrati podrazumevane vrednosti` u dijalogu za konverziju pojedinačne knjige. Možete ukloniti sačuvana podešavanja za grupu knjiga tako što ćete izabrati sve knjige i zatim kliknuti na dugme :guilabel:`Uredi metapodatke` da biste otvorili dijalog za masovno uređivanje metapodataka, blizu dna dijaloga je opcija za uklanjanje sačuvanih podešavanja konverzije."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:616
+#: ../../../__w/calibre/calibre/manual/conversion.rst:619
 msgid ""
 "When you bulk convert a set of books, settings are taken in the following "
 "order (last one wins):"
 msgstr "Pri grupnoj konverziji podešavanja se primenjuju sledećim redom, pri čemu poslednja imaju prednost:"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:618
+#: ../../../__w/calibre/calibre/manual/conversion.rst:621
 msgid "From the defaults set in Preferences->Conversion"
 msgstr "Iz podrazumevanih vrednosti postavljenih u Podešavanja->Konverzija"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:620
+#: ../../../__w/calibre/calibre/manual/conversion.rst:623
 msgid ""
 "From the saved conversion settings for each book being converted (if any). "
 "This can be turned off by the option in the top left corner of the Bulk "
 "conversion dialog."
 msgstr "Iz sačuvanih podešavanja konverzije za svaku knjigu koja se konvertuje (ako ih ima). Ovo se može isključiti opcijom u gornjem levom uglu dijaloga za masovnu konverziju."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:624
+#: ../../../__w/calibre/calibre/manual/conversion.rst:627
 msgid "From the settings set in the Bulk conversion dialog"
 msgstr "Iz podešavanja postavljenih u dijalogu za masovnu konverziju"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:626
+#: ../../../__w/calibre/calibre/manual/conversion.rst:629
 msgid ""
 "Note that the final settings for each book in a Bulk conversion will be "
 "saved and re-used if the book is converted again. Since the highest priority"
@@ -1003,7 +1007,7 @@ msgid ""
 "from book specific settings (if any) or the defaults."
 msgstr "Imajte na umu da će konačna podešavanja za svaku knjigu u masovnoj konverziji biti sačuvana i ponovo korišćena ako se knjiga ponovo konvertuje. Pošto se najveći prioritet u masovnoj konverziji daje podešavanjima u dijalogu za masovnu konverziju, ona će nadjačati sva specifična podešavanja knjige. Zato bi trebalo da masovno konvertujete samo knjige kojima su potrebna slična podešavanja. Izuzeci su metapodaci i podešavanja specifična za ulazni format. Pošto dijalog za masovnu konverziju nema podešavanja za ove dve kategorije, ona će biti preuzeta iz specifičnih podešavanja knjige (ako ih ima) ili podrazumevanih vrednosti."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:637
+#: ../../../__w/calibre/calibre/manual/conversion.rst:640
 msgid ""
 "You can see the actual settings used during any conversion by clicking the "
 "rotating icon in the lower right corner and then double clicking the "
@@ -1011,11 +1015,11 @@ msgid ""
 "contain the actual settings used, near the top."
 msgstr "Možete videti stvarna podešavanja korišćena tokom bilo koje konverzije klikom na rotirajuću ikonu u donjem desnom uglu, a zatim dvostrukim klikom na pojedinačni posao konverzije. Ovo će otvoriti dnevnik konverzije koji će sadržati stvarna korišćena podešavanja, blizu vrha."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:642
+#: ../../../__w/calibre/calibre/manual/conversion.rst:645
 msgid "Format specific tips"
 msgstr "Saveti specifični za format"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:644
+#: ../../../__w/calibre/calibre/manual/conversion.rst:647
 msgid ""
 "Here you will find tips specific to the conversion of particular formats. "
 "Options specific to particular format, whether input or output are available"
@@ -1023,24 +1027,24 @@ msgid ""
 "or `EPUB output`."
 msgstr "Ovde ćete naći savete specifične za konverziju određenih formata. Opcije specifične za određeni format, bilo ulazni ili izlazni, dostupne su u dijalogu za konverziju pod sopstvenim odeljkom, na primer `TXT input` ili `EPUB output`."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:649
+#: ../../../__w/calibre/calibre/manual/conversion.rst:652
 msgid "Convert Microsoft Word documents"
 msgstr "Konvertovanje Microsoft Word dokumenata"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:651
+#: ../../../__w/calibre/calibre/manual/conversion.rst:654
 msgid ""
 "calibre can automatically convert ``.docx`` files created by Microsoft Word "
 "2007 and newer. Just add the file to calibre and click convert."
 msgstr "calibre može automatski da konvertuje ``.docx`` datoteke kreirane u Microsoft Word-u 2007 i novijim. Samo dodajte datoteku u calibre i kliknite na konvertuj."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:655
+#: ../../../__w/calibre/calibre/manual/conversion.rst:658
 msgid ""
 "There is a :download_file:`demo .docx file <demos/demo.docx>` that "
 "demonstrates the capabilities of the calibre conversion engine. Just "
 "download it and convert it to EPUB or AZW3 to see what calibre can do."
 msgstr "Postoji :download_file:`demo .docx datoteka <demos/demo.docx>` koja demonstrira mogućnosti calibre mehanizma za konverziju. Samo je preuzmite i konvertujte u EPUB ili AZW3 da biste videli šta calibre može da uradi."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:659
+#: ../../../__w/calibre/calibre/manual/conversion.rst:662
 msgid ""
 "calibre will automatically generate a Table of Contents based on headings if"
 " you mark your headings with the ``Heading 1``, ``Heading 2``, etc. styles "
@@ -1049,11 +1053,11 @@ msgid ""
 "of Contents."
 msgstr "calibre će automatski generisati sadržaj na osnovu naslova ako označite svoje naslove stilovima ``Heading 1``, ``Heading 2``, itd. u Microsoft Word-u. Otvorite izlaznu e-knjigu u calibre pregledaču e-knjiga i kliknite na dugme :guilabel:`Sadržaj` da biste videli generisani sadržaj."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:665
+#: ../../../__w/calibre/calibre/manual/conversion.rst:668
 msgid "Older .doc files"
 msgstr "Stariji .doc fajlovi"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:667
+#: ../../../__w/calibre/calibre/manual/conversion.rst:670
 msgid ""
 "For older .doc files, you can save the document as HTML with Microsoft Word "
 "and then convert the resulting HTML file with calibre. When saving as HTML, "
@@ -1063,18 +1067,18 @@ msgid ""
 " newer version of Word available, you can directly save it as .docx as well."
 msgstr "Za starije .doc fajlove, možete sačuvati dokument kao HTML pomoću Microsoft Word-a i zatim konvertovati dobijeni HTML fajl pomoću calibre-a. Prilikom čuvanja kao HTML, obavezno koristite opciju \"Save as Web Page, Filtered\" jer će to proizvesti čist HTML koji će se dobro konvertovati. Imajte na umu da Word proizvodi veoma neuredan HTML, konverzija može potrajati dugo, pa budite strpljivi. Ako imate noviju verziju Word-a, možete ga direktno sačuvati i kao .docx."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:674
+#: ../../../__w/calibre/calibre/manual/conversion.rst:677
 msgid ""
 "Another alternative is to use the free LibreOffice. Open your .doc file in "
 "LibreOffice and save it as .docx, which can be directly converted in "
 "calibre."
 msgstr "Druga alternativa je korišćenje besplatnog LibreOffice-a. Otvorite svoj .doc fajl u LibreOffice-u i sačuvajte ga kao .docx, koji se može direktno konvertovati u calibre-u."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:678
+#: ../../../__w/calibre/calibre/manual/conversion.rst:681
 msgid "Convert TXT documents"
 msgstr "Konvertovanje TXT dokumenata"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:680
+#: ../../../__w/calibre/calibre/manual/conversion.rst:683
 msgid ""
 "TXT documents have no well defined way to specify formatting like bold, "
 "italics, etc, or document structure like paragraphs, headings, sections and "
@@ -1083,86 +1087,86 @@ msgid ""
 "based on those conventions."
 msgstr "TXT dokumenti nemaju dobro definisan način za određivanje formatiranja poput podebljanog, kurziva, itd., ili strukture dokumenta poput pasusa, naslova, sekcija i tako dalje, ali postoji niz konvencija koje se obično koriste. Podrazumevano calibre pokušava automatsko otkrivanje ispravnog formatiranja i označavanja na osnovu tih konvencija."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:685
+#: ../../../__w/calibre/calibre/manual/conversion.rst:688
 msgid ""
 "TXT input supports a number of options to differentiate how paragraphs are "
 "detected."
 msgstr "TXT ulaz podržava niz opcija za razlikovanje načina na koji se pasusi detektuju."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:687
+#: ../../../__w/calibre/calibre/manual/conversion.rst:690
 msgid ":guilabel:`Paragraph style: Auto`"
 msgstr ":guilabel:`Stil pasusa: Automatski`"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:688
+#: ../../../__w/calibre/calibre/manual/conversion.rst:691
 msgid ""
 "Analyzes the text file and attempts to automatically determine how "
 "paragraphs are defined.  This option will generally work fine, if you "
 "achieve undesirable results try one of the manual options."
 msgstr "Analizira tekstualni fajl i pokušava automatski da odredi kako su pasusi definisani. Ova opcija će generalno raditi dobro, ako dobijete neželjene rezultate pokušajte sa nekom od ručnih opcija."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:691
+#: ../../../__w/calibre/calibre/manual/conversion.rst:694
 msgid ":guilabel:`Paragraph style: Block`"
 msgstr ":guilabel:`Stil pasusa: Blok`"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:692
+#: ../../../__w/calibre/calibre/manual/conversion.rst:695
 msgid "Assumes one or more blank lines are a paragraph boundary::"
 msgstr "Pretpostavlja da su jedan ili više praznih redova granica pasusa::"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:699
+#: ../../../__w/calibre/calibre/manual/conversion.rst:702
 msgid ":guilabel:`Paragraph style: Single`"
 msgstr ":guilabel:`Stil pasusa: Pojedinačni`"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:700
+#: ../../../__w/calibre/calibre/manual/conversion.rst:703
 msgid "Assumes that every line is a paragraph::"
 msgstr "Pretpostavlja da je svaki red pasus::"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:706
+#: ../../../__w/calibre/calibre/manual/conversion.rst:709
 msgid ":guilabel:`Paragraph style: Print`"
 msgstr ":guilabel:`Stil pasusa: Štampani`"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:707
+#: ../../../__w/calibre/calibre/manual/conversion.rst:710
 msgid ""
 "Assumes that every paragraph starts with an indent (either a tab or 2+ "
 "spaces). Paragraphs end when the next line that starts with an indent is "
 "reached::"
 msgstr "Pretpostavlja da svaki pasus počinje uvlačenjem (bilo tabulatorom ili sa 2+ razmaka). Pasusi se završavaju kada se dođe do sledećeg reda koji počinje uvlačenjem::"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:717
+#: ../../../__w/calibre/calibre/manual/conversion.rst:720
 msgid ":guilabel:`Paragraph style: Unformatted`"
 msgstr ":guilabel:`Stil pasusa: Neformatirani`"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:718
+#: ../../../__w/calibre/calibre/manual/conversion.rst:721
 msgid ""
 "Assumes that the document has no formatting, but does use hard line breaks."
 "  Punctuation and median line length are used to attempt to re-create "
 "paragraphs."
 msgstr "Pretpostavlja da dokument nema formatiranje, ali koristi tvrde prelome redova. Interpunkcija i srednja dužina reda se koriste za pokušaj ponovnog kreiranja pasusa."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:721
+#: ../../../__w/calibre/calibre/manual/conversion.rst:724
 msgid ":guilabel:`Formatting style: Auto`"
 msgstr ":guilabel:`Stil formatiranja: Automatski`"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:722
+#: ../../../__w/calibre/calibre/manual/conversion.rst:725
 msgid ""
 "Attempts to detect the type of formatting markup being used.  If no markup "
 "is used then heuristic formatting will be applied."
 msgstr "Pokušava da detektuje tip korišćenog formatiranja. Ako se ne koristi nikakvo formatiranje, primeniće se heurističko formatiranje."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:725
+#: ../../../__w/calibre/calibre/manual/conversion.rst:728
 msgid ":guilabel:`Formatting style: Heuristic`"
 msgstr ":guilabel:`Stil formatiranja: Heuristički`"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:726
+#: ../../../__w/calibre/calibre/manual/conversion.rst:729
 msgid ""
 "Analyzes the document for common chapter headings, scene breaks, and "
 "italicized words and applies the appropriate HTML markup during conversion."
 msgstr "Analizira dokument za uobičajene naslove poglavlja, prelome scena i iskošene reči i primenjuje odgovarajuće HTML oznake tokom konverzije."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:729
+#: ../../../__w/calibre/calibre/manual/conversion.rst:732
 msgid ":guilabel:`Formatting style: Markdown`"
 msgstr ":guilabel:`Stil formatiranja: Markdown`"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:730
+#: ../../../__w/calibre/calibre/manual/conversion.rst:733
 msgid ""
 "calibre also supports running TXT input though a transformation preprocessor"
 " known as Markdown. Markdown allows for basic formatting to be added to TXT "
@@ -1174,21 +1178,31 @@ msgid ""
 "<https://daringfireball.net/projects/markdown/syntax>`_."
 msgstr "calibre takođe podržava propuštanje TXT ulaza kroz transformacioni pretprocesor poznat kao Markdown. Markdown omogućava dodavanje osnovnog formatiranja u TXT dokumente, kao što su podebljano, iskošeno, naslovi sekcija, tabele, liste, sadržaj, itd. Označavanje naslova poglavlja sa vodećim # i postavljanje XPath izraza za detekciju poglavlja na \"//h:h1\" je najlakši način da se generiše pravilan sadržaj iz TXT dokumenta. Možete saznati više o Markdown sintaksi na `daringfireball <https://daringfireball.net/projects/markdown/syntax>`_."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:736
-msgid ":guilabel:`Formatting style: None`"
-msgstr ":guilabel:`Stil formatiranja: Nijedan`"
+#: ../../../__w/calibre/calibre/manual/conversion.rst:739
+msgid ":guilabel:`Formatting style: Textile`"
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:737
+#: ../../../__w/calibre/calibre/manual/conversion.rst:740
+msgid ""
+"Process the document using the Textile markup language. You can learn more "
+"about the Textile syntax at `textile-lang <https://textile-lang.com>`_."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/conversion.rst:743
+msgid ":guilabel:`Formatting style: plain`"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/conversion.rst:744
 msgid ""
 "Applies no special formatting to the text, the document is converted to HTML"
 " with no other changes."
 msgstr "Ne primenjuje nikakvo posebno formatiranje na tekst, dokument se konvertuje u HTML bez drugih promena."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:742
+#: ../../../__w/calibre/calibre/manual/conversion.rst:749
 msgid "Convert PDF documents"
 msgstr "Konvertovanje PDF dokumenata"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:744
+#: ../../../__w/calibre/calibre/manual/conversion.rst:751
 msgid ""
 "PDF documents are one of the worst formats to convert from. They are a fixed"
 " page size and text placement format. Meaning, it is very difficult to "
@@ -1201,7 +1215,7 @@ msgid ""
 "conversion settings under :guilabel:`PDF Input`."
 msgstr "PDF je među najtežim formatima za konverziju jer ima fiksnu veličinu stranice i raspored teksta. Zato je teško utvrditi gde se jedan pasus završava, a drugi počinje. calibre pokušava da spoji prelomljene redove pomoću podesive opcije :guilabel:`Faktor odmotavanja linija`. Njena vrednost je između 0 i 1, a podrazumevana je 0.45. Smanjite vrednost da biste spojili više redova, odnosno povećajte je da biste spojili manje. Opcija se nalazi u odeljku :guilabel:`PDF ulaz` u prozoru za konverziju."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:751
+#: ../../../__w/calibre/calibre/manual/conversion.rst:758
 msgid ""
 "Also, they often have headers and footers as part of the document that will "
 "become included with the text. Use the :guilabel:`Search and replace` panel "
@@ -1211,62 +1225,91 @@ msgid ""
 ":ref:`regexptutorial`."
 msgstr "Takođe, često imaju zaglavlja i podnožja kao deo dokumenta koji će biti uključeni u tekst. Koristite panel :guilabel:`Pretraga i zamena` da uklonite zaglavlja i podnožja kako biste ublažili ovaj problem. Ako se zaglavlja i podnožja ne uklone iz teksta, to može poremetiti odmotavanje pasusa. Da biste naučili kako da koristite opcije za uklanjanje zaglavlja i podnožja, pročitajte :ref:`regexptutorial`."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:756
+#: ../../../__w/calibre/calibre/manual/conversion.rst:763
 msgid "Some limitations of PDF input are:"
 msgstr "Neka ograničenja PDF ulaza su:"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:758
+#: ../../../__w/calibre/calibre/manual/conversion.rst:765
 msgid "Complex, multi-column, and image based documents are not supported."
 msgstr "Složeni dokumenti, dokumenti sa više kolona i dokumenti zasnovani na slikama nisu podržani."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:759
+#: ../../../__w/calibre/calibre/manual/conversion.rst:766
 msgid ""
 "Extraction of vector images and tables from within the document is also not "
 "supported."
 msgstr "Ekstrakcija vektorskih slika i tabela iz dokumenta takođe nije podržana."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:760
+#: ../../../__w/calibre/calibre/manual/conversion.rst:767
 msgid ""
 "Some PDFs use special glyphs to represent ll or ff or fi, etc. Conversion of"
 " these may or may not work depending on just how they are represented "
 "internally in the PDF."
 msgstr "Neki PDF-ovi koriste specijalne glifove za predstavljanje ll ili ff ili fi, itd. Konverzija ovih može ili ne mora raditi u zavisnosti od toga kako su interno predstavljeni u PDF-u."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:761
+#: ../../../__w/calibre/calibre/manual/conversion.rst:768
 msgid "Links and Tables of Contents are not supported"
 msgstr "Linkovi i tabele sadržaja nisu podržani"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:762
+#: ../../../__w/calibre/calibre/manual/conversion.rst:769
 msgid ""
 "PDFs that use embedded non-Unicode fonts to represent non-English characters"
 " will result in garbled output for those characters"
 msgstr "PDF-ovi koji koriste ugrađene ne-Unicode fontove za predstavljanje ne-engleskih karaktera rezultiraće nečitljivim izlazom za te karaktere"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:763
+#: ../../../__w/calibre/calibre/manual/conversion.rst:770
 msgid ""
 "Some PDFs are made up of photographs of the page with OCRed text behind "
 "them. In such cases calibre uses the OCRed text, which can be very different"
 " from what you see when you view the PDF file"
 msgstr "Neki PDF-ovi se sastoje od fotografija stranice sa OCR-ovanim tekstom iza njih. U takvim slučajevima calibre koristi OCR-ovani tekst, koji može biti veoma različit od onoga što vidite kada gledate PDF fajl"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:764
+#: ../../../__w/calibre/calibre/manual/conversion.rst:771
 msgid ""
 "PDFs that are used to display complex text, like right to left languages and"
 " math typesetting will not convert correctly"
 msgstr "PDF-ovi koji se koriste za prikaz složenog teksta, kao što su jezici koji se pišu zdesna nalevo i matematički slog, neće se pravilno konvertovati"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:766
+#: ../../../__w/calibre/calibre/manual/conversion.rst:773
 msgid ""
 "To re-iterate **PDF is a really, really bad** format to use as input. If you"
 " absolutely must use PDF, then be prepared for an output ranging anywhere "
 "from decent to unusable, depending on the input PDF."
 msgstr "Da ponovimo: **PDF je veoma loš ulazni format** za konverziju. Ako morate da ga koristite, rezultat može biti bilo šta od prihvatljivog do neupotrebljivog, zavisno od izvornog PDF-a."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:770
+#: ../../../__w/calibre/calibre/manual/conversion.rst:777
+msgid "Converting PDF pages into images"
+msgstr "Pretvaranje PDF stranica u slike"
+
+#: ../../../__w/calibre/calibre/manual/conversion.rst:779
+msgid ""
+"Some PDFs, such as scanned books, have no text to extract, and for some "
+"others, such as books in right to left languages, or with complex layouts, "
+"extracting the text gives poor results. For these, you can set "
+":guilabel:`PDF engine` to ``images`` in the conversion settings under "
+":guilabel:`PDF Input`. Then calibre does not extract any text, instead it "
+"turns every page of the PDF into an image, and makes a book in which every "
+"page shows the image of a page of the PDF, exactly as it looks in the PDF, "
+"just as when converting comics. You can control the size of the images, and "
+"therefore the size of the resulting book, with the :guilabel:`Page image "
+"size` setting. The Table of Contents of the book is created from the "
+"bookmarks of the PDF, if it has any. The text in the resulting book cannot "
+"be searched, selected or resized, but you can read it on devices and in apps"
+" that support EPUB, but not PDF, or that sync your reading position only for"
+" EPUB books."
+msgstr "Neki PDF-ovi, poput skeniranih knjiga, nemaju tekstualni sloj koji bi se mogao izdvojiti, a kod drugih, poput knjiga na jezicima koji se pišu zdesna nalevo ili knjiga sa složenim rasporedom, izdvajanje teksta daje loše rezultate. Za njih možete da postavite :guilabel:`PDF mehanizam` na ``images`` u podešavanjima konverzije, u odeljku :guilabel:`PDF ulaz`. Tada calibre ne izdvaja tekst, već svaku stranicu PDF-a pretvara u sliku i pravi knjigu u kojoj svaka stranica prikazuje sliku odgovarajuće PDF stranice, sa potpuno istim izgledom, kao pri konverziji stripova. Veličinu slika, a time i veličinu dobijene knjige, možete podesiti opcijom :guilabel:`Veličina slike stranice`. Sadržaj knjige pravi se na osnovu obeleživača iz PDF-a, ako postoje. Tekst u dobijenoj knjizi ne može da se pretražuje, bira niti da mu se menja veličina, ali knjigu možete čitati na uređajima i u aplikacijama koje podržavaju EPUB, ali ne i PDF, ili koje sinhronizuju mesto do kog ste stigli sa čitanjem samo za EPUB knjige."
+
+#: ../../../__w/calibre/calibre/manual/conversion.rst:793
+msgid ""
+"If the book is in a right to left language, such as Arabic, Hebrew or "
+"Persian, set its language in the metadata, so that its pages are turned from"
+" right to left. From the command line, you can do it with::"
+msgstr "Ako je knjiga na jeziku koji se piše zdesna nalevo, kao što su arapski, hebrejski ili persijski, navedite njen jezik u metapodacima da bi se stranice okretale zdesna nalevo. Iz komandne linije to možete uraditi ovako::"
+
+#: ../../../__w/calibre/calibre/manual/conversion.rst:800
 msgid "Comic book collections"
 msgstr "Kolekcije stripova"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:772
+#: ../../../__w/calibre/calibre/manual/conversion.rst:802
 msgid ""
 "A comic book collection is a .cbc file. A .cbc file is a ZIP file that "
 "contains other CBZ/CBR files. In addition the .cbc file must contain a "
@@ -1275,21 +1318,21 @@ msgid ""
 "filename:title, as shown below::"
 msgstr "Kolekcija stripova je .cbc fajl. .cbc fajl je ZIP fajl koji sadrži druge CBZ/CBR fajlove. Pored toga, .cbc fajl mora sadržati jednostavan tekstualni fajl pod nazivom comics.txt, kodiran u UTF-8. Fajl comics.txt mora sadržati listu fajlova stripova unutar .cbc fajla, u obliku filename:title, kao što je prikazano ispod::"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:780
+#: ../../../__w/calibre/calibre/manual/conversion.rst:810
 msgid "The .cbc file will then contain::"
 msgstr ".cbc fajl će tada sadržati::"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:787
+#: ../../../__w/calibre/calibre/manual/conversion.rst:817
 msgid ""
 "calibre will automatically convert this .cbc file into an e-book with a "
 "Table of Contents pointing to each entry in comics.txt."
 msgstr "calibre će automatski konvertovati ovu .cbc datoteku u e-knjigu sa sadržajem koji pokazuje na svaki unos u comics.txt."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:791
+#: ../../../__w/calibre/calibre/manual/conversion.rst:821
 msgid "EPUB advanced formatting demo"
 msgstr "Demo naprednog formatiranja EPUB-a"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:793
+#: ../../../__w/calibre/calibre/manual/conversion.rst:823
 msgid ""
 "Various advanced formatting for EPUB files is demonstrated in this "
 ":download_file:`demo file <demos/demo.epub>`. The file was created from hand"
@@ -1297,25 +1340,25 @@ msgid ""
 " EPUB creation efforts."
 msgstr "Različita napredna formatiranja za EPUB datoteke su demonstrirana u ovoj :download_file:`demo datoteci <demos/demo.epub>`. Datoteka je kreirana od ručno kodiranog HTML-a koristeći calibre i namenjena je da se koristi kao šablon za vaše sopstvene napore u kreiranju EPUB-a."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:796
+#: ../../../__w/calibre/calibre/manual/conversion.rst:826
 msgid ""
 "The source HTML it was created from is available :download_file:`demo.zip "
 "<demos/demo.zip>`. The settings used to create the EPUB from the ZIP file "
 "are::"
 msgstr "Izvorni HTML iz kojeg je kreirana dostupan je kao :download_file:`demo.zip <demos/demo.zip>`. Podešavanja korišćena za kreiranje EPUB-a iz ZIP datoteke su::"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:801
+#: ../../../__w/calibre/calibre/manual/conversion.rst:831
 msgid ""
 "Note that because this file explores the potential of EPUB, most of the "
 "advanced formatting is not going to work on readers less capable than "
 "calibre's built-in EPUB viewer."
 msgstr "Imajte na umu da pošto ova datoteka istražuje potencijal EPUB-a, većina naprednog formatiranja neće raditi na čitačima koji su manje sposobni od ugrađenog calibre EPUB pregledača."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:805
+#: ../../../__w/calibre/calibre/manual/conversion.rst:835
 msgid "Convert ODT documents"
 msgstr "Konvertovanje ODT dokumenata"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:807
+#: ../../../__w/calibre/calibre/manual/conversion.rst:837
 msgid ""
 "calibre can directly convert ODT (OpenDocument Text) files. You should use "
 "styles to format your document and minimize the use of direct formatting. "
@@ -1324,7 +1367,7 @@ msgid ""
 "conversion."
 msgstr "calibre može direktno da konvertuje ODT (OpenDocument Text) datoteke. Trebalo bi da koristite stilove za formatiranje vašeg dokumenta i minimizujete upotrebu direktnog formatiranja. Kada ubacujete slike u vaš dokument, morate ih usidriti za pasus, slike usidrene za stranicu će sve završiti na početku konverzije."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:810
+#: ../../../__w/calibre/calibre/manual/conversion.rst:840
 msgid ""
 "To enable automatic detection of chapters, you need to mark them with the "
 "built-in styles called :guilabel:`Heading 1`, :guilabel:`Heading 2`, ..., "
@@ -1334,13 +1377,13 @@ msgid ""
 "chapters at` box. Example:"
 msgstr "Da biste omogućili automatsko prepoznavanje poglavlja, morate ih označiti ugrađenim stilovima koji se zovu :guilabel:`Heading 1`, :guilabel:`Heading 2`, ..., :guilabel:`Heading 6` (:guilabel:`Heading 1` je jednako HTML oznaci ``<h1>``, :guilabel:`Heading 2` oznaci ``<h2>``, itd). Kada konvertujete u calibre-u, možete uneti koji stil ste koristili u polje :guilabel:`Detect chapters at`. Primer:"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:816
+#: ../../../__w/calibre/calibre/manual/conversion.rst:846
 msgid ""
 "If you mark Chapters with style :guilabel:`Heading 2`, you have to set the "
 "'Detect chapters at' box to ``//h:h2``"
 msgstr "Ako označite poglavlja stilom :guilabel:`Heading 2`, morate postaviti polje 'Detect chapters at' na ``//h:h2``"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:817
+#: ../../../__w/calibre/calibre/manual/conversion.rst:847
 msgid ""
 "For a nested TOC with Sections marked with :guilabel:`Heading 2` and the "
 "Chapters marked with :guilabel:`Heading 3` you need to enter "
@@ -1348,14 +1391,14 @@ msgid ""
 " box to ``//h:h2`` and the :guilabel:`Level 2 TOC` box to ``//h:h3``."
 msgstr "Za ugnježdeni sadržaj (TOC) sa odeljcima označenim sa :guilabel:`Heading 2` i poglavljima označenim sa :guilabel:`Heading 3` morate uneti ``//h:h2|//h:h3``. Na stranici Convert - TOC postavite polje :guilabel:`Sadržaj nivoa 1` na ``//h:h2`` i polje :guilabel:`Sadržaj nivoa 2` na ``//h:h3``."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:819
+#: ../../../__w/calibre/calibre/manual/conversion.rst:849
 msgid ""
 "Well-known document properties (Title, Keywords, Description, Creator) are "
 "recognized and calibre will use the first image (not too small, and with "
 "good aspect-ratio) as the cover image."
 msgstr "Dobro poznata svojstva dokumenta (Naslov, Ključne reči, Opis, Tvorac) su prepoznata i calibre će koristiti prvu sliku (ne previše malu i sa dobrim odnosom stranica) kao sliku naslovnice."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:821
+#: ../../../__w/calibre/calibre/manual/conversion.rst:851
 msgid ""
 "There is also an advanced property conversion mode, which is activated by "
 "setting the custom property ``opf.metadata`` ('Yes or No' type) to Yes in "
@@ -1364,7 +1407,7 @@ msgid ""
 "(``opf.authors`` overrides document creator)::"
 msgstr "Postoji i napredni režim konverzije svojstava, koji se aktivira postavljanjem prilagođenog svojstva ``opf.metadata`` (tip 'Da ili Ne') na Da u vašem ODT dokumentu (Datoteka->Svojstva->Prilagođena svojstva). Ako calibre detektuje ovo svojstvo, prepoznaju se sledeća prilagođena svojstva (``opf.authors`` zamenjuje tvorca dokumenta)::"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:834
+#: ../../../__w/calibre/calibre/manual/conversion.rst:864
 msgid ""
 "In addition to this, you can specify the picture to use as the cover by "
 "naming it ``opf.cover`` (right click, Picture->Options->Name) in the ODT. If"
@@ -1374,17 +1417,17 @@ msgid ""
 "from the document. But this works only with the named picture!"
 msgstr "Pored ovoga, možete navesti sliku koja će se koristiti kao naslovnica tako što ćete je nazvati ``opf.cover`` (desni klik, Slika->Opcije->Ime) u ODT-u. Ako se ne pronađe slika sa ovim imenom, koristi se 'pametni' metod. Pošto detekcija naslovnice može rezultirati duplim naslovnicama u određenim izlaznim formatima, proces će ukloniti pasus (samo ako je jedini sadržaj naslovnica!) iz dokumenta. Ali ovo radi samo sa imenovanom slikom!"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:841
+#: ../../../__w/calibre/calibre/manual/conversion.rst:871
 msgid ""
 "To disable cover detection you can set the custom property ``opf.nocover`` "
 "('Yes or No' type) to Yes in advanced mode."
 msgstr "Da biste onemogućili detekciju naslovnice, možete postaviti prilagođeno svojstvo ``opf.nocover`` (tip 'Da ili Ne') na Da u naprednom režimu."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:844
+#: ../../../__w/calibre/calibre/manual/conversion.rst:874
 msgid "Converting to PDF"
 msgstr "Konvertovanje u PDF"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:846
+#: ../../../__w/calibre/calibre/manual/conversion.rst:876
 msgid ""
 "The first, most important, setting to decide on when converting to PDF is "
 "the page size. By default, calibre uses a page size of \"U.S. Letter\". You "
@@ -1396,11 +1439,11 @@ msgid ""
 "size suitable for viewing on the small Kindle screen."
 msgstr "Najvažnije podešavanje pri konverziji u PDF jeste veličina stranice. calibre podrazumevano koristi „U.S. Letter“, ali u odeljku :guilabel:`PDF izlaz` možete izabrati drugu standardnu ili prilagođenu veličinu. Ako PDF pripremate za određeni uređaj, možete koristiti veličinu stranice iz :guilabel:`izlaznog profila`. Na primer, ako je izabran Kindle profil, stranica će biti prilagođena njegovom malom ekranu."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:856
+#: ../../../__w/calibre/calibre/manual/conversion.rst:886
 msgid "Headers and Footers"
 msgstr "Zaglavlja i podnožja"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:857
+#: ../../../__w/calibre/calibre/manual/conversion.rst:887
 msgid ""
 "You can insert arbitrary headers and footers on each page of the PDF by "
 "specifying header and footer templates. Templates are just snippets of HTML "
@@ -1409,7 +1452,7 @@ msgid ""
 " following footer template::"
 msgstr "Možete umetnuti proizvoljna zaglavlja i podnožja na svaku stranicu PDF-a navođenjem šablona zaglavlja i podnožja. Šabloni su samo isečci HTML koda koji se renderuju na lokacijama zaglavlja i podnožja. Na primer, da biste prikazali brojeve stranica centrirane na dnu svake stranice, u zelenoj boji, koristite sledeći šablon podnožja::"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:865
+#: ../../../__w/calibre/calibre/manual/conversion.rst:895
 msgid ""
 "calibre will automatically replace :code:`_PAGENUM_` with the current page "
 "number. You can even put different content on even and odd pages, for "
@@ -1417,7 +1460,7 @@ msgid ""
 "the author on even pages::"
 msgstr "calibre će automatski zameniti :code:`_PAGENUM_` sa trenutnim brojem stranice. Možete čak staviti različit sadržaj na parne i neparne stranice, na primer sledeći šablon zaglavlja će prikazati naslov na neparnim stranicama i autora na parnim stranicama::"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:874
+#: ../../../__w/calibre/calibre/manual/conversion.rst:904
 msgid ""
 "calibre will automatically replace :code:`_TITLE_` and :code:`_AUTHOR_` with"
 " the title and author of the document being converted. Setting "
@@ -1425,23 +1468,23 @@ msgid ""
 "aligned."
 msgstr "calibre će automatski zameniti :code:`_TITLE_` i :code:`_AUTHOR_` sa naslovom i autorom dokumenta koji se konvertuje. Postavljanje :code:`justify-content` na :code:`flex-end` će prouzrokovati da tekst bude poravnat desno."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:879
+#: ../../../__w/calibre/calibre/manual/conversion.rst:909
 msgid ""
 "You can also display text at the left and right edges and change the font "
 "size, as demonstrated with this header template::"
 msgstr "Takođe možete prikazati tekst na levoj i desnoj ivici i promeniti veličinu fonta, kao što je demonstrirano ovim šablonom zaglavlja::"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:887
+#: ../../../__w/calibre/calibre/manual/conversion.rst:917
 msgid ""
 "This will display the title at the left and the author at the right, in a "
 "font size smaller than the main text."
 msgstr "Ovo će prikazati naslov na levoj strani i autora na desnoj, u veličini fonta manjoj od glavnog teksta."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:890
+#: ../../../__w/calibre/calibre/manual/conversion.rst:920
 msgid "You can also use the current section in templates, as shown below::"
 msgstr "Takođe možete koristiti trenutni odeljak u šablonima, kao što je prikazano ispod::"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:894
+#: ../../../__w/calibre/calibre/manual/conversion.rst:924
 msgid ""
 ":code:`_SECTION_` is replaced by whatever the name of the current section "
 "is. These names are taken from the metadata Table of Contents in the "
@@ -1452,57 +1495,57 @@ msgid ""
 "current top-level section."
 msgstr ":code:`_SECTION_` se zamenjuje imenom trenutnog odeljka. Ova imena se uzimaju iz metapodataka Sadržaja u dokumentu (PDF Outline). Ako dokument nema sadržaj, biće zamenjen praznim tekstom. Ako jedna PDF stranica ima više odeljaka, koristiće se prvi odeljak na stranici. Slično, postoji promenljiva pod nazivom :code:`_TOP_LEVEL_SECTION_` koja se može koristiti za dobijanje imena trenutnog odeljka najvišeg nivoa."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:901
+#: ../../../__w/calibre/calibre/manual/conversion.rst:931
 msgid ""
 "You can even use JavaScript inside the header and footer templates, for "
 "example, the following template will cause page numbers to start at 4 "
 "instead of 1::"
 msgstr "Možete čak koristiti JavaScript unutar šablona zaglavlja i podnožja, na primer, sledeći šablon će učiniti da brojevi stranica počinju od 4 umesto od 1::"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:911
+#: ../../../__w/calibre/calibre/manual/conversion.rst:941
 msgid ""
 "In addition there are some more variables you can use in the headers and "
 "footers, documented below:"
 msgstr "Pored toga, postoji još nekoliko promenljivih koje možete koristiti u zaglavljima i podnožjima, dokumentovanih ispod:"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:914
+#: ../../../__w/calibre/calibre/manual/conversion.rst:944
 msgid ""
 "``_TOTAL_PAGES_`` - total number of pages in the PDF file, useful for "
 "implementing a progress counter, for example."
 msgstr "``_TOTAL_PAGES_`` - ukupan broj stranica u PDF datoteci, korisno za implementaciju brojača napretka, na primer."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:916
+#: ../../../__w/calibre/calibre/manual/conversion.rst:946
 msgid ""
 "``_TOP_LEVEL_SECTION_PAGES_`` - total number of pages in the current top "
 "level section"
 msgstr "``_TOP_LEVEL_SECTION_PAGES_`` - ukupan broj stranica u trenutnom odeljku najvišeg nivoa"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:918
+#: ../../../__w/calibre/calibre/manual/conversion.rst:948
 msgid ""
 "``_TOP_LEVEL_SECTION_PAGENUM_`` - the page number of the current page within"
 " the current top level section"
 msgstr "``_TOP_LEVEL_SECTION_PAGENUM_`` - broj trenutne stranice unutar trenutnog odeljka najvišeg nivoa"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:920
+#: ../../../__w/calibre/calibre/manual/conversion.rst:950
 msgid "``_WIDTH_PIXELS_`` - the width of the header/footer area in pixels"
 msgstr "``_WIDTH_PIXELS_`` - širina oblasti zaglavlja/podnožja u pikselima"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:921
+#: ../../../__w/calibre/calibre/manual/conversion.rst:951
 msgid "``_HEIGHT_PIXELS_`` - the height of the header/footer area in pixels"
 msgstr "``_HEIGHT_PIXELS_`` - visina zaglavlja/podnožja u pikselima"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:923
+#: ../../../__w/calibre/calibre/manual/conversion.rst:953
 msgid ""
 "When adding headers and footers make sure you set the page top and bottom "
 "margins to large enough values, under the :guilabel:`PDF Output` section of "
 "the conversion dialog."
 msgstr "Kada dodajete zaglavlja i podnožja, u odeljku :guilabel:`PDF izlaz` postavite dovoljno velike gornju i donju marginu stranice."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:928
+#: ../../../__w/calibre/calibre/manual/conversion.rst:958
 msgid "Printable Table of Contents"
 msgstr "Sadržaj za štampanje"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:930
+#: ../../../__w/calibre/calibre/manual/conversion.rst:960
 msgid ""
 "You can also insert a printable Table of Contents at the end of the PDF that"
 " lists the page numbers for every section. This is very useful if you intend"
@@ -1511,7 +1554,7 @@ msgid ""
 " default."
 msgstr "Takođe možete ubaciti sadržaj za štampanje na kraju PDF-a koji navodi brojeve stranica za svaki odeljak. Ovo je veoma korisno ako nameravate da odštampate PDF na papir. Ako želite da koristite PDF na elektronskom uređaju, onda PDF Outline pruža ovu funkcionalnost i generiše se podrazumevano."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:935
+#: ../../../__w/calibre/calibre/manual/conversion.rst:965
 msgid ""
 "You can customize the look of the generated Table of contents by using the "
 "Extra CSS conversion setting under the Look & feel part of the conversion "
@@ -1519,11 +1562,11 @@ msgid ""
 "whatever changes you like."
 msgstr "Izgled napravljenog sadržaja možete prilagoditi opcijom Dodatni CSS u odeljku Izgled i ponašanje prozora za konverziju. Podrazumevani CSS prikazan je ispod; kopirajte ga i izmenite po želji."
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:955
+#: ../../../__w/calibre/calibre/manual/conversion.rst:985
 msgid "Custom page margins for individual HTML files"
 msgstr "Prilagođene margine stranice za pojedinačne HTML datoteke"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:957
+#: ../../../__w/calibre/calibre/manual/conversion.rst:987
 msgid ""
 "If you are converting an EPUB or AZW3 file with multiple individual HTML "
 "files inside it and you want to change the page margins for a particular "
@@ -1531,7 +1574,7 @@ msgid ""
 "calibre E-book editor:"
 msgstr "Ako konvertujete EPUB ili AZW3 datoteku sa više pojedinačnih HTML datoteka unutar nje i želite da promenite margine stranice za određenu HTML datoteku, možete dodati sledeći blok stila u HTML datoteku koristeći calibre E-book editor:"
 
-#: ../../../__w/calibre/calibre/manual/conversion.rst:974
+#: ../../../__w/calibre/calibre/manual/conversion.rst:1004
 msgid ""
 "Then, in the PDF output section of the conversion dialog, turn on the option"
 " to :guilabel:`Use page margins from the document being converted`. Now all "

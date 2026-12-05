@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-POLISH" "1" "новембар 21, 2026" "9.19.0" "calibre"
+.TH "EBOOK-POLISH" "1" "децембар 04, 2026" "9.20.0" "calibre"
 .SH NAME
 ebook-polish \- ebook-polish
 .INDENT 0.0
@@ -58,6 +58,11 @@ Kada god prosleđujete argumente programu \fBebook\-polish\fP koji sadrže razma
 .TP
 .B \-\-add\-soft\-hyphens, \-H
 Dodaj meke crtice svim rečima u knjizi. Ovo omogućava bolje prikazivanje knjige kada je tekst poravnat, u čitačima koji ne podržavaju prelom reči.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-cleanup
+Čišćenje unutrašnje strukture knjige. Izvršavaju se sledeće radnje: Ispravljanje grešaka u HTML oznakama svih HTML datoteka u knjizi, poput nezatvorenih oznaka. Ovo odgovara alatki Popravi HTML \- sve datoteke u calibre uređivaču e\-knjiga. Uklanjanje svih slika na koje se ne poziva nijedna HTML datoteka u knjizi niti nijedan opis stilova koji te datoteke koriste. Slika korica se uvek zadržava. Provera grešaka u knjizi i automatsko ispravljanje svih grešaka koje se mogu automatski ispraviti. Ovo odgovara pokretanju alatke Proveri knjigu u calibre uređivaču e\-knjiga, a zatim korišćenju opcije Pokušaj automatskog ispravljanja svih ispravljivih grešaka. Pravila koja ste izabrali da preskočite u alatki Proveri knjigu u uređivaču preskaču se i ovde. Greške koje se ne mogu automatski ispraviti navode se u izveštaju. Ulepšavanje (pregledno formatiranje) svih HTML, CSS i XML datoteka u knjizi radi lakšeg čitanja i uređivanja. Ovo odgovara alatki Ulepšaj sve datoteke u calibre uređivaču e\-knjiga. Imajte na umu da se ovom radnjom, za razliku od ostalih, ponovo formatira kod knjige i mogu se preimenovati datoteke, pa se unutrašnja struktura knjige menja u znatno većoj meri.
 .UNINDENT
 .INDENT 0.0
 .TP

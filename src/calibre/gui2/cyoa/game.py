@@ -1106,8 +1106,10 @@ class GameWidget(QWidget):
         should_retry = [False]
         should_wait = [False]
         retry_btn = d.bb.addButton(_('&Retry'), QDialogButtonBox.ButtonRole.ActionRole)
+        assert retry_btn is not None
         retry_btn.setIcon(QIcon.ic('view-refresh.png'))
         wait_btn = d.bb.addButton(_('&Wait longer'), QDialogButtonBox.ButtonRole.ActionRole)
+        assert wait_btn is not None
         wait_btn.setIcon(QIcon.ic('jobs.png'))
 
         timeout_widget = QWidget(d)
@@ -1183,7 +1185,7 @@ class GameWidget(QWidget):
         self.turn_request = (player_input, interesting_event)
         self.streamed_narrative = ''
         self._thinking_start = monotonic()
-        self.input_stack.msg = _('Thinking…')
+        self.input_stack.msg = _('Thinking') + '…'
         self.input_stack.start()
         self._thinking_ticker.start()
         timeout = data.turn_timeout_minutes()
@@ -1257,6 +1259,7 @@ class GameWidget(QWidget):
             )
             should_retry = [False]
             retry_btn = d.bb.addButton(_('&Retry'), QDialogButtonBox.ButtonRole.ActionRole)
+            assert retry_btn is not None
             retry_btn.setIcon(QIcon.ic('view-refresh.png'))
 
             def on_retry() -> None:

@@ -5,7 +5,7 @@ import os
 import sys
 from typing import TYPE_CHECKING
 
-from qt.core import QApplication, QByteArray, QMarginsF, QPageLayout, QPageSize, Qt, QTimer, QUrl
+from qt.core import QApplication, QByteArray, QMarginsF, QPageLayout, QPageRanges, QPageSize, Qt, QTimer, QUrl
 from qt.webengine import (
     QWebEnginePage,
     QWebEngineProfile,
@@ -165,7 +165,10 @@ class Render(QWebEnginePage):
             except Exception:
                 pass
         page_layout = QPageLayout(page_size, QPageLayout.Orientation.Portrait, margins)
-        self.printToPdf('rendered.pdf', page_layout)
+        # Only the first page is used, so dont waste time printing the rest
+        first_page_only = QPageRanges()
+        first_page_only.addPage(1)
+        self.printToPdf('rendered.pdf', page_layout, first_page_only)
         self.printing_started = True
         self.start_time = monotonic()
 
@@ -198,9 +201,11 @@ def main(path_to_html: str, tdir: str, image_format: str = 'jpeg', root: str = '
     renderer.break_cycles()
     del renderer
     if ret == 0:
-        page_images('rendered.pdf', image_format=image_format)
+        # Use singlefile as otherwise the name of the image depends on the
+        # number of pages in the PDF
+        page_images('rendered.pdf', image_format=image_format, singlefile=True)
         ext = {'jpeg': 'jpg'}.get(image_format, image_format)
-        atomic_rename('page-images-1.' + ext, 'rendered.' + image_format)
+        atomic_rename('page-images.' + ext, 'rendered.' + image_format)
     return ret == 0
 
 

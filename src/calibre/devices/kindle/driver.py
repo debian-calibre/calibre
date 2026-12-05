@@ -357,7 +357,7 @@ class KINDLE(USBMS):
             else:
                 mi.comments = prettify(user_notes_soup)
             # Update library comments
-            db.set_comment(db_id, mi.comments)  # ty: ignore[missing-attribute] legacy setter added dynamically in calibre.db.legacy
+            db.set_comment(db_id, mi.comments)
 
             # Add bookmark file to db_id
             db.add_format_with_hooks(db_id, bm.value.bookmark_extension, bm.value.path, index_is_id=True)
@@ -525,7 +525,7 @@ class KINDLE2(KINDLE):
                 path = '/mnt/us/' + book.lpath
                 h = hashlib.sha1(as_bytes(path)).hexdigest()
                 if h in path_map:
-                    book.device_collections = list(sorted(path_map[h]))
+                    book.device_collections = sorted(path_map[h])
 
     def post_open_callback(self) -> None:
         try:

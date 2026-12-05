@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-CONVERT" "1" "novembre 21, 2026" "9.19.0" "calibre"
+.TH "EBOOK-CONVERT" "1" "dicembre 04, 2026" "9.20.0" "calibre"
 .SH NAME
 ebook-convert \- ebook-convert
 .INDENT 0.0
@@ -192,7 +192,7 @@ Converti i caratteri Unicode in una rappresentazione ASCII. Usa con attenzione p
 .INDENT 0.0
 .TP
 .B \-\-base\-font\-size
-La dimensione base dei caratteri in pt. Tutte le dimensioni dei caratteri nel libro prodotto saranno scalate in base a questa dimensione. Scegliendo una dimensione maggiore si possono ottenere caratteri più grandi nell\fB\(aq\fPoutput e viceversa. In modo predefinito, quando il valore è zero, la dimensione base dei caratteri è scelta in base al profilo di output scelto.
+The base font size in pts. All font sizes in the produced book will be rescaled based on this size. By choosing a larger size you can make the fonts in the output bigger and vice versa. By default, when the value is zero, the base font size is chosen based on the output profile you chose, except for PDF output, where the default font size from the PDF output options is used.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -302,7 +302,7 @@ Converti virgolette, trattini e puntini di sospensione semplici nei loro equival
 .INDENT 0.0
 .TP
 .B \-\-subset\-embedded\-fonts
-Crea un sottoinsieme di tutti i caratteri integrati. Ogni carattere integrato è ridotto per contenere solo i glifi utilizzati in questo documento. Ciò riduce la dimensione dei file dei caratteri. Utile se stai incorporando un carattere particolarmente grande con molti glifi non utilizzati.
+Riduci tutti i caratteri integrati. Ogni carattere integrato è ridotto per contenere solo i glifi utilizzati in questo documento. Ciò riduce la dimensione dei file dei caratteri. Utile se stai incorporando un carattere particolarmente grande con molti glifi non utilizzati.
 .UNINDENT
 .INDENT 0.0
 .TP
