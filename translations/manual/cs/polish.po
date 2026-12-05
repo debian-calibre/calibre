@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 03:11+0000\n"
+"POT-Creation-Date: 2026-12-02 11:20+0000\n"
 "PO-Revision-Date: 2014-07-05 16:50+0000\n"
 "Last-Translator: Michal Várady <miko.vaji@gmail.com>, 2026\n"
 "Language-Team: Czech (http://app.transifex.com/calibre/calibre/language/cs/)\n"
@@ -372,14 +372,30 @@ msgid ""
 msgstr "Pomocná metoda pro vyhodnocení výrazu XPath nad souborem OPF; má předdefinované předpony jmenných prostorů opf: a dc:."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
-#: of calibre.ebooks.oeb.polish.container.Container.parsed:1
+#: of calibre.ebooks.oeb.polish.container.Container.parsed_object:1
 msgid ""
 "Return a parsed representation of the file specified by name. For HTML and "
-"XML files an lxml tree is returned. For CSS files a css_parser stylesheet is"
-" returned. Note that parsed objects are cached for performance. If you make "
+"XML files an lxml tree is returned. For CSS files a kgcss stylesheet is "
+"returned. Note that parsed objects are cached for performance. If you make "
 "any changes to the parsed object, you must call :meth:`dirty` so that the "
 "container knows to update the cache. See also :meth:`replace`."
-msgstr "Vrátí parsovanou reprezentaci souboru zadaného pomocí name. U souborů HTML a XML se vrátí strom lxml. U souborů CSS se vrátí šablona stylů css_parser. Pamatujte, že parsované objekty se kvůli výkonu ukládají do cache. Pokud v parsovaném objektu provedete jakékoli změny, musíte zavolat :meth:`dirty`, aby kontejner věděl, že má aktualizovat cache. Viz také :meth:`replace`."
+msgstr "Vrátí parsovanou reprezentaci souboru zadaného pomocí name. U souborů HTML a XML vrátí strom lxml, u souborů CSS šablonu stylů kgcss. Parsované objekty se kvůli výkonu ukládají do mezipaměti. Pokud v parsovaném objektu provedete jakékoli změny, musíte zavolat :meth:`dirty`, aby kontejner věděl, že má aktualizovat mezipaměť. Viz také :meth:`replace`."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.Container.parsed_svg:1
+msgid ""
+"Return the parsed lxml tree for the SVG image specified by name or None, "
+"after logging a warning, if it cannot be parsed. Useful for processing links"
+" in SVG images, where a broken image should not prevent processing of the "
+"rest of the book."
+msgstr "Vrátí parsovaný strom lxml pro obrázek SVG určený názvem name, nebo None po zapsání varování, pokud jej nelze parsovat. Užitečné pro zpracování odkazů v obrázcích SVG, kdy by poškozený obrázek neměl bránit zpracování zbytku knihy."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.Container.path_to_ebook:1
+msgid ""
+"The path to the book file, implemented by the sub-classes that represent "
+"books"
+msgstr "Cesta k souboru knihy; tuto vlastnost implementují podtřídy reprezentující knihy"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.raw_data:1
@@ -444,9 +460,9 @@ msgstr "Přejmenuje soubor z current_name na new_name. Pokud se změní složka,
 #: of calibre.ebooks.oeb.polish.container.Container.replace:1
 msgid ""
 "Replace the parsed object corresponding to name with obj, which must be a "
-"similar object, i.e. an lxml tree for HTML/XML or a css_parser stylesheet "
-"for a CSS file."
-msgstr "Nahradí parsovaný objekt odpovídající name objektem obj, který musí být podobného typu, tj. strom lxml pro HTML/XML nebo šablona stylů css_parser pro soubor CSS."
+"similar object, i.e. an lxml tree for HTML/XML or a kgcss stylesheet, or a "
+"css_parser-style view of one, for a CSS file."
+msgstr "Nahradí parsovaný objekt odpovídající name objektem obj, který musí být podobného typu, tj. u HTML a XML stromem lxml, u souboru CSS šablonou stylů kgcss nebo pohledem na ni ve stylu css_parser."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.replace_links:1
@@ -466,6 +482,13 @@ msgid ""
 "replace_func as a URL of the form #id with file_type set to 'idref' and is "
 "replaced only if replace_func returns a URL of the same form."
 msgstr "V souborech HTML se nahrazují také atributy, které pomocí identifikátoru odkazují na prvky ve stejném souboru, například aria-labelledby. Každý identifikátor se předá replace_func jako URL ve tvaru #id, přičemž file_type je nastaven na 'idref', a nahradí se pouze tehdy, pokud replace_func vrátí URL stejného tvaru."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.Container.replace_links:12
+msgid ""
+"Links in SVG images, such as the href of <image> elements, are replaced with"
+" file_type set to 'svg'."
+msgstr "Odkazy v obrázcích SVG, například atribut href prvků <image>, se nahrazují s parametrem file_type nastaveným na 'svg'."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.serialize_item:1
@@ -506,6 +529,75 @@ msgid ""
 msgstr "Iterátor vracející name a is_linear pro každou položku ve spine knihy. Viz také: :attr:`spine_iter` a :attr:`spine_items`."
 
 #: ../../../__w/calibre/calibre/manual/polish.rst:36
+msgid "Parsed files and stylesheets"
+msgstr "Parsované soubory a šablony stylů"
+
+#: ../../../__w/calibre/calibre/manual/polish.rst:38
+msgid ""
+":meth:`~ContainerBase.parsed` gives the parsed form of a file: an lxml tree "
+"for HTML and XML files and a stylesheet object for CSS files. Stylesheets "
+"are parsed with `kgcss <https://kgcss.readthedocs.io>`_."
+msgstr ":meth:`~ContainerBase.parsed` poskytuje parsovanou podobu souboru: strom lxml u souborů HTML a XML a objekt šablony stylů u souborů CSS. Šablony stylů se parsují pomocí knihovny `kgcss <https://kgcss.readthedocs.io>`_."
+
+#: ../../../__w/calibre/calibre/manual/polish.rst:42
+msgid ""
+"For compatibility with plugins written for older versions of calibre, which "
+"used the css_parser library, :meth:`~ContainerBase.parsed` and "
+":meth:`~ContainerBase.parse_css` give css_parser-style objects, with "
+"``cssRules``, ``getPropertyValue()``, ``setProperty()`` and so on. These are"
+" live views of kgcss objects: changing them changes the stylesheet of the "
+"book. See :mod:`kgcss.compat` for what they support."
+msgstr "Kvůli kompatibilitě s moduly napsanými pro starší verze calibre, které používaly knihovnu css_parser, poskytují metody :meth:`~ContainerBase.parsed` a :meth:`~ContainerBase.parse_css` objekty ve stylu css_parser s členy jako ``cssRules``, ``getPropertyValue()`` nebo ``setProperty()``. Jde o živé pohledy na objekty kgcss: změny těchto pohledů mění šablonu stylů knihy. Podporované funkce popisuje :mod:`kgcss.compat`."
+
+#: ../../../__w/calibre/calibre/manual/polish.rst:49
+msgid ""
+"New code should use the kgcss objects directly, from "
+":meth:`~ContainerBase.parsed_stylesheet`, "
+":meth:`~ContainerBase.parse_stylesheet` and "
+":meth:`~ContainerBase.parse_style`. To get the kgcss object of a view, use "
+"``kgcss.compat.unwrap(view)``. In both cases, call :meth:`~Container.dirty` "
+"after changing a stylesheet of the book."
+msgstr "V novém kódu používejte přímo objekty kgcss, které poskytují metody :meth:`~ContainerBase.parsed_stylesheet`, :meth:`~ContainerBase.parse_stylesheet` a :meth:`~ContainerBase.parse_style`. Chcete-li z pohledu získat objekt kgcss, použijte ``kgcss.compat.unwrap(view)``. V obou případech po změně šablony stylů knihy zavolejte :meth:`~Container.dirty`."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parsed:1
+msgid ""
+"Return a parsed representation of the file specified by name. For HTML and "
+"XML files an lxml tree is returned. For CSS files a css_parser-style "
+"stylesheet is returned, a view of the kgcss stylesheet that "
+":meth:`parsed_stylesheet` returns (see :mod:`kgcss.compat`). Note that "
+"parsed objects are cached for performance. If you make any changes to the "
+"parsed object, you must call :meth:`dirty` so that the container knows to "
+"update the cache. See also :meth:`replace`."
+msgstr "Vrátí parsovanou reprezentaci souboru zadaného pomocí name. U souborů HTML a XML vrátí strom lxml, u souborů CSS šablonu stylů ve stylu css_parser, tedy pohled na šablonu stylů kgcss, kterou vrací :meth:`parsed_stylesheet` (viz :mod:`kgcss.compat`). Parsované objekty se kvůli výkonu ukládají do mezipaměti. Pokud v parsovaném objektu provedete jakékoli změny, musíte zavolat :meth:`dirty`, aby kontejner věděl, že má aktualizovat mezipaměť. Viz také :meth:`replace`."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parsed_stylesheet:1
+msgid ""
+"Return the kgcss stylesheet for the CSS file specified by name. See "
+":meth:`parsed`."
+msgstr "Vrátí šablonu stylů kgcss pro soubor CSS zadaný pomocí name. Viz :meth:`parsed`."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parse_stylesheet:1
+msgid "Parse CSS into a kgcss stylesheet. @import rules are not loaded."
+msgstr "Parsuje CSS do šablony stylů kgcss. Pravidla @import se nenačítají."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parse_style:1
+msgid ""
+"Parse the contents of a style attribute into a kgcss declaration block."
+msgstr "Parsuje obsah atributu style do bloku deklarací kgcss."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parse_css:1
+msgid ""
+"Parse CSS, returning css_parser-style objects, which are views of kgcss "
+"objects (see :mod:`kgcss.compat`), for plugins written for css_parser. "
+"calibre's own code uses :meth:`parse_stylesheet` and :meth:`parse_style`."
+msgstr "Parsuje CSS a vrátí objekty ve stylu css_parser určené pro moduly napsané pro css_parser. Tyto objekty jsou pohledy na objekty kgcss (viz :mod:`kgcss.compat`). Samotné calibre používá metody :meth:`parse_stylesheet` a :meth:`parse_style`."
+
+#: ../../../__w/calibre/calibre/manual/polish.rst:66
 msgid "Managing component files in a container"
 msgstr "Správa souborů komponent v kontejneru"
 
@@ -558,7 +650,7 @@ msgid ""
 "recommended folder is assumed to be the folder containing the OPF file."
 msgstr "Vrátí složky doporučené pro dané názvy souborů. Doporučení vychází z toho, kde se v kontejneru nachází většina souborů stejného typu. Pokud nejsou přítomny žádné soubory určitého typu, za doporučenou složku se považuje složka obsahující soubor OPF."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:47
+#: ../../../__w/calibre/calibre/manual/polish.rst:77
 msgid "Pretty printing and auto fixing parse errors"
 msgstr "Pěkný tisk a automatická analýza opravy chyb"
 
@@ -598,7 +690,7 @@ msgstr "Naformátuje pro přehlednost XML reprezentované jako řetězec v raw. 
 msgid "Pretty print all HTML/CSS/XML files in the container"
 msgstr "Naformátuje pro přehlednost všechny soubory HTML/CSS/XML v kontejneru"
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:65
+#: ../../../__w/calibre/calibre/manual/polish.rst:95
 msgid "Managing book jackets"
 msgstr "Správa přebalů knih"
 
@@ -616,7 +708,7 @@ msgid ""
 "jacket. Returns True if an existing jacket was replaced."
 msgstr "Vytvoří nový přebal z metadat knihy nebo nahradí existující přebal. Vrátí True, pokud byl existující přebal nahrazen."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:74
+#: ../../../__w/calibre/calibre/manual/polish.rst:104
 msgid "Splitting and merging of files"
 msgstr "Rozdělování a slučování souborů"
 
@@ -686,7 +778,7 @@ msgid ""
 "remain after merging."
 msgstr "Který ze slučovaných souborů je *master* soubor, tedy soubor, který po sloučení zůstane."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:85
+#: ../../../__w/calibre/calibre/manual/polish.rst:115
 msgid "Managing covers"
 msgstr "Správa obálek"
 
@@ -735,7 +827,7 @@ msgstr "Označí zadaný soubor HTML jako titulní stránku EPUB."
 msgid "If True the HTML file is moved to the start of the spine"
 msgstr "Pokud je True, soubor HTML se přesune na začátek spine"
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:96
+#: ../../../__w/calibre/calibre/manual/polish.rst:126
 msgid "Working with CSS"
 msgstr "Práce s CSS"
 
@@ -803,7 +895,7 @@ msgid ""
 "files in the book."
 msgstr "Soubory, ze kterých se mají vlastnosti odstranit. Výchozí jsou všechny soubory HTML a CSS v knize."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:108
+#: ../../../__w/calibre/calibre/manual/polish.rst:138
 msgid "Working with the Table of Contents"
 msgstr "Práce s obsahem"
 
@@ -838,7 +930,7 @@ msgstr "Vytvoří vložený obsah (HTML) z existujícího obsahu NCX."
 msgid "The title for this table of contents."
 msgstr "Název tohoto obsahu."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:122
+#: ../../../__w/calibre/calibre/manual/polish.rst:152
 msgid "Edit book tool"
 msgstr "Nástroj na úpravu knih"
 
@@ -902,6 +994,11 @@ msgid ""
 "The popup mode for the menu (if any) of the toolbar button. Possible values "
 "are 'delayed', 'instant', 'button'"
 msgstr "Režim vyskakovací nabídky tlačítka na panelu nástrojů, pokud nějakou má. Možné hodnoty jsou 'delayed', 'instant', 'button'"
+
+#: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/plugin.pydocstring
+#: of calibre.gui2.tweak_book.plugin.Tool.plugin:1
+msgid "Set by :func:`load_plugin_tools`"
+msgstr "Nastavuje funkce :func:`load_plugin_tools`"
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/plugin.pydocstring
 #: of calibre.gui2.tweak_book.plugin.Tool.boss:1
@@ -980,11 +1077,11 @@ msgstr "Vytvoří QAction, který bude přidán buď na panel nástrojů modulů
 msgid "Method :meth:`register_shortcut`."
 msgstr "Metoda :meth:`register_shortcut`."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:131
+#: ../../../__w/calibre/calibre/manual/polish.rst:161
 msgid "Controlling the editor's user interface"
 msgstr "Ovládání uživatelského rozhraní editoru"
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:133
+#: ../../../__w/calibre/calibre/manual/polish.rst:163
 msgid ""
 "The e-book editor's user interface is controlled by a single global *Boss* "
 "object. This has many useful methods that can be used in plugin code to "

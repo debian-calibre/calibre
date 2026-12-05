@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 03:11+0000\n"
+"POT-Creation-Date: 2026-12-02 11:20+0000\n"
 "PO-Revision-Date: 2014-07-05 16:50+0000\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>, 2014-2015,2017,2019-2021,2026\n"
 "Language-Team: Ukrainian (http://app.transifex.com/calibre/calibre/language/uk/)\n"
@@ -371,14 +371,30 @@ msgid ""
 msgstr "Зручний метод для застосування виразу XPath до файла OPF, містить попередньо визначення префікси просторів назв «opf:» та «dc:»."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
-#: of calibre.ebooks.oeb.polish.container.Container.parsed:1
+#: of calibre.ebooks.oeb.polish.container.Container.parsed_object:1
 msgid ""
 "Return a parsed representation of the file specified by name. For HTML and "
-"XML files an lxml tree is returned. For CSS files a css_parser stylesheet is"
-" returned. Note that parsed objects are cached for performance. If you make "
+"XML files an lxml tree is returned. For CSS files a kgcss stylesheet is "
+"returned. Note that parsed objects are cached for performance. If you make "
 "any changes to the parsed object, you must call :meth:`dirty` so that the "
 "container knows to update the cache. See also :meth:`replace`."
-msgstr "Повертає оброблене представлення файла, який вказано за назвою (`name`). Для файлів HTML і XML буде повернуто дерево lxml. Для файлів CSS буде повернуто таблицю стилів css_parser. Зауважте, що оброблені об’єкти кешуються для підвищення швидкодії. Якщо ви вносите будь-які зміни до обробленого об’єкта, вам слід викликати :meth:`dirty`, щоб повідомити контейнеру, що слід оновити кеш. Див. також :meth:`replace`."
+msgstr "Повертає оброблене представлення файла, який вказано за назвою. Для файлів HTML і XML буде повернуто дерево lxml. Для файлів CSS буде повернуто таблицю стилів kgcss. Зауважте, що оброблені об’єкти кешуються для підвищення швидкодії. Якщо ви вносите будь-які зміни до обробленого об’єкта, вам слід викликати :meth:`dirty`, щоб повідомити контейнеру, що слід оновити кеш. Див. також :meth:`replace`."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.Container.parsed_svg:1
+msgid ""
+"Return the parsed lxml tree for the SVG image specified by name or None, "
+"after logging a warning, if it cannot be parsed. Useful for processing links"
+" in SVG images, where a broken image should not prevent processing of the "
+"rest of the book."
+msgstr "Повертає оброблене дерево lxml для SVG-зображення, визначеного за назвою, або `None` (з попереднім записом попередження до журналу), якщо обробити зображення не вдалося. Це корисно під час обробки посилань у SVG-зображеннях: якщо якесь зображення виявиться пошкодженим, це не повинно перешкоджати обробці решти книги."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.Container.path_to_ebook:1
+msgid ""
+"The path to the book file, implemented by the sub-classes that represent "
+"books"
+msgstr "Шлях до файла книги, реалізований за допомогою підкласів, які визначають книги"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.raw_data:1
@@ -443,9 +459,9 @@ msgstr "Перейменовує файл з current_name на new_name. Авт�
 #: of calibre.ebooks.oeb.polish.container.Container.replace:1
 msgid ""
 "Replace the parsed object corresponding to name with obj, which must be a "
-"similar object, i.e. an lxml tree for HTML/XML or a css_parser stylesheet "
-"for a CSS file."
-msgstr "Замінити оброблений об’єкт, що відповідає параметру «name», об’єктом «obj», який має бути подібним об’єктом, тобто деревом lxml для HTML/XML або таблицею стилів css_parser для файлів CSS."
+"similar object, i.e. an lxml tree for HTML/XML or a kgcss stylesheet, or a "
+"css_parser-style view of one, for a CSS file."
+msgstr "Замінити оброблений об’єкт, що відповідає параметру «name», об’єктом «obj», який має бути подібним об’єктом, тобто деревом lxml для HTML/XML, або таблицею стилів kgcss, або css_parser-style для файлів CSS."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.replace_links:1
@@ -465,6 +481,13 @@ msgid ""
 "replace_func as a URL of the form #id with file_type set to 'idref' and is "
 "replaced only if replace_func returns a URL of the same form."
 msgstr "У файлах HTML також буде замінено атрибути, які посилаються на елементи в межах того самого файла за допомогою ідентифікатора— наприклад, `aria-labelledby`. Кожен ідентифікатор буде передано до `replace_func` у вигляді адреси формату `#id`, причому параметр `file_type` встановлюється у значення `'idref'`; заміна відбувається лише в тому разі, якщо `replace_func` повертає адресу того самого формату."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.Container.replace_links:12
+msgid ""
+"Links in SVG images, such as the href of <image> elements, are replaced with"
+" file_type set to 'svg'."
+msgstr "Посилання у зображеннях SVG, зокрема href елементів <image>, буде замінено file_type, встановленим у значення 'svg'."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.serialize_item:1
@@ -505,6 +528,75 @@ msgid ""
 msgstr "Ітератор, який дає назву і is_linear для кожного запису у вмісті книги. Див. також :attr:`spine_iter` і :attr:`spine_items`."
 
 #: ../../../__w/calibre/calibre/manual/polish.rst:36
+msgid "Parsed files and stylesheets"
+msgstr "Оброблені файли і таблиці стилів"
+
+#: ../../../__w/calibre/calibre/manual/polish.rst:38
+msgid ""
+":meth:`~ContainerBase.parsed` gives the parsed form of a file: an lxml tree "
+"for HTML and XML files and a stylesheet object for CSS files. Stylesheets "
+"are parsed with `kgcss <https://kgcss.readthedocs.io>`_."
+msgstr ":meth:`~ContainerBase.parsed` повертає оброблену форму файла: дерево lxml для файлів HTML та XML і об'єкт таблиці стилів для файлів CSS. Таблиці стилів буде оброблено за допомогою `kgcss <https://kgcss.readthedocs.io>`_."
+
+#: ../../../__w/calibre/calibre/manual/polish.rst:42
+msgid ""
+"For compatibility with plugins written for older versions of calibre, which "
+"used the css_parser library, :meth:`~ContainerBase.parsed` and "
+":meth:`~ContainerBase.parse_css` give css_parser-style objects, with "
+"``cssRules``, ``getPropertyValue()``, ``setProperty()`` and so on. These are"
+" live views of kgcss objects: changing them changes the stylesheet of the "
+"book. See :mod:`kgcss.compat` for what they support."
+msgstr "Для забезпечення сумісності з додатками, написаними для старіших версій calibre, у яких використовувалася бібліотека `css_parser`, методи :meth:`~ContainerBase.parsed` і :meth:`~ContainerBase.parse_css` повертають об’єкти, що імітують інтерфейс `css_parser` (зокрема, мають властивість ``cssRules``, методи ``getPropertyValue()``, ``setProperty()`` тощо). Ці об’єкти є динамічними представленнями об’єктів `kgcss`: будь-які зміни в них відтворюються у таблиці стилів книги. Детальніше про те, підтримку яких саме функцій передбачено, див. у :mod:`kgcss.compat`."
+
+#: ../../../__w/calibre/calibre/manual/polish.rst:49
+msgid ""
+"New code should use the kgcss objects directly, from "
+":meth:`~ContainerBase.parsed_stylesheet`, "
+":meth:`~ContainerBase.parse_stylesheet` and "
+":meth:`~ContainerBase.parse_style`. To get the kgcss object of a view, use "
+"``kgcss.compat.unwrap(view)``. In both cases, call :meth:`~Container.dirty` "
+"after changing a stylesheet of the book."
+msgstr "У новому коді слід безпосередньо використовувати об'єкти `kgcss`, отримані через :meth:`~ContainerBase.parsed_stylesheet`, :meth:`~ContainerBase.parse_stylesheet` або :meth:`~ContainerBase.parse_style`. Щоб отримати об'єкт `kgcss` для певного перегляду, скористайтеся викликом ``kgcss.compat.unwrap(view)``. В обох випадках після зміни таблиці стилів книги слід викликати :meth:`~Container.dirty`."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parsed:1
+msgid ""
+"Return a parsed representation of the file specified by name. For HTML and "
+"XML files an lxml tree is returned. For CSS files a css_parser-style "
+"stylesheet is returned, a view of the kgcss stylesheet that "
+":meth:`parsed_stylesheet` returns (see :mod:`kgcss.compat`). Note that "
+"parsed objects are cached for performance. If you make any changes to the "
+"parsed object, you must call :meth:`dirty` so that the container knows to "
+"update the cache. See also :meth:`replace`."
+msgstr "Повертає оброблене представлення файла, який вказано за назвою. Для файлів HTML і XML буде повернуто дерево lxml. Для файлів CSS буде повернуто таблицю стилів css_parser. Для файлів CSS буде повернуто таблицю стилів у стилі `css_parser` — представлення таблиці стилів `kgcss`, яку повертає метод :meth:`parsed_stylesheet` (див. :mod:`kgcss.compat`). Зауважте, що оброблені об’єкти кешуються для підвищення швидкодії. Якщо ви вносите будь-які зміни до обробленого об’єкта, вам слід викликати :meth:`dirty`, щоб повідомити контейнеру, що слід оновити кеш. Див. також :meth:`replace`."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parsed_stylesheet:1
+msgid ""
+"Return the kgcss stylesheet for the CSS file specified by name. See "
+":meth:`parsed`."
+msgstr "Повертає таблицю стилів kgcss для файла CSS, вказаного за назвою. Див. :meth:`parsed`."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parse_stylesheet:1
+msgid "Parse CSS into a kgcss stylesheet. @import rules are not loaded."
+msgstr "Виконати обробку CSS у таблицю стилів kgcss. Правила @import не буде завантажено."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parse_style:1
+msgid ""
+"Parse the contents of a style attribute into a kgcss declaration block."
+msgstr "Обробити вміст атрибута style і перетворити його на блок оголошень kgcss."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parse_css:1
+msgid ""
+"Parse CSS, returning css_parser-style objects, which are views of kgcss "
+"objects (see :mod:`kgcss.compat`), for plugins written for css_parser. "
+"calibre's own code uses :meth:`parse_stylesheet` and :meth:`parse_style`."
+msgstr "Обробити CSS, повернувши об'єкти у стилі `css_parser`, які є представленнями об'єктів `kgcss` (див. :mod:`kgcss.compat`); це призначено для додатків, написаних для `css_parser`. Власний код calibre використовує методи :meth:`parse_stylesheet` та :meth:`parse_style`."
+
+#: ../../../__w/calibre/calibre/manual/polish.rst:66
 msgid "Managing component files in a container"
 msgstr "Керування файлами компонентів у контейнері"
 
@@ -557,7 +649,7 @@ msgid ""
 "recommended folder is assumed to be the folder containing the OPF file."
 msgstr "Повертає теки, які рекомендовано використовувати для вказаних назв файлів. Рекомендація засновується на тому, де зберігається більшість файлів такого типу у контейнері. Якщо файлів певного типу немає, рекомендованою буде тека, у якій зберігається файл OPF."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:47
+#: ../../../__w/calibre/calibre/manual/polish.rst:77
 msgid "Pretty printing and auto fixing parse errors"
 msgstr "Структурований друк і автовиправлення помилок обробки"
 
@@ -597,7 +689,7 @@ msgstr "Структурований друк XMLS, представленого
 msgid "Pretty print all HTML/CSS/XML files in the container"
 msgstr "Структурований друк усіх файлів HTML/CSS/XML у контейнері"
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:65
+#: ../../../__w/calibre/calibre/manual/polish.rst:95
 msgid "Managing book jackets"
 msgstr "Керування обгортками книг"
 
@@ -615,7 +707,7 @@ msgid ""
 "jacket. Returns True if an existing jacket was replaced."
 msgstr "Або створити нову обгортку на основі метаданих книги або замінити наявну обгортку. Повертає True, якщо було замінено наявну обгортку."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:74
+#: ../../../__w/calibre/calibre/manual/polish.rst:104
 msgid "Splitting and merging of files"
 msgstr "Поділ і об’єднання файлів"
 
@@ -685,7 +777,7 @@ msgid ""
 "remain after merging."
 msgstr "Визначає, який з об’єднаних файлів буде *основним*, тобто те, який з файлів залишиться після об’єднання."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:85
+#: ../../../__w/calibre/calibre/manual/polish.rst:115
 msgid "Managing covers"
 msgstr "Керування обкладинками"
 
@@ -734,7 +826,7 @@ msgstr "Позначити вказаний файл HTML як файл титу
 msgid "If True the HTML file is moved to the start of the spine"
 msgstr "Якщо True, файл HTML пересувається на початок комплекту"
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:96
+#: ../../../__w/calibre/calibre/manual/polish.rst:126
 msgid "Working with CSS"
 msgstr "Робота з CSS"
 
@@ -802,7 +894,7 @@ msgid ""
 "files in the book."
 msgstr "Файли, з яких слід вилучити властивості. Типово, усі файли HTML і CSS у книзі."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:108
+#: ../../../__w/calibre/calibre/manual/polish.rst:138
 msgid "Working with the Table of Contents"
 msgstr "Робота зі змістом"
 
@@ -837,7 +929,7 @@ msgstr "Створює вбудовану таблицю змісту (у фор
 msgid "The title for this table of contents."
 msgstr "Заголовок цієї таблиці змісту."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:122
+#: ../../../__w/calibre/calibre/manual/polish.rst:152
 msgid "Edit book tool"
 msgstr "Засіб редагування книг"
 
@@ -901,6 +993,11 @@ msgid ""
 "The popup mode for the menu (if any) of the toolbar button. Possible values "
 "are 'delayed', 'instant', 'button'"
 msgstr "Режим контекстного меню для меню (якщо таке передбачено) кнопки панелі інструментів. Можливі значення: 'delayed', 'instant', 'button'."
+
+#: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/plugin.pydocstring
+#: of calibre.gui2.tweak_book.plugin.Tool.plugin:1
+msgid "Set by :func:`load_plugin_tools`"
+msgstr "Встановлюється за допомогою :func:`load_plugin_tools`"
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/plugin.pydocstring
 #: of calibre.gui2.tweak_book.plugin.Tool.boss:1
@@ -979,11 +1076,11 @@ msgstr "Створює QAction, яку буде додано або на пан�
 msgid "Method :meth:`register_shortcut`."
 msgstr "Метод :meth:`register_shortcut`."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:131
+#: ../../../__w/calibre/calibre/manual/polish.rst:161
 msgid "Controlling the editor's user interface"
 msgstr "Керування інтерфейсом користувача редактора"
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:133
+#: ../../../__w/calibre/calibre/manual/polish.rst:163
 msgid ""
 "The e-book editor's user interface is controlled by a single global *Boss* "
 "object. This has many useful methods that can be used in plugin code to "

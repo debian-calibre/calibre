@@ -4,6 +4,7 @@
 # 
 # Translators:
 # Julvenzor <adrlopgal@disroot.org>, 2015
+# Aitor Sobera Ortiz de Zárate, 2026
 # Darío Hereñú, 2014
 # David Martínez <jokerdm@gmail.com>, 2015
 # Jellby <jellby@yahoo.com>, 2014-2017,2019-2021,2024,2026
@@ -16,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 03:11+0000\n"
+"POT-Creation-Date: 2026-12-02 11:20+0000\n"
 "PO-Revision-Date: 2014-07-05 16:50+0000\n"
 "Last-Translator: Jellby <jellby@yahoo.com>, 2014-2017,2019-2021,2024,2026\n"
 "Language-Team: Spanish (http://app.transifex.com/calibre/calibre/language/es/)\n"
@@ -379,14 +380,30 @@ msgid ""
 msgstr "Método práctico para evaluar una expresión XPath en el archivo OPF, tiene los prefijos de espacio de nombres «opf:» y «dc:» predefinidos."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
-#: of calibre.ebooks.oeb.polish.container.Container.parsed:1
+#: of calibre.ebooks.oeb.polish.container.Container.parsed_object:1
 msgid ""
 "Return a parsed representation of the file specified by name. For HTML and "
-"XML files an lxml tree is returned. For CSS files a css_parser stylesheet is"
-" returned. Note that parsed objects are cached for performance. If you make "
+"XML files an lxml tree is returned. For CSS files a kgcss stylesheet is "
+"returned. Note that parsed objects are cached for performance. If you make "
 "any changes to the parsed object, you must call :meth:`dirty` so that the "
 "container knows to update the cache. See also :meth:`replace`."
-msgstr "Devuelve una representación procesada del archivo especificado por ``name``. Para archivos HTML y XML, devuelve un árbol lxml. Para archivos CSS devuelve una hoja de estilos css_parser. Tenga en cuenta que los objetos procesados se mantienen en caché para mejorar el rendimiento. Si hace algún cambio en el objeto procesado, debe ejecutar :meth:`dirty` para que el contenedor sepa que tiene que actualizar el caché. Véase también :meth:`replace`."
+msgstr "Devuelve una representación procesada del archivo especificado por ``name``. Para archivos HTML y XML, devuelve un árbol lxml. Para archivos CSS devuelve una hoja de estilos kgcss. Tenga en cuenta que los objetos procesados se mantienen en caché para mejorar el rendimiento. Si hace algún cambio en el objeto procesado, debe ejecutar :meth:`dirty` para que el contenedor sepa que tiene que actualizar el caché. Véase también :meth:`replace`."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.Container.parsed_svg:1
+msgid ""
+"Return the parsed lxml tree for the SVG image specified by name or None, "
+"after logging a warning, if it cannot be parsed. Useful for processing links"
+" in SVG images, where a broken image should not prevent processing of the "
+"rest of the book."
+msgstr "Devuelve el árbol XML analizado de la imagen SVG especificada por su nombre o None si no se puede analizar, tras registrar un aviso. Resulta útil para procesar los enlaces de imágenes SVG, ya que una imagen dañada no debería impedir que se siga procesando el resto del libro."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.Container.path_to_ebook:1
+msgid ""
+"The path to the book file, implemented by the sub-classes that represent "
+"books"
+msgstr "La ruta al archivo del libro, implementada por las subclases que representan libros"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.raw_data:1
@@ -451,9 +468,9 @@ msgstr "Cambia el nombre de un archivo de ``current_name`` a ``new_name``. Cambi
 #: of calibre.ebooks.oeb.polish.container.Container.replace:1
 msgid ""
 "Replace the parsed object corresponding to name with obj, which must be a "
-"similar object, i.e. an lxml tree for HTML/XML or a css_parser stylesheet "
-"for a CSS file."
-msgstr "Sustituye el objeto procesado correspondiente a ``name`` por ``obj``, que debe ser un objeto similar, es decir, un árbol lxml para archivos HTML o XML o una hoja de estilos css_parser para archivos CSS."
+"similar object, i.e. an lxml tree for HTML/XML or a kgcss stylesheet, or a "
+"css_parser-style view of one, for a CSS file."
+msgstr "Sustituye el objeto procesado correspondiente a ``name`` por ``obj``, que debe ser un objeto similar, es decir, un árbol lxml para archivos HTML o XML o una hoja de estilos kgcss, o una vista de tipo css_parser de una, para archivos CSS."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.replace_links:1
@@ -473,6 +490,13 @@ msgid ""
 "replace_func as a URL of the form #id with file_type set to 'idref' and is "
 "replaced only if replace_func returns a URL of the same form."
 msgstr "En archivos HTML, los atributos que se refieren a elementos en el mismo archivo por id, como aria-labelledby, también se sustituyen. Cada id se pasa a replace_func como un URL de la forma #id con file_type como 'idref' y se sustituye sólo si replace_func devuelve un URL de la misma forma."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.Container.replace_links:12
+msgid ""
+"Links in SVG images, such as the href of <image> elements, are replaced with"
+" file_type set to 'svg'."
+msgstr "Los enlaces de las imágenes SVG, como el atributo href de los elementos <image>, se sustituyen estableciendo file_type con el valor 'svg'."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.serialize_item:1
@@ -513,6 +537,75 @@ msgid ""
 msgstr "Un iterador que proporciona nombre y es_lineal para cada elemento del lomo de los libros. Véase también: :attr:`spine_iter` y :attr:`spine_items`."
 
 #: ../../../__w/calibre/calibre/manual/polish.rst:36
+msgid "Parsed files and stylesheets"
+msgstr "Archivos y hojas de estilos analizados"
+
+#: ../../../__w/calibre/calibre/manual/polish.rst:38
+msgid ""
+":meth:`~ContainerBase.parsed` gives the parsed form of a file: an lxml tree "
+"for HTML and XML files and a stylesheet object for CSS files. Stylesheets "
+"are parsed with `kgcss <https://kgcss.readthedocs.io>`_."
+msgstr ":meth:`~ContainerBase.parsed` da la forma analizada de un archivo: un árbol lxml para archivos HTML y XML y un objeto de hoja de estilos para archivos CSS. Las hojas de estilos se analizan con `kgcss <https://kgcss.readthedocs.io>`_."
+
+#: ../../../__w/calibre/calibre/manual/polish.rst:42
+msgid ""
+"For compatibility with plugins written for older versions of calibre, which "
+"used the css_parser library, :meth:`~ContainerBase.parsed` and "
+":meth:`~ContainerBase.parse_css` give css_parser-style objects, with "
+"``cssRules``, ``getPropertyValue()``, ``setProperty()`` and so on. These are"
+" live views of kgcss objects: changing them changes the stylesheet of the "
+"book. See :mod:`kgcss.compat` for what they support."
+msgstr "Por motivos de compatibilidad con complementos escritos para versiones anteriores de calibre, que usaban la librería css_parser, :meth:`~ContainerBase.parsed` y :meth:`~ContainerBase.parse_css` dan objetos de tipo css_parser, con ``cssRules``, ``getPropertyValue()``, ``setProperty()``, etc. Son vistas en vivo de objetos kgcss: al cambiarlas se cambia la hoja de estilos del libro: Ver :mod:`kgcss.compat` para sus características."
+
+#: ../../../__w/calibre/calibre/manual/polish.rst:49
+msgid ""
+"New code should use the kgcss objects directly, from "
+":meth:`~ContainerBase.parsed_stylesheet`, "
+":meth:`~ContainerBase.parse_stylesheet` and "
+":meth:`~ContainerBase.parse_style`. To get the kgcss object of a view, use "
+"``kgcss.compat.unwrap(view)``. In both cases, call :meth:`~Container.dirty` "
+"after changing a stylesheet of the book."
+msgstr "El código nuevo debería usar los objetos kgcss directamente, a partir de :meth:`~ContainerBase.parsed_stylesheet`, :meth:`~ContainerBase.parse_stylesheet` y :meth:`~ContainerBase.parse_style`. Para obtener el objeto kgcss de una vista, use ``kgcss.compat.unwrap(vista)``. En ambos casos, ejecute :meth:`~Container.dirty` después de cambiar una hoja de estilos del libro."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parsed:1
+msgid ""
+"Return a parsed representation of the file specified by name. For HTML and "
+"XML files an lxml tree is returned. For CSS files a css_parser-style "
+"stylesheet is returned, a view of the kgcss stylesheet that "
+":meth:`parsed_stylesheet` returns (see :mod:`kgcss.compat`). Note that "
+"parsed objects are cached for performance. If you make any changes to the "
+"parsed object, you must call :meth:`dirty` so that the container knows to "
+"update the cache. See also :meth:`replace`."
+msgstr "Devuelve una representación procesada del archivo especificado por ``name``. Para archivos HTML y XML, devuelve un árbol lxml. Para archivos CSS devuelve una hoja de estilos de tipo css_parser, una vista de una hoja de estilos kgcss devuelta por :meth:`parsed_stylesheet` (ver :mod:`kgcss.compat`). Tenga en cuenta que los objetos procesados se mantienen en caché para mejorar el rendimiento. Si hace algún cambio en el objeto procesado, debe ejecutar :meth:`dirty` para que el contenedor sepa que tiene que actualizar el caché. Véase también :meth:`replace`."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parsed_stylesheet:1
+msgid ""
+"Return the kgcss stylesheet for the CSS file specified by name. See "
+":meth:`parsed`."
+msgstr "Devuelve la hoja de estilos kgcss para el archivo CSS especificado por su nombre. Ver :meth:`parsed`."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parse_stylesheet:1
+msgid "Parse CSS into a kgcss stylesheet. @import rules are not loaded."
+msgstr "Procesa un CSS como una hoja de estilos kgcss, no se cargan las reglas @import."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parse_style:1
+msgid ""
+"Parse the contents of a style attribute into a kgcss declaration block."
+msgstr "Procesa el contenido de un atributo de estilo como un bloque de declaraciones kgcss."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.ContainerBase.parse_css:1
+msgid ""
+"Parse CSS, returning css_parser-style objects, which are views of kgcss "
+"objects (see :mod:`kgcss.compat`), for plugins written for css_parser. "
+"calibre's own code uses :meth:`parse_stylesheet` and :meth:`parse_style`."
+msgstr "Analiza CSS, devolviendo objetos de tipo css_parser, que son vistas de objetos kgcss (ver :mod:`kgcss.compat`), para complementos escritos para css_parser. El código de calibre usa :meth:`parse_stylesheet` y :meth:`parse_style`."
+
+#: ../../../__w/calibre/calibre/manual/polish.rst:66
 msgid "Managing component files in a container"
 msgstr "Gestionar los archivos dentro de un contenedor"
 
@@ -565,7 +658,7 @@ msgid ""
 "recommended folder is assumed to be the folder containing the OPF file."
 msgstr "Devuelve las carpetas recomendadas para los nombres de archivo dados. La recomendación se basa en dónde se encuentra la mayoría de los archivos del mismo tipo en el contenedor. Si no hay archivos de un tipo concreto, la carpeta recomendada es la que contiene el archivo OPF."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:47
+#: ../../../__w/calibre/calibre/manual/polish.rst:77
 msgid "Pretty printing and auto fixing parse errors"
 msgstr "Presentación mejorada y corrección automática de errores"
 
@@ -605,7 +698,7 @@ msgstr "Redistribuye el XML representado como un texto en ``raw``. Si ``name`` e
 msgid "Pretty print all HTML/CSS/XML files in the container"
 msgstr "Redistribuye todos los archivos HTML, CSS y XML del contenedor"
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:65
+#: ../../../__w/calibre/calibre/manual/polish.rst:95
 msgid "Managing book jackets"
 msgstr "Gestionar las sobrecubiertas de los libros"
 
@@ -623,7 +716,7 @@ msgid ""
 "jacket. Returns True if an existing jacket was replaced."
 msgstr "Crea una nueva sobrecubierta a partir de los metadatos del libro o sustituye una sobrecubierta existente. Devuelve True si se sustutuyó una sobrecubierta existente."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:74
+#: ../../../__w/calibre/calibre/manual/polish.rst:104
 msgid "Splitting and merging of files"
 msgstr "Dividir y combinar archivos"
 
@@ -693,7 +786,7 @@ msgid ""
 "remain after merging."
 msgstr "Cuál de los archivos combinados es el archivo *maestro*, es decir, el archivo que se mantendrá después del proceso."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:85
+#: ../../../__w/calibre/calibre/manual/polish.rst:115
 msgid "Managing covers"
 msgstr "Gestionar portadas"
 
@@ -742,7 +835,7 @@ msgstr "Marca el archivo HTML especificado como la página de título del EPUB."
 msgid "If True the HTML file is moved to the start of the spine"
 msgstr "Si es True, el archivo HTML se mueve al inicio del lomo"
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:96
+#: ../../../__w/calibre/calibre/manual/polish.rst:126
 msgid "Working with CSS"
 msgstr "Trabajar con CSS"
 
@@ -810,7 +903,7 @@ msgid ""
 "files in the book."
 msgstr "Los archivos en los que se eliminan las propiedades. De manera predeterminada, todos los archivos HTML y CSS del libro."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:108
+#: ../../../__w/calibre/calibre/manual/polish.rst:138
 msgid "Working with the Table of Contents"
 msgstr "Trabajar con el índice"
 
@@ -845,7 +938,7 @@ msgstr "Crea un índice explícito (HTML) a partir de un índice NCX existente."
 msgid "The title for this table of contents."
 msgstr "El título de este índice."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:122
+#: ../../../__w/calibre/calibre/manual/polish.rst:152
 msgid "Edit book tool"
 msgstr "Herramienta para modificar libro"
 
@@ -909,6 +1002,11 @@ msgid ""
 "The popup mode for the menu (if any) of the toolbar button. Possible values "
 "are 'delayed', 'instant', 'button'"
 msgstr "El modo emergente para el menú (si lo hay) del botón de la barra de herramientas. Los valores posibles son «delayed», «instant», «button»"
+
+#: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/plugin.pydocstring
+#: of calibre.gui2.tweak_book.plugin.Tool.plugin:1
+msgid "Set by :func:`load_plugin_tools`"
+msgstr "Establecido por :func:`load_plugin_tools`"
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/plugin.pydocstring
 #: of calibre.gui2.tweak_book.plugin.Tool.boss:1
@@ -987,11 +1085,11 @@ msgstr "Crea una QAction que se añadirá a la barra de herramientas de compleme
 msgid "Method :meth:`register_shortcut`."
 msgstr "Método :meth:`register_shortcut`."
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:131
+#: ../../../__w/calibre/calibre/manual/polish.rst:161
 msgid "Controlling the editor's user interface"
 msgstr "Controlar la interfaz de usuario del editor"
 
-#: ../../../__w/calibre/calibre/manual/polish.rst:133
+#: ../../../__w/calibre/calibre/manual/polish.rst:163
 msgid ""
 "The e-book editor's user interface is controlled by a single global *Boss* "
 "object. This has many useful methods that can be used in plugin code to "

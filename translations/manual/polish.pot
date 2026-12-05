@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: calibre 9.19.0\n"
+"Project-Id-Version: calibre 9.20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-21 10:59+0530\n"
+"POT-Creation-Date: 2026-12-04 08:45+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -228,8 +228,16 @@ msgstr ""
 msgid "Convenience method to evaluate an XPath expression on the OPF file, has the opf: and dc: namespace prefixes pre-defined."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/src/calibre/ebooks/oeb/polish/container.py:docstring of calibre.ebooks.oeb.polish.container.Container.parsed:1
-msgid "Return a parsed representation of the file specified by name. For HTML and XML files an lxml tree is returned. For CSS files a css_parser stylesheet is returned. Note that parsed objects are cached for performance. If you make any changes to the parsed object, you must call :meth:`dirty` so that the container knows to update the cache. See also :meth:`replace`."
+#: ../../../home/kovid/work/calibre/src/calibre/ebooks/oeb/polish/container.py:docstring of calibre.ebooks.oeb.polish.container.Container.parsed_object:1
+msgid "Return a parsed representation of the file specified by name. For HTML and XML files an lxml tree is returned. For CSS files a kgcss stylesheet is returned. Note that parsed objects are cached for performance. If you make any changes to the parsed object, you must call :meth:`dirty` so that the container knows to update the cache. See also :meth:`replace`."
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/src/calibre/ebooks/oeb/polish/container.py:docstring of calibre.ebooks.oeb.polish.container.Container.parsed_svg:1
+msgid "Return the parsed lxml tree for the SVG image specified by name or None, after logging a warning, if it cannot be parsed. Useful for processing links in SVG images, where a broken image should not prevent processing of the rest of the book."
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/src/calibre/ebooks/oeb/polish/container.py:docstring of calibre.ebooks.oeb.polish.container.Container.path_to_ebook:1
+msgid "The path to the book file, implemented by the sub-classes that represent books"
 msgstr ""
 
 #: ../../../home/kovid/work/calibre/src/calibre/ebooks/oeb/polish/container.py:docstring of calibre.ebooks.oeb.polish.container.Container.raw_data:1
@@ -265,7 +273,7 @@ msgid "Renames a file from current_name to new_name. It automatically rebases al
 msgstr ""
 
 #: ../../../home/kovid/work/calibre/src/calibre/ebooks/oeb/polish/container.py:docstring of calibre.ebooks.oeb.polish.container.Container.replace:1
-msgid "Replace the parsed object corresponding to name with obj, which must be a similar object, i.e. an lxml tree for HTML/XML or a css_parser stylesheet for a CSS file."
+msgid "Replace the parsed object corresponding to name with obj, which must be a similar object, i.e. an lxml tree for HTML/XML or a kgcss stylesheet, or a css_parser-style view of one, for a CSS file."
 msgstr ""
 
 #: ../../../home/kovid/work/calibre/src/calibre/ebooks/oeb/polish/container.py:docstring of calibre.ebooks.oeb.polish.container.Container.replace_links:1
@@ -274,6 +282,10 @@ msgstr ""
 
 #: ../../../home/kovid/work/calibre/src/calibre/ebooks/oeb/polish/container.py:docstring of calibre.ebooks.oeb.polish.container.Container.replace_links:7
 msgid "In HTML files, attributes that refer to elements in the same file by id, such as aria-labelledby, are also replaced. Each id is passed to replace_func as a URL of the form #id with file_type set to 'idref' and is replaced only if replace_func returns a URL of the same form."
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/src/calibre/ebooks/oeb/polish/container.py:docstring of calibre.ebooks.oeb.polish.container.Container.replace_links:12
+msgid "Links in SVG images, such as the href of <image> elements, are replaced with file_type set to 'svg'."
 msgstr ""
 
 #: ../../../home/kovid/work/calibre/src/calibre/ebooks/oeb/polish/container.py:docstring of calibre.ebooks.oeb.polish.container.Container.serialize_item:1
@@ -297,6 +309,42 @@ msgid "An iterator yielding name and is_linear for every item in the books' spin
 msgstr ""
 
 #: ../../../home/kovid/work/calibre/manual/polish.rst:36
+msgid "Parsed files and stylesheets"
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/manual/polish.rst:38
+msgid ":meth:`~ContainerBase.parsed` gives the parsed form of a file: an lxml tree for HTML and XML files and a stylesheet object for CSS files. Stylesheets are parsed with `kgcss <https://kgcss.readthedocs.io>`_."
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/manual/polish.rst:42
+msgid "For compatibility with plugins written for older versions of calibre, which used the css_parser library, :meth:`~ContainerBase.parsed` and :meth:`~ContainerBase.parse_css` give css_parser-style objects, with ``cssRules``, ``getPropertyValue()``, ``setProperty()`` and so on. These are live views of kgcss objects: changing them changes the stylesheet of the book. See :mod:`kgcss.compat` for what they support."
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/manual/polish.rst:49
+msgid "New code should use the kgcss objects directly, from :meth:`~ContainerBase.parsed_stylesheet`, :meth:`~ContainerBase.parse_stylesheet` and :meth:`~ContainerBase.parse_style`. To get the kgcss object of a view, use ``kgcss.compat.unwrap(view)``. In both cases, call :meth:`~Container.dirty` after changing a stylesheet of the book."
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/src/calibre/ebooks/oeb/polish/container.py:docstring of calibre.ebooks.oeb.polish.container.ContainerBase.parsed:1
+msgid "Return a parsed representation of the file specified by name. For HTML and XML files an lxml tree is returned. For CSS files a css_parser-style stylesheet is returned, a view of the kgcss stylesheet that :meth:`parsed_stylesheet` returns (see :mod:`kgcss.compat`). Note that parsed objects are cached for performance. If you make any changes to the parsed object, you must call :meth:`dirty` so that the container knows to update the cache. See also :meth:`replace`."
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/src/calibre/ebooks/oeb/polish/container.py:docstring of calibre.ebooks.oeb.polish.container.ContainerBase.parsed_stylesheet:1
+msgid "Return the kgcss stylesheet for the CSS file specified by name. See :meth:`parsed`."
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/src/calibre/ebooks/oeb/polish/container.py:docstring of calibre.ebooks.oeb.polish.container.ContainerBase.parse_stylesheet:1
+msgid "Parse CSS into a kgcss stylesheet. @import rules are not loaded."
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/src/calibre/ebooks/oeb/polish/container.py:docstring of calibre.ebooks.oeb.polish.container.ContainerBase.parse_style:1
+msgid "Parse the contents of a style attribute into a kgcss declaration block."
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/src/calibre/ebooks/oeb/polish/container.py:docstring of calibre.ebooks.oeb.polish.container.ContainerBase.parse_css:1
+msgid "Parse CSS, returning css_parser-style objects, which are views of kgcss objects (see :mod:`kgcss.compat`), for plugins written for css_parser. calibre's own code uses :meth:`parse_stylesheet` and :meth:`parse_style`."
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/manual/polish.rst:66
 msgid "Managing component files in a container"
 msgstr ""
 
@@ -328,7 +376,7 @@ msgstr ""
 msgid "Return the folders that are recommended for the given filenames. The recommendation is based on where the majority of files of the same type are located in the container. If no files of a particular type are present, the recommended folder is assumed to be the folder containing the OPF file."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/polish.rst:47
+#: ../../../home/kovid/work/calibre/manual/polish.rst:77
 msgid "Pretty printing and auto fixing parse errors"
 msgstr ""
 
@@ -356,7 +404,7 @@ msgstr ""
 msgid "Pretty print all HTML/CSS/XML files in the container"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/polish.rst:65
+#: ../../../home/kovid/work/calibre/manual/polish.rst:95
 msgid "Managing book jackets"
 msgstr ""
 
@@ -368,7 +416,7 @@ msgstr ""
 msgid "Either create a new jacket from the book's metadata or replace an existing jacket. Returns True if an existing jacket was replaced."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/polish.rst:74
+#: ../../../home/kovid/work/calibre/manual/polish.rst:104
 msgid "Splitting and merging of files"
 msgstr ""
 
@@ -412,7 +460,7 @@ msgstr ""
 msgid "Which of the merged files is the *master* file, that is, the file that will remain after merging."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/polish.rst:85
+#: ../../../home/kovid/work/calibre/manual/polish.rst:115
 msgid "Managing covers"
 msgstr ""
 
@@ -444,7 +492,7 @@ msgstr ""
 msgid "If True the HTML file is moved to the start of the spine"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/polish.rst:96
+#: ../../../home/kovid/work/calibre/manual/polish.rst:126
 msgid "Working with CSS"
 msgstr ""
 
@@ -488,7 +536,7 @@ msgstr ""
 msgid "The files from which to remove the properties. Defaults to all HTML and CSS files in the book."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/polish.rst:108
+#: ../../../home/kovid/work/calibre/manual/polish.rst:138
 msgid "Working with the Table of Contents"
 msgstr ""
 
@@ -512,7 +560,7 @@ msgstr ""
 msgid "The title for this table of contents."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/polish.rst:122
+#: ../../../home/kovid/work/calibre/manual/polish.rst:152
 msgid "Edit book tool"
 msgstr ""
 
@@ -560,6 +608,10 @@ msgstr ""
 msgid "The popup mode for the menu (if any) of the toolbar button. Possible values are 'delayed', 'instant', 'button'"
 msgstr ""
 
+#: ../../../home/kovid/work/calibre/src/calibre/gui2/tweak_book/plugin.py:docstring of calibre.gui2.tweak_book.plugin.Tool.plugin:1
+msgid "Set by :func:`load_plugin_tools`"
+msgstr ""
+
 #: ../../../home/kovid/work/calibre/src/calibre/gui2/tweak_book/plugin.py:docstring of calibre.gui2.tweak_book.plugin.Tool.boss:1
 msgid "The :class:`calibre.gui2.tweak_book.boss.Boss` object. Used to control the user interface."
 msgstr ""
@@ -604,11 +656,11 @@ msgstr ""
 msgid "Method :meth:`register_shortcut`."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/polish.rst:131
+#: ../../../home/kovid/work/calibre/manual/polish.rst:161
 msgid "Controlling the editor's user interface"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/polish.rst:133
+#: ../../../home/kovid/work/calibre/manual/polish.rst:163
 msgid "The e-book editor's user interface is controlled by a single global *Boss* object. This has many useful methods that can be used in plugin code to perform common tasks."
 msgstr ""
 

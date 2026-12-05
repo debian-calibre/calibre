@@ -32,6 +32,7 @@ from read_book.cfi import (
     scroll_to as cfi_scroll_to
 )
 from read_book.globals import current_spine_item, get_boss, rtl_page_progression
+from read_book.page_turn import page_turner
 from read_book.settings import opts
 from read_book.viewport import scroll_viewport, line_height, rem_size, get_unit_size_in_pixels
 from utils import (
@@ -66,12 +67,46 @@ def handle_rtl_body(body_style):
         document.documentElement.style.overflow = 'visible'
 
 
-def create_page_div(elem):
+def create_page_div():
     div = E('blank-page-div', ' \n    ')
     document.body.appendChild(div)
-    # the min-height is needed to get firefox to always insert a column break before this div
     set_important_css(div, break_before='column', break_inside='avoid', display='block', white_space='pre', background_color='transparent',
-            background_image='none', border_width='0', float='none', position='static', min_height='100vh')
+            background_image='none', border_width='0', float='none', position='static')
+
+
+def update_page_divs(cps):
+    # Blank pages are added at the end of the document so that the last screen
+    # is always full when there is more than one page per screen. The number
+    # of pages per screen can change after the first layout, for example on
+    # font size or window orientation changes, so this is done on every layout.
+    existing = document.getElementsByTagName('blank-page-div')
+    num = cps - 1 if cps > 1 and not doc_fits_in_single_screen else 0
+    if existing.length is not num:
+        for div in Array.from (existing):
+            div.remove()
+        if num > 0:
+            elems = document.querySelectorAll('body > *')
+            if elems.length is 1:
+                # Workaround for the case when the content is wrapped in a
+                # 100% height <div>. This causes the generated page divs to
+                # not be in the correct location, at least in WebKit. See
+                # https://bugs.launchpad.net/bugs/1594657 for an example.
+                elems[0].style.height = 'auto'
+            for i in range(num):
+                create_page_div()
+
+
+def size_page_divs():
+    # A block size equal to the column block size is needed to get firefox to
+    # always insert a column break before these divs. Use px rather than
+    # viewport units, as the latter can differ fractionally from the
+    # dimensions used for the column layout. This is re-applied on every
+    # layout so that it stays correct after resizes.
+    for div in document.getElementsByTagName('blank-page-div'):
+        if scroll_viewport.vertical_writing_mode:
+            set_important_css(div, min_height='0', min_width=screen_block + 'px')
+        else:
+            set_important_css(div, min_width='0', min_height=screen_block + 'px')
 
 _in_paged_mode = False
 
@@ -81,7 +116,7 @@ def in_paged_mode():
 
 
 col_size = screen_inline = screen_block = cols_per_screen = gap = col_and_gap = last_scrolled_to_column = 0
-is_full_screen_layout = False
+is_full_screen_layout = doc_fits_in_single_screen = False
 
 
 def get_number_of_cols(dont_return_integer):
@@ -97,9 +132,10 @@ def get_number_of_cols(dont_return_integer):
 
 def reset_paged_mode_globals():
     nonlocal _in_paged_mode, col_size, col_and_gap, screen_block, gap, screen_inline, is_full_screen_layout, cols_per_screen, last_scrolled_to_column
+    nonlocal doc_fits_in_single_screen
     scroll_viewport.reset_globals()
     col_size = screen_inline = screen_block = cols_per_screen = gap = col_and_gap = last_scrolled_to_column = 0
-    is_full_screen_layout = _in_paged_mode = False
+    is_full_screen_layout = _in_paged_mode = doc_fits_in_single_screen = False
     resize_manager.reset()
 
 
@@ -161,9 +197,9 @@ def fit_images():
 
     for img_tag in block_limited_images:
         if scroll_viewport.vertical_writing_mode:
-            set_important_css(img_tag, break_before='always', max_width='100vw')
+            set_important_css(img_tag, break_before='always', max_width=maxb + 'px')
         else:
-            set_important_css(img_tag, break_before='always', max_height='100vh')
+            set_important_css(img_tag, break_before='always', max_height=maxb + 'px')
         set_elem_data(img_tag, 'block-limited', True)
 
 
@@ -253,7 +289,7 @@ scroll_resize_bug_watcher = ScrollResizeBugWatcher()
 
 
 def layout(is_single_page, on_resize):
-    nonlocal _in_paged_mode, col_size, col_and_gap, screen_block, gap, screen_inline, is_full_screen_layout, cols_per_screen
+    nonlocal _in_paged_mode, col_size, col_and_gap, screen_block, gap, screen_inline, is_full_screen_layout, cols_per_screen, doc_fits_in_single_screen
     line_height(True)
     rem_size(True)
     body_style = window.getComputedStyle(document.body)
@@ -264,7 +300,9 @@ def layout(is_single_page, on_resize):
         handle_rtl_body(body_style)
         # Check if the current document is a full screen layout like
         # cover, if so we treat it specially.
-        single_screen = scroll_viewport.document_block_size() < (scroll_viewport.block_size() + 75)
+        # This can only be measured before the column layout is applied, so
+        # it is remembered for subsequent layouts.
+        single_screen = doc_fits_in_single_screen = scroll_viewport.document_block_size() < (scroll_viewport.block_size() + 75)
         first_layout = True
         svgs = document.getElementsByTagName('svg')
         has_svg = svgs.length > 0
@@ -274,18 +312,7 @@ def layout(is_single_page, on_resize):
             # Needed for some stupidly coded fixed layout EPUB comics, see for
             # instance: https://bugs.launchpad.net/calibre/+bug/1667357
             imgs[0].style.zIndex = '0'
-        if not single_screen and cps > 1:
-            num = cps - 1
-            elems = document.querySelectorAll('body > *')
-            if elems.length is 1:
-                # Workaround for the case when the content is wrapped in a
-                # 100% height <div>. This causes the generated page divs to
-                # not be in the correct location, at least in WebKit. See
-                # https://bugs.launchpad.net/bugs/1594657 for an example.
-                elems[0].style.height = 'auto'
-            while num > 0:
-                num -= 1
-                create_page_div()
+    update_page_divs(cps)
 
     n = cols_per_screen = cps
     # Calculate the column size so that cols_per_screen columns fit exactly in
@@ -307,7 +334,7 @@ def layout(is_single_page, on_resize):
     col_and_gap = col_size + gap
 
     set_important_css(document.body, column_gap=gap + 'px', column_width=col_size + 'px', column_rule='0px inset blue',
-        min_width='0', max_width='none', min_height='0', max_height='100vh', column_fill='auto',
+        min_width='0', max_width='none', min_height='0', max_height=scroll_viewport.height() + 'px', column_fill='auto',
         margin='0', border_width='0', padding='0', box_sizing='content-box',
         width=scroll_viewport.width() + 'px', height=scroll_viewport.height() + 'px', overflow_wrap='break-word'
     )
@@ -315,6 +342,7 @@ def layout(is_single_page, on_resize):
     # above the columns, which causes them to effectively be added to the
     # page margins (the margin collapse algorithm)
     document.body.style.setProperty('-webkit-margin-collapse', 'separate')
+    size_page_divs()
     c = first_child(document.body)
     if c:
         # Remove page breaks on the first few elements to prevent blank pages
@@ -346,7 +374,7 @@ def layout(is_single_page, on_resize):
             cols_per_screen = 1
             col_size = screen_inline
             col_and_gap = col_size + gap
-            document.body.style.columnWidth = f'100vw'
+            document.body.style.columnWidth = col_size + 'px'
 
     def check_column_sizes():
         nc = get_number_of_cols(True)
@@ -692,7 +720,12 @@ def next_spine_item(backward):
             'cols_per_screen': cols_per_screen, 'cols_left': number_of_cols_left(),
             'spine_index': csi.index, 'spine_name': csi.name, 'current_col': column_at(current_scroll_offset() + 10)
         }
-    get_boss().send_message('next_spine_item', previous=backward)
+
+    def send_request(animated):
+        get_boss().send_message('next_spine_item', previous=backward, animated=animated)
+
+    if not page_turner.start_spine_load(backward, send_request):
+        send_request(False)
 
 
 def is_return():
@@ -757,6 +790,8 @@ class HandleWheel:
                     self.do_section_jump(backward)
 
     def do_scroll(self, backward):
+        if not page_turner.prepare():
+            return
         if opts.paged_wheel_scrolls_by_screen:
             pos = previous_screen_location() if backward else next_screen_location()
         else:
@@ -764,10 +799,13 @@ class HandleWheel:
         if pos is -1:
             next_spine_item(backward)
         else:
-            scroll_to_pos(pos)
+            page_turner.scroll(scroll_to_pos.bind(None, pos))
 
     def do_section_jump(self, backward):
         get_boss().send_message('next_section', forward=not backward)
+
+page_turner.columns_per_screen = def ():
+    return cols_per_screen
 
 wheel_handler = HandleWheel()
 onwheel = wheel_handler.onwheel
@@ -776,6 +814,8 @@ onwheel = wheel_handler.onwheel
 def scroll_by_page(backward, by_screen, flip_if_rtl_page_progression):
     if flip_if_rtl_page_progression and rtl_page_progression():
         backward = not backward
+    if not page_turner.prepare():
+        return
 
     if by_screen:
         pos = previous_screen_location() if backward else next_screen_location()
@@ -794,7 +834,7 @@ def scroll_by_page(backward, by_screen, flip_if_rtl_page_progression):
             get_boss().report_human_scroll(scrolled_frac)
         else:
             get_boss().report_human_scroll()
-        scroll_to_pos(pos)
+        page_turner.scroll(scroll_to_pos.bind(None, pos))
 
 
 def scroll_to_extend_annotation(backward):

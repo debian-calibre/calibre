@@ -98,23 +98,92 @@ def read_info(outputdir: str, get_cover: bool) -> dict[str, str | bytes] | None:
     return ans
 
 
-def page_images(pdfpath: str, outputdir: str = '.', first: int = 1, last: int = 1, image_format: str = 'jpeg', prefix: str = 'page-images') -> None:
+def page_images(
+    pdfpath: str,
+    outputdir: str = '.',
+    first: int = 1,
+    last: int | None = 1,
+    image_format: str = 'jpeg',
+    prefix: str = 'page-images',
+    scale_to: int = 0,
+    singlefile: bool = False,
+) -> None:
+    """
+    Render pages first to last of the PDF as images. If last is None, render
+    all pages from first to the end. If scale_to is not zero, scale the images
+    so that their longer side is scale_to pixels. As there is no safe way to
+    pass non-ASCII paths to pdftoppm, use relative paths when the absolute
+    paths could contain non-ASCII characters.
+
+    The images are named prefix-N.ext where N is the page number, padded with
+    zeros to the number of digits of the page count of the PDF. If singlefile
+    is True, only the page first is rendered, to an image named prefix.ext
+    regardless of the page count.
+    """
     pdftoppm = get_tools()[1]
-    outputdir = os.path.abspath(outputdir)
+    page_range = ['-f', str(first)] + ([] if last is None else ['-l', str(last)])
+    if singlefile:
+        page_range.append('-singlefile')
+    scale = ['-scale-to', str(scale_to)] if scale_to else []
     try:
         check_call(
             pdftoppm,
             '-cropbox',
             '-' + image_format,
-            '-f',
-            str(first),
-            '-l',
-            str(last),
+            *page_range,
+            *scale,
             pdfpath,
             os.path.join(outputdir, prefix),
         )
     except subprocess.CalledProcessError as e:
         raise ValueError(f'Failed to render PDF, pdftoppm errorcode: {e.returncode}')
+
+
+# With fewer pages for each pdftoppm process, the start of the process costs more time than it saves
+MIN_PAGES_PER_PROCESS = 4
+
+
+def pdf_page_count(pdfpath: str) -> int:
+    """Return the page count of the PDF from pdfinfo, or 0 if pdfinfo fails."""
+    try:
+        raw = check_output(get_tools()[0], pdfpath)
+    except (OSError, subprocess.CalledProcessError) as e:
+        prints(f'pdfinfo failed to read the page count of the PDF: {e}')
+        return 0
+    q = re.search(rb'^Pages:\s*(\d+)', raw, flags=re.MULTILINE)
+    return int(q.group(1)) if q is not None else 0
+
+
+def render_all_pages(pdfpath: str, outputdir: str = '.', prefix: str = 'page-images', scale_to: int = 0, max_workers: int = 0) -> None:
+    """
+    Render all pages of the PDF as JPEG images, as page_images() does with
+    last=None, but with one pdftoppm process for each range of pages. The files
+    are the same, as pdftoppm pads the page number to the digits of the page
+    count of the PDF.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+
+    from calibre import detect_ncpus
+
+    # pdfinfo and pdftoppm both use poppler, so they agree on the page count
+    count = pdf_page_count(pdfpath)
+    workers = min(max_workers or detect_ncpus(), count // MIN_PAGES_PER_PROCESS)
+    if workers < 2:
+        page_images(pdfpath, outputdir, last=None, prefix=prefix, scale_to=scale_to)
+        return
+    step = -(-count // workers)
+    # The last range has no last page, so that no page is lost if the count is wrong
+    ranges = [(first, first + step - 1 if first + step <= count else None) for first in range(1, count + 1, step)]
+    try:
+        with ThreadPoolExecutor(max_workers=len(ranges)) as pool:
+            futures = [pool.submit(page_images, pdfpath, outputdir, first, last, 'jpeg', prefix, scale_to) for first, last in ranges]
+            for future in futures:
+                future.result()
+    except (ValueError, OSError, RuntimeError) as e:
+        # A failed range, or a process or thread that could not be started,
+        # gets one pdftoppm for all pages, as before
+        prints(f'Rendering the PDF pages in parallel failed, rendering them with one pdftoppm process: {e}')
+        page_images(pdfpath, outputdir, last=None, prefix=prefix, scale_to=scale_to)
 
 
 def is_pdf_encrypted(path_to_pdf: str) -> bool:

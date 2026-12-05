@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-POLISH" "1" "novembre 21, 2026" "9.19.0" "calibre"
+.TH "EBOOK-POLISH" "1" "dicembre 04, 2026" "9.20.0" "calibre"
 .SH NAME
 ebook-polish \- ebook-polish
 .INDENT 0.0
@@ -59,6 +59,11 @@ Ogni qualvolta vengono passati argomenti con degli spazi a \fBebook\-polish\fP, 
 .TP
 .B \-\-add\-soft\-hyphens, \-H
 Aggiungi trattini morbidi a tutte le parole nel libro. Questo permette al libro di essere impaginato meglio quando il testo è giustificato, nei lettori che non supportano la divisione in sillabe.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-cleanup
+Clean up the internals of the book. This performs the following actions: Fix any errors in the HTML markup of all HTML files in the book, such as unclosed tags. This is the same as the Fix HTML \- all files tool in the calibre e\-book editor. Remove all images that are not referenced by any HTML file in the book or by any stylesheet used by those files. The cover image is always kept. Check the book for errors and automatically fix all errors that can be fixed automatically. This is the same as running Check book in the calibre e\-book editor and then using Try to fix all fixable errors automatically. Rules that you have chosen to skip in the Check book tool of the editor are skipped here as well. Errors that cannot be fixed automatically are listed in the report. Beautify (pretty print) all HTML, CSS and XML files in the book, making them easier to read and edit. This is the same as the Beautify all files tool in the calibre e\-book editor. Note that unlike the other actions, this re\-formats the code of the book and can rename files, so it changes the internals of the book a lot more.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -98,7 +103,7 @@ Percorso a un file OPF. I metadati nel libro sono aggiornati dal file OPF.
 .INDENT 0.0
 .TP
 .B \-\-remove\-jacket
-Rimuovi una sovracopertina inserita precedentemente.
+Rimuovi una sovracopertina inserita in precedenza.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -118,7 +123,7 @@ Converti trattini, parentesi, apici, apostrofi, ecc. nelle loro rispettive forme
 .INDENT 0.0
 .TP
 .B \-\-subset\-fonts, \-f
-Creare un sottoinsieme dei caratteri significa fare in modo che un carattere integrato contenga solo i simboli utilizzati da quel carattere nel libro. Ciò riduce di molto la dimensione dei file dei caratteri (è comune dimezzarne la dimensione). Ad esempio, se il libro usa un carattere specifico per i titoli, la riduzione farà si che quel carattere contenga solo i simboli presenti attualmente nei titoli del libro. Oppure se il libro contiene la versione in corsivo e in grassetto di un carattere, ma il testo in grassetto o in corsivo è relativamente raro, oppure completamente assente, allora i caratteri in corsivo e grassetto possono essere ridotti a solamente alcuni simboli, oppure completamente eliminati. L\fB\(aq\fPunico svantaggio del ridurre i caratteri è che, se in seguito vuoi aggiungere altro testo al tuo libro, per il testo aggiunto potrebbero non essere sufficienti i caratteri integrati
+Ridurre i caratteri significa fare in modo che un carattere integrato contenga solo i simboli utilizzati da quel carattere nel libro. Ciò riduce di molto la dimensione dei file dei caratteri (è comune dimezzarne la dimensione). Ad esempio, se il libro usa un carattere specifico per i titoli, la riduzione farà si che quel carattere contenga solo i simboli presenti attualmente nei titoli del libro. Oppure se il libro contiene la versione in corsivo e in grassetto di un carattere, ma il testo in grassetto o in corsivo è relativamente raro, oppure completamente assente, allora i caratteri in corsivo e grassetto possono essere ridotti a solamente alcuni simboli, oppure completamente eliminati. L\fB\(aq\fPunico svantaggio del ridurre i caratteri è che, se in seguito vuoi aggiungere altro testo al tuo libro, per il testo aggiunto potrebbero non essere sufficienti i caratteri integrati
 .UNINDENT
 .INDENT 0.0
 .TP

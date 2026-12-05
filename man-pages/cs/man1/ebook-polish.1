@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-POLISH" "1" "listopadu 21, 2026" "9.19.0" "calibre"
+.TH "EBOOK-POLISH" "1" "prosince 04, 2026" "9.20.0" "calibre"
 .SH NAME
 ebook-polish \- ebook-polish
 .INDENT 0.0
@@ -58,6 +58,11 @@ Kdykoliv předáváte parametry pro \fBebook\-polish\fP, který mají mezery, uz
 .TP
 .B \-\-add\-soft\-hyphens, \-H
 Přidat pohyblivé spojovníky do všech slov v knize. To umožní knihu lépe vykreslit, když je text zarovnán do bloku, ve čtečkách, které nepodporují dělení slov.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-cleanup
+Vyčistit vnitřní prvky knihy. Provedou se následující akce: Opravit všechny chyby ve značkování HTML ve všech souborech HTML v knize, například neuzavřené značky. Jde o stejnou funkci jako nástroj Opravit HTML \- všechny soubory v Editoru knih calibre. Odebrat všechny obrázky, na které neodkazuje žádný soubor HTML v knize ani žádná šablona stylů používaná těmito soubory. Obrázek obálky se vždy zachová. Zkontrolovat knihu a automaticky opravit všechny chyby, které lze opravit automaticky. Jde o stejný postup jako při spuštění nástroje Zkontrolovat knihu v Editoru knih calibre a následném použití volby Pokusit se opravit všechny opravitelné chyby automaticky. Pravidla, která jste v nástroji Zkontrolovat knihu editoru vybrali k vynechání, se vynechají i zde. Chyby, které nelze automaticky opravit, budou uvedeny v hlášení. Zkrášlit (přehledně naformátovat) všechny soubory HTML, CSS a XML v knize, aby se snáze četly a upravovaly. Jde o stejnou funkci jako nástroj Zkrášlit všechny soubory v Editoru knih calibre. Na rozdíl od ostatních akcí tato akce mění formátování kódu knihy a může přejmenovat soubory, takže její zásahy do vnitřních prvků knihy jsou mnohem větší.
 .UNINDENT
 .INDENT 0.0
 .TP

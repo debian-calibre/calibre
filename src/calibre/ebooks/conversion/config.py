@@ -201,7 +201,7 @@ def get_output_formats(preferred_output_format: str | None) -> list[str]:
         if pfo and pfo not in fmts and pfo in all_formats:
             fmts.append(pfo)
     else:
-        fmts = list(sorted(all_formats, key=lambda x: {'EPUB': '!A', 'AZW3': '!B', 'MOBI': '!C'}.get(x.upper(), x)))
+        fmts = sorted(all_formats, key=lambda x: {'EPUB': '!A', 'AZW3': '!B', 'MOBI': '!C'}.get(x.upper(), x))
     return fmts
 
 
@@ -241,6 +241,7 @@ OPTIONS = {
             'no_images',
             'unwrap_factor',
             'pdf_engine',
+            'pdf_image_size',
             'pdf_header_skip',
             'pdf_footer_skip',
             'pdf_header_regex',
@@ -337,6 +338,7 @@ OPTIONS = {
             'docx_custom_page_size',
             'docx_no_cover',
             'docx_no_toc',
+            'docx_notes',
             'docx_page_margin_left',
             'docx_page_margin_top',
             'docx_page_margin_right',

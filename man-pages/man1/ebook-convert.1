@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-CONVERT" "1" "November 21, 2026" "9.19.0" "calibre"
+.TH "EBOOK-CONVERT" "1" "December 04, 2026" "9.20.0" "calibre"
 .SH NAME
 ebook-convert \- ebook-convert
 .INDENT 0.0
@@ -202,7 +202,7 @@ Transliterate Unicode characters to an ASCII representation. Use with care becau
 .INDENT 0.0
 .TP
 .B \-\-base\-font\-size
-The base font size in pts. All font sizes in the produced book will be rescaled based on this size. By choosing a larger size you can make the fonts in the output bigger and vice versa. By default, when the value is zero, the base font size is chosen based on the output profile you chose.
+The base font size in pts. All font sizes in the produced book will be rescaled based on this size. By choosing a larger size you can make the fonts in the output bigger and vice versa. By default, when the value is zero, the base font size is chosen based on the output profile you chose, except for PDF output, where the default font size from the PDF output options is used.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -835,7 +835,7 @@ Do not extract images from the document
 .INDENT 0.0
 .TP
 .B \-\-pdf\-engine
-The PDF engine to use, the \fB\(dq\fPcalibre\fB\(dq\fP engine is recommended as it has automatic header and footer removal. Choices: calibre, pdftohtml
+The PDF engine to use, the \fB\(dq\fPcalibre\fB\(dq\fP engine is recommended as it has automatic header and footer removal. The \fB\(dq\fPimages\fB\(dq\fP engine does not extract any text, instead it turns every page into an image, as it looks in the PDF. Use it for scanned books that have no text, or whose layout should not change. Choices: calibre, pdftohtml, images
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -856,6 +856,11 @@ Regular expression to remove lines at the top of a page. This only looks at the 
 .TP
 .B \-\-pdf\-header\-skip
 Skip everything to the specified number of pixels at the top of a page. Negative numbers mean auto\-detect and remove headers, zero means do not remove headers and positive numbers mean remove headers that appear above that many pixels from the top of the page. Works only with the new PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-image\-size
+The size, in pixels, of the longer side of the images of the pages. Zero means that the size of the images depends on the size of the pages in the PDF, at 150 pixels per inch. Works only with the images engine. Default: 1600
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1020,6 +1025,11 @@ Do not insert the book cover as an image at the start of the document. If you us
 .TP
 .B \-\-docx\-no\-toc
 Do not insert the table of contents as a page at the start of the document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-notes
+How to output footnotes and endnotes. With footnotes they are converted into native Word footnotes, with endnotes into native Word endnotes and with links they are left as hyperlinks to the notes text. Notes are detected using semantic markup, if present, or else superscripted links whose destination links back to them. Default is footnotes.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1425,7 +1435,7 @@ Add a Table of Contents at the end of the PDF that lists page numbers. Useful if
 .INDENT 0.0
 .TP
 .B \-\-pdf\-default\-font\-size
-The default font size (in pixels)
+The default font size (in pixels). When the base font size in the Look & feel section is zero, this is used as the base font size, i.e. the size of the bulk of the text in the document. When the base font size is set, it is used for the text instead.
 .UNINDENT
 .INDENT 0.0
 .TP

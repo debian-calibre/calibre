@@ -110,23 +110,78 @@ def queue_job(ctx: Context, copy_format_to: Callable[[IO[bytes]], object], bhash
 
 
 last_final_clean_time: float = 0
+# Rendered books not accessed for this long are deleted from the cache
+CLEAN_INTERVAL: float = 24 * 60 * 60
+# Mark a book as in use at most once every this many seconds while its files
+# are being downloaded, to avoid a filesystem write for every file
+TOUCH_INTERVAL: float = CLEAN_INTERVAL / 24
 
 
-def clean_final(interval: float = 24 * 60 * 60) -> None:
+def last_access_path(entry: str) -> str:
+    # The mtime of the manifest is the last time the book was opened. Entries
+    # left without one by a failed force reload or an incomplete delete use
+    # their own mtime instead, as do stray files.
+    mpath = os.path.join(entry, 'calibre-book-manifest.json')
+    try:
+        os.stat(mpath)
+    except FileNotFoundError, NotADirectoryError:
+        return entry
+    return mpath
+
+
+def mark_in_use(ctx: Context, base: str) -> None:
+    # Called after a file from the rendered book at base has been opened, to
+    # stop clean_final() from deleting the book while it is being read. The
+    # viewer always fetches the manifest, which marks the book as in use,
+    # before fetching files, so this only matters for downloads lasting longer
+    # than TOUCH_INTERVAL and for other clients.
+    try:
+        path = last_access_path(base)
+        if time.time() - os.path.getmtime(path) < TOUCH_INTERVAL:
+            # Recently marked, far from expiry, no need to take the lock
+            return
+        # Serialize with clean_final() which runs under cache_lock so that a
+        # book cannot be deleted between its expiry check and its removal
+        # after having been marked here
+        with cache_lock:
+            os.utime(path, None)
+    except FileNotFoundError:
+        pass  # the book was deleted after the file was opened, nothing to keep
+    except OSError as e:
+        if ctx.log is not None:
+            ctx.log.warn(f'Failed to mark rendered book {base!r} as in use, it may be removed from the cache while being read: {e}')
+
+
+def clean_final(interval: float = CLEAN_INTERVAL) -> str | None:
+    # Must be called with cache_lock held. Moves books that have not been
+    # accessed for interval seconds into a trash directory and returns it, so
+    # that the caller can delete it after releasing cache_lock, as there may
+    # be very many of them.
     global last_final_clean_time
     now = time.time()
     if now - last_final_clean_time < interval:
-        return
+        return None
     last_final_clean_time = now
-    fdir = os.path.join(books_cache_dir(), 'f')
+    base = books_cache_dir()
+    fdir = os.path.join(base, 'f')
+    trash: str | None = None
     for x in os.listdir(fdir):
+        path = os.path.join(fdir, x)
         try:
-            tm = os.path.getmtime(os.path.join(fdir, x, 'calibre-book-manifest.json'))
+            tm = os.path.getmtime(last_access_path(path))
         except OSError:
             continue
         if now - tm >= interval:
             # This book has not been accessed for a long time, delete it
-            safe_remove(x)
+            if trash is None:
+                # Any leftovers from a crash are removed by queue_job() at startup
+                trash = tempfile.mkdtemp('', 'trash-', os.path.join(base, 's'))
+            try:
+                os.rename(path, os.path.join(trash, x))
+            except OSError:
+                # Can fail on Windows if a file in it is open
+                safe_remove(path)
+    return trash
 
 
 def rename_with_retry(a: str, b: str, sleep_time: float = 1) -> None:
@@ -141,6 +196,7 @@ def rename_with_retry(a: str, b: str, sleep_time: float = 1) -> None:
 
 
 def job_done(job: Job) -> None:
+    trash: str | None = None
     with cache_lock:
         bhash, pathtoebook, tdir = cast('tuple[str, str, str]', job.data)
         queued_jobs.pop(bhash, None)
@@ -150,7 +206,6 @@ def job_done(job: Job) -> None:
             safe_remove(tdir, False)
         else:
             try:
-                clean_final()
                 dest = os.path.join(books_cache_dir(), 'f', bhash)
                 safe_remove(dest, False)
                 rename_with_retry(tdir, dest)
@@ -158,6 +213,11 @@ def job_done(job: Job) -> None:
                 import traceback
 
                 failed_jobs[bhash] = (False, traceback.format_exc())
+            # Done after the book is in place so that a failure here does not
+            # fail rendering, errors are logged by the job manager
+            trash = clean_final()
+    if trash is not None:
+        safe_remove(trash, False)
 
 
 @endpoint('/book-manifest/{book_id}/{fmt}', postprocess=json, types={'book_id': int})
@@ -216,11 +276,14 @@ def book_file(ctx: Context, rd: RequestData, book_id: int, fmt: str, size: int, 
     except ValueError:
         raise HTTPNotFound(f'No book file with hash: {bhash} and name: {name}')
     try:
-        return rd.filesystem_file_with_custom_etag(open(mpath, 'rb'), bhash, name)
+        ans = rd.filesystem_file_with_custom_etag(open(mpath, 'rb'), bhash, name)  # ruff: ignore[open-file-with-context-handler]
     except OSError as e:
-        if e.errno != errno.ENOENT:
-            raise
-        raise HTTPNotFound(f'No book file with hash: {bhash} and name: {name}')
+        # Opening a directory fails with EACCES on Windows
+        if e.errno in (errno.ENOENT, errno.EISDIR, errno.ENOTDIR) or os.path.isdir(mpath):
+            raise HTTPNotFound(f'No book file with hash: {bhash} and name: {name}')
+        raise
+    mark_in_use(ctx, base)
+    return ans
 
 
 @endpoint('/book-get-last-read-position/{library_id}/{+which}', postprocess=json)

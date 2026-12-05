@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-POLISH" "1" "noviembre 21, 2026" "9.19.0" "calibre"
+.TH "EBOOK-POLISH" "1" "diciembre 04, 2026" "9.20.0" "calibre"
 .SH NAME
 ebook-polish \- ebook-polish
 .INDENT 0.0
@@ -61,6 +61,11 @@ Cuando alguno de los argumentos de \fBebook\-polish\fP contenga espacios, pónga
 .TP
 .B \-\-add\-soft\-hyphens, \-H
 Se añaden guiones discrecionales a todas las palabras del libro. Esto permite que el libro se muestre mejor con texto justificado en lectores que no permiten la división de palabras.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-cleanup
+Limpiar el código del libro. Esto realiza las siguientes acciones: Corregir errores en el marcado HTML de todos los archivos HTML del libro, como etiquetas sin cerrar. Esto es lo mismo que la herramienta Corregir HTML \- todos los archivos en el editor de libros electrónicos de calibre. Eliminar todas las imágenes que no se referencian en ningún archivo HTML del libro ni en ninguna hoja de estilos usada por esos archivos. La imagen de portada siempre se mantiene. Comprobar errores en el libro y corregir todos los que se pueden corregir automáticamente. Esto es lo mismo que ejecutar Comprobar libro en el editor de libros electrónicos de calibre y usar Intentar corregir todos los errores posibles automáticamente. Las reglas que haya elegido omitir en la herramienta Comprobar libro del editor también se omiten aquí. Los errores que no puedan corregirse automáticamente se muestran en el informe. Embellecer todos los archivos HTML, CSS y XML del libro, haciendo que sean más fáciles de leer y modificar. Esto es lo mismo que la herramienta Embellecer todos los archivos en el editor de libros electrónicos de calibre. Tenga en cuenta que a diferencia de otras acciones, esto reorganiza el código del libro y puede cambiar el nombre de los archivos, por lo que el código del libro cambia mucho más.
 .UNINDENT
 .INDENT 0.0
 .TP

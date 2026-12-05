@@ -147,7 +147,7 @@ def parse_index(raw=None):  # {{{
 
     dpat = re.compile(r'''(?is)Donate\s*:\s*<a\s+href=['"](.+?)['"]''')
     key_pat = re.compile(r'''(?is)(History|Uninstall)\s*:\s*([^<;]+)[<;]''')
-    seen = {}
+    entries = []
     dep_start = -1
     category_offsets = []
     deprecated_category = 'Deprecated/Renamed/Retired'
@@ -183,11 +183,17 @@ def parse_index(raw=None):  # {{{
                 uninstall = tuple(x.strip() for x in m.group(2).strip().split(','))
 
         thread_id = url_to_plugin_id(url, deprecated)
-        if thread_id in seen:
-            raise ValueError(f'thread_id for {seen[thread_id]} and {name} is the same: {thread_id}')
-        seen[thread_id] = name
-        entry = IndexEntry(name, url, donate, history, uninstall, deprecated, thread_id, category)
-        yield entry
+        entries.append(IndexEntry(name, url, donate, history, uninstall, deprecated, thread_id, category))
+
+    names_by_thread_id = {}
+    for entry in entries:
+        names_by_thread_id.setdefault(entry.thread_id, []).append(entry.name)
+    conflicts = {tid: names for tid, names in names_by_thread_id.items() if len(names) > 1}
+    for thread_id, names in conflicts.items():
+        log(f'Ignoring plugins with the same thread_id ({thread_id}):', ', '.join(names))
+    for entry in entries:
+        if entry.thread_id not in conflicts:
+            yield entry
 
 
 # }}}
@@ -252,6 +258,18 @@ def convert_node(fields, x, names=None, import_data=None):
             return x.right.value
     elif name == 'Attribute':
         return conv(getattr(conv(x.value), x.attr))
+    elif name == 'IfExp':
+        # Conditional expressions like: description = 'x' if _ES else 'y'
+        # The test usually depends on runtime state (such as the UI
+        # language) that cannot be evaluated statically, so use the else
+        # branch, which is conventionally the default, unless the test is
+        # a literal constant.
+        if x.test.__class__.__name__ == 'Constant':
+            return conv(x.body if x.test.value else x.orelse)
+        try:
+            return conv(x.orelse)
+        except TypeError, ValueError:
+            return conv(x.body)
     raise TypeError(f'Unknown datatype {x} for fields: {fields}')
 
 
@@ -905,6 +923,30 @@ class FullAnnotPlugin(FileTypePlugin):
         'minimum_calibre_version': (0, 9, 42),
     }
     assert parse_metadata(raw5, None, None) == vals5
+
+    # Test: conditional expressions with a runtime dependent test
+    raw6 = b'''\
+from calibre.customize import InterfaceActionBase
+from calibre.utils.localization import get_lang
+
+_ES = get_lang().startswith('es')
+
+class CondPlugin(InterfaceActionBase):
+    name = 'CondPlugin'
+    description = 'Descripcion' if _ES else 'Description'
+    author = 'Cond Author'
+    version = (1, 0, 0) if True else (2, 0, 0)
+    minimum_calibre_version = (5, 0, 0)
+    '''
+    vals6 = {
+        'name': 'CondPlugin',
+        'description': 'Description',
+        'supported_platforms': ['windows', 'osx', 'linux'],
+        'author': 'Cond Author',
+        'version': (1, 0, 0),
+        'minimum_calibre_version': (5, 0, 0),
+    }
+    assert parse_metadata(raw6, None, None) == vals6
 
 
 # }}}

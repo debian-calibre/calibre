@@ -219,6 +219,9 @@ class Cache:
 
     EventType = EventType
     fts_indexing_sleep_time: float = 4  # seconds
+    # Tests that do not need page counts set this to False to avoid starting
+    # a worker process to count pages whenever an ebook format is added
+    maintain_page_counts_in_background: bool = True
     server_library_id: str = ''
 
     def __init__(self, backend: DB, library_database_instance: LibraryDatabase | None = None) -> None:
@@ -226,7 +229,8 @@ class Cache:
         self.is_doing_rebuild_or_vacuum = False
         self.backend = backend
         self.maintain_page_counts = MaintainPageCounts(self)
-        self.maintain_page_counts.start()
+        if self.maintain_page_counts_in_background:
+            self.maintain_page_counts.start()
         # We want templates to have access to LibraryDatabase if we have it,
         # otherwise this instance (Cache)
         self.database_instance = weakref.ref(self) if library_database_instance is None else weakref.ref(library_database_instance)
@@ -1147,6 +1151,13 @@ class Cache:
     def all_field_for(self, field: MultipleFieldName, book_ids: Iterable[int], default_value: object = None) -> dict[int, tuple[str, ...]]: ...
     @overload
     def all_field_for(self, field: Literal['identifiers'], book_ids: Iterable[int], default_value: object = None) -> dict[int, dict[str, str]]: ...
+    @overload
+    # title is NOT NULL in the database so it is always a string for valid book ids
+    def all_field_for(self, field: Literal['title'], book_ids: Iterable[int]) -> dict[int, str]: ...
+    @overload
+    def all_field_for(self, field: StrFieldName, book_ids: Iterable[int]) -> dict[int, str | None]: ...
+    @overload
+    def all_field_for[D](self, field: StrFieldName, book_ids: Iterable[int], default_value: D) -> dict[int, str | D]: ...
     @overload
     def all_field_for(self, field: str, book_ids: Iterable[int]) -> dict[int, FieldValue]: ...
     @overload
@@ -3691,7 +3702,7 @@ class Cache:
     _get_books_for_category = get_books_for_category
 
     @read_api
-    def split_if_is_multiple_composite(self, f: str, val: str) -> str | list[str]:
+    def split_if_is_multiple_composite[T](self, f: str, val: T) -> T | list[str]:
         """
         If f is a composite column lookup key and the column is is_multiple then
         split v into unique non-empty values. The comparison is case sensitive.
@@ -3701,7 +3712,7 @@ class Cache:
         fm = self.field_metadata.get(f, None)
         if fm and fm['datatype'] == 'composite' and fm['is_multiple']:
             sep = fm['is_multiple'].get('cache_to_list', ',')
-            return list({v.strip() for v in val.split(sep) if v.strip()})
+            return list({v.strip() for v in cast('str', val).split(sep) if v.strip()})
         return val
 
     _split_if_is_multiple_composite = split_if_is_multiple_composite

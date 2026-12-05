@@ -26,7 +26,8 @@ from read_book.open_book import remove_recently_opened
 from read_book.prefs.head_foot import set_time_formatter
 from read_book.view import View
 from session import (
-    apply_reader_profile, default_interface_data, local_storage, session_defaults, settings_for_reader_profile
+    apply_reader_profile, default_interface_data, forget_current_reader_profile, local_storage, session_defaults,
+    set_current_reader_profile, settings_for_reader_profile
 )
 from utils import debounce, encode_query_with_path, parse_url_params
 from viewer.constants import FAKE_HOST, FAKE_PROTOCOL
@@ -80,7 +81,7 @@ profiles_callbacks = {'all': None, 'saved': None}
 
 @from_python
 @no_prune
-def profile_response(which, x):
+def profile_response(which, x, profile_name):
     if which is 'all-profiles':
         profiles_callbacks.all(x)
         profiles_callbacks.all = None
@@ -90,13 +91,18 @@ def profile_response(which, x):
     elif which is 'apply-profile':
         sd = get_session_data()
         apply_reader_profile(sd, x)
+        set_current_reader_profile(sd, profile_name)
         if view:
             view.preferences_changed()
         ui_operations.apply_profile(x)
     elif which is 'request-save':
         sd = get_session_data()
         settings = settings_for_reader_profile(sd)
-        save_profile(x, settings, def (): pass;)
+        save_profile(x, settings, def ():
+            set_current_reader_profile(get_session_data(), x)
+        )
+    elif which is 'profile-deleted':
+        forget_current_reader_profile(get_session_data(), x)
 
 
 def get_all_profiles(proceed):
@@ -282,6 +288,8 @@ def generic_action(which, data):
         remove_recently_opened(data.path)
     elif which is 'add-notes-or-create-highlight':
         view.add_notes_or_create_highlight(data.notes, data.style)
+    elif which is 'page-turn-ready':
+        view.page_turn_ready(data)
 
 
 @from_python
@@ -488,6 +496,8 @@ if window is window.top:
             to_python.new_bookmark(data)
     ui_operations.toggle_inspector = def ():
         to_python.toggle_inspector()
+    ui_operations.page_turn = def (which, data):
+        to_python.page_turn(which, data or None)
     ui_operations.content_file_changed = def (name):
         to_python.content_file_changed(name)
     ui_operations.update_last_read_position = def (cfi, pos_frac):

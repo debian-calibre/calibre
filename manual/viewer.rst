@@ -44,6 +44,14 @@ presented continuously, like in a web browser. You can switch between them
 using the viewer :guilabel:`Preferences` under :guilabel:`Page layout` or by pressing the
 :kbd:`Ctrl+M` key.
 
+In paged mode, page turns can optionally be animated, with the page sliding,
+covering the previous page, fading in or, in the calibre E-book viewer
+program, curling over like the page of a paper book. You can choose the animation and its
+duration in the viewer :guilabel:`Preferences` under :guilabel:`Scrolling
+behavior`. Animations are off by default and are used only for page turns
+made with the keyboard, mouse, touch gestures or clicks in the margins, not
+when jumping to a different location in the book.
+
 
 Bookmarks
 ^^^^^^^^^^^^
@@ -77,7 +85,8 @@ viewer controls.
 You can use this location information to unambiguously refer to parts of the
 books when discussing it with friends or referring to it in other works. You
 can enter these locations under :guilabel:`Go to->Location` in the viewer
-controls.
+controls. To jump halfway through the book, enter ``50%``. Decimal percentages
+such as ``37.5%`` also work.
 
 There is a URL you can copy to the clipboard and paste into other programs
 or documents. Clicking on this URL will open the book in the calibre E-book viewer at
@@ -129,6 +138,15 @@ the username of the Content server viewer to sync with. Use the special value
 ``*`` to sync with anonymous users.
 
 
+Accessibility information
+---------------------------
+
+For EPUB books, open :guilabel:`Go to->Metadata` in the viewer controls to see
+the book's declared accessibility information. This can include a summary,
+available reading modes, navigation features and hazards such as flashing
+content. If the book supplies no information about hazards, the viewer reports
+that separately from an explicit declaration of no hazards.
+
 Read aloud
 ------------
 
@@ -140,6 +158,12 @@ synthesized from the text using either the `Piper
 operating system services for text-to-speech. You can change the backend and
 the voice being used by clicking the gear icon in the bar that is displayed
 while :guilabel:`Read aloud` is active.
+
+To have reading pause by itself after a while, for example when listening in
+bed, click the moon icon in the :guilabel:`Read aloud` bar and choose how long
+to read for. When the time is up, reading pauses and you can continue from
+the same place by clicking :guilabel:`Resume reading`. Click the moon icon
+again to see when reading will pause, change the time or turn the timer off.
 
 You can also read aloud highlighted passages by adding the :guilabel:`Read aloud` button to
 the selection bar in the viewer preferences under :guilabel:`Selection
@@ -270,6 +294,15 @@ Zooming in on images
 You can zoom in to show an image at full size in a separate window by either
 double clicking or long tapping on it. You can also right click on it and
 choose :guilabel:`View image`.
+
+
+Viewing large tables
+----------------------
+
+Tables cannot be reflowed, so in paged mode, large tables can get cut off. To
+see the entire table, right click on it and choose :guilabel:`View table`. This
+will show the table in a popup window that can be scrolled. Alternatively,
+switch to flow mode, in which tables are never cut off.
 
 
 Syncing with a paper edition of the current book

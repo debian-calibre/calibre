@@ -245,12 +245,7 @@ IGNORED_DEPENDENCY_CVES = [
     'CVE-2026-115559',  # fixed only in unreleased python
     'CVE-2026-115791',  # fixed only in unreleased python
     'CVE-2026-19552',  # fixed only in unreleased python
-    # openssl, all fixed only in unreleased versions
-    'CVE-2026-95692',
-    'CVE-2026-107496',
-    'CVE-2026-95691',
-    'CVE-2026-88823',
-    'CVE-2026-88822',
+    'CVE-2026-107784',  # fixed only in unreleased python
     # libtiff
     'CVE-2025-8851',  # this is erroneously marked as fixed in the database but no release of libtiff has been made with the fix
     # hyphen

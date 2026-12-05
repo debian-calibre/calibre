@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-POLISH" "1" "novembre 21, 2026" "9.19.0" "calibre"
+.TH "EBOOK-POLISH" "1" "décembre 04, 2026" "9.20.0" "calibre"
 .SH NAME
 ebook-polish \- ebook-polish
 .INDENT 0.0
@@ -57,6 +57,11 @@ Chaque fois que vous passez à \fBebook\-polish\fP des arguments comportant des 
 .TP
 .B \-\-add\-soft\-hyphens, \-H
 Ajouter des traits d\fB\(aq\fPunion conditionnels à tous les mots du livre. Cela permet au livre d\fB\(aq\fPêtre mieux affiché lorsque le texte est justifié, pour les lecteurs ne supportant pas la césure.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-cleanup
+Nettoyer le contenu interne du livre. Cette opération effectue les actions suivantes\ : Corriger toutes les erreurs dans le balisage HTML de tous les fichiers HTML du livre, telles que les balises non fermées. Cela correspond à l\fB\(aq\fPoutil Réparer l\fB\(aq\fPHTML \- tous les fichiers de l\fB\(aq\fPéditeur de livre numérique de Calibre. Supprimer toutes les images qui ne sont référencées par aucun fichier HTML du livre ni par aucune feuille de style utilisée par ces fichiers. L\fB\(aq\fPimage de couverture est toujours conservée. Vérifier le livre à la recherche d\fB\(aq\fPerreurs et corriger automatiquement toutes celles qui peuvent l\fB\(aq\fPêtre. Cela revient à exécuter la fonction Vérifier le livre dans l\fB\(aq\fPéditeur de livre numérique de Calibre, puis à utiliser l\fB\(aq\fPoption Essayer de corriger toutes les erreurs réparables. Les règles que vous avez choisi d\fB\(aq\fPignorer dans l\fB\(aq\fPoutil Vérifier le livre de l\fB\(aq\fPéditeur sont également ignorées ici. Les erreurs qui ne peuvent pas être corrigées automatiquement sont répertoriées dans le rapport. Embellir la mise en forme de tous les fichiers HTML, CSS et XML du livre, afin de faciliter leur lecture et leur modification. Cela revient à utiliser l\fB\(aq\fPoutil Embellir tous les fichiers de l\fB\(aq\fPéditeur de livres électroniques de Calibre. Notez que, contrairement aux autres actions, celle\-ci reformate le code du livre et peut renommer des fichiers, elle modifie donc beaucoup plus en profondeur la structure interne du livre.
 .UNINDENT
 .INDENT 0.0
 .TP

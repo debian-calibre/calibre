@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-12 07:53+0000\n"
+"POT-Creation-Date: 2026-12-02 11:20+0000\n"
 "PO-Revision-Date: 2014-06-17 08:36+0000\n"
 "Last-Translator: toshi oota <ppp15479@gmail.com>, 2021\n"
 "Language-Team: Japanese (http://app.transifex.com/calibre/calibre/language/ja/)\n"
@@ -94,11 +94,22 @@ msgid ""
 "layout` or by pressing the :kbd:`Ctrl+M` key."
 msgstr "ビューアには「ページ」と「フロー」というふたつのモードがあります。ページモードでは本の内容は紙の本のようにページごとに表示されます。フローモードでは Web ブラウザでの表示のようにテキストが連続的に表示されます。このふたつのモードを切り替えるには、:guilabel:`環境設定` の下の :guilabel:`ページレイアウト` へ行くか、:kbd:`Ctrl+M` キーを押下します。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:49
+#: ../../../__w/calibre/calibre/manual/viewer.rst:47
+msgid ""
+"In paged mode, page turns can optionally be animated, with the page sliding,"
+" covering the previous page, fading in or, in the calibre E-book viewer "
+"program, curling over like the page of a paper book. You can choose the "
+"animation and its duration in the viewer :guilabel:`Preferences` under "
+":guilabel:`Scrolling behavior`. Animations are off by default and are used "
+"only for page turns made with the keyboard, mouse, touch gestures or clicks "
+"in the margins, not when jumping to a different location in the book."
+msgstr "ページモードでは、ページめくりにアニメーションを付けられます。ページがスライドして前のページを覆うもの、フェードインするもの、calibre の電子書籍ビューアのプログラムでは紙の本のページのようにめくれるものがあります。アニメーションの種類と長さは、ビューアの :guilabel:`環境設定` の :guilabel:`スクロール動作` で選べます。アニメーションは既定ではオフで、キーボード、マウス、タッチ操作、余白のクリックでページをめくるときだけに使われます。本の別の場所に移動するときには使われません。"
+
+#: ../../../__w/calibre/calibre/manual/viewer.rst:57
 msgid "Bookmarks"
 msgstr "ブックマーク"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:51
+#: ../../../__w/calibre/calibre/manual/viewer.rst:59
 msgid ""
 "When you are in the middle of a book and close the E-book viewer, it will "
 "remember where you stopped reading and return there the next time you open "
@@ -111,11 +122,11 @@ msgid ""
 "the viewer preferences."
 msgstr "本の途中で電子書籍ビューアを終了するとき、ビューアはどこまで読んだかを記憶し、次にその本を開いたときにそのページから開始します。またビューアコントロールにある :guilabel:`ブックマーク` ボタンを使うか :kbd:`Ctrl+B` キーを押すことにより、本の中にブックマークを設定することもできます。EPUB 形式の本を読むときには、このブックマークは EPUB ファイル自体の中に保存されます。ブックマークを追加して、そのファイルを友人に送ることも可能です。受け取った人がファイルを開くと、保存されたブックマークを見ることができます。この動作は、ビューア設定の :guilabel:`その他` セクションで無効にすることができます。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:62
+#: ../../../__w/calibre/calibre/manual/viewer.rst:70
 msgid "Table of Contents"
 msgstr "目次"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:64
+#: ../../../__w/calibre/calibre/manual/viewer.rst:72
 msgid ""
 "If the book you are reading defines a Table of Contents, you can access it "
 "by pressing the :guilabel:`Table of Contents` button. This will bring up a "
@@ -123,45 +134,46 @@ msgid ""
 "portion of the book."
 msgstr "読んでいる本に目次が定義されていれば、:guilabel:`目次` ボタンを押して開くことができます。こうすると本の中の章の一覧が表示されます。一覧の上でクリックすると、どこでもその章の位置へ飛ぶことができます。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:71
+#: ../../../__w/calibre/calibre/manual/viewer.rst:79
 msgid "Navigating by location"
 msgstr "場所を指定した移動"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:73
+#: ../../../__w/calibre/calibre/manual/viewer.rst:81
 msgid ""
 "E-books, unlike paper books, have no concept of pages. You can refer to "
 "precise locations in e-books using the :guilabel:`Go to->Location` "
 "functionality in the viewer controls."
 msgstr "電子書籍は紙の書籍と異なり、ページという概念がありません。電子書籍内の正確な位置はビューアコントロールにある :guilabel:`移動 -> 位置` 機能を使って参照できます。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:77
+#: ../../../__w/calibre/calibre/manual/viewer.rst:85
 msgid ""
 "You can use this location information to unambiguously refer to parts of the"
 " books when discussing it with friends or referring to it in other works. "
 "You can enter these locations under :guilabel:`Go to->Location` in the "
-"viewer controls."
-msgstr "この位置情報を使えば、友人と本の内容について議論するときや、他の著作物で内容を参照する場合などに正確な位置を参照することができます。こうした場所は、ビューアコントロールの :guilabel:`移動 -> 位置` に入力できます。"
+"viewer controls. To jump halfway through the book, enter ``50%``. Decimal "
+"percentages such as ``37.5%`` also work."
+msgstr "この位置情報を使えば、友人と本の内容について議論するときや、他の著作物で内容を参照する場合などに正確な位置を参照することができます。こうした場所は、ビューアコントロールの :guilabel:`移動 -> 位置` に入力できます。本の半分の位置に移動するには ``50%`` と入力します。``37.5%`` のような小数のパーセントも使えます。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:82
+#: ../../../__w/calibre/calibre/manual/viewer.rst:91
 msgid ""
 "There is a URL you can copy to the clipboard and paste into other programs "
 "or documents. Clicking on this URL will open the book in the calibre E-book "
 "viewer at the current location."
 msgstr "クリップボードにコピーしたり、他のプログラムやドキュメント内に貼り付けることのできる URL があります。この URL の上でクリックすると calibre 電子書籍ビューアでその本の現在の位置を開きます。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:86
+#: ../../../__w/calibre/calibre/manual/viewer.rst:95
 msgid ""
 "If you click on links inside the e-book to take you to different parts of "
 "the book, such as an endnote, you can use the :guilabel:`Back` and "
 ":guilabel:`Forward` buttons in the top left corner of the viewer controls. "
 "These buttons behave just like those in a web browser."
-msgstr "電子書籍の中にあるリンクをクリックして本の中の別の場所、たとえば文末脚注などへ移動したとき、ビューアコントロールの左上にある :guilabel:`戻る` や :guilabel:`進む` ボタンを使うことができます。これらのボタンは Web ブラウザの同名のボタンと同じように動作します。"
+msgstr "電子書籍の中にあるリンクをクリックして本の中の別の場所、たとえば巻末注などへ移動したとき、ビューアコントロールの左上にある :guilabel:`戻る` や :guilabel:`進む` ボタンを使うことができます。これらのボタンは Web ブラウザの同名のボタンと同じように動作します。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:92
+#: ../../../__w/calibre/calibre/manual/viewer.rst:101
 msgid "Reference mode"
 msgstr "参照モード"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:94
+#: ../../../__w/calibre/calibre/manual/viewer.rst:103
 msgid ""
 "calibre also has a very handy :guilabel:`Reference mode`. You can turn it on"
 " by clicking the :guilabel:`Reference mode` button in the viewer controls.  "
@@ -169,7 +181,7 @@ msgid ""
 " start, made up of the section and paragraph numbers."
 msgstr "また calibre には便利な :guilabel:`参照モード` があります。ビューアコントロールにある :guilabel:`参照モード` をクリックすると有効にできます。これを有効にすると、すべての段落の先頭に番号が表示されます。この番号は章番号と段落番号の組み合わせでできており、その段落を一意に特定するものです。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:99
+#: ../../../__w/calibre/calibre/manual/viewer.rst:108
 msgid ""
 "You can use this number to unambiguously refer to parts of the books when "
 "discussing it with friends or referring to it in other works. You can enter "
@@ -177,11 +189,11 @@ msgid ""
 "reference location."
 msgstr "この番号を使えば、友人と本の内容について議論するときや、他の著作物で内容を参照する場合などに正確な位置を参照することができます。この番号はビューアコントロールの :guilabel:`移動機能` に入力して、特定の参照位置へ移動することができます。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:106
+#: ../../../__w/calibre/calibre/manual/viewer.rst:115
 msgid "Highlighting text"
 msgstr "テキストをハイライト"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:108
+#: ../../../__w/calibre/calibre/manual/viewer.rst:117
 msgid ""
 "When you select text in the viewer, a little popup bar appears next to the "
 "selection. You can click the highlight button in that bar to create a "
@@ -194,21 +206,21 @@ msgid ""
 "selections."
 msgstr "ビューアの中でテキストを選択すると、選択範囲の隣に小さなポップアップバーが現れます。このバーの中のハイライトボタンをクリックするとハイライトを作成できます。ハイライトにはノートをつけたり、色を変更したりすることができます。タッチスクリーンでは選択したい単語の上でタップを長押しするとポップアップバーが表示されます。ハイライトモードに入ると、タッチスクリーンで使いやすい選択ハンドルを使って、選択したテキスト範囲を変更できます。ハンドルを上下の余白までドラッグすると、選択しながらスクロールできます。また :kbd:`Shift+クリック` や :kbd:`右クリック` でも選択範囲を広げられます。ページをまたがった選択をしたいときに便利です。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:117
+#: ../../../__w/calibre/calibre/manual/viewer.rst:126
 msgid ""
 "You can use the :guilabel:`Highlights` button in the viewer controls to show"
 " a separate panel with a list of all highlights in the book, sorted by "
 "chapter."
 msgstr "ビューアコントロールにある :guilabel:`ハイライト` ボタンを使うと別のパネルで章順に整列したハイライトの一覧を表示できます。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:121
+#: ../../../__w/calibre/calibre/manual/viewer.rst:130
 msgid ""
 "You can browse *all highlights* in your entire calibre library by right "
 "clicking the :guilabel:`View` button and choosing :guilabel:`Browse "
 "annotations`."
 msgstr ":guilabel:`表示` を右クリックして :guilabel:`注釈を見る` を選択すると、calibre ライブラリにある *すべてのハイライト* を参照できます。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:125
+#: ../../../__w/calibre/calibre/manual/viewer.rst:134
 msgid ""
 "Finally, if you use the calibre Content server's in browser viewer, you can "
 "have the viewer sync its annotations with the browser viewer by going to "
@@ -217,12 +229,25 @@ msgid ""
 "special value ``*`` to sync with anonymous users."
 msgstr "最後に、calibre のコンテンツサーバのブラウザビューアを使用すると、ビューアと注釈を同期することができます。注釈を同期するにはビューア設定の :guilabel:`環境設定 -> その他` でコンテンツサーバビューアと同期したいユーザ名を入力します。特殊な値 ``*`` を使用すると匿名ユーザと同期します。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:133
-#: ../../../__w/calibre/calibre/manual/viewer.rst:332
+#: ../../../__w/calibre/calibre/manual/viewer.rst:142
+msgid "Accessibility information"
+msgstr "アクセシビリティ情報"
+
+#: ../../../__w/calibre/calibre/manual/viewer.rst:144
+msgid ""
+"For EPUB books, open :guilabel:`Go to->Metadata` in the viewer controls to "
+"see the book's declared accessibility information. This can include a "
+"summary, available reading modes, navigation features and hazards such as "
+"flashing content. If the book supplies no information about hazards, the "
+"viewer reports that separately from an explicit declaration of no hazards."
+msgstr "EPUB の本では、ビューアコントロールの :guilabel:`移動 -> 書誌` を開くと、本で宣言されているアクセシビリティ情報を見ることができます。概要、利用できる読み方 (アクセスモード)、ナビゲーションの機能、点滅するコンテンツなどの危険要因が含まれることがあります。本に危険要因の情報がない場合、ビューアはそれを「危険要因なし」と明示的に宣言されている場合とは区別して表示します。"
+
+#: ../../../__w/calibre/calibre/manual/viewer.rst:151
+#: ../../../__w/calibre/calibre/manual/viewer.rst:356
 msgid "Read aloud"
 msgstr "読み上げ"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:135
+#: ../../../__w/calibre/calibre/manual/viewer.rst:153
 msgid ""
 "The viewer can read book text aloud. To use it you can simply click the "
 ":guilabel:`Read aloud` button in the viewer controls to start reading book "
@@ -234,25 +259,35 @@ msgid ""
 " while :guilabel:`Read aloud` is active."
 msgstr "ビューアは本のテキストを声に出して読むことができます。これを使用するには、ビューアコントロールの :guilabel:`読み上げ` ボタンをクリックするだけで、本のテキストの読み上げを開始できます。現在読んでいる単語または文が強調表示されます。音声は、`Piper <https://github.com/rhasspy/piper>`__ ニューラル テキスト読み上げエンジン、またはテキスト読み上げ用のオペレーティング システム サービスを使用してテキストから合成されます。 :guilabel:`読み上げ` がアクティブなときに表示されるバーの歯車アイコンをクリックすると、使用されるバックエンドと音声を変更できます。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:144
+#: ../../../__w/calibre/calibre/manual/viewer.rst:162
+msgid ""
+"To have reading pause by itself after a while, for example when listening in"
+" bed, click the moon icon in the :guilabel:`Read aloud` bar and choose how "
+"long to read for. When the time is up, reading pauses and you can continue "
+"from the same place by clicking :guilabel:`Resume reading`. Click the moon "
+"icon again to see when reading will pause, change the time or turn the timer"
+" off."
+msgstr "しばらくしたら読み上げが自動的に一時停止するようにするには (ベッドで聞くときなど)、:guilabel:`読み上げ` バーの月のアイコンをクリックして、読み上げる時間を選びます。時間になると読み上げが一時停止し、:guilabel:`読み上げを再開` をクリックすると同じ場所から続けられます。もう一度月のアイコンをクリックすると、一時停止する時刻の確認、時間の変更、タイマーのオフができます。"
+
+#: ../../../__w/calibre/calibre/manual/viewer.rst:168
 msgid ""
 "You can also read aloud highlighted passages by adding the :guilabel:`Read "
 "aloud` button to the selection bar in the viewer preferences under "
 ":guilabel:`Selection behavior`."
 msgstr "ハイライトされた部分を読み上げるには、:guilabel:`読み上げ` ボタンをビューア設定にある :guilabel:`選択動作` で選択バーに追加します。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:149
+#: ../../../__w/calibre/calibre/manual/viewer.rst:173
 msgid ""
 "Support for text-to-speech in browsers is very incomplete and bug-ridden so "
 "how well :guilabel:`Read aloud` will work in the in-browser viewer is "
 "dependent on how well the underlying browser supports text-to-speech."
 msgstr "ブラウザでのテキスト読み上げは非常に不完全でバグが多いため、:guilabel:`読み上げ` がブラウザ内ビューアでどれほどうまく動作するかは元となるブラウザがテキスト読み上げをどれだけしっかりサポートしているかによって変わります。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:155
+#: ../../../__w/calibre/calibre/manual/viewer.rst:179
 msgid "Searching the text"
 msgstr "テキストを検索"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:157
+#: ../../../__w/calibre/calibre/manual/viewer.rst:181
 msgid ""
 "The viewer has very powerful search capabilities. Press the :kbd:`Ctrl+F` "
 "key or access the viewer controls and click search. The simplest form of "
@@ -261,7 +296,7 @@ msgid ""
 "search input. Available modes are:"
 msgstr "ビューアには非常に強力な検索機能があります。 :kbd:`Ctrl+F` キーを押すか、ビューアコントロールにアクセスして検索をクリックします。最も単純な検索形式は、テキスト ボックスに入力したテキストを検索することです。さまざまな検索形式は、検索入力の下にある検索モード ボックスで選択します。利用可能なモードは次のとおりです。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:163
+#: ../../../__w/calibre/calibre/manual/viewer.rst:187
 msgid ""
 ":guilabel:`Contains` - The simplest default mode. The text entered in the "
 "search box is searched for anywhere. All punctuation, accents and spaces are"
@@ -270,7 +305,7 @@ msgid ""
 "sensitive` box then accents, spaces and punctuation are no longer ignored."
 msgstr ":guilabel:`含む` - 最も単純なデフォルトのモード。検索ボックスに入力されたテキストが、位置を問わず検索されます。句読点、アクセント、スペースはすべて無視されます。たとえば、``Pena`` という検索は、``penal, pen a, pen.a and Peña`` のすべてに一致します。:guilabel:`大文字・小文字を区別` ボックスを選択すると、アクセント、スペース、句読点は無視されなくなります。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:169
+#: ../../../__w/calibre/calibre/manual/viewer.rst:193
 msgid ""
 ":guilabel:`Whole words` - Searches for whole words. So for example, the "
 "search ``pena`` will match the word ``Peña`` but not the word ``Penal``. As "
@@ -278,7 +313,7 @@ msgid ""
 "ignored unless the :guilabel:`Case sensitive` box is checked."
 msgstr ":guilabel:`完全一致` - 単語全体を検索します。たとえば、``pena`` を検索すると、``Peña`` という単語には一致しますが、``Penal`` という単語には一致しません。上記の :guilabel:`含む` 検索と同様、:guilabel:`大文字・小文字を区別` ボックスがチェックされていない限り、アクセントと句読点は無視されます。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:174
+#: ../../../__w/calibre/calibre/manual/viewer.rst:198
 msgid ""
 ":guilabel:`Nearby words` - Searches for whole words that are near each "
 "other. So for example, the search ``calibre cool`` will match places where "
@@ -289,14 +324,14 @@ msgid ""
 " that punctuation and accents are *not* ignored for these searches."
 msgstr ":guilabel:`近くの単語` - 互いに出現位置が近い単語全体を検索します。例えば、``calibre cool`` は  ``calibre`` と ``cool`` が60文字以内で出現する場所に一致します。この判定文字数を変更するには、単語リストの末尾に新しい数字を追加します。例えば、``calibre cool awesome 120`` は、3つの単語が120文字以内で出現する場所に一致します。これらの検索では句読点とアクセントは *無視されない* ことに注意してください。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:182
+#: ../../../__w/calibre/calibre/manual/viewer.rst:206
 msgid ""
 ":guilabel:`Regex` - Interprets the search text as a *regular expression*. To"
 " learn more about using regular expressions, see :doc:`the tutorial "
 "<regexp>`."
 msgstr ":guilabel:`正規表現` - 検索文字列を *正規表現* として解釈します。正規表現についてもっと学習するには :doc:`チュートリアル <regexp>` を参照のこと。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:186
+#: ../../../__w/calibre/calibre/manual/viewer.rst:210
 msgid ""
 "By default, the whole book is searched. To search only the chapter you are "
 "reading, change :guilabel:`Entire book` to :guilabel:`Current chapter` in "
@@ -308,11 +343,11 @@ msgid ""
 "position is before its first entry, the whole book is searched."
 msgstr "デフォルトでは、本全体が検索対象となります。現在読んでいる章のみを検索したい場合は、検索モードを選択するボックスの下にある項目を :guilabel:`本全体` から :guilabel:`現在の章` に変更してください。ここで言う「章」とは、:guilabel:`目次` における最上位の項目（現在位置を含み、その配下のすべてのサブセクションを含むもの）を指します。本全体を含む単一の最上位項目（本のタイトルなど）が存在する場合、その配下の項目がそれぞれ「章」として扱われます。目次が存在しない場合、あるいは現在位置が目次の最初の項目よりも前にある場合は、本全体が検索対象となります。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:197
+#: ../../../__w/calibre/calibre/manual/viewer.rst:221
 msgid "Following links using only the keyboard"
 msgstr "キーボード操作だけでリンクを開く"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:199
+#: ../../../__w/calibre/calibre/manual/viewer.rst:223
 msgid ""
 "The E-book viewer has a :guilabel:`Hints mode` that allows you to click "
 "links in the text without using the mouse. Press the :kbd:`Alt+F` key and "
@@ -322,7 +357,7 @@ msgid ""
 "link."
 msgstr "電子書籍ビューアには :guilabel:`ヒントモード` があり、これによってマウスを使うことなくテキスト中のリンクをクリックすることができるようになります。:kbd:`Alt+F` キーを押すと現在の表示画面上にあるすべてのリンクが数字または文字つきでハイライト表示されます。リンクをクリックするには、キーボード上のその文字を押します。:kbd:`Esc` キーを押すとリンクを指定せずに :guilabel:`ヒントモード` を中止します。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:205
+#: ../../../__w/calibre/calibre/manual/viewer.rst:229
 msgid ""
 "If more than thirty five links are on-screen then some of them will have "
 "multiple letters, in which case type the first and second, or the first and "
@@ -330,37 +365,37 @@ msgid ""
 " undo a mistake in typing."
 msgstr "表示画面上に 35 個を超えるリンクがあるとき、リンクの一部には複数文字がつけられます。この場合には 1 文字目と 2 文字目をタイプするか、1 文字目をタイプしてから :kbd:`Enter` を押して実行します。:kbd:`Backspace` キーを使うとタイプミスを取り消すことができます。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:212
+#: ../../../__w/calibre/calibre/manual/viewer.rst:236
 msgid "Customizing the look and feel of your reading experience"
 msgstr "本の外観と操作感をカスタマイズ"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:214
+#: ../../../__w/calibre/calibre/manual/viewer.rst:238
 msgid ""
 "You can change font sizes on the fly by using :guilabel:`Font size` in the "
 "viewer controls or :kbd:`Ctrl++` or :kbd:`Ctrl+-` or holding the :kbd:`Ctrl`"
 " key and using the mouse wheel."
 msgstr "フォントサイズをその場で変更するには、ビューアコントロールの :guilabel:`フォントサイズ` を使うか、:kbd:`Ctrl++` または :kbd:`Ctrl+-` を使うか、:kbd:`Ctrl` キーを押しながらマウスホイールを使用します。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:218
+#: ../../../__w/calibre/calibre/manual/viewer.rst:242
 msgid ""
 "Colors can be changed in the :guilabel:`Colors` section of the viewer "
 "preferences."
 msgstr "色は、ビューア設定の :guilabel:`色` セクションで変更できます。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:221
+#: ../../../__w/calibre/calibre/manual/viewer.rst:245
 msgid ""
 "You can change the number of pages displayed on the screen as well as page "
 "margins in :guilabel:`Page layout` in the viewer preferences."
 msgstr "表示画面上に表示するページ数やページ余白は、ビューア設定の :guilabel:`ページレイアウト` で変更できます。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:224
+#: ../../../__w/calibre/calibre/manual/viewer.rst:248
 msgid ""
 "You can display custom headers and footers such as time left to read, "
 "current chapter title, book position, etc. via the :guilabel:`Headers and "
 "footers` section of the viewer preferences."
 msgstr "ビューア設定の :guilabel:`ヘッダとフッタ` セクションではヘッダやフッタをカスタマイズして、読了までの時間、現在の章タイトル、本の位置などを表示させることができます。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:228
+#: ../../../__w/calibre/calibre/manual/viewer.rst:252
 msgid ""
 "More advanced customization can be achieved by the :guilabel:`Styles` "
 "settings. Here you can specify a background image to display under the text "
@@ -370,22 +405,22 @@ msgid ""
 "forums <https://www.mobileread.com/forums/showthread.php?t=51500>`_."
 msgstr "より高度なカスタマイズは :guilabel:`スタイル` 設定で行えます。ここではテキストの下に表示する背景画像や、すべての本に適用されるスタイルシートを指定したりできます。それを使うと段落スタイルやテキストの配置などを変更できます。calibre のユーザによって使用されるカスタムスタイルシートの例は、 `フォーラム <https://www.mobileread.com/forums/showthread.php?t=51500>`_  を参照してください。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:236
+#: ../../../__w/calibre/calibre/manual/viewer.rst:260
 msgid "Dictionary lookup"
 msgstr "辞書ルックアップ／検索"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:238
+#: ../../../__w/calibre/calibre/manual/viewer.rst:262
 msgid ""
 "You can look up the meaning of words in the current book by double clicking "
 "or long tapping the word you want to lookup and then clicking the lookup "
 "button that looks like a library."
 msgstr "現在の本の中にある単語の意味を調べるには、調べたい単語の上でダブルクリックするかタップを長押しして、図書館の形をしたルックアップボタンをクリックします。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:243
+#: ../../../__w/calibre/calibre/manual/viewer.rst:267
 msgid "Custom lookup sources"
 msgstr "カスタムルックアップソース"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:245
+#: ../../../__w/calibre/calibre/manual/viewer.rst:269
 msgid ""
 "In addition to the built-in sources (such as Google dictionary and Wordnik),"
 " you can add your own. In the :guilabel:`Lookup` panel, click :guilabel:`Add"
@@ -395,7 +430,7 @@ msgid ""
 "that it is only used when the book matches."
 msgstr "組み込みのソース（Google辞書やWordnikなど）に加えて、独自のソースを追加することもできます。:guilabel:`ルックアップ／検索` パネルで、:guilabel:`ソースを追加` をクリックし、:guilabel:`追加` をクリックして、名前とURLテンプレートを入力します。URL内のプレースホルダー :code:`{word}` は、検索時に選択した単語に置き換えられます。また、ソースを特定の本の言語に限定して、本が一致する場合にのみ使用するようにすることもできます。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:252
+#: ../../../__w/calibre/calibre/manual/viewer.rst:276
 msgid ""
 "This can be used to point the viewer at any web dictionary that exposes a "
 "per-word URL, or at a local HTTP server running on your machine. For "
@@ -404,11 +439,11 @@ msgid ""
 " for using dictionaries that are not available online."
 msgstr "これを使うと、単語ごとのURLを公開している任意のWeb辞書や、ローカルマシンで実行されているHTTPサーバーを、ビューアの参照先に指定できます。たとえば、:code:`http://127.0.0.1:8000/{word}` のようなURLテンプレートは、ローカルで実行されている辞書サーバーにクエリを実行します。これは、オフラインでの閲覧や、オンラインで利用できない辞書を使用する場合に便利です。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:260
+#: ../../../__w/calibre/calibre/manual/viewer.rst:284
 msgid "Copying text and images"
 msgstr "テキストや画像をコピー"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:262
+#: ../../../__w/calibre/calibre/manual/viewer.rst:286
 msgid ""
 "You can select text and images by dragging the content with your mouse and "
 "then right clicking and selecting :guilabel:`Copy` to copy to the clipboard."
@@ -416,22 +451,22 @@ msgid ""
 "and images."
 msgstr "テキストや画像はそのコンテンツ上でマウスをドラッグして選択し、さらに右クリックして :guilabel:`コピー` を選択することによりクリップボードにコピーできます。コピーしたものは他のアプリケーションにプレーンテキストや画像として貼り付けることができます。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:268
+#: ../../../__w/calibre/calibre/manual/viewer.rst:292
 msgid "Zooming in on images"
 msgstr "画像を拡大"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:270
+#: ../../../__w/calibre/calibre/manual/viewer.rst:294
 msgid ""
 "You can zoom in to show an image at full size in a separate window by either"
 " double clicking or long tapping on it. You can also right click on it and "
 "choose :guilabel:`View image`."
 msgstr "画像を別のウィンドウで最大サイズに拡大表示するには、画像の上でダブルクリックするかタップを長押しします。または画像の上で右クリックして :guilabel:`画像を表示` を選択します。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:276
+#: ../../../__w/calibre/calibre/manual/viewer.rst:300
 msgid "Syncing with a paper edition of the current book"
 msgstr "現在の本の印刷版と同期"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:278
+#: ../../../__w/calibre/calibre/manual/viewer.rst:302
 msgid ""
 "Some e-books, that have corresponding print editions, include metadata that "
 "marks the start of each paper page. For such e-books, the viewer allows you "
@@ -442,529 +477,529 @@ msgid ""
 "either the header or the footer."
 msgstr "印刷版と対応する電子書籍では各紙面ページの開始を示す書誌データが含まれていることがあります。このような電子書籍では、ビューアコントロールの :guilabel:`移動` ボタンで各紙面ページに移動することができます。また、ビューアの設定で、ヘッダーまたはフッターに :guilabel:`印刷版のページ数` を追加することで、現在の位置に対応する紙面のページを本のヘッダーまたはフッターに表示することもできます。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:289
+#: ../../../__w/calibre/calibre/manual/viewer.rst:313
 msgid "Keyboard shortcuts"
 msgstr "キーボードショートカット"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:291
+#: ../../../__w/calibre/calibre/manual/viewer.rst:315
 msgid ""
 "The viewer has extensive keyboard shortcuts, like the rest of calibre. They "
 "can be customised in the viewer :guilabel:`Preferences`. The default "
 "shortcuts are listed below:"
 msgstr "ビューアは calibreの他機能と同じく、豊富なキーボードショートカットを備えています。これはビューアの :guilabel:`環境設定` でカスタマイズ可能です。デフォルトのショートカットを以下に示します。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:295
+#: ../../../__w/calibre/calibre/manual/viewer.rst:319
 msgid "Keyboard shortcuts for the calibre E-book viewer"
 msgstr "calibre 電子書籍ビューアのキーボードショートカット"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:299
+#: ../../../__w/calibre/calibre/manual/viewer.rst:323
 msgid "Keyboard shortcut"
 msgstr "キーボードショートカット"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:300
+#: ../../../__w/calibre/calibre/manual/viewer.rst:324
 msgid "Action"
 msgstr "アクション"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:301
+#: ../../../__w/calibre/calibre/manual/viewer.rst:325
 msgid ":kbd:`Home, Ctrl+ArrowUp, Ctrl+ArrowLeft`"
 msgstr ":kbd:`Home, Ctrl+ArrowUp, Ctrl+ArrowLeft`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:302
+#: ../../../__w/calibre/calibre/manual/viewer.rst:326
 msgid "Scroll to the start of the current file in a multi-file book"
 msgstr "複数ファイルの本で、現在ファイルの先頭にスクロール"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:303
+#: ../../../__w/calibre/calibre/manual/viewer.rst:327
 msgid ":kbd:`Ctrl+Home`"
 msgstr ":kbd:`Ctrl+Home`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:304
+#: ../../../__w/calibre/calibre/manual/viewer.rst:328
 msgid "Scroll to the beginning of the book"
 msgstr "本の先頭までスクロール"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:305
+#: ../../../__w/calibre/calibre/manual/viewer.rst:329
 msgid ":kbd:`Ctrl+End`"
 msgstr ":kbd:`Ctrl+End`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:306
+#: ../../../__w/calibre/calibre/manual/viewer.rst:330
 msgid "Scroll to the end of the book"
 msgstr "本の最後までスクロール"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:307
+#: ../../../__w/calibre/calibre/manual/viewer.rst:331
 msgid ":kbd:`End, Ctrl+ArrowDown, Ctrl+ArrowRight`"
 msgstr ":kbd:`End, Ctrl+ArrowDown, Ctrl+ArrowRight`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:308
+#: ../../../__w/calibre/calibre/manual/viewer.rst:332
 msgid "Scroll to the end of the current file in a multi-file book"
 msgstr "複数ファイルの本で、現在ファイルの最後にスクロール"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:309
+#: ../../../__w/calibre/calibre/manual/viewer.rst:333
 msgid ":kbd:`ArrowUp`"
 msgstr ":kbd:`ArrowUp`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:310
+#: ../../../__w/calibre/calibre/manual/viewer.rst:334
 msgid ""
 "Scroll backwards, smoothly in flow mode and by screen fulls in paged mode"
 msgstr "後方へスクロール。フローモードではなめらかに、ページモードでは画面分だけ。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:311
+#: ../../../__w/calibre/calibre/manual/viewer.rst:335
 msgid ":kbd:`ArrowDown`"
 msgstr ":kbd:`ArrowDown`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:312
+#: ../../../__w/calibre/calibre/manual/viewer.rst:336
 msgid ""
 "Scroll forwards, smoothly in flow mode and by screen fulls in paged mode"
 msgstr "前方へスクロール。フローモードではなめらかに、ページモードでは画面分だけ。"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:313
+#: ../../../__w/calibre/calibre/manual/viewer.rst:337
 msgid ":kbd:`ArrowLeft`"
 msgstr ":kbd:`ArrowLeft`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:314
+#: ../../../__w/calibre/calibre/manual/viewer.rst:338
 msgid "Scroll leftwards by a little in flow mode and by a page in paged mode"
 msgstr "フローモードでは少し左へ、ページモードでは1ページ分スクロール"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:315
+#: ../../../__w/calibre/calibre/manual/viewer.rst:339
 msgid ":kbd:`ArrowRight`"
 msgstr ":kbd:`ArrowRight`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:316
+#: ../../../__w/calibre/calibre/manual/viewer.rst:340
 msgid "Scroll rightwards by a little in flow mode and by a page in paged mode"
 msgstr "フローモードでは少し右へ、ページモードでは1ページ分スクロール"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:317
+#: ../../../__w/calibre/calibre/manual/viewer.rst:341
 msgid ":kbd:`PageUp, Shift+Spacebar`"
 msgstr ":kbd:`PageUp, Shift+Spacebar`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:318
+#: ../../../__w/calibre/calibre/manual/viewer.rst:342
 msgid "Scroll backwards by screen-fulls"
 msgstr "画面分だけ後方にスクロール"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:319
+#: ../../../__w/calibre/calibre/manual/viewer.rst:343
 msgid ":kbd:`PageDown, Spacebar`"
 msgstr ":kbd:`PageDown, Spacebar`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:320
+#: ../../../__w/calibre/calibre/manual/viewer.rst:344
 msgid "Scroll forwards by screen-fulls"
 msgstr "画面分だけ前方にスクロール"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:321
+#: ../../../__w/calibre/calibre/manual/viewer.rst:345
 msgid ":kbd:`Ctrl+PageUp`"
 msgstr ":kbd:`Ctrl+PageUp`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:322
+#: ../../../__w/calibre/calibre/manual/viewer.rst:346
 msgid "Scroll to the previous section"
 msgstr "前のセクションまでスクロール"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:323
+#: ../../../__w/calibre/calibre/manual/viewer.rst:347
 msgid ":kbd:`Ctrl+PageDown`"
 msgstr ":kbd:`Ctrl+PageDown`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:324
+#: ../../../__w/calibre/calibre/manual/viewer.rst:348
 msgid "Scroll to the next section"
 msgstr "次のセクションまでスクロール"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:325
+#: ../../../__w/calibre/calibre/manual/viewer.rst:349
 msgid ":kbd:`Alt+ArrowLeft`"
 msgstr ":kbd:`Alt+ArrowLeft`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:326
+#: ../../../__w/calibre/calibre/manual/viewer.rst:350
 msgid "Back"
 msgstr "戻る"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:327
+#: ../../../__w/calibre/calibre/manual/viewer.rst:351
 msgid ":kbd:`Alt+ArrowRight`"
 msgstr ":kbd:`Alt+ArrowRight`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:328
+#: ../../../__w/calibre/calibre/manual/viewer.rst:352
 msgid "Forward"
 msgstr "進む"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:329
+#: ../../../__w/calibre/calibre/manual/viewer.rst:353
 msgid ":kbd:`Ctrl+T`"
 msgstr ":kbd:`Ctrl+T`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:330
+#: ../../../__w/calibre/calibre/manual/viewer.rst:354
 msgid "Toggle Table of Contents"
 msgstr "目次の表示/非表示"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:331
+#: ../../../__w/calibre/calibre/manual/viewer.rst:355
 msgid ":kbd:`Ctrl+S`"
 msgstr ":kbd:`Ctrl+S`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:333
+#: ../../../__w/calibre/calibre/manual/viewer.rst:357
 msgid ":kbd:`Alt+P`"
 msgstr ":kbd:`Alt+P`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:334
+#: ../../../__w/calibre/calibre/manual/viewer.rst:358
 msgid ""
 "Change settings quickly by creating and switching to :guilabel:`profiles`"
 msgstr ":guilabel:`プロファイル` を作成して切り替えることで設定を素早く変更"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:335
+#: ../../../__w/calibre/calibre/manual/viewer.rst:359
 msgid ":kbd:`Alt+f`"
 msgstr ":kbd:`Alt+f`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:336
+#: ../../../__w/calibre/calibre/manual/viewer.rst:360
 msgid "Follow links with the keyboard"
 msgstr "キーボードでリンクを開く"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:337
+#: ../../../__w/calibre/calibre/manual/viewer.rst:361
 msgid ":kbd:`Ctrl+C`"
 msgstr ":kbd:`Ctrl+C`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:338
+#: ../../../__w/calibre/calibre/manual/viewer.rst:362
 msgid "Copy to clipboard"
 msgstr "クリップボードにコピー"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:339
+#: ../../../__w/calibre/calibre/manual/viewer.rst:363
 msgid ":kbd:`Alt+C`"
 msgstr ":kbd:`Alt+C`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:340
+#: ../../../__w/calibre/calibre/manual/viewer.rst:364
 msgid "Copy current location to clipboard"
 msgstr "現在の場所をクリップボードにコピー"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:341
+#: ../../../__w/calibre/calibre/manual/viewer.rst:365
 msgid ":kbd:`Ctrl+Shift+C`"
 msgstr ":kbd:`Ctrl+Shift+C`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:342
+#: ../../../__w/calibre/calibre/manual/viewer.rst:366
 msgid "Copy current location as calibre:// URL to clipboard"
 msgstr "現在の場所を calibre:// 形式のURLとしてクリップボードにコピー"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:343
+#: ../../../__w/calibre/calibre/manual/viewer.rst:367
 msgid ":kbd:`/, Ctrl+f, Cmd+f`"
 msgstr ":kbd:`/, Ctrl+f, Cmd+f`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:344
+#: ../../../__w/calibre/calibre/manual/viewer.rst:368
 msgid "Start search"
 msgstr "検索開始"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:345
+#: ../../../__w/calibre/calibre/manual/viewer.rst:369
 msgid ":kbd:`F3, Enter`"
 msgstr ":kbd:`F3, Enter`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:346
+#: ../../../__w/calibre/calibre/manual/viewer.rst:370
 msgid "Find next"
 msgstr "次を検索"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:347
+#: ../../../__w/calibre/calibre/manual/viewer.rst:371
 msgid ":kbd:`Shift+F3, Shift+Enter`"
 msgstr ":kbd:`Shift+F3, Shift+Enter`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:348
+#: ../../../__w/calibre/calibre/manual/viewer.rst:372
 msgid "Find previous"
 msgstr "前を検索"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:349
+#: ../../../__w/calibre/calibre/manual/viewer.rst:373
 msgid ":kbd:`Ctrl+Plus, Meta+Plus`"
 msgstr ":kbd:`Ctrl+Plus, Meta+Plus`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:350
+#: ../../../__w/calibre/calibre/manual/viewer.rst:374
 msgid "Increase font size"
 msgstr "フォントサイズを拡大"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:351
+#: ../../../__w/calibre/calibre/manual/viewer.rst:375
 msgid ":kbd:`Ctrl+Minus, Meta+Minus`"
 msgstr ":kbd:`Ctrl+Minus, Meta+Minus`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:352
+#: ../../../__w/calibre/calibre/manual/viewer.rst:376
 msgid "Decrease font size"
 msgstr "フォントサイズを縮小"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:353
+#: ../../../__w/calibre/calibre/manual/viewer.rst:377
 msgid ":kbd:`Ctrl+0`"
 msgstr ":kbd:`Ctrl+0`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:354
+#: ../../../__w/calibre/calibre/manual/viewer.rst:378
 msgid "Restore default font size"
 msgstr "デフォルトのフォントサイズに戻す"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:355
+#: ../../../__w/calibre/calibre/manual/viewer.rst:379
 msgid ":kbd:`Ctrl+]`"
 msgstr ":kbd:`Ctrl+]`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:356
+#: ../../../__w/calibre/calibre/manual/viewer.rst:380
 msgid "Increase number of pages per screen"
 msgstr "画面に表示するページ数を増やす"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:357
+#: ../../../__w/calibre/calibre/manual/viewer.rst:381
 msgid ":kbd:`Ctrl+[`"
 msgstr ":kbd:`Ctrl+[`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:358
+#: ../../../__w/calibre/calibre/manual/viewer.rst:382
 msgid "Decrease number of pages per screen"
 msgstr "画面に表示するページ数を減らす"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:359
+#: ../../../__w/calibre/calibre/manual/viewer.rst:383
 msgid ":kbd:`Ctrl+Alt+C`"
 msgstr ":kbd:`Ctrl+Alt+C`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:360
+#: ../../../__w/calibre/calibre/manual/viewer.rst:384
 msgid "Make number of pages per screen automatic"
 msgstr "画面に表示するページ数を自動調整"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:361
+#: ../../../__w/calibre/calibre/manual/viewer.rst:385
 msgid ":kbd:`F11, Ctrl+Shift+F`"
 msgstr ":kbd:`F11, Ctrl+Shift+F`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:362
+#: ../../../__w/calibre/calibre/manual/viewer.rst:386
 msgid "Toggle full screen"
 msgstr "全画面モードのON/OFF"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:363
+#: ../../../__w/calibre/calibre/manual/viewer.rst:387
 msgid ":kbd:`Ctrl+M`"
 msgstr ":kbd:`Ctrl+M`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:364
+#: ../../../__w/calibre/calibre/manual/viewer.rst:388
 msgid "Toggle between Paged mode and Flow mode for text layout"
 msgstr "テキストレイアウトをページモードとフローモードで切り替え"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:365
+#: ../../../__w/calibre/calibre/manual/viewer.rst:389
 msgid ":kbd:`Ctrl+W`"
 msgstr ":kbd:`Ctrl+W`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:366
+#: ../../../__w/calibre/calibre/manual/viewer.rst:390
 msgid "Toggle the scrollbar"
 msgstr "スクロールバーの表示/非表示"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:367
+#: ../../../__w/calibre/calibre/manual/viewer.rst:391
 msgid ":kbd:`Ctrl+X`"
 msgstr ":kbd:`Ctrl+X`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:368
+#: ../../../__w/calibre/calibre/manual/viewer.rst:392
 msgid "Toggle the Reference mode"
 msgstr "参照モードの切り替え"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:369
+#: ../../../__w/calibre/calibre/manual/viewer.rst:393
 msgid ":kbd:`Ctrl+B`"
 msgstr ":kbd:`Ctrl+B`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:370
+#: ../../../__w/calibre/calibre/manual/viewer.rst:394
 msgid "Show/hide bookmarks"
 msgstr "ブックマークを表示/非表示"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:371
+#: ../../../__w/calibre/calibre/manual/viewer.rst:395
 msgid ":kbd:`Ctrl+Alt+B`"
 msgstr ":kbd:`Ctrl+Alt+B`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:372
+#: ../../../__w/calibre/calibre/manual/viewer.rst:396
 msgid "New bookmark"
 msgstr "新しいブックマーク"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:373
+#: ../../../__w/calibre/calibre/manual/viewer.rst:397
 msgid ":kbd:`Ctrl+N, Ctrl+E`"
 msgstr ":kbd:`Ctrl+N, Ctrl+E`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:374
+#: ../../../__w/calibre/calibre/manual/viewer.rst:398
 msgid "Show the book metadata"
 msgstr "本の書誌を表示"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:375
+#: ../../../__w/calibre/calibre/manual/viewer.rst:399
 msgid ":kbd:`Ctrl+Alt+F5, Ctrl+Alt+R`"
 msgstr ":kbd:`Ctrl+Alt+F5, Ctrl+Alt+R`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:376
+#: ../../../__w/calibre/calibre/manual/viewer.rst:400
 msgid "Reload book"
 msgstr "本の再読込"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:377
+#: ../../../__w/calibre/calibre/manual/viewer.rst:401
 msgid ":kbd:`Ctrl+Shift+ArrowRight`"
 msgstr ":kbd:`Ctrl+Shift+ArrowRight`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:378
+#: ../../../__w/calibre/calibre/manual/viewer.rst:402
 msgid "Alter the current selection forward by a word"
 msgstr "現在の選択範囲を1単語分前向きに変更"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:379
+#: ../../../__w/calibre/calibre/manual/viewer.rst:403
 msgid ":kbd:`Ctrl+Shift+ArrowLeft`"
 msgstr ":kbd:`Ctrl+Shift+ArrowLeft`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:380
+#: ../../../__w/calibre/calibre/manual/viewer.rst:404
 msgid "Alter the current selection backwards by a word"
 msgstr "現在の選択範囲を1単語分後ろ向きに変更"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:381
+#: ../../../__w/calibre/calibre/manual/viewer.rst:405
 msgid ":kbd:`Shift+ArrowRight`"
 msgstr ":kbd:`Shift+ArrowRight`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:382
+#: ../../../__w/calibre/calibre/manual/viewer.rst:406
 msgid "Alter the current selection forward by a character"
 msgstr "現在の選択範囲を1文字分前向きに変更"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:383
+#: ../../../__w/calibre/calibre/manual/viewer.rst:407
 msgid ":kbd:`Shift+ArrowLeft`"
 msgstr ":kbd:`Shift+ArrowLeft`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:384
+#: ../../../__w/calibre/calibre/manual/viewer.rst:408
 msgid "Alter the current selection backwards by a character"
 msgstr "現在の選択範囲を1文字分後ろ向きに変更"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:385
+#: ../../../__w/calibre/calibre/manual/viewer.rst:409
 msgid ":kbd:`Shift+ArrowDown`"
 msgstr ":kbd:`Shift+ArrowDown`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:386
+#: ../../../__w/calibre/calibre/manual/viewer.rst:410
 msgid "Alter the current selection forward by a line"
 msgstr "現在の選択範囲を1行分前向きに変更"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:387
+#: ../../../__w/calibre/calibre/manual/viewer.rst:411
 msgid ":kbd:`Shift+Home`"
 msgstr ":kbd:`Shift+Home`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:388
+#: ../../../__w/calibre/calibre/manual/viewer.rst:412
 msgid "Extend the current selection to the start of the line"
 msgstr "現在の選択範囲を行頭まで拡張"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:389
+#: ../../../__w/calibre/calibre/manual/viewer.rst:413
 msgid ":kbd:`Shift+End`"
 msgstr ":kbd:`Shift+End`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:390
+#: ../../../__w/calibre/calibre/manual/viewer.rst:414
 msgid "Extend the current selection to the end of the line"
 msgstr "現在の選択範囲を行末まで拡張"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:391
+#: ../../../__w/calibre/calibre/manual/viewer.rst:415
 msgid ":kbd:`Ctrl+A`"
 msgstr ":kbd:`Ctrl+A`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:392
+#: ../../../__w/calibre/calibre/manual/viewer.rst:416
 msgid "Select all"
 msgstr "すべて選択"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:393
+#: ../../../__w/calibre/calibre/manual/viewer.rst:417
 msgid ":kbd:`Shift+ArrowUp`"
 msgstr ":kbd:`Shift+ArrowUp`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:394
+#: ../../../__w/calibre/calibre/manual/viewer.rst:418
 msgid "Alter the current selection backwards by a line"
 msgstr "現在の選択範囲を1行分後ろ向きに変更"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:395
+#: ../../../__w/calibre/calibre/manual/viewer.rst:419
 msgid ":kbd:`Ctrl+Shift+ArrowDown`"
 msgstr ":kbd:`Ctrl+Shift+ArrowDown`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:396
+#: ../../../__w/calibre/calibre/manual/viewer.rst:420
 msgid "Alter the current selection forward by a paragraph"
 msgstr "現在の選択範囲を1段落分前向きに変更"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:397
+#: ../../../__w/calibre/calibre/manual/viewer.rst:421
 msgid ":kbd:`Ctrl+Shift+ArrowUp`"
 msgstr ":kbd:`Ctrl+Shift+ArrowUp`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:398
+#: ../../../__w/calibre/calibre/manual/viewer.rst:422
 msgid "Alter the current selection backwards by a paragraph"
 msgstr "現在の選択範囲を1段落分後ろ向きに変更"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:399
+#: ../../../__w/calibre/calibre/manual/viewer.rst:423
 msgid ":kbd:`Esc, MenuKey`"
 msgstr ":kbd:`Esc, MenuKey`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:400
+#: ../../../__w/calibre/calibre/manual/viewer.rst:424
 msgid "Show the E-book viewer controls"
 msgstr "電子書籍ビューアのコントロールを表示"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:401
+#: ../../../__w/calibre/calibre/manual/viewer.rst:425
 msgid ":kbd:`Ctrl+Comma, Ctrl+Esc, Meta+Esc, Meta+Comma`"
 msgstr ":kbd:`Ctrl+Comma, Ctrl+Esc, Meta+Esc, Meta+Comma`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:402
+#: ../../../__w/calibre/calibre/manual/viewer.rst:426
 msgid "Show E-book viewer preferences"
 msgstr "電子書籍ビューア設定の表示"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:403
+#: ../../../__w/calibre/calibre/manual/viewer.rst:427
 msgid ":kbd:`Ctrl+G, ;, :`"
 msgstr ":kbd:`Ctrl+G, ;, :`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:404
+#: ../../../__w/calibre/calibre/manual/viewer.rst:428
 msgid "Go to a specified book location or position"
 msgstr "本の中の指定した場所または位置へ移動"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:405
+#: ../../../__w/calibre/calibre/manual/viewer.rst:429
 msgid ":kbd:`Ctrl+Spacebar`"
 msgstr ":kbd:`Ctrl+Spacebar`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:406
+#: ../../../__w/calibre/calibre/manual/viewer.rst:430
 msgid "Toggle auto-scroll"
 msgstr "自動スクロールの切り替え"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:407
+#: ../../../__w/calibre/calibre/manual/viewer.rst:431
 msgid ":kbd:`Alt+ArrowUp`"
 msgstr ":kbd:`Alt+ArrowUp`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:408
+#: ../../../__w/calibre/calibre/manual/viewer.rst:432
 msgid "Auto scroll faster"
 msgstr "自動スクロールの高速化"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:409
+#: ../../../__w/calibre/calibre/manual/viewer.rst:433
 msgid ":kbd:`Alt+ArrowDown`"
 msgstr ":kbd:`Alt+ArrowDown`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:410
+#: ../../../__w/calibre/calibre/manual/viewer.rst:434
 msgid "Auto scroll slower"
 msgstr "自動スクロールの低速化"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:411
+#: ../../../__w/calibre/calibre/manual/viewer.rst:435
 msgid ":kbd:`Ctrl+I`"
 msgstr ":kbd:`Ctrl+I`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:412
+#: ../../../__w/calibre/calibre/manual/viewer.rst:436
 msgid "Show/hide Inspector"
 msgstr "インスペクタを表示/非表示"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:413
+#: ../../../__w/calibre/calibre/manual/viewer.rst:437
 msgid ":kbd:`Ctrl+L`"
 msgstr ":kbd:`Ctrl+L`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:414
+#: ../../../__w/calibre/calibre/manual/viewer.rst:438
 msgid "Show/hide the word lookup panel"
 msgstr "単語ルックアップパネルの表示/非表示"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:415
+#: ../../../__w/calibre/calibre/manual/viewer.rst:439
 msgid ":kbd:`Ctrl+Q (Cmd+Q on macOS)`"
 msgstr ":kbd:`Ctrl+Q (macOS では Cmd+Q)`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:416
+#: ../../../__w/calibre/calibre/manual/viewer.rst:440
 msgid "Quit"
 msgstr "終了"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:417
+#: ../../../__w/calibre/calibre/manual/viewer.rst:441
 msgid ":kbd:`Ctrl+P`"
 msgstr ":kbd:`Ctrl+P`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:418
+#: ../../../__w/calibre/calibre/manual/viewer.rst:442
 msgid "Print book to PDF"
 msgstr "本をPDFとして印刷"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:419
+#: ../../../__w/calibre/calibre/manual/viewer.rst:443
 msgid ":kbd:`Ctrl+F11`"
 msgstr ":kbd:`Ctrl+F11`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:420
+#: ../../../__w/calibre/calibre/manual/viewer.rst:444
 msgid "Toggle the toolbar"
 msgstr "ツールバーのON/OFF"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:421
+#: ../../../__w/calibre/calibre/manual/viewer.rst:445
 msgid ":kbd:`Ctrl+H`"
 msgstr ":kbd:`Ctrl+H`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:422
+#: ../../../__w/calibre/calibre/manual/viewer.rst:446
 msgid "Toggle the highlights panel"
 msgstr "ハイライトパネルの切り替え"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:423
+#: ../../../__w/calibre/calibre/manual/viewer.rst:447
 msgid ":kbd:`Ctrl+D`"
 msgstr ":kbd:`Ctrl+D`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:424
+#: ../../../__w/calibre/calibre/manual/viewer.rst:448
 msgid "Edit this book"
 msgstr "この本を編集"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:427
+#: ../../../__w/calibre/calibre/manual/viewer.rst:451
 msgid "Non re-flowable content"
 msgstr "非リフロー型のコンテンツ"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:429
+#: ../../../__w/calibre/calibre/manual/viewer.rst:453
 msgid ""
 "Some books have very wide content that cannot be broken up at page "
 "boundaries. For example tables or :code:`<pre>` tags. In such cases, you "
@@ -974,11 +1009,11 @@ msgid ""
 "break up lines of text in :code:`<pre>` tags::"
 msgstr "一部の本の中にはコンテンツの幅が広すぎてページ内に収められないようなものがあります。たとえば表や :code:`<pre>` タグなどです。こうした場合には、コンテンツを読むには :kbd:`Ctrl+M` を押してビューアをフローモードに切り替えてください。またはビューア設定の :guilabel:`スタイル` セクションに次の CSS を追加して :code:`<pre>` タグ内のテキストを強制的に改行して表示させるようにします::"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:440
+#: ../../../__w/calibre/calibre/manual/viewer.rst:464
 msgid "Designing your book to work well with the calibre E-book viewer"
 msgstr "calibre 電子書籍ビューアでうまく動く本をデザイン"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:442
+#: ../../../__w/calibre/calibre/manual/viewer.rst:466
 msgid ""
 "The calibre E-book viewer will set the ``is-calibre-viewer`` class on the "
 "root element. So you can write CSS rules that apply only for it. "
@@ -986,47 +1021,47 @@ msgid ""
 "element:"
 msgstr "calibre 電子書籍ビューアは root要素に  ``is-calibre-viewer`` クラスを設定します。そのため、このビューアだけに適用できる CSS規則を書き込めます。さらに、ビューアは ``body`` 要素に以下のクラスを設定します。 "
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:446
+#: ../../../__w/calibre/calibre/manual/viewer.rst:470
 msgid "``body.calibre-viewer-dark-colors``"
 msgstr "``body.calibre-viewer-dark-colors``"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:447
+#: ../../../__w/calibre/calibre/manual/viewer.rst:471
 msgid "Set when using a dark color scheme"
 msgstr "ダークカラースキーム使用時に設定"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:449
+#: ../../../__w/calibre/calibre/manual/viewer.rst:473
 msgid "``body.calibre-viewer-light-colors``"
 msgstr "``body.calibre-viewer-light-colors``"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:450
+#: ../../../__w/calibre/calibre/manual/viewer.rst:474
 msgid "Set when using a light color scheme"
 msgstr "ライトカラースキーム使用時に設定"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:452
+#: ../../../__w/calibre/calibre/manual/viewer.rst:476
 msgid "``body.calibre-viewer-paginated``"
 msgstr "``body.calibre-viewer-paginated``"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:453
+#: ../../../__w/calibre/calibre/manual/viewer.rst:477
 msgid "Set when in paged mode"
 msgstr "ページモードのとき設定"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:455
+#: ../../../__w/calibre/calibre/manual/viewer.rst:479
 msgid "``body.calibre-viewer-scrolling``"
 msgstr "``body.calibre-viewer-scrolling``"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:456
+#: ../../../__w/calibre/calibre/manual/viewer.rst:480
 msgid "Set when in flow (non-paginated) mode"
 msgstr "フローモード (ページ分割なし) のとき設定"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:458
+#: ../../../__w/calibre/calibre/manual/viewer.rst:482
 msgid "``body.calibre-footnote-container``"
 msgstr "``body.calibre-footnote-container``"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:459
+#: ../../../__w/calibre/calibre/manual/viewer.rst:483
 msgid "Set when displaying a popup footnote"
 msgstr "ポップアップ脚注を表示しているときに設定"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:461
+#: ../../../__w/calibre/calibre/manual/viewer.rst:485
 msgid ""
 "Finally, you can use the calibre color scheme colors via `CSS variables "
 "<https://developer.mozilla.org/en-"
