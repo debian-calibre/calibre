@@ -14,10 +14,10 @@ Add some more time to wait test results.
  4 files changed, 11 insertions(+), 11 deletions(-)
 
 diff --git a/src/calibre/srv/tests/base.py b/src/calibre/srv/tests/base.py
-index 851529a..ee0e9c9 100644
+index 64e62f6..d316e0a 100644
 --- a/src/calibre/srv/tests/base.py
 +++ b/src/calibre/srv/tests/base.py
-@@ -154,7 +154,7 @@ class TestServer(Thread):
+@@ -164,7 +164,7 @@ class TestServer(Thread):
          self.log = self.loop.log
  
      def setup_defaults(self, kwargs: OptionsKwargs) -> None:
@@ -96,7 +96,7 @@ index b4fa993..f407f69 100644
      # }}}
  
 diff --git a/src/calibre/srv/tests/loop.py b/src/calibre/srv/tests/loop.py
-index 75d9a1d..eb0339c 100644
+index 80ddedc..e1a9acb 100644
 --- a/src/calibre/srv/tests/loop.py
 +++ b/src/calibre/srv/tests/loop.py
 @@ -118,7 +118,7 @@ class LoopTest(BaseTest):
@@ -109,10 +109,10 @@ index 75d9a1d..eb0339c 100644
              service = b.services[0]
              self.ae(service.type, '_calibre._tcp.local.')
 diff --git a/src/calibre/test_build.py b/src/calibre/test_build.py
-index 5650d63..9b2438c 100644
+index 79641ae..626d0d6 100644
 --- a/src/calibre/test_build.py
 +++ b/src/calibre/test_build.py
-@@ -752,7 +752,7 @@ def test_webengine_worker_main() -> None:
+@@ -755,7 +755,7 @@ def test_webengine_worker_main() -> None:
      p.titleChanged.connect(do_webengine_test)
      p.renderProcessTerminated.connect(render_process_crashed)
      p.runJavaScript(f'document.title = "test-run-{os.getpid()}";')

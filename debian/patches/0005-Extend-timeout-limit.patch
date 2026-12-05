@@ -22,10 +22,10 @@ index 3eef9b1..7394a22 100644
          if cache.fts_indexing_left > 0:
              raise ValueError('FTS indexing did not complete')
 diff --git a/src/calibre/db/tests/fts_api.py b/src/calibre/db/tests/fts_api.py
-index 28482f9..b5f3eb8 100644
+index c4709ee..e8b67cc 100644
 --- a/src/calibre/db/tests/fts_api.py
 +++ b/src/calibre/db/tests/fts_api.py
-@@ -61,7 +61,7 @@ class FTSAPITest(BaseTest):
+@@ -65,7 +65,7 @@ class FTSAPITest(BaseTest):
          self.libraries_to_close.append(ans)
          return ans
  
@@ -34,7 +34,7 @@ index 28482f9..b5f3eb8 100644
          import apsw
  
          if fts.pool.initialized:
-@@ -140,7 +140,7 @@ class FTSAPITest(BaseTest):
+@@ -144,7 +144,7 @@ class FTSAPITest(BaseTest):
  
          # check shutdown when workers have hung
          for w in fts.pool.workers:
