@@ -96,9 +96,6 @@ calibre_auto_install:
 #	# do not install developer's script
 	rm    -v debian/tmp/usr/lib/calibre/calibre/devices/mtp/unix/upstream/update.py
 	rmdir -v debian/tmp/usr/lib/calibre/calibre/devices/mtp/unix/upstream/
-#	# Debian package "python3-tinycss" doesn't installs test code
-	rm    -v debian/tmp/usr/lib/calibre/tinycss/tests/*.py
-	rmdir -v debian/tmp/usr/lib/calibre/tinycss/tests/
 #
 #	# Remove source path name from pyuic6 outputs
 	find debian/tmp/usr/lib/calibre/calibre/gui2 -type f -name '*_ui.py' -print | xargs --no-run-if-empty sed --separate --file=debian/tools/remove-ui-basepath.sed --in-place
