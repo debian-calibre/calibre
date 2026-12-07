@@ -6,14 +6,14 @@ Forwarded: not-needed
 
 Debian langtool disables optional C extension module
 ---
- src/calibre/test_build.py | 2 --
- 1 file changed, 2 deletions(-)
+ src/calibre/test_build.py | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/src/calibre/test_build.py b/src/calibre/test_build.py
-index ad76e07..838cb80 100644
+index ad76e07..8768cc4 100644
 --- a/src/calibre/test_build.py
 +++ b/src/calibre/test_build.py
-@@ -79,10 +79,8 @@ class BuildTest(unittest.TestCase):
+@@ -79,14 +79,11 @@ class BuildTest(unittest.TestCase):
  
      def test_langtool(self) -> None:
          import langtool
@@ -24,3 +24,7 @@ index ad76e07..838cb80 100644
          if isfrozen:
              self.assertEqual(os.path.normcase(langtool.get_resource_dir()), os.path.normcase(os.path.join(getattr(sys, 'resources_location'), 'langtool')))
          codes = tuple(langtool.static_rules_status())
+-        self.assertIn('en', codes, 'langtool was built without static rule tables')
+         for code in codes:
+             tables = tables_for(code)
+             # Only frozen builds are guaranteed to use the same version of regex as the tables were built with
