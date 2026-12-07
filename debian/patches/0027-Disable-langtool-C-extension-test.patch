@@ -1,0 +1,26 @@
+From: YOKOTA Hiroshi <yokota.hgml@gmail.com>
+Date: Mon, 7 Dec 2026 14:40:56 +0900
+Subject: Disable langtool C extension test
+
+Forwarded: not-needed
+
+Debian langtool disables optional C extension module
+---
+ src/calibre/test_build.py | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/src/calibre/test_build.py b/src/calibre/test_build.py
+index ad76e07..838cb80 100644
+--- a/src/calibre/test_build.py
++++ b/src/calibre/test_build.py
+@@ -79,10 +79,8 @@ class BuildTest(unittest.TestCase):
+ 
+     def test_langtool(self) -> None:
+         import langtool
+-        from langtool._base import speedups
+         from langtool.patterns.static import tables_for
+ 
+-        self.assertIsNotNone(speedups, 'The langtool C extension is not available')
+         if isfrozen:
+             self.assertEqual(os.path.normcase(langtool.get_resource_dir()), os.path.normcase(os.path.join(getattr(sys, 'resources_location'), 'langtool')))
+         codes = tuple(langtool.static_rules_status())
