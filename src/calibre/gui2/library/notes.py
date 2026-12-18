@@ -38,6 +38,7 @@ from calibre.gui2.viewer.widgets import ResultsDelegate, SearchBox
 from calibre.gui2.widgets import BusyCursor
 from calibre.gui2.widgets2 import Dialog, FlowLayout
 from calibre.utils.localization import _, ngettext
+from calibre.utils.search_query_parser import exact_match_search
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
@@ -536,14 +537,12 @@ class NotesBrowser(Dialog):
         QTimer.singleShot(0, self.do_find)
 
     def search_books(self) -> None:
-        vals = []
-        for item in self.results_list.selectedItems():
-            r = item.data(0, Qt.ItemDataRole.UserRole)
-            if isinstance(r, dict):
-                ival = r['text'].split('\n', 1)[0].replace('"', '\\"')
-                vals.append(ival)
-        if vals:
-            search_expression = ' OR '.join(f'{r["field"]}:"={ival}"' for ival in vals)
+        terms = []
+        for r in self.results_list.selected_results():
+            # The selected notes can be for items in different fields
+            terms.append(exact_match_search(r['field'], r['text'].split('\n', 1)[0]))
+        if terms:
+            search_expression = ' OR '.join(terms)
             from calibre.gui2.ui import get_gui
 
             get_gui(fail_if_absent=True).search.set_search_string(search_expression)

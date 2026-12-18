@@ -102,7 +102,7 @@ class AddRemoveTest(BaseTest):
         del cache
         # Test that the old interface also shows correct format data
         db = self.init_old()
-        ae(db.formats(3, index_is_id=True), ','.join(['FMT1', 'FMTX', 'REPL', 'REPL2']))  # ruff: ignore[static-join-to-f-string]
+        ae(db.formats(3, index_is_id=True), ','.join(['FMT1', 'FMTX', 'REPL', 'REPL2']))  # ruff: ignore[unnecessary-str-join]
         ae(db.format(3, 'FMT1', index_is_id=True), NF)
         ae(db.format(1, 'FMT1', index_is_id=True), NF)
 
@@ -369,9 +369,11 @@ class AddRemoveTest(BaseTest):
 
         # Test removal of non-existing format does nothing
         formats = {bid: tuple(cache.formats(bid)) for bid in (1, 2, 3)}
-        cache.remove_formats({1: {'NF'}, 2: {'NF'}, 3: {'NF'}})
+        lm = {bid: cache.field_for('last_modified', bid) for bid in (1, 2, 3)}
+        ae(cache.remove_formats({1: {'NF'}, 2: {'NF'}, 3: {'NF'}}), {})
         nformats = {bid: tuple(cache.formats(bid)) for bid in (1, 2, 3)}
         ae(formats, nformats)
+        ae(lm, {bid: cache.field_for('last_modified', bid) for bid in (1, 2, 3)})
 
         # Test full removal of format
         af(cache.format(1, 'FMT1') is None)
@@ -519,6 +521,64 @@ class AddRemoveTest(BaseTest):
         self.assertEqual(set(cache.formats(book_id)), {'FMT1', 'FMT2'})
         self.assertEqual(cache.format(book_id, 'FMT1'), FMT1)
         self.assertEqual(cache.format(book_id, 'FMT2'), FMT2)
+
+    # }}}
+
+    def test_untrusted_paths(self) -> None:  # {{{
+        "Test that paths from books, clients and metadata.db cannot escape the library"
+        from calibre.db.cli.cmd_set_metadata import implementation as set_metadata
+        from calibre.ebooks.metadata.book.serialize import metadata_from_dict
+        from calibre.ebooks.metadata.meta import get_metadata
+        from calibre.utils.zipfile import ZipFile
+
+        victim = os.path.join(os.path.dirname(self.library_path), 'victim')
+        os.mkdir(victim)
+        self.addCleanup(__import__('shutil').rmtree, victim, ignore_errors=True)
+        secret = os.path.join(victim, 'secret.png')
+        with open(secret, 'wb') as f:
+            f.write(IMG)
+        cache = self.init_cache()
+
+        # A cover path in the OPF of an EPUB must not be read when adding it
+        opf = f'''<package xmlns="http://www.idpf.org/2007/opf" version="2.0" unique-identifier="id">
+<metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="id">x</dc:identifier><dc:title>T</dc:title></metadata>
+<manifest/><spine/><guide><reference type="cover" href="{secret}"/></guide></package>'''
+        epub = BytesIO()
+        with ZipFile(epub, 'w') as zf:
+            zf.writestr('mimetype', 'application/epub+zip')
+            zf.writestr(
+                'META-INF/container.xml',
+                '<container xmlns="urn:oasis:names:tc:opendocument:xmlns:container" version="1.0"><rootfiles>'
+                '<rootfile full-path="c.opf" media-type="application/oebps-package+xml"/></rootfiles></container>',
+            )
+            zf.writestr('c.opf', opf)
+        mi = get_metadata(epub, 'epub', force_read_metadata=True)
+        self.assertEqual(mi.title, 'T')
+        self.assertIsNone(mi.cover)
+        (book_id,), _ = cache.add_books([(mi, {'epub': epub})])
+        self.assertIsNone(cache.cover(book_id))
+
+        # A cover path sent by a content server client must not be read
+        set_metadata(cache, lambda *a: None, 'opf', book_id, metadata_from_dict({'title': 'T', 'authors': ['A'], 'cover': secret}))
+        self.assertIsNone(cache.cover(book_id))
+
+        # Paths in metadata.db must not escape the library
+        cache.add_format(1, 'PNG', BytesIO(b'real'))
+        rel = os.path.relpath(victim, self.library_path).replace(os.sep, '/')
+        cache.backend.execute('UPDATE books SET path=? WHERE id=1', (rel,))
+        cache.backend.execute('UPDATE data SET name=? WHERE book=1 AND format="PNG"', ('../' * 8 + os.path.splitext(secret)[0].lstrip('/'),))
+        cache.backend.execute('INSERT INTO data (book, format, name, uncompressed_size) VALUES (2, "X/../../Y", "a", 1)')
+        cache.close()
+        cache = self.init_cache()
+        self.assertEqual(cache.field_for('path', 1), '')
+        self.assertNotIn('X/../../Y', cache.formats(2))
+        self.assertNotEqual(cache.format(1, 'PNG'), IMG)
+        cache.set_field('title', {1: 'Changed title'})
+        self.assertTrue(os.path.exists(secret))
+        with open(secret, 'rb') as f:
+            self.assertEqual(f.read(), IMG)
+        self.assertNotEqual(cache.field_for('path', 1), '')
+        self.assertRaises(ValueError, cache.backend.add_format, 1, '/../x', BytesIO(b'x'), 't', 'a', 'p', None)
 
     # }}}
 
@@ -749,6 +809,9 @@ class AddRemoveTest(BaseTest):
         at(db.save_original_format(1, 'FMT1'))
         at(db.has_format(1, 'ORIGINAL_FMT1'))
         raw = db.format(1, 'FMT1')
+        # Passing the name of the current format must not remove it
+        af(db.restore_original_format(1, 'FMT1'))
+        ae(set(db.formats(1)), set(fmts) | {'ORIGINAL_FMT1'})
         ae(raw, db.format(1, 'ORIGINAL_FMT1'))
         db.add_format(1, 'FMT1', BytesIO(b'replacedfmt'))
         self.assertNotEqual(db.format(1, 'FMT1'), db.format(1, 'ORIGINAL_FMT1'))

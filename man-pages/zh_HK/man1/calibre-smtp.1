@@ -28,31 +28,32 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SMTP" "1" "12月 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SMTP" "1" "12月 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-smtp \- calibre-smtp
 .INDENT 0.0
 .INDENT 3.5
 .sp
 .EX
-calibre\-smtp [选项] [从到文本]
+calibre\-smtp [options] [from to text]
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-使用SMTP协议发送邮件。\fBcalibre\-smtp\(ga有两种操作模型。在“撰写”模式中，
-您可以指定“from to ”和“正文”，它们用于撰写和发送电子邮件。在筛选
-模式下，:command:\(gacalibre\-smtp\fP 从STDIN读取完整的电子邮件并发送。
-文本是电子邮件的正文。
-如果未指定文本，则会从STDIN读取完整的电子邮件。“from”是发件人的
-电子邮件地址，“to ”是收件人的电子邮件地址。 当从STDIN读取完整的
-电子邮件时，仅在SMTP协商中使用“从”和“到”电子邮件，则不修改邮件头。
+Send mail using the SMTP protocol. \fBcalibre\-smtp\fP has two modes of operation. In the
+compose mode you specify from to and text and these are used to build and
+send an email message. In the filter mode, \fBcalibre\-smtp\fP reads a complete email
+message from STDIN and sends it.
 .sp
-每当向具有它们自己空间的:command:
-.nf
-\(ga
-.fi
-calibre\-smtp\(ga传递参数时，用引号括起这些参数。例如: \(dq/some path/with spaces\(dq
+text is the body of the email message.
+If text is not specified, a complete email message is read from STDIN.
+from is the email address of the sender and to is the email address
+of the recipient. When a complete email is read from STDIN, from and to
+are optional and are only used in the SMTP negotiation, the message headers
+are not modified. If they are not specified, the sender is read from the
+From header and the recipients from the To, Cc and Bcc headers of the message.
+.sp
+每当向具有它们自己空间的calibre\-smtp传递参数时，用引号括起这些参数。例如: \(dq/some path/with spaces\(dq
 .SH [選項]
 .INDENT 0.0
 .TP
@@ -77,7 +78,7 @@ localhost 的主機名稱。使用於連線至 SMTP 伺服器時。
 .INDENT 0.0
 .TP
 .B \-\-timeout, \-t
-连接超时
+Timeout for connection, in seconds. Default is to wait indefinitely.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -104,7 +105,7 @@ localhost 的主機名稱。使用於連線至 SMTP 伺服器時。
 .UNINDENT
 .SS SMTP RELAY
 .sp
-使用SMTP中繼伺服器傳送郵件的選項。calibre 將嘗試直接傳送電子郵件，除非 \-\-relay 已經指定。
+使用SMTP中繼伺服器傳送郵件的選項。calibre 將嘗試直接傳送電子郵件，除非 \fB\-\-relay\fP 已經指定。
 .INDENT 0.0
 .TP
 .B \-\-cafile

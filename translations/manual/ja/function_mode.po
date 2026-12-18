@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-12 07:53+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-11-21 02:54+0000\n"
 "Last-Translator: akihiko tanae (tanaeakihiko), 2025-2026\n"
 "Language-Team: Japanese (http://app.transifex.com/calibre/calibre/language/ja/)\n"
@@ -112,24 +112,35 @@ msgid ""
 "not inside HTML tag definitions."
 msgstr "そしてこれはすべてのハイフンを em-dash に置換しますが、置換するのは実際のテキストだけで、HTML のタグ定義の内側は置換しません。"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:74
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:72
+msgid ""
+"Note that this expression selects all text between markup delimiters, which "
+"includes the contents of ``<style>`` and ``<script>`` elements. Replacing "
+"hyphens in embedded CSS, for example changing ``text-align`` to "
+"``text—align``, will break the styling. For files with embedded styles or "
+"scripts, select the body markup, use :guilabel:`Search->Mark selected text` "
+"and then run the replacement with :guilabel:`Marked text` as the search "
+"scope."
+msgstr "この式はマークアップの区切りの間にあるすべてのテキストを選択するため、``<style>`` 要素と ``<script>`` 要素の内容も含まれることに注意してください。埋め込みの CSS でハイフンを置換すると (たとえば ``text-align`` を ``text—align`` に変更すると)、スタイルが壊れます。埋め込みのスタイルやスクリプトがあるファイルでは、本文のマークアップを選択して :guilabel:`検索->選択したテキストをマーク` を使用し、検索範囲を :guilabel:`マーク中のテキスト` にして置換を実行してください。"
+
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:81
 msgid ""
 "The power of function mode - using a spelling dictionary to fix mis-"
 "hyphenated words"
 msgstr "関数モードの力 - スペル辞書を利用して誤ってハイフンでつながれた単語を修正"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:76
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:83
 msgid ""
 "Often, e-books created from scans of printed books contain mis-hyphenated "
 "words -- words that were split at the end of the line on the printed page. "
 "We will write a simple function to automatically find and fix such words."
 msgstr "印刷された本をスキャンして作られた電子書籍には、間違ってハイフンでつながれた単語、つまり印刷されたページの行末で分割された単語がしばしば含まれています。簡単な関数を書いて、そのような単語を自動的に探して修正してみましょう。"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:101
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:111
 msgid "Use this function with the same find expression as before, namely::"
 msgstr "この関数は以前と同じ検索式で使用します。つまり次のようになります::"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:105
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:115
 msgid ""
 "And it will magically fix all mis-hyphenated words in the text of the book. "
 "The main trick is to use one of the useful extra arguments to the replace "
@@ -140,18 +151,21 @@ msgid ""
 " replaced by the hyphen free composite word."
 msgstr "そして、これは本のテキストの中にある誤ってハイフンでつながれたすべての単語を魔法のように修正します。主な秘訣は、replace 関数の便利な追加引数のひとつである ``dictionaries`` を利用することです。これはエディタ自身が本のテキストのスペルチェックに使用する辞書を参照します。この関数が行うのは、ハイフンで区切られた単語を探し、ハイフンを削除して合成した単語を辞書が認識するか確認し、認識した場合にはもとの単語をハイフンなしの合成語で置換することです。"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:113
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:123
 msgid ""
 "Note that one limitation of this technique is it will only work for mono-"
 "lingual books, because, by default, ``dictionaries.recognized()`` uses the "
-"main language of the book."
-msgstr "ただしこのテクニックの限界は、単一の言語で書かれた本にしか使えないことです。なぜならデフォルトでは ``dictionaries.recognized()`` は本の主要な言語を使用するからです。"
+"main language of the book. Also, it requires a spelling dictionary for the "
+"book's language to be installed, since ``dictionaries.recognized()`` accepts"
+" all words when no dictionary is available. The check at the start of the "
+"function ensures that nothing is changed in that case."
+msgstr "ただしこのテクニックの限界は、単一の言語で書かれた本にしか使えないことです。なぜならデフォルトでは ``dictionaries.recognized()`` は本の主要な言語を使用するからです。また、本の言語のスペルチェック辞書がインストールされている必要があります。辞書がない場合、``dictionaries.recognized()`` はすべての単語を受け入れるからです。関数の最初にあるチェックによって、その場合は何も変更されないようになっています。"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:119
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:132
 msgid "Auto numbering sections"
 msgstr "章番号を自動割り当て"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:121
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:134
 msgid ""
 "Now we will see something a little different. Suppose your HTML file has "
 "many sections, each with a heading in an :code:`<h2>` tag that looks like "
@@ -160,23 +174,29 @@ msgid ""
 "that they look like :code:`<h2>1. Some text</h2>`."
 msgstr "さて、少し違うものを見てみましょう。HTML ファイルの中に多くの章があっていずれも :code:`<h2>` で囲ってあり、:code:`<h2>Some text</h2>` のようになっているとします。カスタム関数を作れば、この見出しに自動的に連番を振って :code:`<h2>1. Some text</h2>` のようにすることができます。"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:137
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:150
 msgid "Use it with the find expression::"
 msgstr "次の検索式を使用してください::"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:141
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:154
+msgid ""
+"The ``(?!\\s*</h2>)`` part ensures that empty headings are skipped, rather "
+"than the match running on past them to the next heading."
+msgstr "``(?!\\s*</h2>)`` の部分により、空の見出しを通り越して次の見出しまでマッチが続くことはなく、空の見出しはスキップされます。"
+
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:157
 msgid ""
 "Place the cursor at the top of the file and click :guilabel:`Replace all`."
 msgstr "カーソルをファイルの先頭に置いて :guilabel:`すべて置換` をクリックします。"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:143
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:159
 msgid ""
 "This function uses another of the useful extra arguments to ``replace()``: "
 "the ``number`` argument. When doing a :guilabel:`Replace All` number is "
 "automatically incremented for every successive match."
 msgstr "この関数では、``replace()`` の便利なもうひとつの追加引数である ``number`` を使用しています。:guilabel:`すべて置換` を実行するとき、number はマッチが成功するたびに自動的に数が増やされます。"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:147
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:163
 msgid ""
 "Another new feature is the use of ``replace.file_order`` -- setting that to "
 "``'spine'`` means that if this search is run on multiple HTML files, the "
@@ -184,11 +204,11 @@ msgid ""
 ":ref:`file_order_replace_all` for details."
 msgstr "もうひとつの新しい機能は、``replace.file_order`` の利用です。これを ``'spine'`` に設定すると、この関数を複数の HTML ファイルに対して実行したときに、本に表示される順番でファイルを処理します。詳しくは :ref:`file_order_replace_all` を参照してください。"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:154
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:170
 msgid "Auto create a Table of Contents"
 msgstr "目次の自動生成"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:156
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:172
 msgid ""
 "Finally, let's try something a little more ambitious. Suppose your book has "
 "headings in ``h1`` and ``h2`` tags that look like ``<h1 id=\"someid\">Some "
@@ -196,18 +216,18 @@ msgid ""
 "headings. Create the custom function below:"
 msgstr "最後に、もう少し大胆なことを試してみましょう。例えば、本の ``h1`` タグと ``h2`` タグに ``<h1 id=\"someid\">Some Text</h1>`` のような見出しが含まれているとします。これらの見出しに基づいて、HTMLの目次を自動生成します。以下のカスタム関数を作成してください:"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:199
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:215
 msgid "And use it with the find expression::"
 msgstr "そしてこれを次の検索式で使用します::"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:203
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:219
 msgid ""
 "Run the search on :guilabel:`All text files` and at the end of the search, a"
 " window will popup with \"Debug output from your function\" which will have "
 "the HTML Table of Contents, ready to be pasted into :file:`toc.html`."
 msgstr "検索を :guilabel:`すべてのテキストファイル` に実行すると、\"関数からのデバッグ出力\" のウィンドウがポップアップ表示され、そこに HTML の目次が出力されているので、そのまま :file:`toc.html` に貼り付けて利用できます。"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:207
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:223
 msgid ""
 "The function above is heavily commented, so it should be easy to follow. The"
 " key new feature is the use of another useful extra argument to the "
@@ -216,7 +236,7 @@ msgid ""
 "``replace()`` during a single :guilabel:`Replace All` operation."
 msgstr "上記の関数には多くのコメントが付いているので、簡単に理解できるはずです。重要な新機能は、``replace()`` 関数のもう一つの便利な追加引数である ``data`` オブジェクトを使うことです。``data`` オブジェクトは Python *辞書* であり、:guilabel:`すべて置換` 操作中に連続して実行される ``replace()`` 間で保持されます。"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:213
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:229
 msgid ""
 "Another new feature is the use of ``call_after_last_match`` -- setting that "
 "to ``True`` on the ``replace()`` function means that the editor will call "
@@ -224,7 +244,7 @@ msgid ""
 "extra call, the match object will be ``None``."
 msgstr "もうひとつの新機能は ``call_after_last_match`` の利用です。``replace()`` 関数でこれを ``True`` に設定すると、すべてのマッチが見つかった後にエディタがもう一度 ``replace()`` を呼び出し、マッチオブジェクトは ``None`` になります。"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:218
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:234
 msgid ""
 "This was just a demonstration to show you the power of function mode, if you"
 " really needed to generate a Table of Contents from headings in your book, "
@@ -232,17 +252,17 @@ msgid ""
 ":guilabel:`Tools->Table of Contents`."
 msgstr "これは関数モードの威力を紹介するための単なるデモにすぎません。もし本当に見出しから目次を生成する必要があるなら、:guilabel:`ツール->目次` にある目次専用のツールを使うことをお勧めします。"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:224
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:240
 msgid "The API for the function mode"
 msgstr "関数モードの API"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:226
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:242
 msgid ""
 "All function mode functions must be Python functions named replace, with the"
 " following signature::"
 msgstr "関数モードの関数はすべて replace という名前の Python 関数でなくてはなりません。そして次のシグネチャを持ちます::"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:232
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:248
 msgid ""
 "When a find/replace is run, for every match that is found, the ``replace()``"
 " function will be called, it must return the replacement string for that "
@@ -251,11 +271,11 @@ msgid ""
 "function are documented below."
 msgstr "検索/置換が実行されると、マッチが見つかるたびに ``replace()`` 関数が呼び出され、この関数はそのマッチに対する置換文字列を返す必要があります。置換を行わない場合は、もとの文字列である ``match.group()`` を返してください。``replace()`` の引数については下で説明します。"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:239
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:255
 msgid "The ``match`` argument"
 msgstr "引数 ``match``"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:241
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:257
 msgid ""
 "The ``match`` argument represents the currently found match. It is a `Python"
 " Match object <https://docs.python.org/library/re.html#match-objects>`_. Its"
@@ -264,22 +284,22 @@ msgid ""
 "expression."
 msgstr "引数 ``match`` は現在見つかったマッチを表します。これは `Python Match オブジェクト <https://docs.python.org/library/re.html#match-objects>`_ です。その最も便利なメソッドは ``group()`` で、これを使用すると検索正規表現の中の個別のキャプチャグループに対応するマッチしたテキストを取得できます。"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:248
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:264
 msgid "The ``number`` argument"
 msgstr "引数 ``number``"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:250
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:266
 msgid ""
 "The ``number`` argument is the number of the current match. When you run "
 ":guilabel:`Replace All`, every successive match will cause ``replace()`` to "
 "be called with an increasing number. The first match has number 1."
 msgstr "引数 ``number`` は現在のマッチの番号です。:guilabel:`すべて置換` を実行すると、マッチが成功するたびに連番とともに ``replace()`` が呼び出されます。最初のマッチの番号は 1 です。"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:255
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:271
 msgid "The ``file_name`` argument"
 msgstr "引数 ``file_name``"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:257
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:273
 msgid ""
 "This is the filename of the file in which the current match was found. When "
 "searching inside marked text, the ``file_name`` is empty. The ``file_name`` "
@@ -287,11 +307,11 @@ msgid ""
 "as the path separator."
 msgstr "現在のマッチが見つかったファイルのファイル名です。マークしたテキスト内を検索するときには、``file_name`` は空です。``file_name`` は正規形で、セパレータに ``/`` を使用した、本のルートからの相対パスです。"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:263
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:279
 msgid "The ``metadata`` argument"
 msgstr "引数 ``metadata``"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:265
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:281
 msgid ""
 "This represents the metadata of the current book, such as title, authors, "
 "language, etc. It is an object of class "
@@ -300,23 +320,25 @@ msgid ""
 "language code)."
 msgstr "これは現在の本の書誌を表します。タイトル、著者、言語などです。これは :class:`calibre.ebooks.metadata.book.base.Metadata` クラスのオブジェクトです。便利な属性には、``title``, ``authors`` (著者のリスト) および ``language`` (言語コード) があります。"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:271
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:287
 msgid "The ``dictionaries`` argument"
 msgstr "引数 ``dictionaries``"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:273
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:289
 msgid ""
 "This represents the collection of dictionaries used for spell checking the "
 "current book. Its most useful method is ``dictionaries.recognized(word)`` "
 "which will return ``True`` if the passed in word is recognized by the "
-"dictionary for the current book's language."
-msgstr "現在の本のスペルチェックに使われた辞書のコレクションを表します。その最も便利なメソッドは ``dictionaries.recognized(word)`` で、渡された単語が現在の本の言語用の辞書で認識されたら ``True`` を返します。"
+"dictionary for the current book's language. Note that if no spelling "
+"dictionary is available for the book's language, all words are treated as "
+"recognized."
+msgstr "現在の本のスペルチェックに使われた辞書のコレクションを表します。その最も便利なメソッドは ``dictionaries.recognized(word)`` で、渡された単語が現在の本の言語用の辞書で認識されたら ``True`` を返します。本の言語のスペルチェック辞書がない場合は、すべての単語が認識されたものとして扱われることに注意してください。"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:279
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:296
 msgid "The ``data`` argument"
 msgstr "引数 ``data``"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:281
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:298
 msgid ""
 "This a simple Python ``dictionary``. When you run :guilabel:`Replace all`, "
 "every successive match will cause ``replace()`` to be called with the same "
@@ -324,11 +346,11 @@ msgid ""
 "invocations of ``replace()`` during a :guilabel:`Replace all` operation."
 msgstr "これは単純なPythonの ``dictionary`` (辞書) です。:guilabel:`すべて置換` を実行すると、マッチするたびに同じ ``dictionary`` を data として ``replace()`` が呼び出されます。そのため、:guilabel:`すべて置換` の実行中に ``replace()`` の呼び出しの間で、任意のデータを保存するために使用できます。"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:288
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:305
 msgid "The ``functions`` argument"
 msgstr "引数 ``functions``"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:290
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:307
 msgid ""
 "The ``functions`` argument gives you access to all other user defined "
 "functions. This is useful for code re-use. You can define utility functions "
@@ -336,13 +358,13 @@ msgid ""
 "suppose you create a function named ``My Function`` like this:"
 msgstr "``functions`` 引数は、他のすべてのユーザー定義関数へのアクセスを可能にします。これはコードの再利用に便利です。ユーティリティ関数を1か所で定義しておけば、他のすべての関数で再利用できます。例えば、次のように ``My Function`` という名前の関数を作成したとします:"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:303
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:320
 msgid ""
 "Then, in another function, you can access the ``utility()`` function like "
 "this:"
 msgstr "そして別の関数では、``utility()`` 関数に次のようにしてアクセスできます:"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:311
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:328
 msgid ""
 "You can also use the functions object to store persistent data, that can be "
 "re-used by other functions. For example, you could have one function that "
@@ -351,11 +373,11 @@ msgid ""
 "functions:"
 msgstr "functions オブジェクトを使って、他の関数から再利用できる永続データを格納することもできます。たとえば :guilabel:`すべて置換` で実行されたときにデータを収集し、後で別の関数が実行されたときにそれを使用するといったことが可能です。次の 2 つの関数のようなものを考えてみてください:"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:331
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:348
 msgid "Debugging your functions"
 msgstr "関数のデバッグ"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:333
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:350
 msgid ""
 "You can debug the functions you create by using the standard ``print()`` "
 "function from Python. The output of print will be displayed in a popup "
@@ -363,11 +385,11 @@ msgid ""
 "``print()`` to output an entire table of contents above."
 msgstr "作成した関数をデバッグするには Python の標準の ``print()`` 関数を使用します。print の出力は検索/置換が完了した後にポップアップウィンドウに表示されます。``print()`` の使用例は、上で目次全体を出力する説明にあります。"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:341
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:358
 msgid "Choose file order when running on multiple HTML files"
 msgstr "複数の HTML ファイルに実行する際にファイル順を選択"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:343
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:360
 msgid ""
 "When you run a :guilabel:`Replace all` on multiple HTML files, the order in "
 "which the files are processed depends on what files you have open for "
@@ -376,19 +398,19 @@ msgid ""
 "this:"
 msgstr "複数のHTMLファイルに対して :guilabel:`すべて置換` を実行する場合、ファイルの処理順序は編集用に開いているファイルによって異なります。関数に ``file_order`` 属性を設定することで、ファイルの出現順に検索を強制的に実行できます。例として:"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:355
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:372
 msgid ""
 "``file_order`` accepts two values, ``spine`` and ``spine-reverse`` which "
 "cause the search to process multiple files in the order they appear in the "
 "book, either forwards or backwards, respectively."
 msgstr "``file_order`` は ``spine`` と ``spine-reverse`` という 2 つの値を受け取り、検索時に複数のファイルを、本の中に現れる順で、それぞれ順方向または逆方向に処理します。"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:360
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:377
 msgid ""
 "Having your function called an extra time after the last match is found"
 msgstr "最後のマッチが見つかった後にもう一度関数を呼び出させる"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:362
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:379
 msgid ""
 "Sometimes, as in the auto generate table of contents example above, it is "
 "useful to have your function called an extra time after the last match is "
@@ -396,11 +418,11 @@ msgid ""
 " your function, like this:"
 msgstr "上で説明した目次の自動生成の例のように、最後のマッチが見つかった後に関数をもう一度呼び出させると便利な場合があります。これを行うには、次のように、関数の ``call_after_last_match`` 属性を設定します:"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:376
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:393
 msgid "Appending the output from the function to marked text"
 msgstr "関数の出力をマークしたテキストに追加"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:378
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:395
 msgid ""
 "When running search and replace on marked text, it is sometimes useful to "
 "append some text to the end of the marked text. You can do that by setting "
@@ -408,22 +430,22 @@ msgid ""
 "you also need to set ``call_after_last_match``), like this:"
 msgstr "マークされたテキストに対して検索と置換を実行する際、マークされたテキストの末尾にテキストを追加すると便利な場合があります。これは、関数に ``append_final_output_to_marked`` 属性を設定することで実現できます（ ``call_after_last_match`` 属性も設定する必要があることに注意してください）。例:"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:393
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:414
 msgid "Suppressing the result dialog when performing searches on marked text"
 msgstr "マークしたテキストに検索を実行したとき結果ダイアログを抑制"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:395
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:416
 msgid ""
 "You can also suppress the result dialog (which can slow down the repeated "
 "application of a search/replace on many blocks of text) by setting the "
 "``suppress_result_dialog`` attribute on your function, like this:"
 msgstr "結果ダイアログ (これがあると、検索/置換を数多くのテキストブロックに繰り返し適用するのが遅くなります) を抑制するには、次のように、関数の ``suppress_result_dialog`` 属性を設定します:"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:408
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:429
 msgid "More examples"
 msgstr "その他の例"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:410
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:431
 msgid ""
 "More useful examples, contributed by calibre users, can be found in the "
 "`calibre E-book editor forum "

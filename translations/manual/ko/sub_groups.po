@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-08 13:52+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:37+0000\n"
 "Last-Translator: Junghee Lee <daemul72@gmail.com>, 2026\n"
 "Language-Team: Korean (http://app.transifex.com/calibre/calibre/language/ko/)\n"
@@ -175,39 +175,52 @@ msgid ""
 msgstr "'항목'의 계층 구조는 마침표로 구분된 구문으로 구성된 항목을 만들어 구성합니다. 장르 예시를 계속하면, 이러한 항목은 \"역사.군사\", \"미스터리.뱀파이어\", \"공상 과학.스페이스 오페라\" 등이 됩니다. 따라서 새 장르를 만들려면 해당 장르를 가져야 하는 책을 선택하고 메타데이터를 편집한 다음 만든 열에 새 장르를 입력합니다. 예시를 계속하여, 책에 새 장르 \"만화\"와 하위 장르 \"슈퍼히어로\"를 할당하려면 해당 (만화) 책의 '메타데이터 편집'을 선택하고 사용자 정의 메타데이터 탭을 선택한 다음 다음 그림과 같이 \"만화.슈퍼히어로\"를 입력하세요(다른 사용자 정의 열은 무시하세요):"
 
 #: ../../../__w/calibre/calibre/manual/sub_groups.rst:74
+msgid ""
+"The period is the default separator between the levels of a hierarchy. If "
+"the names of your genres contain periods, for example "
+"\"Biography.Leaders.U.S.A.\", or you use a hierarchy that is written with "
+"another separator, such as the BISAC subject headings \"FICTION / Fantasy / "
+"Urban\", you can choose a different separator for the column in "
+":guilabel:`Preferences -> Look & feel -> Tag browser -> Hierarchy and "
+"searching`, below the list of hierarchical categories. The separator is used"
+" everywhere the hierarchy matters: in the Tag browser, the completion of "
+"values when editing metadata, hierarchical searches and the Content server."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:84
 msgid "After doing the above, you see in the Tag browser:"
 msgstr "위를 수행한 후 태그 브라우저에서 다음을 볼 수 있습니다:"
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:79
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:89
 msgid ""
 "From here on, to apply this new genre to a book (a comic book, presumably), "
 "you can either drag the book onto the genre, or add it to the book using "
 "edit metadata in exactly the same way as done above."
 msgstr "이제부터 이 새 장르를 책(아마도 만화책)에 적용하려면, 책을 해당 장르로 끌어다 놓거나 위와 동일한 방법으로 메타데이터 편집을 사용하여 책에 추가할 수 있습니다."
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:83
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:93
 msgid ""
 "Hierarchical display only works if the Tag browser is set to sort items by "
 "name. This is the default and can be checked by clicking the "
 ":guilabel:`Configure` button at the bottom of the Tag browser."
 msgstr "계층적 표시는 태그 브라우저가 이름순으로 항목을 정렬하도록 설정된 경우에만 작동합니다. 이것이 기본값이며 태그 브라우저 하단의 :guilabel:`구성` 버튼을 클릭하여 확인할 수 있습니다."
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:88
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:98
 msgid "Searching"
 msgstr "검색"
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:93
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:103
 msgid ""
 "The easiest way to search for genres is using the Tag browser, clicking on "
-"the genre you wish to see. Clicking on a genre with children will show you "
-"books with that genre and all child genres. However, this might bring up a "
-"question. Just because a genre has children doesn't mean that it isn't a "
+"the genre you wish to see. With the default search order, clicking a genre "
+"name once finds books assigned that exact genre. Clicking it again includes "
+"all its sub-genres. If books are assigned only to sub-genres, the first "
+"click can find no books. This is because a genre with children is still a "
 "genre in its own right. For example, a book can have the genre \"History\" "
-"but not \"History.Military\". How do you search for books with only "
-"\"History\"?"
-msgstr "장르를 검색하는 가장 쉬운 방법은 태그 브라우저를 사용하여 보고 싶은 장르를 클릭하는 것입니다. 하위 항목이 있는 장르를 클릭하면 해당 장르와 모든 하위 장르가 있는 책이 표시됩니다. 그러나 여기서 질문이 생길 수 있습니다. 장르에 하위 항목이 있다고 해서 자체적으로 장르가 아닌 것은 아닙니다. 예를 들어, 책이 \"역사\" 장르를 가질 수 있지만 \"역사.군사\"는 아닐 수 있습니다. \"역사\"만 있는 책을 어떻게 검색하나요?"
+"but not \"History.Military\"."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:95
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:105
 msgid ""
 "The Tag browser search mechanism knows if an item has children. If it does, "
 "clicking on the item cycles through 5 searches instead of the normal three. "
@@ -220,32 +233,50 @@ msgid ""
 "no mark, meaning no search."
 msgstr "태그 브라우저 검색 메커니즘은 항목에 하위 항목이 있는지 알고 있습니다. 하위 항목이 있으면 항목을 클릭하면 일반적인 세 가지 대신 다섯 가지 검색을 순환합니다. 첫 번째는 일반적인 녹색 더하기로, 해당 장르만 있는 책을 표시합니다(예: 역사). 두 번째는 이중 더하기(위에 표시됨)로, 해당 장르와 모든 하위 장르가 있는 책을 표시합니다(예: 역사 및 역사.군사). 세 번째는 일반적인 빨간색 빼기로, 해당 정확한 장르가 없는 책을 표시합니다. 네 번째는 이중 빼기로, 해당 장르나 하위 장르가 없는 책을 표시합니다. 다섯 번째는 처음으로 돌아가며, 표시가 없음을 의미합니다."
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:98
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:108
 msgid "Restrictions"
 msgstr "제한"
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:100
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:110
 msgid ""
-"If you search for a genre then create a saved search for it, you can use the"
-" 'restrict to' box to create a Virtual library of books with that genre. "
-"This is useful if you want to do other searches within the genre or to "
-"manage/update metadata for books in the genre. Continuing our example, you "
-"can create a Saved search named 'History.Japanese' by first clicking on the "
-"genre Japanese in the Tag browser to get a search into the search field, "
-"entering History.Japanese into the saved search field, then pushing the "
-"\"Save search\" button (the green box with the white plus, on the right-hand"
-" side)."
-msgstr "장르를 검색한 다음 저장된 검색을 만들면 '제한' 상자를 사용하여 해당 장르의 책으로 구성된 가상 라이브러리를 만들 수 있습니다. 이는 해당 장르 내에서 다른 검색을 수행하거나 해당 장르의 책에 대한 메타데이터를 관리/업데이트하려는 경우 유용합니다. 예시를 계속하여, 먼저 태그 브라우저에서 일본 장르를 클릭하여 검색 필드에 검색을 입력하고, 저장된 검색 필드에 역사를 입력한 다음, \"검색 저장\" 버튼(오른쪽에 있는 흰색 더하기가 있는 녹색 상자)을 눌러 '역사.일본'이라는 저장된 검색을 만들 수 있습니다."
+"If you search for a genre then create a saved search for it, you can use it "
+"as an additional restriction on the current Virtual library. This is useful "
+"if you want to do other searches within the genre or to manage/update "
+"metadata for books in the genre. Continuing our example, you can create a "
+"Saved search named 'History.Japanese' as follows:"
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:105
-msgid "After creating the saved search, you can use it as a restriction."
-msgstr "저장된 검색을 만든 후 제한으로 사용할 수 있습니다."
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:116
+msgid ""
+"Click on the genre Japanese in the Tag browser to get a search into the "
+"search field."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:111
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:117
+msgid ""
+"Click the :guilabel:`Saved searches` button next to the Search bar and "
+"choose :guilabel:`Add Saved search`."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:118
+msgid ""
+"Enter History.Japanese as the name, check the search expression and click "
+":guilabel:`OK`."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:120
+msgid ""
+"After creating the saved search, you can use it as a restriction by clicking"
+" the :guilabel:`Virtual library` button, choosing :guilabel:`Additional "
+"restriction` and then the saved search. See :ref:`virtual_libraries` for "
+"details."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:125
 msgid "Useful template functions"
 msgstr "유용한 템플릿 함수"
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:113
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:127
 msgid ""
 "You might want to use the genre information in a template, such as with save"
 " to disk or send to device. The question might then be \"How do I get the "
@@ -253,7 +284,7 @@ msgid ""
 "provided to make doing this easier."
 msgstr "디스크에 저장하거나 기기로 보내기와 같은 템플릿에서 장르 정보를 사용하고 싶을 수 있습니다. 그러면 \"가장 바깥쪽 장르 이름을 어떻게 가져오나요?\"라는 질문이 있을 수 있습니다. 이를 더 쉽게 수행하기 위해 캘리버 템플릿 함수인 subitems가 제공됩니다."
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:115
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:129
 msgid ""
 "For example, assume you want to add the outermost genre level to the save-"
 "to-disk template to make genre folders, as in \"History/The Gathering Storm "
@@ -262,8 +293,15 @@ msgid ""
 "should make a folder. The template below accomplishes this::"
 msgstr "예를 들어, 디스크에 저장하기 템플릿에 가장 바깥쪽 장르 수준을 추가하여 \"역사/The Gathering Storm - Churchill, Winston\"과 같이 장르 폴더를 만들고 싶다고 가정해 보겠습니다. 이렇게 하려면 계층의 첫 번째 수준을 추출하고 폴더를 만들어야 함을 나타내는 슬래시와 함께 앞에 추가해야 합니다. 아래 템플릿이 이를 수행합니다::"
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:119
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:133
+msgid ""
+"If the column uses a separator other than the period, give it as the fourth "
+"argument, as in ``{#genre:subitems(0,1, / )||/}`` or, in General Program "
+"Mode, ``subitems($#genre, 0, 1, ' / ')``."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:137
 msgid ""
 "See :ref:`The template language <templatelangcalibre>` for more information "
-"about templates and the :func:`subitems` function."
-msgstr "템플릿과 :func:`subitems` 함수에 대한 자세한 내용은 :ref:`템플릿 언어 <templatelangcalibre>`를 참조하세요."
+"about templates and the :ref:`ff_subitems` function."
+msgstr ""

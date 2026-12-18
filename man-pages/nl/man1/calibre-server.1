@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SERVER" "1" "december 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SERVER" "1" "december 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-server \- calibre-server
 .INDENT 0.0
@@ -100,7 +100,7 @@ Draai het proces in de achtergrond als een daemon (enkel Linux)
 .INDENT 0.0
 .TP
 .B \-\-displayed\-fields
-Getoonde gebruiker gedefinieerde velden beperken.   Komma\-gescheiden lijst met door de gebruiker gedefinieerde metagegevensvelden die door de Content server in de /opds en /mobile weergaven worden getoond. Als u deze optie selecteert, worden velden die niet in deze lijst zijn opgenomen niet weergegeven. Bv.: my_rating,my_tags
+Getoonde gebruiker gedefinieerde velden beperken.   Komma\-gescheiden lijst met door de gebruiker gedefinieerde metagegevensvelden die door de Content server in de /opds en /mobile weergaven worden getoond. Als u deze optie selecteert, worden velden die niet in deze lijst zijn opgenomen niet weergegeven. Bv.: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -115,7 +115,7 @@ Wachtwoord gebaseerde authenticatie voor toegang tot de server.     Normaal heef
 .INDENT 0.0
 .TP
 .B \-\-enable\-fallback\-to\-detected\-interface, \-\-disable\-fallback\-to\-detected\-interface
-Terug vallen op automatisch gedetecteerde interface.        Als de server voor een bepaalde reden niet in staat is om te \fB\(dq\fPbind\fB\(dq\fPen  met de interface gespecificeerd in listen_on, probeert hij een interface te detecteren die met de buitenwereld verbindt en bind daarmee. Deze optie is standaard ingeschakeld.
+Terug vallen op automatisch gedetecteerde interface.        If for some reason the server is unable to bind to the interface specified in the listen_on option, then it will try to detect an interface that connects to the outside world and bind to that. Note that this can expose the server on interfaces you did not intend, for example, when you set listen_on to 127.0.0.1 to restrict access to the local machine. Has no effect when listen_on is not set. Deze optie is standaard uitgeschakeld.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -145,7 +145,7 @@ toon dit helpbericht en stop
 .INDENT 0.0
 .TP
 .B \-\-ignored\-fields
-Genegeerde door de gebruiker gedefinieerde metagegevens velden.     Door komma\fB\(aq\fPs gescheiden lijst van door de gebruiker gedefinieerde metagegevens gegevensvelden die niet door de inhoudsserver in de weergaven /OPDS en /mobiel worden weergegeven. Bijvoorbeeld: my_rating,my_tags
+Genegeerde door de gebruiker gedefinieerde metagegevens velden.     Door komma\fB\(aq\fPs gescheiden lijst van door de gebruiker gedefinieerde metagegevens gegevensvelden die niet door de inhoudsserver in de weergaven /OPDS en /mobiel worden weergegeven. Bijvoorbeeld: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -185,12 +185,12 @@ Max. logfile grootte (in MB).       Maximum grootte van logbestanden gegenereerd
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-items
-Maximale aantal boeken in OPDS feeds.       Maximum aantal boeken dat de server terug geeft in een enkele OPDS verkrijgingsfeed.
+Maximale aantal boeken in OPDS feeds.       The maximum number of books that the server will return in a single OPDS acquisition feed. This also limits the number of entries, such as authors, tags or first letter groups, in a single page of category feeds.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-ungrouped\-items
-Maximaal aantal niet\-gegroepeerde items in OPDS\-feeds.      Groepeer items in categorieën zoals auteur/labels per beginletter wanneer er meer items dan dit aantal zijn. Stel op nul in om uit te schakelen.
+Maximaal aantal niet\-gegroepeerde items in OPDS\-feeds.      Group items in categories such as author/tags by first letter when there are more than this number of items. Set to zero to disable grouping.
 .UNINDENT
 .INDENT 0.0
 .TP

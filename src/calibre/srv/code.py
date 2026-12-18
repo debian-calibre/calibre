@@ -27,7 +27,7 @@ from calibre.utils.config import prefs, tweaks
 from calibre.utils.icu import numeric_sort_key, sort_key
 from calibre.utils.localization import _, get_lang, lang_code_for_user_manual, lang_map_for_ui, locale_fallbacks, localize_website_link
 from calibre.utils.resources import get_path as P
-from calibre.utils.search_query_parser import ParseException
+from calibre.utils.search_query_parser import ParseException, escape_search_value, exact_match_search
 from calibre.utils.serialize import json_dumps
 
 if TYPE_CHECKING:
@@ -372,10 +372,6 @@ def get_browse_fields(ctx: Context, db: Cache) -> tuple[dict[str, object], ...]:
     return tuple(fields[key] for key in category_display_order(db.pref('tag_browser_category_order', ()), tuple(fields)))
 
 
-def escape_search_value(x: object) -> str:
-    return str(x or '').replace('\\', '\\\\').replace('"', '\\"')
-
-
 def category_browse_search_expression(field: str, item: dict) -> str:
     search = item.get('search_expression')
     if search:
@@ -391,7 +387,7 @@ def category_browse_search_expression(field: str, item: dict) -> str:
         return f'{field}:"=.{escape_search_value(search_name)}"'
     # Use exact (=) match to avoid a CONTAINS match where one series/tag name
     # is a prefix of another (e.g. "Awakening" matching "Awakening Lands").
-    return f'{field}:"={escape_search_value(search_name)}"'
+    return exact_match_search(field, search_name)
 
 
 def category_browse_items(ctx: Context, rd: RequestData, db: Cache, field: str, vl: str) -> tuple[dict[str, object], ...]:
@@ -473,13 +469,20 @@ def date_browse_items(ctx: Context, rd: RequestData, db: Cache, field: str, vl: 
     )
 
 
-def get_library_init_data(ctx: Context, rd: RequestData, db: Cache, num: int, sorts: list[str], orders: list[str], vl: str) -> dict:
+def offset_from_query(rd: RequestData) -> int:
+    try:
+        return max(0, int(rd.query.get('offset', 0)))
+    except ValueError:
+        raise HTTPBadRequest('Invalid offset: {!r}'.format(rd.query.get('offset')))
+
+
+def get_library_init_data(ctx: Context, rd: RequestData, db: Cache, num: int, sorts: list[str], orders: list[str], vl: str, offset: int = 0) -> dict:
     ans: dict = {}
     with db.safe_read_lock:
         try:
-            ans['search_result'] = search_result(ctx, rd, db, rd.query.get('search', ''), num, 0, ','.join(sorts), ','.join(orders), vl)
+            ans['search_result'] = search_result(ctx, rd, db, rd.query.get('search', ''), num, offset, ','.join(sorts), ','.join(orders), vl)
         except ParseException:
-            ans['search_result'] = search_result(ctx, rd, db, '', num, 0, ','.join(sorts), ','.join(orders), vl)
+            ans['search_result'] = search_result(ctx, rd, db, '', num, offset, ','.join(sorts), ','.join(orders), vl)
         sf = db.field_metadata.ui_sortable_field_keys()
         sf.pop('ondevice', None)
         ans['sortable_fields'] = sorted(
@@ -495,6 +498,7 @@ def get_library_init_data(ctx: Context, rd: RequestData, db: Cache, num: int, so
         ans['book_details_vertical_categories'] = db._pref('book_details_vertical_categories', ())
         ans['fields_that_support_notes'] = tuple(cast('AbstractSet[str]', db._field_supports_notes()))
         ans['categories_using_hierarchy'] = db._pref('categories_using_hierarchy', ())
+        ans['hierarchy_separators'] = db._hierarchy_separators()
         mdata = ans['metadata'] = {}
         try:
             extra_books = {int(x) for x in rd.query.get('extra_books', '').split(',')}
@@ -518,7 +522,7 @@ def books(ctx: Context, rd: RequestData) -> dict:
     """
     Get data to create list of books
 
-    Optional: ?num=50&sort=timestamp.desc&library_id=<default library>
+    Optional: ?num=50&offset=0&sort=timestamp.desc&library_id=<default library>
               &search=''&extra_books=''&vl=''
     """
     ans = {}
@@ -526,8 +530,9 @@ def books(ctx: Context, rd: RequestData) -> dict:
         num = int(rd.query.get('num', rd.opts.num_per_page))
     except Exception:
         raise HTTPNotFound('Invalid number of books: {!r}'.format(rd.query.get('num')))
+    offset = offset_from_query(rd)
     library_id, db, sorts, orders, vl = get_basic_query_data(ctx, rd)
-    ans = get_library_init_data(ctx, rd, db, num, sorts, orders, vl)
+    ans = get_library_init_data(ctx, rd, db, num, sorts, orders, vl, offset)
     ans['library_id'] = library_id
     return ans
 
@@ -537,7 +542,7 @@ def interface_data(ctx: Context, rd: RequestData) -> dict:
     """
     Return the data needed to create the server UI as well as a list of books.
 
-    Optional: ?num=50&sort=timestamp.desc&library_id=<default library>
+    Optional: ?num=50&offset=0&sort=timestamp.desc&library_id=<default library>
               &search=''&extra_books=''&vl=''
     """
     ans = basic_interface_data(ctx, rd)
@@ -558,7 +563,7 @@ def interface_data(ctx: Context, rd: RequestData) -> dict:
         num = int(rd.query.get('num', rd.opts.num_per_page))
     except Exception:
         raise HTTPNotFound('Invalid number of books: {!r}'.format(rd.query.get('num')))
-    ans.update(get_library_init_data(ctx, rd, db, num, sorts, orders, vl))
+    ans.update(get_library_init_data(ctx, rd, db, num, sorts, orders, vl, offset_from_query(rd)))
     return ans
 
 
@@ -630,9 +635,7 @@ def set_session_data(ctx: Context, rd: RequestData) -> None:
                 raise TypeError('session data must be a dict')
         except Exception as err:
             raise HTTPBadRequest(f'Invalid data: {as_unicode(err)}')
-        ud = ctx.user_manager.get_session_data(rd.username)
-        ud.update(new_data)
-        ctx.user_manager.set_session_data(rd.username, ud)
+        ctx.user_manager.update_session_data(rd.username, new_data)
 
 
 @endpoint('/interface-data/get-books', postprocess=json)
@@ -718,7 +721,7 @@ def tag_browser(ctx: Context, rd: RequestData) -> ETaggedDynamicOutput:
     db, library_id = get_library_data(ctx, rd)[:2]
     opts = categories_settings(rd.query, db, gst_container=tuple)
     vl = rd.query.get('vl') or ''
-    etag = json_dumps([db.last_modified().isoformat(), rd.username, library_id, vl, list(opts)])
+    etag = json_dumps([db.last_modified().isoformat(), rd.username, library_id, vl, ctx.user_virtual_library(rd, db, vl), list(opts)])
     etag = hashlib.sha256(etag).hexdigest()
 
     def generate() -> str | bytes:

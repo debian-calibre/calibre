@@ -9,7 +9,7 @@ import textwrap
 import uuid
 from datetime import datetime
 from typing import TYPE_CHECKING, cast
-from urllib.parse import urlparse
+from urllib.parse import unquote, urldefrag, urlparse
 
 from lxml import etree
 
@@ -22,6 +22,7 @@ from calibre.utils.xml_parse import safe_xml_fromstring
 from polyglot.binary import as_base64_unicode
 
 if TYPE_CHECKING:
+    import unittest
     from collections.abc import Iterable
     from optparse import Values
 
@@ -30,6 +31,17 @@ if TYPE_CHECKING:
     from calibre.ebooks.oeb.base import TOC, Manifest, OEBBook
     from calibre.ebooks.oeb.stylizer import Stylizer
     from calibre.utils.logging import Log
+
+
+def xhtml_tag(elem: _Element) -> str:
+    """
+    The name of the tag of elem without the namespace, empty if it is not an
+    XHTML element
+    """
+    from calibre.ebooks.oeb.base import XHTML_NS, barename, namespace
+
+    tag = elem.tag
+    return barename(tag) if isinstance(tag, str) and namespace(tag) == XHTML_NS else ''
 
 
 class FB2MLizer:
@@ -54,6 +66,20 @@ class FB2MLizer:
         self.toc: dict[str, dict[str | None, int | str] | None] = {}
         # Used to see whether a new <section> needs to be opened
         self.section_level = 0
+        # Set when a <section> was started for a <body> the TOC points to, the
+        # first element with text in it is used as the <title>
+        self.pending_title = False
+        # Greater than zero while converting the contents of a table cell, which
+        # can only have inline content
+        self.in_table_cell = 0
+        # Maps the targets of internal links, href#id or href for the start of
+        # a file, to the FB2 id of the element they are converted to
+        self.link_targets: dict[str, str] = {}
+        # Anchors for the start of a file, output with its first content, so
+        # that they are in the section of its first content
+        self.pending_anchors: list[str] = []
+        # The start tag of the open link, to reopen it after closing it
+        self.link_start_tag = '<a>'
 
     def extract_content(self, oeb_book: OEBBook, opts: Values) -> str:
         self.log.info('Converting XHTML to FB2 markup...')
@@ -65,8 +91,120 @@ class FB2MLizer:
         # to generate toc from the document.
         if self.opts.sectionize == 'toc':
             self.create_flat_toc(self.oeb_book.toc, 1)
+        self.collect_link_targets()
 
         return self.fb2mlize_spine()
+
+    def link_target(self, page: Manifest.Item, href: str) -> str | None:
+        """
+        The target of the link with href in page, as href#id or href for the
+        start of a file, or None if the link is not to a file in the spine
+        """
+        purl = urlparse(href)
+        if purl.scheme or purl.netloc:
+            return None
+        path, frag = urldefrag(urlnormalize(page.abshref(href)))
+        if path not in self.spine_hrefs:
+            return None
+        return f'{path}#{unquote(frag)}' if frag else path
+
+    def collect_link_targets(self) -> None:
+        from calibre.ebooks.oeb.base import XHTML
+
+        self.spine_hrefs = {item.href for item in self.oeb_book.spine}
+        for item in self.oeb_book.spine:
+            root = item.data
+            assert isinstance(root, etree._Element)  # spine items are parsed (X)HTML documents
+            for a in root.iter(XHTML('a')):
+                href = a.get('href')
+                if href and (target := self.link_target(item, href)) is not None and target not in self.link_targets:
+                    self.link_targets[target] = f'link{len(self.link_targets)}'
+
+    def link_anchors(self, elem: _Element, tag: str, page: Manifest.Item) -> list[str]:
+        """
+        Processing instructions marking the position of the targets of
+        internal links at elem, converted to ids by resolve_links()
+        """
+        if not self.link_targets:
+            return []
+        targets = []
+        if tag == 'body':
+            targets.append(page.href)
+        for attr in ('id', 'name') if tag == 'a' else ('id',):
+            if val := elem.get(attr):
+                targets.append(f'{page.href}#{val}')
+        ans = [f'<?fb2-anchor {fb2_id}?>' for t in targets if (fb2_id := self.link_targets.get(t))]
+        if tag == 'body':
+            self.pending_anchors += ans
+            return []
+        return ans
+
+    def start_tag(self, tag: str) -> str:
+        return self.link_start_tag if tag == 'a' else f'<{tag}>'
+
+    def resolve_links(self, root: _Element) -> None:
+        """
+        Give the elements at the anchors of link targets their ids and remove
+        links whose target is not in the output
+        """
+        fb2 = '{http://www.gribuser.ru/xml/fictionbook/2.0}'
+        href_attr = '{http://www.w3.org/1999/xlink}href'
+        can_have_id = {fb2 + x for x in ('p', 'section', 'table')}
+        containers = {fb2 + x for x in ('body', 'section', 'title')}
+        ids: dict[str, str] = {}
+
+        def remove_preserving_tail(e: _Element) -> None:
+            parent = e.getparent()
+            assert parent is not None
+            if e.tail:
+                prev = e.getprevious()
+                if prev is not None:
+                    prev.tail = (prev.tail or '') + e.tail
+                else:
+                    parent.text = (parent.text or '') + e.tail
+            parent.remove(e)
+
+        for pi in cast('list[_Element]', root.xpath('//processing-instruction("fb2-anchor")')):
+            fb2_id = (pi.text or '').strip()
+            # The paragraph or table the anchor is in, otherwise the next
+            # block, otherwise the section it is in
+            parent = pi.getparent()
+            target = None
+            if parent is not None and parent.tag in containers:
+                target = next((x for x in pi.itersiblings() if x.tag in can_have_id), None)
+            if target is None:
+                target = next((x for x in pi.iterancestors() if x.tag in can_have_id), None)
+            remove_preserving_tail(pi)
+            if target is not None and fb2_id not in ids:
+                # Use the next block instead of an empty paragraph
+                nxt = target.getnext()
+                if target.tag == fb2 + 'p' and not target.text and not len(target) and nxt is not None and nxt.tag in can_have_id:
+                    if not target.get('id') and not nxt.get('id'):
+                        remove_preserving_tail(target)
+                    target = nxt
+                ids[fb2_id] = target.get('id') or fb2_id
+                target.set('id', ids[fb2_id])
+
+        for a in tuple(root.iter(fb2 + 'a')):
+            href = a.get(href_attr) or ''
+            if not href.startswith('#link'):
+                continue
+            if fb2_id := ids.get(href[1:]):
+                a.set(href_attr, '#' + fb2_id)
+                continue
+            # The target is not in the output, keep only the text of the link
+            parent = a.getparent()
+            assert parent is not None
+            prev = a.getprevious()
+            if a.text:
+                if prev is not None:
+                    prev.tail = (prev.tail or '') + a.text
+                else:
+                    parent.text = (parent.text or '') + a.text
+            idx = parent.index(a)
+            for i, child in enumerate(tuple(a)):
+                parent.insert(idx + i, child)
+            remove_preserving_tail(a)
 
     def fb2mlize_spine(self) -> str:
         output = (
@@ -77,8 +215,12 @@ class FB2MLizer:
         )
         output = self.clean_text('\n'.join(output))
 
-        if self.opts.pretty_print:
-            output = etree.tostring(safe_xml_fromstring(output), encoding='unicode', pretty_print=True)
+        if self.link_targets or self.opts.pretty_print:
+            # The images are larger than the default limit for text
+            root = etree.fromstring(output, parser=etree.XMLParser(huge_tree=True, recover=True, no_network=True, resolve_entities=False))
+            if self.link_targets:
+                self.resolve_links(root)
+            output = etree.tostring(root, encoding='unicode', pretty_print=bool(self.opts.pretty_print))
 
         return '<?xml version="1.0" encoding="UTF-8"?>\n' + output
 
@@ -104,6 +246,10 @@ class FB2MLizer:
         text = re.sub(r'(?mu)<title></title>\s*', '', text)
         # Put the paragraph following a title on a separate line.
         text = re.sub(r'(?mu)</title>\s*<p>', '</title>\n<p>', text)
+
+        # Put tables on separate lines.
+        text = re.sub(r'(?mu)\s*<table>', '\n<table>', text)
+        text = re.sub(r'(?mu)</table>\s*', '</table>\n', text)
 
         # Put line breaks between paragraphs on a separate line.
         text = re.sub(r'(?mu)</(p|title)>\s*<empty-line/>', r'</\1>\n<empty-line/>', text)
@@ -173,7 +319,7 @@ class FB2MLizer:
             index = '1'
             if self.oeb_book.metadata.series_index:
                 index = self.oeb_book.metadata.series_index[0]
-            metadata['sequence'] = '<sequence name="{}" number="{}"/>'.format(prepare_string_for_xml(f'{self.oeb_book.metadata.series[0]}'), index)
+            metadata['sequence'] = '<sequence name="{}" number="{}"/>'.format(prepare_string_for_xml(f'{self.oeb_book.metadata.series[0]}', True), index)
 
         year = publisher = isbn = ''
         identifiers = self.oeb_book.metadata['identifier']
@@ -319,6 +465,7 @@ class FB2MLizer:
             body = root.find(XHTML('body'))
             assert body is not None
             text += self.dump_text(body, stylizer, item)
+            self.pending_title = False
 
             if page_section_open:
                 text.append('</section>')
@@ -368,17 +515,17 @@ class FB2MLizer:
                 self.create_flat_toc(item.nodes, level + 1)
                 continue
             href, mid, id = item.href.partition('#')
+            entry = self.toc.get(href, None)
+            if not entry:
+                entry = self.toc[href] = {}
             if not id:
-                self.toc[href] = {None: 'page'}
+                entry[None] = 'page'
             else:
-                entry = self.toc.get(href, None)
-                if not entry:
-                    entry = self.toc[href] = {}
                 entry[id] = level
-                self.create_flat_toc(item.nodes, level + 1)
+            self.create_flat_toc(item.nodes, level + 1)
 
     def ensure_p(self) -> tuple[list[str], list[str]]:
-        if self.in_p:
+        if self.in_p or self.in_table_cell:
             return [], []
         else:
             self.in_p = True
@@ -388,7 +535,10 @@ class FB2MLizer:
         text = ['']
         added_p = False
 
-        if self.in_p:
+        if self.in_table_cell:
+            # Table cells cannot have paragraphs, separate blocks with a space
+            text.append(' ')
+        elif self.in_p:
             # Close all up to p. Close p. Reopen all closed tags including p.
             closed_tags = []
             tags.reverse()
@@ -399,7 +549,7 @@ class FB2MLizer:
                     break
             closed_tags.reverse()
             for t in closed_tags:
-                text.append(f'<{t}>')
+                text.append(self.start_tag(t))
         else:
             text.append('<p>')
             added_p = True
@@ -418,7 +568,128 @@ class FB2MLizer:
             s_tags.append(tag)
         return s_out, s_tags
 
-    def dump_text(self, elem_tree: _Element, stylizer: Stylizer, page: Manifest.Item, tag_stack: list[str] | None = None) -> list[str]:
+    def table_rows(self, table: _Element, stylizer: Stylizer, page: Manifest.Item) -> list[list[_Element]]:
+        """
+        Return the cells of each row of the table that has cells, or nothing
+        if the table cannot be converted to an FB2 table without losing
+        content or structure: when it has content outside its cells or, as
+        tables used for layout do, headings or Table of Contents targets.
+        """
+        hidden = ('none', 'oeb-page-head', 'oeb-page-foot')
+
+        def is_hidden(elem: _Element) -> bool:
+            style = stylizer.style(elem)
+            return style['display'] in hidden or style['visibility'] == 'hidden'
+
+        def display(elem: _Element) -> str:
+            return {'tr': 'table-row', 'td': 'table-cell', 'th': 'table-cell'}.get(xhtml_tag(elem)) or str(stylizer.style(elem)['display'])
+
+        def blank(text: str | None) -> bool:
+            return not text or not text.strip()
+
+        rows: list[list[_Element]] = []
+
+        def add_row(row: _Element) -> bool:
+            if not blank(row.text):
+                return False
+            cells = []
+            for child in row:
+                if not blank(child.tail):
+                    return False
+                if not xhtml_tag(child) or is_hidden(child):
+                    continue
+                if display(child) != 'table-cell':
+                    return False
+                cells.append(child)
+            if cells:
+                rows.append(cells)
+            return True
+
+        def add_rows(parent: _Element) -> bool:
+            if not blank(parent.text):
+                return False
+            for child in parent:
+                if not blank(child.tail):
+                    return False
+                tag = xhtml_tag(child)
+                if not tag or is_hidden(child):
+                    continue
+                d = display(child)
+                if d == 'table-row':
+                    if not add_row(child):
+                        return False
+                elif d in ('table-header-group', 'table-row-group', 'table-footer-group') or tag in ('thead', 'tbody', 'tfoot'):
+                    if parent is not table or not add_rows(child):
+                        return False
+                elif parent is not table or not (tag in ('caption', 'colgroup', 'col') or d in ('table-caption', 'table-column-group', 'table-column')):
+                    return False
+            return True
+
+        if not add_rows(table):
+            return []
+        toc_entry = self.toc.get(page.href) if self.opts.sectionize == 'toc' else None
+        for elem in table.iterdescendants():
+            if xhtml_tag(elem) in ('h1', 'h2', 'h3', 'h4', 'h5', 'h6') or (toc_entry and elem.get('id') in toc_entry):
+                return []
+        return rows
+
+    def dump_table(
+        self, table: _Element, rows: list[list[_Element]], stylizer: Stylizer, page: Manifest.Item, tag_stack: list[str], anchors: list[str]
+    ) -> list[str]:
+        """
+        Convert the table to an FB2 table. Tables cannot be in paragraphs, so
+        the open paragraph is closed before it and reopened after it.
+        """
+        fb2_out: list[str] = []
+        closed_tags: list[str] = []
+        if self.in_p:
+            for t in reversed(tag_stack):
+                fb2_out.append(f'</{t}>')
+                closed_tags.append(t)
+                if t == 'p':
+                    break
+            self.in_p = False
+        closed_tags.reverse()
+        fb2_out += self.pending_anchors + anchors
+        self.pending_anchors = []
+        # The caption is a paragraph before the table
+        for child in table:
+            if xhtml_tag(child) and (xhtml_tag(child) == 'caption' or stylizer.style(child)['display'] == 'table-caption'):
+                fb2_out.append('<p>')
+                self.in_p = True
+                fb2_out += self.dump_text(child, stylizer, page, ['p'], with_tail=False)
+                fb2_out += self.close_tags(['p'])
+        fb2_out.append('<table>')
+        for cells in rows:
+            fb2_out.append('<tr>')
+            for cell in cells:
+                name = 'th' if xhtml_tag(cell) == 'th' else 'td'
+                attrs = ''
+                for attr in ('colspan', 'rowspan'):
+                    try:
+                        span = int(cell.get(attr, 1))
+                    except ValueError:
+                        continue
+                    if span > 1:
+                        attrs += f' {attr}="{span}"'
+                fb2_out.append(f'<{name}{attrs}>')
+                self.in_table_cell += 1
+                try:
+                    cell_out = self.dump_text(cell, stylizer, page, [name], with_tail=False)
+                finally:
+                    self.in_table_cell -= 1
+                while cell_out and not cell_out[0].strip():
+                    del cell_out[0]
+                fb2_out += cell_out
+                fb2_out.append(f'</{name}>')
+            fb2_out.append('</tr>')
+        fb2_out.append('</table>')
+        if closed_tags:
+            fb2_out += [self.start_tag(t) for t in closed_tags]
+            self.in_p = True
+        return fb2_out
+
+    def dump_text(self, elem_tree: _Element, stylizer: Stylizer, page: Manifest.Item, tag_stack: list[str] | None = None, with_tail: bool = True) -> list[str]:
         """
         This function is intended to be used in a recursive manner. dump_text will
         run though all elements in the elem_tree and call itself on each element.
@@ -429,6 +700,7 @@ class FB2MLizer:
         @param stylizer: Used to track the style of elements within the tree.
         @param page: OEB page used to determine absolute urls.
         @param tag_stack: List of open FB2 tags to take into account.
+        @param with_tail: Whether to convert the text after the element.
 
         @return: List of string representing the XHTML converted to FB2 markup.
         """
@@ -447,7 +719,7 @@ class FB2MLizer:
 
         style = stylizer.style(elem_tree)
         if style['display'] in ('none', 'oeb-page-head', 'oeb-page-foot') or style['visibility'] == 'hidden':
-            if hasattr(elem, 'tail') and elem.tail:
+            if with_tail and hasattr(elem, 'tail') and elem.tail:
                 return [elem.tail]
             return []
 
@@ -457,6 +729,7 @@ class FB2MLizer:
         tags: list[str] = []
         # First tag in tree
         tag = barename(elem_tree.tag)
+        anchors = self.link_anchors(elem_tree, tag, page)
         # Number of blank lines above tag
         try:
             ems = round((float(style.marginTop) / style.fontSize) - 1)
@@ -473,15 +746,19 @@ class FB2MLizer:
                 # this page (then we use the first non-<body> on the page as a <title>), or
                 # the TOC pointed to a specific element
                 newlevel = 0
+                start_title = False
                 toc_entry = self.toc.get(page.href, None)
                 if toc_entry is not None:
                     if None in toc_entry:
                         if tag != 'body' and hasattr(elem_tree, 'text') and elem_tree.text:
                             newlevel = 1
-                            self.toc[page.href] = None
+                            del toc_entry[None]
                     if not newlevel and elem_tree.attrib.get('id', None) is not None:
                         # only the None key maps to a str
                         newlevel = cast('int | None', toc_entry.get(elem_tree.attrib.get('id', None), None))
+                if self.pending_title and tag != 'body' and hasattr(elem_tree, 'text') and elem_tree.text:
+                    self.pending_title = False
+                    start_title = True
 
                 # Start a new section if necessary
                 if newlevel:
@@ -490,12 +767,41 @@ class FB2MLizer:
                         self.section_level -= 1
                     fb2_out.append('<section>')
                     self.section_level += 1
+                    if tag == 'body':
+                        # The whole page would be the title, use its first
+                        # element with text instead
+                        self.pending_title = True
+                    else:
+                        self.pending_title = False
+                        start_title = True
+                if start_title:
                     fb2_out.append('<title>')
                     tags.append('title')
             if self.section_level == 0:
                 # If none of the prior processing made a section, make one now to be FB2 spec compliant
                 fb2_out.append('<section>')
                 self.section_level += 1
+
+        if (
+            (tag == 'table' or style['display'] == 'table')
+            and not self.in_table_cell
+            and 'title' not in tag_stack + tags
+            # The first element with text is to be used as the section title
+            and not self.pending_title
+            and not (self.opts.sectionize == 'toc' and None in (self.toc.get(page.href) or ()))
+        ):
+            rows = self.table_rows(elem_tree, stylizer, page)
+            if rows:
+                fb2_out += self.dump_table(elem_tree, rows, stylizer, page, tag_stack + tags, anchors)
+                tags.reverse()
+                fb2_out += self.close_tags(tags)
+                if with_tail and hasattr(elem_tree, 'tail') and elem_tree.tail:
+                    if not self.in_p:
+                        fb2_out.append('<p>')
+                    fb2_out.append(prepare_string_for_xml(elem_tree.tail))
+                    if not self.in_p:
+                        fb2_out.append('</p>')
+                return fb2_out
 
         # Process the XHTML tag and styles. Converted to an FB2 tag.
         # Use individual if statement not if else. There can be
@@ -512,7 +818,10 @@ class FB2MLizer:
                 fb2_out.append(f'<image l:href="#{self.image_hrefs[ihref]}"/>')
             else:
                 self.log.warn(f'Ignoring image not in manifest: {ihref}')
-        if tag in ('br', 'hr') or ems >= 1:
+        if self.in_table_cell:
+            if tag in ('br', 'hr'):
+                fb2_out.append(' ')
+        elif tag in ('br', 'hr') or ems >= 1:
             if ems < 1:
                 multiplier = 1
             else:
@@ -529,7 +838,7 @@ class FB2MLizer:
                 fb2_out.append('<empty-line/>' * multiplier)
                 closed_tags.reverse()
                 for t in closed_tags:
-                    fb2_out.append(f'<{t}>')
+                    fb2_out.append(self.start_tag(t))
             else:
                 fb2_out.append('<empty-line/>' * multiplier)
         if tag in ('div', 'li', 'p'):
@@ -537,13 +846,26 @@ class FB2MLizer:
             fb2_out += p_text
             if added_p:
                 tags.append('p')
-        if tag == 'a' and elem_tree.attrib.get('href', None):
-            # Handle only external links for now
-            if urlparse(elem_tree.attrib['href']).netloc:
+        elif (
+            self.in_table_cell
+            and tag not in ('br', 'hr')
+            and (tag in ('table', 'tr', 'td', 'th') or style['display'] in ('block', 'list-item', 'table', 'table-row', 'table-cell'))
+        ):
+            # Separate the blocks in table cells, which cannot have paragraphs
+            fb2_out.append(' ')
+        if tag == 'a' and (href := elem_tree.attrib.get('href', None)) and 'a' not in tag_stack + tags:
+            if urlparse(href).netloc:
+                fb2_href = urlnormalize(href)
+            else:
+                # Links to elements that are not in the output are removed by resolve_links()
+                fb2_id = self.link_targets.get(self.link_target(page, href) or '')
+                fb2_href = f'#{fb2_id}' if fb2_id else ''
+            if fb2_href:
                 p_txt, p_tag = self.ensure_p()
                 fb2_out += p_txt
                 tags += p_tag
-                fb2_out.append('<a l:href="{}">'.format(urlnormalize(elem_tree.attrib['href'])))
+                self.link_start_tag = f'<a l:href="{prepare_string_for_xml(fb2_href, True)}">'
+                fb2_out.append(self.link_start_tag)
                 tags.append('a')
         if tag == 'b' or style['font-weight'] in ('bold', 'bolder'):
             s_out, s_tags = self.handle_simple_tag('strong', tag_stack + tags)
@@ -566,12 +888,18 @@ class FB2MLizer:
             fb2_out += s_out
             tags += s_tags
 
+        if self.pending_anchors and (tag == 'img' or (elem_tree.text and elem_tree.text.strip())):
+            fb2_out += self.pending_anchors
+            self.pending_anchors = []
+        fb2_out += anchors
+
         # Process element text.
         if hasattr(elem_tree, 'text') and elem_tree.text:
-            if not self.in_p:
+            wrap = not self.in_p and not self.in_table_cell
+            if wrap:
                 fb2_out.append('<p>')
             fb2_out.append(prepare_string_for_xml(elem_tree.text))
-            if not self.in_p:
+            if wrap:
                 fb2_out.append('</p>')
 
         # Process sub-elements.
@@ -583,11 +911,12 @@ class FB2MLizer:
         fb2_out += self.close_tags(tags)
 
         # Process element text that comes after the close of the XHTML tag but before the next XHTML tag.
-        if hasattr(elem_tree, 'tail') and elem_tree.tail:
-            if not self.in_p:
+        if with_tail and hasattr(elem_tree, 'tail') and elem_tree.tail:
+            wrap = not self.in_p and not self.in_table_cell
+            if wrap:
                 fb2_out.append('<p>')
             fb2_out.append(prepare_string_for_xml(elem_tree.tail))
-            if not self.in_p:
+            if wrap:
                 fb2_out.append('</p>')
 
         return fb2_out
@@ -600,3 +929,194 @@ class FB2MLizer:
                 self.in_p = False
 
         return text
+
+
+def find_tests() -> unittest.TestSuite:
+    import unittest
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+
+    from calibre.ebooks.conversion.plumber import Plumber
+    from calibre.utils.logging import DevNull
+
+    def convert(files: dict[str, str], toc: dict[str, str], *recommendations: tuple[str, object, int]) -> _Element:
+        with TemporaryDirectory() as tdir:
+            base = Path(tdir)
+            manifest, spine, nav = [], [], []
+            for i, (name, body) in enumerate(files.items()):
+                (base / name).write_text(f'<html xmlns="http://www.w3.org/1999/xhtml"><head><title>t</title></head>{body}</html>', encoding='utf-8')
+                manifest.append(f'<item id="i{i}" href="{name}" media-type="application/xhtml+xml"/>')
+                spine.append(f'<itemref idref="i{i}"/>')
+            for i, (href, title) in enumerate(toc.items()):
+                nav.append(f'<navPoint id="n{i}" playOrder="{i + 1}"><navLabel><text>{title}</text></navLabel><content src="{href}"/></navPoint>')
+            (base / 'toc.ncx').write_text(
+                '<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><head/><docTitle><text>t</text></docTitle>'
+                f'<navMap>{"".join(nav)}</navMap></ncx>',
+                encoding='utf-8',
+            )
+            (base / 'content.opf').write_text(
+                '<package xmlns="http://www.idpf.org/2007/opf" version="2.0" unique-identifier="id">'
+                '<metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>t</dc:title><dc:identifier id="id">x</dc:identifier></metadata>'
+                f'<manifest><item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>{"".join(manifest)}</manifest>'
+                f'<spine toc="ncx">{"".join(spine)}</spine></package>',
+                encoding='utf-8',
+            )
+            dest = base / 'output.fb2'
+            plumber = Plumber(str(base / 'content.opf'), str(dest), DevNull())
+            plumber.merge_ui_recommendations(list(recommendations))
+            plumber.run()
+            return safe_xml_fromstring(dest.read_bytes())
+
+    def sections(root: _Element) -> list[tuple[str, str]]:
+        def text(elems: list[_Element]) -> str:
+            return ' '.join(' '.join(''.join(e.itertext()).split()) for e in elems)
+
+        return [
+            (text(s.xpath('*[local-name()="title"]')), text(s.xpath('*[local-name()="p"]')))
+            for s in root.xpath('//*[local-name()="body"]/*[local-name()="section"]')
+        ]
+
+    class FB2OutputTest(unittest.TestCase):
+        def test_sectionize_toc_body_id(self) -> None:
+            files = {
+                'a.html': '<body id="ch1"><h1>One</h1><p>a</p><p>b</p></body>',
+                'b.html': '<body id="ch2"><h1>Two</h1><p>c</p></body>',
+            }
+            root = convert(files, {'a.html#ch1': 'One', 'b.html#ch2': 'Two'}, ('sectionize', 'toc', 3))
+            self.assertEqual(sections(root), [('One', 'a b'), ('Two', 'c')])
+            files = {'a.html': '<body><h1 id="ch1">One</h1><p>a</p><h1 id="ch2">Two</h1><p>c</p></body>'}
+            root = convert(files, {'a.html#ch1': 'One', 'a.html#ch2': 'Two'}, ('sectionize', 'toc', 3))
+            self.assertEqual(sections(root), [('One', 'a'), ('Two', 'c')])
+            # A ToC entry for the whole page must not prevent sections for other entries in it
+            files = {'a.html': '<body><h1>One</h1><p>a</p><h1 id="ch2">Two</h1><p>c</p></body>'}
+            root = convert(files, {'a.html': 'One', 'a.html#ch2': 'Two'}, ('sectionize', 'toc', 3))
+            self.assertEqual(sections(root), [('One', 'a'), ('Two', 'c')])
+
+        def test_series_with_quotes(self) -> None:
+            root = convert({'a.html': '<body><p>a</p></body>'}, {}, ('series', 'The "Lost" Tales', 3), ('series_index', 2, 3))
+            seq = root.xpath('//*[local-name()="sequence"]')[0]
+            self.assertEqual((seq.get('name'), seq.get('number')), ('The "Lost" Tales', '2'))
+
+        def test_tables(self) -> None:
+            body = (
+                '<body><p>before <b>bold<br/>x</b></p>'
+                '<table><caption>The <i>caption</i></caption><thead><tr><th>h1</th><th>h2</th></tr></thead>'
+                '<tbody><tr><td><p>a</p><p>b <i>c</i></p></td><td colspan="2" rowspan="x">d<br/>e</td></tr>'
+                '<tr style="display:none"><td>hidden</td></tr><tr></tr>'
+                '<tr><td><table><tr><td>n1</td><td>n2</td></tr></table></td><td>f</td></tr></tbody></table>'
+                '<p><b>in p <span style="display:table"><span style="display:table-row">'
+                '<span style="display:table-cell">css</span></span></span> after</b></p>'
+                '<div style="display:table">no rows</div></body>'
+            )
+            root = convert({'a.html': body}, {})
+
+            def xpath(expr: str) -> list[_Element]:
+                return root.xpath(expr.replace('fb:', '*[local-name()="').replace('#', '"]'))
+
+            def text(e: _Element) -> str:
+                return ' '.join(''.join(e.itertext()).split())
+
+            tables = xpath('//fb:table#')
+            self.assertEqual(len(tables), 2)
+            # tables are not in paragraphs and cells have no paragraphs
+            self.assertFalse(xpath('//fb:p#//fb:table#'))
+            self.assertFalse(xpath('//fb:table#//fb:p#'))
+            rows = [[(str(c.tag).rpartition('}')[2], text(c), dict(c.attrib)) for c in tr] for tr in tables[0]]
+            self.assertEqual(
+                rows,
+                [
+                    [('th', 'h1', {}), ('th', 'h2', {})],
+                    [('td', 'a b c', {}), ('td', 'd e', {'colspan': '2'})],
+                    [('td', 'n1 n2', {}), ('td', 'f', {})],
+                ],
+            )
+            self.assertEqual(xpath('//fb:td#/fb:emphasis#')[0].text, 'c')
+            self.assertEqual([text(c) for c in tables[1].iter('{*}td')], ['css'])
+            # the open paragraph and its formatting are closed before the table and reopened after it
+            self.assertEqual([text(p) for p in xpath('//fb:section#/fb:p#')], ['before bold', 'x', 'The caption', 'in p', 'after', 'no rows'])
+            self.assertEqual([text(p) for p in xpath('//fb:section#/fb:p#/fb:strong#')], ['bold', 'x', 'in p', 'after'])
+
+        def test_tables_not_converted(self) -> None:
+            def check(body: str, expected_sections: list[tuple[str, str]], toc: dict[str, str] | None = None) -> None:
+                root = convert({'a.html': body}, toc or {}, ('sectionize', 'toc', 3))
+                self.assertFalse(root.xpath('//*[local-name()="table"]'), body)
+                self.assertEqual(sections(root), expected_sections)
+
+            # content outside the cells is not lost
+            check(
+                '<body><table>T0<tr><td>a</td>t1</tr><td>stray</td><tr><td>b</td></tr>after</table></body>',
+                [('', 'T0 a t1 stray b after')],
+            )
+            # the section title comes first
+            check(
+                '<body id="ch1"><table><tr><td>c1</td></tr></table><h1>Chapter</h1><p>text</p></body>',
+                [('c1', 'Chapter text')],
+                {'a.html#ch1': 'One'},
+            )
+            # tables used for layout keep their sections
+            check(
+                '<body><table><tr><td><h1 id="c1">One</h1><p>a</p><h1 id="c2">Two</h1><p>b</p></td></tr></table></body>',
+                [('One', 'a'), ('Two', 'b')],
+                {'a.html#c1': 'One', 'a.html#c2': 'Two'},
+            )
+            root = convert(
+                {
+                    'a.html': '<body><div style="display:table"><div style="display:table-caption">cap</div><div style="display:table-row">'
+                    '<div style="display:table-cell">x</div></div></div></body>'
+                },
+                {},
+            )
+            self.assertEqual([''.join(p.itertext()) for p in root.xpath('//*[local-name()="section"]/*[local-name()="p"]')], ['cap'])
+            self.assertEqual(len(root.xpath('//*[local-name()="td"]')), 1)
+
+        def test_internal_links(self) -> None:
+            files = {
+                'a.html': '<body><p>See <a href="b.html#n1">note</a>, <a href="b.html">file</a>, <a href="#h">head</a>,'
+                ' <a href="#missing">missing <b>bold</b></a> and <a href="http://x.com/?a=1&amp;b=2">ext</a>.</p>'
+                '<h2 id="h">Heading</h2><p>t <a href="#tbl">table</a> <a href="b.html#empty">empty</a></p>'
+                '<table id="tbl"><tr><td>cell</td></tr></table></body>',
+                'b.html': '<body><p>The <span id="n1">note</span> text</p><p id="empty"></p><p>after empty</p></body>',
+            }
+            root = convert(files, {})
+            xlink = '{http://www.w3.org/1999/xlink}href'
+            links = {''.join(a.itertext()): a.get(xlink) or '' for a in root.iter('{*}a')}
+            self.assertEqual(set(links), {'note', 'file', 'head', 'ext', 'table', 'empty'})
+            self.assertTrue(links['ext'].startswith('http://x.com/'))
+
+            def target(text: str) -> str:
+                (e,) = root.xpath(f'//*[@id="{links[text][1:]}"]')
+                return ' '.join(''.join(e.itertext()).split())
+
+            self.assertEqual(target('note'), 'The note text')
+            self.assertEqual(target('file'), 'The note text')
+            self.assertEqual(target('head'), 'Heading')
+            self.assertEqual(target('table'), 'cell')
+            self.assertEqual(target('empty'), 'after empty')
+            # links to the same element use the same id
+            self.assertEqual(links['note'], links['file'])
+            # the text of links whose target is not in the output is kept
+            (p,) = root.xpath('//*[local-name()="p" and starts-with(., "See")]')
+            self.assertIn('missing bold and ext.', ' '.join(''.join(p.itertext()).split()))
+            self.assertFalse(list(root.iter(etree.ProcessingInstruction)))
+
+        def test_internal_links_with_sections(self) -> None:
+            files = {
+                'a.html': '<body><h1 id="c1">One</h1><p>a <a href="b.html">to two</a> <a href="#n">x<br/>y</a></p>'
+                '<p id="n">note</p><p><a name="n"></a>again</p></body>',
+                'b.html': '<body><h1 id="c2">Two</h1><p>b</p></body>',
+            }
+            root = convert(files, {'a.html#c1': 'One', 'b.html#c2': 'Two'}, ('sectionize', 'toc', 3))
+            xlink = '{http://www.w3.org/1999/xlink}href'
+            # the start of a file is in the section of its first content
+            self.assertEqual(sections(root), [('One', 'a to two x y note again'), ('Two', 'b')])
+            ids = [e.get('id') for e in root.iter() if e.get('id')]
+            self.assertEqual(len(ids), len(set(ids)))
+            targets = {}
+            for a in root.iter('{*}a'):
+                href = a.get(xlink) or ''
+                (target,) = root.xpath(f'//*[@id="{href[1:]}"]')
+                targets.setdefault(''.join(a.itertext()), []).append(' '.join(''.join(target.itertext()).split()))
+            # the link is reopened after the line break
+            self.assertEqual(targets, {'to two': ['Two'], 'x': ['note'], 'y': ['note']})
+
+    return unittest.defaultTestLoader.loadTestsFromTestCase(FB2OutputTest)

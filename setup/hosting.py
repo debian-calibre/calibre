@@ -18,7 +18,7 @@ from subprocess import check_call
 
 class ReadFileWithProgressReporting:  # {{{
     def __init__(self, path, mode='rb'):
-        self.fobj = open(path, mode)  # ruff: ignore[open-file-with-context-handler]
+        self.fobj = open(path, mode)  # ruff: ignore[open-file-without-context-manager]
         self.fobj.seek(0, os.SEEK_END)
         self._total = self.fobj.tell()
         self.fobj.seek(0)
@@ -287,6 +287,8 @@ def generate_index():  # {{{
                 if windows:
 
                     def wdesc(x):
+                        if '-arm64-' in x:
+                            return 'Windows ARM 64-bit Installer'
                         return 'Windows ' + ('64-bit' if '-64bit-' in x else '32-bit') + ' Installer'
 
                     windows = ['<li><a href="{0}" title="{1}">{1}</a></li>'.format(x, wdesc(x)) for x in windows]

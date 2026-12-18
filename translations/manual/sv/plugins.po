@@ -18,7 +18,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 02:55+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:35+0000\n"
 "Last-Translator: Sofie Sundberg <filaes@gmail.com>, 2018\n"
 "Language-Team: Swedish (http://app.transifex.com/calibre/calibre/language/sv/)\n"
@@ -55,12 +55,12 @@ msgstr "``self.installation_type``: Lagrar hur insticksmodulen installerades."
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.Plugin:4
 msgid "``self.plugin_path``: Stores path to the ZIP file that contains"
-msgstr "``self.plugin_path``: Lagrar sökväg till ZIP-filen som innehåller"
+msgstr "``self.plugin_path``: Innehåller sökvägen till ZIP-filen som innehåller"
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.Plugin:5
 msgid "this plugin or None if it is a builtin plugin"
-msgstr "denna insticksmodul eller None om den är en inbyggd insticksmodul"
+msgstr "insticksmodulen, eller None om insticksmodulen är inbyggd"
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.Plugin:7
@@ -175,9 +175,12 @@ msgstr "Insticksmodulens upphovsperson"
 msgid ""
 "When more than one plugin exists for a filetype, the plugins are run in "
 "order of decreasing priority. Plugins with higher priority will be run "
-"first. The highest possible priority is ``sys.maxsize``. Default priority is"
-" 1."
-msgstr "När flera insticksmoduler finns för samma filtyp körs de i fallande prioritetsordning. Moduler med högre prioritet körs först. Högsta möjliga prioritet är ``sys.maxsize``. Standardprioriteten är 1."
+"first. For :class:`FileTypePlugin`, plugins registered for the specific file"
+" type are run first, followed by plugins registered for all file types "
+"(``'*'``). Within each group, plugins are run in order of decreasing "
+"priority. The highest possible priority is ``sys.maxsize``. Default priority"
+" is 1."
+msgstr "När flera insticksmoduler finns för samma filtyp körs de i fallande prioritetsordning. Moduler med högre prioritet körs först. För :class:`FileTypePlugin` körs först moduler som har registrerats för den aktuella filtypen och sedan moduler som har registrerats för alla filtyper (``'*'``). Inom varje grupp körs modulerna i fallande prioritetsordning. Högsta möjliga prioritet är ``sys.maxsize``. Standardprioriteten är 1."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.Plugin.minimum_calibre_version:1
@@ -193,7 +196,7 @@ msgstr "Hur denna insticksmodul är installerad"
 #: calibre.customize.Plugin.can_be_disabled:1
 msgid ""
 "If False, the user will not be able to disable this plugin. Use with care."
-msgstr "Om False kan användaren inte inaktivera denna insticksmodul. Använd med försiktighet."
+msgstr "Om värdet är False kan användaren inte inaktivera denna insticksmodul. Använd med försiktighet."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.CatalogPlugin.type:1
@@ -251,7 +254,7 @@ msgid ""
 "Implement this method and :meth:`save_settings` in your plugin to use a "
 "custom configuration dialog, rather then relying on the simple string based "
 "default customization."
-msgstr "Implementera denna metod och :meth:`save_settings` i din insticksmodul för att använda en anpassad konfigurationsdialog, snarare än att förlita sig på en enkel strängbaserad standardanpassning."
+msgstr "Implementera denna metod och :meth:`save_settings` om insticksmodulen ska ha en egen inställningsdialog. Standardlösningen använder en enkel anpassningssträng."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.Plugin.config_widget:5
@@ -262,7 +265,7 @@ msgid ""
 "optional method validate() that takes no arguments and is called immediately"
 " after the user clicks OK. Changes are applied if and only if the method "
 "returns True."
-msgstr "Om metoden implementeras måste den returnera en QWidget. Komponenten kan ha en valfri metod ``validate()`` utan argument, som anropas direkt efter att användaren klickat på OK. Ändringarna tillämpas endast om metoden returnerar True."
+msgstr "Om metoden implementeras måste den returnera en QWidget. Komponenten kan ha en metod ``validate()`` utan argument. Om den finns anropas den direkt efter att användaren klickat på OK, och ändringarna tillämpas om och endast om metoden returnerar True."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.Plugin.config_widget:10
@@ -279,7 +282,7 @@ msgstr "Om du av någon anledning inte kan utföra konfigurationen nu ska du ret
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.Source.save_settings:1
 msgid "Save the settings specified by the user with config_widget."
-msgstr "Spara inställningarna som anges av användaren med config_widget."
+msgstr "Spara de inställningar som användaren har angett med config_widget."
 
 #: ../../../__w/calibre/calibre/manual/plugins.rst:0
 msgid "Parameters"
@@ -320,7 +323,7 @@ msgstr "Till exempel kan du läsa in en bild så här::"
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
 #: of calibre.gui2.actions.InterfaceAction.load_resources:10
 msgid "List of paths to resources in the ZIP file using / as separator"
-msgstr "Förteckning över sökvägar till resurser i ZIP-filen som använder / som avskiljare"
+msgstr "Lista över sökvägar till resurser i ZIP-filen, med / som sökvägsavskiljare"
 
 #: ../../../__w/calibre/calibre/manual/plugins.rst:0
 msgid "Returns"
@@ -331,7 +334,7 @@ msgstr "Returnerar"
 msgid ""
 "A dictionary of the form ``{name: file_contents}``. Any names that were not "
 "found in the ZIP file will not be present in the dictionary."
-msgstr "En ordbok av formen ``{name: file_contents}``. Namn som inte finns i ZIP-filen kommer inte att vara närvarande i ordboken."
+msgstr "En uppslagstabell på formen ``{name: file_contents}``. Den innehåller endast namn som hittades i ZIP-filen."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.Plugin.customization_help:1
@@ -367,7 +370,7 @@ msgstr "Den lokala anpassningen kan vara vad som helst, till exempel sökvägen 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.Source.customization_help:13
 msgid "If True return HTML help, otherwise return plain text help."
-msgstr "Om True returneras HTML-hjälp, annars returneras oformaterad hjälptext."
+msgstr "Om värdet är True returneras HTML-hjälp, annars returneras oformaterad hjälptext."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.Plugin.temporary_file:1
@@ -404,46 +407,48 @@ msgstr "En insticksmodul som är associerad med en viss uppsättning filtyper."
 #: calibre.customize.FileTypePlugin.file_types:1
 msgid ""
 "Set of file types for which this plugin should be run. Use '*' for all file "
-"types. For example: ``{'lit', 'mobi', 'prc'}``"
-msgstr "En mängd med filtyper som insticksmodulen ska köras för. Använd '*' för alla filtyper. Till exempel: ``{'lit', 'mobi', 'prc'}``"
+"types. Plugins registered for '*' are run after plugins registered for the "
+"specific file type, regardless of :attr:`Plugin.priority`. For example: "
+"``{'lit', 'mobi', 'prc'}``"
+msgstr "En mängd med filtyper som insticksmodulen ska köras för. Använd '*' för alla filtyper. Insticksmoduler som har registrerats för '*' körs efter dem som har registrerats för den aktuella filtypen, oavsett :attr:`Plugin.priority`. Exempel: ``{'lit', 'mobi', 'prc'}``"
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.FileTypePlugin.on_import:1
 msgid "If True, this plugin is run when books are added to the database"
-msgstr "Om True, körs denna insticksmodul när böcker läggs till i databasen"
+msgstr "Om värdet är True körs insticksmodulen när böcker läggs till i databasen"
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.FileTypePlugin.on_postimport:1
 msgid ""
 "If True, this plugin is run after books are added to the database. In this "
 "case the postimport and postadd methods of the plugin are called."
-msgstr "Om True körs denna insticksmodul efter att böcker har lagts till i databasen. Då anropas insticksmodulens metoder postimport och postadd."
+msgstr "Om värdet är True körs denna insticksmodul efter att böcker har lagts till i databasen. Då anropas insticksmodulens metoder postimport och postadd."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.FileTypePlugin.on_postconvert:1
 msgid ""
 "If True, this plugin is run after a book is converted. In this case the "
 "postconvert method of the plugin is called."
-msgstr "Om True körs insticksmodulen efter att en bok har konverterats. Då anropas insticksmodulens metod postconvert."
+msgstr "Om värdet är True körs insticksmodulen efter att en bok har konverterats. Då anropas insticksmodulens metod postconvert."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.FileTypePlugin.on_postdelete:1
 msgid ""
 "If True, this plugin is run after a book file is deleted from the database. "
 "In this case the postdelete method of the plugin is called."
-msgstr "Om True körs insticksmodulen efter att en bokfil har tagits bort från databasen. Då anropas insticksmodulens metod postdelete."
+msgstr "Om värdet är True körs insticksmodulen efter att en bokfil har tagits bort från databasen. Då anropas insticksmodulens metod postdelete."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.FileTypePlugin.on_preprocess:1
 msgid "If True, this plugin is run just before a conversion"
-msgstr "Om True, körs denna insticksmodul alldeles innan en konvertering"
+msgstr "Om värdet är True körs insticksmodulen omedelbart före en konvertering"
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.FileTypePlugin.on_postprocess:1
 msgid ""
 "If True, this plugin is run after conversion on the final file produced by "
 "the conversion output plugin."
-msgstr "Om True, körs denna insticksmodul efter konvertering på den slutliga filen som produceras av insticksmodulen för konverteringsutmatning."
+msgstr "Om värdet är True körs insticksmodulen efter konverteringen, på den fil som utmatningsinsticksmodulen har skapat."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.FileTypePlugin.original_path_to_file:1
@@ -469,7 +474,7 @@ msgstr "Kör insticksmodulen. Metoden måste implementeras i underklasser. Den s
 msgid ""
 "The modified e-book file should be created with the :meth:`temporary_file` "
 "method."
-msgstr "Den ändrade e-bokfilen ska skapas med metoden :meth:`temporary_file`."
+msgstr "Den ändrade e-boksfilen ska skapas med metoden :meth:`temporary_file`."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.FileTypePlugin.run:14
@@ -492,7 +497,7 @@ msgid ""
 msgstr "Anropas efter import, dvs. efter att bokfilen har lagts till i databasen. Observera att detta skiljer sig från :meth:`postadd`, som anropas när bokposten skapas för första gången. Denna metod anropas varje gång en ny fil läggs till i en bokpost. Den är användbar för att ändra bokposten utifrån innehållet i den nytillagda filen."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
-#: calibre.customize.FileTypePlugin.postadd:8
+#: calibre.customize.FileTypePlugin.postadd:10
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.FileTypePlugin.postconvert:5
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
@@ -546,11 +551,13 @@ msgid ""
 "file has been added to a book. postadd() is called only when an entire book "
 "record with possibly more than one book file has been created for the first "
 "time. This is useful if you wish to modify the book record in the database "
-"when the book is first added to calibre."
-msgstr "Anropas efter att en bok har lagts till i databasen. Detta skiljer sig från :meth:`postimport`, som anropas efter att en enskild bokfil har lagts till i en bok. postadd() anropas endast när en hel bokpost skapas för första gången, eventuellt med flera bokfiler. Metoden är användbar för att ändra bokposten i databasen när boken först läggs till i calibre."
+"when the book is first added to calibre. It is called once for every newly "
+"created book record, regardless of :attr:`file_types` and the formats the "
+"book has, which can be none."
+msgstr "Anropas efter att en bok har lagts till i databasen. Detta skiljer sig från :meth:`postimport`, som anropas när en enskild bokfil har lagts till i en bok. postadd() anropas bara när en hel bokpost skapas för första gången, eventuellt med flera bokfiler. Metoden är användbar om du vill ändra bokposten i databasen när boken först läggs till i calibre. Den anropas en gång för varje nyskapad bokpost, oavsett värdet på :attr:`file_types` och vilka format boken har, även om den saknar format."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
-#: calibre.customize.FileTypePlugin.postadd:9
+#: calibre.customize.FileTypePlugin.postadd:11
 msgid ""
 "Map of file format to path from which the file format was added. Note that "
 "this might or might not point to an actual existing file, as sometimes files"
@@ -559,7 +566,7 @@ msgid ""
 msgstr "Mappning från filformat till den sökväg som formatet lades till från. Observera att sökvägen inte nödvändigtvis pekar på en befintlig fil, eftersom filer ibland läggs till som strömmar. I sådana fall kan värdet vara ett platshållarvärde eller en obefintlig sökväg."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
-#: calibre.customize.FileTypePlugin.postadd:13
+#: calibre.customize.FileTypePlugin.postadd:15
 msgid "Library database"
 msgstr "Biblioteksdatabas"
 
@@ -569,8 +576,6 @@ msgstr "Metadatainsticksmoduler"
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.MetadataReaderPlugin:1
-#: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
-#: calibre.customize.MetadataWriterPlugin:1
 msgid "A plugin that implements reading metadata from a set of file types."
 msgstr "En insticksmodul som implementerar läsning av metadata från en uppsättning filtyper."
 
@@ -603,18 +608,41 @@ msgstr "Filtypen. Garanterat en av posterna i :attr:`file_types`."
 #: calibre.customize.MetadataReaderPlugin.get_metadata:7
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.MetadataWriterPlugin.set_metadata:7
-msgid "A :class:`calibre.ebooks.metadata.book.Metadata` object"
-msgstr "Ett :class:`calibre.ebooks.metadata.book.Metadata`-objekt"
+msgid "A :class:`calibre.ebooks.metadata.book.base.Metadata` object"
+msgstr "Ett :class:`calibre.ebooks.metadata.book.base.Metadata`-objekt"
+
+#: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
+#: calibre.customize.MetadataWriterPlugin:1
+msgid "A plugin that implements writing metadata to a set of file types."
+msgstr "En insticksmodul som skriver metadata till en uppsättning filtyper."
+
+#: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
+#: calibre.customize.MetadataWriterPlugin.null_fields:1
+msgid ""
+"The fields to remove from the file if they are null in the metadata being "
+"written, as with apply_null but only for these fields. See "
+":func:`calibre.ebooks.metadata.null_remover`."
+msgstr "De fält som ska tas bort från filen om de har värdet null i de metadata som skrivs. Det fungerar som apply_null men gäller bara de angivna fälten. Se :func:`calibre.ebooks.metadata.null_remover`."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.MetadataWriterPlugin.set_metadata:1
 msgid ""
 "Set metadata for the file represented by stream (a file like object that "
-"supports reading). Raise an exception when there is an error with the input "
-"data."
-msgstr "Ange metadata för filen som representeras av ``stream``, ett filliknande objekt som kan läsas. Generera ett undantag om indata är felaktiga."
+"supports reading, writing and seeking). Raise an exception when there is an "
+"error with the input data."
+msgstr "Ange metadata för filen som representeras av stream, ett filliknande objekt som stöder läsning, skrivning och förflyttning i filen. Utlös ett undantag om indata är felaktiga."
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:54
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/__init__.pydocstring
+#: of calibre.ebooks.metadata.null_remover:1
+msgid ""
+"Return a function that tells metadata writers if a field that is null in the"
+" metadata being written is removed from the file, instead of keeping the "
+"value in the file. With apply_null all null fields are removed, otherwise "
+"only those in null_fields, which uses the names of the fields in Metadata, "
+"such as comments, tags or languages."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/plugins.rst:56
 msgid "Catalog plugins"
 msgstr "Kataloginsticksmoduler"
 
@@ -634,18 +662,13 @@ msgstr "Utmatningsfiltypen som insticksmodulen ska köras för. Till exempel: 'e
 #: calibre.customize.CatalogPlugin.cli_options:1
 msgid ""
 "CLI parser options specific to this plugin, declared as `namedtuple` "
-"`Option`:"
-msgstr "Alternativ för kommandoradstolken som är specifika för denna insticksmodul, deklarerade som `namedtuple` `Option`:"
+"`Option`::"
+msgstr "Kommandoradsalternativ för den här insticksmodulen, deklarerade med `namedtuple` under typnamnet `Option`::"
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
-#: calibre.customize.CatalogPlugin.cli_options:3
-msgid ""
-"from collections import namedtuple Option = namedtuple('Option', 'option, "
-"default, dest, help') cli_options = [Option('--catalog-title', default = 'My"
-" Catalog', dest = 'catalog_title', help = (_('Title of generated catalog. "
-"\\nDefault:') + \" '\" + '%default' + \"'\"))] cli_options parsed in "
-"calibre.db.cli.cmd_catalog:option_parser()"
-msgstr "from collections import namedtuple Option = namedtuple('Option', 'option, default, dest, help') cli_options = [Option('--catalog-title', default = 'My Catalog', dest = 'catalog_title', help = (_('Title of generated catalog. \\nDefault:') + \" '\" + '%default' + \"'\"))] cli_options parsed in calibre.db.cli.cmd_catalog:option_parser()"
+#: calibre.customize.CatalogPlugin.cli_options:9
+msgid "cli_options are parsed in calibre.db.cli.cmd_catalog:option_parser()"
+msgstr "cli_options tolkas i calibre.db.cli.cmd_catalog:option_parser()"
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.CatalogPlugin.initialize:1
@@ -653,40 +676,55 @@ msgid ""
 "If plugin is not a built-in, copy the plugin's .ui and .py files from the "
 "ZIP file to $TMPDIR. Tab will be dynamically generated and added to the "
 "Catalog Options dialog in calibre.gui2.dialogs.catalog.py:Catalog"
-msgstr "Om insticksmodulen inte är inbyggd kopierar du dess .ui- och .py-filer från ZIP-filen till $TMPDIR. En flik skapas dynamiskt och läggs till i dialogrutan Katalogalternativ i calibre.gui2.dialogs.catalog.py:Catalog."
+msgstr "Om insticksmodulen inte är inbyggd kopierar metoden dess .ui- och .py-filer från ZIP-filen till $TMPDIR. En flik skapas dynamiskt och läggs till i dialogrutan för katalogalternativ i calibre.gui2.dialogs.catalog.py:Catalog."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.CatalogPlugin.run:1
 msgid ""
-"Run the plugin. Must be implemented in subclasses. It should generate the "
-"catalog in the format specified in file_types, returning the absolute path "
-"to the generated catalog file. If an error is encountered it should raise an"
-" Exception."
-msgstr "Kör insticksmodulen. Metoden måste implementeras i underklasser. Den ska skapa katalogen i det format som anges i file_types och returnera den absoluta sökvägen till katalogfilen. Om ett fel uppstår ska ett undantag genereras."
+"Run the plugin. Must be implemented in subclasses. It must generate the "
+"catalog in the format specified in file_types and write the finished catalog"
+" to ``path_to_output``. If an error is encountered it should raise an "
+"Exception."
+msgstr "Kör insticksmodulen. Metoden måste implementeras i underklasser. Den ska skapa katalogen i det format som anges i file_types och skriva den färdiga katalogen till ``path_to_output``. Om ett fel uppstår ska metoden utlösa ett undantag."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.CatalogPlugin.run:7
 msgid ""
-"The generated catalog file should be created with the :meth:`temporary_file`"
-" method."
-msgstr "Den genererade katalogfilen ska skapas med metoden :meth:`temporary_file`."
-
-#: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
-#: calibre.customize.CatalogPlugin.run:10
-msgid "Absolute path to the generated catalog file."
-msgstr "Absoluta sökvägen till den genererade katalogfilen."
+"You can use the :meth:`temporary_file` method to create intermediate files, "
+"but the finished catalog must be written to ``path_to_output``."
+msgstr "Du kan använda metoden :meth:`temporary_file` för att skapa mellanliggande filer, men den färdiga katalogen måste skrivas till ``path_to_output``."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.CatalogPlugin.run:11
-msgid "A dictionary of keyword arguments"
-msgstr "En ordbok med nyckelordsargument"
+msgid ""
+"Return None on success. In the GUI, a non-empty return value is interpreted "
+"as a list of diagnostic messages, the first entry being the title of the "
+"dialog used to display the remaining messages."
+msgstr "Returnera None om åtgärden lyckas. I det grafiska gränssnittet tolkas ett returvärde som inte är tomt som en lista med diagnostikmeddelanden. Den första posten används som rubrik för dialogrutan där resten av meddelandena visas."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
-#: calibre.customize.CatalogPlugin.run:12
-msgid "A LibraryDatabase2 object"
-msgstr "Ett LibraryDatabase2-objekt"
+#: calibre.customize.CatalogPlugin.run:16
+msgid "Absolute path to which the generated catalog must be written."
+msgstr "Den absoluta sökväg som den färdiga katalogen ska skrivas till."
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:64
+#: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
+#: calibre.customize.CatalogPlugin.run:17
+msgid ""
+"An options object, with the options available as attributes, for example: "
+"``opts.verbose``"
+msgstr "Ett objekt vars attribut innehåller de valda alternativen, till exempel ``opts.verbose``"
+
+#: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
+#: calibre.customize.CatalogPlugin.run:18
+msgid "A LibraryDatabase object"
+msgstr "Ett LibraryDatabase-objekt"
+
+#: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
+#: calibre.customize.CatalogPlugin.run:19
+msgid "A callable used to report progress"
+msgstr "Ett anropbart objekt som används för att rapportera förloppet"
+
+#: ../../../__w/calibre/calibre/manual/plugins.rst:66
 msgid "Metadata download plugins"
 msgstr "Insticksmoduler för metadatahämtning"
 
@@ -732,7 +770,7 @@ msgid ""
 "Cached cover URLs can sometimes be unreliable (i.e. the download could fail "
 "or the returned image could be bogus). If that is often the case with this "
 "source, set to False"
-msgstr "Cachelagrade omslags-URL:er kan ibland vara opålitliga, exempelvis genom att hämtningen misslyckas eller den returnerade bilden är ogiltig. Om detta ofta inträffar med källan anger du False"
+msgstr "Cachelagrade omslags-URL:er är inte alltid tillförlitliga. Hämtningen kan misslyckas eller ge en felaktig bild. Ange False om detta ofta händer med den här källan."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.Source.options:1
@@ -750,13 +788,13 @@ msgstr "En sträng som visas högst upp på gränssnittskomponenten för denna i
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.Source.can_get_multiple_covers:1
 msgid "If True this source can return multiple covers for a given query"
-msgstr "Om True kan denna källa returnera flera omslag för en viss förfrågan"
+msgstr "Om värdet är True kan denna källa returnera flera omslag för en viss förfrågan"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.Source.auto_trim_covers:1
 msgid ""
 "If set to True covers downloaded by this plugin are automatically trimmed."
-msgstr "Om inställt till True beskärs hämtade omslag automatiskt med denna insticksmodul."
+msgstr "Om värdet är True beskärs automatiskt alla omslag som insticksmodulen hämtar."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.Source.prefer_results_with_isbn:1
@@ -804,7 +842,7 @@ msgstr "Ta en lista över författare och returnera en lista med söktermer som 
 msgid ""
 "Take a title and return a list of tokens useful for an AND search query. "
 "Excludes connectives(optionally) and punctuation."
-msgstr "Ta en titel och returnera en lista med söktermer som kan användas i en AND-sökning. Skiljetecken och, valfritt, bindeord utelämnas."
+msgstr "Utgå från en titel och returnera en lista med söktermer för en AND-sökning. Skiljetecken utelämnas alltid och bindeord kan utelämnas om så önskas."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.Source.split_jobs:1
@@ -857,7 +895,7 @@ msgstr "Åsidosätt den här metoden om du vill returnera flera URL:er för den 
 msgid ""
 "Return cached cover URL for the book identified by the identifiers "
 "dictionary or None if no such URL exists."
-msgstr "Returnera den cachelagrade omslags-URL:en för boken som identifieras av identifierarordboken, eller None om ingen sådan URL finns."
+msgstr "Returnera den cachelagrade omslags-URL:en för boken som identifieras av uppslagstabellen med identifierare, eller None om en sådan URL saknas."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.Source.get_cached_cover_url:4
@@ -898,7 +936,7 @@ msgstr "Mer information om standardalgoritmen finns i :class:`InternalMetadataCo
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.Source.identify:1
 msgid "Identify a book by its Title/Author/ISBN/etc."
-msgstr "Identifiera en bok med dess titel/författare/ISBN/etc."
+msgstr "Identifiera en bok utifrån till exempel titel, författare eller ISBN."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.Source.identify:3
@@ -967,13 +1005,13 @@ msgstr "En lista med bokens författare, kan vara None"
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.Source.identify:29
 msgid "A dictionary of other identifiers, most commonly {'isbn':'1234...'}"
-msgstr "En ordbok med andra identifierare, oftast {'isbn':'1234...'}"
+msgstr "En uppslagstabell med andra identifierare, oftast {'isbn':'1234...'}"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.Source.identify:31
 msgid ""
 "Timeout in seconds, no network request should hang for longer than timeout."
-msgstr "Tidsbegränsning i sekunder, ingen nätverksförfrågan ska dröja längre än tidsbegränsningen."
+msgstr "Tidsgräns i sekunder. Ingen nätverksförfrågan ska få ta längre tid än så."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.Source.identify:33
@@ -1018,7 +1056,7 @@ msgstr "Skapa en sorteringsnyckel för att jämföra Metadata-objektens relevans
 msgid ""
 "The sort key ensures that an ascending order sort is a sort by order of "
 "decreasing relevance."
-msgstr "Sorteringsnyckeln gör att stigande sortering efter nyckeln ger fallande relevans."
+msgstr "När resultaten sorteras i stigande ordning efter den här nyckeln visas de mest relevanta resultaten först."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:8
@@ -1029,12 +1067,12 @@ msgstr "Algoritmen är:"
 #: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:10
 msgid ""
 "Prefer results that have at least one identifier the same as for the query"
-msgstr "Föredra resultat som har åtminstone en identifierare som är samma som för förfrågan"
+msgstr "Föredra resultat där minst en identifierare överensstämmer med en identifierare i sökfrågan"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:11
 msgid "Prefer results with a cached cover URL"
-msgstr "Föredra resultat med en cachad omslags-URL"
+msgstr "Föredra resultat med en cachelagrad omslags-URL"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:12
@@ -1049,26 +1087,34 @@ msgstr "Föredra resultat på samma språk som det aktuella användargränssnitt
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:14
-msgid "Prefer results that are an exact title match to the query"
-msgstr "Föredra resultat som är en exakt titelmatchning på förfrågan"
+msgid ""
+"Prefer results whose title matches the query title, after both are "
+"normalized by lowercasing, removing a leading \"the\", \"a\", \"an\", \"of\""
+" or \"and\", removing a trailing parenthesized suffix and collapsing "
+"whitespace. So, for example, \"The Moon\" and \"Moon (Workbook)\" are "
+"considered to match. Authors are not compared."
+msgstr "Föredra resultat vars titel matchar titeln i sökfrågan efter att båda titlarna har normaliserats. Vid normaliseringen omvandlas alla bokstäver till gemener, inledande ”the”, ”a”, ”an”, ”of” eller ”and” och avslutande tillägg inom parentes tas bort och flera blanktecken i följd ersätts med ett enda mellanslag. Därför räknas till exempel ”The Moon” och ”Moon (Workbook)” som en träff. Författarna jämförs inte."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:15
-msgid "Prefer results with longer comments (greater than 10% longer)"
-msgstr "Föredra resultat med längre kommentarer (mer än 10% längre)"
+#: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:19
+msgid ""
+"Prefer results with longer comments. Comment lengths are grouped into bands "
+"that are about 10% wide, so that small differences in length are ignored. "
+"Results with no comments come last."
+msgstr "Föredra resultat med längre kommentarer. Kommentarernas längd grupperas i intervall på ungefär 10 % så att små längdskillnader ignoreras. Resultat utan kommentarer hamnar sist."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:16
+#: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:22
 msgid ""
 "Use the relevance of the result as reported by the metadata source's search"
 msgstr "Använd den relevans som anges av metadatakällans"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:17
+#: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:23
 msgid "engine"
 msgstr "sökmotor"
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:76
+#: ../../../__w/calibre/calibre/manual/plugins.rst:78
 msgid "Conversion plugins"
 msgstr "Konverteringsinsticksmoduler"
 
@@ -1095,7 +1141,7 @@ msgid ""
 "can be both image collections and non-image collections. If you set this to "
 "True, you must implement the get_images() method that returns a list of "
 "images."
-msgstr "Om True skapar denna inmatningsinsticksmodul en bildsamling med en bild per HTML-fil. Värdet kan anges dynamiskt i metoden convert om indatafilerna kan vara både bildsamlingar och andra typer av innehåll. Om du anger True måste du implementera metoden get_images(), som returnerar en lista med bilder."
+msgstr "Om värdet är True skapar denna inmatningsinsticksmodul en bildsamling med en bild per HTML-fil. Värdet kan anges dynamiskt i metoden convert om indatafilerna kan vara både bildsamlingar och andra typer av innehåll. Om du anger True måste du implementera metoden get_images(), som returnerar en lista med bilder."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/conversion.pydocstring
 #: of calibre.customize.conversion.InputFormatPlugin.core_usage:1
@@ -1109,7 +1155,7 @@ msgstr "Antal CPU-kärnor som används av denna insticksmodul. Ett värde av -1 
 msgid ""
 "If set to True, the input plugin will perform special processing to make its"
 " output suitable for viewing"
-msgstr "Om True utför inmatningsinsticksmodulen särskild bearbetning för att göra resultatet lämpligt för visning."
+msgstr "Om värdet är True utför inmatningsinsticksmodulen särskild bearbetning för att göra resultatet lämpligt för visning."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/conversion.pydocstring
 #: of calibre.customize.conversion.InputFormatPlugin.output_encoding:1
@@ -1199,7 +1245,7 @@ msgstr "Ett :class:`calibre.utils.logging.Log`-objekt. All utmatning ska ske via
 msgid ""
 "A dictionary of various information that the input plugin can get easily "
 "that would speed up the subsequent stages of the conversion."
-msgstr "En ordbok med uppgifter som inmatningsinsticksmodulen enkelt kan hämta och som kan påskynda de senare konverteringsstegen."
+msgstr "En uppslagstabell med uppgifter som inmatningsinsticksmodulen enkelt kan hämta och som kan påskynda de senare konverteringsstegen."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/conversion.pydocstring
 #: of calibre.customize.conversion.InputFormatPlugin.postprocess_book:1
@@ -1275,7 +1321,7 @@ msgid ""
 " folder that may or may not exist. The output plugin should write its output"
 " into that folder. If it is a file like object, the output plugin should "
 "write its output into the file."
-msgstr "Antingen ett filliknande objekt eller en sträng. En sträng är sökvägen till en mapp som kan finnas eller saknas; utmatningsinsticksmodulen ska skriva resultatet dit. Om värdet är ett filliknande objekt ska resultatet skrivas till objektet."
+msgstr "Antingen ett filliknande objekt eller en sträng. Om värdet är en sträng anger den sökvägen till den mapp där utmatningsinsticksmodulen ska skriva resultatet. Mappen behöver inte finnas i förväg. Om värdet är ett filliknande objekt ska insticksmodulen skriva resultatet till objektet."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/conversion.pydocstring
 #: of calibre.customize.conversion.OutputFormatPlugin.convert:8
@@ -1301,6 +1347,19 @@ msgid ""
 "Can be used to change the values of conversion options, as used by the "
 "conversion pipeline."
 msgstr "Kan användas för att ändra värdena för konverteringsalternativ, som används av konverteringsprocessen."
+
+#: ../../../__w/calibre/calibre/src/calibre/customize/conversion.pydocstring
+#: of
+#: calibre.customize.conversion.OutputFormatPlugin.renderer_base_font_size:1
+msgid ""
+"The font size, in pts, that the renderer for this output format uses for "
+"text with no specified font size. Return None, the default, if it is the "
+"base font size of the output profile, as is the case for e-book readers. "
+"When not None and the user has not specified a base font size, this is the "
+"size of the bulk of the text in the output. When the user has specified a "
+"base font size, font sizes in the output are made relative to this size so "
+"that the bulk of the text is rendered at the specified base font size."
+msgstr "Teckenstorleken i punkter som renderaren för detta utmatningsformat använder för text utan angiven storlek. Returnera standardvärdet None om renderaren använder utmatningsprofilens grundteckenstorlek, som på läsplattor. Om metoden returnerar en storlek och användaren inte har angett någon grundteckenstorlek visas huvuddelen av texten i den returnerade storleken. Om användaren har angett en grundteckenstorlek anpassas teckenstorlekarna i utmatningen i förhållande till renderarens teckenstorlek, så att huvuddelen av texten visas i den grundteckenstorlek som användaren har valt."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/conversion.pydocstring
 #: of
@@ -1332,17 +1391,17 @@ msgid ""
 "builtin output plugins for examples."
 msgstr "Anropas för att skapa gränssnittskomponenten som används för att konfigurera insticksmodulen i calibres användargränssnitt. Komponenten måste vara en instans av klassen PluginWidget. Exempel finns i de inbyggda utmatningsinsticksmodulerna."
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:91
+#: ../../../__w/calibre/calibre/manual/plugins.rst:93
 msgid "Device drivers"
 msgstr "Enhetsdrivrutiner"
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:95
+#: ../../../__w/calibre/calibre/manual/plugins.rst:97
 msgid ""
 "The base class for all device drivers is :class:`DevicePlugin`. However, if "
 "your device exposes itself as a USBMS drive to the operating system, you "
 "should use the USBMS class instead as it implements all the logic needed to "
 "support these kinds of devices."
-msgstr "Basklass för alla drivrutiner är :class:`DevicePlugin`. Men om din enhet exponerar sig som en USBMS-enhet till operativsystemet, bör du använda USBMS-klassen i stället eftersom den genomför all logik som behövs för att stödja dessa typer av enheter."
+msgstr "Basklassen för alla enhetsdrivrutiner är :class:`DevicePlugin`. Om enheten visas som en USB-masslagringsenhet i operativsystemet bör du använda klassen USBMS, som innehåller den logik som krävs för sådana enheter."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin:1
@@ -1365,7 +1424,7 @@ msgstr "Ordnad lista med format som stöds"
 msgid ""
 "VENDOR_ID can be either an integer, a list of integers or a dictionary If it"
 " is a dictionary, it must be a dictionary of dictionaries, of the form::"
-msgstr "VENDOR_ID kan vara ett heltal, en lista med heltal eller en ordbok. Om värdet är en ordbok måste det vara en ordbok med ordböcker i följande form::"
+msgstr "VENDOR_ID kan vara ett heltal, en lista med heltal eller en uppslagstabell. Om det är en uppslagstabell ska dess värden också vara uppslagstabeller, enligt följande exempel::"
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.PRODUCT_ID:1
@@ -1409,7 +1468,7 @@ msgstr "Ange True om enheten stöder uppdatering av omslagsminiatyrer under sync
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.CAN_SET_METADATA:1
 msgid "Whether the metadata on books can be set via the GUI."
-msgstr "Huruvida metadata om böckerna kan ställas in via GUI."
+msgstr "Om böckernas metadata kan ändras via det grafiska gränssnittet."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.CAN_DO_DEVICE_DB_PLUGBOARD:1
@@ -1477,14 +1536,14 @@ msgid ""
 "driver must maintain its own blacklist of failed devices. Similarly, when "
 "ejecting, calibre will call eject() and then assuming the next call to "
 "detect_managed_devices() returns None, it will call post_yank_cleanup()."
-msgstr "Om True hanterar drivrutinen själv enhetsidentifiering, utmatning och liknande. Du *måste* då implementera metoderna detect_managed_devices och debug_managed_device_detection. Drivrutinen ansvarar för att upptäcka enheter och hantera en svartlista, en lista över utmatade enheter med mera. calibre anropar regelbundet detect_managed_devices(). Om metoden returnerar en upptäckt enhet anropar calibre open(). Detta sker varje gång en enhet returneras, även om tidigare anrop till open() har misslyckats. Därför måste drivrutinen hålla en egen svartlista över enheter som inte kunde öppnas. Vid utmatning anropar calibre eject(). Om nästa anrop till detect_managed_devices() sedan returnerar None anropas post_yank_cleanup()."
+msgstr "Om värdet är True hanterar drivrutinen själv enhetsidentifiering, utmatning och liknande. Du *måste* då implementera metoderna detect_managed_devices och debug_managed_device_detection. Drivrutinen ansvarar för att upptäcka enheter och hantera en svartlista, en lista över utmatade enheter med mera. calibre anropar regelbundet detect_managed_devices(). Om metoden returnerar en upptäckt enhet anropar calibre open(). Detta sker varje gång en enhet returneras, även om tidigare anrop till open() har misslyckats. Därför måste drivrutinen hålla en egen svartlista över enheter som inte kunde öppnas. Vid utmatning anropar calibre eject(). Om nästa anrop till detect_managed_devices() sedan returnerar None anropas post_yank_cleanup()."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.SLOW_DRIVEINFO:1
 msgid ""
 "If set the True, calibre will call the :meth:`get_driveinfo()` method after "
 "the books lists have been loaded to get the driveinfo."
-msgstr "Om True anropar calibre metoden :meth:`get_driveinfo()` efter att boklistorna har lästs in, för att hämta enhetsinformationen."
+msgstr "Om värdet är True anropar calibre metoden :meth:`get_driveinfo()` efter att boklistorna har lästs in, för att hämta enhetsinformationen."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.ASK_TO_ALLOW_CONNECT:1
@@ -1504,7 +1563,7 @@ msgid ""
 "some callbacks are run (currently only upload_books). Be careful to not spam"
 " the user with too many messages. This variable is checked after *every* "
 "callback, so only set it when you really need to."
-msgstr "Ange detta som en ordbok av formen {'title':title, 'msg':msg, 'det_msg':detailed_msg} för att låta calibre visa ett meddelande för användaren efter att vissa återanrop har körts, för närvarande endast upload_books. Var försiktig så att användaren inte får alltför många meddelanden. Variabeln kontrolleras efter *varje* återanrop, så ange den bara när det verkligen behövs."
+msgstr "Ange en uppslagstabell på formen {'title':title, 'msg':msg, 'det_msg':detailed_msg} om calibre ska visa ett meddelande efter vissa återanrop (för närvarande endast upload_books). Variabeln kontrolleras efter *varje* återanrop. Ange den bara när ett meddelande behövs, så att användaren inte får för många meddelanden."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.get_open_popup_message:1
@@ -1525,7 +1584,7 @@ msgstr "Metadata om alla faktiska enhetsmodeller som denna drivrutin stöder"
 msgid ""
 "Return True, device_info if a device handled by this plugin is currently "
 "connected."
-msgstr "Returnera True, device_info om en enhet som hanteras av denna insticksmodul är ansluten."
+msgstr "Returnera (True, device_info) om en enhet som hanteras av insticksmodulen är ansluten."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.is_usb_connected:3
@@ -1565,7 +1624,7 @@ msgstr "Uppsättning av USB-enheter hittade på systemet."
 msgid ""
 "If True and the driver uses a cache to prevent repeated scanning, the cache "
 "must be flushed."
-msgstr "Om True och drivrutinen använder en cache för att förhindra upprepad skanning måste cachen tömmas."
+msgstr "Om värdet är True och drivrutinen använder ett cacheminne för att undvika upprepade genomsökningar måste cacheminnet tömmas."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.debug_managed_device_detection:3
@@ -1593,7 +1652,7 @@ msgstr "Nyckeln för att låsa upp enheten"
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/device.pydocstring
 #: of calibre.devices.usbms.device.Device.reset:2
 msgid "If true the packet stream to/from the device is logged"
-msgstr "Om True loggas paketströmmen till och från enheten"
+msgstr "Om värdet är True loggas paketströmmen till och från enheten"
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.reset:3
@@ -1604,15 +1663,16 @@ msgstr "Om True loggas paketströmmen till och från enheten"
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/device.pydocstring
 #: of calibre.devices.usbms.device.Device.set_progress_reporter:3
 msgid ""
-"Function that is called with a % progress (number between 0 and 100) for "
-"various tasks. If it is called with -1 that means that the task does not "
-"have any progress information"
-msgstr "Funktion som anropas med framsteg i procent (tal mellan 0 och 100) för olika uppgifter. Om den anropas med -1 betyder det att uppgiften inte har någon förloppsinformation"
+"Function that is called as ``report_progress(fraction, message)`` to report "
+"progress for various tasks. ``fraction`` is a number between 0.0 and 1.0, "
+"for example, 0.5 for 50% and 1.0 for completion, and ``message`` is a status"
+" message. Use 0 if the task does not have any progress information."
+msgstr "Funktion som anropas som ``report_progress(fraction, message)`` för att rapportera förloppet för olika uppgifter. ``fraction`` är ett tal mellan 0,0 och 1,0, till exempel 0,5 för 50 % och 1,0 när uppgiften är klar, och ``message`` är ett statusmeddelande. Använd 0 om det saknas förloppsinformation för uppgiften."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
-#: calibre.devices.interface.DevicePlugin.reset:7
+#: calibre.devices.interface.DevicePlugin.reset:10
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/device.pydocstring
-#: of calibre.devices.usbms.device.Device.reset:7
+#: of calibre.devices.usbms.device.Device.reset:10
 msgid "Device information from the device scanner"
 msgstr "Enhetsinformation från enhetsskannaren"
 
@@ -1748,7 +1808,7 @@ msgid ""
 "(device name, device version, software version on device, MIME type) The "
 "tuple can optionally have a fifth element, which is a drive information "
 "dictionary. See usbms.driver for an example."
-msgstr "(enhetsnamn, enhetsversion, mjukvaruversion på enheten, MIME-typ) Tupeln kan valfritt ha ett femte element, som är en enhetsinformationsordbok. Se usbms.driver för ett exempel."
+msgstr "(enhetsnamn, enhetsversion, enhetens programvaruversion, MIME-typ). Tupeln kan också ha ett femte element, en uppslagstabell med information om lagringsenheten. Se usbms.driver för ett exempel."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.get_driveinfo:1
@@ -1759,7 +1819,7 @@ msgid ""
 " called by calibre after the book lists have been loaded. Note that it is "
 "not called on the device thread, so the driver should cache the drive info "
 "in the books() method and this function should return the cached data."
-msgstr "Returnera driveinfo-ordboken. Funktionen anropas vanligtvis från get_device_information(). Om det går långsamt att läsa in enhetsinformationen för drivrutinen bör den ange SLOW_DRIVEINFO. Då anropar calibre metoden efter att boklistorna har lästs in. Observera att den inte anropas från enhetstråden. Drivrutinen bör därför cachelagra enhetsinformationen i metoden books(), och den här funktionen ska returnera de cachelagrade uppgifterna."
+msgstr "Returnera uppslagstabellen driveinfo. Metoden anropas vanligtvis från get_device_information(). Om det går långsamt att läsa in uppgifterna bör drivrutinen ange SLOW_DRIVEINFO. Då anropar calibre metoden efter att boklistorna har lästs in. Eftersom anropet sker utanför enhetstråden bör drivrutinen cachelagra uppgifterna i metoden books() och returnera de cachelagrade uppgifterna här."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.card_prefix:1
@@ -1839,8 +1899,10 @@ msgstr "Kort B"
 #: of calibre.devices.usbms.device.Device.free_space:6
 msgid ""
 "A 3 element list with free space in bytes of (1, 2, 3). If a particular "
-"device doesn't have any of these locations it should return -1."
-msgstr "En lista med tre element som anger det lediga utrymmet i byte för (1, 2, 3). Om enheten saknar någon av dessa platser ska -1 returneras för den platsen."
+"device doesn't have any of these locations it should return -1 or 0 for it. "
+"The builtin USBMS and MTP drivers return 0. Use :meth:`card_prefix` to tell "
+"a missing card (whose prefix is None) from a full one."
+msgstr "En lista med tre element som anger det lediga utrymmet i byte på platserna (1, 2, 3). Om enheten saknar någon av dessa platser ska -1 eller 0 returneras för den platsen. De inbyggda USBMS- och MTP-drivrutinerna returnerar 0. Använd :meth:`card_prefix` för att skilja ett kort som saknas (vars prefix är None) från ett som är fullt."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.books:1
@@ -1899,21 +1961,23 @@ msgstr "En lista med de filnamn som böckerna ska ha när de har överförts til
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.upload_books:10
 msgid ""
-"If not None, it is a list of :class:`Metadata` objects. The idea is to use "
-"the metadata to determine where on the device to put the book. len(metadata)"
-" == len(files). Apart from the regular cover (path to cover), there may also"
-" be a thumbnail attribute, which should be used in preference. The thumbnail"
-" attribute is of the form (width, height, cover_data as jpeg)."
-msgstr "Om värdet inte är None är det en lista med :class:`Metadata`-objekt. Metadata används för att avgöra var boken ska placeras på enheten. ``len(metadata) == len(files)``. Förutom det vanliga omslaget (sökvägen till omslaget) kan ett ``thumbnail``-attribut finnas och bör då användas i första hand. Attributet har formen ``(width, height, cover_data as jpeg)``."
+"A list of :class:`Metadata` objects, calibre always passes it. The idea is "
+"to use the metadata to determine where on the device to put the book. "
+"len(metadata) == len(files). Apart from the regular cover (path to cover), "
+"there may also be a thumbnail attribute, which should be used in preference."
+" The thumbnail attribute is of the form (width, height, cover_data as jpeg)."
+msgstr "En lista med :class:`Metadata`-objekt som calibre alltid skickar med. Metadata används för att avgöra var på enheten boken ska placeras. len(metadata) == len(files). Förutom det vanliga omslaget (sökvägen till omslaget) kan det även finnas ett thumbnail-attribut som i så fall bör användas i första hand. Attributet thumbnail har formen (width, height, cover_data i JPEG-format)."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.upload_books:17
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.upload_books:17
 msgid ""
-"A list of 3-element tuples. The list is meant to be passed to "
-":meth:`add_books_to_metadata`."
-msgstr "En lista med tupler med tre element. Listan är avsedd att skickas till :meth:`add_books_to_metadata`."
+"A list of driver specific locations, one per uploaded file, in the same "
+"order as ``files``. The list is meant to be passed to "
+":meth:`add_books_to_metadata`. For example, the USBMS driver returns "
+"``(path, on_card)`` pairs."
+msgstr "En lista med drivrutinsspecifika platser, en per överförd fil, i samma ordning som ``files``. Listan är avsedd att skickas till :meth:`add_books_to_metadata`. USBMS-drivrutinen returnerar till exempel par på formen ``(path, on_card)``."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.add_books_to_metadata:1
@@ -1928,8 +1992,8 @@ msgstr "Lägg till platser i boklistorna. Denna funktion får inte kommunicera m
 #: calibre.devices.interface.DevicePlugin.add_books_to_metadata:4
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.add_books_to_metadata:4
-msgid "Result of a call to L{upload_books}"
-msgstr "Resultat av ett anrop till L{upload_books}"
+msgid "Result of a call to :meth:`upload_books`"
+msgstr "Resultatet av ett anrop till :meth:`upload_books`"
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.add_books_to_metadata:5
@@ -1942,18 +2006,15 @@ msgstr "Lista med :class:`Metadata`-objekt, samma som för :meth:`upload_books`.
 #: calibre.devices.interface.DevicePlugin.add_books_to_metadata:7
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.remove_books_from_metadata:5
-#: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
-#: calibre.devices.interface.DevicePlugin.sync_booklists:3
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.add_books_to_metadata:7
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.remove_books_from_metadata:5
-#: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
-#: of calibre.devices.usbms.driver.USBMS.sync_booklists:3
 msgid ""
-"A tuple containing the result of calls to (:meth:`books(oncard=None)`, "
-":meth:`books(oncard='carda')`, :meth`books(oncard='cardb')`)."
-msgstr "En tupel som innehåller resultaten av anropen (:meth:`books(oncard=None)`, :meth:`books(oncard='carda')`, :meth:`books(oncard='cardb')`)."
+"A tuple containing the results of calls to :meth:`books` for main memory "
+"(``oncard=None``), card A (``oncard='carda'``) and card B "
+"(``oncard='cardb'``), in that order."
+msgstr "En tupel med resultaten av anropen till :meth:`books` för huvudminnet (``oncard=None``), kort A (``oncard='carda'``) och kort B (``oncard='cardb'``), i den ordningen."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.delete_books:1
@@ -1986,9 +2047,20 @@ msgid "Update metadata on device."
 msgstr "Uppdatera metadata på enheten."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
+#: calibre.devices.interface.DevicePlugin.sync_booklists:3
+#: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
+#: of calibre.devices.usbms.driver.USBMS.sync_booklists:3
+msgid ""
+"A tuple containing the results of calls to :meth:`books` for main memory "
+"(``oncard=None``), card A (``oncard='carda'``) and card B "
+"(``oncard='cardb'``), in that order. During a partial sync, an entry can be "
+"None if that location is not being updated."
+msgstr "En tupel med resultaten av anropen till :meth:`books` för huvudminnet (``oncard=None``), kort A (``oncard='carda'``) och kort B (``oncard='cardb'``), i den ordningen. Vid partiell synkronisering kan en post vara None om motsvarande lagringsplats inte uppdateras."
+
+#: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.get_file:1
 msgid "Read the file at ``path`` on the device and write it to outfile."
-msgstr "Läs filen vid ``path`` på enheten och skriv den till outfile."
+msgstr "Läs filen med sökvägen ``path`` på enheten och skriv innehållet till outfile."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.get_file:3
@@ -2000,14 +2072,14 @@ msgstr "ett filobjekt som ``sys.stdout`` eller resultatet av ett anrop till :fun
 msgid ""
 "Should return a QWidget. The QWidget contains the settings for the device "
 "interface"
-msgstr "Ska returnera en QWidget-gränssnittskomponent som innehåller inställningarna för enhetens gränssnitt"
+msgstr "Returnera en QWidget med inställningarna för enhetsgränssnittet."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.save_settings:1
 msgid ""
 "Should save settings to disk. Takes the widget created in "
 ":meth:`config_widget` and saves all settings to disk."
-msgstr "Ska spara inställningarna på disken. Tar gränssnittskomponenten skapad i :meth:`config_widget` och sparar alla inställningar på disken."
+msgstr "Spara alla inställningar från den gränssnittskomponent som skapades i :meth:`config_widget` på disken."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.settings:1
@@ -2022,12 +2094,12 @@ msgid ""
 "provide the driver the current set of plugboards and a function to select a "
 "specific plugboard. This method is called immediately before add_books and "
 "sync_booklists."
-msgstr "ge drivrutinen den aktuella uppsättningen metadatakopplingar och en funktion för att välja en viss metadatakoppling. Denna metod anropas omedelbart före add_books och sync_booklists."
+msgstr "Ge drivrutinen de aktuella metadatakopplingarna och en funktion för att välja en viss koppling. Metoden anropas omedelbart före add_books och sync_booklists."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.set_plugboards:5
 msgid "pb_func is a callable with the following signature::"
-msgstr "pb_func är anropbar med följande signatur::"
+msgstr "pb_func är ett anropbart objekt med följande signatur::"
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.set_plugboards:6
@@ -2055,7 +2127,7 @@ msgstr "None eller en enskild metadatakopplingsinstans."
 msgid ""
 "Set the device name in the driveinfo file to 'name'. This setting will "
 "persist until the file is re-created or the name is changed again."
-msgstr "Ange enhetens namn i driveinfo-filen till 'name'. Inställningen kvarstår tills filen återskapas eller namnet ändras igen."
+msgstr "Ange enhetsnamnet i driveinfo-filen till värdet i argumentet name. Inställningen kvarstår tills filen återskapas eller namnet ändras igen."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.set_driveinfo_name:4
@@ -2105,7 +2177,7 @@ msgid ""
 "Must return a unique id for the currently connected device (this is called "
 "immediately after a successful call to open()). You must implement this "
 "method if you set ASK_TO_ALLOW_CONNECT = True"
-msgstr "Måste returnera ett unikt id för den för närvarande anslutna enheten (detta anropas omedelbart efter ett lyckat anrop till open()). Du måste implementera den här metoden om du ställer in ASK_TO_ALLOW_CONNECT = True"
+msgstr "Returnera ett unikt ID för den anslutna enheten. Metoden anropas direkt efter ett lyckat anrop till open(). Du måste implementera metoden om du anger ASK_TO_ALLOW_CONNECT = True."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.ignore_connected_device:1
@@ -2146,7 +2218,7 @@ msgid ""
 "Implement this method if you want information about the current calibre "
 "library. This method is called at startup and when the calibre library "
 "changes while connected."
-msgstr "Implementera den här metoden om du vill ha information om det aktuella calibre-biblioteket. Denna metod anropas vid start och när calibre-biblioteket ändras medan det är anslutet."
+msgstr "Implementera metoden om du behöver information om det aktuella calibre-biblioteket. Den anropas vid start och när användaren byter bibliotek medan enheten är ansluten."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.is_dynamically_controllable:1
@@ -2180,7 +2252,7 @@ msgid ""
 " device connections however it does that. If the plugin is already accepting"
 " connections, then do nothing. Return an error message if starting the "
 "plugin failed, otherwise None."
-msgstr "Metoden anropas för att starta insticksmodulen. Insticksmodulen ska börja ta emot enhetsanslutningar på det sätt den använder för detta. Om insticksmodulen redan tar emot anslutningar ska inget göras. Returnera ett felmeddelande om insticksmodulen inte kunde startas, annars None."
+msgstr "Anropas för att starta insticksmodulen så att den kan ta emot anslutningar från enheter. Om insticksmodulen redan tar emot anslutningar ska inget göras. Returnera ett felmeddelande om insticksmodulen inte kunde startas, annars None."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.stop_plugin:1
@@ -2204,7 +2276,7 @@ msgstr "Returnera värdet för alternativet som anges av opt_string. Metoden kan
 msgid ""
 "Set the value of the option indicated by opt_string. This method can be "
 "called when the plugin is not started."
-msgstr "Ange värdet för alternativet som anges av opt_string. Metoden kan anropas även när insticksmodulen inte har startats."
+msgstr "Ange ett nytt värde för det alternativ som opt_string identifierar. Metoden kan anropas även när insticksmodulen inte har startats."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.is_running:1
@@ -2329,7 +2401,7 @@ msgstr "Ta bort en bok från boklistan. Korrigera samtidigt enhetens metadata."
 msgid ""
 "Return a dictionary of collections created from collection_attributes. Each "
 "entry in the dictionary is of the form collection name:[list of books]"
-msgstr "Returnera en ordbok med samlingar som skapats från collection_attributes. Varje post i ordboken är på formen samlingsnamn:[lista med böcker]"
+msgstr "Returnera en uppslagstabell med samlingar som skapats utifrån collection_attributes. Varje post har formen samlingsnamn:[lista med böcker]."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.BookList.get_collections:5
@@ -2343,11 +2415,11 @@ msgstr "Boklistan sorteras efter boktitel, utom för samlingar som har skapats f
 msgid "A list of attributes of the Book object"
 msgstr "En lista med attribut för Book-objektet"
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:110
-msgid "USB Mass Storage based devices"
-msgstr "USB-masslagringsbaserade enheter"
-
 #: ../../../__w/calibre/calibre/manual/plugins.rst:112
+msgid "USB Mass Storage based devices"
+msgstr "USB-masslagringsenheter"
+
+#: ../../../__w/calibre/calibre/manual/plugins.rst:114
 msgid ""
 "The base class for such devices is "
 ":class:`calibre.devices.usbms.driver.USBMS`. This class in turn inherits "
@@ -2491,7 +2563,7 @@ msgstr "metadata som hör till boken. Använd metadata.thumbnail för omslag"
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.upload_cover:7
 msgid "The full path to the e-book file"
-msgstr "Fullständig sökväg till e-bokfilen"
+msgstr "Fullständig sökväg till e-boksfilen"
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.normalize_path:1
@@ -2524,11 +2596,11 @@ msgstr "Läs in bokens metadata på nytt om bokfilens storlek har ändrats."
 msgid "The size of the file, if already known, to avoid a stat() call."
 msgstr "Filens storlek, om den redan är känd, för att undvika ett stat()-anrop."
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:157
+#: ../../../__w/calibre/calibre/manual/plugins.rst:161
 msgid "User interface actions"
-msgstr "Användargränssnittsåtgärder"
+msgstr "Åtgärder i användargränssnittet"
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:159
+#: ../../../__w/calibre/calibre/manual/plugins.rst:163
 msgid ""
 "If you are adding your own plugin in a ZIP file, you should subclass both "
 "InterfaceActionBase and InterfaceAction. The :meth:`load_actual_plugin` "
@@ -2616,7 +2688,7 @@ msgstr "Hur menyn öppnas när insticksmodulen läggs till i ett verktygsfält"
 msgid ""
 "Whether this action should be auto repeated when its shortcut key is held "
 "down."
-msgstr "Huruvida denna åtgärd ska upprepas automatiskt när dess kortkommandotangent hålls nedtryckt."
+msgstr "Anger om åtgärden ska upprepas automatiskt när användaren håller kortkommandot nedtryckt."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
 #: of calibre.gui2.actions.InterfaceAction.action_spec:1
@@ -2638,7 +2710,7 @@ msgstr "Om värdet inte är None används det i stället för action_spec[0] som
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
 #: of calibre.gui2.actions.InterfaceAction.action_add_menu:1
 msgid "If True, a menu is automatically created and added to self.qaction"
-msgstr "Om True, skapas en meny automatiskt och läggs till i self.qaction"
+msgstr "Om värdet är True skapas en meny automatiskt och läggs till i self.qaction"
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
 #: of calibre.gui2.actions.InterfaceAction.action_menu_clone_qaction:1
@@ -2646,7 +2718,7 @@ msgid ""
 "If True, a clone of self.qaction is added to the menu of self.qaction If you"
 " want the text of this action to be different from that of self.qaction, set"
 " this variable to the new text"
-msgstr "Om True läggs en klon av self.qaction till i menyn för self.qaction. Om du vill att klonens text ska skilja sig från texten för self.qaction anger du den nya texten som värde för denna variabel"
+msgstr "Om värdet är True läggs en klon av self.qaction till i menyn för self.qaction. Om du vill att klonens text ska skilja sig från texten för self.qaction anger du den nya texten som värde för denna variabel"
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
 #: of calibre.gui2.actions.InterfaceAction.dont_add_to:1
@@ -2675,8 +2747,8 @@ msgstr "Åtgärdstyp: 'current' innebär att åtgärden gäller den aktuella vyn
 msgid ""
 "If True, then this InterfaceAction will have the opportunity to interact "
 "with drag and drop events. See the methods, :meth:`accept_enter_event`, "
-":meth`:accept_drag_move_event`, :meth:`drop_event` for details."
-msgstr "Om True kan denna InterfaceAction hantera dra och släpp-händelser. Se metoderna :meth:`accept_enter_event`, :meth:`accept_drag_move_event` och :meth:`drop_event` för mer information."
+":meth:`accept_drag_move_event`, :meth:`drop_event` for details."
+msgstr "Om värdet är True kan denna InterfaceAction hantera dra och släpp-händelser. Mer information finns i metoderna :meth:`accept_enter_event`, :meth:`accept_drag_move_event` och :meth:`drop_event`."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
 #: of calibre.gui2.actions.InterfaceAction.accept_drag_move_event:1
@@ -2704,36 +2776,38 @@ msgstr "Metoden ska utföra en användbar åtgärd och returnera True om och end
 msgid ""
 "Convenience method to easily add actions to a QMenu. Returns the created "
 "QAction. This action has one extra attribute calibre_shortcut_unique_name "
-"which if not None refers to the unique name under which this action is "
-"registered with the keyboard manager."
-msgstr "Hjälpmetod för att lägga till åtgärder i en QMenu. Returnerar den skapade QAction. Åtgärden får det extra attributet calibre_shortcut_unique_name. Om attributet inte är None anger det det unika namn som åtgärden är registrerad under i kortkommandohanteraren."
+"which holds the unique name generated for this action. It is set even when "
+"``shortcut`` is False, in which case the action is not registered with the "
+"keyboard manager. To check whether the action was registered, test whether "
+"this name is in ``self.gui.keyboard.shortcuts``."
+msgstr "Hjälpmetod för att lägga till åtgärder i en QMenu. Returnerar det QAction-objekt som skapats. Åtgärden får det extra attributet calibre_shortcut_unique_name, som innehåller det unika namn som skapats för åtgärden. Attributet får ett värde även när ``shortcut`` är False. I det fallet registreras åtgärden inte i kortkommandohanteraren. Kontrollera om namnet finns i ``self.gui.keyboard.shortcuts`` för att se om åtgärden har registrerats."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:6
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:9
 msgid "The QMenu the newly created action will be added to"
 msgstr "Den QMenu som den nyligen skapade åtgärden läggs till i"
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:7
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:10
 msgid ""
 "A unique name for this action, this must be globally unique, so make it as "
 "descriptive as possible. If in doubt, add an UUID to it."
 msgstr "Ett globalt unikt namn för åtgärden. Gör namnet så beskrivande som möjligt. Om du är osäker kan du lägga till ett UUID i namnet."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:10
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:13
 msgid "The text of the action."
 msgstr "Texten för denna åtgärd."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:11
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:14
 msgid ""
 "Either a QIcon or a file name. The file name is passed to the QIcon.ic() "
 "builtin, so you do not need to pass the full path to the images folder."
 msgstr "Antingen en QIcon eller ett filnamn. Filnamnet skickas till den inbyggda funktionen QIcon.ic(), så du behöver inte ange den fullständiga sökvägen till bildmappen."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:14
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:17
 msgid ""
 "A string, a list of strings, None or False. If False, no keyboard shortcut "
 "is registered for this action. If None, a keyboard shortcut with no default "
@@ -2742,25 +2816,25 @@ msgid ""
 msgstr "En sträng, en lista med strängar, None eller False. False innebär att inget kortkommando registreras för åtgärden. None innebär att ett kortkommando registreras utan förvald tangentkombination. En sträng eller lista med strängar registrerar ett kortkommando med den angivna förvalda tangentkombinationen."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:18
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:21
 msgid "A description for this action. Used to set tooltips."
 msgstr "En beskrivning för denna åtgärd. Används för att ställa in verktygstips."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:20
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:23
 msgid ""
 "A callable which is connected to the triggered signal of the created action."
 msgstr "Ett anropbart objekt som kopplas till den skapade åtgärdens triggered-signal."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:22
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:25
 msgid ""
 "The text displayed to the user when customizing the keyboard shortcuts for "
 "this action. By default it is set to the value of ``text``."
 msgstr "Texten som visas för användaren när man anpassar kortkommandon för denna åtgärd. Som standard är den inställd på värdet ``text``."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:25
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:28
 msgid ""
 "Shortcuts for actions that don't always appear, or are library dependent, "
 "may disappear when other keyboard shortcuts are edited unless "
@@ -2772,7 +2846,7 @@ msgstr "Kortkommandon för åtgärder som inte alltid visas, eller som är bibli
 msgid ""
 "A dictionary of the form ``{name : file_contents}``. Any names that were not"
 " found in the ZIP file will not be present in the dictionary."
-msgstr "En ordbok med formen ``{name : file_contents}``. Namn som inte finns i ZIP-filen kommer inte att vara närvarande i ordboken."
+msgstr "En uppslagstabell på formen ``{name : file_contents}``. Den innehåller endast namn som hittades i ZIP-filen."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
 #: of calibre.gui2.actions.InterfaceAction.genesis:1
@@ -2786,8 +2860,8 @@ msgstr "Konfigurera denna insticksmodul. Metoden anropas bara en gång under ini
 #: of calibre.gui2.actions.InterfaceAction.location_selected:1
 msgid ""
 "Called whenever the book list being displayed in calibre changes. Currently "
-"values for loc are: ``library, main, card and cardb``."
-msgstr "Anropas när boklistan som visas i calibre ändras. För närvarande är värden för loc: ``library, main, card and cardb``."
+"values for loc are: ``'library'``, ``'main'``, ``'carda'`` and ``'cardb'``."
+msgstr "Anropas när boklistan som visas i calibre ändras. Möjliga värden för loc är för närvarande ``'library'``, ``'main'``, ``'carda'`` och ``'cardb'``."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
 #: of calibre.gui2.actions.InterfaceAction.location_selected:4
@@ -2837,10 +2911,10 @@ msgstr "Anropas en gång per åtgärd när initieringen av det huvudsakliga anv�
 msgid ""
 "Called when displaying the context menu in the Tag browser. ``index`` is the"
 " QModelIndex that points to the Tag browser item that was right clicked. "
-"Test it for validity with index.valid() and get the underlying TagTreeItem "
-"object with index.data(Qt.ItemDataRole.UserRole). Any action objects yielded"
-" by this method will be added to the context menu."
-msgstr "Anropas när snabbmenyn visas i taggbläddraren. ``index`` är det QModelIndex som pekar på den högerklickade posten i taggbläddraren. Kontrollera giltigheten med index.valid() och hämta det underliggande TagTreeItem-objektet med index.data(Qt.ItemDataRole.UserRole). De åtgärdsobjekt som metoden genererar läggs till i snabbmenyn."
+"Test it for validity with index.isValid() and get the underlying TagTreeItem"
+" object with index.data(Qt.ItemDataRole.UserRole). Any action objects "
+"yielded by this method will be added to the context menu."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
 #: of calibre.gui2.actions.InterfaceAction.shutting_down:1
@@ -2860,7 +2934,7 @@ msgstr "Importsökväg till den faktiska klassen för gränssnittsåtgärden i f
 msgid "This method must return the actual interface action plugin object."
 msgstr "Metoden måste returnera själva insticksmodulsobjektet för gränssnittsåtgärden."
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:175
+#: ../../../__w/calibre/calibre/manual/plugins.rst:179
 msgid "Preferences plugins"
 msgstr "Inställningsinsticksmoduler"
 
@@ -2874,7 +2948,7 @@ msgstr "En insticksmodul som representerar en gränssnittskomponent som visas i 
 msgid ""
 "This plugin has only one important method :meth:`create_widget`. The various"
 " fields of the plugin control how it is categorized in the UI."
-msgstr "Denna insticksmodul har bara en viktig metod :meth:`create_widget`. De olika fälten i insticksmodulen bestämmer hur den kategoriseras i användargränssnittet."
+msgstr "Den enda viktiga metoden i denna insticksmodul är :meth:`create_widget`. Insticksmodulens fält styr hur den kategoriseras i användargränssnittet."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.PreferencesPlugin.config_widget:1
@@ -3046,7 +3120,7 @@ msgid ""
 "This class automatically handles change notification, resetting to default, "
 "translation between gui objects and config objects, etc. for registered "
 "settings."
-msgstr "Den här klassen hanterar automatiskt ändringsmeddelande, återställning till standard, översättning mellan objekt i det grafiska gränssnittet och konfigurationsobjekt etc. för registrerade inställningar."
+msgstr "För registrerade inställningar hanterar klassen bland annat aviseringar om ändringar, återställning av standardvärden och omvandling mellan gränssnittsobjekt och konfigurationsobjekt."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/preferences/__init__.pydocstring
 #: of calibre.gui2.preferences.ConfigWidgetBase:9

@@ -10,7 +10,7 @@ import traceback
 from io import BytesIO
 from typing import IO, TYPE_CHECKING, Literal, NamedTuple, cast, overload
 
-from calibre import human_readable, prints
+from calibre import human_readable, prints, sanitize_file_name
 from calibre.constants import iswindows, numeric_version
 from calibre.devices.errors import PathError
 from calibre.devices.mtp.base import debug
@@ -390,9 +390,16 @@ class MTP_DEVICE(BASE):
             count += 1
             relpath = mtp_file.mtp_relpath
             idx = relpath_cache.get(relpath, None)
+            # lpath preserves the case reported by the device, comparisons use
+            # the lower cased mtp_relpath
+            lpath = '/'.join(mtp_file.full_path[1:])
             if idx is not None:
                 cached_metadata = bl[idx]
                 del relpath_cache[relpath]
+                if cached_metadata.lpath != lpath:
+                    # Migrate caches written with lower cased lpaths
+                    cached_metadata.lpath = lpath
+                    need_sync = True
                 if cached_metadata.size == mtp_file.size:
                     cached_metadata.datetime = mtp_file.last_modified.timetuple()
                     cached_metadata.path = mtp_file.mtp_id_path
@@ -400,7 +407,7 @@ class MTP_DEVICE(BASE):
                     continue  # No need to update metadata
                 book = cached_metadata
             else:
-                book = Book(sid, '/'.join(relpath))
+                book = Book(sid, lpath)
                 bl.append(book)
 
             need_sync = True
@@ -506,7 +513,8 @@ class MTP_DEVICE(BASE):
                 continue
             base = os.path.join(tdir, f'{f.object_id}')
             os.mkdir(base)
-            name = f.name
+            # The name comes from the device, so it must not be able to escape base
+            name = sanitize_file_name(f.name)
             if iswindows:
                 plen = len(base)
                 max_len = 225 if self.is_kindle and path.endswith('.kfx') else 245  # allow for len of additional files
@@ -536,7 +544,10 @@ class MTP_DEVICE(BASE):
             if ff.is_folder:
                 self.scan_sdr_for_kfx_files(parent, folders + (ff.name,), new_sdr_path)
             elif ff.name.endswith('.kfx') or ff.name == 'voucher':
-                name = ''.join(shorten_components_to(245 - len(new_sdr_path), [ff.name])) if iswindows else ff.name
+                # The name comes from the device, so it must not be able to escape new_sdr_path
+                name = sanitize_file_name(ff.name)
+                if iswindows:
+                    name = ''.join(shorten_components_to(245 - len(new_sdr_path), [name]))
                 with open(os.path.join(new_sdr_path, name), 'wb') as out:
                     self.get_file_by_name(out, parent, *(folders + (ff.name,)))
 
@@ -624,8 +635,9 @@ class MTP_DEVICE(BASE):
         assert metadata is not None
         for i, (infile, fname, mi) in enumerate(zip(files, names, metadata), 1):
             path = self.create_upload_path(prefix, mi, fname, routing)
-            if path and self.is_folder_ignored(storage, path):
-                raise MTPInvalidSendPathError('/'.join(path))
+            for i in range(1, len(path) + 1):
+                if self.is_folder_ignored(storage, path[:i]):
+                    raise MTPInvalidSendPathError('/'.join(path[:i]))
             parent = self.ensure_parent(storage, path)
             with StreamOrPath(infile, 'rb') as stream:
                 pos = stream.tell()
@@ -812,7 +824,7 @@ class MTP_DEVICE(BASE):
             # locations is the list returned by upload_books()
             mtp_file, bl_idx = cast('tuple[FileOrFolder, int]', x)
             bl = booklists[bl_idx]
-            book = Book(mtp_file.storage_id, '/'.join(mtp_file.mtp_relpath), other=mi)
+            book = Book(mtp_file.storage_id, '/'.join(mtp_file.full_path[1:]), other=mi)
             book = bl.add_book(book, replace_metadata=True)
             if book is not None:
                 book.size = mtp_file.size
@@ -834,6 +846,40 @@ class MTP_DEVICE(BASE):
             except Exception:
                 prints('Failed to delete parent: {}, ignoring'.format('/'.join(parent.full_path)))
 
+    def kindle_sidecar_folder_for(self, book: FileOrFolder) -> FileOrFolder | None:
+        """
+        Return the .sdr sidecar folder in which Kindles store annotations,
+        reading position, page numbers, etc. for book, if any. Returns None
+        if some other book in the same folder has the same name sans extension,
+        and therefore shares the sidecar folder.
+        """
+        parent = book.parent
+        stem = book.name.rpartition('.')[0]
+        if parent is None or not stem:
+            return None
+        lstem = icu_lower(stem)
+        for f in parent.files:
+            if f is not book and f.is_ebook and icu_lower(f.name.rpartition('.')[0]) == lstem:
+                return None
+        return parent.folder_named(f'{stem}.sdr')
+
+    def delete_folder_contents(self, folder: FileOrFolder) -> None:
+        """
+        Recursively delete the contents of folder. Works with folders whose
+        contents are not present in the FilesystemCache, such as ignored
+        folders.
+        """
+        parent = folder.parent
+        if folder.empty and parent is not None:
+            for entry in self.list_mtp_folder_by_name(parent, folder.name):
+                # On Windows list entries do not have a storage_id
+                folder.add_child({**entry, 'storage_id': folder.storage_id})
+        for child in tuple(folder.folders):
+            self.delete_folder_contents(child)
+            self.delete_file_or_folder(child)
+        for child in tuple(folder.files):
+            self.delete_file_or_folder(child)
+
     def delete_books(self, paths: Sequence[str], end_session: bool = True) -> None:
         self.report_progress(0, _('Deleting books from device...'))
 
@@ -841,7 +887,16 @@ class MTP_DEVICE(BASE):
             f = self.filesystem_cache.resolve_mtp_id_path(path)
             fpath = f.mtp_relpath
             storage = f.storage
+            sidecar = self.kindle_sidecar_folder_for(f) if self.is_kindle else None
             self.recursive_delete(f)
+            if sidecar is not None:
+                try:
+                    self.delete_folder_contents(sidecar)
+                    # Also deletes the folder the book was in, if it is now empty
+                    self.recursive_delete(sidecar)
+                except Exception:
+                    prints('Failed to delete Kindle sidecar folder: {}, ignoring'.format('/'.join(sidecar.full_path)))
+                    traceback.print_exc()
             if self.is_kindle:
                 assert storage is not None
                 self.delete_kindle_cover_thumbnail_for(storage, fpath)

@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBREDB" "1" "децембар 04, 2026" "9.20.0" "calibre"
+.TH "CALIBREDB" "1" "децембар 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibredb \- calibredb
 .INDENT 0.0
@@ -202,7 +202,7 @@ Razvrstaj rezultate u rastućem redosledu.
 .INDENT 0.0
 .TP
 .B \-\-fields, \-f
-Polja za prikaz prilikom listanja knjiga u bazi podataka. Treba da bude lista polja razdvojena zarezima. Dostupna polja: author_sort, authors, comments, cover, formats, identifiers, isbn, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, template, timestamp, title, uuid Podrazumevano: title,authors. Specijalno polje \fB\(dq\fPall\fB\(dq\fP se može koristiti za izbor svih polja. Pored gorenavedenih ugrađenih polja, prilagođena polja su takođe dostupna kao *ime_polja, na primer, za prilagođeno polje #rating, koristite ime: *rating
+Polja za prikaz prilikom listanja knjiga u bazi podataka. Treba da bude lista polja razdvojena zarezima. Dostupna polja: author_sort, authors, comments, cover, formats, identifiers, isbn, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, template, timestamp, title, title_sort, uuid Podrazumevano: title,authors. Specijalno polje \fB\(dq\fPall\fB\(dq\fP se može koristiti za izbor svih polja. Pored gorenavedenih ugrađenih polja, prilagođena polja su takođe dostupna kao *ime_polja, na primer, za prilagođeno polje #rating, koristite ime: *rating
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -222,7 +222,7 @@ Najveća širina reda u izlazu. Podrazumeva se širina ekrana.
 .INDENT 0.0
 .TP
 .B \-\-prefix
-Prefiks za sve putanje. Podrazumeva se apsolutna putanja do fascikle koja sadrži biblioteku.
+The prefix for all file paths, replacing the path to the library folder. Default is the absolute path to the library folder. Ignored when connecting to a calibre server.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -237,17 +237,17 @@ Znaci koji služe za razdvajanje polja. Podrazumeva se razmak.
 .INDENT 0.0
 .TP
 .B \-\-sort\-by
-Polje po kojem se sortiraju rezultati. Možete navesti više polja tako što ćete ih razdvojiti zarezima. Dostupna polja: author_sort, authors, comments, cover, formats, identifiers, isbn, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, template, timestamp, title, uuid Podrazumevano: id. Pored gorenavedenih ugrađenih polja, prilagođena polja su takođe dostupna kao *ime_polja, na primer, za prilagođeno polje #rating, koristite ime: *rating
+Polje po kojem se sortiraju rezultati. Možete navesti više polja tako što ćete ih razdvojiti zarezima. Dostupna polja: author_sort, authors, comments, cover, formats, identifiers, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, timestamp, title, title_sort, uuid Podrazumevano: id. Pored gorenavedenih ugrađenih polja, prilagođena polja su takođe dostupna kao *ime_polja, na primer, za prilagođeno polje #rating, koristite ime: *rating
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-template
-Šablon koji se pokreće ako je \fB\(dq\fPtemplate\fB\(dq\fP u listi polja. Imajte na umu da se šabloni ignorišu prilikom povezivanja na calibre server. Podrazumevano: None
+The template to run if \fB\(dq\fPtemplate\fB\(dq\fP or \fB\(dq\fPall\fB\(dq\fP is in the field list. This option requires a local library path. Using it when connecting to a calibre server causes the command to exit with an error. Default: None
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-template_file, \-t
-Putanja do datoteke koja sadrži šablon za pokretanje ako je \fB\(dq\fPtemplate\fB\(dq\fP u listi polja. Podrazumevano: None
+Path to a file containing the template to run if \fB\(dq\fPtemplate\fB\(dq\fP or \fB\(dq\fPall\fB\(dq\fP is in the field list. This option requires a local library path. Using it when connecting to a calibre server causes the command to exit with an error. Default: None
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -259,13 +259,15 @@ Naslov za kolonu šablona. Podrazumevano: template. Ova opcija se ignoriše ako 
 .INDENT 3.5
 .sp
 .EX
-calibredb add [opcije] datoteka1 datoteka2 datoteka3 ...
+calibredb add [options] file1 file2 file3 ...
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Dodajte navedene datoteke kao knjige u bazu podataka. Možete navesti i fascikle, pogledajte
-opcije vezane za fascikle ispod.
+Add the specified files as books to the database. You can also specify folders, see
+the folder related options below. Note that the options to set metadata, such as
+\fB\-\-title\fP, \fB\-\-authors\fP, \fB\-\-tags\fP, \fB\-\-languages\fP, etc. are ignored for books added from folders.
+To set metadata, specify the individual files instead.
 .sp
 Kada god prosleđujete argumente programu calibredb koji sadrže razmake, stavite ih pod navodnike. Na primer: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -276,7 +278,7 @@ Postavi autora za dodatu knjigu
 .INDENT 0.0
 .TP
 .B \-\-automerge, \-m
-Ako se pronađu knjige sa sličnim naslovima i autorima, automatski spoji dolazne formate (datoteke) u postojeće zapise knjiga. Vrednost \fB\(dq\fPignore\fB\(dq\fP znači da se duplirani formati odbacuju. Vrednost \fB\(dq\fPoverwrite\fB\(dq\fP znači da se duplirani formati u biblioteci prepisuju novododatim datotekama. Vrednost \fB\(dq\fPnew_record\fB\(dq\fP znači da se duplirani formati smeštaju u novi zapis knjige.
+If books with similar titles and authors are found, merge the incoming formats (files) automatically into existing book records. A value of \fB\(dq\fPignore\fB\(dq\fP means duplicate formats are discarded. A value of \fB\(dq\fPoverwrite\fB\(dq\fP means duplicate formats in the library are overwritten with the newly added files. A value of \fB\(dq\fPnew_record\fB\(dq\fP means that if any of the incoming formats already exist in the matching book record, a new book record is created containing all the incoming formats. Incoming formats that are not already present are also added to the existing book record.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -291,7 +293,7 @@ Dodaj knjige u bazu podataka čak i ako već postoje. Poređenje se vrši na osn
 .INDENT 0.0
 .TP
 .B \-\-empty, \-e
-Dodaj praznu knjigu (knjiga bez formata)
+Add an empty book (a book with no formats). This always creates a new book record, even if a book with the same title and authors already exists. The \fB\-\-duplicates\fP and \fB\-\-automerge\fP options have no effect with \fB\-\-empty\fP\&.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -311,12 +313,12 @@ Lista jezika odvojenih zarezom (najbolje je koristiti ISO639 kodove jezika, mada
 .INDENT 0.0
 .TP
 .B \-\-series, \-s
-Postavi seriju za dodatu knjigu
+Set the series of the added book(s). If you omit \fB\-\-series\-index\fP, the series number defaults to 1, replacing any series number in the file.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-series\-index, \-S
-Podesite broj serije dodate knjige
+Set the series number of the added book(s). This option only takes effect when you also specify \fB\-\-series\fP, even if the file already contains a series name.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -429,23 +431,24 @@ Prikaži metapodatke u OPF obliku (XML)
 .INDENT 3.5
 .sp
 .EX
-calibredb set_metadata [opcije] id_knjige [/putanja/do/metadata.opf]
+calibredb set_metadata [options] book_id [/path/to/metadata.opf]
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Postavite metapodatke sačuvane u calibre bazi podataka za knjigu identifikovanu pomoću
-id_knjige iz OPF datoteke metadata.opf. id_knjige je ID broj knjige iz
-komande search. Možete dobiti brzi uvid u OPF format koristeći
-prekidač \-\-as\-opf za komandu show_metadata. Takođe možete postaviti metapodatke
-pojedinačnih polja pomoću opcije \-\-field. Ako koristite opciju \-\-field, nema
-potrebe da navodite OPF datoteku.
+Set the metadata stored in the calibre database for the book identified by
+book_id from the OPF file metadata.opf. book_id is a book id number from the
+search command. You can get a quick feel for the OPF format by using the
+\fB\-\-as\-opf\fP switch to the show_metadata command. You can also set the metadata of
+individual fields with the \fB\-\-field\fP option. If you use the \fB\-\-field\fP option, there
+is no need to specify an OPF file. If you specify both, the metadata from the
+OPF file is applied first and then the specified fields override it.
 .sp
 Kada god prosleđujete argumente programu calibredb koji sadrže razmake, stavite ih pod navodnike. Na primer: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-field, \-f
-Polje za postavljanje. Format je ime_polja:vrednost, na primer: \fB\-\-field\fP tags:oznaka1,oznaka2. Koristite \fB\-\-list\-fields\fP da dobijete listu svih imena polja. Možete navesti ovu opciju više puta da biste postavili više polja. Napomena: Za jezike morate koristiti ISO639 kodove jezika (npr. en za engleski, fr za francuski i tako dalje). Za identifikatore, sintaksa je \fB\-\-field\fP identifiers:isbn:XXXX,doi:YYYYY. Za logička (da/ne) polja koristite true i false ili yes i no.
+The field to set. Format is field_name:value, for example: \fB\-\-field\fP tags:tag1,tag2. Use \fB\-\-list\-fields\fP to get a list of all field names. You can specify this option multiple times to set multiple fields. Note: For languages you must use the ISO639 language codes (e.g. en or eng for English, fr or fra for French and so on). For identifiers, the syntax is \fB\-\-field\fP identifiers:isbn:XXXX,doi:YYYYY. For boolean (yes/no) fields use true and false or yes and no. For rating fields use a number of stars from 0 to 5, note that this is different from the set_custom command.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -457,15 +460,18 @@ Izlistaj imena polja metapodataka koja se mogu koristiti sa opcijom \fB\-\-field
 .INDENT 3.5
 .sp
 .EX
-calibredb export [opcije] ids
+calibredb export [options] ids
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Izvezite knjige navedene pomoću ids (lista odvojena zarezima) u sistem fajlova.
-Operacija izvoza čuva sve formate knjige, njene korice i metapodatke (u
-OPF fajlu). Svi dodatni fajlovi sa podacima povezani sa knjigom se takođe čuvaju.
-Možete dobiti ID brojeve iz komande za pretragu.
+Export the books specified by ids (a comma separated list) to the filesystem.
+The \fBexport\fP operation saves all formats of the book, its cover and metadata (in
+an OPF file). Any extra data files associated with the book are also saved.
+You can get id numbers from the search command. Note that if the filename
+template produces the same path for different books, for example because of the
+conversion of non\-English characters to ASCII, the files of later books will
+overwrite earlier ones. Include {id} in the template to avoid this.
 .sp
 Kada god prosleđujete argumente programu calibredb koji sadrže razmake, stavite ih pod navodnike. Na primer: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -501,7 +507,7 @@ Calibre će obično upisati metapodatke u posebnu OPF datoteku uz datoteku koja 
 .INDENT 0.0
 .TP
 .B \-\-formats
-Zarezima razdvojena lista formata koji će biti sačuvani za svaku od knjiga. Podrazumeva se da se čuvaju svi raspoloživi formati.
+Comma separated list of formats to save for each book. By default all available formats are saved. Formats that a book does not have are skipped, no conversion is done. The cover, metadata and extra files of the book are still saved even if it has none of the specified formats.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -516,7 +522,7 @@ Zameni razmake donjim crtama.
 .INDENT 0.0
 .TP
 .B \-\-single\-dir
-Izvezi sve knjige u jedan folder
+Export all books into a single folder. Any data files associated with a book are saved into a sub\-folder with the same name as the book files.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -552,7 +558,7 @@ Izvezite katalog u formatu navedenom ekstenzijom putanja/do/odredišta.
 Opcije kontrolišu kako se unosi prikazuju u generisanom izlazu kataloga.
 Imajte na umu da različiti formati kataloga podržavaju različite skupove opcija. Da
 biste videli različite opcije, navedite ime izlaznog fajla, a zatim
-opciju \-\-help.
+opciju \fB\-\-help\fP\&.
 .sp
 Kada god prosleđujete argumente programu calibredb koji sadrže razmake, stavite ih pod navodnike. Na primer: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -594,37 +600,37 @@ Regex koji opisuje oznake koje treba isključiti kao žanrove. Podrazumevano: \f
 .INDENT 0.0
 .TP
 .B \-\-exclusion\-rules
-Određuje pravila koja se koriste za izuzimanje knjiga iz generisanog kataloga. Model pravila za izuzimanje je ili (\fB\(aq\fP<rule name>\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fP<comma\-separated list of tags>\fB\(aq\fP) ili (\fB\(aq\fP<rule name>\fB\(aq\fP,\fB\(aq\fP<custom column>\fB\(aq\fP,\fB\(aq\fP<pattern>\fB\(aq\fP). Na primer: ((\fB\(aq\fPArchived books\fB\(aq\fP,\fB\(aq\fP#status\fB\(aq\fP,\fB\(aq\fPArchived\fB\(aq\fP),) izuzeće knjigu čija je vrednost \fB\(aq\fPArchived\fB\(aq\fP u prilagođenoj koloni \fB\(aq\fPstatus\fB\(aq\fP\&. Kada je definisano više pravila, primeniće se sva pravila. Podrazumevano: \fB\(dq\fP((\fB\(aq\fPCatalogs\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fPCatalog\fB\(aq\fP),)\fB\(dq\fP Primenjuje se na izlazne formate: AZW3, EPUB, MOBI
+Specifies the rules used to exclude books from the generated catalog. The model for an exclusion rule is either (\fB\(aq\fP<rule name>\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fP<comma\-separated list of tags>\fB\(aq\fP) or (\fB\(aq\fP<rule name>\fB\(aq\fP,\fB\(aq\fP<custom column>\fB\(aq\fP,\fB\(aq\fP<pattern>\fB\(aq\fP). For example: ((\fB\(aq\fPArchived books\fB\(aq\fP,\fB\(aq\fP#status\fB\(aq\fP,\fB\(aq\fP^Archived$\fB\(aq\fP),) will exclude a book with a value of \fB\(aq\fPArchived\fB\(aq\fP in the custom column \fB\(aq\fPstatus\fB\(aq\fP\&. For custom columns, the pattern is a case\-insensitive regular expression that can match part of the value, so the pattern \fB\(aq\fPArchived\fB\(aq\fP would also match \fB\(aq\fPNot archived\fB\(aq\fP\&. When multiple rules are defined, all rules will be applied. Default:  \fB\(dq\fP((\fB\(aq\fPCatalogs\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fPCatalog\fB\(aq\fP),)\fB\(dq\fP Applies to: AZW3, EPUB, MOBI output formats
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-authors
-Uključi odeljak \fB\(aq\fPAutori\fB\(aq\fP u katalog. Podrazumevano: \fB\(aq\fPFalse\fB\(aq\fP Primenjuje se na: AZW3, EPUB, MOBI izlazne formate
+Include \fB\(aq\fPAuthors\fB\(aq\fP section in catalog. If none of the section switches are specified, all sections are included. To include only some sections, specify the switches for the sections you want. Default: \fB\(aq\fPFalse\fB\(aq\fP Applies to: AZW3, EPUB, MOBI output formats
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-descriptions
-Uključi odeljak \fB\(aq\fPOpisi\fB\(aq\fP u katalog. Podrazumevano: \fB\(aq\fPFalse\fB\(aq\fP Primenjuje se na: AZW3, EPUB, MOBI izlazne formate
+Include \fB\(aq\fPDescriptions\fB\(aq\fP section in catalog. If none of the section switches are specified, all sections are included. To include only some sections, specify the switches for the sections you want. Default: \fB\(aq\fPFalse\fB\(aq\fP Applies to: AZW3, EPUB, MOBI output formats
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-genres
-Uključi odeljak \fB\(aq\fPŽanrovi\fB\(aq\fP u katalog. Podrazumevano: \fB\(aq\fPFalse\fB\(aq\fP Primenjuje se na: AZW3, EPUB, MOBI izlazne formate
+Include \fB\(aq\fPGenres\fB\(aq\fP section in catalog. If none of the section switches are specified, all sections are included. To include only some sections, specify the switches for the sections you want. Default: \fB\(aq\fPFalse\fB\(aq\fP Applies to: AZW3, EPUB, MOBI output formats
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-recently\-added
-Uključi odeljak \fB\(aq\fPNedavno dodato\fB\(aq\fP u katalog. Podrazumevano: \fB\(aq\fPFalse\fB\(aq\fP Primenjuje se na: AZW3, EPUB, MOBI izlazne formate
+Include \fB\(aq\fPRecently Added\fB\(aq\fP section in catalog. If none of the section switches are specified, all sections are included. To include only some sections, specify the switches for the sections you want. Default: \fB\(aq\fPFalse\fB\(aq\fP Applies to: AZW3, EPUB, MOBI output formats
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-series
-Uključi odeljak \fB\(aq\fPSerije\fB\(aq\fP u katalog. Podrazumevano: \fB\(aq\fPFalse\fB\(aq\fP Primenjuje se na: AZW3, EPUB, MOBI izlazne formate
+Include \fB\(aq\fPSeries\fB\(aq\fP section in catalog. If none of the section switches are specified, all sections are included. To include only some sections, specify the switches for the sections you want. Default: \fB\(aq\fPFalse\fB\(aq\fP Applies to: AZW3, EPUB, MOBI output formats
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-titles
-Uključi odeljak \fB\(aq\fPNaslovi\fB\(aq\fP u katalog. Podrazumevano: \fB\(aq\fPFalse\fB\(aq\fP Primenjuje se na: AZW3, EPUB, MOBI izlazne formate
+Include \fB\(aq\fPTitles\fB\(aq\fP section in catalog. If none of the section switches are specified, all sections are included. To include only some sections, specify the switches for the sections you want. Default: \fB\(aq\fPFalse\fB\(aq\fP Applies to: AZW3, EPUB, MOBI output formats
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -659,12 +665,12 @@ Koristi imenovani unapred podešeni profil kreiran pomoću GUI graditelja katalo
 .INDENT 0.0
 .TP
 .B \-\-thumb\-width
-Nagoveštaj veličine (u inčima) za naslovne strane knjiga u katalogu. Opseg: 1.0 \- 2.0 Podrazumevano: \fB\(aq\fP1.0\fB\(aq\fP Primenjuje se na: AZW3, EPUB, MOBI izlazne formate
+Size hint (in inches) for book covers in catalog. Range: 1.0 \- 3.0 Default: \fB\(aq\fP1.0\fB\(aq\fP Applies to: AZW3, EPUB, MOBI output formats
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-use\-existing\-cover
-Zameni postojeću naslovnu stranu prilikom generisanja kataloga. Podrazumevano: \fB\(aq\fPFalse\fB\(aq\fP Primenjuje se na: AZW3, EPUB, MOBI izlazne formate
+Reuse the cover of a matching catalog in the library. Generate a new cover if no existing cover is found. Default: \fB\(aq\fPFalse\fB\(aq\fP Applies to: AZW3, EPUB, MOBI output formats
 .UNINDENT
 .SH SAVED_SEARCHES
 .INDENT 0.0
@@ -676,21 +682,47 @@ calibredb saved_searches [options] [list|add|remove]
 .UNINDENT
 .UNINDENT
 .sp
-Upravljajte sačuvanim pretragama u ovoj bazi podataka.
-Ako pokušate da dodate upit sa imenom koje već postoji, postojeći upit
-biće zamenjen.
+Manage the saved searches stored in this database.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Sintaksa za prikazivanje liste, podrazumevanu radnju:
+.EX
+calibredb saved_searches list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBsaved_searches\fP list
+List the saved searches, the default action.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Sintaksa za dodavanje:
+.EX
+calibredb saved_searches add search_name search_expression
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBsaved_searches\fP add search_name search_expression
+Add a saved search with the specified expression. If a saved search
+with that name already exists, it is replaced. Quote the search expression
+if it contains spaces, for example:
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Sintaksa za uklanjanje:
+.EX
+calibredb saved_searches add pick \(aqtitle:Amber or title:Blue\(aq
+.EE
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBsaved_searches\fP remove search_name
+.EX
+calibredb saved_searches remove search_name
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Remove the saved search.
 .sp
 Kada god prosleđujete argumente programu calibredb koji sadrže razmake, stavite ih pod navodnike. Na primer: \(dq/some path/with spaces\(dq
 .SH ADD_CUSTOM_COLUMN
@@ -698,25 +730,27 @@ Kada god prosleđujete argumente programu calibredb koji sadrže razmake, stavit
 .INDENT 3.5
 .sp
 .EX
-calibredb add_custom_column [mogućnost] etiketa naziv tip
+calibredb add_custom_column [options] label name datatype
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Napravi kolonu. Etiketa je računaru razumljivo ime kolone. Trebalo
-bi da ne sadrži praznine ili zareze. Naziv je ime kolone razumljivo korisniku.
-Tip je jedan od: bool, comments, composite, datetime, enumeration, float, int, rating, series, text
+Create a custom column. label is the machine friendly name of the column. It must
+start with a letter and contain only lower case letters, digits and underscores.
+It must not end with _index.
+name is the human friendly name of the column, it can contain spaces.
+datatype is one of: bool, comments, composite, datetime, enumeration, float, int, rating, series, text
 .sp
 Kada god prosleđujete argumente programu calibredb koji sadrže razmake, stavite ih pod navodnike. Na primer: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-display
-Rečnik opcija za prilagođavanje načina na koji će se podaci u ovoj koloni tumačiti. Ovo je JSON niska. Za kolone nabrajanja, koristite \fB\-\-display\fP\fB\(dq\fP{\e \fB\(dq\fPenum_values\e \fB\(dq\fP:[\e \fB\(dq\fPval1\e \fB\(dq\fP, \e \fB\(dq\fPval2\e \fB\(dq\fP]}\fB\(dq\fP Postoji mnogo opcija koje mogu ići u promenljivu display. Opcije po tipu kolone su: composite: composite_template, composite_sort, make_category,contains_html, use_decorations datetime: date_format enumeration: enum_values, enum_colors, use_decorations int, float: number_format text: is_names, use_decorations  Najbolji način da pronađete dozvoljene kombinacije je da napravite prilagođenu kolonu odgovarajućeg tipa u grafičkom interfejsu, a zatim pogledate rezervni OPF za knjigu (osigurajte da je novi OPF kreiran od kada je kolona dodata). Videćete JSON za \fB\(dq\fPdisplay\fB\(dq\fP za novu kolonu u OPF\-u.
+Rečnik opcija za prilagođavanje načina na koji će se podaci u ovoj koloni tumačiti. Ovo je JSON niska. Za kolone nabrajanja, koristite \fB\-\-display=\(dq{\e\(dqenum_values\e\(dq:[\e\(dqval1\e\(dq, \e\(dqval2\e\(dq]}\(dq\fP Postoji mnogo opcija koje mogu ići u promenljivu display. Opcije po tipu kolone su: composite: composite_template, composite_sort, make_category,contains_html, use_decorations datetime: date_format enumeration: enum_values, enum_colors, use_decorations int, float: number_format text: is_names, use_decorations  Najbolji način da pronađete dozvoljene kombinacije je da napravite prilagođenu kolonu odgovarajućeg tipa u grafičkom interfejsu, a zatim pogledate rezervni OPF za knjigu (osigurajte da je novi OPF kreiran od kada je kolona dodata). Videćete JSON za \fB\(dq\fPdisplay\fB\(dq\fP za novu kolonu u OPF\-u.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-is\-multiple
-Ova kolona čuva etikete kao podatke (tj. kao više vrednosti razdvojenih zarezima). Ovo važi ako je tip tekst.
+This column stores tag like data (i.e. multiple comma separated values). Only applies if datatype is text or composite. For text columns with is_names set in \fB\-\-display\fP, the values are separated by & instead, like authors.
 .UNINDENT
 .SH CUSTOM_COLUMNS
 .INDENT 0.0
@@ -760,14 +794,23 @@ Nemoj da pitaš za odobrenje.
 .INDENT 3.5
 .sp
 .EX
-calibredb set_custom [opcije] kolona id vrednost
+calibredb set_custom [options] column id value
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Postavite vrednost prilagođene kolone za knjigu identifikovanu pomoću id.
-Možete dobiti listu ID\-jeva koristeći komandu search.
-Možete dobiti listu imena prilagođenih kolona koristeći komandu custom_columns.
+Set the value of a custom column for the book identified by id.
+You can get a list of ids using the search command.
+You can get a list of custom column names using the custom_columns
+command. Note that for rating columns, the value is a number from 0 to 10,
+in units of half stars, so to set a rating of three stars use 6. This is
+different from the set_metadata command, which uses a number of stars from
+0 to 5. For columns that store multiple values, separate the values with
+commas, or with & for columns that store names, like authors. For series
+columns, you can specify the series index in square brackets after the series
+name, for example: \(dqSeries name [5]\(dq. If you do not, the index is calculated
+using the preferences for series numbering, which means that setting the same
+series again can change it.
 .sp
 Kada god prosleđujete argumente programu calibredb koji sadrže razmake, stavite ih pod navodnike. Na primer: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -785,17 +828,20 @@ calibredb restore_database [options]
 .UNINDENT
 .UNINDENT
 .sp
-Vratite ovu bazu podataka iz metapodataka sačuvanih u OPF datotekama u svakoj
-fascikli calibre biblioteke. Ovo je korisno ako je datoteka metadata.db
-oštećena.
+Restore this database from the metadata stored in OPF files in each
+folder of the calibre library. This is useful if your metadata.db file
+has been corrupted.
 .sp
-UPOZORENJE: Ova komanda ponovo pravi celu bazu podataka. Izgubićete sve
-sačuvane pretrage, korisničke kategorije, šablone za prilagođavanje metapodataka,
-sačuvana podešavanja pretvaranja za pojedinačne knjige i prilagođene recepte.
-Vraćeni metapodaci biće tačni samo u meri u kojoj su tačni podaci u OPF datotekama.
+WARNING: This command completely regenerates your database. You will lose
+all stored per\-book conversion settings and custom recipes. Library preferences
+such as saved searches, user categories and plugboards are restored from the
+metadata_db_prefs_backup.json file in the library folder, which the calibre
+program updates when it shuts down. Changes made after that backup was written, or all
+such preferences if no usable backup exists, will be lost. Restored metadata
+will only be as accurate as what is found in the OPF files.
 .sp
-Izlazni status je 0 ako je vraćanje uspelo, 1 ako je potpuno neuspešno i
-2 ako je baza podataka vraćena, ali neke knjige ili drugi podaci nisu mogli da se vrate.
+The exit status is 0 if the restore succeeded, 1 if it failed completely and
+2 if the database was restored but some books or other data could not be.
 .sp
 Kada god prosleđujete argumente programu calibredb koji sadrže razmake, stavite ih pod navodnike. Na primer: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -808,12 +854,15 @@ Zaista izvrši oporavak. Ova komanda neće biti pokrenuta ako ne izaberete ovu m
 .INDENT 3.5
 .sp
 .EX
-calibredb check_library [mogućnosti]
+calibredb check_library [options]
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Izvrši neke provere u direktorijumima s bibliotekom. Izveštaji su invalid_titles, extra_titles, invalid_authors, extra_authors, missing_formats, extra_formats, extra_files, missing_covers, extra_covers, malformed_formats, malformed_paths, failed_folders
+Perform some checks on the filesystem representing a library. Reports are invalid_titles, extra_titles, invalid_authors, extra_authors, missing_formats, extra_formats, extra_files, missing_covers, extra_covers, malformed_formats, malformed_paths, failed_folders
+.sp
+Before checking, the library and notes databases are vacuumed, which can take
+some time for large libraries.
 .sp
 Kada god prosleđujete argumente programu calibredb koji sadrže razmake, stavite ih pod navodnike. Na primer: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -824,12 +873,12 @@ Izlaz u CSV formatu.
 .INDENT 0.0
 .TP
 .B \-\-ignore_extensions, \-e
-Zarezima razdvojena lista proširenja koje će biti zanemarena. Podrazumevano: sve
+Comma\-separated list of extensions to ignore. By default, no additional file extensions are ignored
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-ignore_names, \-n
-Zarezima razdvojena lista imena koja će biti zanemarena. Podrazumevano: sve
+Comma\-separated list of names to ignore. By default, no additional file names are ignored
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -846,19 +895,21 @@ Izvrši vacuum nad bazom podataka za pretragu celog teksta. Ovo može biti veoma
 .INDENT 3.5
 .sp
 .EX
-calibredb list_categories [opcije]
+calibredb list_categories [options]
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Generiše izveštaj o informacijama o kategorijama u bazi podataka. Informacije
-su ekvivalentne onome što je prikazano u Pregledaču oznaka.
+Produce a report of the category information in the database. The
+information is the equivalent of what is shown in the Tag browser, except
+that user categories and saved searches are not included. To list saved
+searches, use the saved_searches command.
 .sp
 Kada god prosleđujete argumente programu calibredb koji sadrže razmake, stavite ih pod navodnike. Na primer: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-categories, \-r
-Lista imena za pretragu kategorija razdvojena zarezima. Podrazumevano: all
+Comma\-separated list of category lookup names. User categories and saved searches are not supported. Default: all supported categories
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -885,17 +936,20 @@ Najveća širina reda u izlazu. Podrazumeva se širina ekrana.
 .INDENT 3.5
 .sp
 .EX
-calibredb backup_metadata [opcije]
+calibredb backup_metadata [options]
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Napravite rezervnu kopiju metapodataka sačuvanih u bazi podataka u pojedinačne OPF fajlove u svakom
-folderu knjige. Ovo se obično dešava automatski, ali možete pokrenuti ovu
-komandu da forsirate ponovno generisanje OPF fajlova, pomoću opcije \-\-all.
+Backup the metadata stored in the database into individual OPF files in each
+books folder. This normally happens automatically, but you can run this
+command to force re\-generation of the OPF files, with the \fB\-\-all\fP option.
 .sp
-Imajte na umu da obično nema potrebe za ovim, jer se OPF fajlovi automatski
-čuvaju, svaki put kada se metapodaci promene.
+Note that there is normally no need to do this, as the OPF files are backed up
+automatically, every time metadata is changed.
+.sp
+If the OPF files of any books could not be written, the remaining books are
+still processed and the command exits with a non\-zero exit status.
 .sp
 Kada god prosleđujete argumente programu calibredb koji sadrže razmake, stavite ih pod navodnike. Na primer: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -925,41 +979,55 @@ Kada god prosleđujete argumente programu calibredb koji sadrže razmake, stavit
 .INDENT 3.5
 .sp
 .EX
-calibredb embed_metadata [opcije] book_id
+calibredb embed_metadata [options] book_id
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Ažurirajte metapodatke u samim fajlovima knjiga sačuvanim u calibre biblioteci iz
-metapodataka u calibre bazi podataka. Obično se metapodaci ažuriraju samo prilikom
-izvoza fajlova iz calibre\-a, ova komanda je korisna ako želite da se fajlovi
-ažuriraju na mestu. Imajte na umu da različiti formati fajlova podržavaju različite količine
-metapodataka. Možete koristiti specijalnu vrednost \(aqall\(aq za book_id da ažurirate metapodatke
-u svim knjigama. Takođe možete navesti više ID\-jeva knjiga odvojenih razmacima i opsege ID\-jeva
-odvojene crticama. Na primer: calibredb \fBembed_metadata\fP 1 2 10\-15 23
+Update the metadata in the actual book files stored in the calibre library from
+the metadata in the calibre database.  Normally, metadata is updated only when
+exporting files from calibre, this command is useful if you want the files to
+be updated in place. Note that different file formats support different amounts
+of metadata. You can use the special value \(aqall\(aq for book_id to update metadata
+in all books. You can also specify many book ids separated by spaces and id ranges
+separated by hyphens. When specifying a range, the last number in the range is
+not included. For example: calibredb \fBembed_metadata\fP 1 2 10\-15 23 processes the ids
+1, 2, 10 through 14 and 23. Use 10\-16 to include id 15.
+.sp
+The \(dqProcessed\(dq message is printed for every book, even if none of its files
+could be updated, for example, because calibre cannot write metadata to any
+of its formats.
 .sp
 Kada god prosleđujete argumente programu calibredb koji sadrže razmake, stavite ih pod navodnike. Na primer: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-only\-formats, \-f
-Ažuriraj metapodatke samo u fajlovima navedenog formata. Navedite ovo više puta za više formata. Podrazumevano, svi formati se ažuriraju.
+Only update metadata in files of the specified format. Specify it multiple times for multiple formats. By default, all formats are updated. Note that only formats for which calibre has a metadata writer are updated, other formats are silently left unchanged.
 .UNINDENT
 .SH SEARCH
 .INDENT 0.0
 .INDENT 3.5
 .sp
 .EX
-calibredb search [opcije] izraz za pretragu
+calibredb search [options] search expression
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Pretražuje biblioteku za navedeni termin pretrage, vraćajući zarezima odvojenu
-listu ID\-jeva knjiga koji odgovaraju izrazu za pretragu. Izlazni format je koristan
-za prosleđivanje drugim komandama koje prihvataju listu ID\-jeva kao ulaz.
+Search the library for the specified \fBsearch\fP term, returning a comma separated
+list of book ids matching the \fBsearch\fP expression. The output format is useful
+to feed into other commands that accept a list of ids as input.
 .sp
-Izraz za pretragu može biti bilo šta iz calibre\-ovog moćnog jezika za upite
-pretrage, na primer: calibredb \fBsearch\fP author:asimov \(aqtitle:\(dqi robot\(dq\(aq
+The \fBsearch\fP expression can be anything from calibre\(aqs powerful \fBsearch\fP query
+language, for example:
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb search author:asimov \(aqtitle:\(dqi robot\(dq\(aq
+.EE
+.UNINDENT
+.UNINDENT
 .sp
 Kada god prosleđujete argumente programu calibredb koji sadrže razmake, stavite ih pod navodnike. Na primer: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -977,31 +1045,56 @@ calibredb fts_index [options] enable/disable/status/reindex
 .UNINDENT
 .UNINDENT
 .sp
-Kontroliše proces indeksiranja za pretragu celog teksta (FTS).
+Control the Full text search indexing process.
 .INDENT 0.0
-.TP
-.B enable
-Uključuje FTS indeksiranje za ovu biblioteku
-.TP
-.B disable
-Isključuje FTS indeksiranje za ovu biblioteku
-.TP
-.B status
-Prikazuje trenutni status indeksiranja
-.TP
-.B reindex
-Može se koristiti za ponovno indeksiranje određenih knjiga ili
-cele biblioteke. Za ponovno indeksiranje određenih knjiga
-navedite ID\-ove knjiga kao dodatne argumente nakon
-komande reindex. Ako ID\-ovi knjiga nisu navedeni,
-cela biblioteka se ponovo indeksira.
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index enable
+.EE
 .UNINDENT
+.UNINDENT
+.sp
+Turn on FTS indexing for this library.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index disable
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Turn off FTS indexing for this library.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index status
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Show the current indexing status.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index reindex [book_id ...]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Re\-index either particular books or the entire library. To re\-index
+particular books specify the book ids as additional arguments after the
+reindex command. If no book ids are specified the entire library is
+re\-indexed.
 .sp
 Kada god prosleđujete argumente programu calibredb koji sadrže razmake, stavite ih pod navodnike. Na primer: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-indexing\-speed
-Brzina indeksiranja. Koristite fast za brzo indeksiranje koristeći sve resurse vašeg računara i slow za indeksiranje koje manje opterećuje resurse. Imajte na umu da se brzina resetuje na slow nakon svakog pokretanja.
+The speed of indexing. Use fast for fast indexing using all your computers resources and slow for less resource intensive indexing. Note that the speed is reset to slow after every invocation. This option only has an effect when used together with \fB\-\-wait\-for\-completion\fP\&.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1013,12 +1106,21 @@ Sačekaj dok se sve knjige ne indeksiraju, povremeno prikazujući napredak indek
 .INDENT 3.5
 .sp
 .EX
-calibredb fts_search [options] izraz za pretragu
+calibredb fts_search [options] search expression
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Izvršite pretragu celog teksta u celoj biblioteci ili njenom podskupu.
+Do a full text search on the entire library or a subset of it. If full text
+searching is not enabled for the library, enable it first with:
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index enable \-\-wait\-for\-completion
+.EE
+.UNINDENT
+.UNINDENT
 .sp
 Kada god prosleđujete argumente programu calibredb koji sadrže razmake, stavite ih pod navodnike. Na primer: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -1029,7 +1131,7 @@ Poklapaj samo tačne reči, a ne srodne reči. Tako se correction neće poklapat
 .INDENT 0.0
 .TP
 .B \-\-include\-snippets
-Uključi isečke teksta koji okružuju svako poklapanje. Imajte na umu da ovo znatno usporava pretragu.
+Include a short snippet of the text surrounding the matches for each matching book format. A snippet may not show every occurrence of the matched words in the format. Note that this makes searching much slower.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1066,39 +1168,78 @@ calibredb notes [options] [list|search|show|set|remove]
 .UNINDENT
 .UNINDENT
 .sp
-Upravljajte beleškama pridruženim stavkama kao što su autori, serije, oznake i
-izdavači. FIELD je ime polja za pretragu, na primer: authors,
-series, tags, publisher ili #mycolumn. ITEM je ime stavke, na primer ime
-autora. Pri podudaranju stavki ne razlikuju se velika i mala slova.
+Manage the \fBnotes\fP attached to items such as authors, series, tags and
+publishers. FIELD is the lookup name of the field, for example: authors,
+series, tags, publisher or #mycolumn. ITEM is the name of the item, for
+example the name of an author. Items are matched case insensitively.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Prikažite stavke koje imaju beleške, opciono samo one u navedenom polju.
-Ovo je podrazumevana radnja:
+.EX
+calibredb notes list [FIELD]
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBnotes\fP list [FIELD]
+List the items that have \fBnotes\fP, optionally only those in the specified field.
+This is the default action.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Pretražite tekst beleški koristeći istu SQLite sintaksu za pretragu punog teksta
-kao u alatki za pregledanje beleški u calibre\-u. Za svako podudaranje ispišite
-polje, ime stavke i isečak. Koristite \-\-field da pretražite samo beleške u određenom polju:
+.EX
+calibredb notes search \(dqsearch expression\(dq
+.EE
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP search \(dqsearch expression\(dq
-calibredb \fBnotes\fP search \-\-field authors \(dqsearch expression\(dq
+.EX
+calibredb notes search \-\-field authors \(dqsearch expression\(dq
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Ispišite belešku stavke kao tekst u Markdown formatu ili, uz \-\-as\-html, kao
-HTML dokument sa ugrađenim slikama, pogodan za upotrebu sa set:
+Search the text of \fBnotes\fP using the same SQLite full text search syntax as
+the Browse \fBnotes\fP tool in calibre. Print the field, item name and an excerpt
+for each match. Use \fB\-\-field\fP to search only the \fBnotes\fP in a particular field.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP show FIELD ITEM
+.EX
+calibredb notes show FIELD ITEM
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Zamenite belešku stavke sadržajem HTML datoteke. Koristite \- za čitanje HTML\-a
-sa standardnog ulaza. Slike ugrađene kao data: URL adrese kodirane pomoću base64
-dodaju se belešci i u lokalnim i u udaljenim bibliotekama. Kada koristite lokalnu
-biblioteku i čitate iz datoteke, dodaju se i slike navedene putanjama relativnim
-u odnosu na tu datoteku:
+Print the note for an item as Markdown formatted text, or with \fB\-\-as\-html\fP as
+an HTML document with any images embedded, suitable for use with set.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP set FIELD ITEM FILE
+.EX
+calibredb notes set FIELD ITEM FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Uklonite belešku stavke:
+Replace the note for an item with the contents of an HTML file. Use \- to
+read the HTML from standard input. Images embedded as base64\-encoded data:
+URLs are added to the note for both local and remote libraries. When using a
+local library and reading from a file, images in the folder containing the
+file or in its sub\-folders, referenced by paths relative to the file, are added
+as well. Images outside that folder are not added. To include them, embed them
+as data: URLs or move them into the folder.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP remove FIELD ITEM
+.EX
+calibredb notes remove FIELD ITEM
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Remove the note for an item.
 .sp
 Kada god prosleđujete argumente programu calibredb koji sadrže razmake, stavite ih pod navodnike. Na primer: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -1121,27 +1262,44 @@ calibredb items [options] (rename|remove) FIELD ITEM ...
 .UNINDENT
 .UNINDENT
 .sp
-Preimenujte ili uklonite stavke kao što su autori, oznake, serije i izdavači u svim
-knjigama, isto kao pomoću radnji za upravljanje autorima, oznakama itd. u calibre
-interfejsu. FIELD je ime polja za pretragu, na primer: authors, tags,
-series, publisher ili #mycolumn. Pri podudaranju stavki ne razlikuju se velika i mala slova.
+Rename or remove \fBitems\fP such as authors, tags, series and publishers in all
+books, the same as the Manage authors, tags, etc. actions in the calibre
+interface. FIELD is the lookup name of the field, for example: authors, tags,
+series, publisher or #mycolumn. Items are matched case insensitively.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Preimenujte stavku. Ako stavka sa imenom NEW_NAME već postoji, dve stavke se
-spajaju. Za polja koja sadrže više vrednosti, NEW_NAME može sadržati više
-vrednosti razdvojenih separatorom za to polje, na primer zarezom za oznake.
-Stavka se tada zamenjuje svim tim vrednostima:
+.EX
+calibredb items rename FIELD ITEM NEW_NAME
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBitems\fP rename FIELD ITEM NEW_NAME
+Rename an item. If an item named NEW_NAME already exists, the two \fBitems\fP are
+merged. For fields that contain multiple values, NEW_NAME can contain more
+than one value, separated by the separator for the field, for example a comma
+for tags. The item is then replaced by all the values. When renaming a series
+to the name of an existing series, the books being moved into the existing
+series may get new series numbers, depending on the series_index_auto_increment
+tweak. By default, they are numbered after the highest existing number in the
+series. When renaming an author, the author sort of the affected books is
+recalculated, replacing any custom author sort values.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Uklonite jednu ili više stavki iz svih knjiga. Autori se ne mogu ukloniti:
+.EX
+calibredb items remove FIELD ITEM [ITEM ...]
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBitems\fP remove FIELD ITEM [ITEM ...]
+Remove one or more \fBitems\fP from all books. Authors cannot be removed.
 .sp
 Kada god prosleđujete argumente programu calibredb koji sadrže razmake, stavite ih pod navodnike. Na primer: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-search, \-s
-Promeni samo knjige koje odgovaraju navedenom izrazu za pretragu, na primer: tags:\fB\(dq\fP=Fiction\fB\(dq\fP
+Only change books that match the specified search expression, for example: tags:\fB\(dq\fP=Fiction\fB\(dq\fP\&. Note that an item has a single spelling across the library, so if the new name differs only in case from an existing item, the case is changed for all books that have that item and they are included in the count of changed books.
 .UNINDENT
 .SH VIRTUAL_LIBRARIES
 .INDENT 0.0
@@ -1153,32 +1311,58 @@ calibredb virtual_libraries [options] [list|add|rename|remove]
 .UNINDENT
 .UNINDENT
 .sp
-Upravljajte virtuelnim bibliotekama ove biblioteke. Virtuelna biblioteka je pretraga
-koja se ponaša kao da biblioteka sadrži samo knjige koje joj odgovaraju. Za prikazivanje
-ili pretraživanje knjiga u virtuelnoj biblioteci koristite: calibredb search \(aqvl:\(dqname\(dq\(aq
+Manage the Virtual libraries of this library. A Virtual library is a search
+that behaves as though the library contains only the books it matches. To list
+or search the books in a Virtual library, use: calibredb search \(aqvl:\(dqname\(dq\(aq
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Prikažite virtuelne biblioteke sa njihovim pretragama i brojem knjiga.
-Ovo je podrazumevana radnja:
+.EX
+calibredb virtual_libraries list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBvirtual_libraries\fP list
+List the Virtual libraries, with their searches and number of books. This is the
+default action.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Napravite virtuelnu biblioteku na osnovu pretrage:
+.EX
+calibredb virtual_libraries add name search_expression
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBvirtual_libraries\fP add name search_expression
+Create a Virtual library from a search.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Preimenujte virtuelnu biblioteku:
+.EX
+calibredb virtual_libraries rename name new_name
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBvirtual_libraries\fP rename name new_name
+Rename a Virtual library. The searches of other Virtual libraries that refer to
+it with vl: still use the old name, update them using the add action with the
+\fB\-\-replace\fP option.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Uklonite virtuelne biblioteke; knjige u njima se ne menjaju:
+.EX
+calibredb virtual_libraries remove name ...
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBvirtual_libraries\fP remove name ...
+Remove Virtual libraries, the books in them are not changed.
 .sp
 Kada god prosleđujete argumente programu calibredb koji sadrže razmake, stavite ih pod navodnike. Na primer: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-for\-machine
-Napravi izlaz u JSON formatu, pogodnijem za mašinsku obradu
+Generate output in JSON format, which is more suitable for machine parsing. Only affects the list action, the other actions do not produce JSON output.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1195,54 +1379,86 @@ calibredb annotations [options] [list|search|export|import|remove]
 .UNINDENT
 .UNINDENT
 .sp
-Upravljajte napomenama u knjigama, odnosno isticanjima i obeleživačima,
-napravljenim u calibre pregledaču e\-knjiga ili sinhronizovanim iz drugih aplikacija.
+Manage the \fBannotations\fP, that is the highlights and bookmarks, of books, as
+created in the calibre E\-book viewer or synced from other applications.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Prikažite napomene sa njihovim identifikatorima. Ovo je podrazumevana radnja:
+.EX
+calibredb annotations list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP list
+List the \fBannotations\fP, with their ids. This is the default action.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Pretražite istaknuti tekst, beleške napomena i naslove obeleživača koristeći istu
-SQLite sintaksu za pretragu punog teksta kao alatka za pregledanje napomena.
-Rezultati su poređani po relevantnosti i uključuju identifikatore napomena,
-naslove knjiga i isečke sa podudaranjima. Koristite \-\-search za ograničavanje
-knjiga, \-\-type za ograničavanje tipa napomene, \-\-user\-type i \-\-annotation\-user
-za ograničavanje korisnika, \-\-no\-stemming za podudaranje tačnih oblika reči
-ili \-\-format json za JSON niz rezultata koji uključuje podatke napomena i isečke:
+.EX
+calibredb annotations search \(dqsearch expression\(dq
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP search \(dqsearch expression\(dq
+Search highlighted text, annotation notes and bookmark titles using the same
+SQLite full text search syntax as the Browse \fBannotations\fP tool. Results are
+ordered by relevance and include annotation ids, book titles and matching
+excerpts. Use \fB\-\-search\fP to restrict the books, \fB\-\-type\fP to restrict the annotation
+type, \fB\-\-user\-type\fP and \fB\-\-annotation\-user\fP to restrict the user, \fB\-\-no\-stemming\fP to
+match exact word forms, or \fB\-\-format\fP json for a JSON array of results including
+the annotation data and excerpts.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Izvezite napomene kao običan tekst, Markdown ili JSON, grupisane po knjigama.
-JSON ima isti oblik zbirke calibre napomena kao onaj koji pravi dugme Izvezi
-u alatki za pregledanje napomena:
+.EX
+calibredb annotations export
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP export
+Export the \fBannotations\fP as plain text or Markdown, grouped by book, or as JSON.
+The JSON is the same calibre annotation collection as created by the Export
+button in the Browse \fBannotations\fP tool. In it, the \fBannotations\fP of a book are not
+necessarily consecutive, use their book_id to group them.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Uvezite zbirku calibre napomena izvezenu kao JSON pomoću ove komande ili
-alatke za pregledanje napomena. Zbirka mora da sadrži napomene samo iz jedne
-knjige. BOOK_ID je identifikator odredišne knjige, a ne identifikator sačuvan
-u datoteci. Uvoze se samo napomene za format FORMAT, a napomene za druge
-formate se preskaču. FORMAT mora da postoji u odredišnoj knjizi. Koristite
-isto izdanje knjige kako bi se položaji podudarali:
+.EX
+calibredb annotations import BOOK_ID FORMAT FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP import BOOK_ID FORMAT FILE
+Import a calibre annotation collection exported as JSON by this command or
+the Browse \fBannotations\fP tool. The collection must contain \fBannotations\fP from
+only one book, including the \fBannotations\fP of formats that are skipped. BOOK_ID is the destination book id, not the id stored in the
+file. Only the \fBannotations\fP of the format FORMAT are imported, \fBannotations\fP of
+other formats are skipped. FORMAT must exist in the destination book. Use the
+same edition of the book so positions match.
 .sp
-Za FILE koristite \- da biste čitali sa standardnog ulaza. Cela zbirka se
-proverava pre uvoza. Napomene se spajaju sa postojećim prema pravilima
-pregledača: isticanja se uparuju prema UUID\-u, a obeleživači prema naslovu,
-pri čemu prednost ima novija vremenska oznaka. Ponovljeni uvozi ne prave duplikate.
-Ostale napomene i položaji čitanja ostaju sačuvani.
+Use \- for FILE to read from standard input. The entire collection is
+validated before importing. Annotations are merged with existing ones using
+the viewer\(aqs rules: highlights are matched by UUID and bookmarks by title,
+and the newer timestamp wins. Repeated imports do not create duplicates.
+Unrelated \fBannotations\fP and reading positions are preserved.
 .sp
-Napomene se podrazumevano uvoze među napomene calibre pregledača e\-knjiga.
-Koristite \-\-user\-type web \-\-annotation\-user USER da biste ih umesto toga uvezli
-među napomene korisnika servera sadržaja. Izvezene zbirke beleže korisnika kojem
-napomene pripadaju, a zbirka koja sadrži napomene više korisnika se odbija.
-Pri izvozu koristite opcije \-\-user\-type i \-\-annotation\-user da biste izvezli
-napomene samo jednog korisnika.
+By default \fBannotations\fP are imported into those of the calibre E\-book viewer.
+Use \fB\-\-user\-type\fP web \fB\-\-annotation\-user\fP USER to import them into those of a
+Content server user instead. Exported collections record the user the
+\fBannotations\fP belong to, and if the \fBannotations\fP of the format FORMAT in a
+collection belong to more than one user, it is rejected. The users of
+\fBannotations\fP of other formats are ignored. Use the \fB\-\-user\-type\fP and \fB\-\-annotation\-user\fP
+options when exporting, to export the \fBannotations\fP of a single user.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Trajno uklonite napomene sa navedenim identifikatorima prikazanim pomoću list:
+.EX
+calibredb annotations remove ID ...
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP remove ID ...
+Permanently remove the \fBannotations\fP with the specified ids, as shown by list.
 .sp
 Kada god prosleđujete argumente programu calibredb koji sadrže razmake, stavite ih pod navodnike. Na primer: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -1285,30 +1501,57 @@ calibredb trash [options] (list|restore|delete|empty) [ids]
 .UNINDENT
 .UNINDENT
 .sp
-Upravljajte knjigama i formatima koji su uklonjeni i premešteni u korpu.
-Stavke u korpi automatski se trajno brišu posle određenog broja dana.
-ids je lista identifikatora knjiga razdvojenih zarezima, kao za komandu remove,
-na primer: 23,34,57\-85 (pri navođenju opsega poslednji broj u opsegu
-nije uključen).
+Manage the books and formats that have been removed and placed in the \fBtrash\fP bin.
+Entries in the \fBtrash\fP bin are permanently deleted automatically after some days.
+ids is a comma separated list of book ids, as for the remove command, for
+example: 23,34,57\-85 (when specifying a range, the last number in the range is
+not included).
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Prikažite uklonjene knjige i formate, počevši od najskorije uklonjenih,
-sa vremenima uklanjanja u lokalnom vremenu. Uklonjeni formati knjiga koje više
-ne postoje označeni su kao nepovratni i mogu samo da se obrišu. Uz
-\-\-for\-machine, vremena su u UTC\-u:
+.EX
+calibredb trash list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBtrash\fP list
+List the removed books and formats, most recently removed first, with the
+times they were removed in local time. Removed formats of books that no longer
+exist are marked as not restorable, they can only be deleted. With
+\fB\-\-for\-machine\fP, the times are in UTC.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Vratite uklonjene knjige ili, uz \-\-formats, uklonjene formate knjiga:
+.EX
+calibredb trash restore ids
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBtrash\fP restore ids
+Restore removed books, or with \fB\-\-formats\fP, all the removed formats of books.
+If a book already has a format with the same name as a restored format, the
+existing file is replaced without confirmation and is not placed in the trash
+bin.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Trajno obrišite stavke iz korpe:
+.EX
+calibredb trash delete ids
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBtrash\fP delete ids
+Permanently delete entries from the \fBtrash\fP bin.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Trajno obrišite sve iz korpe:
+.EX
+calibredb trash empty
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBtrash\fP empty
+Permanently delete everything in the \fBtrash\fP bin.
 .sp
 Kada god prosleđujete argumente programu calibredb koji sadrže razmake, stavite ih pod navodnike. Na primer: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -1331,43 +1574,76 @@ calibredb data_files [options] (list|add|get|rename|remove) BOOK_ID ...
 .UNINDENT
 .UNINDENT
 .sp
-Upravljajte dodatnim datotekama podataka povezanim sa knjigom u lokalnim ili udaljenim bibliotekama.
-Imena su relativna u odnosu na direktorijum sa podacima knjige. Za poddirektorijume
-koristite /; prihvata se i . Datoteke čija imena sadrže prikazuju se na listi,
-ali njima nije moguće upravljati na druge načine.
-Ovom komandom nije moguće pristupiti formatima e\-knjiga, naslovnim stranama i datoteci metadata.opf.
-Udaljene biblioteke zahtevaju nalog sa pravom upisa, kao i ostale komande za upravljanje,
-i ne podržavaju naloge sa ograničenjima pretrage po bibliotekama.
+Manage the extra data files associated with a book, in local or remote libraries.
+Names are relative to the book\(aqs data directory. Use a forward slash (/) or a
+backslash as the separator for subdirectories. Files whose names contain a
+literal backslash are listed, but cannot otherwise be managed.
+E\-book formats, covers and metadata.opf cannot be accessed with this command.
+Remote libraries require an account with write access, as for other management
+commands, and do not support accounts with per\-library search restrictions.
+With remote libraries, each file is transferred in a single request, so very
+large files need enough memory on both the client and the server, and uploads
+are limited by the maximum request size of the server.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Prikažite imena datoteka, veličine u bajtovima i vremena izmene (sekunde od početka
-Unix epohe). Za JSON izlaz koristite \-\-for\-machine:
+.EX
+calibredb data_files list BOOK_ID
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBdata_files\fP list BOOK_ID
+List file names, sizes in bytes and modification times (seconds since the Unix
+epoch). Use \fB\-\-for\-machine\fP for JSON output.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Dodajte datoteku koristeći njeno osnovno ime ili opciju \-\-name da zadate ime ili poddirektorijum.
-Postojeće datoteke se ne zamenjuju osim ako se navede \-\-replace. Ovo je dostupno
-i pomoću add_format \-\-as\-extra\-data\-file:
+.EX
+calibredb data_files add BOOK_ID FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBdata_files\fP add BOOK_ID FILE
+Add a file, using its basename, or \fB\-\-name\fP to specify a name or subdirectory.
+Existing files are not replaced unless \fB\-\-replace\fP is specified.
 .sp
-Sačuvajte jednu datoteku podataka na lokalnom računaru na odredištu \-\-output. Postojeće izlazne
-datoteke se ne zamenjuju osim ako se navede \-\-replace:
+To add a file by its basename and preserve an existing file using add_format,
+use: calibredb add_format \fB\-\-as\-extra\-data\-file\fP \fB\-\-dont\-replace\fP BOOK_ID FILE
+Omitting \fB\-\-dont\-replace\fP allows add_format to overwrite an existing file.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBdata_files\fP get BOOK_ID NAME \-\-output FILE
+.EX
+calibredb data_files get BOOK_ID NAME \-\-output FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Preimenujte datoteku. Postojeća odredišta se ne zamenjuju osim ako se navede \-\-replace:
+Save one data file to \fB\-\-output\fP on the local machine. Existing output files
+are not replaced unless \fB\-\-replace\fP is specified.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBdata_files\fP rename BOOK_ID NAME NEW_NAME
+.EX
+calibredb data_files rename BOOK_ID NAME NEW_NAME
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Premestite datoteku u korpu operativnog sistema. Uz \-\-permanent, umesto toga je trajno
-obrišite. Za udaljene biblioteke ovo se odvija na serveru:
+Rename a file. Existing destinations are not replaced unless \fB\-\-replace\fP is set.
+Directories left empty by the rename are deleted.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBdata_files\fP remove BOOK_ID NAME
+.EX
+calibredb data_files remove BOOK_ID NAME
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Direktorijumi koji ostanu prazni nakon preimenovanja i uklanjanja se brišu. Kod udaljenih
-biblioteka svaka datoteka se prenosi u jednom zahtevu, pa veoma velike datoteke
-zahtevaju dovoljno memorije i na klijentu i na serveru, a otpremanja su ograničena
-najvećom dozvoljenom veličinom zahteva na serveru.
+Remove a file to the operating system\(aqs recycle bin. With \fB\-\-permanent\fP, delete
+it permanently instead. For remote libraries this happens on the server.
+Directories left empty by the removal are deleted.
 .sp
 Kada god prosleđujete argumente programu calibredb koji sadrže razmake, stavite ih pod navodnike. Na primer: \(dq/some path/with spaces\(dq
 .INDENT 0.0

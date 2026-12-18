@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, cast
 from calibre import prints
 from calibre.ebooks.metadata.book.base import field_from_string
 from calibre.ebooks.metadata.book.serialize import read_cover
+from calibre.ebooks.metadata.meta import opf_cover_path
 from calibre.ebooks.metadata.opf import get_metadata
 from calibre.srv.changes import metadata
 from calibre.utils.localization import _
@@ -79,7 +80,8 @@ book_id from the OPF file metadata.opf. book_id is a book id number from the
 search command. You can get a quick feel for the OPF format by using the
 --as-opf switch to the show_metadata command. You can also set the metadata of
 individual fields with the --field option. If you use the --field option, there
-is no need to specify an OPF file.
+is no need to specify an OPF file. If you specify both, the metadata from the
+OPF file is applied first and then the specified fields override it.
 '''
         )
     )
@@ -93,9 +95,10 @@ is no need to specify an OPF file.
             '{0} tags:tag1,tag2. Use {1} to get a list of all field names. You '
             'can specify this option multiple times to set multiple fields. '
             'Note: For languages you must use the ISO639 language codes (e.g. '
-            'en for English, fr for French and so on). For identifiers, the '
+            'en or eng for English, fr or fra for French and so on). For identifiers, the '
             'syntax is {0} {2}. For boolean (yes/no) fields use true and false '
-            'or yes and no.'
+            'or yes and no. For rating fields use a number of stars from 0 to 5, '
+            'note that this is different from the set_custom command.'
         ).format('--field', '--list-fields', 'identifiers:isbn:XXXX,doi:YYYYY'),
     )
     parser.add_option(
@@ -112,7 +115,7 @@ def get_fields(dbctx: DBContext) -> Iterator[tuple[str, FieldMetadataDict]]:
     fm = cast('FieldMetadata', dbctx.run('set_metadata', 'field_metadata'))
     for key in sorted(fm.all_field_keys()):
         m = fm[key]
-        if key not in {'formats', 'series_sort', 'ondevice', 'path', 'last_modified'} and m['is_editable'] and m['name']:
+        if key not in {'formats', 'series_sort', 'ondevice', 'path', 'last_modified', 'id', 'size', 'pages', 'cover'} and m['is_editable'] and m['name']:
             yield key, m
             if m['datatype'] == 'series':
                 si = m.copy()
@@ -144,19 +147,10 @@ def main(opts: Values, args: list[str], dbctx: DBContext) -> int:
     if len(args) < 2 and not opts.field:
         raise SystemExit(_('You must specify either a field or an OPF file'))
     book_id = int(args[0])
+    fvals: list[tuple[str, object]] = []
 
-    if len(args) > 1:
-        opf = os.path.abspath(args[1])
-        if not os.path.exists(opf):
-            raise SystemExit(_('The OPF file %s does not exist') % opf)
-        with open(opf, 'rb') as stream:
-            mi = get_metadata(stream)[0]
-        if mi.cover:
-            mi.cover = os.path.join(os.path.dirname(opf), os.path.relpath(mi.cover, os.getcwd()))
-        final_mi = cast('Metadata | None', dbctx.run('set_metadata', 'opf', book_id, read_cover(mi)))
-        if not final_mi:
-            raise SystemExit(_('No book with id: %s in the database') % book_id)
-
+    # Validate and parse all fields before changing anything, so that an
+    # invalid field does not leave the book partially updated
     if opts.field:
         fields = dict(get_fields(dbctx))
         fields['title_sort'] = fields['sort']
@@ -168,11 +162,16 @@ def main(opts: Values, args: list[str], dbctx: DBContext) -> int:
             if field not in fields:
                 raise SystemExit(_('{} is not a known field').format(field))
             if field == 'cover':
-                val = dbctx.path(os.path.abspath(os.path.expanduser(val)))
+                path = os.path.abspath(os.path.expanduser(val))
+                if not os.path.isfile(path):
+                    raise SystemExit(_('The cover file %s does not exist') % path)
+                val = dbctx.path(path)
             else:
-                val = field_from_string(field, val, fields[field])
+                try:
+                    val = field_from_string(field, val, fields[field])
+                except ValueError as err:
+                    raise SystemExit(str(err))
             vals[field] = val
-        fvals = []
         for field, val in sorted(  # ensure series_index fields are set last
             vals.items(), key=lambda k: 1 if k[0].endswith('_index') else 0
         ):
@@ -183,6 +182,18 @@ def main(opts: Values, args: list[str], dbctx: DBContext) -> int:
                     raise SystemExit(_('The value {!r} is not a valid series index').format(val))
             fvals.append((field, val))
 
+    if len(args) > 1:
+        opf = os.path.abspath(args[1])
+        if not os.path.exists(opf):
+            raise SystemExit(_('The OPF file %s does not exist') % opf)
+        with open(opf, 'rb') as stream:
+            mi = get_metadata(stream)[0]
+        mi.cover = opf_cover_path(mi, opf)
+        final_mi = cast('Metadata | None', dbctx.run('set_metadata', 'opf', book_id, read_cover(mi)))
+        if not final_mi:
+            raise SystemExit(_('No book with id: %s in the database') % book_id)
+
+    if fvals:
         final_mi = cast('Metadata | None', dbctx.run('set_metadata', 'fields', book_id, fvals))
         if not final_mi:
             raise SystemExit(_('No book with id: %s in the database') % book_id)

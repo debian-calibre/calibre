@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "WEB2DISK" "1" "prosince 04, 2026" "9.20.0" "calibre"
+.TH "WEB2DISK" "1" "prosince 18, 2026" "9.21.0" "calibre"
 .SH NAME
 web2disk \- web2disk
 .INDENT 0.0
@@ -67,7 +67,7 @@ Kódování znaků webových stránek, které se pokoušíte stáhnout. Výchoz�
 .INDENT 0.0
 .TP
 .B \-\-filter\-regexp
-Každý odkaz, který odpovídá tomuto regulárnímu výrazu, bude ignorován. Tuto volbu lze zadat vícekrát; pokud odkazu odpovídá kterýkoli regulární výraz, bude ignorován. Ve výchozím nastavení nejsou ignorovány žádné odkazy. Pokud je zadán filtrovací regulární výraz i odpovídající regulární výraz, použije se nejdříve filtrovací regulární výraz.
+Any link that matches this regular expression will be ignored. This option can be specified multiple times, in which case as long as any regexp matches a link, it will be ignored. By default, no links are ignored. If both filter regexp and match regexp are specified, then filter regexp is applied first. Relative links are resolved to full URLs before matching, the regexp can match anywhere in the URL and matching is case insensitive. The starting URL is always downloaded.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -77,12 +77,12 @@ zobrazit tuto zprávu nápovědy a ukončit
 .INDENT 0.0
 .TP
 .B \-\-match\-regexp
-Sledovat se budou pouze odkazy, které odpovídají tomuto regulárnímu výrazu. Tuto volbu lze zadat vícekrát; pokud odkaz odpovídá kterémukoli z regulárních výrazů, bude se sledovat. Ve výchozím nastavení se sledují všechny odkazy.
+Only links that match this regular expression will be followed. This option can be specified multiple times, in which case as long as a link matches any one regexp, it will be followed. By default all links are followed. Relative links are resolved to full URLs before matching, the regexp can match anywhere in the URL and matching is case insensitive. The starting URL is always downloaded.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-files, \-n
-Maximální počet souborů ke stažení. Platí pouze pro soubory odkazované značkami <a href>. Výchozí je 9223372036854775807
+Maximální počet souborů ke stažení. Platí jen pro soubory odkazované značkami <a href>; výchozí adresa URL se nezapočítává. Výchozí: 9223372036854775807
 .UNINDENT
 .INDENT 0.0
 .TP

@@ -28,23 +28,30 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SMTP" "1" "децембар 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SMTP" "1" "децембар 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-smtp \- calibre-smtp
 .INDENT 0.0
 .INDENT 3.5
 .sp
 .EX
-calibre\-smtp [opcije] [od ka tekst]
+calibre\-smtp [options] [from to text]
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Šalje poštu koristeći SMTP protokol. \fBcalibre\-smtp\fP ima dva režima rada. U režimu sastavljanja navodite pošiljaoca, primaoca i tekst, koji se koriste za kreiranje i slanje poruke e\-pošte. U režimu filtriranja, \fBcalibre\-smtp\fP čita kompletnu poruku e\-pošte sa STDIN\-a i šalje je.
+Send mail using the SMTP protocol. \fBcalibre\-smtp\fP has two modes of operation. In the
+compose mode you specify from to and text and these are used to build and
+send an email message. In the filter mode, \fBcalibre\-smtp\fP reads a complete email
+message from STDIN and sends it.
 .sp
-tekst je telo poruke e\-pošte.
-Ako tekst nije naveden, kompletna poruka e\-pošte se čita sa STDIN\-a.
-od je adresa e\-pošte pošiljaoca, a ka je adresa e\-pošte primaoca. Kada se kompletna poruka e\-pošte čita sa STDIN\-a, od i ka se koriste samo u SMTP pregovorima, zaglavlja poruke se ne menjaju.
+text is the body of the email message.
+If text is not specified, a complete email message is read from STDIN.
+from is the email address of the sender and to is the email address
+of the recipient. When a complete email is read from STDIN, from and to
+are optional and are only used in the SMTP negotiation, the message headers
+are not modified. If they are not specified, the sender is read from the
+From header and the recipients from the To, Cc and Bcc headers of the message.
 .sp
 Kada god prosleđujete argumente programu \fBcalibre\-smtp\fP koji sadrže razmake, stavite ih pod navodnike. Na primer: \(dq/some path/with spaces\(dq
 .SH [OPCIJE]
@@ -71,7 +78,7 @@ Putanja do maildir fascikle za čuvanje neuspešnih poruka e\-pošte.
 .INDENT 0.0
 .TP
 .B \-\-timeout, \-t
-Vremensko ograničenje za povezivanje
+Timeout for connection, in seconds. Default is to wait indefinitely.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -98,7 +105,7 @@ Predmet e\-pošte
 .UNINDENT
 .SS SMTP RELAY
 .sp
-Opcije za korišćenje SMTP relej servera za slanje pošte. calibre će pokušati da pošalje e\-poštu direktno osim ako nije navedeno \-\-relay.
+Opcije za korišćenje SMTP relej servera za slanje pošte. calibre će pokušati da pošalje e\-poštu direktno osim ako nije navedeno \fB\-\-relay\fP\&.
 .INDENT 0.0
 .TP
 .B \-\-cafile

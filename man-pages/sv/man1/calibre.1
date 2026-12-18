@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE" "1" "december 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE" "1" "december 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre \- calibre
 .INDENT 0.0
@@ -40,18 +40,14 @@ calibre [options] [path_to_ebook or calibre url ...]
 .UNINDENT
 .UNINDENT
 .sp
-Starta \fBcalibre\(gas grafiska huvudgränssnitt och lägg valfritt till e\-boken vid
-path_to_ebook i databasen. Du kan också ange :command:\(gacalibre\fP\-URL:er för att utföra andra
+Starta calibres grafiska huvudgränssnitt och lägg valfritt till e\-boken vid
+path_to_ebook i databasen. Du kan också ange calibre\-URL:er för att utföra andra
 åtgärder än att bara lägga till böcker. Till exempel:
 .sp
 \fBcalibre\fP://view\-book/test_library/1842/epub
 .sp
 Detta öppnar boken med ID 1842 i EPUB\-format från biblioteket
-\(dqtest_library\(dq i :command:
-.nf
-\(ga
-.fi
-calibre\(gas e\-bokvisare. Biblioteksnamnen är bibliotekens mappnamn
+\(dqtest_library\(dq i calibres e\-bokvisare. Biblioteksnamnen är bibliotekens mappnamn
 med blanksteg ersatta med understreck. En fullständig beskrivning av de
 olika URL\-baserade åtgärderna finns i användarmanualen.
 .sp
@@ -60,7 +56,7 @@ När du skickar argument som innehåller blanksteg till \fBcalibre\fP ska du omg
 .INDENT 0.0
 .TP
 .B \-\-add\-and\-delete
-Lägg till boken på den angivna sökvägen i biblioteket och ta sedan bort filen. Fungerar endast för filer i systemets temporära mapp.
+Add the book at the specified path to the library and then delete it. The file is deleted even if adding it fails or is canceled. Works only for files inside the temporary folder of the system.
 .UNINDENT
 .INDENT 0.0
 .TP

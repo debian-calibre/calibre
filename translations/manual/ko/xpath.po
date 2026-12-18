@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-08 13:52+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:35+0000\n"
 "Last-Translator: Junghee Lee <daemul72@gmail.com>, 2022,2026\n"
 "Language-Team: Korean (http://app.transifex.com/calibre/calibre/language/ko/)\n"
@@ -61,8 +61,9 @@ msgstr "접두사 `//`는 *문서의 모든 수준에서 검색*을 의미합니
 #: ../../../__w/calibre/calibre/manual/xpath.rst:33
 msgid ""
 "If you want to search for tags at a particular level in the document, change"
-" the prefix::"
-msgstr "문서의 특정 수준에서 태그를 검색하려면 접두사를 변경하세요::"
+" the prefix. For example, to select ``<p>`` tags that are children of "
+"``<div>`` tags that are children of the ``<body>`` tag::"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:39
 msgid ""
@@ -87,77 +88,107 @@ msgstr "이제 ``<h1>``과 ``<h2>`` 태그를 모두 선택하고 싶다고 가�
 msgid ""
 "There are several new features in this XPath expression. The first is the "
 "use of the wildcard ``*``. It means *match any tag*. Now look at the test "
-"expression ``name()='h1' or name()='h2'``. :term:`name()` is an example of a"
-" *built-in function*. It simply evaluates to the name of the tag. So by "
-"using it, we can select tags whose names are either `h1` or `h2`. Note that "
-"the :term:`name()` function ignores namespaces so that there is no need for "
-"the ``h:`` prefix. XPath has several useful built-in functions. A few more "
-"will be introduced in this tutorial."
-msgstr "이 XPath 표현식에는 여러 가지 새로운 기능이 있습니다. 첫 번째는 와일드카드 ``*``의 사용입니다. *모든 태그와 일치*를 의미합니다. 이제 테스트 표현식 ``name()='h1' or name()='h2'``를 살펴보세요. :term:`name()`은 *내장 함수*의 예시입니다. 태그의 이름으로 평가됩니다. 따라서 이를 사용하여 이름이 `h1`이거나 `h2`인 태그를 선택할 수 있습니다. :term:`name()` 함수는 네임스페이스를 무시하므로 ``h:`` 접두사가 필요하지 않습니다. XPath에는 여러 유용한 내장 함수가 있습니다. 이 튜토리얼에서 몇 가지를 더 소개하겠습니다."
+"expression ``self::h:h1 or self::h:h2``. ``self::h:h1`` is true when the tag"
+" being tested is itself an ``<h1>`` tag, so the predicate selects tags that "
+"are either `h1` or `h2`. Note that the ``h:`` prefix is needed here, just as"
+" in the earlier examples."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:62
+#: ../../../__w/calibre/calibre/manual/xpath.rst:59
+msgid ""
+"You might be tempted to use the built-in function :term:`name()` for this "
+"instead, as in ``name()='h1'``. However, :term:`name()` evaluates to the "
+"name of the tag *as written in the document*, which can include a namespace "
+"prefix, such as ``x:h1``, so such tests can miss tags. XPath has several "
+"useful built-in functions. A few more will be introduced in this tutorial."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/xpath.rst:66
 msgid "Selecting by attributes"
 msgstr "속성으로 선택"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:64
+#: ../../../__w/calibre/calibre/manual/xpath.rst:68
 msgid ""
-"To select tags based on their attributes, the use of predicates is "
-"required::"
-msgstr "태그의 속성을 기반으로 태그를 선택하려면 술어를 사용해야 합니다::"
+"To select tags based on their attributes, the use of predicates is required."
+" To select all tags that have a ``style`` attribute::"
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:70
+#: ../../../__w/calibre/calibre/manual/xpath.rst:73
+msgid "To select all tags that have ``class=\"chapter\"``::"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/xpath.rst:77
+msgid "To select all ``<h1>`` tags that have ``class=\"bookTitle\"``::"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/xpath.rst:81
 msgid ""
 "Here, the ``@`` operator refers to the attributes of the tag. You can use "
-"some of the `XPath built-in functions`_ to perform more sophisticated "
-"matching on attribute values."
-msgstr "여기서 ``@`` 연산자는 태그의 속성을 참조합니다. `XPath 내장 함수`_ 중 일부를 사용하여 속성 값에 대해 더 정교한 일치를 수행할 수 있습니다."
+"some of the :ref:`XPath built-in functions <xpath-built-in-functions>` to "
+"perform more sophisticated matching on attribute values."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:76
+#: ../../../__w/calibre/calibre/manual/xpath.rst:86
+msgid ""
+"When XPath expressions are used for conversion options such as chapter "
+"detection or the start reading at position, they are evaluated against the "
+"*input* document, before calibre flattens the CSS. CSS flattening rewrites "
+"class names, so the class names you see in the converted output (things like"
+" ``calibre1``) do not exist yet when your expression runs. Copy class names "
+"from the input document, not from the converted book. If in doubt, match on "
+"tag names and text content instead, as these are not changed by the "
+"conversion."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/xpath.rst:97
 msgid "Selecting by tag content"
 msgstr "태그 내용으로 선택"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:78
+#: ../../../__w/calibre/calibre/manual/xpath.rst:99
 msgid ""
 "Using XPath, you can even select tags based on the text they contain. The "
 "best way to do this is to use the power of *regular expressions* via the "
-"built-in function :term:`re:test()`::"
-msgstr "XPath를 사용하면 태그가 포함하고 있는 텍스트를 기반으로 태그를 선택할 수도 있습니다. 가장 좋은 방법은 내장 함수 :term:`re:test()`를 통해 *정규 표현식*의 강력함을 활용하는 것입니다::"
+"built-in function :term:`re:test()`. For example, to select ``<h2>`` tags "
+"that contain the words chapter or section::"
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:84
+#: ../../../__w/calibre/calibre/manual/xpath.rst:105
 msgid ""
 "Here the ``.`` operator refers to the contents of the tag, just as the ``@``"
 " operator referred to its attributes."
 msgstr "여기서 ``.`` 연산자는 태그의 내용을 참조하며, ``@`` 연산자가 태그의 속성을 참조하는 것과 같습니다."
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:90
+#: ../../../__w/calibre/calibre/manual/xpath.rst:111
 msgid "Sample e-book"
 msgstr "샘플 전자책"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:96
+#: ../../../__w/calibre/calibre/manual/xpath.rst:119
 msgid "XPath built-in functions"
 msgstr "XPath 내장 함수"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:99
+#: ../../../__w/calibre/calibre/manual/xpath.rst:122
 msgid "name()"
 msgstr "name()"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:101
-msgid "The name of the current tag."
-msgstr "현재 태그의 이름입니다."
+#: ../../../__w/calibre/calibre/manual/xpath.rst:124
+msgid ""
+"The name of the current tag, as written in the document. Note that this can "
+"include a namespace prefix, for example: ``x:h1``."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:102
+#: ../../../__w/calibre/calibre/manual/xpath.rst:126
 msgid "contains()"
 msgstr "contains()"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:104
+#: ../../../__w/calibre/calibre/manual/xpath.rst:128
 msgid "``contains(s1, s2)`` returns `true` if s1 contains s2."
 msgstr "``contains(s1, s2)``는 s1이 s2를 포함하면 `true`를 반환합니다."
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:105
+#: ../../../__w/calibre/calibre/manual/xpath.rst:129
 msgid "re:test()"
 msgstr "re:test()"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:107
+#: ../../../__w/calibre/calibre/manual/xpath.rst:131
 msgid ""
 "``re:test(src, pattern, flags)`` returns `true` if the string `src` matches "
 "the regular expression `pattern`. A particularly useful flag is ``i``, it "

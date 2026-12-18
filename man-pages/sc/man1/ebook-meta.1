@@ -1,0 +1,191 @@
+.\" Man page generated from reStructuredText
+.\" by the Docutils 0.22.4 manpage writer.
+.
+.
+.nr rst2man-indent-level 0
+.
+.de1 rstReportMargin
+\\$1 \\n[an-margin]
+level \\n[rst2man-indent-level]
+level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
+-
+\\n[rst2man-indent0]
+\\n[rst2man-indent1]
+\\n[rst2man-indent2]
+..
+.de1 INDENT
+.\" .rstReportMargin pre:
+. RS \\$1
+. nr rst2man-indent\\n[rst2man-indent-level] \\n[an-margin]
+. nr rst2man-indent-level +1
+.\" .rstReportMargin post:
+..
+.de UNINDENT
+. RE
+.\" indent \\n[an-margin]
+.\" old: \\n[rst2man-indent\\n[rst2man-indent-level]]
+.nr rst2man-indent-level -1
+.\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
+.in \\n[rst2man-indent\\n[rst2man-indent-level]]u
+..
+.TH "EBOOK-META" "1" "nadale 18, 2026" "9.21.0" "calibre"
+.SH NAME
+ebook-meta \- ebook-meta
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+ebook\-meta documentu_de_su_libru [optziones]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Read/Write metadata from/to e\-book files.
+.sp
+Supported formats for reading metadata: azw, azw1, azw3, azw4, cb7, cbc, cbr, cbz, chm, djv, djvu, docx, epub, fb2, fbz, html, htmlz, imp, kepub, lit, lrf, lrx, mobi, odt, oebzip, opf, pdb, pdf, pml, pmlz, pobi, prc, rar, rb, rtf, snb, tpz, txt, txtz, updb, zip
+.sp
+Supported formats for writing metadata: azw, azw1, azw3, azw4, docx, epub, fb2, fbz, htmlz, kepub, lrf, mobi, odt, pdb, pdf, prc, rtf, tpz, txtz
+.sp
+Different file types support different kinds of metadata. If you try to set
+some metadata on a file type that does not support it, the metadata will be
+silently ignored.
+.sp
+To remove the comments, publisher, series, rating, tags, book producer,
+language or published date from a file, set them to an empty value, for
+example: \fB\-\-tags \(dq\(dq\fP\&. Not all file types support removing every field.
+.sp
+Note that if an OPF file with the same base name as the e\-book file is present
+in the same folder, for example book.opf next to book.epub, the metadata from
+it takes precedence over the metadata embedded in the e\-book file. This applies
+when writing metadata as well, so changing one field can cause metadata from
+that OPF file to be written into the e\-book file. To read or edit only the
+embedded metadata, work on a copy of the e\-book file in a folder without the
+matching OPF file.
+.sp
+Cando colas a \fBebook\-meta\fP argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.SH [OPTZIONES]
+.INDENT 0.0
+.TP
+.B \-\-author\-sort
+Istringa de impreare pro s\fB\(aq\fPordinamentu pro autore. Si no est indicada e sos autores sunt indicados, at a èssere generada in automàticu dae sos autores.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-authors, \-a
+Imposta sos autores. Si sunt prus autores, depent èssere separados dae su caràtere & (e cummertziale). Sos nùmenes de sos autores depent èssere in s\fB\(aq\fPòrdine Nùmene Sambenadu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-book\-producer, \-k
+Imposta su produtore de su libru.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-category
+Imposta sa categoria de su libru.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-comments, \-c
+Imposta sa descritzione de su libru eletrònicu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-cover
+Imposta comente cobertedda su documentu indicadu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-date, \-d
+Imposta sa data de publicatzione.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-disallow\-rendered\-cover
+Pro sos formados comente EPUB chi impreant comente \fB\(dq\fPcobertedda predefinida\fB\(dq\fP sa prima pàgina rapresentada, non permitas custas coberteddas predefinidas
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-from\-opf
+Read metadata from the specified OPF file and use it to set metadata in the e\-book. Metadata specified on the command line will override metadata read from the OPF file. Note that tags from the OPF file are merged with the existing tags in the e\-book. To replace the existing tags, specify the complete list of tags with \fB\-\-tags\fP as well.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-get\-cover
+Get the cover from the e\-book and save it as the specified file. If the e\-book has no cover, a message is printed and the specified file is not created or modified.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-help, \-h
+ammustra custu messàgiu de agiudu e essi
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-identifier
+Imposta sos identificadores de su libru; si podet indicare prus bortas. Pro esèmpiu: \fB\-\-identifier\fP uri:https://acme.com \fB\-\-identifier\fP isbn:12345 Pro bogare un\fB\(aq\fPidentificadore, no indiches perunu valore: \fB\-\-identifier\fP isbn: Tene contu chi, in sos documentos EPUB, un\fB\(aq\fPidentificadore marcadu comente identificadore de su pachete non si podet bogare.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-index, \-i
+Imposta su nùmeru de su libru in custa sèrie.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-isbn
+Imposta s\fB\(aq\fPISBN de su libru.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-language, \-l
+Imposta sa limba.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-lrf\-bookid
+Imposta su BookID in sos documentos LRF
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-publisher, \-p
+Imposta s\fB\(aq\fPeditore de su libru eletrònicu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-rating, \-r
+Imposta sa valutatzione comente nùmeru de isteddos intre 0.5 e 5.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-series, \-s
+Imposta sa sèrie a sa cale apartenet custu libru eletrònicu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-tags
+Imposta sas etichetas de su libru. Depet èssere una lista separada dae vìrgulas.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-title, \-t
+Imposta su tìtulu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-title\-sort
+Sa versione de su tìtulu de impreare pro s\fB\(aq\fPordinamentu. Si no est indicada e su tìtulu est indicadu, at a èssere generada in automàticu dae su tìtulu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-to\-opf
+Indica su nùmene de un\fB\(aq\fParchìviu OPF. Sos metadatos ant a èssere iscritos in s\fB\(aq\fParchìviu OPF.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-version
+ammustra su nùmeru de versione de su programma e essi
+.UNINDENT
+.SH Author
+Kovid Goyal
+.SH Copyright
+Kovid Goyal
+.\" End of generated man page.

@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-16 15:05+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:35+0000\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>, 2017,2020,2026\n"
 "Language-Team: Ukrainian (http://app.transifex.com/calibre/calibre/language/uk/)\n"
@@ -60,8 +60,9 @@ msgstr "Префікс «//» означає *шукати на усіх рів�
 #: ../../../__w/calibre/calibre/manual/xpath.rst:33
 msgid ""
 "If you want to search for tags at a particular level in the document, change"
-" the prefix::"
-msgstr "Якщо ви хочете шукати теґи на певному рівні у документі, змініть префікс::"
+" the prefix. For example, to select ``<p>`` tags that are children of "
+"``<div>`` tags that are children of the ``<body>`` tag::"
+msgstr "Якщо ви хочете шукати теґи на певному рівні в документі, змініть префікс. Наприклад, щоб вибрати теґи ``<p>``, які є дочірніми відносно теґів ``<div>``, що, своєю чергою, є дочірніми відносно теґу ``<body>``::"
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:39
 msgid ""
@@ -86,32 +87,47 @@ msgstr "Тепер, припустімо, вам потрібно вибрати
 msgid ""
 "There are several new features in this XPath expression. The first is the "
 "use of the wildcard ``*``. It means *match any tag*. Now look at the test "
-"expression ``name()='h1' or name()='h2'``. :term:`name()` is an example of a"
-" *built-in function*. It simply evaluates to the name of the tag. So by "
-"using it, we can select tags whose names are either `h1` or `h2`. Note that "
-"the :term:`name()` function ignores namespaces so that there is no need for "
-"the ``h:`` prefix. XPath has several useful built-in functions. A few more "
-"will be introduced in this tutorial."
-msgstr "У цьому виразі XPath є декілька нових особливостей. Першою є використання замінника ``*``. Цей замінник означає *знайти будь-який теґ*. Далі, зверніть увагу на вираз перевірки ``name()='h1' or name()='h2'``. :term:`name()` є прикладом *вбудованої функції*. Ця функція просто повертає назву теґу. Отже, за її допомогою ми можемо вибрати теґи, назвами яких є `h1` або `h2`. Зауважте, що функція :term:`name()` ігнорує простори назв, отже, у додаванні префікса ``h:`` немає потреби. У XPath є декілька корисних вбудованих функцій. Ще декілька буде представлено у цьому розділі."
+"expression ``self::h:h1 or self::h:h2``. ``self::h:h1`` is true when the tag"
+" being tested is itself an ``<h1>`` tag, so the predicate selects tags that "
+"are either `h1` or `h2`. Note that the ``h:`` prefix is needed here, just as"
+" in the earlier examples."
+msgstr "У цьому виразі XPath є декілька нових особливостей. По-перше, це використання символу-замінника «*». Він означає «відповідає будь-якій мітці». Тепер розгляньмо тестовий вираз «self::h:h1 or self::h:h2». Вираз «self::h:h1» набуває значення «true», якщо перевірювана мітка є міткою «<h1>»; отже, цей предикат відбирає мітки, які є або «h1», або «h2». Зауважте, що тут необхідний префікс «h:» — так само, як і в попередніх прикладах."
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:62
+#: ../../../__w/calibre/calibre/manual/xpath.rst:59
+msgid ""
+"You might be tempted to use the built-in function :term:`name()` for this "
+"instead, as in ``name()='h1'``. However, :term:`name()` evaluates to the "
+"name of the tag *as written in the document*, which can include a namespace "
+"prefix, such as ``x:h1``, so such tests can miss tags. XPath has several "
+"useful built-in functions. A few more will be introduced in this tutorial."
+msgstr "Для цього може виникнути спокуса скористатися вбудованою функцією :term:`name()`, наприклад: ``name()='h1'``. Однак функція :term:`name()` повертає назву мітки *у тому вигляді, в якому вона записана в документі*; вона може містити префікс простору назв (наприклад, ``x:h1``), тому такі перевірки можуть не виявити потрібні мітки. У мові XPath є кілька корисних вбудованих функцій. З деякими з них ми ознайомимося далі в цьому підручнику."
+
+#: ../../../__w/calibre/calibre/manual/xpath.rst:66
 msgid "Selecting by attributes"
 msgstr "Вибір за атрибутами"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:64
+#: ../../../__w/calibre/calibre/manual/xpath.rst:68
 msgid ""
-"To select tags based on their attributes, the use of predicates is "
-"required::"
-msgstr "Для вибору тегу на основі його атрибутів слід користуватися предикатами::"
+"To select tags based on their attributes, the use of predicates is required."
+" To select all tags that have a ``style`` attribute::"
+msgstr "Для вибору тегу на основі його атрибутів слід користуватися предикатами. Щоб вибрати усі теґи, у яких є атрибут ``style``::"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:70
+#: ../../../__w/calibre/calibre/manual/xpath.rst:73
+msgid "To select all tags that have ``class=\"chapter\"``::"
+msgstr "Щоб вибрати усі теґи, у яких є ``class=\"chapter\"``::"
+
+#: ../../../__w/calibre/calibre/manual/xpath.rst:77
+msgid "To select all ``<h1>`` tags that have ``class=\"bookTitle\"``::"
+msgstr "Щоб вибрати усі теґи ``<h1>``, у яких є ``class=\"bookTitle\"``::"
+
+#: ../../../__w/calibre/calibre/manual/xpath.rst:81
 msgid ""
 "Here, the ``@`` operator refers to the attributes of the tag. You can use "
-"some of the `XPath built-in functions`_ to perform more sophisticated "
-"matching on attribute values."
-msgstr "Тут оператор ``@`` посилається на атрибути теґу. Ви можете скористатися деякими з `вбудованих функцій XPath`_ для встановлення складних відповідностей із значеннями атрибутів."
+"some of the :ref:`XPath built-in functions <xpath-built-in-functions>` to "
+"perform more sophisticated matching on attribute values."
+msgstr "Тут оператор ``@`` посилається на атрибути теґу. Ви можете скористатися деякими з :ref:`вбудованих функцій XPath <xpath-built-in-functions>` для встановлення складних відповідностей із значеннями атрибутів."
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:75
+#: ../../../__w/calibre/calibre/manual/xpath.rst:86
 msgid ""
 "When XPath expressions are used for conversion options such as chapter "
 "detection or the start reading at position, they are evaluated against the "
@@ -123,52 +139,55 @@ msgid ""
 "conversion."
 msgstr "Коли вирази XPath використовуються для таких параметрів перетворення, як визначення розділів або початкова позиція читання, вони застосовуються до *вхідного* документа — ще до того, як calibre виконає спрощення CSS. Процес спрощення CSS змінює назви класів, тому назви, які ви бачите у вже перетвореному файлі (наприклад, `calibre1`), на момент виконання вашого виразу ще не існують. Копіюйте назви класів із вхідного документа, а не з перетвореної книги. Якщо маєте сумніви, орієнтуйтеся на назви тегів і текстовий вміст, оскільки вони не змінюються під час перетворення."
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:86
+#: ../../../__w/calibre/calibre/manual/xpath.rst:97
 msgid "Selecting by tag content"
 msgstr "Вибір за вмістом теґу"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:88
+#: ../../../__w/calibre/calibre/manual/xpath.rst:99
 msgid ""
 "Using XPath, you can even select tags based on the text they contain. The "
 "best way to do this is to use the power of *regular expressions* via the "
-"built-in function :term:`re:test()`::"
-msgstr "За допомогою XPath ви навіть можете вибирати теґи на основі тексту, який у них міститься. Найкращим способом це зробити є використання потужності *формальних виразів*, тобто вбудованої функції :term:`re:test()`::"
+"built-in function :term:`re:test()`. For example, to select ``<h2>`` tags "
+"that contain the words chapter or section::"
+msgstr "За допомогою XPath ви навіть можете вибирати теґи на основі тексту, який у них міститься. Найкращим способом це зробити є використання потужності *формальних виразів*, тобто вбудованої функції :term:`re:test()`. Наприклад, щоб вибрати теґи ``<h2>``, у яких містяться слова chapter або section::"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:94
+#: ../../../__w/calibre/calibre/manual/xpath.rst:105
 msgid ""
 "Here the ``.`` operator refers to the contents of the tag, just as the ``@``"
 " operator referred to its attributes."
 msgstr "Тут оператор ``.`` посилається на вміст теґу, так само, як оператор ``@`` посилається на його атрибути."
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:100
+#: ../../../__w/calibre/calibre/manual/xpath.rst:111
 msgid "Sample e-book"
 msgstr "Зразок книги"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:106
+#: ../../../__w/calibre/calibre/manual/xpath.rst:119
 msgid "XPath built-in functions"
 msgstr "Вбудовані функції XPath"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:109
+#: ../../../__w/calibre/calibre/manual/xpath.rst:122
 msgid "name()"
 msgstr "name()"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:111
-msgid "The name of the current tag."
-msgstr "Назва поточного теґу."
+#: ../../../__w/calibre/calibre/manual/xpath.rst:124
+msgid ""
+"The name of the current tag, as written in the document. Note that this can "
+"include a namespace prefix, for example: ``x:h1``."
+msgstr "Назва поточної мітки у тому вигляді, у якому її записано до документа. Зауважте, що вона може містити префікс простору назв, наприклад: ``x:h1``."
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:112
+#: ../../../__w/calibre/calibre/manual/xpath.rst:126
 msgid "contains()"
 msgstr "contains()"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:114
+#: ../../../__w/calibre/calibre/manual/xpath.rst:128
 msgid "``contains(s1, s2)`` returns `true` if s1 contains s2."
 msgstr "``contains(s1, s2)`` повертає «true», якщо s1 містить s2."
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:115
+#: ../../../__w/calibre/calibre/manual/xpath.rst:129
 msgid "re:test()"
 msgstr "re:test()"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:117
+#: ../../../__w/calibre/calibre/manual/xpath.rst:131
 msgid ""
 "``re:test(src, pattern, flags)`` returns `true` if the string `src` matches "
 "the regular expression `pattern`. A particularly useful flag is ``i``, it "

@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-08 13:52+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:36+0000\n"
 "Last-Translator: Seo, HyunTae <acrab001@gmail.com>, 2014\n"
 "Language-Team: Korean (http://app.transifex.com/calibre/calibre/language/ko/)\n"
@@ -171,10 +171,15 @@ msgstr "이 레시피의 피드에 해당하는 모든 기사를 다운로드하
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.extract_readable_article:1
 msgid ""
-"Extracts main article content from 'html', cleans up and returns as a "
-"(article_html, extracted_title) tuple. Based on the original readability "
-"algorithm by Arc90."
-msgstr "'html'에서 주요 기사 콘텐츠를 추출하고 정리한 후 (article_html, extracted_title) 튜플로 반환합니다. Arc90의 원래 가독성 알고리즘을 기반으로 합니다."
+"Extracts main article content from 'html', cleans it up and returns it as a "
+"single string containing the cleaned article HTML. The extracted title is "
+"included in the HTML. For example::"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
+#: calibre.web.feeds.news.BasicNewsRecipe.extract_readable_article:7
+msgid "Based on the original readability algorithm by Arc90."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.get_article_url:1
@@ -223,11 +228,13 @@ msgstr "기본적으로 `self.extra_css`를 반환합니다. 프로그래밍 방
 #: calibre.web.feeds.news.BasicNewsRecipe.get_feeds:1
 msgid ""
 "Return a list of :term:`RSS` feeds to fetch for this profile. Each element "
-"of the list must be a 2-element tuple of the form (title, url). If title is "
-"None or an empty string, the title from the feed is used. This method is "
-"useful if your recipe needs to do some processing to figure out the list of "
-"feeds to download. If so, override in your subclass."
-msgstr "이 프로필에 대해 가져올 :term:`RSS` 피드 목록을 반환합니다. 목록의 각 요소는 (제목, url) 형식의 2요소 튜플이어야 합니다. 제목이 None이거나 빈 문자열이면 피드의 제목이 사용됩니다. 이 메서드는 레시피가 다운로드할 피드 목록을 파악하기 위해 일부 처리를 수행해야 하는 경우에 유용합니다. 그렇다면 서브클래스에서 덮어쓰세요."
+"of the list can be either a feed URL or a 2-element tuple of the form "
+"(title, url). A bare URL uses the title from the feed. A tuple lets the "
+"recipe override the title. If title is None or an empty string, the title "
+"from the feed is used. This method is useful if your recipe needs to do some"
+" processing to figure out the list of feeds to download. If so, override in "
+"your subclass."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.get_masthead_title:1
@@ -241,9 +248,10 @@ msgid ""
 "default it returns the value of the member `self.masthead_url` which is "
 "normally `None`. If you want your recipe to download a masthead for the "
 "e-book override this method in your subclass, or set the member variable "
-"`self.masthead_url` before this method is called. Masthead images are used "
-"in Kindle MOBI files."
-msgstr "이 호의 마스트헤드 이미지에 대한 :term:`URL`을 반환하거나 `None`을 반환합니다. 기본적으로 보통 `None`인 `self.masthead_url` 멤버의 값을 반환합니다. 레시피가 전자책의 마스트헤드를 다운로드하도록 하려면 서브클래스에서 이 메서드를 덮어쓰거나, 이 메서드가 호출되기 전에 멤버 변수 `self.masthead_url`을 설정하세요. 마스트헤드 이미지는 Kindle MOBI 파일에서 사용됩니다."
+"`self.masthead_url` before this method is called. Masthead images are "
+"displayed at the top of the generated issue index, including in EPUB output,"
+" and are also used as the masthead for Kindle periodicals."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.get_obfuscated_article:1
@@ -251,16 +259,19 @@ msgid ""
 "If you set `articles_are_obfuscated` this method is called with every "
 "article URL. It should return the path to a file on the filesystem that "
 "contains the article HTML. That file is processed by the recursive HTML "
-"fetching engine, so it can contain links to pages/images on the web. "
+"fetching engine, so it can contain links to pages/images on the web. Note "
+"that calibre reads and then deletes the file at the returned path. So only "
+"return a temporary file that calibre may remove. To keep an existing file, "
+"return its contents using the ``data`` key instead, as described below. "
 "Alternately, you can return a dictionary of the form: {'data': <HTML data>, "
 "'url': <the resolved URL of the article>}. This avoids needing to create "
 "temporary files. The `url` key in the dictionary is useful if the effective "
 "URL of the article is different from the URL passed into this method, for "
 "example, because of redirects. It can be omitted if the URL is unchanged."
-msgstr "`articles_are_obfuscated`를 설정하면 이 메서드가 모든 기사 URL에 대해 호출됩니다. 기사 HTML이 포함된 파일 시스템의 파일 경로를 반환해야 합니다. 해당 파일은 재귀적 HTML 가져오기 엔진에 의해 처리되므로 웹의 페이지/이미지에 대한 링크를 포함할 수 있습니다. 또는 {'data': <HTML 데이터>, 'url': <기사의 해석된 URL>} 형식의 딕셔너리를 반환할 수도 있습니다. 이렇게 하면 임시 파일을 생성할 필요가 없습니다. 예를 들어 리디렉션으로 인해 기사의 실제 URL이 이 메서드에 전달된 URL과 다른 경우 딕셔너리의 `url` 키가 유용합니다. URL이 변경되지 않은 경우 생략할 수 있습니다."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
-#: calibre.web.feeds.news.BasicNewsRecipe.get_obfuscated_article:11
+#: calibre.web.feeds.news.BasicNewsRecipe.get_obfuscated_article:15
 msgid ""
 "This method is typically useful for sites that try to make it difficult to "
 "access article content automatically."
@@ -296,6 +307,29 @@ msgstr "인덱스 페이지의 URL을 받아 그에 대한 `BeautifulSoup <https
 #: calibre.web.feeds.news.BasicNewsRecipe.index_to_soup:5
 msgid "`url_or_raw`: Either a URL or the downloaded index page as a string"
 msgstr "`url_or_raw`: URL이거나 문자열로 된 다운로드된 인덱스 페이지"
+
+#: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
+#: calibre.web.feeds.news.BasicNewsRecipe.index_to_soup:7
+msgid ""
+"`raw`: If True, return the downloaded data (or `url_or_raw` itself if it is "
+"not a URL) as is, without decoding, saving or parsing it. In this case "
+"`save_raw` is ignored. To preserve the original bytes of a downloaded page, "
+"use `raw=True` and write the result to a file yourself."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
+#: calibre.web.feeds.news.BasicNewsRecipe.index_to_soup:12
+msgid ""
+"`as_tree`: If True, return an lxml tree instead of a BeautifulSoup object."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
+#: calibre.web.feeds.news.BasicNewsRecipe.index_to_soup:14
+msgid ""
+"`save_raw`: Path to a file in which to save the decoded and cleaned up HTML,"
+" encoded as UTF-8, just before it is parsed. Note that encoding declarations"
+" will have been removed from it."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.is_link_wanted:1
@@ -344,14 +378,16 @@ msgid "Each list of articles must contain dictionaries of the form::"
 msgstr "각 기사 목록은 다음 형식의 딕셔너리를 포함해야 합니다::"
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
-#: calibre.web.feeds.news.BasicNewsRecipe.parse_index:23
+#: calibre.web.feeds.news.BasicNewsRecipe.parse_index:29
 msgid ""
 "For an example, see the recipe for downloading `The Atlantic`. In addition, "
-"you can add 'author' for the author of the article."
-msgstr "예시는 `The Atlantic`을 다운로드하는 레시피를 참조하세요. 또한 기사의 저자에 대해 'author'를 추가할 수 있습니다."
+"you can add 'author' for the author of the article and 'id' for a unique "
+"identifier for the article. If two articles in the same section have the "
+"same id, only the first one is used."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
-#: calibre.web.feeds.news.BasicNewsRecipe.parse_index:26
+#: calibre.web.feeds.news.BasicNewsRecipe.parse_index:34
 msgid ""
 "If you want to abort processing for some reason and have calibre show the "
 "user a simple message instead of an error, call "
@@ -497,9 +533,24 @@ msgstr "`index`: 제목 목록."
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.sort_index_by:6
 msgid ""
-"`weights`: A dictionary that maps weights to titles. If any titles in index "
-"are not in weights, they are assumed to have a weight of 0."
-msgstr "`weights`: 가중치를 제목에 매핑하는 딕셔너리입니다. index의 제목 중 weights에 없는 것이 있으면 가중치가 0으로 간주됩니다."
+"`weights`: A dictionary that maps each title to its numeric weight. Titles "
+"in index that are not in weights are assumed to have a weight of 0. Titles "
+"with lower weights come first. For example::"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
+#: calibre.web.feeds.news.BasicNewsRecipe.sort_index_by:12
+msgid "returns ``['News', 'Other', 'Sport']``."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
+#: calibre.web.feeds.news.BasicNewsRecipe.warmup_excluded_domains:1
+msgid ""
+"The domains the 'camoufox' browser must stay away from while warming itself "
+"up, so that the first time it is seen by the site being downloaded from is "
+"as part of the download proper. By default these are the domains of any "
+"statically declared feeds."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.articles_are_obfuscated:1
@@ -525,6 +576,21 @@ msgid ""
 msgstr "자동 정리 알고리즘이 절대 제거하지 않아야 할 요소를 지정하세요. 구문은 XPath 표현식입니다. 예::"
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
+#: calibre.web.feeds.news.BasicNewsRecipe.auto_cleanup_keep:12
+msgid ""
+"Note that a matching element can still be lost if the cleanup algorithm "
+"removes one of its ancestors. In that case, match the ancestor instead, for "
+"example, to keep a section that contains the image div as a direct child::"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
+#: calibre.web.feeds.news.BasicNewsRecipe.auto_cleanup_keep:18
+msgid ""
+"For more complex layouts, use :attr:`keep_only_tags` and :attr:`remove_tags`"
+" instead of automatic cleanup."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.browser_type:1
 msgid ""
 "The simulated browser engine to use when downloading from servers. The "
@@ -537,6 +603,21 @@ msgid ""
 msgstr "서버에서 다운로드할 때 사용할 시뮬레이션된 브라우저 엔진입니다. 기본값은 로그인을 지원하는 Python mechanize 브라우저 엔진입니다. 그러나 로그인이 필요하지 않다면, 실제 Chromium 브라우저를 사용하여 네트워크 요청을 수행하는 'webengine'이나 Qt Networking 백엔드를 사용하는 'qt'로 변경하는 것을 고려하세요. 'webengine'과 'qt' 모두 mechanize가 지원하지 않는 HTTP/2를 지원하므로 봇 보호 서비스의 핑거프린팅이 더 어렵습니다."
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
+#: calibre.web.feeds.news.BasicNewsRecipe.browser_type:7
+msgid ""
+"For a site that defeats all of those, use 'camoufox', which downloads and "
+"drives a real Firefox based browser built to hide the fact that it is "
+"automated. It is by far the heaviest of the four: it downloads the browser "
+"on first use, warms it up by visiting a few commonly browsed sites before "
+"starting on your feeds, and actually navigates to every article, running its"
+" scripts, rather than just requesting it. In exchange, the articles are "
+"fetched exactly as a person browsing the site would fetch them, and their "
+"images come out of the browser without being downloaded a second time. Note "
+"that it ignores any user agent you set, since it uses one that matches the "
+"rest of the fingerprint it presents."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.center_navbar:1
 msgid ""
 "If True the navigation bar is center aligned, otherwise it is left aligned"
@@ -545,12 +626,14 @@ msgstr "True이면 탐색 모음이 가운데 정렬되고, 그렇지 않으면 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.compress_news_images:1
 msgid ""
-"Set this to False to ignore all scaling and compression parameters and pass "
-"images through unmodified. If True and the other compression parameters are "
-"left at their default values, images will be scaled to fit in the screen "
-"dimensions set by the output profile and compressed to size at most (w * "
-"h)/16 where w x h are the scaled image dimensions."
-msgstr "False로 설정하면 모든 크기 조정 및 압축 매개 변수를 무시하고 이미지를 수정 없이 통과시킵니다. True이고 다른 압축 매개 변수가 기본값으로 남겨져 있으면, 이미지가 출력 프로필로 설정된 화면 크기에 맞게 조정되고 최대 (w * h)/16 크기로 압축됩니다(w x h는 조정된 이미지 크기)."
+"Set this to False to ignore all scaling and compression parameters. Note "
+"that images that are not in the PNG or JPEG formats are always converted, "
+"for example, animated GIF images are saved as static PNG images, regardless "
+"of this setting. If True and the other compression parameters are left at "
+"their default values, images will be scaled to fit in the screen dimensions "
+"set by the output profile and compressed to size at most (w * h)/16 where w "
+"x h are the scaled image dimensions."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.compress_news_images_auto_size:1
@@ -590,13 +673,13 @@ msgstr "다운로드된 콘텐츠를 전자책으로 변환하는 것을 제어�
 msgid ""
 "By default, the cover image returned by get_cover_url() will be used as the "
 "cover for the periodical.  Overriding this in your recipe instructs calibre "
-"to render the downloaded cover into a frame whose width and height are "
-"expressed as a percentage of the downloaded cover. cover_margins = (10, 15, "
-"'#ffffff') pads the cover with a white margin 10px on the left and right, "
-"15px on the top and bottom. Color names are defined `here "
+"to render the downloaded cover into a frame, specified as (horizontal margin"
+" in pixels, vertical margin in pixels, border color). cover_margins = (10, "
+"15, '#ffffff') pads the cover with a white margin 10px on the left and "
+"right, 15px on the top and bottom. Color names are defined `here "
 "<https://www.imagemagick.org/script/color.php>`_. Note that for some reason,"
 " white does not always work in Windows. Use #ffffff instead"
-msgstr "기본적으로 get_cover_url()이 반환하는 표지 이미지가 정기간행물의 표지로 사용됩니다. 레시피에서 이 메서드를 덮어쓰면 calibre가 다운로드된 표지를 다운로드된 표지의 너비와 높이의 백분율로 표현되는 프레임에 렌더링하도록 지시합니다. cover_margins = (10, 15, '#ffffff')는 표지에 왼쪽과 오른쪽에 10px, 위쪽과 아래쪽에 15px의 흰색 여백을 추가합니다. 색상 이름은 `여기 <https://www.imagemagick.org/script/color.php>`_에 정의되어 있습니다. 어떤 이유에서인지 Windows에서 white가 항상 작동하지 않는 점에 유의하세요. 대신 #ffffff를 사용하세요"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.delay:1
@@ -628,11 +711,15 @@ msgstr "잘못된 문자 집합 명세를 가진 사이트에 대한 인코딩 �
 msgid ""
 "Specify any extra :term:`CSS` that should be added to downloaded "
 ":term:`HTML` files. It will be inserted into `<style>` tags, just before the"
-" closing `</head>` tag thereby overriding all :term:`CSS` except that which "
-"is declared using the style attribute on individual :term:`HTML` tags. Note "
-"that if you want to programmatically generate the extra_css override the "
-":meth:`get_extra_css()` method instead. For example::"
-msgstr "다운로드된 :term:`HTML` 파일에 추가해야 할 추가 :term:`CSS`를 지정하세요. 닫는 `</head>` 태그 바로 앞의 `<style>` 태그에 삽입되어 개별 :term:`HTML` 태그의 style 속성을 사용하여 선언된 것을 제외한 모든 :term:`CSS`를 재정의합니다. 프로그래밍 방식으로 extra_css를 생성하려면 대신 :meth:`get_extra_css()` 메서드를 덮어쓰세요. 예::"
+" closing `</head>` tag. The normal CSS cascade rules still apply, so it will"
+" override only those rules in the downloaded :term:`HTML` that have the same"
+" or lower specificity. For example, a rule using a class selector in "
+"extra_css will not override a rule for the same element using an id "
+"selector. Styles declared using the style attribute on individual "
+":term:`HTML` tags are also not overridden. Note that if you want to "
+"programmatically generate the extra_css override the :meth:`get_extra_css()`"
+" method instead. For example::"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.feeds:1
@@ -658,9 +745,13 @@ msgstr "`ads.doubleclick.net`이 포함된 모든 URL을 제거합니다."
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.match_regexps:9
 msgid ""
-"Only one of :attr:`BasicNewsRecipe.match_regexps` or "
-":attr:`BasicNewsRecipe.filter_regexps` should be defined."
-msgstr ":attr:`BasicNewsRecipe.match_regexps` 또는 :attr:`BasicNewsRecipe.filter_regexps` 중 하나만 정의해야 합니다."
+"You can use both :attr:`BasicNewsRecipe.match_regexps` and "
+":attr:`BasicNewsRecipe.filter_regexps` together. In that case, "
+":attr:`BasicNewsRecipe.filter_regexps` is checked first and any link that "
+"matches it is excluded. Of the remaining links, all are followed if "
+":attr:`BasicNewsRecipe.match_regexps` is empty, otherwise only links that "
+"match at least one of its patterns are followed."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.handle_gzip:1
@@ -672,18 +763,21 @@ msgstr "mechanize 브라우저에서 gzipped 전송을 사용하지 않으려면
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.ignore_duplicate_articles:1
 msgid ""
-"Ignore duplicates of articles that are present in more than one section. A "
-"duplicate article is an article that has the same title and/or URL. To "
-"ignore articles with the same title, set this to::"
-msgstr "둘 이상의 섹션에 존재하는 기사의 중복을 무시합니다. 중복 기사는 동일한 제목 및/또는 URL을 가진 기사입니다. 동일한 제목의 기사를 무시하려면 다음으로 설정하세요::"
+"Ignore duplicate articles, both within a single section and across sections."
+" A duplicate article is an article that has the same title and/or URL. Only "
+"the first occurrence of an article is kept and each article is compared only"
+" with the articles that have been kept. If different articles can share a "
+"title, use ``{'url'}`` to compare only URLs. To ignore articles with the "
+"same title, set this to::"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
-#: calibre.web.feeds.news.BasicNewsRecipe.ignore_duplicate_articles:7
+#: calibre.web.feeds.news.BasicNewsRecipe.ignore_duplicate_articles:10
 msgid "To use URLs instead, set it to::"
 msgstr "대신 URL을 사용하려면 다음으로 설정하세요::"
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
-#: calibre.web.feeds.news.BasicNewsRecipe.ignore_duplicate_articles:11
+#: calibre.web.feeds.news.BasicNewsRecipe.ignore_duplicate_articles:14
 msgid "To match on title or URL, set it to::"
 msgstr "제목 또는 URL로 일치시키려면 다음으로 설정하세요::"
 
@@ -700,8 +794,11 @@ msgstr "지정된 태그와 그 자식만 유지합니다. 태그 지정 형식�
 #: calibre.web.feeds.news.BasicNewsRecipe.keep_only_tags:8
 msgid ""
 "will keep only tags that have an `id` attribute of `\"content\"` or "
-"`\"heading\"`."
-msgstr "`id` 속성이 `\"content\"` 또는 `\"heading\"`인 태그만 유지합니다."
+"`\"heading\"`. Note that every matching tag is moved into the new `<body>` "
+"individually, so the example assumes the two tags are not nested. If the "
+"heading is inside the content tag, it will be moved out of it and end up "
+"after the content. In that case, select only the outer tag, for example::"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.language:1
@@ -713,9 +810,11 @@ msgstr "뉴스의 언어입니다. 두 글자 또는 세 글자 길이의 ISO-63
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.masthead_url:1
 msgid ""
-"By default, calibre will use a default image for the masthead (Kindle only)."
-" Override this in your recipe to provide a URL to use as a masthead."
-msgstr "기본적으로 calibre는 마스트헤드에 기본 이미지를 사용합니다(Kindle 전용). 마스트헤드로 사용할 URL을 제공하려면 레시피에서 이 값을 재정의하세요."
+"By default, calibre will use a default image for the masthead. The masthead "
+"is displayed at the top of the generated issue index, including in EPUB "
+"output. It is also used as the masthead for Kindle periodicals. Override "
+"this in your recipe to provide a URL to use as a masthead."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.match_regexps:1
@@ -923,8 +1022,12 @@ msgstr "동시 다운로드 수입니다. 서버가 까다로우면 1로 설정�
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.summary_length:1
-msgid "Max number of characters in the short description"
-msgstr "짧은 설명에 사용할 최대 문자 수입니다."
+msgid ""
+"Approximate maximum number of characters in the short description. To avoid "
+"truncating in the middle of an HTML entity or tag, the description can "
+"extend up to 50 characters past this length to end at a nearby semicolon or "
+"closing angle bracket. An ellipsis is appended when text is omitted."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.template_css:1

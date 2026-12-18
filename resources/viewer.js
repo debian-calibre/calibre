@@ -4536,8 +4536,8 @@ var str = ρσ_str, repr = ρσ_repr;;
     ρσ_modules.utils = {};
     ρσ_modules["book_list.library_data"] = {};
     ρσ_modules.date = {};
-    ρσ_modules.widgets = {};
     ρσ_modules.popups = {};
+    ρσ_modules.widgets = {};
     ρσ_modules.modals = {};
     ρσ_modules.qt = {};
     ρσ_modules.read_book = {};
@@ -4561,19 +4561,20 @@ var str = ρσ_str, repr = ρσ_repr;;
     ρσ_modules["read_book.extract"] = {};
     ρσ_modules["read_book.find"] = {};
     ρσ_modules["read_book.flow_mode"] = {};
+    ρσ_modules["read_book.highlight_anchoring"] = {};
     ρσ_modules["read_book.mathjax"] = {};
     ρσ_modules["read_book.page_turn"] = {};
     ρσ_modules["read_book.paged_mode"] = {};
     ρσ_modules["read_book.referencing"] = {};
-    ρσ_modules["read_book.touch"] = {};
-    ρσ_modules["read_book.smil"] = {};
     ρσ_modules["read_book.shortcuts"] = {};
-    ρσ_modules["read_book.gestures"] = {};
+    ρσ_modules["read_book.smil"] = {};
     ρσ_modules["read_book.hints"] = {};
-    ρσ_modules["book_list.item_list"] = {};
+    ρσ_modules["read_book.touch"] = {};
+    ρσ_modules["read_book.gestures"] = {};
     ρσ_modules.complete = {};
-    ρσ_modules["read_book.highlights"] = {};
     ρσ_modules["read_book.toc"] = {};
+    ρσ_modules["book_list.item_list"] = {};
+    ρσ_modules["read_book.highlights"] = {};
     ρσ_modules["read_book.iframe"] = {};
     ρσ_modules["read_book.open_book"] = {};
     ρσ_modules["read_book.prefs"] = {};
@@ -4590,11 +4591,10 @@ var str = ρσ_str, repr = ρσ_repr;;
     ρσ_modules["read_book.prefs.scrolling"] = {};
     ρσ_modules["read_book.prefs.user_stylesheet"] = {};
     ρσ_modules["read_book.scrollbar"] = {};
-    ρσ_modules["read_book.selection_bar"] = {};
     ρσ_modules["read_book.timers"] = {};
+    ρσ_modules["read_book.selection_bar"] = {};
     ρσ_modules["read_book.read_aloud"] = {};
     ρσ_modules["read_book.read_audio_ebook"] = {};
-    ρσ_modules.worker = {};
     ρσ_modules["book_list.top_bar"] = {};
     ρσ_modules["read_book.accessibility"] = {};
     ρσ_modules["read_book.chrome"] = {};
@@ -4602,20 +4602,21 @@ var str = ρσ_str, repr = ρσ_repr;;
     ρσ_modules["read_book.profiles"] = {};
     ρσ_modules["read_book.word_actions"] = {};
     ρσ_modules["book_list.ui"] = {};
+    ρσ_modules.worker = {};
     ρσ_modules["read_book.search_worker"] = {};
     ρσ_modules["read_book.search"] = {};
+    ρσ_modules["read_book.prefs.touch"] = {};
     ρσ_modules["book_list.details_list"] = {};
     ρσ_modules["read_book.prefs.keyboard"] = {};
-    ρσ_modules["book_list.cover_grid"] = {};
-    ρσ_modules["book_list.home"] = {};
-    ρσ_modules["read_book.prefs.touch"] = {};
-    ρσ_modules["read_book.prefs.selection"] = {};
     ρσ_modules["read_book.prefs.layout"] = {};
     ρσ_modules["read_book.prefs.misc"] = {};
+    ρσ_modules["read_book.prefs.selection"] = {};
+    ρσ_modules["book_list.cover_grid"] = {};
     ρσ_modules["read_book.prefs.main"] = {};
+    ρσ_modules["book_list.home"] = {};
     ρσ_modules["book_list.add"] = {};
-    ρσ_modules["book_list.delete_book"] = {};
     ρσ_modules["book_list.custom_list"] = {};
+    ρσ_modules["book_list.delete_book"] = {};
     ρσ_modules["book_list.search"] = {};
     ρσ_modules["book_list.views"] = {};
     ρσ_modules["book_list.book_details"] = {};
@@ -6451,6 +6452,7 @@ return parser;
             this.pop = LRUCache.prototype.pop.bind(this);
             this.set = LRUCache.prototype.set.bind(this);
             this.get = LRUCache.prototype.get.bind(this);
+            this.peek = LRUCache.prototype.peek.bind(this);
             this.clear = LRUCache.prototype.clear.bind(this);
         }});
         LRUCache.prototype.__init__ = function __init__(size) {
@@ -6508,17 +6510,12 @@ return parser;
         });
         LRUCache.prototype.set = function set(key, val) {
             var self = this;
-            var node, existing;
+            var node;
             node = lru_node(key, val);
-            existing = (ρσ_expr_temp = self.map)[(typeof key === "number" && key < 0) ? ρσ_expr_temp.length + key : key];
-            if (existing) {
-                existing.value = node.value;
-                self.pop(node.key);
-            } else if (self.size > self.limit) {
-                delete self.map[self.tail.key];
-                self.size -= 1;
-                self.tail = self.tail.prev;
-                self.tail.next = null;
+            if ((ρσ_expr_temp = self.map)[(typeof key === "number" && key < 0) ? ρσ_expr_temp.length + key : key]) {
+                self.pop(key);
+            } else if (self.tail !== null && self.size >= self.limit) {
+                self.pop(self.tail.key);
             }
             self.set_head(node);
         };
@@ -6533,13 +6530,26 @@ return parser;
             if (!existing) {
                 return (defval === undefined) ? null : defval;
             }
-            val = existing.value;
+            val = existing.val;
             node = lru_node(key, val);
             self.pop(key);
             self.set_head(node);
             return val;
         };
         if (!LRUCache.prototype.get.__argnames__) Object.defineProperties(LRUCache.prototype.get, {
+            __argnames__ : {value: ["key", "defval"]},
+            __module__ : {value: "lru_cache"}
+        });
+        LRUCache.prototype.peek = function peek(key, defval) {
+            var self = this;
+            var existing;
+            existing = (ρσ_expr_temp = self.map)[(typeof key === "number" && key < 0) ? ρσ_expr_temp.length + key : key];
+            if (!existing) {
+                return (defval === undefined) ? null : defval;
+            }
+            return existing.val;
+        };
+        if (!LRUCache.prototype.peek.__argnames__) Object.defineProperties(LRUCache.prototype.peek, {
             __argnames__ : {value: ["key", "defval"]},
             __module__ : {value: "lru_cache"}
         });
@@ -7346,6 +7356,13 @@ return parser;
                 var ρσ_d = Object.create(null);
                 ρσ_d["default"] = Object.create(null);
                 ρσ_d["category"] = "read_book";
+                return ρσ_d;
+            }).call(this);
+            ρσ_d["long_tap_duration"] = (function(){
+                var ρσ_d = Object.create(null);
+                ρσ_d["default"] = 750;
+                ρσ_d["category"] = "read_book";
+                ρσ_d["is_local"] = true;
                 return ρσ_d;
             }).call(this);
             ρσ_d["cite_text_template"] = (function(){
@@ -9433,7 +9450,7 @@ return parser;
 
     (function(){
         var __name__ = "book_list.library_data";
-        var load_status, library_data, library_data_waiters, substitute_url_library, BROWSE_VISIBLE_FIELDS_SETTING, thumbnail_cache;
+        var load_status, library_data, library_data_waiters, substitute_url_library, BROWSE_VISIBLE_FIELDS_SETTING, THUMBNAIL_SIZE_STEP, thumbnail_cache;
         var absolute_path = ρσ_modules.ajax.absolute_path;
         var ajax = ρσ_modules.ajax.ajax;
 
@@ -9592,6 +9609,30 @@ return parser;
             __module__ : {value: "book_list.library_data"}
         });
 
+        THUMBNAIL_SIZE_STEP = 32;
+        function thumbnail_size(width, height) {
+            var dpr, w, ratio;
+            dpr = window.devicePixelRatio || 1;
+            function rounded(x) {
+                return Math.ceil(x / THUMBNAIL_SIZE_STEP) * THUMBNAIL_SIZE_STEP;
+            };
+            if (!rounded.__argnames__) Object.defineProperties(rounded, {
+                __argnames__ : {value: ["x"]},
+                __module__ : {value: "book_list.library_data"}
+            });
+
+            if (width <= 0 || height <= 0) {
+                return [ rounded(width * dpr), rounded(height * dpr) ];
+            }
+            w = rounded(width * dpr);
+            ratio = Math.round(100 * height / width) / 100;
+            return [ w, rounded(w * ratio) ];
+        };
+        if (!thumbnail_size.__argnames__) Object.defineProperties(thumbnail_size, {
+            __argnames__ : {value: ["width", "height"]},
+            __module__ : {value: "book_list.library_data"}
+        });
+
         function thumbnail_url() {
             var book_id = ( 0 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true) ? undefined : arguments[0];
             var width = ( 1 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true) ? undefined : arguments[1];
@@ -9606,8 +9647,12 @@ return parser;
             if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "fill")){
                 fill = ρσ_kwargs_obj.fill;
             }
-            var query, prefix, lid, version;
-            query = "sz=" + ρσ_str.format("{}", Math.ceil(width * window.devicePixelRatio)) + "x" + ρσ_str.format("{}", Math.ceil(height * window.devicePixelRatio)) + "";
+            var ρσ_unpack, query, prefix, lid, version;
+            ρσ_unpack = thumbnail_size(width, height);
+ρσ_unpack = ρσ_unpack_asarray(2, ρσ_unpack);
+            width = ρσ_unpack[0];
+            height = ρσ_unpack[1];
+            query = "sz=" + ρσ_str.format("{}", width) + "x" + ρσ_str.format("{}", height) + "";
             if (fill) {
                 query += "&fill=1";
             }
@@ -9738,6 +9783,7 @@ return parser;
                 item = (function(){
                     var ρσ_d = Object.create(null);
                     ρσ_d["img"] = img;
+                    ρσ_d["url"] = url;
                     ρσ_d["load_type"] = null;
                     ρσ_d["callbacks"] = [ callback ];
                     return ρσ_d;
@@ -9767,11 +9813,17 @@ return parser;
         });
         ThumbnailCache.prototype.load_finished = function load_finished(item, load_type) {
             var self = this;
-            var img, callback;
+            var img, ρσ_unpack, callbacks, callback;
             item.load_type = load_type;
+            if (load_type !== "load" && self.cache.peek(item.url) === item) {
+                self.cache.pop(item.url);
+            }
             img = item.img;
             img.onload = img.onerror = img.onabort = null;
-            var ρσ_Iter43 = item.callbacks;
+            ρσ_unpack = [item.callbacks, []];
+            callbacks = ρσ_unpack[0];
+            item.callbacks = ρσ_unpack[1];
+            var ρσ_Iter43 = callbacks;
             ρσ_Iter43 = ((typeof ρσ_Iter43[Symbol.iterator] === "function") ? (ρσ_Iter43 instanceof Map ? ρσ_Iter43.keys() : ρσ_Iter43) : Object.keys(ρσ_Iter43));
             for (var ρσ_Index43 of ρσ_Iter43) {
                 callback = ρσ_Index43;
@@ -9824,6 +9876,7 @@ return parser;
         ρσ_modules["book_list.library_data"].library_data_waiters = library_data_waiters;
         ρσ_modules["book_list.library_data"].substitute_url_library = substitute_url_library;
         ρσ_modules["book_list.library_data"].BROWSE_VISIBLE_FIELDS_SETTING = BROWSE_VISIBLE_FIELDS_SETTING;
+        ρσ_modules["book_list.library_data"].THUMBNAIL_SIZE_STEP = THUMBNAIL_SIZE_STEP;
         ρσ_modules["book_list.library_data"].thumbnail_cache = thumbnail_cache;
         ρσ_modules["book_list.library_data"].set_substitute_url_library = set_substitute_url_library;
         ρσ_modules["book_list.library_data"].current_library_id = current_library_id;
@@ -9834,6 +9887,7 @@ return parser;
         ρσ_modules["book_list.library_data"].remove_book = remove_book;
         ρσ_modules["book_list.library_data"].book_after = book_after;
         ρσ_modules["book_list.library_data"].cover_version = cover_version;
+        ρσ_modules["book_list.library_data"].thumbnail_size = thumbnail_size;
         ρσ_modules["book_list.library_data"].thumbnail_url = thumbnail_url;
         ρσ_modules["book_list.library_data"].cover_url = cover_url;
         ρσ_modules["book_list.library_data"].download_url = download_url;
@@ -10218,665 +10272,6 @@ return parser;
         ρσ_modules.date.am_pm_pat = am_pm_pat;
         ρσ_modules.date.as_iso = as_iso;
         ρσ_modules.date.format_date = format_date;
-    })();
-
-    (function(){
-        var __name__ = "widgets";
-        var CHOICE_LIST_CLASS;
-        var E = ρσ_modules.elementmaker.E;
-
-        var _ = ρσ_modules.gettext.gettext;
-
-        var get_color = ρσ_modules["book_list.theme"].get_color;
-
-        var build_rule = ρσ_modules.dom.build_rule;
-        var clear = ρσ_modules.dom.clear;
-        var svgicon = ρσ_modules.dom.svgicon;
-        var create_keyframes = ρσ_modules.dom.create_keyframes;
-        var set_css = ρσ_modules.dom.set_css;
-        var change_icon_image = ρσ_modules.dom.change_icon_image;
-        var add_extra_css = ρσ_modules.dom.add_extra_css;
-        var ensure_id = ρσ_modules.dom.ensure_id;
-        var make_link_a_button = ρσ_modules.dom.make_link_a_button;
-
-        function create_button() {
-            var text = ( 0 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true) ? undefined : arguments[0];
-            var icon = (arguments[1] === undefined || ( 1 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_button.__defaults__.icon : arguments[1];
-            var action = (arguments[2] === undefined || ( 2 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_button.__defaults__.action : arguments[2];
-            var tooltip = (arguments[3] === undefined || ( 3 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_button.__defaults__.tooltip : arguments[3];
-            var highlight = (arguments[4] === undefined || ( 4 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_button.__defaults__.highlight : arguments[4];
-            var download_filename = (arguments[5] === undefined || ( 5 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_button.__defaults__.download_filename : arguments[5];
-            var class_ = (arguments[6] === undefined || ( 6 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_button.__defaults__.class_ : arguments[6];
-            var ρσ_kwargs_obj = arguments[arguments.length-1];
-            if (ρσ_kwargs_obj === null || typeof ρσ_kwargs_obj !== "object" || ρσ_kwargs_obj [ρσ_kwargs_symbol] !== true) ρσ_kwargs_obj = {};
-            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "icon")){
-                icon = ρσ_kwargs_obj.icon;
-            }
-            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "action")){
-                action = ρσ_kwargs_obj.action;
-            }
-            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "tooltip")){
-                tooltip = ρσ_kwargs_obj.tooltip;
-            }
-            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "highlight")){
-                highlight = ρσ_kwargs_obj.highlight;
-            }
-            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "download_filename")){
-                download_filename = ρσ_kwargs_obj.download_filename;
-            }
-            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "class_")){
-                class_ = ρσ_kwargs_obj.class_;
-            }
-            var ic, cls, ans;
-            ic = "";
-            if (icon) {
-                ic = svgicon(icon);
-                if (text) {
-                    text = " " + text;
-                }
-            }
-            cls = ("calibre-push-button " + (class_ || "")).strip();
-            if (highlight) {
-                cls = (cls + " calibre-primary-button").strip();
-            }
-            ans = make_link_a_button(ρσ_interpolate_kwargs.call(E, E.a, [ic, E.span(text)].concat([ρσ_desugar_kwargs({class_: cls, title: tooltip || ""})])));
-            if (download_filename && "download" in ans) {
-                ans.setAttribute("download", download_filename);
-            }
-            if (action !== null) {
-                if (typeof action === "string") {
-                    ans.setAttribute("href", action);
-                } else {
-                    ans.addEventListener("click", (function() {
-                        var ρσ_anonfunc = function (event) {
-                            [event.preventDefault(), action(event)];
-                        };
-                        if (!ρσ_anonfunc.__argnames__) Object.defineProperties(ρσ_anonfunc, {
-                            __argnames__ : {value: ["event"]},
-                            __module__ : {value: "widgets"}
-                        });
-                        return ρσ_anonfunc;
-                    })());
-                }
-            }
-            return ans;
-        };
-        if (!create_button.__defaults__) Object.defineProperties(create_button, {
-            __defaults__ : {value: {icon:null, action:null, tooltip:null, highlight:false, download_filename:null, class_:""}},
-            __handles_kwarg_interpolation__ : {value: true},
-            __argnames__ : {value: ["text", "icon", "action", "tooltip", "highlight", "download_filename", "class_"]},
-            __module__ : {value: "widgets"}
-        });
-
-        function create_pager_widget(on_prev, on_next) {
-            var prev_btn, next_btn, buttons_container, top_row, middle_row, container;
-            function create_pager_button(is_prev, label, icon, onclick) {
-                var a;
-                a = ρσ_interpolate_kwargs.call(E, E.a, [svgicon(icon), E.span(label)].concat([ρσ_desugar_kwargs({href: "javascript:void(0)", class_: "calibre-push-button"})]));
-                if (!is_prev) {
-                    a.insertBefore(a.firstChild.nextSibling, a.firstChild);
-                }
-                a.addEventListener("click", (function() {
-                    var ρσ_anonfunc = function (evt) {
-                        evt.preventDefault();
-                        onclick();
-                    };
-                    if (!ρσ_anonfunc.__argnames__) Object.defineProperties(ρσ_anonfunc, {
-                        __argnames__ : {value: ["evt"]},
-                        __module__ : {value: "widgets"}
-                    });
-                    return ρσ_anonfunc;
-                })());
-                return a;
-            };
-            if (!create_pager_button.__argnames__) Object.defineProperties(create_pager_button, {
-                __argnames__ : {value: ["is_prev", "label", "icon", "onclick"]},
-                __module__ : {value: "widgets"}
-            });
-
-            prev_btn = create_pager_button(true, _("Prev"), "chevron-left", on_prev);
-            next_btn = create_pager_button(false, _("Next"), "chevron-right", on_next);
-            buttons_container = ρσ_interpolate_kwargs.call(E, E.div, [prev_btn, E.div(), next_btn].concat([ρσ_desugar_kwargs({class_: "bottom-row"})]));
-            top_row = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({class_: "top-row hidden"})]);
-            middle_row = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({class_: "middle-row hidden"})]);
-            container = ρσ_interpolate_kwargs.call(E, E.div, [top_row, E.hr(), middle_row, E.hr(), buttons_container].concat([ρσ_desugar_kwargs({class_: "calibre-pager-widget calibre-group-box"})]));
-            function update_container_visibility() {
-                container.style.display = (buttons_container.classList.contains("hidden") && top_row.classList.contains("hidden") && middle_row.classList.contains("hidden")) ? "none" : "";
-            };
-            if (!update_container_visibility.__module__) Object.defineProperties(update_container_visibility, {
-                __module__ : {value: "widgets"}
-            });
-
-            function set_enabled(has_prev, has_next) {
-                prev_btn.setAttribute("aria-disabled", (has_prev) ? "false" : "true");
-                next_btn.setAttribute("aria-disabled", (has_next) ? "false" : "true");
-                if (has_prev || has_next) {
-                    buttons_container.classList.remove("hidden");
-                } else {
-                    buttons_container.classList.add("hidden");
-                }
-                update_container_visibility();
-            };
-            if (!set_enabled.__argnames__) Object.defineProperties(set_enabled, {
-                __argnames__ : {value: ["has_prev", "has_next"]},
-                __module__ : {value: "widgets"}
-            });
-
-            function set_visible(which, visible) {
-                if (visible) {
-                    which.classList.remove("hidden");
-                } else {
-                    which.classList.add("hidden");
-                }
-                update_container_visibility();
-            };
-            if (!set_visible.__argnames__) Object.defineProperties(set_visible, {
-                __argnames__ : {value: ["which", "visible"]},
-                __module__ : {value: "widgets"}
-            });
-
-            return (function(){
-                var ρσ_d = Object.create(null);
-                ρσ_d["container"] = container;
-                ρσ_d["count_msg"] = buttons_container.firstChild.nextSibling;
-                ρσ_d["prev_btn"] = prev_btn;
-                ρσ_d["next_btn"] = next_btn;
-                ρσ_d["set_enabled"] = set_enabled;
-                ρσ_d["top_row"] = top_row;
-                ρσ_d["middle_row"] = middle_row;
-                ρσ_d["set_top_row_visibility"] = (function() {
-                    var ρσ_anonfunc = function (visible) {
-                        set_visible(top_row, visible);
-                    };
-                    if (!ρσ_anonfunc.__argnames__) Object.defineProperties(ρσ_anonfunc, {
-                        __argnames__ : {value: ["visible"]},
-                        __module__ : {value: "widgets"}
-                    });
-                    return ρσ_anonfunc;
-                })();
-                ρσ_d["set_middle_row_visibility"] = (function() {
-                    var ρσ_anonfunc = function (visible) {
-                        set_visible(middle_row, visible);
-                    };
-                    if (!ρσ_anonfunc.__argnames__) Object.defineProperties(ρσ_anonfunc, {
-                        __argnames__ : {value: ["visible"]},
-                        __module__ : {value: "widgets"}
-                    });
-                    return ρσ_anonfunc;
-                })();
-                return ρσ_d;
-            }).call(this);
-        };
-        if (!create_pager_widget.__argnames__) Object.defineProperties(create_pager_widget, {
-            __argnames__ : {value: ["on_prev", "on_next"]},
-            __module__ : {value: "widgets"}
-        });
-
-        create_pager_widget.style = "\ndiv.calibre-pager-widget {\n    display: flex;\n    flex-direction: column;\n\n    & > hr {\n        margin-top: 0.9ex; margin-bottom: 0.9ex;\n    }\n\n    & > .top-row {\n        display: flex;\n        overflow: hidden;\n        gap: 0.75rem;\n    }\n\n    & > .middle-row {\n        display: flex;\n        overflow: hidden;\n        flex-wrap: wrap;\n        gap: 0.75rem;\n    }\n\n    & > .bottom-row {\n        display: flex;\n        align-items: center;\n        justify-content: space-between;\n        gap: 0.75rem;\n        flex-wrap: wrap;\n        min-width: 0;\n        width: 100%;\n        box-sizing: border-box;\n\n        & > :first-child, & > :last-child {\n            display: flex;\n            align-items: center;\n            gap: 0.5rem;\n            flex: 1 1 auto;\n            min-width: 0;\n            max-width: 100%;\n        }\n\n        & > :first-child { justify-content: flex-start; }\n        & > :last-child { justify-content: flex-end; }\n        & > :nth-child(2) {\n            text-align: center;\n            display: block;\n            text-overflow: ellipsis;\n        }\n    }\n\n    & > .hidden {\n        display: none;\n        & + hr { display: none; }\n    }\n    & > hr:has(+ .hidden) { display: none; }\n\n}\n";
-        function create_select(title, current_value, options) {
-            var sel, ρσ_unpack, value, text, container;
-            sel = ρσ_interpolate_kwargs.call(E, E.select, [ρσ_desugar_kwargs({title: title})]);
-            var ρσ_Iter45 = Object.entries(options);
-            ρσ_Iter45 = ((typeof ρσ_Iter45[Symbol.iterator] === "function") ? (ρσ_Iter45 instanceof Map ? ρσ_Iter45.keys() : ρσ_Iter45) : Object.keys(ρσ_Iter45));
-            for (var ρσ_Index45 of ρσ_Iter45) {
-                ρσ_unpack = ρσ_Index45;
-                value = ρσ_unpack[0];
-                text = ρσ_unpack[1];
-                sel.appendChild(ρσ_interpolate_kwargs.call(E, E.option, [text].concat([ρσ_desugar_kwargs({value: value})])));
-            }
-            sel.value = current_value;
-            container = ρσ_interpolate_kwargs.call(E, E.div, [sel, E.span(svgicon("angle-down"))].concat([ρσ_desugar_kwargs({data_component: "select"})]));
-            return [container, sel];
-        };
-        if (!create_select.__argnames__) Object.defineProperties(create_select, {
-            __argnames__ : {value: ["title", "current_value", "options"]},
-            __module__ : {value: "widgets"}
-        });
-
-        create_select.style = "\ndiv[data-component=select] {\n    display: inline-flex;\n    position: relative;\n    align-items: center;\n    flex-shrink: 0;\n\n    & > select {\n        appearance: none;\n        margin: 0;\n        padding: 0.35rem 2.0em 0.35rem 0.65rem;\n        border-radius: 999px;\n        border: var(--calibre-border-style-subtle);\n        background-color: var(--calibre-color-window-background);\n        color: var(--calibre-color-window-foreground);\n        align-self: center;\n        box-sizing: border-box;\n\n        &:hover {\n            background-color: var(--calibre-color-primary-light);\n            border: var(--calibre-border-style);\n        }\n        &:focus {\n            outline: none;\n            border: var(--calibre-border-style-subtle);\n        }\n\n        & > option {\n            background-color: var(--calibre-color-window-background);\n            color: var(--calibre-color-input-foreground);\n            &:checked { outline-color: var(--calibre-color-primary); }\n            &:hover {\n                background-color: var(--calibre-color-window-background);\n                color: var(--calibre-color-primary);\n            }\n        }\n    }\n    & > span {\n        position: absolute;\n        right: 0.65em;\n        top: 50%;\n        transform: translateY(-50%);\n        pointer-events: none;\n        opacity: 0.75;\n        color: currentColor;\n        display: inline-flex;\n        align-items: center;\n        justify-content: center;\n\n        & > svg {\n            width: 1em;\n            height: 1em;\n            flex-shrink: 0;\n        }\n    }\n}\n";
-        function create_spinner(height, width) {
-            var ans;
-            ans = svgicon("cog", height, width);
-            ans.classList.add("spin");
-            return ans;
-        };
-        if (!create_spinner.__argnames__) Object.defineProperties(create_spinner, {
-            __argnames__ : {value: ["height", "width"]},
-            __module__ : {value: "widgets"}
-        });
-
-        create_spinner.style = ρσ_interpolate_kwargs.call(this, build_rule, [".spin"].concat([ρσ_desugar_kwargs({animation: "spin 2s infinite linear"})]));
-        create_spinner.style += create_keyframes("spin", "from { transform: rotate(0deg); } to { transform: rotate(359deg);}");
-        function Breadcrumbs() {
-            if (this.ρσ_object_id === undefined) Object.defineProperty(this, "ρσ_object_id", {"value":++ρσ_object_counter});
-            Breadcrumbs.prototype.__init__.apply(this, arguments);
-        }
-        Object.defineProperties(Breadcrumbs.prototype,  {
-            "container": {
-                "enumerable": true, 
-                "get": function container() {
-                    var self = this;
-                    return document.getElementById(self.container_id);
-                }, 
-                "set": function () { throw new AttributeError("can't set attribute") }
-            }, 
-        });
-        Breadcrumbs.prototype.__init__ = function __init__(container) {
-            var self = this;
-            self.container_id = ensure_id(container, "calibre-breadcrumbs-");
-            container.classList.add("calibre-breadcrumbs");
-            clear(container);
-        };
-        if (!Breadcrumbs.prototype.__init__.__argnames__) Object.defineProperties(Breadcrumbs.prototype.__init__, {
-            __argnames__ : {value: ["container"]},
-            __module__ : {value: "widgets"}
-        });
-        Breadcrumbs.__argnames__ = Breadcrumbs.prototype.__init__.__argnames__;
-        Breadcrumbs.__handles_kwarg_interpolation__ = Breadcrumbs.prototype.__init__.__handles_kwarg_interpolation__;
-        Breadcrumbs.prototype.reset = function reset() {
-            var self = this;
-            clear(self.container);
-        };
-        if (!Breadcrumbs.prototype.reset.__module__) Object.defineProperties(Breadcrumbs.prototype.reset, {
-            __module__ : {value: "widgets"}
-        });
-        Breadcrumbs.prototype.add_crumb = function add_crumb(callback) {
-            var self = this;
-            var li;
-            li = E.li();
-            if (callback) {
-                li.addEventListener("click", callback);
-            }
-            self.container.appendChild(li);
-            return li;
-        };
-        if (!Breadcrumbs.prototype.add_crumb.__argnames__) Object.defineProperties(Breadcrumbs.prototype.add_crumb, {
-            __argnames__ : {value: ["callback"]},
-            __module__ : {value: "widgets"}
-        });
-        Breadcrumbs.prototype.__repr__ = function __repr__ () {
-                        return "<" + __name__ + "." + this.constructor.name + " #" + this.ρσ_object_id + ">";
-        };
-        Breadcrumbs.prototype.__str__ = function __str__ () {
-            return this.__repr__();
-        };
-        Object.defineProperty(Breadcrumbs.prototype, "__bases__", {value: []});
-        Breadcrumbs.prototype.STYLE_RULES = ρσ_interpolate_kwargs.call(this, build_rule, [".calibre-breadcrumbs"].concat([ρσ_desugar_kwargs({user_select: "none", white_space: "nowrap", background_color: get_color("window-background2"), z_index: "-1", border_radius: "10px", margin: "1ex 1em", margin_bottom: "0"})]));
-        Breadcrumbs.prototype.STYLE_RULES += ρσ_interpolate_kwargs.call(this, build_rule, [".calibre-breadcrumbs > li"].concat([ρσ_desugar_kwargs({cursor: "pointer", display: "inline-block", line_height: "26px", margin: "0 9px 0 -10px", padding: "0.5ex 1rem", position: "relative"})]));
-        Breadcrumbs.prototype.STYLE_RULES += ρσ_interpolate_kwargs.call(this, build_rule, [".calibre-breadcrumbs > li:hover"].concat([ρσ_desugar_kwargs({color: get_color("window-hover-foreground")})]));
-        Breadcrumbs.prototype.STYLE_RULES += ρσ_interpolate_kwargs.call(this, build_rule, [".calibre-breadcrumbs > li:active"].concat([ρσ_desugar_kwargs({color: get_color("window-hover-foreground"), transform: "scale(1.5)"})]));
-        Breadcrumbs.prototype.STYLE_RULES += ρσ_interpolate_kwargs.call(this, build_rule, [".calibre-breadcrumbs > li:before, .calibre-breadcrumbs > li:after"].concat([ρσ_desugar_kwargs({border_right: "2px solid currentColor", content: "\"\"", display: "block", height: "50%", position: "absolute", left: "0", top: "0", right: "0", transform: "skewX(45deg)"})]));
-        Breadcrumbs.prototype.STYLE_RULES += ρσ_interpolate_kwargs.call(this, build_rule, [".calibre-breadcrumbs > li:after"].concat([ρσ_desugar_kwargs({bottom: "0", top: "auto", transform: "skewX(-45deg)"})]));
-        Breadcrumbs.prototype.STYLE_RULES += ρσ_interpolate_kwargs.call(this, build_rule, [".calibre-breadcrumbs > li:last-of-type:before, .calibre-breadcrumbs > li:last-of-type:after"].concat([ρσ_desugar_kwargs({display: "none"})]));
-        
-
-        function set_tree_node_expanded(item, expanded) {
-            var button;
-            button = item.querySelector(":scope > .tree-item-header > .tree-item-toggle");
-            if (!button) {
-                return;
-            }
-            item.dataset.treeState = (expanded) ? "open" : "closed";
-            item.lastChild.style.display = (expanded) ? "block" : "none";
-            button.setAttribute("aria-expanded", (expanded) ? "true" : "false");
-            change_icon_image(button.firstChild, (expanded) ? "caret-down" : "caret-right");
-        };
-        if (!set_tree_node_expanded.__argnames__) Object.defineProperties(set_tree_node_expanded, {
-            __argnames__ : {value: ["item", "expanded"]},
-            __module__ : {value: "widgets"}
-        });
-
-        function create_tree(root, populate_data, onclick) {
-            var container;
-            container = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({class_: "simple-tree"})]);
-            ρσ_interpolate_kwargs.call(this, set_css, [container].concat([ρσ_desugar_kwargs({overflow: "auto"})]));
-            function toggle_node(event) {
-                var item;
-                event.stopPropagation();
-                item = event.currentTarget.closest("[data-tree-state]");
-                set_tree_node_expanded(item, item.dataset.treeState === "closed");
-            };
-            if (!toggle_node.__argnames__) Object.defineProperties(toggle_node, {
-                __argnames__ : {value: ["event"]},
-                __module__ : {value: "widgets"}
-            });
-
-            function bullet(icon) {
-                var ans;
-                ans = svgicon(icon, "2ex", "2ex");
-                ans.style.minWidth = "2ex";
-                ans.style.minHeight = "2ex";
-                ans.setAttribute("aria-hidden", "true");
-                return ans;
-            };
-            if (!bullet.__argnames__) Object.defineProperties(bullet, {
-                __argnames__ : {value: ["icon"]},
-                __module__ : {value: "widgets"}
-            });
-
-            function process_node(node, parent_container, level) {
-                var ul, icon, li, title, button, child;
-                if (ρσ_exists.d(node.children).length) {
-                    ul = E.div();
-                    parent_container.appendChild(ul);
-                    var ρσ_Iter46 = node.children;
-                    ρσ_Iter46 = ((typeof ρσ_Iter46[Symbol.iterator] === "function") ? (ρσ_Iter46 instanceof Map ? ρσ_Iter46.keys() : ρσ_Iter46) : Object.keys(ρσ_Iter46));
-                    for (var ρσ_Index46 of ρσ_Iter46) {
-                        child = ρσ_Index46;
-                        icon = (ρσ_exists.d(child.children).length) ? "caret-right" : null;
-                        li = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_interpolate_kwargs.call(E, E.div, [bullet(icon), E.span(" "), ρσ_interpolate_kwargs.call(E, E.a, [ρσ_desugar_kwargs({href: "javascript: void(0)", class_: "tree-item-title", onclick: (function() {
-                            var ρσ_anonfunc = function (event) {
-                                if (onclick) {
-                                    if (event.button === 0) {
-                                        [event.preventDefault(), event.stopPropagation()];
-                                    }
-                                    onclick(event, event.currentTarget.parentNode.parentNode);
-                                }
-                            };
-                            if (!ρσ_anonfunc.__argnames__) Object.defineProperties(ρσ_anonfunc, {
-                                __argnames__ : {value: ["event"]},
-                                __module__ : {value: "widgets"}
-                            });
-                            return ρσ_anonfunc;
-                        })()})])].concat([ρσ_desugar_kwargs({class_: "tree-item-header", style: "display:flex; align-items: center"})])), ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({style: "display:none", data_tree_subtree_container: "1"})])].concat([ρσ_desugar_kwargs({style: "display:flex; flex-direction:column; margin: 1ex 1em; margin-left: {}em".format(level + 1), data_tree_state: "closed"})]));
-                        ul.appendChild(li);
-                        populate_data(child, li, li.firstChild.lastChild);
-                        if (icon) {
-                            title = li.firstChild.lastChild;
-                            button = ρσ_interpolate_kwargs.call(E, E.button, [li.firstChild.firstChild].concat([ρσ_desugar_kwargs({type: "button", class_: "calibre-plain-button tree-item-toggle", aria_expanded: "false", aria_controls: ensure_id(li.lastChild, "tree-subtree"), onclick: toggle_node})]));
-                            if (title.textContent.trim()) {
-                                button.setAttribute("aria-labelledby", ensure_id(title, "tree-title"));
-                            } else {
-                                button.setAttribute("aria-label", _("Expand/collapse"));
-                            }
-                            li.firstChild.insertBefore(button, li.firstChild.firstChild);
-                            process_node(child, li.lastChild, level + 1);
-                        }
-                    }
-                }
-            };
-            if (!process_node.__argnames__) Object.defineProperties(process_node, {
-                __argnames__ : {value: ["node", "parent_container", "level"]},
-                __module__ : {value: "widgets"}
-            });
-
-            if (root) {
-                process_node(root, container, 0);
-            }
-            return container;
-        };
-        if (!create_tree.__argnames__) Object.defineProperties(create_tree, {
-            __argnames__ : {value: ["root", "populate_data", "onclick"]},
-            __module__ : {value: "widgets"}
-        });
-
-        function find_text_in_tree(container, q) {
-            var last_match, lm, before, seen, ans, a;
-            q = q.lower();
-            last_match = container.querySelector("a[data-tree-last-match]");
-            if (last_match) {
-                last_match.parentNode.style.backgroundColor = "transparent";
-                last_match.parentNode.style.borderRadius = "0";
-                lm = last_match.getAttribute("data-tree-last-match");
-                last_match.removeAttribute("data-tree-last-match");
-                if (lm !== q) {
-                    last_match = null;
-                }
-            }
-            if (!q) {
-                return;
-            }
-            before = [];
-            seen = false;
-            ans = null;
-            var ρσ_Iter47 = container.querySelectorAll("a.tree-item-title");
-            ρσ_Iter47 = ((typeof ρσ_Iter47[Symbol.iterator] === "function") ? (ρσ_Iter47 instanceof Map ? ρσ_Iter47.keys() : ρσ_Iter47) : Object.keys(ρσ_Iter47));
-            for (var ρσ_Index47 of ρσ_Iter47) {
-                a = ρσ_Index47;
-                if (a === last_match) {
-                    seen = true;
-                } else {
-                    if (ρσ_not_equals(a.textContent.lower().indexOf(q), -1)) {
-                        if (seen) {
-                            ans = a;
-                            break;
-                        }
-                        if (last_match === null) {
-                            ans = a;
-                            break;
-                        }
-                        before.push(a);
-                    }
-                }
-            }
-            if (!ans && before.length) {
-                ans = before[0];
-            }
-            ans = ans || last_match;
-            if (ans) {
-                ans.dataset.treeLastMatch = q;
-            }
-            if (ans) {
-                ans.parentNode.style.backgroundColor = get_color("tree-highlight-item");
-                ans.parentNode.style.borderRadius = "5px";
-                ans = ans.parentNode.parentNode;
-            }
-            return ans;
-        };
-        if (!find_text_in_tree.__argnames__) Object.defineProperties(find_text_in_tree, {
-            __argnames__ : {value: ["container", "q"]},
-            __module__ : {value: "widgets"}
-        });
-
-        function scroll_tree_item_into_view(item) {
-            var p;
-            p = ρσ_exists.d(item.parentNode).parentNode;
-            while (p && p.getAttribute("data-tree-subtree-container")) {
-                set_tree_node_expanded(p.parentNode, true);
-                p = ρσ_exists.d(ρσ_exists.d(p.parentNode).parentNode).parentNode;
-            }
-            item.scrollIntoView();
-        };
-        if (!scroll_tree_item_into_view.__argnames__) Object.defineProperties(scroll_tree_item_into_view, {
-            __argnames__ : {value: ["item"]},
-            __module__ : {value: "widgets"}
-        });
-
-        CHOICE_LIST_CLASS = "calibre-choice-list";
-        function choice_list_items(ul) {
-            return ul.querySelectorAll("[role=radio]");
-        };
-        if (!choice_list_items.__argnames__) Object.defineProperties(choice_list_items, {
-            __argnames__ : {value: ["ul"]},
-            __module__ : {value: "widgets"}
-        });
-
-        function choice_group(li) {
-            return li.closest("[role=radiogroup], ul");
-        };
-        if (!choice_group.__argnames__) Object.defineProperties(choice_group, {
-            __argnames__ : {value: ["li"]},
-            __module__ : {value: "widgets"}
-        });
-
-        function current_choice(container) {
-            return container.querySelector("[role=radio][aria-checked=true]");
-        };
-        if (!current_choice.__argnames__) Object.defineProperties(current_choice, {
-            __argnames__ : {value: ["container"]},
-            __module__ : {value: "widgets"}
-        });
-
-        function set_current_choice(li, focus) {
-            var is_current, x;
-            var ρσ_Iter48 = choice_list_items(choice_group(li));
-            ρσ_Iter48 = ((typeof ρσ_Iter48[Symbol.iterator] === "function") ? (ρσ_Iter48 instanceof Map ? ρσ_Iter48.keys() : ρσ_Iter48) : Object.keys(ρσ_Iter48));
-            for (var ρσ_Index48 of ρσ_Iter48) {
-                x = ρσ_Index48;
-                is_current = x === li;
-                x.setAttribute("aria-checked", (is_current) ? "true" : "false");
-                x.setAttribute("tabindex", (is_current) ? "0" : "-1");
-            }
-            if (focus) {
-                li.focus();
-            }
-        };
-        if (!set_current_choice.__argnames__) Object.defineProperties(set_current_choice, {
-            __argnames__ : {value: ["li", "focus"]},
-            __module__ : {value: "widgets"}
-        });
-
-        function choose(li, focus) {
-            var ul;
-            set_current_choice(li, focus);
-            ul = choice_group(li);
-            if (ul.on_choice_changed) {
-                ul.on_choice_changed(li);
-            }
-        };
-        if (!choose.__argnames__) Object.defineProperties(choose, {
-            __argnames__ : {value: ["li", "focus"]},
-            __module__ : {value: "widgets"}
-        });
-
-        function choice_clicked(ev) {
-            choose(ev.currentTarget);
-        };
-        if (!choice_clicked.__argnames__) Object.defineProperties(choice_clicked, {
-            __argnames__ : {value: ["ev"]},
-            __module__ : {value: "widgets"}
-        });
-
-        function choice_keydown(ev) {
-            var li, form, items, idx, target;
-            if (ev.altKey || ev.ctrlKey || ev.metaKey) {
-                return;
-            }
-            li = ev.currentTarget;
-            if (ev.key === "Enter") {
-                form = li.closest("form");
-                if (form) {
-                    [ev.preventDefault(), ev.stopPropagation()];
-                    form.requestSubmit();
-                }
-                return;
-            }
-            items = choice_list_items(choice_group(li));
-            idx = Array.prototype.indexOf.call(items, li);
-            if (ev.key === "ArrowRight" || ev.key === "ArrowDown") {
-                target = items[ρσ_bound_index((idx + 1) % items.length, items)];
-            } else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") {
-                target = items[ρσ_bound_index((idx - 1 + items.length) % items.length, items)];
-            } else if (ev.key === "Home") {
-                target = items[0];
-            } else if (ev.key === "End") {
-                target = items[ρσ_bound_index(items.length - 1, items)];
-            } else if (ev.key === " ") {
-                target = li;
-            } else {
-                return;
-            }
-            [ev.preventDefault(), ev.stopPropagation()];
-            choose(target, true);
-        };
-        if (!choice_keydown.__argnames__) Object.defineProperties(choice_keydown, {
-            __argnames__ : {value: ["ev"]},
-            __module__ : {value: "widgets"}
-        });
-
-        function fill_choice_list(ul, values, current, render_choice) {
-            var checked, li, value;
-            clear(ul);
-            checked = null;
-            var ρσ_Iter49 = values;
-            ρσ_Iter49 = ((typeof ρσ_Iter49[Symbol.iterator] === "function") ? (ρσ_Iter49 instanceof Map ? ρσ_Iter49.keys() : ρσ_Iter49) : Object.keys(ρσ_Iter49));
-            for (var ρσ_Index49 of ρσ_Iter49) {
-                value = ρσ_Index49;
-                li = ρσ_interpolate_kwargs.call(E, E.li, [ρσ_desugar_kwargs({role: "radio", aria_checked: "false", tabindex: "-1", data_value: value + "", onclick: choice_clicked, onkeydown: choice_keydown})]);
-                render_choice(li, value);
-                ul.appendChild(li);
-                if (value === current) {
-                    checked = li;
-                }
-            }
-            if (checked) {
-                set_current_choice(checked);
-            } else if (ul.firstChild) {
-                ul.firstChild.setAttribute("tabindex", "0");
-            }
-        };
-        if (!fill_choice_list.__argnames__) Object.defineProperties(fill_choice_list, {
-            __argnames__ : {value: ["ul", "values", "current", "render_choice"]},
-            __module__ : {value: "widgets"}
-        });
-
-        function create_choice_list(name, values, current, render_choice, on_change) {
-            var ul;
-            ul = ρσ_interpolate_kwargs.call(E, E.ul, [ρσ_desugar_kwargs({class_: CHOICE_LIST_CLASS, role: "radiogroup"})]);
-            if (name) {
-                ul.setAttribute("aria-label", name);
-            }
-            ul.on_choice_changed = on_change;
-            fill_choice_list(ul, values, current, render_choice);
-            return ul;
-        };
-        if (!create_choice_list.__argnames__) Object.defineProperties(create_choice_list, {
-            __argnames__ : {value: ["name", "values", "current", "render_choice", "on_change"]},
-            __module__ : {value: "widgets"}
-        });
-
-        function focus_choice_list(ul) {
-            var li;
-            li = ul.querySelector("[role=radio][tabindex=\"0\"]");
-            if (li) {
-                li.focus();
-            }
-        };
-        if (!focus_choice_list.__argnames__) Object.defineProperties(focus_choice_list, {
-            __argnames__ : {value: ["ul"]},
-            __module__ : {value: "widgets"}
-        });
-
-        add_extra_css((function() {
-            var ρσ_anonfunc = function () {
-                var ans;
-                ans = "a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none } a::-moz-focus-inner, button::-moz-focus-inner { border: 0 }\n";
-                ans += ρσ_interpolate_kwargs.call(this, build_rule, ["." + ρσ_str.format("{}", CHOICE_LIST_CLASS) + " > [role=radio]:focus-visible"].concat([ρσ_desugar_kwargs({outline: "2px solid " + get_color("link-foreground"), outline_offset: "2px"})]));
-                ans += ".simple-link { cursor: pointer } .simple-link:hover { color: HC } .simple-link:active { transform: scale(1.5) }\n".replace("HC", get_color("window-hover-foreground"));
-                ans += "\n        .simple-tree button.tree-item-toggle {\n            display: flex;\n            flex-shrink: 0;\n        }\n        /* Leave room before the title for the focus ring drawn around the\n        disclosure button. Applied to every title so that leaf and branch\n        titles stay aligned. */\n        .simple-tree .tree-item-header > a.tree-item-title {\n            margin-inline-start: 0.3em;\n        }\n        a.tree-item-title {\n            color: currentColor;\n            cursor: pointer;\n            text-decoration: none;\n            &:hover, &:active {\n                color: var(--calibre-color-primary);\n                text-decoration: none;\n            }\n        }\n    ";
-                ans += ".blue-link { cursor: pointer; color: var(--calibre-color-primary) } .blue-link:visited { color: var(--calibre-color-primary)} .blue-link:hover { color: var(--calibre-color-primary) } .blue-link:active { transform: scale(1.5) }\n";
-                ans += create_pager_widget.style + "\n";
-                ans += create_spinner.style + "\n";
-                ans += Breadcrumbs.prototype.STYLE_RULES + "\n";
-                ans += create_select.style + "\n";
-                ans += "\n        select, textarea, input[type=\"text\"], input[type=\"password\"],\n        input[type=\"datetime\"], input[type=\"datetime-local\"],\n        input[type=\"date\"], input[type=\"month\"], input[type=\"time\"],\n        input[type=\"week\"], input[type=\"number\"], input[type=\"email\"],\n        input[type=\"url\"], input[type=\"search\"] { font-size: 1em }\n    ";
-                return ans;
-            };
-            if (!ρσ_anonfunc.__module__) Object.defineProperties(ρσ_anonfunc, {
-                __module__ : {value: "widgets"}
-            });
-            return ρσ_anonfunc;
-        })());
-        ρσ_modules.widgets.CHOICE_LIST_CLASS = CHOICE_LIST_CLASS;
-        ρσ_modules.widgets.create_button = create_button;
-        ρσ_modules.widgets.create_pager_widget = create_pager_widget;
-        ρσ_modules.widgets.create_select = create_select;
-        ρσ_modules.widgets.create_spinner = create_spinner;
-        ρσ_modules.widgets.Breadcrumbs = Breadcrumbs;
-        ρσ_modules.widgets.set_tree_node_expanded = set_tree_node_expanded;
-        ρσ_modules.widgets.create_tree = create_tree;
-        ρσ_modules.widgets.find_text_in_tree = find_text_in_tree;
-        ρσ_modules.widgets.scroll_tree_item_into_view = scroll_tree_item_into_view;
-        ρσ_modules.widgets.choice_list_items = choice_list_items;
-        ρσ_modules.widgets.choice_group = choice_group;
-        ρσ_modules.widgets.current_choice = current_choice;
-        ρσ_modules.widgets.set_current_choice = set_current_choice;
-        ρσ_modules.widgets.choose = choose;
-        ρσ_modules.widgets.choice_clicked = choice_clicked;
-        ρσ_modules.widgets.choice_keydown = choice_keydown;
-        ρσ_modules.widgets.fill_choice_list = fill_choice_list;
-        ρσ_modules.widgets.create_choice_list = create_choice_list;
-        ρσ_modules.widgets.focus_choice_list = focus_choice_list;
     })();
 
     (function(){
@@ -11276,10 +10671,10 @@ return parser;
             if (self.is_upwards) {
                 items = reversed(items);
             }
-            var ρσ_Iter50 = items;
-            ρσ_Iter50 = ((typeof ρσ_Iter50[Symbol.iterator] === "function") ? (ρσ_Iter50 instanceof Map ? ρσ_Iter50.keys() : ρσ_Iter50) : Object.keys(ρσ_Iter50));
-            for (var ρσ_Index50 of ρσ_Iter50) {
-                m = ρσ_Index50;
+            var ρσ_Iter45 = items;
+            ρσ_Iter45 = ((typeof ρσ_Iter45[Symbol.iterator] === "function") ? (ρσ_Iter45 instanceof Map ? ρσ_Iter45.keys() : ρσ_Iter45) : Object.keys(ρσ_Iter45));
+            for (var ρσ_Index45 of ρσ_Iter45) {
+                m = ρσ_Index45;
                 option = ρσ_interpolate_kwargs.call(E, E.div, [m].concat([ρσ_desugar_kwargs({role: "option", aria_selected: "false", onmouseenter: self.onmouseenter, onclick: self.onclick})]));
                 ensure_id(option, "completion-item");
                 c.firstChild.appendChild(option);
@@ -11353,6 +10748,665 @@ return parser;
         ρσ_modules.popups.show_popup = show_popup;
         ρσ_modules.popups.hide_popup = hide_popup;
         ρσ_modules.popups.CompletionPopup = CompletionPopup;
+    })();
+
+    (function(){
+        var __name__ = "widgets";
+        var CHOICE_LIST_CLASS;
+        var E = ρσ_modules.elementmaker.E;
+
+        var _ = ρσ_modules.gettext.gettext;
+
+        var get_color = ρσ_modules["book_list.theme"].get_color;
+
+        var build_rule = ρσ_modules.dom.build_rule;
+        var clear = ρσ_modules.dom.clear;
+        var svgicon = ρσ_modules.dom.svgicon;
+        var create_keyframes = ρσ_modules.dom.create_keyframes;
+        var set_css = ρσ_modules.dom.set_css;
+        var change_icon_image = ρσ_modules.dom.change_icon_image;
+        var add_extra_css = ρσ_modules.dom.add_extra_css;
+        var ensure_id = ρσ_modules.dom.ensure_id;
+        var make_link_a_button = ρσ_modules.dom.make_link_a_button;
+
+        function create_button() {
+            var text = ( 0 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true) ? undefined : arguments[0];
+            var icon = (arguments[1] === undefined || ( 1 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_button.__defaults__.icon : arguments[1];
+            var action = (arguments[2] === undefined || ( 2 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_button.__defaults__.action : arguments[2];
+            var tooltip = (arguments[3] === undefined || ( 3 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_button.__defaults__.tooltip : arguments[3];
+            var highlight = (arguments[4] === undefined || ( 4 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_button.__defaults__.highlight : arguments[4];
+            var download_filename = (arguments[5] === undefined || ( 5 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_button.__defaults__.download_filename : arguments[5];
+            var class_ = (arguments[6] === undefined || ( 6 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_button.__defaults__.class_ : arguments[6];
+            var ρσ_kwargs_obj = arguments[arguments.length-1];
+            if (ρσ_kwargs_obj === null || typeof ρσ_kwargs_obj !== "object" || ρσ_kwargs_obj [ρσ_kwargs_symbol] !== true) ρσ_kwargs_obj = {};
+            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "icon")){
+                icon = ρσ_kwargs_obj.icon;
+            }
+            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "action")){
+                action = ρσ_kwargs_obj.action;
+            }
+            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "tooltip")){
+                tooltip = ρσ_kwargs_obj.tooltip;
+            }
+            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "highlight")){
+                highlight = ρσ_kwargs_obj.highlight;
+            }
+            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "download_filename")){
+                download_filename = ρσ_kwargs_obj.download_filename;
+            }
+            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "class_")){
+                class_ = ρσ_kwargs_obj.class_;
+            }
+            var ic, cls, ans;
+            ic = "";
+            if (icon) {
+                ic = svgicon(icon);
+                if (text) {
+                    text = " " + text;
+                }
+            }
+            cls = ("calibre-push-button " + (class_ || "")).strip();
+            if (highlight) {
+                cls = (cls + " calibre-primary-button").strip();
+            }
+            ans = make_link_a_button(ρσ_interpolate_kwargs.call(E, E.a, [ic, E.span(text)].concat([ρσ_desugar_kwargs({class_: cls, title: tooltip || ""})])));
+            if (download_filename && "download" in ans) {
+                ans.setAttribute("download", download_filename);
+            }
+            if (action !== null) {
+                if (typeof action === "string") {
+                    ans.setAttribute("href", action);
+                } else {
+                    ans.addEventListener("click", (function() {
+                        var ρσ_anonfunc = function (event) {
+                            [event.preventDefault(), action(event)];
+                        };
+                        if (!ρσ_anonfunc.__argnames__) Object.defineProperties(ρσ_anonfunc, {
+                            __argnames__ : {value: ["event"]},
+                            __module__ : {value: "widgets"}
+                        });
+                        return ρσ_anonfunc;
+                    })());
+                }
+            }
+            return ans;
+        };
+        if (!create_button.__defaults__) Object.defineProperties(create_button, {
+            __defaults__ : {value: {icon:null, action:null, tooltip:null, highlight:false, download_filename:null, class_:""}},
+            __handles_kwarg_interpolation__ : {value: true},
+            __argnames__ : {value: ["text", "icon", "action", "tooltip", "highlight", "download_filename", "class_"]},
+            __module__ : {value: "widgets"}
+        });
+
+        function create_pager_widget(on_prev, on_next) {
+            var prev_btn, next_btn, buttons_container, top_row, middle_row, container;
+            function create_pager_button(is_prev, label, icon, onclick) {
+                var a;
+                a = ρσ_interpolate_kwargs.call(E, E.a, [svgicon(icon), E.span(label)].concat([ρσ_desugar_kwargs({href: "javascript:void(0)", class_: "calibre-push-button"})]));
+                if (!is_prev) {
+                    a.insertBefore(a.firstChild.nextSibling, a.firstChild);
+                }
+                a.addEventListener("click", (function() {
+                    var ρσ_anonfunc = function (evt) {
+                        evt.preventDefault();
+                        onclick();
+                    };
+                    if (!ρσ_anonfunc.__argnames__) Object.defineProperties(ρσ_anonfunc, {
+                        __argnames__ : {value: ["evt"]},
+                        __module__ : {value: "widgets"}
+                    });
+                    return ρσ_anonfunc;
+                })());
+                return a;
+            };
+            if (!create_pager_button.__argnames__) Object.defineProperties(create_pager_button, {
+                __argnames__ : {value: ["is_prev", "label", "icon", "onclick"]},
+                __module__ : {value: "widgets"}
+            });
+
+            prev_btn = create_pager_button(true, _("Prev"), "chevron-left", on_prev);
+            next_btn = create_pager_button(false, _("Next"), "chevron-right", on_next);
+            buttons_container = ρσ_interpolate_kwargs.call(E, E.div, [prev_btn, E.div(), next_btn].concat([ρσ_desugar_kwargs({class_: "bottom-row"})]));
+            top_row = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({class_: "top-row hidden"})]);
+            middle_row = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({class_: "middle-row hidden"})]);
+            container = ρσ_interpolate_kwargs.call(E, E.div, [top_row, E.hr(), middle_row, E.hr(), buttons_container].concat([ρσ_desugar_kwargs({class_: "calibre-pager-widget calibre-group-box"})]));
+            function update_container_visibility() {
+                container.style.display = (buttons_container.classList.contains("hidden") && top_row.classList.contains("hidden") && middle_row.classList.contains("hidden")) ? "none" : "";
+            };
+            if (!update_container_visibility.__module__) Object.defineProperties(update_container_visibility, {
+                __module__ : {value: "widgets"}
+            });
+
+            function set_enabled(has_prev, has_next) {
+                prev_btn.setAttribute("aria-disabled", (has_prev) ? "false" : "true");
+                next_btn.setAttribute("aria-disabled", (has_next) ? "false" : "true");
+                if (has_prev || has_next) {
+                    buttons_container.classList.remove("hidden");
+                } else {
+                    buttons_container.classList.add("hidden");
+                }
+                update_container_visibility();
+            };
+            if (!set_enabled.__argnames__) Object.defineProperties(set_enabled, {
+                __argnames__ : {value: ["has_prev", "has_next"]},
+                __module__ : {value: "widgets"}
+            });
+
+            function set_visible(which, visible) {
+                if (visible) {
+                    which.classList.remove("hidden");
+                } else {
+                    which.classList.add("hidden");
+                }
+                update_container_visibility();
+            };
+            if (!set_visible.__argnames__) Object.defineProperties(set_visible, {
+                __argnames__ : {value: ["which", "visible"]},
+                __module__ : {value: "widgets"}
+            });
+
+            return (function(){
+                var ρσ_d = Object.create(null);
+                ρσ_d["container"] = container;
+                ρσ_d["count_msg"] = buttons_container.firstChild.nextSibling;
+                ρσ_d["prev_btn"] = prev_btn;
+                ρσ_d["next_btn"] = next_btn;
+                ρσ_d["set_enabled"] = set_enabled;
+                ρσ_d["top_row"] = top_row;
+                ρσ_d["middle_row"] = middle_row;
+                ρσ_d["set_top_row_visibility"] = (function() {
+                    var ρσ_anonfunc = function (visible) {
+                        set_visible(top_row, visible);
+                    };
+                    if (!ρσ_anonfunc.__argnames__) Object.defineProperties(ρσ_anonfunc, {
+                        __argnames__ : {value: ["visible"]},
+                        __module__ : {value: "widgets"}
+                    });
+                    return ρσ_anonfunc;
+                })();
+                ρσ_d["set_middle_row_visibility"] = (function() {
+                    var ρσ_anonfunc = function (visible) {
+                        set_visible(middle_row, visible);
+                    };
+                    if (!ρσ_anonfunc.__argnames__) Object.defineProperties(ρσ_anonfunc, {
+                        __argnames__ : {value: ["visible"]},
+                        __module__ : {value: "widgets"}
+                    });
+                    return ρσ_anonfunc;
+                })();
+                return ρσ_d;
+            }).call(this);
+        };
+        if (!create_pager_widget.__argnames__) Object.defineProperties(create_pager_widget, {
+            __argnames__ : {value: ["on_prev", "on_next"]},
+            __module__ : {value: "widgets"}
+        });
+
+        create_pager_widget.style = "\ndiv.calibre-pager-widget {\n    display: flex;\n    flex-direction: column;\n\n    & > hr {\n        margin-top: 0.9ex; margin-bottom: 0.9ex;\n    }\n\n    & > .top-row {\n        display: flex;\n        overflow: hidden;\n        gap: 0.75rem;\n    }\n\n    & > .middle-row {\n        display: flex;\n        overflow: hidden;\n        flex-wrap: wrap;\n        gap: 0.75rem;\n    }\n\n    & > .bottom-row {\n        display: flex;\n        align-items: center;\n        justify-content: space-between;\n        gap: 0.75rem;\n        flex-wrap: wrap;\n        min-width: 0;\n        width: 100%;\n        box-sizing: border-box;\n\n        & > :first-child, & > :last-child {\n            display: flex;\n            align-items: center;\n            gap: 0.5rem;\n            flex: 1 1 auto;\n            min-width: 0;\n            max-width: 100%;\n        }\n\n        & > :first-child { justify-content: flex-start; }\n        & > :last-child { justify-content: flex-end; }\n        & > :nth-child(2) {\n            text-align: center;\n            display: block;\n            text-overflow: ellipsis;\n        }\n    }\n\n    & > .hidden {\n        display: none;\n        & + hr { display: none; }\n    }\n    & > hr:has(+ .hidden) { display: none; }\n\n}\n";
+        function create_select(title, current_value, options) {
+            var sel, ρσ_unpack, value, text, container;
+            sel = ρσ_interpolate_kwargs.call(E, E.select, [ρσ_desugar_kwargs({title: title})]);
+            var ρσ_Iter46 = Object.entries(options);
+            ρσ_Iter46 = ((typeof ρσ_Iter46[Symbol.iterator] === "function") ? (ρσ_Iter46 instanceof Map ? ρσ_Iter46.keys() : ρσ_Iter46) : Object.keys(ρσ_Iter46));
+            for (var ρσ_Index46 of ρσ_Iter46) {
+                ρσ_unpack = ρσ_Index46;
+                value = ρσ_unpack[0];
+                text = ρσ_unpack[1];
+                sel.appendChild(ρσ_interpolate_kwargs.call(E, E.option, [text].concat([ρσ_desugar_kwargs({value: value})])));
+            }
+            sel.value = current_value;
+            container = ρσ_interpolate_kwargs.call(E, E.div, [sel, E.span(svgicon("angle-down"))].concat([ρσ_desugar_kwargs({data_component: "select"})]));
+            return [container, sel];
+        };
+        if (!create_select.__argnames__) Object.defineProperties(create_select, {
+            __argnames__ : {value: ["title", "current_value", "options"]},
+            __module__ : {value: "widgets"}
+        });
+
+        create_select.style = "\ndiv[data-component=select] {\n    display: inline-flex;\n    position: relative;\n    align-items: center;\n    flex-shrink: 0;\n\n    & > select {\n        appearance: none;\n        margin: 0;\n        padding: 0.35rem 2.0em 0.35rem 0.65rem;\n        border-radius: 999px;\n        border: var(--calibre-border-style-subtle);\n        background-color: var(--calibre-color-window-background);\n        color: var(--calibre-color-window-foreground);\n        align-self: center;\n        box-sizing: border-box;\n\n        &:hover {\n            background-color: var(--calibre-color-primary-light);\n            border: var(--calibre-border-style);\n        }\n        &:focus {\n            outline: none;\n            border: var(--calibre-border-style-subtle);\n        }\n\n        & > option {\n            background-color: var(--calibre-color-window-background);\n            color: var(--calibre-color-input-foreground);\n            &:checked { outline-color: var(--calibre-color-primary); }\n            &:hover {\n                background-color: var(--calibre-color-window-background);\n                color: var(--calibre-color-primary);\n            }\n        }\n    }\n    & > span {\n        position: absolute;\n        right: 0.65em;\n        top: 50%;\n        transform: translateY(-50%);\n        pointer-events: none;\n        opacity: 0.75;\n        color: currentColor;\n        display: inline-flex;\n        align-items: center;\n        justify-content: center;\n\n        & > svg {\n            width: 1em;\n            height: 1em;\n            flex-shrink: 0;\n        }\n    }\n}\n";
+        function create_spinner(height, width) {
+            var ans;
+            ans = svgicon("cog", height, width);
+            ans.classList.add("spin");
+            return ans;
+        };
+        if (!create_spinner.__argnames__) Object.defineProperties(create_spinner, {
+            __argnames__ : {value: ["height", "width"]},
+            __module__ : {value: "widgets"}
+        });
+
+        create_spinner.style = ρσ_interpolate_kwargs.call(this, build_rule, [".spin"].concat([ρσ_desugar_kwargs({animation: "spin 2s infinite linear"})]));
+        create_spinner.style += create_keyframes("spin", "from { transform: rotate(0deg); } to { transform: rotate(359deg);}");
+        function Breadcrumbs() {
+            if (this.ρσ_object_id === undefined) Object.defineProperty(this, "ρσ_object_id", {"value":++ρσ_object_counter});
+            Breadcrumbs.prototype.__init__.apply(this, arguments);
+        }
+        Object.defineProperties(Breadcrumbs.prototype,  {
+            "container": {
+                "enumerable": true, 
+                "get": function container() {
+                    var self = this;
+                    return document.getElementById(self.container_id);
+                }, 
+                "set": function () { throw new AttributeError("can't set attribute") }
+            }, 
+        });
+        Breadcrumbs.prototype.__init__ = function __init__(container) {
+            var self = this;
+            self.container_id = ensure_id(container, "calibre-breadcrumbs-");
+            container.classList.add("calibre-breadcrumbs");
+            clear(container);
+        };
+        if (!Breadcrumbs.prototype.__init__.__argnames__) Object.defineProperties(Breadcrumbs.prototype.__init__, {
+            __argnames__ : {value: ["container"]},
+            __module__ : {value: "widgets"}
+        });
+        Breadcrumbs.__argnames__ = Breadcrumbs.prototype.__init__.__argnames__;
+        Breadcrumbs.__handles_kwarg_interpolation__ = Breadcrumbs.prototype.__init__.__handles_kwarg_interpolation__;
+        Breadcrumbs.prototype.reset = function reset() {
+            var self = this;
+            clear(self.container);
+        };
+        if (!Breadcrumbs.prototype.reset.__module__) Object.defineProperties(Breadcrumbs.prototype.reset, {
+            __module__ : {value: "widgets"}
+        });
+        Breadcrumbs.prototype.add_crumb = function add_crumb(callback) {
+            var self = this;
+            var li;
+            li = E.li();
+            if (callback) {
+                li.addEventListener("click", callback);
+            }
+            self.container.appendChild(li);
+            return li;
+        };
+        if (!Breadcrumbs.prototype.add_crumb.__argnames__) Object.defineProperties(Breadcrumbs.prototype.add_crumb, {
+            __argnames__ : {value: ["callback"]},
+            __module__ : {value: "widgets"}
+        });
+        Breadcrumbs.prototype.__repr__ = function __repr__ () {
+                        return "<" + __name__ + "." + this.constructor.name + " #" + this.ρσ_object_id + ">";
+        };
+        Breadcrumbs.prototype.__str__ = function __str__ () {
+            return this.__repr__();
+        };
+        Object.defineProperty(Breadcrumbs.prototype, "__bases__", {value: []});
+        Breadcrumbs.prototype.STYLE_RULES = ρσ_interpolate_kwargs.call(this, build_rule, [".calibre-breadcrumbs"].concat([ρσ_desugar_kwargs({user_select: "none", white_space: "nowrap", background_color: get_color("window-background2"), z_index: "-1", border_radius: "10px", margin: "1ex 1em", margin_bottom: "0"})]));
+        Breadcrumbs.prototype.STYLE_RULES += ρσ_interpolate_kwargs.call(this, build_rule, [".calibre-breadcrumbs > li"].concat([ρσ_desugar_kwargs({cursor: "pointer", display: "inline-block", line_height: "26px", margin: "0 9px 0 -10px", padding: "0.5ex 1rem", position: "relative"})]));
+        Breadcrumbs.prototype.STYLE_RULES += ρσ_interpolate_kwargs.call(this, build_rule, [".calibre-breadcrumbs > li:hover"].concat([ρσ_desugar_kwargs({color: get_color("window-hover-foreground")})]));
+        Breadcrumbs.prototype.STYLE_RULES += ρσ_interpolate_kwargs.call(this, build_rule, [".calibre-breadcrumbs > li:active"].concat([ρσ_desugar_kwargs({color: get_color("window-hover-foreground"), transform: "scale(1.5)"})]));
+        Breadcrumbs.prototype.STYLE_RULES += ρσ_interpolate_kwargs.call(this, build_rule, [".calibre-breadcrumbs > li:before, .calibre-breadcrumbs > li:after"].concat([ρσ_desugar_kwargs({border_right: "2px solid currentColor", content: "\"\"", display: "block", height: "50%", position: "absolute", left: "0", top: "0", right: "0", transform: "skewX(45deg)"})]));
+        Breadcrumbs.prototype.STYLE_RULES += ρσ_interpolate_kwargs.call(this, build_rule, [".calibre-breadcrumbs > li:after"].concat([ρσ_desugar_kwargs({bottom: "0", top: "auto", transform: "skewX(-45deg)"})]));
+        Breadcrumbs.prototype.STYLE_RULES += ρσ_interpolate_kwargs.call(this, build_rule, [".calibre-breadcrumbs > li:last-of-type:before, .calibre-breadcrumbs > li:last-of-type:after"].concat([ρσ_desugar_kwargs({display: "none"})]));
+        
+
+        function set_tree_node_expanded(item, expanded) {
+            var button;
+            button = item.querySelector(":scope > .tree-item-header > .tree-item-toggle");
+            if (!button) {
+                return;
+            }
+            item.dataset.treeState = (expanded) ? "open" : "closed";
+            item.lastChild.style.display = (expanded) ? "block" : "none";
+            button.setAttribute("aria-expanded", (expanded) ? "true" : "false");
+            change_icon_image(button.firstChild, (expanded) ? "caret-down" : "caret-right");
+        };
+        if (!set_tree_node_expanded.__argnames__) Object.defineProperties(set_tree_node_expanded, {
+            __argnames__ : {value: ["item", "expanded"]},
+            __module__ : {value: "widgets"}
+        });
+
+        function create_tree(root, populate_data, onclick) {
+            var container;
+            container = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({class_: "simple-tree"})]);
+            ρσ_interpolate_kwargs.call(this, set_css, [container].concat([ρσ_desugar_kwargs({overflow: "auto"})]));
+            function toggle_node(event) {
+                var item;
+                event.stopPropagation();
+                item = event.currentTarget.closest("[data-tree-state]");
+                set_tree_node_expanded(item, item.dataset.treeState === "closed");
+            };
+            if (!toggle_node.__argnames__) Object.defineProperties(toggle_node, {
+                __argnames__ : {value: ["event"]},
+                __module__ : {value: "widgets"}
+            });
+
+            function bullet(icon) {
+                var ans;
+                ans = svgicon(icon, "2ex", "2ex");
+                ans.style.minWidth = "2ex";
+                ans.style.minHeight = "2ex";
+                ans.setAttribute("aria-hidden", "true");
+                return ans;
+            };
+            if (!bullet.__argnames__) Object.defineProperties(bullet, {
+                __argnames__ : {value: ["icon"]},
+                __module__ : {value: "widgets"}
+            });
+
+            function process_node(node, parent_container, level) {
+                var ul, icon, li, title, button, child;
+                if (ρσ_exists.d(node.children).length) {
+                    ul = E.div();
+                    parent_container.appendChild(ul);
+                    var ρσ_Iter47 = node.children;
+                    ρσ_Iter47 = ((typeof ρσ_Iter47[Symbol.iterator] === "function") ? (ρσ_Iter47 instanceof Map ? ρσ_Iter47.keys() : ρσ_Iter47) : Object.keys(ρσ_Iter47));
+                    for (var ρσ_Index47 of ρσ_Iter47) {
+                        child = ρσ_Index47;
+                        icon = (ρσ_exists.d(child.children).length) ? "caret-right" : null;
+                        li = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_interpolate_kwargs.call(E, E.div, [bullet(icon), E.span(" "), ρσ_interpolate_kwargs.call(E, E.a, [ρσ_desugar_kwargs({href: "javascript: void(0)", class_: "tree-item-title", onclick: (function() {
+                            var ρσ_anonfunc = function (event) {
+                                if (onclick) {
+                                    if (event.button === 0) {
+                                        [event.preventDefault(), event.stopPropagation()];
+                                    }
+                                    onclick(event, event.currentTarget.parentNode.parentNode);
+                                }
+                            };
+                            if (!ρσ_anonfunc.__argnames__) Object.defineProperties(ρσ_anonfunc, {
+                                __argnames__ : {value: ["event"]},
+                                __module__ : {value: "widgets"}
+                            });
+                            return ρσ_anonfunc;
+                        })()})])].concat([ρσ_desugar_kwargs({class_: "tree-item-header", style: "display:flex; align-items: center"})])), ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({style: "display:none", data_tree_subtree_container: "1"})])].concat([ρσ_desugar_kwargs({style: "display:flex; flex-direction:column; margin: 1ex 1em; margin-left: {}em".format(level + 1), data_tree_state: "closed"})]));
+                        ul.appendChild(li);
+                        populate_data(child, li, li.firstChild.lastChild);
+                        if (icon) {
+                            title = li.firstChild.lastChild;
+                            button = ρσ_interpolate_kwargs.call(E, E.button, [li.firstChild.firstChild].concat([ρσ_desugar_kwargs({type: "button", class_: "calibre-plain-button tree-item-toggle", aria_expanded: "false", aria_controls: ensure_id(li.lastChild, "tree-subtree"), onclick: toggle_node})]));
+                            if (title.textContent.trim()) {
+                                button.setAttribute("aria-labelledby", ensure_id(title, "tree-title"));
+                            } else {
+                                button.setAttribute("aria-label", _("Expand/collapse"));
+                            }
+                            li.firstChild.insertBefore(button, li.firstChild.firstChild);
+                            process_node(child, li.lastChild, level + 1);
+                        }
+                    }
+                }
+            };
+            if (!process_node.__argnames__) Object.defineProperties(process_node, {
+                __argnames__ : {value: ["node", "parent_container", "level"]},
+                __module__ : {value: "widgets"}
+            });
+
+            if (root) {
+                process_node(root, container, 0);
+            }
+            return container;
+        };
+        if (!create_tree.__argnames__) Object.defineProperties(create_tree, {
+            __argnames__ : {value: ["root", "populate_data", "onclick"]},
+            __module__ : {value: "widgets"}
+        });
+
+        function find_text_in_tree(container, q) {
+            var last_match, lm, before, seen, ans, a;
+            q = q.lower();
+            last_match = container.querySelector("a[data-tree-last-match]");
+            if (last_match) {
+                last_match.parentNode.style.backgroundColor = "transparent";
+                last_match.parentNode.style.borderRadius = "0";
+                lm = last_match.getAttribute("data-tree-last-match");
+                last_match.removeAttribute("data-tree-last-match");
+                if (lm !== q) {
+                    last_match = null;
+                }
+            }
+            if (!q) {
+                return;
+            }
+            before = [];
+            seen = false;
+            ans = null;
+            var ρσ_Iter48 = container.querySelectorAll("a.tree-item-title");
+            ρσ_Iter48 = ((typeof ρσ_Iter48[Symbol.iterator] === "function") ? (ρσ_Iter48 instanceof Map ? ρσ_Iter48.keys() : ρσ_Iter48) : Object.keys(ρσ_Iter48));
+            for (var ρσ_Index48 of ρσ_Iter48) {
+                a = ρσ_Index48;
+                if (a === last_match) {
+                    seen = true;
+                } else {
+                    if (ρσ_not_equals(a.textContent.lower().indexOf(q), -1)) {
+                        if (seen) {
+                            ans = a;
+                            break;
+                        }
+                        if (last_match === null) {
+                            ans = a;
+                            break;
+                        }
+                        before.push(a);
+                    }
+                }
+            }
+            if (!ans && before.length) {
+                ans = before[0];
+            }
+            ans = ans || last_match;
+            if (ans) {
+                ans.dataset.treeLastMatch = q;
+            }
+            if (ans) {
+                ans.parentNode.style.backgroundColor = get_color("tree-highlight-item");
+                ans.parentNode.style.borderRadius = "5px";
+                ans = ans.parentNode.parentNode;
+            }
+            return ans;
+        };
+        if (!find_text_in_tree.__argnames__) Object.defineProperties(find_text_in_tree, {
+            __argnames__ : {value: ["container", "q"]},
+            __module__ : {value: "widgets"}
+        });
+
+        function scroll_tree_item_into_view(item) {
+            var p;
+            p = ρσ_exists.d(item.parentNode).parentNode;
+            while (p && p.getAttribute("data-tree-subtree-container")) {
+                set_tree_node_expanded(p.parentNode, true);
+                p = ρσ_exists.d(ρσ_exists.d(p.parentNode).parentNode).parentNode;
+            }
+            item.scrollIntoView();
+        };
+        if (!scroll_tree_item_into_view.__argnames__) Object.defineProperties(scroll_tree_item_into_view, {
+            __argnames__ : {value: ["item"]},
+            __module__ : {value: "widgets"}
+        });
+
+        CHOICE_LIST_CLASS = "calibre-choice-list";
+        function choice_list_items(ul) {
+            return ul.querySelectorAll("[role=radio]");
+        };
+        if (!choice_list_items.__argnames__) Object.defineProperties(choice_list_items, {
+            __argnames__ : {value: ["ul"]},
+            __module__ : {value: "widgets"}
+        });
+
+        function choice_group(li) {
+            return li.closest("[role=radiogroup], ul");
+        };
+        if (!choice_group.__argnames__) Object.defineProperties(choice_group, {
+            __argnames__ : {value: ["li"]},
+            __module__ : {value: "widgets"}
+        });
+
+        function current_choice(container) {
+            return container.querySelector("[role=radio][aria-checked=true]");
+        };
+        if (!current_choice.__argnames__) Object.defineProperties(current_choice, {
+            __argnames__ : {value: ["container"]},
+            __module__ : {value: "widgets"}
+        });
+
+        function set_current_choice(li, focus) {
+            var is_current, x;
+            var ρσ_Iter49 = choice_list_items(choice_group(li));
+            ρσ_Iter49 = ((typeof ρσ_Iter49[Symbol.iterator] === "function") ? (ρσ_Iter49 instanceof Map ? ρσ_Iter49.keys() : ρσ_Iter49) : Object.keys(ρσ_Iter49));
+            for (var ρσ_Index49 of ρσ_Iter49) {
+                x = ρσ_Index49;
+                is_current = x === li;
+                x.setAttribute("aria-checked", (is_current) ? "true" : "false");
+                x.setAttribute("tabindex", (is_current) ? "0" : "-1");
+            }
+            if (focus) {
+                li.focus();
+            }
+        };
+        if (!set_current_choice.__argnames__) Object.defineProperties(set_current_choice, {
+            __argnames__ : {value: ["li", "focus"]},
+            __module__ : {value: "widgets"}
+        });
+
+        function choose(li, focus) {
+            var ul;
+            set_current_choice(li, focus);
+            ul = choice_group(li);
+            if (ul.on_choice_changed) {
+                ul.on_choice_changed(li);
+            }
+        };
+        if (!choose.__argnames__) Object.defineProperties(choose, {
+            __argnames__ : {value: ["li", "focus"]},
+            __module__ : {value: "widgets"}
+        });
+
+        function choice_clicked(ev) {
+            choose(ev.currentTarget);
+        };
+        if (!choice_clicked.__argnames__) Object.defineProperties(choice_clicked, {
+            __argnames__ : {value: ["ev"]},
+            __module__ : {value: "widgets"}
+        });
+
+        function choice_keydown(ev) {
+            var li, form, items, idx, target;
+            if (ev.altKey || ev.ctrlKey || ev.metaKey) {
+                return;
+            }
+            li = ev.currentTarget;
+            if (ev.key === "Enter") {
+                form = li.closest("form");
+                if (form) {
+                    [ev.preventDefault(), ev.stopPropagation()];
+                    form.requestSubmit();
+                }
+                return;
+            }
+            items = choice_list_items(choice_group(li));
+            idx = Array.prototype.indexOf.call(items, li);
+            if (ev.key === "ArrowRight" || ev.key === "ArrowDown") {
+                target = items[ρσ_bound_index((idx + 1) % items.length, items)];
+            } else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") {
+                target = items[ρσ_bound_index((idx - 1 + items.length) % items.length, items)];
+            } else if (ev.key === "Home") {
+                target = items[0];
+            } else if (ev.key === "End") {
+                target = items[ρσ_bound_index(items.length - 1, items)];
+            } else if (ev.key === " ") {
+                target = li;
+            } else {
+                return;
+            }
+            [ev.preventDefault(), ev.stopPropagation()];
+            choose(target, true);
+        };
+        if (!choice_keydown.__argnames__) Object.defineProperties(choice_keydown, {
+            __argnames__ : {value: ["ev"]},
+            __module__ : {value: "widgets"}
+        });
+
+        function fill_choice_list(ul, values, current, render_choice) {
+            var checked, li, value;
+            clear(ul);
+            checked = null;
+            var ρσ_Iter50 = values;
+            ρσ_Iter50 = ((typeof ρσ_Iter50[Symbol.iterator] === "function") ? (ρσ_Iter50 instanceof Map ? ρσ_Iter50.keys() : ρσ_Iter50) : Object.keys(ρσ_Iter50));
+            for (var ρσ_Index50 of ρσ_Iter50) {
+                value = ρσ_Index50;
+                li = ρσ_interpolate_kwargs.call(E, E.li, [ρσ_desugar_kwargs({role: "radio", aria_checked: "false", tabindex: "-1", data_value: value + "", onclick: choice_clicked, onkeydown: choice_keydown})]);
+                render_choice(li, value);
+                ul.appendChild(li);
+                if (value === current) {
+                    checked = li;
+                }
+            }
+            if (checked) {
+                set_current_choice(checked);
+            } else if (ul.firstChild) {
+                ul.firstChild.setAttribute("tabindex", "0");
+            }
+        };
+        if (!fill_choice_list.__argnames__) Object.defineProperties(fill_choice_list, {
+            __argnames__ : {value: ["ul", "values", "current", "render_choice"]},
+            __module__ : {value: "widgets"}
+        });
+
+        function create_choice_list(name, values, current, render_choice, on_change) {
+            var ul;
+            ul = ρσ_interpolate_kwargs.call(E, E.ul, [ρσ_desugar_kwargs({class_: CHOICE_LIST_CLASS, role: "radiogroup"})]);
+            if (name) {
+                ul.setAttribute("aria-label", name);
+            }
+            ul.on_choice_changed = on_change;
+            fill_choice_list(ul, values, current, render_choice);
+            return ul;
+        };
+        if (!create_choice_list.__argnames__) Object.defineProperties(create_choice_list, {
+            __argnames__ : {value: ["name", "values", "current", "render_choice", "on_change"]},
+            __module__ : {value: "widgets"}
+        });
+
+        function focus_choice_list(ul) {
+            var li;
+            li = ul.querySelector("[role=radio][tabindex=\"0\"]");
+            if (li) {
+                li.focus();
+            }
+        };
+        if (!focus_choice_list.__argnames__) Object.defineProperties(focus_choice_list, {
+            __argnames__ : {value: ["ul"]},
+            __module__ : {value: "widgets"}
+        });
+
+        add_extra_css((function() {
+            var ρσ_anonfunc = function () {
+                var ans;
+                ans = "a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none } a::-moz-focus-inner, button::-moz-focus-inner { border: 0 }\n";
+                ans += ρσ_interpolate_kwargs.call(this, build_rule, ["." + ρσ_str.format("{}", CHOICE_LIST_CLASS) + " > [role=radio]:focus-visible"].concat([ρσ_desugar_kwargs({outline: "2px solid " + get_color("link-foreground"), outline_offset: "2px"})]));
+                ans += ".simple-link { cursor: pointer } .simple-link:hover { color: HC } .simple-link:active { transform: scale(1.5) }\n".replace("HC", get_color("window-hover-foreground"));
+                ans += "\n        .simple-tree button.tree-item-toggle {\n            display: flex;\n            flex-shrink: 0;\n        }\n        /* Leave room before the title for the focus ring drawn around the\n        disclosure button. Applied to every title so that leaf and branch\n        titles stay aligned. */\n        .simple-tree .tree-item-header > a.tree-item-title {\n            margin-inline-start: 0.3em;\n        }\n        a.tree-item-title {\n            color: currentColor;\n            cursor: pointer;\n            text-decoration: none;\n            &:hover, &:active {\n                color: var(--calibre-color-primary);\n                text-decoration: none;\n            }\n        }\n    ";
+                ans += ".blue-link { cursor: pointer; color: var(--calibre-color-primary) } .blue-link:visited { color: var(--calibre-color-primary)} .blue-link:hover { color: var(--calibre-color-primary) } .blue-link:active { transform: scale(1.5) }\n";
+                ans += create_pager_widget.style + "\n";
+                ans += create_spinner.style + "\n";
+                ans += Breadcrumbs.prototype.STYLE_RULES + "\n";
+                ans += create_select.style + "\n";
+                ans += "\n        select, textarea, input[type=\"text\"], input[type=\"password\"],\n        input[type=\"datetime\"], input[type=\"datetime-local\"],\n        input[type=\"date\"], input[type=\"month\"], input[type=\"time\"],\n        input[type=\"week\"], input[type=\"number\"], input[type=\"email\"],\n        input[type=\"url\"], input[type=\"search\"] { font-size: 1em }\n    ";
+                return ans;
+            };
+            if (!ρσ_anonfunc.__module__) Object.defineProperties(ρσ_anonfunc, {
+                __module__ : {value: "widgets"}
+            });
+            return ρσ_anonfunc;
+        })());
+        ρσ_modules.widgets.CHOICE_LIST_CLASS = CHOICE_LIST_CLASS;
+        ρσ_modules.widgets.create_button = create_button;
+        ρσ_modules.widgets.create_pager_widget = create_pager_widget;
+        ρσ_modules.widgets.create_select = create_select;
+        ρσ_modules.widgets.create_spinner = create_spinner;
+        ρσ_modules.widgets.Breadcrumbs = Breadcrumbs;
+        ρσ_modules.widgets.set_tree_node_expanded = set_tree_node_expanded;
+        ρσ_modules.widgets.create_tree = create_tree;
+        ρσ_modules.widgets.find_text_in_tree = find_text_in_tree;
+        ρσ_modules.widgets.scroll_tree_item_into_view = scroll_tree_item_into_view;
+        ρσ_modules.widgets.choice_list_items = choice_list_items;
+        ρσ_modules.widgets.choice_group = choice_group;
+        ρσ_modules.widgets.current_choice = current_choice;
+        ρσ_modules.widgets.set_current_choice = set_current_choice;
+        ρσ_modules.widgets.choose = choose;
+        ρσ_modules.widgets.choice_clicked = choice_clicked;
+        ρσ_modules.widgets.choice_keydown = choice_keydown;
+        ρσ_modules.widgets.fill_choice_list = fill_choice_list;
+        ρσ_modules.widgets.create_choice_list = create_choice_list;
+        ρσ_modules.widgets.focus_choice_list = focus_choice_list;
     })();
 
     (function(){
@@ -16498,6 +16552,9 @@ return this.__repr__();
             this.edit_bookmark = AnnotationsManager.prototype.edit_bookmark.bind(this);
             this.default_bookmark_title = AnnotationsManager.prototype.default_bookmark_title.bind(this);
             this.set_highlights = AnnotationsManager.prototype.set_highlights.bind(this);
+            this.clear_unanchored_highlights = AnnotationsManager.prototype.clear_unanchored_highlights.bind(this);
+            this.is_highlight_unanchored = AnnotationsManager.prototype.is_highlight_unanchored.bind(this);
+            this.update_highlight_anchors = AnnotationsManager.prototype.update_highlight_anchors.bind(this);
             this.all_highlights = AnnotationsManager.prototype.all_highlights.bind(this);
             this.merge_highlights = AnnotationsManager.prototype.merge_highlights.bind(this);
             this.remove_highlight = AnnotationsManager.prototype.remove_highlight.bind(this);
@@ -16516,6 +16573,7 @@ return this.__repr__();
         AnnotationsManager.prototype.__init__ = function __init__(view) {
             var self = this;
             self.view = view;
+            self.unanchored_highlights = Object.create(null);
             self.set_highlights();
             self.set_bookmarks();
         };
@@ -16734,6 +16792,79 @@ return this.__repr__();
             __argnames__ : {value: ["highlights"]},
             __module__ : {value: "read_book.annotations"}
         });
+        AnnotationsManager.prototype.clear_unanchored_highlights = function clear_unanchored_highlights() {
+            var self = this;
+            var had_unanchored;
+            had_unanchored = bool(self.unanchored_highlights && Object.keys(self.unanchored_highlights).length);
+            self.unanchored_highlights = Object.create(null);
+            if (had_unanchored && ui_operations.highlights_unanchored) {
+                ui_operations.highlights_unanchored([]);
+            }
+        };
+        if (!AnnotationsManager.prototype.clear_unanchored_highlights.__module__) Object.defineProperties(AnnotationsManager.prototype.clear_unanchored_highlights, {
+            __module__ : {value: "read_book.annotations"}
+        });
+        AnnotationsManager.prototype.is_highlight_unanchored = function is_highlight_unanchored(uuid) {
+            var self = this;
+            return bool((ρσ_expr_temp = self.unanchored_highlights)[(typeof uuid === "number" && uuid < 0) ? ρσ_expr_temp.length + uuid : uuid]);
+        };
+        if (!AnnotationsManager.prototype.is_highlight_unanchored.__argnames__) Object.defineProperties(AnnotationsManager.prototype.is_highlight_unanchored, {
+            __argnames__ : {value: ["uuid"]},
+            __module__ : {value: "read_book.annotations"}
+        });
+        AnnotationsManager.prototype.update_highlight_anchors = function update_highlight_anchors(checked, reanchored, unanchored) {
+            var self = this;
+            var flags_changed, uuid, h, now, positions_changed, ρσ_unpack, x;
+            flags_changed = false;
+            var ρσ_Iter77 = checked;
+            ρσ_Iter77 = ((typeof ρσ_Iter77[Symbol.iterator] === "function") ? (ρσ_Iter77 instanceof Map ? ρσ_Iter77.keys() : ρσ_Iter77) : Object.keys(ρσ_Iter77));
+            for (var ρσ_Index77 of ρσ_Iter77) {
+                uuid = ρσ_Index77;
+                if ((ρσ_expr_temp = self.unanchored_highlights)[(typeof uuid === "number" && uuid < 0) ? ρσ_expr_temp.length + uuid : uuid]) {
+                    delete self.unanchored_highlights[uuid];
+                    flags_changed = true;
+                }
+            }
+            var ρσ_Iter78 = unanchored;
+            ρσ_Iter78 = ((typeof ρσ_Iter78[Symbol.iterator] === "function") ? (ρσ_Iter78 instanceof Map ? ρσ_Iter78.keys() : ρσ_Iter78) : Object.keys(ρσ_Iter78));
+            for (var ρσ_Index78 of ρσ_Iter78) {
+                uuid = ρσ_Index78;
+                h = (ρσ_expr_temp = self.highlights)[(typeof uuid === "number" && uuid < 0) ? ρσ_expr_temp.length + uuid : uuid];
+                if (h && !h.removed) {
+                    (ρσ_expr_temp = self.unanchored_highlights)[(typeof uuid === "number" && uuid < 0) ? ρσ_expr_temp.length + uuid : uuid] = true;
+                    flags_changed = true;
+                }
+            }
+            now = (new Date).toISOString();
+            positions_changed = false;
+            var ρσ_Iter79 = reanchored;
+            ρσ_Iter79 = ((typeof ρσ_Iter79[Symbol.iterator] === "function") ? (ρσ_Iter79 instanceof Map ? ρσ_Iter79.keys() : ρσ_Iter79) : Object.keys(ρσ_Iter79));
+            for (var ρσ_Index79 of ρσ_Iter79) {
+                x = ρσ_Index79;
+                h = (ρσ_expr_temp = self.highlights)[ρσ_bound_index(x.uuid, ρσ_expr_temp)];
+                if (h && !h.removed && h.start_cfi === x.old_start_cfi && h.end_cfi === x.old_end_cfi) {
+                    ρσ_unpack = [x.start_cfi, x.end_cfi];
+                    h.start_cfi = ρσ_unpack[0];
+                    h.end_cfi = ρσ_unpack[1];
+                    if (ρσ_exists.d(x.toc_family_titles).length) {
+                        h.toc_family_titles = x.toc_family_titles;
+                    }
+                    h.timestamp = now;
+                    positions_changed = true;
+                }
+            }
+            if (positions_changed) {
+                self.sync_annots_to_server("highlights");
+            }
+            if (flags_changed && ui_operations.highlights_unanchored) {
+                ui_operations.highlights_unanchored(Object.keys(self.unanchored_highlights));
+            }
+            return positions_changed;
+        };
+        if (!AnnotationsManager.prototype.update_highlight_anchors.__argnames__) Object.defineProperties(AnnotationsManager.prototype.update_highlight_anchors, {
+            __argnames__ : {value: ["checked", "reanchored", "unanchored"]},
+            __module__ : {value: "read_book.annotations"}
+        });
         AnnotationsManager.prototype.all_highlights = function all_highlights() {
             var self = this;
             var ans;
@@ -16865,10 +16996,10 @@ return this.__repr__();
             var now, changed, h, item;
             now = (new Date).toISOString();
             changed = false;
-            var ρσ_Iter77 = updates;
-            ρσ_Iter77 = ((typeof ρσ_Iter77[Symbol.iterator] === "function") ? (ρσ_Iter77 instanceof Map ? ρσ_Iter77.keys() : ρσ_Iter77) : Object.keys(ρσ_Iter77));
-            for (var ρσ_Index77 of ρσ_Iter77) {
-                item = ρσ_Index77;
+            var ρσ_Iter80 = updates;
+            ρσ_Iter80 = ((typeof ρσ_Iter80[Symbol.iterator] === "function") ? (ρσ_Iter80 instanceof Map ? ρσ_Iter80.keys() : ρσ_Iter80) : Object.keys(ρσ_Iter80));
+            for (var ρσ_Index80 of ρσ_Iter80) {
+                item = ρσ_Index80;
                 h = (ρσ_expr_temp = self.highlights)[ρσ_bound_index(item.uuid, ρσ_expr_temp)];
                 if (h) {
                     h.style = item.style;
@@ -16943,10 +17074,10 @@ return this.__repr__();
             var self = this;
             var now, uuid, annot, toc_family_titles, x;
             now = (new Date).toISOString();
-            var ρσ_Iter78 = msg.removed_highlights;
-            ρσ_Iter78 = ((typeof ρσ_Iter78[Symbol.iterator] === "function") ? (ρσ_Iter78 instanceof Map ? ρσ_Iter78.keys() : ρσ_Iter78) : Object.keys(ρσ_Iter78));
-            for (var ρσ_Index78 of ρσ_Iter78) {
-                uuid = ρσ_Index78;
+            var ρσ_Iter81 = msg.removed_highlights;
+            ρσ_Iter81 = ((typeof ρσ_Iter81[Symbol.iterator] === "function") ? (ρσ_Iter81 instanceof Map ? ρσ_Iter81.keys() : ρσ_Iter81) : Object.keys(ρσ_Iter81));
+            for (var ρσ_Index81 of ρσ_Iter81) {
+                uuid = ρσ_Index81;
                 self.remove_highlight(uuid);
             }
             annot = (ρσ_expr_temp = self.highlights)[ρσ_bound_index(msg.uuid, ρσ_expr_temp)] = (function(){
@@ -16965,12 +17096,18 @@ return this.__repr__();
             if (notes) {
                 annot.notes = notes;
             }
+            if ((ρσ_expr_temp = self.unanchored_highlights)[ρσ_bound_index(msg.uuid, ρσ_expr_temp)]) {
+                delete self.unanchored_highlights[msg.uuid];
+                if (ui_operations.highlights_unanchored) {
+                    ui_operations.highlights_unanchored(Object.keys(self.unanchored_highlights));
+                }
+            }
             if ((typeof toc_family !== "undefined" && toc_family !== null ? toc_family : Object.create(null)).length) {
                 toc_family_titles = [];
-                var ρσ_Iter79 = toc_family;
-                ρσ_Iter79 = ((typeof ρσ_Iter79[Symbol.iterator] === "function") ? (ρσ_Iter79 instanceof Map ? ρσ_Iter79.keys() : ρσ_Iter79) : Object.keys(ρσ_Iter79));
-                for (var ρσ_Index79 of ρσ_Iter79) {
-                    x = ρσ_Index79;
+                var ρσ_Iter82 = toc_family;
+                ρσ_Iter82 = ((typeof ρσ_Iter82[Symbol.iterator] === "function") ? (ρσ_Iter82 instanceof Map ? ρσ_Iter82.keys() : ρσ_Iter82) : Object.keys(ρσ_Iter82));
+                for (var ρσ_Index82 of ρσ_Iter82) {
+                    x = ρσ_Index82;
                     if (x.title) {
                         toc_family_titles.push(x.title);
                     }
@@ -16988,10 +17125,10 @@ return this.__repr__();
             var name, ans, h;
             name = self.view.currently_showing.name;
             ans = [];
-            var ρσ_Iter80 = Object.values(self.highlights);
-            ρσ_Iter80 = ((typeof ρσ_Iter80[Symbol.iterator] === "function") ? (ρσ_Iter80 instanceof Map ? ρσ_Iter80.keys() : ρσ_Iter80) : Object.keys(ρσ_Iter80));
-            for (var ρσ_Index80 of ρσ_Iter80) {
-                h = ρσ_Index80;
+            var ρσ_Iter83 = Object.values(self.highlights);
+            ρσ_Iter83 = ((typeof ρσ_Iter83[Symbol.iterator] === "function") ? (ρσ_Iter83 instanceof Map ? ρσ_Iter83.keys() : ρσ_Iter83) : Object.keys(ρσ_Iter83));
+            for (var ρσ_Index83 of ρσ_Iter83) {
+                h = ρσ_Index83;
                 if (h.spine_name === name && !h.removed && h.start_cfi) {
                     ans.push(h);
                 }
@@ -17623,10 +17760,10 @@ return this.__repr__();
             book.stored_files = Object.create(null);
             book.is_complete = false;
             newest_epoch = newest_pos = null;
-            var ρσ_Iter81 = manifest.last_read_positions;
-            ρσ_Iter81 = ((typeof ρσ_Iter81[Symbol.iterator] === "function") ? (ρσ_Iter81 instanceof Map ? ρσ_Iter81.keys() : ρσ_Iter81) : Object.keys(ρσ_Iter81));
-            for (var ρσ_Index81 of ρσ_Iter81) {
-                pos = ρσ_Index81;
+            var ρσ_Iter84 = manifest.last_read_positions;
+            ρσ_Iter84 = ((typeof ρσ_Iter84[Symbol.iterator] === "function") ? (ρσ_Iter84 instanceof Map ? ρσ_Iter84.keys() : ρσ_Iter84) : Object.keys(ρσ_Iter84));
+            for (var ρσ_Index84 of ρσ_Iter84) {
+                pos = ρσ_Index84;
                 if (newest_epoch === null || pos.epoch > newest_epoch) {
                     newest_epoch = pos.epoch;
                     newest_pos = pos.cfi;
@@ -17861,10 +17998,10 @@ return this.__repr__();
             var self = this;
             var key;
             if (book.metadata) {
-                var ρσ_Iter82 = Object.keys(new_metadata);
-                ρσ_Iter82 = ((typeof ρσ_Iter82[Symbol.iterator] === "function") ? (ρσ_Iter82 instanceof Map ? ρσ_Iter82.keys() : ρσ_Iter82) : Object.keys(ρσ_Iter82));
-                for (var ρσ_Index82 of ρσ_Iter82) {
-                    key = ρσ_Index82;
+                var ρσ_Iter85 = Object.keys(new_metadata);
+                ρσ_Iter85 = ((typeof ρσ_Iter85[Symbol.iterator] === "function") ? (ρσ_Iter85 instanceof Map ? ρσ_Iter85.keys() : ρσ_Iter85) : Object.keys(ρσ_Iter85));
+                for (var ρσ_Index85 of ρσ_Iter85) {
+                    key = ρσ_Index85;
                     (ρσ_expr_temp = book.metadata)[(typeof key === "number" && key < 0) ? ρσ_expr_temp.length + key : key] = new_metadata[(typeof key === "number" && key < 0) ? new_metadata.length + key : key];
                 }
                 ρσ_interpolate_kwargs.call(self, self.do_op, [[ "books" ], book, _("Failed to write to the books database"), (function() {
@@ -18943,7 +19080,7 @@ return this.__repr__();
 
     (function(){
         var __name__ = "read_book.settings";
-        var opts, styles_id;
+        var opts, MIN_LONG_TAP_DURATION, MAX_LONG_TAP_DURATION, styles_id;
         var E = ρσ_modules.elementmaker.E;
 
         var dark_link_color = ρσ_modules["read_book.globals"].dark_link_color;
@@ -18952,6 +19089,16 @@ return this.__repr__();
         var session_defaults = ρσ_modules.session.session_defaults;
 
         opts = Object.create(null);
+        MIN_LONG_TAP_DURATION = 250;
+        MAX_LONG_TAP_DURATION = 3e3;
+        function update_long_tap_duration(val) {
+            opts.long_tap_duration = max(MIN_LONG_TAP_DURATION, min(val, MAX_LONG_TAP_DURATION));
+        };
+        if (!update_long_tap_duration.__argnames__) Object.defineProperties(update_long_tap_duration, {
+            __argnames__ : {value: ["val"]},
+            __module__ : {value: "read_book.settings"}
+        });
+
         function update_settings(settings) {
             settings = Object.assign(Object.create(null), session_defaults(), settings);
             opts.base_font_size = max(8, min(settings.base_font_size, 64));
@@ -18978,6 +19125,7 @@ return this.__repr__();
             opts.reverse_page_turn_zones = !!settings.reverse_page_turn_zones;
             opts.user_stylesheet = settings.user_stylesheet;
             opts.gesture_overrides = settings.gesture_overrides;
+            update_long_tap_duration(settings.long_tap_duration);
         };
         if (!update_settings.__argnames__) Object.defineProperties(update_settings, {
             __argnames__ : {value: ["settings"]},
@@ -19025,10 +19173,10 @@ return this.__repr__();
             if (opts.color_scheme.link) {
                 des.setProperty("--calibre-viewer-link-color", opts.color_scheme.link);
             }
-            var ρσ_Iter83 = [ document.documentElement, document.body ];
-            ρσ_Iter83 = ((typeof ρσ_Iter83[Symbol.iterator] === "function") ? (ρσ_Iter83 instanceof Map ? ρσ_Iter83.keys() : ρσ_Iter83) : Object.keys(ρσ_Iter83));
-            for (var ρσ_Index83 of ρσ_Iter83) {
-                elem = ρσ_Index83;
+            var ρσ_Iter86 = [ document.documentElement, document.body ];
+            ρσ_Iter86 = ((typeof ρσ_Iter86[Symbol.iterator] === "function") ? (ρσ_Iter86 instanceof Map ? ρσ_Iter86.keys() : ρσ_Iter86) : Object.keys(ρσ_Iter86));
+            for (var ρσ_Index86 of ρσ_Iter86) {
+                elem = ρσ_Index86;
                 elem.style.color = opts.color_scheme.foreground;
                 elem.style.backgroundColor = "transparent";
             }
@@ -19097,16 +19245,16 @@ return this.__repr__();
             if (style.selbg) {
                 style.selbg = make_selection_background_opaque(style.selbg);
             }
-            var ρσ_Iter84 = Object.keys(style);
-            ρσ_Iter84 = ((typeof ρσ_Iter84[Symbol.iterator] === "function") ? (ρσ_Iter84 instanceof Map ? ρσ_Iter84.keys() : ρσ_Iter84) : Object.keys(ρσ_Iter84));
-            for (var ρσ_Index84 of ρσ_Iter84) {
-                prop = ρσ_Index84;
+            var ρσ_Iter87 = Object.keys(style);
+            ρσ_Iter87 = ((typeof ρσ_Iter87[Symbol.iterator] === "function") ? (ρσ_Iter87 instanceof Map ? ρσ_Iter87.keys() : ρσ_Iter87) : Object.keys(ρσ_Iter87));
+            for (var ρσ_Index87 of ρσ_Iter87) {
+                prop = ρσ_Index87;
                 css_text += "" + ρσ_str.format("{}", prop) + ": " + ρσ_str.format("{}", style[(typeof prop === "number" && prop < 0) ? style.length + prop : prop]) + "; ";
             }
-            var ρσ_Iter85 = sheet.sheet.cssRules;
-            ρσ_Iter85 = ((typeof ρσ_Iter85[Symbol.iterator] === "function") ? (ρσ_Iter85 instanceof Map ? ρσ_Iter85.keys() : ρσ_Iter85) : Object.keys(ρσ_Iter85));
-            for (var ρσ_Index85 of ρσ_Iter85) {
-                rule = ρσ_Index85;
+            var ρσ_Iter88 = sheet.sheet.cssRules;
+            ρσ_Iter88 = ((typeof ρσ_Iter88[Symbol.iterator] === "function") ? (ρσ_Iter88 instanceof Map ? ρσ_Iter88.keys() : ρσ_Iter88) : Object.keys(ρσ_Iter88));
+            for (var ρσ_Index88 of ρσ_Iter88) {
+                rule = ρσ_Index88;
                 if (rule.type === rule.STYLE_RULE && rule.selectorText.indexOf("selection") > -1) {
                     rule.style.cssText = css_text;
                 }
@@ -19159,7 +19307,10 @@ return this.__repr__();
         });
 
         ρσ_modules["read_book.settings"].opts = opts;
+        ρσ_modules["read_book.settings"].MIN_LONG_TAP_DURATION = MIN_LONG_TAP_DURATION;
+        ρσ_modules["read_book.settings"].MAX_LONG_TAP_DURATION = MAX_LONG_TAP_DURATION;
         ρσ_modules["read_book.settings"].styles_id = styles_id;
+        ρσ_modules["read_book.settings"].update_long_tap_duration = update_long_tap_duration;
         ρσ_modules["read_book.settings"].update_settings = update_settings;
         ρσ_modules["read_book.settings"].apply_font_size = apply_font_size;
         ρσ_modules["read_book.settings"].default_selection_colors = default_selection_colors;
@@ -19223,10 +19374,10 @@ return this.__repr__();
                 var name, k, data;
                 name = pending_resources.shift();
                 if (!name) {
-                    var ρσ_Iter86 = previous_resources;
-                    ρσ_Iter86 = ((typeof ρσ_Iter86[Symbol.iterator] === "function") ? (ρσ_Iter86 instanceof Map ? ρσ_Iter86.keys() : ρσ_Iter86) : Object.keys(ρσ_Iter86));
-                    for (var ρσ_Index86 of ρσ_Iter86) {
-                        k = ρσ_Index86;
+                    var ρσ_Iter89 = previous_resources;
+                    ρσ_Iter89 = ((typeof ρσ_Iter89[Symbol.iterator] === "function") ? (ρσ_Iter89 instanceof Map ? ρσ_Iter89.keys() : ρσ_Iter89) : Object.keys(ρσ_Iter89));
+                    for (var ρσ_Index89 of ρσ_Iter89) {
+                        k = ρσ_Index89;
                         delete previous_resources[k];
                     }
                     if ((ρσ_expr_temp = book.manifest.files)[(typeof root_name === "number" && root_name < 0) ? ρσ_expr_temp.length + root_name : root_name].has_maths) {
@@ -19332,10 +19483,10 @@ return this.__repr__();
             link_pat = create_link_pat(book);
             mathjax = resource_data["..mathjax-files.."];
             delete resource_data["..mathjax-files.."];
-            var ρσ_Iter87 = resource_data;
-            ρσ_Iter87 = ((typeof ρσ_Iter87[Symbol.iterator] === "function") ? (ρσ_Iter87 instanceof Map ? ρσ_Iter87.keys() : ρσ_Iter87) : Object.keys(ρσ_Iter87));
-            for (var ρσ_Index87 of ρσ_Iter87) {
-                name = ρσ_Index87;
+            var ρσ_Iter90 = resource_data;
+            ρσ_Iter90 = ((typeof ρσ_Iter90[Symbol.iterator] === "function") ? (ρσ_Iter90 instanceof Map ? ρσ_Iter90.keys() : ρσ_Iter90) : Object.keys(ρσ_Iter90));
+            for (var ρσ_Index90 of ρσ_Iter90) {
+                name = ρσ_Index90;
                 ρσ_unpack = resource_data[(typeof name === "number" && name < 0) ? resource_data.length + name : name];
 ρσ_unpack = ρσ_unpack_asarray(2, ρσ_unpack);
                 data = ρσ_unpack[0];
@@ -19344,10 +19495,10 @@ return this.__repr__();
                     blob_url_map[(typeof name === "number" && name < 0) ? blob_url_map.length + name : name] = window.URL.createObjectURL(data);
                 }
             }
-            var ρσ_Iter88 = blob_url_map;
-            ρσ_Iter88 = ((typeof ρσ_Iter88[Symbol.iterator] === "function") ? (ρσ_Iter88 instanceof Map ? ρσ_Iter88.keys() : ρσ_Iter88) : Object.keys(ρσ_Iter88));
-            for (var ρσ_Index88 of ρσ_Iter88) {
-                name = ρσ_Index88;
+            var ρσ_Iter91 = blob_url_map;
+            ρσ_Iter91 = ((typeof ρσ_Iter91[Symbol.iterator] === "function") ? (ρσ_Iter91 instanceof Map ? ρσ_Iter91.keys() : ρσ_Iter91) : Object.keys(ρσ_Iter91));
+            for (var ρσ_Index91 of ρσ_Iter91) {
+                name = ρσ_Index91;
                 delete resource_data[name];
             }
             function add_virtualized_resource(name, text, mimetype) {
@@ -19390,10 +19541,10 @@ return this.__repr__();
                         unresolved_deps.add(dname);
                     }
                 }
-                var ρσ_Iter89 = reversed(replacements);
-                ρσ_Iter89 = ((typeof ρσ_Iter89[Symbol.iterator] === "function") ? (ρσ_Iter89 instanceof Map ? ρσ_Iter89.keys() : ρσ_Iter89) : Object.keys(ρσ_Iter89));
-                for (var ρσ_Index89 of ρσ_Iter89) {
-                    ρσ_unpack = ρσ_flatten(ρσ_Index89);
+                var ρσ_Iter92 = reversed(replacements);
+                ρσ_Iter92 = ((typeof ρσ_Iter92[Symbol.iterator] === "function") ? (ρσ_Iter92 instanceof Map ? ρσ_Iter92.keys() : ρσ_Iter92) : Object.keys(ρσ_Iter92));
+                for (var ρσ_Index92 of ρσ_Iter92) {
+                    ρσ_unpack = ρσ_flatten(ρσ_Index92);
                     index = ρσ_unpack[0];
                     sz = ρσ_unpack[1];
                     repl = ρσ_unpack[2];
@@ -19413,10 +19564,10 @@ return this.__repr__();
                 if (!deps || !deps.length) {
                     return false;
                 }
-                var ρσ_Iter90 = deps;
-                ρσ_Iter90 = ((typeof ρσ_Iter90[Symbol.iterator] === "function") ? (ρσ_Iter90 instanceof Map ? ρσ_Iter90.keys() : ρσ_Iter90) : Object.keys(ρσ_Iter90));
-                for (var ρσ_Index90 of ρσ_Iter90) {
-                    x = ρσ_Index90;
+                var ρσ_Iter93 = deps;
+                ρσ_Iter93 = ((typeof ρσ_Iter93[Symbol.iterator] === "function") ? (ρσ_Iter93 instanceof Map ? ρσ_Iter93.keys() : ρσ_Iter93) : Object.keys(ρσ_Iter93));
+                for (var ρσ_Index93 of ρσ_Iter93) {
+                    x = ρσ_Index93;
                     if (!blob_url_map[(typeof x === "number" && x < 0) ? blob_url_map.length + x : x]) {
                         return true;
                     }
@@ -19431,10 +19582,10 @@ return this.__repr__();
             while (true) {
                 resolved = [];
                 num = 0;
-                var ρσ_Iter91 = resource_data;
-                ρσ_Iter91 = ((typeof ρσ_Iter91[Symbol.iterator] === "function") ? (ρσ_Iter91 instanceof Map ? ρσ_Iter91.keys() : ρσ_Iter91) : Object.keys(ρσ_Iter91));
-                for (var ρσ_Index91 of ρσ_Iter91) {
-                    name = ρσ_Index91;
+                var ρσ_Iter94 = resource_data;
+                ρσ_Iter94 = ((typeof ρσ_Iter94[Symbol.iterator] === "function") ? (ρσ_Iter94 instanceof Map ? ρσ_Iter94.keys() : ρσ_Iter94) : Object.keys(ρσ_Iter94));
+                for (var ρσ_Index94 of ρσ_Iter94) {
+                    name = ρσ_Index94;
                     if (!blob_url_map[(typeof name === "number" && name < 0) ? blob_url_map.length + name : name]) {
                         num += 1;
                         ρσ_unpack = resource_data[(typeof name === "number" && name < 0) ? resource_data.length + name : name];
@@ -19471,10 +19622,10 @@ return this.__repr__();
                         return ρσ_Result;
                     })();
                     print("ERROR: Could not resolve all dependencies of {} because of a cyclic dependency. Remaining deps: {}".format(root_name, unresolved));
-                    var ρσ_Iter92 = resource_data;
-                    ρσ_Iter92 = ((typeof ρσ_Iter92[Symbol.iterator] === "function") ? (ρσ_Iter92 instanceof Map ? ρσ_Iter92.keys() : ρσ_Iter92) : Object.keys(ρσ_Iter92));
-                    for (var ρσ_Index92 of ρσ_Iter92) {
-                        name = ρσ_Index92;
+                    var ρσ_Iter95 = resource_data;
+                    ρσ_Iter95 = ((typeof ρσ_Iter95[Symbol.iterator] === "function") ? (ρσ_Iter95 instanceof Map ? ρσ_Iter95.keys() : ρσ_Iter95) : Object.keys(ρσ_Iter95));
+                    for (var ρσ_Index95 of ρσ_Iter95) {
+                        name = ρσ_Index95;
                         if (!blob_url_map[(typeof name === "number" && name < 0) ? blob_url_map.length + name : name]) {
                             ρσ_unpack = resource_data[(typeof name === "number" && name < 0) ? resource_data.length + name : name];
 ρσ_unpack = ρσ_unpack_asarray(2, ρσ_unpack);
@@ -19486,10 +19637,10 @@ return this.__repr__();
                     }
                     break;
                 }
-                var ρσ_Iter93 = resolved;
-                ρσ_Iter93 = ((typeof ρσ_Iter93[Symbol.iterator] === "function") ? (ρσ_Iter93 instanceof Map ? ρσ_Iter93.keys() : ρσ_Iter93) : Object.keys(ρσ_Iter93));
-                for (var ρσ_Index93 of ρσ_Iter93) {
-                    name = ρσ_Index93;
+                var ρσ_Iter96 = resolved;
+                ρσ_Iter96 = ((typeof ρσ_Iter96[Symbol.iterator] === "function") ? (ρσ_Iter96 instanceof Map ? ρσ_Iter96.keys() : ρσ_Iter96) : Object.keys(ρσ_Iter96));
+                for (var ρσ_Index96 of ρσ_Iter96) {
+                    name = ρσ_Index96;
                     delete resource_data[name];
                 }
             }
@@ -19548,10 +19699,10 @@ return this.__repr__();
             if (!attributes) {
                 return;
             }
-            var ρσ_Iter94 = attributes;
-            ρσ_Iter94 = ((typeof ρσ_Iter94[Symbol.iterator] === "function") ? (ρσ_Iter94 instanceof Map ? ρσ_Iter94.keys() : ρσ_Iter94) : Object.keys(ρσ_Iter94));
-            for (var ρσ_Index94 of ρσ_Iter94) {
-                a = ρσ_Index94;
+            var ρσ_Iter97 = attributes;
+            ρσ_Iter97 = ((typeof ρσ_Iter97[Symbol.iterator] === "function") ? (ρσ_Iter97 instanceof Map ? ρσ_Iter97.keys() : ρσ_Iter97) : Object.keys(ρσ_Iter97));
+            for (var ρσ_Index97 of ρσ_Iter97) {
+                a = ρσ_Index97;
                 if (a[2]) {
                     ns = ns_map[ρσ_bound_index(a[2], ns_map)];
                     elem.setAttributeNS(ns, get_prefix(ns) + a[0], a[1]);
@@ -19571,15 +19722,15 @@ return this.__repr__();
 
         function is_loadable_link(attributes) {
             var x, a;
-            var ρσ_Iter95 = attributes;
-            ρσ_Iter95 = ((typeof ρσ_Iter95[Symbol.iterator] === "function") ? (ρσ_Iter95 instanceof Map ? ρσ_Iter95.keys() : ρσ_Iter95) : Object.keys(ρσ_Iter95));
-            for (var ρσ_Index95 of ρσ_Iter95) {
-                a = ρσ_Index95;
+            var ρσ_Iter98 = attributes;
+            ρσ_Iter98 = ((typeof ρσ_Iter98[Symbol.iterator] === "function") ? (ρσ_Iter98 instanceof Map ? ρσ_Iter98.keys() : ρσ_Iter98) : Object.keys(ρσ_Iter98));
+            for (var ρσ_Index98 of ρσ_Iter98) {
+                a = ρσ_Index98;
                 if (a[0].toLowerCase() === "rel" && a[1]) {
-                    var ρσ_Iter96 = a[1].split(" ");
-                    ρσ_Iter96 = ((typeof ρσ_Iter96[Symbol.iterator] === "function") ? (ρσ_Iter96 instanceof Map ? ρσ_Iter96.keys() : ρσ_Iter96) : Object.keys(ρσ_Iter96));
-                    for (var ρσ_Index96 of ρσ_Iter96) {
-                        x = ρσ_Index96;
+                    var ρσ_Iter99 = a[1].split(" ");
+                    ρσ_Iter99 = ((typeof ρσ_Iter99[Symbol.iterator] === "function") ? (ρσ_Iter99 instanceof Map ? ρσ_Iter99.keys() : ρσ_Iter99) : Object.keys(ρσ_Iter99));
+                    for (var ρσ_Index99 of ρσ_Iter99) {
+                        x = ρσ_Index99;
                         if (x.toLowerCase() === "stylesheet") {
                             return true;
                         }
@@ -19626,10 +19777,10 @@ return this.__repr__();
                         attr = attr.replace("xlink:", "");
                     }
                     if (src.a) {
-                        var ρσ_Iter97 = src.a;
-                        ρσ_Iter97 = ((typeof ρσ_Iter97[Symbol.iterator] === "function") ? (ρσ_Iter97 instanceof Map ? ρσ_Iter97.keys() : ρσ_Iter97) : Object.keys(ρσ_Iter97));
-                        for (var ρσ_Index97 of ρσ_Iter97) {
-                            a = ρσ_Index97;
+                        var ρσ_Iter100 = src.a;
+                        ρσ_Iter100 = ((typeof ρσ_Iter100[Symbol.iterator] === "function") ? (ρσ_Iter100 instanceof Map ? ρσ_Iter100.keys() : ρσ_Iter100) : Object.keys(ρσ_Iter100));
+                        for (var ρσ_Index100 of ρσ_Iter100) {
+                            a = ρσ_Index100;
                             if (a[0] === attr) {
                                 loadable = (src.n === "link") ? is_loadable_link(src.a) : true;
                                 break;
@@ -19739,10 +19890,10 @@ return this.__repr__();
 
             body_done = false;
             process_stack.tag_id = 1;
-            var ρσ_Iter98 = html.c;
-            ρσ_Iter98 = ((typeof ρσ_Iter98[Symbol.iterator] === "function") ? (ρσ_Iter98 instanceof Map ? ρσ_Iter98.keys() : ρσ_Iter98) : Object.keys(ρσ_Iter98));
-            for (var ρσ_Index98 of ρσ_Iter98) {
-                child = ρσ_Index98;
+            var ρσ_Iter101 = html.c;
+            ρσ_Iter101 = ((typeof ρσ_Iter101[Symbol.iterator] === "function") ? (ρσ_Iter101 instanceof Map ? ρσ_Iter101.keys() : ρσ_Iter101) : Object.keys(ρσ_Iter101));
+            for (var ρσ_Index101 of ρσ_Iter101) {
+                child = ρσ_Index101;
                 if (child.n === "head") {
                     process_children(child, document.head);
                 } else if (child.n === "body") {
@@ -19885,10 +20036,10 @@ return this.__repr__();
                 stack = [ [ serialized_data.tree[2], false ] ];
             } else {
                 stack = [];
-                var ρσ_Iter99 = serialized_data.tree.c;
-                ρσ_Iter99 = ((typeof ρσ_Iter99[Symbol.iterator] === "function") ? (ρσ_Iter99 instanceof Map ? ρσ_Iter99.keys() : ρσ_Iter99) : Object.keys(ρσ_Iter99));
-                for (var ρσ_Index99 of ρσ_Iter99) {
-                    child = ρσ_Index99;
+                var ρσ_Iter102 = serialized_data.tree.c;
+                ρσ_Iter102 = ((typeof ρσ_Iter102[Symbol.iterator] === "function") ? (ρσ_Iter102 instanceof Map ? ρσ_Iter102.keys() : ρσ_Iter102) : Object.keys(ρσ_Iter102));
+                for (var ρσ_Index102 of ρσ_Iter102) {
+                    child = ρσ_Index102;
                     if (child.n === "body") {
                         stack.push([ child, false ]);
                     }
@@ -20015,10 +20166,10 @@ return this.__repr__();
 
         function epub_type(elem) {
             var a;
-            var ρσ_Iter100 = elem.attributes;
-            ρσ_Iter100 = ((typeof ρσ_Iter100[Symbol.iterator] === "function") ? (ρσ_Iter100 instanceof Map ? ρσ_Iter100.keys() : ρσ_Iter100) : Object.keys(ρσ_Iter100));
-            for (var ρσ_Index100 of ρσ_Iter100) {
-                a = ρσ_Index100;
+            var ρσ_Iter103 = elem.attributes;
+            ρσ_Iter103 = ((typeof ρσ_Iter103[Symbol.iterator] === "function") ? (ρσ_Iter103 instanceof Map ? ρσ_Iter103.keys() : ρσ_Iter103) : Object.keys(ρσ_Iter103));
+            for (var ρσ_Index103 of ρσ_Iter103) {
+                a = ρσ_Index103;
                 if (ρσ_equals(a.nodeName.toLowerCase(), "epub:type") && a.nodeValue) {
                     return a.nodeValue;
                 }
@@ -20211,10 +20362,10 @@ return this.__repr__();
         }).call(this);
         function hide_children(node) {
             var child;
-            var ρσ_Iter101 = node.childNodes;
-            ρσ_Iter101 = ((typeof ρσ_Iter101[Symbol.iterator] === "function") ? (ρσ_Iter101 instanceof Map ? ρσ_Iter101.keys() : ρσ_Iter101) : Object.keys(ρσ_Iter101));
-            for (var ρσ_Index101 of ρσ_Iter101) {
-                child = ρσ_Index101;
+            var ρσ_Iter104 = node.childNodes;
+            ρσ_Iter104 = ((typeof ρσ_Iter104[Symbol.iterator] === "function") ? (ρσ_Iter104 instanceof Map ? ρσ_Iter104.keys() : ρσ_Iter104) : Object.keys(ρσ_Iter104));
+            for (var ρσ_Index104 of ρσ_Iter104) {
+                child = ρσ_Index104;
                 if (child.nodeType === Node.ELEMENT_NODE) {
                     if (child.do_not_hide) {
                         hide_children(child);
@@ -20233,10 +20384,10 @@ return this.__repr__();
         function unhide_tree(elem) {
             var c;
             elem.do_not_hide = true;
-            var ρσ_Iter102 = elem.getElementsByTagName("*");
-            ρσ_Iter102 = ((typeof ρσ_Iter102[Symbol.iterator] === "function") ? (ρσ_Iter102 instanceof Map ? ρσ_Iter102.keys() : ρσ_Iter102) : Object.keys(ρσ_Iter102));
-            for (var ρσ_Index102 of ρσ_Iter102) {
-                c = ρσ_Index102;
+            var ρσ_Iter105 = elem.getElementsByTagName("*");
+            ρσ_Iter105 = ((typeof ρσ_Iter105[Symbol.iterator] === "function") ? (ρσ_Iter105 instanceof Map ? ρσ_Iter105.keys() : ρσ_Iter105) : Object.keys(ρσ_Iter105));
+            for (var ρσ_Index105 of ρσ_Iter105) {
+                c = ρσ_Index105;
                 c.do_not_hide = true;
             }
         };
@@ -20272,10 +20423,10 @@ return this.__repr__();
                 return;
             }
             start_elem = get_note_container(start_elem);
-            var ρσ_Iter103 = get_parents_and_self(start_elem);
-            ρσ_Iter103 = ((typeof ρσ_Iter103[Symbol.iterator] === "function") ? (ρσ_Iter103 instanceof Map ? ρσ_Iter103.keys() : ρσ_Iter103) : Object.keys(ρσ_Iter103));
-            for (var ρσ_Index103 of ρσ_Iter103) {
-                elem = ρσ_Index103;
+            var ρσ_Iter106 = get_parents_and_self(start_elem);
+            ρσ_Iter106 = ((typeof ρσ_Iter106[Symbol.iterator] === "function") ? (ρσ_Iter106 instanceof Map ? ρσ_Iter106.keys() : ρσ_Iter106) : Object.keys(ρσ_Iter106));
+            for (var ρσ_Index106 of ρσ_Iter106) {
+                elem = ρσ_Index106;
                 elem.do_not_hide = true;
                 style = window.getComputedStyle(elem);
                 if (style.display === "list-item" && ok_list_types[ρσ_bound_index(style.listStyleType, ok_list_types)] !== true) {
@@ -20286,10 +20437,10 @@ return this.__repr__();
                 unhide_tree(start_elem);
             } else {
                 found_note_start = false;
-                var ρσ_Iter104 = document.documentElement.getElementsByTagName("*");
-                ρσ_Iter104 = ((typeof ρσ_Iter104[Symbol.iterator] === "function") ? (ρσ_Iter104 instanceof Map ? ρσ_Iter104.keys() : ρσ_Iter104) : Object.keys(ρσ_Iter104));
-                for (var ρσ_Index104 of ρσ_Iter104) {
-                    elem = ρσ_Index104;
+                var ρσ_Iter107 = document.documentElement.getElementsByTagName("*");
+                ρσ_Iter107 = ((typeof ρσ_Iter107[Symbol.iterator] === "function") ? (ρσ_Iter107 instanceof Map ? ρσ_Iter107.keys() : ρσ_Iter107) : Object.keys(ρσ_Iter107));
+                for (var ρσ_Index107 of ρσ_Iter107) {
+                    elem = ρσ_Index107;
                     if (found_note_start) {
                         eid = elem.getAttribute("id");
                         if (eid !== target && known_anchors[(typeof eid === "number" && eid < 0) ? known_anchors.length + eid : eid] && is_new_footnote_start(elem, start_elem)) {
@@ -20325,18 +20476,18 @@ return this.__repr__();
             if (!table) {
                 return;
             }
-            var ρσ_Iter105 = get_parents_and_self(table);
-            ρσ_Iter105 = ((typeof ρσ_Iter105[Symbol.iterator] === "function") ? (ρσ_Iter105 instanceof Map ? ρσ_Iter105.keys() : ρσ_Iter105) : Object.keys(ρσ_Iter105));
-            for (var ρσ_Index105 of ρσ_Iter105) {
-                elem = ρσ_Index105;
+            var ρσ_Iter108 = get_parents_and_self(table);
+            ρσ_Iter108 = ((typeof ρσ_Iter108[Symbol.iterator] === "function") ? (ρσ_Iter108 instanceof Map ? ρσ_Iter108.keys() : ρσ_Iter108) : Object.keys(ρσ_Iter108));
+            for (var ρσ_Index108 of ρσ_Iter108) {
+                elem = ρσ_Index108;
                 elem.do_not_hide = true;
             }
             unhide_tree(table);
             hide_children(document.body);
-            var ρσ_Iter106 = get_parents_and_self(table);
-            ρσ_Iter106 = ((typeof ρσ_Iter106[Symbol.iterator] === "function") ? (ρσ_Iter106 instanceof Map ? ρσ_Iter106.keys() : ρσ_Iter106) : Object.keys(ρσ_Iter106));
-            for (var ρσ_Index106 of ρσ_Iter106) {
-                elem = ρσ_Index106;
+            var ρσ_Iter109 = get_parents_and_self(table);
+            ρσ_Iter109 = ((typeof ρσ_Iter109[Symbol.iterator] === "function") ? (ρσ_Iter109 instanceof Map ? ρσ_Iter109.keys() : ρσ_Iter109) : Object.keys(ρσ_Iter109));
+            for (var ρσ_Index109 of ρσ_Iter109) {
+                elem = ρσ_Index109;
                 if (elem !== table) {
                     elem.style.setProperty("margin", "0", "important");
                     elem.style.setProperty("padding", "0", "important");
@@ -20473,10 +20624,10 @@ return this.__repr__();
                 return ρσ_d;
             }).call(this));
             update_settings(data.settings);
-            var ρσ_Iter107 = self.blob_url_map;
-            ρσ_Iter107 = ((typeof ρσ_Iter107[Symbol.iterator] === "function") ? (ρσ_Iter107 instanceof Map ? ρσ_Iter107.keys() : ρσ_Iter107) : Object.keys(ρσ_Iter107));
-            for (var ρσ_Index107 of ρσ_Iter107) {
-                name = ρσ_Index107;
+            var ρσ_Iter110 = self.blob_url_map;
+            ρσ_Iter110 = ((typeof ρσ_Iter110[Symbol.iterator] === "function") ? (ρσ_Iter110 instanceof Map ? ρσ_Iter110.keys() : ρσ_Iter110) : Object.keys(ρσ_Iter110));
+            for (var ρσ_Index110 of ρσ_Iter110) {
+                name = ρσ_Index110;
                 window.URL.revokeObjectURL((ρσ_expr_temp = self.blob_url_map)[(typeof name === "number" && name < 0) ? ρσ_expr_temp.length + name : name]);
             }
             document.body.style.removeProperty("font-family");
@@ -20494,17 +20645,17 @@ return this.__repr__();
         PopupIframeBoss.prototype.connect_links = function connect_links() {
             var self = this;
             var a;
-            var ρσ_Iter108 = document.body.querySelectorAll("a[" + ρσ_str.format("{}", self.link_attr) + "]");
-            ρσ_Iter108 = ((typeof ρσ_Iter108[Symbol.iterator] === "function") ? (ρσ_Iter108 instanceof Map ? ρσ_Iter108.keys() : ρσ_Iter108) : Object.keys(ρσ_Iter108));
-            for (var ρσ_Index108 of ρσ_Iter108) {
-                a = ρσ_Index108;
+            var ρσ_Iter111 = document.body.querySelectorAll("a[" + ρσ_str.format("{}", self.link_attr) + "]");
+            ρσ_Iter111 = ((typeof ρσ_Iter111[Symbol.iterator] === "function") ? (ρσ_Iter111 instanceof Map ? ρσ_Iter111.keys() : ρσ_Iter111) : Object.keys(ρσ_Iter111));
+            for (var ρσ_Index111 of ρσ_Iter111) {
+                a = ρσ_Index111;
                 a.addEventListener("click", self.link_activated);
             }
             if (runtime.is_standalone_viewer) {
-                var ρσ_Iter109 = document.body.querySelectorAll("a[target]");
-                ρσ_Iter109 = ((typeof ρσ_Iter109[Symbol.iterator] === "function") ? (ρσ_Iter109 instanceof Map ? ρσ_Iter109.keys() : ρσ_Iter109) : Object.keys(ρσ_Iter109));
-                for (var ρσ_Index109 of ρσ_Iter109) {
-                    a = ρσ_Index109;
+                var ρσ_Iter112 = document.body.querySelectorAll("a[target]");
+                ρσ_Iter112 = ((typeof ρσ_Iter112[Symbol.iterator] === "function") ? (ρσ_Iter112 instanceof Map ? ρσ_Iter112.keys() : ρσ_Iter112) : Object.keys(ρσ_Iter112));
+                for (var ρσ_Index112 of ρσ_Iter112) {
+                    a = ρσ_Index112;
                     a.removeAttribute("target");
                 }
             }
@@ -20669,10 +20820,10 @@ return this.__repr__();
         function fix_fullscreen_svg_images() {
             var child_names, name, node, names, svg;
             child_names = [];
-            var ρσ_Iter110 = document.body.childNodes;
-            ρσ_Iter110 = ((typeof ρσ_Iter110[Symbol.iterator] === "function") ? (ρσ_Iter110 instanceof Map ? ρσ_Iter110.keys() : ρσ_Iter110) : Object.keys(ρσ_Iter110));
-            for (var ρσ_Index110 of ρσ_Iter110) {
-                node = ρσ_Index110;
+            var ρσ_Iter113 = document.body.childNodes;
+            ρσ_Iter113 = ((typeof ρσ_Iter113[Symbol.iterator] === "function") ? (ρσ_Iter113 instanceof Map ? ρσ_Iter113.keys() : ρσ_Iter113) : Object.keys(ρσ_Iter113));
+            for (var ρσ_Index113 of ρσ_Iter113) {
+                node = ρσ_Index113;
                 if (node.tagName) {
                     name = node.tagName.toLowerCase();
                     if (name !== "style" && name !== "script") {
@@ -20686,10 +20837,10 @@ return this.__repr__();
             if (child_names.length === 1 && (child_names[0] === "div" || child_names[0] === "svg")) {
                 names = [];
                 svg = null;
-                var ρσ_Iter111 = document.body.querySelectorAll("*");
-                ρσ_Iter111 = ((typeof ρσ_Iter111[Symbol.iterator] === "function") ? (ρσ_Iter111 instanceof Map ? ρσ_Iter111.keys() : ρσ_Iter111) : Object.keys(ρσ_Iter111));
-                for (var ρσ_Index111 of ρσ_Iter111) {
-                    node = ρσ_Index111;
+                var ρσ_Iter114 = document.body.querySelectorAll("*");
+                ρσ_Iter114 = ((typeof ρσ_Iter114[Symbol.iterator] === "function") ? (ρσ_Iter114 instanceof Map ? ρσ_Iter114.keys() : ρσ_Iter114) : Object.keys(ρσ_Iter114));
+                for (var ρσ_Index114 of ρσ_Iter114) {
+                    node = ρσ_Index114;
                     if (node.tagName) {
                         name = node.tagName.toLowerCase();
                         if (name !== "style" && name !== "script") {
@@ -20814,8 +20965,8 @@ return this.__repr__();
         function all_annots_in_selection(sel, annot_id_uuid_map) {
             var ans, i;
             ans = {};
-            for (var ρσ_Index112 = 0; ρσ_Index112 < sel.rangeCount; ρσ_Index112++) {
-                i = ρσ_Index112;
+            for (var ρσ_Index115 = 0; ρσ_Index115 < sel.rangeCount; ρσ_Index115++) {
+                i = ρσ_Index115;
                 all_annots_in_range(sel.getRangeAt(i), annot_id_uuid_map, ans);
             }
             return Object.keys(ans);
@@ -20863,10 +21014,10 @@ return this.__repr__();
 
         function unwrap_crw(crw) {
             var node;
-            var ρσ_Iter113 = document.querySelectorAll("span[data-calibre-range-wrapper=\"" + ρσ_str.format("{}", crw) + "\"]");
-            ρσ_Iter113 = ((typeof ρσ_Iter113[Symbol.iterator] === "function") ? (ρσ_Iter113 instanceof Map ? ρσ_Iter113.keys() : ρσ_Iter113) : Object.keys(ρσ_Iter113));
-            for (var ρσ_Index113 of ρσ_Iter113) {
-                node = ρσ_Index113;
+            var ρσ_Iter116 = document.querySelectorAll("span[data-calibre-range-wrapper=\"" + ρσ_str.format("{}", crw) + "\"]");
+            ρσ_Iter116 = ((typeof ρσ_Iter116[Symbol.iterator] === "function") ? (ρσ_Iter116 instanceof Map ? ρσ_Iter116.keys() : ρσ_Iter116) : Object.keys(ρσ_Iter116));
+            for (var ρσ_Index116 of ρσ_Iter116) {
+                node = ρσ_Index116;
                 unwrap(node);
             }
         };
@@ -20877,10 +21028,10 @@ return this.__repr__();
 
         function unwrap_all_crw() {
             var node;
-            var ρσ_Iter114 = document.querySelectorAll("span[data-calibre-range-wrapper]");
-            ρσ_Iter114 = ((typeof ρσ_Iter114[Symbol.iterator] === "function") ? (ρσ_Iter114 instanceof Map ? ρσ_Iter114.keys() : ρσ_Iter114) : Object.keys(ρσ_Iter114));
-            for (var ρσ_Index114 of ρσ_Iter114) {
-                node = ρσ_Index114;
+            var ρσ_Iter117 = document.querySelectorAll("span[data-calibre-range-wrapper]");
+            ρσ_Iter117 = ((typeof ρσ_Iter117[Symbol.iterator] === "function") ? (ρσ_Iter117 instanceof Map ? ρσ_Iter117.keys() : ρσ_Iter117) : Object.keys(ρσ_Iter117));
+            for (var ρσ_Index117 of ρσ_Iter117) {
+                node = ρσ_Index117;
                 unwrap(node);
             }
         };
@@ -21026,10 +21177,10 @@ return this.__repr__();
 
         function set_title_for_crw(crw, title) {
             var node;
-            var ρσ_Iter115 = document.querySelectorAll("span[data-calibre-range-wrapper=\"" + ρσ_str.format("{}", crw) + "\"]");
-            ρσ_Iter115 = ((typeof ρσ_Iter115[Symbol.iterator] === "function") ? (ρσ_Iter115 instanceof Map ? ρσ_Iter115.keys() : ρσ_Iter115) : Object.keys(ρσ_Iter115));
-            for (var ρσ_Index115 of ρσ_Iter115) {
-                node = ρσ_Index115;
+            var ρσ_Iter118 = document.querySelectorAll("span[data-calibre-range-wrapper=\"" + ρσ_str.format("{}", crw) + "\"]");
+            ρσ_Iter118 = ((typeof ρσ_Iter118[Symbol.iterator] === "function") ? (ρσ_Iter118 instanceof Map ? ρσ_Iter118.keys() : ρσ_Iter118) : Object.keys(ρσ_Iter118));
+            for (var ρσ_Index118 of ρσ_Iter118) {
+                node = ρσ_Index118;
                 if (title) {
                     node.setAttribute("title", title);
                 } else {
@@ -21209,14 +21360,14 @@ return this.__repr__();
             height = window.innerHeight;
             xdelta = Math.floor(width / 10);
             ydelta = Math.floor(height / 10);
-            var ρσ_Iter116 = range(0, height, ydelta);
-            ρσ_Iter116 = ((typeof ρσ_Iter116[Symbol.iterator] === "function") ? (ρσ_Iter116 instanceof Map ? ρσ_Iter116.keys() : ρσ_Iter116) : Object.keys(ρσ_Iter116));
-            for (var ρσ_Index116 of ρσ_Iter116) {
-                y = ρσ_Index116;
-                var ρσ_Iter117 = range(0, width, xdelta);
-                ρσ_Iter117 = ((typeof ρσ_Iter117[Symbol.iterator] === "function") ? (ρσ_Iter117 instanceof Map ? ρσ_Iter117.keys() : ρσ_Iter117) : Object.keys(ρσ_Iter117));
-                for (var ρσ_Index117 of ρσ_Iter117) {
-                    x = ρσ_Index117;
+            var ρσ_Iter119 = range(0, height, ydelta);
+            ρσ_Iter119 = ((typeof ρσ_Iter119[Symbol.iterator] === "function") ? (ρσ_Iter119 instanceof Map ? ρσ_Iter119.keys() : ρσ_Iter119) : Object.keys(ρσ_Iter119));
+            for (var ρσ_Index119 of ρσ_Iter119) {
+                y = ρσ_Index119;
+                var ρσ_Iter120 = range(0, width, xdelta);
+                ρσ_Iter120 = ((typeof ρσ_Iter120[Symbol.iterator] === "function") ? (ρσ_Iter120 instanceof Map ? ρσ_Iter120.keys() : ρσ_Iter120) : Object.keys(ρσ_Iter120));
+                for (var ρσ_Index120 of ρσ_Iter120) {
+                    x = ρσ_Index120;
                     r = word_at_point(x, y);
                     if ((typeof r !== "undefined" && r !== null)) {
                         return r;
@@ -21284,10 +21435,10 @@ return this.__repr__();
                 } else {
                     top.visited = true;
                     if (top.node.childNodes) {
-                        var ρσ_Iter118 = (start) ? top.node.childNodes : reversed(top.node.childNodes);
-                        ρσ_Iter118 = ((typeof ρσ_Iter118[Symbol.iterator] === "function") ? (ρσ_Iter118 instanceof Map ? ρσ_Iter118.keys() : ρσ_Iter118) : Object.keys(ρσ_Iter118));
-                        for (var ρσ_Index118 of ρσ_Iter118) {
-                            c = ρσ_Index118;
+                        var ρσ_Iter121 = (start) ? top.node.childNodes : reversed(top.node.childNodes);
+                        ρσ_Iter121 = ((typeof ρσ_Iter121[Symbol.iterator] === "function") ? (ρσ_Iter121 instanceof Map ? ρσ_Iter121.keys() : ρσ_Iter121) : Object.keys(ρσ_Iter121));
+                        for (var ρσ_Index121 of ρσ_Iter121) {
+                            c = ρσ_Index121;
                             stack.push((function(){
                                 var ρσ_d = Object.create(null);
                                 ρσ_d["node"] = c;
@@ -21641,10 +21792,10 @@ return this.__repr__();
                 return ρσ_d;
             }).call(this);
             outermost_table = null;
-            var ρσ_Iter119 = document.elementsFromPoint(x, y);
-            ρσ_Iter119 = ((typeof ρσ_Iter119[Symbol.iterator] === "function") ? (ρσ_Iter119 instanceof Map ? ρσ_Iter119.keys() : ρσ_Iter119) : Object.keys(ρσ_Iter119));
-            for (var ρσ_Index119 of ρσ_Iter119) {
-                elem = ρσ_Index119;
+            var ρσ_Iter122 = document.elementsFromPoint(x, y);
+            ρσ_Iter122 = ((typeof ρσ_Iter122[Symbol.iterator] === "function") ? (ρσ_Iter122 instanceof Map ? ρσ_Iter122.keys() : ρσ_Iter122) : Object.keys(ρσ_Iter122));
+            for (var ρσ_Index122 of ρσ_Iter122) {
+                elem = ρσ_Index122;
                 tl = elem.tagName.toLowerCase();
                 if (tl === "table") {
                     outermost_table = elem;
@@ -21673,10 +21824,10 @@ return this.__repr__();
 
         function table_index(table) {
             var ρσ_unpack, i, t;
-            var ρσ_Iter120 = enumerate(document.getElementsByTagName("table"));
-            ρσ_Iter120 = ((typeof ρσ_Iter120[Symbol.iterator] === "function") ? (ρσ_Iter120 instanceof Map ? ρσ_Iter120.keys() : ρσ_Iter120) : Object.keys(ρσ_Iter120));
-            for (var ρσ_Index120 of ρσ_Iter120) {
-                ρσ_unpack = ρσ_Index120;
+            var ρσ_Iter123 = enumerate(document.getElementsByTagName("table"));
+            ρσ_Iter123 = ((typeof ρσ_Iter123[Symbol.iterator] === "function") ? (ρσ_Iter123 instanceof Map ? ρσ_Iter123.keys() : ρσ_Iter123) : Object.keys(ρσ_Iter123));
+            for (var ρσ_Index123 of ρσ_Iter123) {
+                ρσ_unpack = ρσ_Index123;
                 i = ρσ_unpack[0];
                 t = ρσ_unpack[1];
                 if (t === table) {
@@ -21772,8 +21923,8 @@ return this.__repr__();
                         in_ruby += 1;
                     }
                     children = node.childNodes;
-                    for (var ρσ_Index121 = 0; ρσ_Index121 < children.length; ρσ_Index121++) {
-                        i = ρσ_Index121;
+                    for (var ρσ_Index124 = 0; ρσ_Index124 < children.length; ρσ_Index124++) {
+                        i = ρσ_Index124;
                         process_node(children[i]);
                     }
                     if (is_ruby_tag) {
@@ -21810,10 +21961,10 @@ return this.__repr__();
 
         function index_for_node(node, node_list) {
             var entry;
-            var ρσ_Iter122 = node_list;
-            ρσ_Iter122 = ((typeof ρσ_Iter122[Symbol.iterator] === "function") ? (ρσ_Iter122 instanceof Map ? ρσ_Iter122.keys() : ρσ_Iter122) : Object.keys(ρσ_Iter122));
-            for (var ρσ_Index122 of ρσ_Iter122) {
-                entry = ρσ_Index122;
+            var ρσ_Iter125 = node_list;
+            ρσ_Iter125 = ((typeof ρσ_Iter125[Symbol.iterator] === "function") ? (ρσ_Iter125 instanceof Map ? ρσ_Iter125.keys() : ρσ_Iter125) : Object.keys(ρσ_Iter125));
+            for (var ρσ_Index125 of ρσ_Iter125) {
+                entry = ρσ_Index125;
                 if (entry.node.isSameNode(node)) {
                     return entry.offset;
                 }
@@ -21846,10 +21997,10 @@ return this.__repr__();
             text_map = cached_tts_text_map();
             is_flow = current_layout_mode() === "flow";
             r = document.createRange();
-            var ρσ_Iter123 = text_map.node_list;
-            ρσ_Iter123 = ((typeof ρσ_Iter123[Symbol.iterator] === "function") ? (ρσ_Iter123 instanceof Map ? ρσ_Iter123.keys() : ρσ_Iter123) : Object.keys(ρσ_Iter123));
-            for (var ρσ_Index123 of ρσ_Iter123) {
-                entry = ρσ_Index123;
+            var ρσ_Iter126 = text_map.node_list;
+            ρσ_Iter126 = ((typeof ρσ_Iter126[Symbol.iterator] === "function") ? (ρσ_Iter126 instanceof Map ? ρσ_Iter126.keys() : ρσ_Iter126) : Object.keys(ρσ_Iter126));
+            for (var ρσ_Index126 of ρσ_Iter126) {
+                entry = ρσ_Index126;
                 r.selectNodeContents(entry.node);
                 rect = r.getBoundingClientRect();
                 if (!rect.width && !rect.height) {
@@ -22145,10 +22296,10 @@ return this.__repr__();
                     return;
                 }
                 amt = 0;
-                var ρσ_Iter124 = small_scroll_events;
-                ρσ_Iter124 = ((typeof ρσ_Iter124[Symbol.iterator] === "function") ? (ρσ_Iter124 instanceof Map ? ρσ_Iter124.keys() : ρσ_Iter124) : Object.keys(ρσ_Iter124));
-                for (var ρσ_Index124 of ρσ_Iter124) {
-                    x = ρσ_Index124;
+                var ρσ_Iter127 = small_scroll_events;
+                ρσ_Iter127 = ((typeof ρσ_Iter127[Symbol.iterator] === "function") ? (ρσ_Iter127 instanceof Map ? ρσ_Iter127.keys() : ρσ_Iter127) : Object.keys(ρσ_Iter127));
+                for (var ρσ_Index127 of ρσ_Iter127) {
+                    x = ρσ_Index127;
                     amt += x.amt;
                 }
                 clear_small_scrolls();
@@ -22819,10 +22970,10 @@ return this.__repr__();
             self.vertical = gesture.axis === "vertical";
             now = window.performance.now();
             points = times = null;
-            var ρσ_Iter125 = enumerate(gesture.times);
-            ρσ_Iter125 = ((typeof ρσ_Iter125[Symbol.iterator] === "function") ? (ρσ_Iter125 instanceof Map ? ρσ_Iter125.keys() : ρσ_Iter125) : Object.keys(ρσ_Iter125));
-            for (var ρσ_Index125 of ρσ_Iter125) {
-                ρσ_unpack = ρσ_Index125;
+            var ρσ_Iter128 = enumerate(gesture.times);
+            ρσ_Iter128 = ((typeof ρσ_Iter128[Symbol.iterator] === "function") ? (ρσ_Iter128 instanceof Map ? ρσ_Iter128.keys() : ρσ_Iter128) : Object.keys(ρσ_Iter128));
+            for (var ρσ_Index128 of ρσ_Iter128) {
+                ρσ_unpack = ρσ_Index128;
                 i = ρσ_unpack[0];
                 t = ρσ_unpack[1];
                 if (now - t < self.VELOCITY_HISTORY) {
@@ -23305,6 +23456,253 @@ return this.__repr__();
     })();
 
     (function(){
+        var __name__ = "read_book.highlight_anchoring";
+        var regex_special_chars, whitespace_pat;
+        var cfi_for_selection = ρσ_modules["read_book.cfi"].cfi_for_selection;
+        var range_from_cfi = ρσ_modules["read_book.cfi"].range_from_cfi;
+
+        var build_text_map = ρσ_modules["read_book.find"].build_text_map;
+        var get_occurrence_data = ρσ_modules["read_book.find"].get_occurrence_data;
+
+        regex_special_chars = /[.*+?^${}()|[\]\\]/g;
+        whitespace_pat = /\s+/;
+        function normalized_text(text) {
+            return (text || "").replace(/\s+/g, "").toLowerCase();
+        };
+        if (!normalized_text.__argnames__) Object.defineProperties(normalized_text, {
+            __argnames__ : {value: ["text"]},
+            __module__ : {value: "read_book.highlight_anchoring"}
+        });
+
+        function rendered_text(r) {
+            var sel, saved, i, text;
+            sel = window.getSelection();
+            saved = (function() {
+                var ρσ_Iter = range(sel.rangeCount), ρσ_Result = [], i;
+                ρσ_Iter = ((typeof ρσ_Iter[Symbol.iterator] === "function") ? (ρσ_Iter instanceof Map ? ρσ_Iter.keys() : ρσ_Iter) : Object.keys(ρσ_Iter));
+                for (var ρσ_Index of ρσ_Iter) {
+                    i = ρσ_Index;
+                    ρσ_Result.push(sel.getRangeAt(i));
+                }
+                ρσ_Result = ρσ_list_constructor(ρσ_Result);
+                return ρσ_Result;
+            })();
+            try {
+                sel.removeAllRanges();
+                sel.addRange(r);
+                text = sel.toString();
+            } finally {
+                sel.removeAllRanges();
+                var ρσ_Iter129 = saved;
+                ρσ_Iter129 = ((typeof ρσ_Iter129[Symbol.iterator] === "function") ? (ρσ_Iter129 instanceof Map ? ρσ_Iter129.keys() : ρσ_Iter129) : Object.keys(ρσ_Iter129));
+                for (var ρσ_Index129 of ρσ_Iter129) {
+                    x = ρσ_Index129;
+                    sel.addRange(x);
+                }
+            }
+            return text || r.toString();
+        };
+        if (!rendered_text.__argnames__) Object.defineProperties(rendered_text, {
+            __argnames__ : {value: ["r"]},
+            __module__ : {value: "read_book.highlight_anchoring"}
+        });
+
+        function range_matches_text(r, text) {
+            var expected;
+            expected = normalized_text(text);
+            return expected.length > 0 && normalized_text(rendered_text(r)) === expected;
+        };
+        if (!range_matches_text.__argnames__) Object.defineProperties(range_matches_text, {
+            __argnames__ : {value: ["r", "text"]},
+            __module__ : {value: "read_book.highlight_anchoring"}
+        });
+
+        function range_intersects_math(r) {
+            var m;
+            var ρσ_Iter130 = document.getElementsByTagNameNS("*", "math");
+            ρσ_Iter130 = ((typeof ρσ_Iter130[Symbol.iterator] === "function") ? (ρσ_Iter130 instanceof Map ? ρσ_Iter130.keys() : ρσ_Iter130) : Object.keys(ρσ_Iter130));
+            for (var ρσ_Index130 of ρσ_Iter130) {
+                m = ρσ_Index130;
+                if (r.intersectsNode(m)) {
+                    return true;
+                }
+            }
+            return false;
+        };
+        if (!range_intersects_math.__argnames__) Object.defineProperties(range_intersects_math, {
+            __argnames__ : {value: ["r"]},
+            __module__ : {value: "read_book.highlight_anchoring"}
+        });
+
+        function regex_for_text(text) {
+            var parts, x;
+            parts = (function() {
+                var ρσ_Iter = (text || "").split(whitespace_pat), ρσ_Result = [], x;
+                ρσ_Iter = ((typeof ρσ_Iter[Symbol.iterator] === "function") ? (ρσ_Iter instanceof Map ? ρσ_Iter.keys() : ρσ_Iter) : Object.keys(ρσ_Iter));
+                for (var ρσ_Index of ρσ_Iter) {
+                    x = ρσ_Index;
+                    if (x) {
+                        ρσ_Result.push(x.replace(regex_special_chars, "\\$&"));
+                    }
+                }
+                ρσ_Result = ρσ_list_constructor(ρσ_Result);
+                return ρσ_Result;
+            })();
+            if (!parts.length) {
+                return null;
+            }
+            return new RegExp(parts.join("\\s*"), "giu");
+        };
+        if (!regex_for_text.__argnames__) Object.defineProperties(regex_for_text, {
+            __argnames__ : {value: ["text"]},
+            __module__ : {value: "read_book.highlight_anchoring"}
+        });
+
+        function find_text_occurrences(text, flat_text) {
+            var pat, ans, m;
+            pat = regex_for_text(text);
+            ans = [];
+            m = null;
+            if (pat) {
+                for (m of flat_text.matchAll(pat)) {
+                    if (m[0].length) {
+                        ans.push([m.index, m.index + m[0].length]);
+                    }
+                }
+            }
+            return ans;
+        };
+        if (!find_text_occurrences.__argnames__) Object.defineProperties(find_text_occurrences, {
+            __argnames__ : {value: ["text", "flat_text"]},
+            __module__ : {value: "read_book.highlight_anchoring"}
+        });
+
+        function range_for_occurrence(text_map, start, end) {
+            var node_list, occ, r;
+            node_list = text_map.node_list;
+            occ = get_occurrence_data(node_list, start, end);
+            if (occ) {
+                r = document.createRange();
+                r.setStart(occ.start_node, occ.start_offset);
+                r.setEnd(occ.end_node, occ.end_offset);
+                return r;
+            }
+            if (end > start) {
+                occ = get_occurrence_data(node_list, start, end - 1);
+                if (occ) {
+                    r = document.createRange();
+                    r.setStart(occ.start_node, occ.start_offset);
+                    r.setEnd(occ.end_node, occ.end_offset + 1);
+                    return r;
+                }
+            }
+        };
+        if (!range_for_occurrence.__argnames__) Object.defineProperties(range_for_occurrence, {
+            __argnames__ : {value: ["text_map", "start", "end"]},
+            __module__ : {value: "read_book.highlight_anchoring"}
+        });
+
+        function span_for_range(text_map, r) {
+            var start, end, entry;
+            start = end = null;
+            var ρσ_Iter131 = text_map.node_list;
+            ρσ_Iter131 = ((typeof ρσ_Iter131[Symbol.iterator] === "function") ? (ρσ_Iter131 instanceof Map ? ρσ_Iter131.keys() : ρσ_Iter131) : Object.keys(ρσ_Iter131));
+            for (var ρσ_Index131 of ρσ_Iter131) {
+                entry = ρσ_Index131;
+                if (!r.intersectsNode(entry.node)) {
+                    continue;
+                }
+                if (start === null) {
+                    start = entry.offset + ((entry.node === r.startContainer) ? r.startOffset : 0);
+                }
+                end = entry.offset + ((entry.node === r.endContainer) ? r.endOffset : entry.length);
+            }
+            if (start !== null && end > start) {
+                return [start, end];
+            }
+        };
+        if (!span_for_range.__argnames__) Object.defineProperties(span_for_range, {
+            __argnames__ : {value: ["text_map", "r"]},
+            __module__ : {value: "read_book.highlight_anchoring"}
+        });
+
+        function spans_overlap(a, b) {
+            return a[0] < b[1] && b[0] < a[1];
+        };
+        if (!spans_overlap.__argnames__) Object.defineProperties(spans_overlap, {
+            __argnames__ : {value: ["a", "b"]},
+            __module__ : {value: "read_book.highlight_anchoring"}
+        });
+
+        function reanchor_highlights(highlights, anchored_ranges) {
+            var text_map, occupied, span, r, ans, occurrences, occ, bounds, check, h;
+            text_map = build_text_map();
+            occupied = [];
+            var ρσ_Iter132 = anchored_ranges;
+            ρσ_Iter132 = ((typeof ρσ_Iter132[Symbol.iterator] === "function") ? (ρσ_Iter132 instanceof Map ? ρσ_Iter132.keys() : ρσ_Iter132) : Object.keys(ρσ_Iter132));
+            for (var ρσ_Index132 of ρσ_Iter132) {
+                r = ρσ_Index132;
+                span = span_for_range(text_map, r);
+                if (span) {
+                    occupied.push(span);
+                }
+            }
+            ans = Object.create(null);
+            var ρσ_Iter133 = highlights;
+            ρσ_Iter133 = ((typeof ρσ_Iter133[Symbol.iterator] === "function") ? (ρσ_Iter133 instanceof Map ? ρσ_Iter133.keys() : ρσ_Iter133) : Object.keys(ρσ_Iter133));
+            for (var ρσ_Index133 of ρσ_Iter133) {
+                h = ρσ_Index133;
+                occurrences = find_text_occurrences(h.highlighted_text, text_map.flat_text);
+                if (occurrences.length !== 1) {
+                    continue;
+                }
+                occ = occurrences[0];
+                if (occupied.some((function() {
+                    var ρσ_anonfunc = function (x) {
+                        return spans_overlap(x, occ);
+                    };
+                    if (!ρσ_anonfunc.__argnames__) Object.defineProperties(ρσ_anonfunc, {
+                        __argnames__ : {value: ["x"]},
+                        __module__ : {value: "read_book.highlight_anchoring"}
+                    });
+                    return ρσ_anonfunc;
+                })())) {
+                    continue;
+                }
+                r = range_for_occurrence(text_map, occ[0], occ[1]);
+                if (!r || !range_matches_text(r, h.highlighted_text)) {
+                    continue;
+                }
+                bounds = cfi_for_selection(r);
+                check = range_from_cfi(bounds.start, bounds.end);
+                if (!check || !range_matches_text(check, h.highlighted_text)) {
+                    continue;
+                }
+                occupied.push(occ);
+                ans[ρσ_bound_index(h.uuid, ans)] = bounds;
+            }
+            return ans;
+        };
+        if (!reanchor_highlights.__argnames__) Object.defineProperties(reanchor_highlights, {
+            __argnames__ : {value: ["highlights", "anchored_ranges"]},
+            __module__ : {value: "read_book.highlight_anchoring"}
+        });
+
+        ρσ_modules["read_book.highlight_anchoring"].regex_special_chars = regex_special_chars;
+        ρσ_modules["read_book.highlight_anchoring"].whitespace_pat = whitespace_pat;
+        ρσ_modules["read_book.highlight_anchoring"].normalized_text = normalized_text;
+        ρσ_modules["read_book.highlight_anchoring"].rendered_text = rendered_text;
+        ρσ_modules["read_book.highlight_anchoring"].range_matches_text = range_matches_text;
+        ρσ_modules["read_book.highlight_anchoring"].range_intersects_math = range_intersects_math;
+        ρσ_modules["read_book.highlight_anchoring"].regex_for_text = regex_for_text;
+        ρσ_modules["read_book.highlight_anchoring"].find_text_occurrences = find_text_occurrences;
+        ρσ_modules["read_book.highlight_anchoring"].range_for_occurrence = range_for_occurrence;
+        ρσ_modules["read_book.highlight_anchoring"].span_for_range = span_for_range;
+        ρσ_modules["read_book.highlight_anchoring"].spans_overlap = spans_overlap;
+        ρσ_modules["read_book.highlight_anchoring"].reanchor_highlights = reanchor_highlights;
+    })();
+
+    (function(){
         var __name__ = "read_book.mathjax";
         var standalone_proceed_data;
         var E = ρσ_modules.elementmaker.E;
@@ -23329,10 +23727,10 @@ return this.__repr__();
 
         function postprocess(link_uid) {
             var href, a;
-            var ρσ_Iter126 = document.getElementsByTagName("a");
-            ρσ_Iter126 = ((typeof ρσ_Iter126[Symbol.iterator] === "function") ? (ρσ_Iter126 instanceof Map ? ρσ_Iter126.keys() : ρσ_Iter126) : Object.keys(ρσ_Iter126));
-            for (var ρσ_Index126 of ρσ_Iter126) {
-                a = ρσ_Index126;
+            var ρσ_Iter134 = document.getElementsByTagName("a");
+            ρσ_Iter134 = ((typeof ρσ_Iter134[Symbol.iterator] === "function") ? (ρσ_Iter134 instanceof Map ? ρσ_Iter134.keys() : ρσ_Iter134) : Object.keys(ρσ_Iter134));
+            for (var ρσ_Index134 of ρσ_Iter134) {
+                a = ρσ_Index134;
                 href = a.getAttribute("href");
                 if (href && href.startswith("#")) {
                     a.setAttribute("href", "javascript: void(0)");
@@ -23367,15 +23765,15 @@ return this.__repr__();
             if (!root || !root.getElementsByTagNameNS) {
                 return;
             }
-            var ρσ_Iter127 = Array.from(root.getElementsByTagNameNS("*", "annotation-xml"));
-            ρσ_Iter127 = ((typeof ρσ_Iter127[Symbol.iterator] === "function") ? (ρσ_Iter127 instanceof Map ? ρσ_Iter127.keys() : ρσ_Iter127) : Object.keys(ρσ_Iter127));
-            for (var ρσ_Index127 of ρσ_Iter127) {
-                node = ρσ_Index127;
+            var ρσ_Iter135 = Array.from(root.getElementsByTagNameNS("*", "annotation-xml"));
+            ρσ_Iter135 = ((typeof ρσ_Iter135[Symbol.iterator] === "function") ? (ρσ_Iter135 instanceof Map ? ρσ_Iter135.keys() : ρσ_Iter135) : Object.keys(ρσ_Iter135));
+            for (var ρσ_Index135 of ρσ_Iter135) {
+                node = ρσ_Index135;
                 has_text = false;
-                var ρσ_Iter128 = node.childNodes;
-                ρσ_Iter128 = ((typeof ρσ_Iter128[Symbol.iterator] === "function") ? (ρσ_Iter128 instanceof Map ? ρσ_Iter128.keys() : ρσ_Iter128) : Object.keys(ρσ_Iter128));
-                for (var ρσ_Index128 of ρσ_Iter128) {
-                    c = ρσ_Index128;
+                var ρσ_Iter136 = node.childNodes;
+                ρσ_Iter136 = ((typeof ρσ_Iter136[Symbol.iterator] === "function") ? (ρσ_Iter136 instanceof Map ? ρσ_Iter136.keys() : ρσ_Iter136) : Object.keys(ρσ_Iter136));
+                for (var ρσ_Index136 of ρσ_Iter136) {
+                    c = ρσ_Index136;
                     if (c.nodeType === Node.TEXT_NODE && /\S/.test(c.nodeValue)) {
                         has_text = true;
                         break;
@@ -23386,10 +23784,10 @@ return this.__repr__();
                 }
                 name = ((node.prefix) ? node.prefix + ":" : "") + "annotation";
                 replacement = node.ownerDocument.createElementNS(node.namespaceURI, name);
-                var ρσ_Iter129 = Array.from(node.attributes);
-                ρσ_Iter129 = ((typeof ρσ_Iter129[Symbol.iterator] === "function") ? (ρσ_Iter129 instanceof Map ? ρσ_Iter129.keys() : ρσ_Iter129) : Object.keys(ρσ_Iter129));
-                for (var ρσ_Index129 of ρσ_Iter129) {
-                    attr = ρσ_Index129;
+                var ρσ_Iter137 = Array.from(node.attributes);
+                ρσ_Iter137 = ((typeof ρσ_Iter137[Symbol.iterator] === "function") ? (ρσ_Iter137 instanceof Map ? ρσ_Iter137.keys() : ρσ_Iter137) : Object.keys(ρσ_Iter137));
+                for (var ρσ_Index137 of ρσ_Iter137) {
+                    attr = ρσ_Index137;
                     replacement.setAttributeNS(attr.namespaceURI, attr.name, attr.value);
                 }
                 replacement.textContent = node.textContent;
@@ -23441,10 +23839,10 @@ return this.__repr__();
                     var ρσ_anonfunc = function () {
                         var jax;
                         window.MathJax.startup.defaultReady();
-                        var ρσ_Iter130 = window.MathJax.startup.document.inputJax;
-                        ρσ_Iter130 = ((typeof ρσ_Iter130[Symbol.iterator] === "function") ? (ρσ_Iter130 instanceof Map ? ρσ_Iter130.keys() : ρσ_Iter130) : Object.keys(ρσ_Iter130));
-                        for (var ρσ_Index130 of ρσ_Iter130) {
-                            jax = ρσ_Index130;
+                        var ρσ_Iter138 = window.MathJax.startup.document.inputJax;
+                        ρσ_Iter138 = ((typeof ρσ_Iter138[Symbol.iterator] === "function") ? (ρσ_Iter138 instanceof Map ? ρσ_Iter138.keys() : ρσ_Iter138) : Object.keys(ρσ_Iter138));
+                        for (var ρσ_Index138 of ρσ_Iter138) {
+                            jax = ρσ_Index138;
                             if (jax.mmlFilters) {
                                 jax.mmlFilters.add(fix_annotation_xml);
                             }
@@ -23453,16 +23851,16 @@ return this.__repr__();
                             var ρσ_anonfunc = function (styles, fonts, url) {
                                 var base, clone, font, key, font_name, full_name, src, name;
                                 base = url.partition("/")[2];
-                                var ρσ_Iter131 = fonts;
-                                ρσ_Iter131 = ((typeof ρσ_Iter131[Symbol.iterator] === "function") ? (ρσ_Iter131 instanceof Map ? ρσ_Iter131.keys() : ρσ_Iter131) : Object.keys(ρσ_Iter131));
-                                for (var ρσ_Index131 of ρσ_Iter131) {
-                                    name = ρσ_Index131;
+                                var ρσ_Iter139 = fonts;
+                                ρσ_Iter139 = ((typeof ρσ_Iter139[Symbol.iterator] === "function") ? (ρσ_Iter139 instanceof Map ? ρσ_Iter139.keys() : ρσ_Iter139) : Object.keys(ρσ_Iter139));
+                                for (var ρσ_Index139 of ρσ_Iter139) {
+                                    name = ρσ_Index139;
                                     clone = {};
                                     font = fonts[(typeof name === "number" && name < 0) ? fonts.length + name : name];
-                                    var ρσ_Iter132 = Object.keys(font);
-                                    ρσ_Iter132 = ((typeof ρσ_Iter132[Symbol.iterator] === "function") ? (ρσ_Iter132 instanceof Map ? ρσ_Iter132.keys() : ρσ_Iter132) : Object.keys(ρσ_Iter132));
-                                    for (var ρσ_Index132 of ρσ_Iter132) {
-                                        key = ρσ_Index132;
+                                    var ρσ_Iter140 = Object.keys(font);
+                                    ρσ_Iter140 = ((typeof ρσ_Iter140[Symbol.iterator] === "function") ? (ρσ_Iter140 instanceof Map ? ρσ_Iter140.keys() : ρσ_Iter140) : Object.keys(ρσ_Iter140));
+                                    for (var ρσ_Index140 of ρσ_Iter140) {
+                                        key = ρσ_Index140;
                                         clone[(typeof key === "number" && key < 0) ? clone.length + key : key] = font[(typeof key === "number" && key < 0) ? font.length + key : key];
                                     }
                                     font_name = clone.src.partition("/")[2].partition("\"")[0];
@@ -23543,10 +23941,10 @@ return this.__repr__();
                 })();
                 return ρσ_d;
             }).call(this);
-            var ρσ_Iter133 = document.scripts;
-            ρσ_Iter133 = ((typeof ρσ_Iter133[Symbol.iterator] === "function") ? (ρσ_Iter133 instanceof Map ? ρσ_Iter133.keys() : ρσ_Iter133) : Object.keys(ρσ_Iter133));
-            for (var ρσ_Index133 of ρσ_Iter133) {
-                s = ρσ_Index133;
+            var ρσ_Iter141 = document.scripts;
+            ρσ_Iter141 = ((typeof ρσ_Iter141[Symbol.iterator] === "function") ? (ρσ_Iter141 instanceof Map ? ρσ_Iter141.keys() : ρσ_Iter141) : Object.keys(ρσ_Iter141));
+            for (var ρσ_Index141 of ρσ_Iter141) {
+                s = ρσ_Index141;
                 if (s.type === "text/x-mathjax-config") {
                     es = document.createElement("script");
                     es.text = s.text;
@@ -24353,10 +24751,10 @@ return this.__repr__();
 
         function has_start_text(elem) {
             var c;
-            var ρσ_Iter134 = elem.childNodes;
-            ρσ_Iter134 = ((typeof ρσ_Iter134[Symbol.iterator] === "function") ? (ρσ_Iter134 instanceof Map ? ρσ_Iter134.keys() : ρσ_Iter134) : Object.keys(ρσ_Iter134));
-            for (var ρσ_Index134 of ρσ_Iter134) {
-                c = ρσ_Index134;
+            var ρσ_Iter142 = elem.childNodes;
+            ρσ_Iter142 = ((typeof ρσ_Iter142[Symbol.iterator] === "function") ? (ρσ_Iter142 instanceof Map ? ρσ_Iter142.keys() : ρσ_Iter142) : Object.keys(ρσ_Iter142));
+            for (var ρσ_Index142 of ρσ_Iter142) {
+                c = ρσ_Index142;
                 if (c.nodeType !== Node.TEXT_NODE) {
                     break;
                 }
@@ -24396,10 +24794,10 @@ return this.__repr__();
             existing = document.getElementsByTagName("blank-page-div");
             num = (cps > 1 && !doc_fits_in_single_screen) ? cps - 1 : 0;
             if (existing.length !== num) {
-                var ρσ_Iter135 = Array.from(existing);
-                ρσ_Iter135 = ((typeof ρσ_Iter135[Symbol.iterator] === "function") ? (ρσ_Iter135 instanceof Map ? ρσ_Iter135.keys() : ρσ_Iter135) : Object.keys(ρσ_Iter135));
-                for (var ρσ_Index135 of ρσ_Iter135) {
-                    div = ρσ_Index135;
+                var ρσ_Iter143 = Array.from(existing);
+                ρσ_Iter143 = ((typeof ρσ_Iter143[Symbol.iterator] === "function") ? (ρσ_Iter143 instanceof Map ? ρσ_Iter143.keys() : ρσ_Iter143) : Object.keys(ρσ_Iter143));
+                for (var ρσ_Index143 of ρσ_Iter143) {
+                    div = ρσ_Index143;
                     div.remove();
                 }
                 if (num > 0) {
@@ -24407,8 +24805,8 @@ return this.__repr__();
                     if (elems.length === 1) {
                         elems[0].style.height = "auto";
                     }
-                    for (var ρσ_Index136 = 0; ρσ_Index136 < num; ρσ_Index136++) {
-                        i = ρσ_Index136;
+                    for (var ρσ_Index144 = 0; ρσ_Index144 < num; ρσ_Index144++) {
+                        i = ρσ_Index144;
                         create_page_div();
                     }
                 }
@@ -24421,10 +24819,10 @@ return this.__repr__();
 
         function size_page_divs() {
             var div;
-            var ρσ_Iter137 = document.getElementsByTagName("blank-page-div");
-            ρσ_Iter137 = ((typeof ρσ_Iter137[Symbol.iterator] === "function") ? (ρσ_Iter137 instanceof Map ? ρσ_Iter137.keys() : ρσ_Iter137) : Object.keys(ρσ_Iter137));
-            for (var ρσ_Index137 of ρσ_Iter137) {
-                div = ρσ_Index137;
+            var ρσ_Iter145 = document.getElementsByTagName("blank-page-div");
+            ρσ_Iter145 = ((typeof ρσ_Iter145[Symbol.iterator] === "function") ? (ρσ_Iter145 instanceof Map ? ρσ_Iter145.keys() : ρσ_Iter145) : Object.keys(ρσ_Iter145));
+            for (var ρσ_Index145 of ρσ_Iter145) {
+                div = ρσ_Index145;
                 if (scroll_viewport.vertical_writing_mode) {
                     ρσ_interpolate_kwargs.call(this, set_important_css, [div].concat([ρσ_desugar_kwargs({min_height: "0", min_width: screen_block + "px"})]));
                 } else {
@@ -24491,15 +24889,15 @@ return this.__repr__();
             block_limited_images = [];
             img_tags = document.getElementsByTagName("img");
             bounding_rects = [];
-            var ρσ_Iter138 = img_tags;
-            ρσ_Iter138 = ((typeof ρσ_Iter138[Symbol.iterator] === "function") ? (ρσ_Iter138 instanceof Map ? ρσ_Iter138.keys() : ρσ_Iter138) : Object.keys(ρσ_Iter138));
-            for (var ρσ_Index138 of ρσ_Iter138) {
-                img_tag = ρσ_Index138;
+            var ρσ_Iter146 = img_tags;
+            ρσ_Iter146 = ((typeof ρσ_Iter146[Symbol.iterator] === "function") ? (ρσ_Iter146 instanceof Map ? ρσ_Iter146.keys() : ρσ_Iter146) : Object.keys(ρσ_Iter146));
+            for (var ρσ_Index146 of ρσ_Iter146) {
+                img_tag = ρσ_Index146;
                 bounding_rects.push(get_bounding_client_rect(img_tag));
             }
             maxb = screen_block;
-            for (var ρσ_Index139 = 0; ρσ_Index139 < img_tags.length; ρσ_Index139++) {
-                i = ρσ_Index139;
+            for (var ρσ_Index147 = 0; ρσ_Index147 < img_tags.length; ρσ_Index147++) {
+                i = ρσ_Index147;
                 img = img_tags[(typeof i === "number" && i < 0) ? img_tags.length + i : i];
                 br = bounding_rects[(typeof i === "number" && i < 0) ? bounding_rects.length + i : i];
                 previously_limited = get_elem_data(img, "inline-limited", false);
@@ -24533,10 +24931,10 @@ return this.__repr__();
                 }
                 ρσ_interpolate_kwargs.call(this, set_important_css, [img].concat([ρσ_desugar_kwargs({break_inside: "avoid"})]));
             }
-            var ρσ_Iter140 = inline_limited_images;
-            ρσ_Iter140 = ((typeof ρσ_Iter140[Symbol.iterator] === "function") ? (ρσ_Iter140 instanceof Map ? ρσ_Iter140.keys() : ρσ_Iter140) : Object.keys(ρσ_Iter140));
-            for (var ρσ_Index140 of ρσ_Iter140) {
-                ρσ_unpack = ρσ_Index140;
+            var ρσ_Iter148 = inline_limited_images;
+            ρσ_Iter148 = ((typeof ρσ_Iter148[Symbol.iterator] === "function") ? (ρσ_Iter148 instanceof Map ? ρσ_Iter148.keys() : ρσ_Iter148) : Object.keys(ρσ_Iter148));
+            for (var ρσ_Index148 of ρσ_Iter148) {
+                ρσ_unpack = ρσ_Index148;
                 img_tag = ρσ_unpack[0];
                 max_inline_size = ρσ_unpack[1];
                 if (scroll_viewport.vertical_writing_mode) {
@@ -24546,10 +24944,10 @@ return this.__repr__();
                 }
                 set_elem_data(img_tag, "inline-limited", true);
             }
-            var ρσ_Iter141 = block_limited_images;
-            ρσ_Iter141 = ((typeof ρσ_Iter141[Symbol.iterator] === "function") ? (ρσ_Iter141 instanceof Map ? ρσ_Iter141.keys() : ρσ_Iter141) : Object.keys(ρσ_Iter141));
-            for (var ρσ_Index141 of ρσ_Iter141) {
-                img_tag = ρσ_Index141;
+            var ρσ_Iter149 = block_limited_images;
+            ρσ_Iter149 = ((typeof ρσ_Iter149[Symbol.iterator] === "function") ? (ρσ_Iter149 instanceof Map ? ρσ_Iter149.keys() : ρσ_Iter149) : Object.keys(ρσ_Iter149));
+            for (var ρσ_Index149 of ρσ_Iter149) {
+                img_tag = ρσ_Index149;
                 if (scroll_viewport.vertical_writing_mode) {
                     ρσ_interpolate_kwargs.call(this, set_important_css, [img_tag].concat([ρσ_desugar_kwargs({break_before: "always", max_width: maxb + "px"})]));
                 } else {
@@ -25136,8 +25534,8 @@ return this.__repr__();
             var ans, left, right, ρσ_unpack, top, bottom, midx, deltax, deltay, midy, yidx, yb, ya, ys, xidx, xb, xa, xs, cfi, curx, cury, cnum;
             ans = null;
             if (in_paged_mode()) {
-                for (var ρσ_Index142 = 0; ρσ_Index142 < cols_per_screen; ρσ_Index142++) {
-                    cnum = ρσ_Index142;
+                for (var ρσ_Index150 = 0; ρσ_Index150 < cols_per_screen; ρσ_Index150++) {
+                    cnum = ρσ_Index150;
                     left = cnum * (col_and_gap + gap);
                     right = left + col_size;
                     ρσ_unpack = [0, scroll_viewport.height()];
@@ -25157,10 +25555,10 @@ return this.__repr__();
                         }
                         yidx += 1;
                         ys = (ya === yb) ? [ ya ] : [ yb, ya ];
-                        var ρσ_Iter143 = ys;
-                        ρσ_Iter143 = ((typeof ρσ_Iter143[Symbol.iterator] === "function") ? (ρσ_Iter143 instanceof Map ? ρσ_Iter143.keys() : ρσ_Iter143) : Object.keys(ρσ_Iter143));
-                        for (var ρσ_Index143 of ρσ_Iter143) {
-                            cury = ρσ_Index143;
+                        var ρσ_Iter151 = ys;
+                        ρσ_Iter151 = ((typeof ρσ_Iter151[Symbol.iterator] === "function") ? (ρσ_Iter151 instanceof Map ? ρσ_Iter151.keys() : ρσ_Iter151) : Object.keys(ρσ_Iter151));
+                        for (var ρσ_Index151 of ρσ_Iter151) {
+                            cury = ρσ_Index151;
                             xidx = 0;
                             while (true) {
                                 ρσ_unpack = [midx - xidx * deltax, midx + xidx * deltax];
@@ -25171,10 +25569,10 @@ return this.__repr__();
                                 }
                                 xidx += 1;
                                 xs = (xa === xb) ? [ xa ] : [ xb, xa ];
-                                var ρσ_Iter144 = xs;
-                                ρσ_Iter144 = ((typeof ρσ_Iter144[Symbol.iterator] === "function") ? (ρσ_Iter144 instanceof Map ? ρσ_Iter144.keys() : ρσ_Iter144) : Object.keys(ρσ_Iter144));
-                                for (var ρσ_Index144 of ρσ_Iter144) {
-                                    curx = ρσ_Index144;
+                                var ρσ_Iter152 = xs;
+                                ρσ_Iter152 = ((typeof ρσ_Iter152[Symbol.iterator] === "function") ? (ρσ_Iter152 instanceof Map ? ρσ_Iter152.keys() : ρσ_Iter152) : Object.keys(ρσ_Iter152));
+                                for (var ρσ_Index152 of ρσ_Iter152) {
+                                    curx = ρσ_Index152;
                                     cfi = cfi_at_point(curx, cury);
                                     if (cfi) {
                                         return cfi;
@@ -25935,10 +26333,10 @@ return this.__repr__();
         function start_reference_mode() {
             var si, ρσ_unpack, i, p;
             si = current_spine_item().index;
-            var ρσ_Iter145 = enumerate(document.getElementsByTagName("p"));
-            ρσ_Iter145 = ((typeof ρσ_Iter145[Symbol.iterator] === "function") ? (ρσ_Iter145 instanceof Map ? ρσ_Iter145.keys() : ρσ_Iter145) : Object.keys(ρσ_Iter145));
-            for (var ρσ_Index145 of ρσ_Iter145) {
-                ρσ_unpack = ρσ_Index145;
+            var ρσ_Iter153 = enumerate(document.getElementsByTagName("p"));
+            ρσ_Iter153 = ((typeof ρσ_Iter153[Symbol.iterator] === "function") ? (ρσ_Iter153 instanceof Map ? ρσ_Iter153.keys() : ρσ_Iter153) : Object.keys(ρσ_Iter153));
+            for (var ρσ_Index153 of ρσ_Iter153) {
+                ρσ_unpack = ρσ_Index153;
                 i = ρσ_unpack[0];
                 p = ρσ_unpack[1];
                 p.dataset.calibreRefNum = "" + ρσ_str.format("{}", si) + "." + ρσ_str.format("{}", i + 1) + "";
@@ -25959,1033 +26357,6 @@ return this.__repr__();
         ρσ_modules["read_book.referencing"].elem_for_ref = elem_for_ref;
         ρσ_modules["read_book.referencing"].start_reference_mode = start_reference_mode;
         ρσ_modules["read_book.referencing"].end_reference_mode = end_reference_mode;
-    })();
-
-    (function(){
-        var __name__ = "read_book.touch";
-        var HOLD_THRESHOLD, TAP_THRESHOLD, SWIPE_THRESHOLD, TAP_LINK_THRESHOLD, PINCH_THRESHOLD, GESTURE, k, gesture_id, main_touch_handler, left_margin_handler, right_margin_handler;
-        var _ = ρσ_modules.gettext.gettext;
-
-        var get_boss = ρσ_modules["read_book.globals"].get_boss;
-        var ltr_page_progression = ρσ_modules["read_book.globals"].ltr_page_progression;
-        var ui_operations = ρσ_modules["read_book.globals"].ui_operations;
-
-        var opts = ρσ_modules["read_book.settings"].opts;
-
-        var get_unit_size_in_pixels = ρσ_modules["read_book.viewport"].get_unit_size_in_pixels;
-        var scroll_viewport = ρσ_modules["read_book.viewport"].scroll_viewport;
-
-        HOLD_THRESHOLD = 750;
-        TAP_THRESHOLD = 8;
-        SWIPE_THRESHOLD = 64;
-        TAP_LINK_THRESHOLD = 5;
-        PINCH_THRESHOLD = 20;
-        GESTURE = (function() {
-            var ρσ_Iter = [
-    'back_zone_tap',
-    'forward_zone_tap',
-    'control_zone_tap',
-    'long_tap',
-    'two_finger_tap',
-    'pinch_in',
-    'pinch_out',
-
-    'flick_inline_backward',
-    'flick_inline_forward',
-    'flick_block_backward',
-    'flick_block_forward',
-
-    'swipe_inline_backward_in_progress',
-    'swipe_inline_forward_in_progress',
-    'swipe_block_backward_in_progress',
-    'swipe_block_forward_in_progress',
-
-    'swipe_inline_backward_hold',
-    'swipe_inline_forward_hold',
-    'swipe_block_backward_hold',
-    'swipe_block_forward_hold',
-
-    'tap',
-    'swipe',
-    'pinch',
-], ρσ_Result = Object.create(null), k;
-            ρσ_Iter = ((typeof ρσ_Iter[Symbol.iterator] === "function") ? (ρσ_Iter instanceof Map ? ρσ_Iter.keys() : ρσ_Iter) : Object.keys(ρσ_Iter));
-            for (var ρσ_Index of ρσ_Iter) {
-                k = ρσ_Index;
-                ρσ_Result[k] = (k);
-            }
-            return ρσ_Result;
-        })();
-        function GESTURE_NAMES() {
-            var ans;
-            ans = GESTURE_NAMES.ans;
-            if (!ans) {
-                GESTURE_NAMES.ans = ans = (function(){
-                    var ρσ_d = Object.create(null);
-                    ρσ_d["back_zone_tap"] = _("Tap on back zone");
-                    ρσ_d["forward_zone_tap"] = _("Tap on forward zone");
-                    ρσ_d["control_zone_tap"] = _("Tap in the controls zone");
-                    ρσ_d["long_tap"] = _("Long tap");
-                    ρσ_d["two_finger_tap"] = _("Two finger tap");
-                    ρσ_d["pinch_in"] = _("Pinch in");
-                    ρσ_d["pinch_out"] = _("Pinch out");
-                    ρσ_d["flick_inline_backward"] = _("Flick in writing direction, to go back");
-                    ρσ_d["flick_inline_forward"] = _("Flick in writing direction, to go forward");
-                    ρσ_d["flick_block_backward"] = _("Flick perpendicular to writing direction, to go forward");
-                    ρσ_d["flick_block_forward"] = _("Flick perpendicular to writing direction, to go back");
-                    ρσ_d["swipe_inline_backward_in_progress"] = _("Drag finger in writing direction, to go back");
-                    ρσ_d["swipe_inline_forward_in_progress"] = _("Drag finger in writing direction, to go forward");
-                    ρσ_d["swipe_block_backward_in_progress"] = _("Drag finger perpendicular to writing direction, to go back");
-                    ρσ_d["swipe_block_forward_in_progress"] = _("Drag finger perpendicular to writing direction, to go forward");
-                    ρσ_d["swipe_inline_backward_hold"] = _("Drag and hold finger in writing direction, to go back");
-                    ρσ_d["swipe_inline_forward_hold"] = _("Drag and hold finger in writing direction, to go forward");
-                    ρσ_d["swipe_block_backward_hold"] = _("Drag and hold finger perpendicular to writing direction, to go back");
-                    ρσ_d["swipe_block_forward_hold"] = _("Drag and hold finger perpendicular to writing direction, to go forward");
-                    return ρσ_d;
-                }).call(this);
-            }
-            return ans;
-        };
-        if (!GESTURE_NAMES.__module__) Object.defineProperties(GESTURE_NAMES, {
-            __module__ : {value: "read_book.touch"}
-        });
-
-        gesture_id = 0;
-        function touch_id(touch) {
-            return touch.identifier + "";
-        };
-        if (!touch_id.__argnames__) Object.defineProperties(touch_id, {
-            __argnames__ : {value: ["touch"]},
-            __module__ : {value: "read_book.touch"}
-        });
-
-        function copy_touch(t) {
-            var now;
-            now = window.performance.now();
-            return (function(){
-                var ρσ_d = Object.create(null);
-                ρσ_d["identifier"] = touch_id(t);
-                ρσ_d["page_x"] = [ t.pageX ];
-                ρσ_d["page_y"] = [ t.pageY ];
-                ρσ_d["viewport_x"] = [ t.clientX ];
-                ρσ_d["viewport_y"] = [ t.clientY ];
-                ρσ_d["active"] = true;
-                ρσ_d["mtimes"] = [ now ];
-                ρσ_d["ctime"] = now;
-                ρσ_d["is_held"] = false;
-                ρσ_d["x_velocity"] = 0;
-                ρσ_d["y_velocity"] = 0;
-                return ρσ_d;
-            }).call(this);
-        };
-        if (!copy_touch.__argnames__) Object.defineProperties(copy_touch, {
-            __argnames__ : {value: ["t"]},
-            __module__ : {value: "read_book.touch"}
-        });
-
-        function update_touch(t, touch) {
-            var now;
-            now = window.performance.now();
-            t.mtimes.push(now);
-            [t.page_x.push(touch.pageX), t.page_y.push(touch.pageY)];
-            [t.viewport_x.push(touch.clientX), t.viewport_y.push(touch.clientY)];
-        };
-        if (!update_touch.__argnames__) Object.defineProperties(update_touch, {
-            __argnames__ : {value: ["t", "touch"]},
-            __module__ : {value: "read_book.touch"}
-        });
-
-        function max_displacement(points) {
-            var ans, first, delta, p;
-            ans = 0;
-            first = points[0];
-            if (!(typeof first !== "undefined" && first !== null)) {
-                return ans;
-            }
-            var ρσ_Iter146 = points;
-            ρσ_Iter146 = ((typeof ρσ_Iter146[Symbol.iterator] === "function") ? (ρσ_Iter146 instanceof Map ? ρσ_Iter146.keys() : ρσ_Iter146) : Object.keys(ρσ_Iter146));
-            for (var ρσ_Index146 of ρσ_Iter146) {
-                p = ρσ_Index146;
-                delta = abs(p - first);
-                if (delta > ans) {
-                    ans = delta;
-                }
-            }
-            return ans;
-        };
-        if (!max_displacement.__argnames__) Object.defineProperties(max_displacement, {
-            __argnames__ : {value: ["points"]},
-            __module__ : {value: "read_book.touch"}
-        });
-
-        function interpret_single_gesture(touch, gesture_id) {
-            var max_x_displacement, max_y_displacement, ans, delta_x, delta_y, max_disp, pts, positive;
-            max_x_displacement = max_displacement(touch.viewport_x);
-            max_y_displacement = max_displacement(touch.viewport_y);
-            ans = (function(){
-                var ρσ_d = Object.create(null);
-                ρσ_d["active"] = touch.active;
-                ρσ_d["is_held"] = touch.is_held;
-                ρσ_d["id"] = gesture_id;
-                ρσ_d["start_time"] = touch.ctime;
-                return ρσ_d;
-            }).call(this);
-            if (max(max_x_displacement, max_y_displacement) < TAP_THRESHOLD) {
-                ans.type = GESTURE.tap;
-                ans.viewport_x = touch.viewport_x[0];
-                ans.viewport_y = touch.viewport_y[0];
-                return ans;
-            }
-            if (touch.viewport_y.length < 2) {
-                return ans;
-            }
-            delta_x = abs((ρσ_expr_temp = touch.viewport_x)[ρσ_expr_temp.length-1] - touch.viewport_x[0]);
-            delta_y = abs((ρσ_expr_temp = touch.viewport_y)[ρσ_expr_temp.length-1] - touch.viewport_y[0]);
-            max_disp = max(delta_y, delta_x);
-            if (max_disp > SWIPE_THRESHOLD && min(delta_x, delta_y) / max_disp < .35) {
-                ans.type = GESTURE.swipe;
-                ans.axis = (delta_y > delta_x) ? "vertical" : "horizontal";
-                ans.points = pts = (ans.axis === "vertical") ? touch.viewport_y : touch.viewport_x;
-                ans.times = touch.mtimes;
-                positive = pts[pts.length-1] > pts[0];
-                if (ans.axis === "vertical") {
-                    ans.direction = (positive) ? "down" : "up";
-                    ans.velocity = touch.y_velocity;
-                } else {
-                    ans.direction = (positive) ? "right" : "left";
-                    ans.velocity = touch.x_velocity;
-                }
-                return ans;
-            }
-            return ans;
-        };
-        if (!interpret_single_gesture.__argnames__) Object.defineProperties(interpret_single_gesture, {
-            __argnames__ : {value: ["touch", "gesture_id"]},
-            __module__ : {value: "read_book.touch"}
-        });
-
-        function interpret_double_gesture(touch1, touch2, gesture_id) {
-            var ans, max_x_displacement1, max_x_displacement2, max_y_displacement1, max_y_displacement2, initial_distance, final_distance, distance;
-            ans = (function(){
-                var ρσ_d = Object.create(null);
-                ρσ_d["active"] = touch1.active || touch2.active;
-                ρσ_d["is_held"] = touch1.is_held || touch2.is_held;
-                ρσ_d["id"] = gesture_id;
-                return ρσ_d;
-            }).call(this);
-            max_x_displacement1 = max_displacement(touch1.viewport_x);
-            max_x_displacement2 = max_displacement(touch2.viewport_x);
-            max_y_displacement1 = max_displacement(touch1.viewport_y);
-            max_y_displacement2 = max_displacement(touch2.viewport_y);
-            if (max(max_x_displacement1, max_y_displacement1) < TAP_THRESHOLD && max(max_x_displacement2, max_y_displacement2) < TAP_THRESHOLD) {
-                ans.type = GESTURE.two_finger_tap;
-                ans.viewport_x1 = touch1.viewport_x[0];
-                ans.viewport_y1 = touch1.viewport_y[0];
-                ans.viewport_x2 = touch2.viewport_x[0];
-                ans.viewport_y2 = touch2.viewport_y[0];
-                return ans;
-            }
-            initial_distance = Math.sqrt(Math.pow((touch1.viewport_x[0] - touch2.viewport_x[0]), 2) + Math.pow((touch1.viewport_y[0] - touch2.viewport_y[0]), 2));
-            final_distance = Math.sqrt(Math.pow(((ρσ_expr_temp = touch1.viewport_x)[ρσ_expr_temp.length-1] - (ρσ_expr_temp = touch2.viewport_x)[ρσ_expr_temp.length-1]), 2) + Math.pow(((ρσ_expr_temp = touch1.viewport_y)[ρσ_expr_temp.length-1] - (ρσ_expr_temp = touch2.viewport_y)[ρσ_expr_temp.length-1]), 2));
-            distance = abs(final_distance - initial_distance);
-            if (distance > PINCH_THRESHOLD) {
-                ans.type = GESTURE.pinch;
-                ans.direction = (final_distance < initial_distance) ? "in" : "out";
-                ans.distance = distance;
-                return ans;
-            }
-            return ans;
-        };
-        if (!interpret_double_gesture.__argnames__) Object.defineProperties(interpret_double_gesture, {
-            __argnames__ : {value: ["touch1", "touch2", "gesture_id"]},
-            __module__ : {value: "read_book.touch"}
-        });
-
-        function element_from_point(x, y) {
-            return document.elementFromPoint(x, y);
-        };
-        if (!element_from_point.__argnames__) Object.defineProperties(element_from_point, {
-            __argnames__ : {value: ["x", "y"]},
-            __module__ : {value: "read_book.touch"}
-        });
-
-        function find_link(x, y) {
-            var p;
-            p = element_from_point(x, y);
-            while (p) {
-                if (p.tagName && p.tagName.toLowerCase() === "a" && p.hasAttribute("href")) {
-                    return p;
-                }
-                p = p.parentNode;
-            }
-        };
-        if (!find_link.__argnames__) Object.defineProperties(find_link, {
-            __argnames__ : {value: ["x", "y"]},
-            __module__ : {value: "read_book.touch"}
-        });
-
-        function tap_on_link(gesture) {
-            var x, y, link, delta_y, delta_x;
-            var ρσ_Iter147 = [ 0, TAP_LINK_THRESHOLD, -TAP_LINK_THRESHOLD ];
-            ρσ_Iter147 = ((typeof ρσ_Iter147[Symbol.iterator] === "function") ? (ρσ_Iter147 instanceof Map ? ρσ_Iter147.keys() : ρσ_Iter147) : Object.keys(ρσ_Iter147));
-            for (var ρσ_Index147 of ρσ_Iter147) {
-                delta_x = ρσ_Index147;
-                var ρσ_Iter148 = [ 0, TAP_LINK_THRESHOLD, -TAP_LINK_THRESHOLD ];
-                ρσ_Iter148 = ((typeof ρσ_Iter148[Symbol.iterator] === "function") ? (ρσ_Iter148 instanceof Map ? ρσ_Iter148.keys() : ρσ_Iter148) : Object.keys(ρσ_Iter148));
-                for (var ρσ_Index148 of ρσ_Iter148) {
-                    delta_y = ρσ_Index148;
-                    x = gesture.viewport_x + delta_x;
-                    y = gesture.viewport_y + delta_y;
-                    link = find_link(x, y);
-                    if (link) {
-                        link.click();
-                        return true;
-                    }
-                }
-            }
-            return false;
-        };
-        if (!tap_on_link.__argnames__) Object.defineProperties(tap_on_link, {
-            __argnames__ : {value: ["gesture"]},
-            __module__ : {value: "read_book.touch"}
-        });
-
-        function TouchHandler() {
-            if (this.ρσ_object_id === undefined) Object.defineProperty(this, "ρσ_object_id", {"value":++ρσ_object_counter});
-            TouchHandler.prototype.__bind_methods__.call(this);
-            TouchHandler.prototype.__init__.apply(this, arguments);
-        }
-        Object.defineProperty(TouchHandler.prototype, "__bind_methods__", {value: function () {
-            this.prune_expired_touches = TouchHandler.prototype.prune_expired_touches.bind(this);
-            this.reset_handlers = TouchHandler.prototype.reset_handlers.bind(this);
-            this.start_hold_timer = TouchHandler.prototype.start_hold_timer.bind(this);
-            this.stop_hold_timer = TouchHandler.prototype.stop_hold_timer.bind(this);
-            this.check_for_hold = TouchHandler.prototype.check_for_hold.bind(this);
-            this.handle_touchstart = TouchHandler.prototype.handle_touchstart.bind(this);
-            this.handle_touchmove = TouchHandler.prototype.handle_touchmove.bind(this);
-            this.handle_touchend = TouchHandler.prototype.handle_touchend.bind(this);
-            this.handle_touchcancel = TouchHandler.prototype.handle_touchcancel.bind(this);
-            this.dispatch_gesture = TouchHandler.prototype.dispatch_gesture.bind(this);
-        }});
-        Object.defineProperties(TouchHandler.prototype,  {
-            "has_active_touches": {
-                "enumerable": true, 
-                "get": function has_active_touches() {
-                    var self = this;
-                    var t, tid;
-                    var ρσ_Iter149 = self.ongoing_touches;
-                    ρσ_Iter149 = ((typeof ρσ_Iter149[Symbol.iterator] === "function") ? (ρσ_Iter149 instanceof Map ? ρσ_Iter149.keys() : ρσ_Iter149) : Object.keys(ρσ_Iter149));
-                    for (var ρσ_Index149 of ρσ_Iter149) {
-                        tid = ρσ_Index149;
-                        t = (ρσ_expr_temp = self.ongoing_touches)[(typeof tid === "number" && tid < 0) ? ρσ_expr_temp.length + tid : tid];
-                        if (t.active) {
-                            return true;
-                        }
-                    }
-                    return false;
-                }, 
-                "set": function () { throw new AttributeError("can't set attribute") }
-            }, 
-        });
-        TouchHandler.prototype.__init__ = function __init__() {
-            var self = this;
-            self.ongoing_touches = Object.create(null);
-            self.gesture_id = null;
-            self.hold_timer = null;
-            self.handled_tap_hold = false;
-        };
-        if (!TouchHandler.prototype.__init__.__module__) Object.defineProperties(TouchHandler.prototype.__init__, {
-            __module__ : {value: "read_book.touch"}
-        });
-        TouchHandler.__argnames__ = TouchHandler.prototype.__init__.__argnames__;
-        TouchHandler.__handles_kwarg_interpolation__ = TouchHandler.prototype.__init__.__handles_kwarg_interpolation__;
-        TouchHandler.prototype.prune_expired_touches = function prune_expired_touches() {
-            var self = this;
-            var now, expired, t, tid;
-            now = window.performance.now();
-            expired = [];
-            var ρσ_Iter150 = self.ongoing_touches;
-            ρσ_Iter150 = ((typeof ρσ_Iter150[Symbol.iterator] === "function") ? (ρσ_Iter150 instanceof Map ? ρσ_Iter150.keys() : ρσ_Iter150) : Object.keys(ρσ_Iter150));
-            for (var ρσ_Index150 of ρσ_Iter150) {
-                tid = ρσ_Index150;
-                t = (ρσ_expr_temp = self.ongoing_touches)[(typeof tid === "number" && tid < 0) ? ρσ_expr_temp.length + tid : tid];
-                if (t.active) {
-                    if (now - (ρσ_expr_temp = t.mtimes)[ρσ_expr_temp.length-1] > 3e3) {
-                        expired.push(touch_id(t));
-                    }
-                }
-            }
-            var ρσ_Iter151 = expired;
-            ρσ_Iter151 = ((typeof ρσ_Iter151[Symbol.iterator] === "function") ? (ρσ_Iter151 instanceof Map ? ρσ_Iter151.keys() : ρσ_Iter151) : Object.keys(ρσ_Iter151));
-            for (var ρσ_Index151 of ρσ_Iter151) {
-                tid = ρσ_Index151;
-                delete self.ongoing_touches[tid];
-            }
-        };
-        if (!TouchHandler.prototype.prune_expired_touches.__module__) Object.defineProperties(TouchHandler.prototype.prune_expired_touches, {
-            __module__ : {value: "read_book.touch"}
-        });
-        TouchHandler.prototype.reset_handlers = function reset_handlers() {
-            var self = this;
-            self.stop_hold_timer();
-            self.ongoing_touches = Object.create(null);
-            self.gesture_id = null;
-            self.handled_tap_hold = false;
-        };
-        if (!TouchHandler.prototype.reset_handlers.__module__) Object.defineProperties(TouchHandler.prototype.reset_handlers, {
-            __module__ : {value: "read_book.touch"}
-        });
-        TouchHandler.prototype.start_hold_timer = function start_hold_timer() {
-            var self = this;
-            self.stop_hold_timer();
-            self.hold_timer = window.setTimeout(self.check_for_hold, 50);
-        };
-        if (!TouchHandler.prototype.start_hold_timer.__module__) Object.defineProperties(TouchHandler.prototype.start_hold_timer, {
-            __module__ : {value: "read_book.touch"}
-        });
-        TouchHandler.prototype.stop_hold_timer = function stop_hold_timer() {
-            var self = this;
-            if (self.hold_timer !== null) {
-                window.clearTimeout(self.hold_timer);
-                self.hold_timer = null;
-            }
-        };
-        if (!TouchHandler.prototype.stop_hold_timer.__module__) Object.defineProperties(TouchHandler.prototype.stop_hold_timer, {
-            __module__ : {value: "read_book.touch"}
-        });
-        TouchHandler.prototype.check_for_hold = function check_for_hold() {
-            var self = this;
-            var now, found_hold, touch, touchid;
-            if (len(self.ongoing_touches) > 0) {
-                now = window.performance.now();
-                found_hold = false;
-                var ρσ_Iter152 = self.ongoing_touches;
-                ρσ_Iter152 = ((typeof ρσ_Iter152[Symbol.iterator] === "function") ? (ρσ_Iter152 instanceof Map ? ρσ_Iter152.keys() : ρσ_Iter152) : Object.keys(ρσ_Iter152));
-                for (var ρσ_Index152 of ρσ_Iter152) {
-                    touchid = ρσ_Index152;
-                    touch = (ρσ_expr_temp = self.ongoing_touches)[(typeof touchid === "number" && touchid < 0) ? ρσ_expr_temp.length + touchid : touchid];
-                    if (touch.active && now - (ρσ_expr_temp = touch.mtimes)[ρσ_expr_temp.length-1] > HOLD_THRESHOLD) {
-                        touch.is_held = true;
-                        found_hold = true;
-                    }
-                }
-                if (found_hold) {
-                    self.dispatch_gesture();
-                }
-                self.start_hold_timer();
-            }
-        };
-        if (!TouchHandler.prototype.check_for_hold.__module__) Object.defineProperties(TouchHandler.prototype.check_for_hold, {
-            __module__ : {value: "read_book.touch"}
-        });
-        TouchHandler.prototype.handle_touchstart = function handle_touchstart(ev) {
-            var self = this;
-            var touch;
-            if (typeof ev.cancelable !== "boolean" || ev.cancelable) {
-                ev.preventDefault();
-            }
-            ev.stopPropagation();
-            self.prune_expired_touches();
-            var ρσ_Iter153 = ev.changedTouches;
-            ρσ_Iter153 = ((typeof ρσ_Iter153[Symbol.iterator] === "function") ? (ρσ_Iter153 instanceof Map ? ρσ_Iter153.keys() : ρσ_Iter153) : Object.keys(ρσ_Iter153));
-            for (var ρσ_Index153 of ρσ_Iter153) {
-                touch = ρσ_Index153;
-                (ρσ_expr_temp = self.ongoing_touches)[ρσ_bound_index(touch_id(touch), ρσ_expr_temp)] = copy_touch(touch);
-                if (self.gesture_id === null) {
-                    gesture_id += 1;
-                    self.gesture_id = gesture_id;
-                    self.handled_tap_hold = false;
-                }
-            }
-            if (len(self.ongoing_touches) > 0) {
-                self.start_hold_timer();
-            }
-        };
-        if (!TouchHandler.prototype.handle_touchstart.__argnames__) Object.defineProperties(TouchHandler.prototype.handle_touchstart, {
-            __argnames__ : {value: ["ev"]},
-            __module__ : {value: "read_book.touch"}
-        });
-        TouchHandler.prototype.handle_touchmove = function handle_touchmove(ev) {
-            var self = this;
-            var t, touch;
-            if (typeof ev.cancelable !== "boolean" || ev.cancelable) {
-                ev.preventDefault();
-            }
-            ev.stopPropagation();
-            var ρσ_Iter154 = ev.changedTouches;
-            ρσ_Iter154 = ((typeof ρσ_Iter154[Symbol.iterator] === "function") ? (ρσ_Iter154 instanceof Map ? ρσ_Iter154.keys() : ρσ_Iter154) : Object.keys(ρσ_Iter154));
-            for (var ρσ_Index154 of ρσ_Iter154) {
-                touch = ρσ_Index154;
-                t = (ρσ_expr_temp = self.ongoing_touches)[ρσ_bound_index(touch_id(touch), ρσ_expr_temp)];
-                if (t) {
-                    update_touch(t, touch);
-                    self.dispatch_gesture();
-                }
-            }
-        };
-        if (!TouchHandler.prototype.handle_touchmove.__argnames__) Object.defineProperties(TouchHandler.prototype.handle_touchmove, {
-            __argnames__ : {value: ["ev"]},
-            __module__ : {value: "read_book.touch"}
-        });
-        TouchHandler.prototype.handle_touchend = function handle_touchend(ev) {
-            var self = this;
-            var t, touch;
-            if (typeof ev.cancelable !== "boolean" || ev.cancelable) {
-                ev.preventDefault();
-            }
-            ev.stopPropagation();
-            var ρσ_Iter155 = ev.changedTouches;
-            ρσ_Iter155 = ((typeof ρσ_Iter155[Symbol.iterator] === "function") ? (ρσ_Iter155 instanceof Map ? ρσ_Iter155.keys() : ρσ_Iter155) : Object.keys(ρσ_Iter155));
-            for (var ρσ_Index155 of ρσ_Iter155) {
-                touch = ρσ_Index155;
-                t = (ρσ_expr_temp = self.ongoing_touches)[ρσ_bound_index(touch_id(touch), ρσ_expr_temp)];
-                if (t) {
-                    t.active = false;
-                    update_touch(t, touch);
-                }
-            }
-            self.prune_expired_touches();
-            if (!self.has_active_touches) {
-                self.dispatch_gesture();
-                self.reset_handlers();
-            }
-        };
-        if (!TouchHandler.prototype.handle_touchend.__argnames__) Object.defineProperties(TouchHandler.prototype.handle_touchend, {
-            __argnames__ : {value: ["ev"]},
-            __module__ : {value: "read_book.touch"}
-        });
-        TouchHandler.prototype.handle_touchcancel = function handle_touchcancel(ev) {
-            var self = this;
-            var tid, touch;
-            if (typeof ev.cancelable !== "boolean" || ev.cancelable) {
-                ev.preventDefault();
-            }
-            ev.stopPropagation();
-            var ρσ_Iter156 = ev.changedTouches;
-            ρσ_Iter156 = ((typeof ρσ_Iter156[Symbol.iterator] === "function") ? (ρσ_Iter156 instanceof Map ? ρσ_Iter156.keys() : ρσ_Iter156) : Object.keys(ρσ_Iter156));
-            for (var ρσ_Index156 of ρσ_Iter156) {
-                touch = ρσ_Index156;
-                tid = touch_id(touch);
-                delete self.ongoing_touches[tid];
-            }
-            self.gesture_id = null;
-            self.handled_tap_hold = false;
-        };
-        if (!TouchHandler.prototype.handle_touchcancel.__argnames__) Object.defineProperties(TouchHandler.prototype.handle_touchcancel, {
-            __argnames__ : {value: ["ev"]},
-            __module__ : {value: "read_book.touch"}
-        });
-        TouchHandler.prototype.dispatch_gesture = function dispatch_gesture() {
-            var self = this;
-            var touches, num, gesture, t;
-            touches = self.ongoing_touches;
-            num = len(touches);
-            gesture = Object.create(null);
-            if (num === 1) {
-                gesture = interpret_single_gesture(touches[ρσ_bound_index(Object.keys(touches)[0], touches)], self.gesture_id);
-            } else if (num === 2) {
-                t = Object.keys(touches);
-                gesture = interpret_double_gesture(touches[ρσ_bound_index(t[0], touches)], touches[ρσ_bound_index(t[1], touches)], self.gesture_id);
-            }
-            if (!(typeof gesture !== "undefined" && gesture !== null ? gesture : Object.create(null)).type) {
-                return;
-            }
-            self.handle_gesture(gesture);
-        };
-        if (!TouchHandler.prototype.dispatch_gesture.__module__) Object.defineProperties(TouchHandler.prototype.dispatch_gesture, {
-            __module__ : {value: "read_book.touch"}
-        });
-        TouchHandler.prototype.__repr__ = function __repr__ () {
-                        return "<" + __name__ + "." + this.constructor.name + " #" + this.ρσ_object_id + ">";
-        };
-        TouchHandler.prototype.__str__ = function __str__ () {
-            return this.__repr__();
-        };
-        Object.defineProperty(TouchHandler.prototype, "__bases__", {value: []});
-        
-
-        function inch_in_pixels() {
-            var ans;
-            ans = inch_in_pixels.ans;
-            if (!ans) {
-                ans = inch_in_pixels.ans = max(2, get_unit_size_in_pixels("in"));
-            }
-            return ans;
-        };
-        if (!inch_in_pixels.__module__) Object.defineProperties(inch_in_pixels, {
-            __module__ : {value: "read_book.touch"}
-        });
-
-        function BookTouchHandler() {
-            if (this.ρσ_object_id === undefined) Object.defineProperty(this, "ρσ_object_id", {"value":++ρσ_object_counter});
-            BookTouchHandler.prototype.__bind_methods__.call(this);
-            BookTouchHandler.prototype.__init__.apply(this, arguments);
-        }
-        ρσ_extends(BookTouchHandler, TouchHandler);
-        Object.defineProperty(BookTouchHandler.prototype, "__bind_methods__", {value: function () {
-            TouchHandler.prototype.__bind_methods__ && TouchHandler.prototype.__bind_methods__.call(this);
-            this.handle_gesture = BookTouchHandler.prototype.handle_gesture.bind(this);
-            this.__repr__ = BookTouchHandler.prototype.__repr__.bind(this);
-        }});
-        BookTouchHandler.prototype.__init__ = function __init__() {
-            var self = this;
-            var for_side_margin = (arguments[0] === undefined || ( 0 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? __init__.__defaults__.for_side_margin : arguments[0];
-            var ρσ_kwargs_obj = arguments[arguments.length-1];
-            if (ρσ_kwargs_obj === null || typeof ρσ_kwargs_obj !== "object" || ρσ_kwargs_obj [ρσ_kwargs_symbol] !== true) ρσ_kwargs_obj = {};
-            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "for_side_margin")){
-                for_side_margin = ρσ_kwargs_obj.for_side_margin;
-            }
-            self.for_side_margin = for_side_margin;
-            TouchHandler.prototype.__init__.call(self);
-        };
-        if (!BookTouchHandler.prototype.__init__.__defaults__) Object.defineProperties(BookTouchHandler.prototype.__init__, {
-            __defaults__ : {value: {for_side_margin:null}},
-            __handles_kwarg_interpolation__ : {value: true},
-            __argnames__ : {value: ["for_side_margin"]},
-            __module__ : {value: "read_book.touch"}
-        });
-        BookTouchHandler.__argnames__ = BookTouchHandler.prototype.__init__.__argnames__;
-        BookTouchHandler.__handles_kwarg_interpolation__ = BookTouchHandler.prototype.__init__.__handles_kwarg_interpolation__;
-        BookTouchHandler.prototype.handle_gesture = function handle_gesture(gesture) {
-            var self = this;
-            var inch, limit, backward_dir, direction, inline_dir, axis;
-            if (gesture.type === GESTURE.tap) {
-                if (gesture.is_held) {
-                    if (!self.for_side_margin && !self.handled_tap_hold && window.performance.now() - gesture.start_time >= HOLD_THRESHOLD) {
-                        self.handled_tap_hold = true;
-                        gesture.type = GESTURE.long_tap;
-                        get_boss().handle_gesture(gesture);
-                    }
-                    return;
-                }
-                if (!gesture.active) {
-                    if (self.for_side_margin || !tap_on_link(gesture)) {
-                        inch = inch_in_pixels();
-                        if (gesture.viewport_y < min(100, scroll_viewport.height() / 4)) {
-                            gesture.type = GESTURE.control_zone_tap;
-                        } else {
-                            limit = inch;
-                            if (ltr_page_progression() && !opts.reverse_page_turn_zones) {
-                                if (gesture.viewport_x < min(limit, scroll_viewport.width() / 4)) {
-                                    gesture.type = GESTURE.back_zone_tap;
-                                } else {
-                                    gesture.type = GESTURE.forward_zone_tap;
-                                }
-                            } else {
-                                if (gesture.viewport_x > max(scroll_viewport.width() - limit, scroll_viewport.width() * (3 / 4))) {
-                                    gesture.type = GESTURE.back_zone_tap;
-                                } else {
-                                    gesture.type = GESTURE.forward_zone_tap;
-                                }
-                            }
-                        }
-                    }
-                }
-            } else if (gesture.type === GESTURE.pinch) {
-                if (gesture.active) {
-                    return;
-                }
-                gesture.type = (gesture.direction === "in") ? GESTURE.pinch_in : GESTURE.pinch_out;
-            } else if (gesture.type === GESTURE.two_finger_tap) {
-                if (gesture.active) {
-                    return;
-                }
-            } else if (gesture.type === "swipe") {
-                backward_dir = (gesture.axis === "vertical") ? "down" : (ltr_page_progression()) ? "right" : "left";
-                direction = (gesture.direction === backward_dir) ? "backward" : "forward";
-                inline_dir = (scroll_viewport.vertical_writing_mode) ? "vertical" : "horizontal";
-                axis = (gesture.axis === inline_dir) ? "inline" : "block";
-                if (gesture.active) {
-                    gesture.type = GESTURE[ρσ_bound_index("swipe_" + ρσ_str.format("{}", axis) + "_" + ρσ_str.format("{}", direction) + "" + ((gesture.is_held) ? "_hold" : "_in_progress"), GESTURE)];
-                } else if (!gesture.is_held) {
-                    gesture.type = GESTURE[ρσ_bound_index("flick_" + ρσ_str.format("{}", axis) + "_" + ρσ_str.format("{}", direction) + "", GESTURE)];
-                }
-            }
-            if (self.for_side_margin) {
-                ui_operations.forward_gesture(gesture);
-            } else {
-                get_boss().handle_gesture(gesture);
-            }
-        };
-        if (!BookTouchHandler.prototype.handle_gesture.__argnames__) Object.defineProperties(BookTouchHandler.prototype.handle_gesture, {
-            __argnames__ : {value: ["gesture"]},
-            __module__ : {value: "read_book.touch"}
-        });
-        BookTouchHandler.prototype.__repr__ = function __repr__() {
-            var self = this;
-            return "BookTouchHandler:for_side_margin:" + self.for_side_margin;
-        };
-        if (!BookTouchHandler.prototype.__repr__.__module__) Object.defineProperties(BookTouchHandler.prototype.__repr__, {
-            __module__ : {value: "read_book.touch"}
-        });
-        BookTouchHandler.prototype.__str__ = function __str__ () {
-            if(TouchHandler.prototype.__str__) return TouchHandler.prototype.__str__.call(this);
-return this.__repr__();
-        };
-        Object.defineProperty(BookTouchHandler.prototype, "__bases__", {value: [TouchHandler]});
-
-        main_touch_handler = new BookTouchHandler;
-        left_margin_handler = new BookTouchHandler("left");
-        right_margin_handler = new BookTouchHandler("right");
-        function install_handlers(elem, handler, passive) {
-            var options;
-            options = (function(){
-                var ρσ_d = Object.create(null);
-                ρσ_d["capture"] = true;
-                ρσ_d["passive"] = !!passive;
-                return ρσ_d;
-            }).call(this);
-            elem.addEventListener("touchstart", handler.handle_touchstart, options);
-            elem.addEventListener("touchmove", handler.handle_touchmove, options);
-            elem.addEventListener("touchend", handler.handle_touchend, options);
-            elem.addEventListener("touchcancel", handler.handle_touchcancel, options);
-        };
-        if (!install_handlers.__argnames__) Object.defineProperties(install_handlers, {
-            __argnames__ : {value: ["elem", "handler", "passive"]},
-            __module__ : {value: "read_book.touch"}
-        });
-
-        function create_handlers() {
-            install_handlers(document, main_touch_handler);
-            document.body.style.touchAction = "none";
-        };
-        if (!create_handlers.__module__) Object.defineProperties(create_handlers, {
-            __module__ : {value: "read_book.touch"}
-        });
-
-        function reset_handlers() {
-            main_touch_handler.reset_handlers();
-        };
-        if (!reset_handlers.__module__) Object.defineProperties(reset_handlers, {
-            __module__ : {value: "read_book.touch"}
-        });
-
-        function set_left_margin_handler(elem) {
-            install_handlers(elem, left_margin_handler);
-        };
-        if (!set_left_margin_handler.__argnames__) Object.defineProperties(set_left_margin_handler, {
-            __argnames__ : {value: ["elem"]},
-            __module__ : {value: "read_book.touch"}
-        });
-
-        function set_right_margin_handler(elem) {
-            install_handlers(elem, right_margin_handler);
-        };
-        if (!set_right_margin_handler.__argnames__) Object.defineProperties(set_right_margin_handler, {
-            __argnames__ : {value: ["elem"]},
-            __module__ : {value: "read_book.touch"}
-        });
-
-        ρσ_modules["read_book.touch"].HOLD_THRESHOLD = HOLD_THRESHOLD;
-        ρσ_modules["read_book.touch"].TAP_THRESHOLD = TAP_THRESHOLD;
-        ρσ_modules["read_book.touch"].SWIPE_THRESHOLD = SWIPE_THRESHOLD;
-        ρσ_modules["read_book.touch"].TAP_LINK_THRESHOLD = TAP_LINK_THRESHOLD;
-        ρσ_modules["read_book.touch"].PINCH_THRESHOLD = PINCH_THRESHOLD;
-        ρσ_modules["read_book.touch"].GESTURE = GESTURE;
-        ρσ_modules["read_book.touch"].k = k;
-        ρσ_modules["read_book.touch"].gesture_id = gesture_id;
-        ρσ_modules["read_book.touch"].main_touch_handler = main_touch_handler;
-        ρσ_modules["read_book.touch"].left_margin_handler = left_margin_handler;
-        ρσ_modules["read_book.touch"].right_margin_handler = right_margin_handler;
-        ρσ_modules["read_book.touch"].GESTURE_NAMES = GESTURE_NAMES;
-        ρσ_modules["read_book.touch"].touch_id = touch_id;
-        ρσ_modules["read_book.touch"].copy_touch = copy_touch;
-        ρσ_modules["read_book.touch"].update_touch = update_touch;
-        ρσ_modules["read_book.touch"].max_displacement = max_displacement;
-        ρσ_modules["read_book.touch"].interpret_single_gesture = interpret_single_gesture;
-        ρσ_modules["read_book.touch"].interpret_double_gesture = interpret_double_gesture;
-        ρσ_modules["read_book.touch"].element_from_point = element_from_point;
-        ρσ_modules["read_book.touch"].find_link = find_link;
-        ρσ_modules["read_book.touch"].tap_on_link = tap_on_link;
-        ρσ_modules["read_book.touch"].TouchHandler = TouchHandler;
-        ρσ_modules["read_book.touch"].inch_in_pixels = inch_in_pixels;
-        ρσ_modules["read_book.touch"].BookTouchHandler = BookTouchHandler;
-        ρσ_modules["read_book.touch"].install_handlers = install_handlers;
-        ρσ_modules["read_book.touch"].create_handlers = create_handlers;
-        ρσ_modules["read_book.touch"].reset_handlers = reset_handlers;
-        ρσ_modules["read_book.touch"].set_left_margin_handler = set_left_margin_handler;
-        ρσ_modules["read_book.touch"].set_right_margin_handler = set_right_margin_handler;
-    })();
-
-    (function(){
-        var __name__ = "read_book.smil";
-        var is_anchor_on_screen = ρσ_modules["read_book.anchor_visibility"].is_anchor_on_screen;
-
-        var get_boss = ρσ_modules["read_book.globals"].get_boss;
-
-        function flatten_seq(seq, par_list) {
-            var par, child;
-            if (seq.par) {
-                var ρσ_Iter157 = seq.par;
-                ρσ_Iter157 = ((typeof ρσ_Iter157[Symbol.iterator] === "function") ? (ρσ_Iter157 instanceof Map ? ρσ_Iter157.keys() : ρσ_Iter157) : Object.keys(ρσ_Iter157));
-                for (var ρσ_Index157 of ρσ_Iter157) {
-                    par = ρσ_Index157;
-                    if (par.anchor) {
-                        par_list.push(par);
-                    }
-                }
-            }
-            if (seq.seq) {
-                var ρσ_Iter158 = seq.seq;
-                ρσ_Iter158 = ((typeof ρσ_Iter158[Symbol.iterator] === "function") ? (ρσ_Iter158 instanceof Map ? ρσ_Iter158.keys() : ρσ_Iter158) : Object.keys(ρσ_Iter158));
-                for (var ρσ_Index158 of ρσ_Iter158) {
-                    child = ρσ_Index158;
-                    flatten_seq(child, par_list);
-                }
-            }
-        };
-        if (!flatten_seq.__argnames__) Object.defineProperties(flatten_seq, {
-            __argnames__ : {value: ["seq", "par_list"]},
-            __module__ : {value: "read_book.smil"}
-        });
-
-        function flatten_smil_map(smil_map) {
-            var anchor_map, par_list, i;
-            anchor_map = Object.create(null);
-            par_list = [];
-            if (smil_map) {
-                flatten_seq(smil_map, par_list);
-            }
-            par_list.sort((function() {
-                var ρσ_anonfunc = function (a, b) {
-                    return a.num - b.num;
-                };
-                if (!ρσ_anonfunc.__argnames__) Object.defineProperties(ρσ_anonfunc, {
-                    __argnames__ : {value: ["a", "b"]},
-                    __module__ : {value: "read_book.smil"}
-                });
-                return ρσ_anonfunc;
-            })());
-            for (var ρσ_Index159 = 0; ρσ_Index159 < par_list.length; ρσ_Index159++) {
-                i = ρσ_Index159;
-                anchor_map[ρσ_bound_index(par_list[(typeof i === "number" && i < 0) ? par_list.length + i : i].anchor, anchor_map)] = i;
-            }
-            return [anchor_map, par_list];
-        };
-        if (!flatten_smil_map.__argnames__) Object.defineProperties(flatten_smil_map, {
-            __argnames__ : {value: ["smil_map"]},
-            __module__ : {value: "read_book.smil"}
-        });
-
-        function get_smil_audio_map(smil_map) {
-            var audio_map, v;
-            audio_map = Object.create(null);
-            function flatten(seq) {
-                var a, par, child;
-                if (seq.par) {
-                    var ρσ_Iter160 = seq.par;
-                    ρσ_Iter160 = ((typeof ρσ_Iter160[Symbol.iterator] === "function") ? (ρσ_Iter160 instanceof Map ? ρσ_Iter160.keys() : ρσ_Iter160) : Object.keys(ρσ_Iter160));
-                    for (var ρσ_Index160 of ρσ_Iter160) {
-                        par = ρσ_Index160;
-                        if (par.audio) {
-                            a = audio_map[ρσ_bound_index(par.audio, audio_map)];
-                            if (!a) {
-                                a = audio_map[ρσ_bound_index(par.audio, audio_map)] = [];
-                            }
-                            a.push(par);
-                        }
-                    }
-                }
-                if (seq.seq) {
-                    var ρσ_Iter161 = seq.seq;
-                    ρσ_Iter161 = ((typeof ρσ_Iter161[Symbol.iterator] === "function") ? (ρσ_Iter161 instanceof Map ? ρσ_Iter161.keys() : ρσ_Iter161) : Object.keys(ρσ_Iter161));
-                    for (var ρσ_Index161 of ρσ_Iter161) {
-                        child = ρσ_Index161;
-                        flatten(child);
-                    }
-                }
-            };
-            if (!flatten.__argnames__) Object.defineProperties(flatten, {
-                __argnames__ : {value: ["seq"]},
-                __module__ : {value: "read_book.smil"}
-            });
-
-            if (smil_map) {
-                flatten(smil_map);
-                var ρσ_Iter162 = Object.values(audio_map);
-                ρσ_Iter162 = ((typeof ρσ_Iter162[Symbol.iterator] === "function") ? (ρσ_Iter162 instanceof Map ? ρσ_Iter162.keys() : ρσ_Iter162) : Object.keys(ρσ_Iter162));
-                for (var ρσ_Index162 of ρσ_Iter162) {
-                    v = ρσ_Index162;
-                    v.sort((function() {
-                        var ρσ_anonfunc = function (a, b) {
-                            return a.start - b.start;
-                        };
-                        if (!ρσ_anonfunc.__argnames__) Object.defineProperties(ρσ_anonfunc, {
-                            __argnames__ : {value: ["a", "b"]},
-                            __module__ : {value: "read_book.smil"}
-                        });
-                        return ρσ_anonfunc;
-                    })());
-                }
-            }
-            return (function(){
-                var ρσ_d = Object.create(null);
-                ρσ_d["audio_files"] = audio_map;
-                return ρσ_d;
-            }).call(this);
-        };
-        if (!get_smil_audio_map.__argnames__) Object.defineProperties(get_smil_audio_map, {
-            __argnames__ : {value: ["smil_map"]},
-            __module__ : {value: "read_book.smil"}
-        });
-
-        function get_smil_id_for_timestamp(audio_file_name, timestamp, smil_audio_map, prev_idx) {
-            var pars, i;
-            pars = (ρσ_expr_temp = smil_audio_map.audio_files)[(typeof audio_file_name === "number" && audio_file_name < 0) ? ρσ_expr_temp.length + audio_file_name : audio_file_name];
-            if (!pars) {
-                return [null, null];
-            }
-            prev_idx = prev_idx || 0;
-            if (prev_idx >= pars.length || prev_idx < 0) {
-                prev_idx = 0;
-            }
-            for (var ρσ_Index163 = prev_idx; ρσ_Index163 < pars.length; ρσ_Index163++) {
-                i = ρσ_Index163;
-                if (pars[(typeof i === "number" && i < 0) ? pars.length + i : i].start <= timestamp && timestamp <= pars[(typeof i === "number" && i < 0) ? pars.length + i : i].end) {
-                    return [pars[(typeof i === "number" && i < 0) ? pars.length + i : i].anchor, i];
-                }
-            }
-            for (var ρσ_Index164 = 0; ρσ_Index164 < prev_idx; ρσ_Index164++) {
-                i = ρσ_Index164;
-                if (pars[(typeof i === "number" && i < 0) ? pars.length + i : i].start <= timestamp && timestamp <= pars[(typeof i === "number" && i < 0) ? pars.length + i : i].end) {
-                    return [pars[(typeof i === "number" && i < 0) ? pars.length + i : i].anchor, i];
-                }
-            }
-            return [null, null];
-        };
-        if (!get_smil_id_for_timestamp.__argnames__) Object.defineProperties(get_smil_id_for_timestamp, {
-            __argnames__ : {value: ["audio_file_name", "timestamp", "smil_audio_map", "prev_idx"]},
-            __module__ : {value: "read_book.smil"}
-        });
-
-        function next_audio_file_for_spine_item(audio_file_name, smil_audio_map) {
-            var keys, idx;
-            if (audio_file_name) {
-                keys = Object.keys(smil_audio_map);
-                idx = keys.indexOf(audio_file_name);
-                if (0 <= idx && idx < keys.length - 1) {
-                    return [keys[ρσ_bound_index(idx + 1, keys)], smil_audio_map[ρσ_bound_index(keys[ρσ_bound_index(idx + 1, keys)], smil_audio_map)]];
-                }
-            }
-            return [null, null];
-        };
-        if (!next_audio_file_for_spine_item.__argnames__) Object.defineProperties(next_audio_file_for_spine_item, {
-            __argnames__ : {value: ["audio_file_name", "smil_audio_map"]},
-            __module__ : {value: "read_book.smil"}
-        });
-
-        function first_par(smil_map) {
-            var par_list, par;
-            par_list = flatten_smil_map(smil_map)[1];
-            var ρσ_Iter165 = par_list;
-            ρσ_Iter165 = ((typeof ρσ_Iter165[Symbol.iterator] === "function") ? (ρσ_Iter165 instanceof Map ? ρσ_Iter165.keys() : ρσ_Iter165) : Object.keys(ρσ_Iter165));
-            for (var ρσ_Index165 of ρσ_Iter165) {
-                par = ρσ_Index165;
-                if (par.anchor) {
-                    return par;
-                }
-            }
-            return null;
-        };
-        if (!first_par.__argnames__) Object.defineProperties(first_par, {
-            __argnames__ : {value: ["smil_map"]},
-            __module__ : {value: "read_book.smil"}
-        });
-
-        function find_next_audio_in_spine(spine_idx, book_manifest) {
-            var spine, file_map, q, f, par, i;
-            spine = book_manifest.spine;
-            file_map = book_manifest.files;
-            for (var ρσ_Index166 = spine_idx + 1; ρσ_Index166 < spine.length; ρσ_Index166++) {
-                i = ρσ_Index166;
-                q = spine[(typeof i === "number" && i < 0) ? spine.length + i : i];
-                f = file_map[(typeof q === "number" && q < 0) ? file_map.length + q : q];
-                if (f && f.smil_map) {
-                    par = first_par(f.smil_map);
-                    if (par) {
-                        return [q, par];
-                    }
-                }
-            }
-            return [null, null];
-        };
-        if (!find_next_audio_in_spine.__argnames__) Object.defineProperties(find_next_audio_in_spine, {
-            __argnames__ : {value: ["spine_idx", "book_manifest"]},
-            __module__ : {value: "read_book.smil"}
-        });
-
-        function smil_element_at(pos, anchor_map, par_list) {
-            var elem, af, br, par;
-            if (pos) {
-                elem = document.elementFromPoint(pos.x, pos.y);
-                if (elem && elem.id && ρσ_exists.n(anchor_map[ρσ_bound_index(elem.id, anchor_map)])) {
-                    return par_list[ρσ_bound_index(anchor_map[ρσ_bound_index(elem.id, anchor_map)], par_list)];
-                }
-                af = get_boss().anchor_funcs;
-                var ρσ_Iter167 = par_list;
-                ρσ_Iter167 = ((typeof ρσ_Iter167[Symbol.iterator] === "function") ? (ρσ_Iter167 instanceof Map ? ρσ_Iter167.keys() : ρσ_Iter167) : Object.keys(ρσ_Iter167));
-                for (var ρσ_Index167 of ρσ_Iter167) {
-                    par = ρσ_Index167;
-                    if (par.anchor && par.audio) {
-                        elem = document.getElementById(par.anchor);
-                        if (elem) {
-                            br = af.get_bounding_client_rect(elem);
-                            if (br.x <= (ρσ_cond_temp = pos.x) && ρσ_cond_temp <= br.x + br.width && br.y <= (ρσ_cond_temp = pos.y) && ρσ_cond_temp <= br.y + br.height) {
-                                return par;
-                            }
-                        }
-                    }
-                }
-                return null;
-            } else {
-                var ρσ_Iter168 = par_list;
-                ρσ_Iter168 = ((typeof ρσ_Iter168[Symbol.iterator] === "function") ? (ρσ_Iter168 instanceof Map ? ρσ_Iter168.keys() : ρσ_Iter168) : Object.keys(ρσ_Iter168));
-                for (var ρσ_Index168 of ρσ_Iter168) {
-                    par = ρσ_Index168;
-                    if (par.anchor && par.audio && is_anchor_on_screen(par.anchor)) {
-                        return par;
-                    }
-                }
-                var ρσ_Iter169 = par_list;
-                ρσ_Iter169 = ((typeof ρσ_Iter169[Symbol.iterator] === "function") ? (ρσ_Iter169 instanceof Map ? ρσ_Iter169.keys() : ρσ_Iter169) : Object.keys(ρσ_Iter169));
-                for (var ρσ_Index169 of ρσ_Iter169) {
-                    par = ρσ_Index169;
-                    if (par.audio) {
-                        return par;
-                    }
-                }
-                return null;
-            }
-        };
-        if (!smil_element_at.__argnames__) Object.defineProperties(smil_element_at, {
-            __argnames__ : {value: ["pos", "anchor_map", "par_list"]},
-            __module__ : {value: "read_book.smil"}
-        });
-
-        function mark_smil_element(anchor) {
-            var elem, sel;
-            elem = document.getElementById(anchor);
-            if (elem) {
-                sel = window.getSelection();
-                sel.selectAllChildren(elem);
-                return bool(sel.rangeCount && sel.toString());
-            }
-            return false;
-        };
-        if (!mark_smil_element.__argnames__) Object.defineProperties(mark_smil_element, {
-            __argnames__ : {value: ["anchor"]},
-            __module__ : {value: "read_book.smil"}
-        });
-
-        ρσ_modules["read_book.smil"].flatten_seq = flatten_seq;
-        ρσ_modules["read_book.smil"].flatten_smil_map = flatten_smil_map;
-        ρσ_modules["read_book.smil"].get_smil_audio_map = get_smil_audio_map;
-        ρσ_modules["read_book.smil"].get_smil_id_for_timestamp = get_smil_id_for_timestamp;
-        ρσ_modules["read_book.smil"].next_audio_file_for_spine_item = next_audio_file_for_spine_item;
-        ρσ_modules["read_book.smil"].first_par = first_par;
-        ρσ_modules["read_book.smil"].find_next_audio_in_spine = find_next_audio_in_spine;
-        ρσ_modules["read_book.smil"].smil_element_at = smil_element_at;
-        ρσ_modules["read_book.smil"].mark_smil_element = mark_smil_element;
     })();
 
     (function(){
@@ -27012,10 +26383,10 @@ return this.__repr__();
                 ρσ_d["shiftKey"] = false;
                 return ρσ_d;
             }).call(this);
-            var ρσ_Iter170 = parts.slice(0, -1);
-            ρσ_Iter170 = ((typeof ρσ_Iter170[Symbol.iterator] === "function") ? (ρσ_Iter170 instanceof Map ? ρσ_Iter170.keys() : ρσ_Iter170) : Object.keys(ρσ_Iter170));
-            for (var ρσ_Index170 of ρσ_Iter170) {
-                modifier = ρσ_Index170;
+            var ρσ_Iter154 = parts.slice(0, -1);
+            ρσ_Iter154 = ((typeof ρσ_Iter154[Symbol.iterator] === "function") ? (ρσ_Iter154 instanceof Map ? ρσ_Iter154.keys() : ρσ_Iter154) : Object.keys(ρσ_Iter154));
+            for (var ρσ_Index154 of ρσ_Iter154) {
+                modifier = ρσ_Index154;
                 q = modifier.toLowerCase();
                 if (q === "ctrl") {
                     ans.ctrlKey = true;
@@ -27040,10 +26411,10 @@ return this.__repr__();
                 sc = [ sc ];
             }
             pkey = [];
-            var ρσ_Iter171 = sc;
-            ρσ_Iter171 = ((typeof ρσ_Iter171[Symbol.iterator] === "function") ? (ρσ_Iter171 instanceof Map ? ρσ_Iter171.keys() : ρσ_Iter171) : Object.keys(ρσ_Iter171));
-            for (var ρσ_Index171 of ρσ_Iter171) {
-                x = ρσ_Index171;
+            var ρσ_Iter155 = sc;
+            ρσ_Iter155 = ((typeof ρσ_Iter155[Symbol.iterator] === "function") ? (ρσ_Iter155 instanceof Map ? ρσ_Iter155.keys() : ρσ_Iter155) : Object.keys(ρσ_Iter155));
+            for (var ρσ_Index155 of ρσ_Iter155) {
+                x = ρσ_Index155;
                 pkey.push(parse_key_repr(x));
             }
             return (function(){
@@ -27116,10 +26487,10 @@ return this.__repr__();
         function keyevent_to_index(evt) {
             var parts, mod;
             parts = [];
-            var ρσ_Iter172 = [ "altKey", "ctrlKey", "metaKey", "shiftKey" ];
-            ρσ_Iter172 = ((typeof ρσ_Iter172[Symbol.iterator] === "function") ? (ρσ_Iter172 instanceof Map ? ρσ_Iter172.keys() : ρσ_Iter172) : Object.keys(ρσ_Iter172));
-            for (var ρσ_Index172 of ρσ_Iter172) {
-                mod = ρσ_Index172;
+            var ρσ_Iter156 = [ "altKey", "ctrlKey", "metaKey", "shiftKey" ];
+            ρσ_Iter156 = ((typeof ρσ_Iter156[Symbol.iterator] === "function") ? (ρσ_Iter156 instanceof Map ? ρσ_Iter156.keys() : ρσ_Iter156) : Object.keys(ρσ_Iter156));
+            for (var ρσ_Index156 of ρσ_Iter156) {
+                mod = ρσ_Index156;
                 parts.push((evt[(typeof mod === "number" && mod < 0) ? evt.length + mod : mod]) ? "y" : "n");
             }
             return parts.join("") + get_key_text(evt);
@@ -27132,10 +26503,10 @@ return this.__repr__();
         function key_as_text(evt) {
             var mods, x, key;
             mods = [];
-            var ρσ_Iter173 = [ "alt", "ctrl", "meta", "shift" ];
-            ρσ_Iter173 = ((typeof ρσ_Iter173[Symbol.iterator] === "function") ? (ρσ_Iter173 instanceof Map ? ρσ_Iter173.keys() : ρσ_Iter173) : Object.keys(ρσ_Iter173));
-            for (var ρσ_Index173 of ρσ_Iter173) {
-                x = ρσ_Index173;
+            var ρσ_Iter157 = [ "alt", "ctrl", "meta", "shift" ];
+            ρσ_Iter157 = ((typeof ρσ_Iter157[Symbol.iterator] === "function") ? (ρσ_Iter157 instanceof Map ? ρσ_Iter157.keys() : ρσ_Iter157) : Object.keys(ρσ_Iter157));
+            for (var ρσ_Index157 of ρσ_Iter157) {
+                x = ρσ_Index157;
                 if (evt[ρσ_bound_index(x + "Key", evt)]) {
                     if (ρσ_in("macos", window.navigator.userAgent)) {
                         if (x === "alt") {
@@ -27282,19 +26653,19 @@ return this.__repr__();
             var ans, scd, entry, shortcuts, sc, sc_name;
             ans = Object.create(null);
             scd = shortcuts_definition();
-            var ρσ_Iter174 = Object.keys(scd);
-            ρσ_Iter174 = ((typeof ρσ_Iter174[Symbol.iterator] === "function") ? (ρσ_Iter174 instanceof Map ? ρσ_Iter174.keys() : ρσ_Iter174) : Object.keys(ρσ_Iter174));
-            for (var ρσ_Index174 of ρσ_Iter174) {
-                sc_name = ρσ_Index174;
+            var ρσ_Iter158 = Object.keys(scd);
+            ρσ_Iter158 = ((typeof ρσ_Iter158[Symbol.iterator] === "function") ? (ρσ_Iter158 instanceof Map ? ρσ_Iter158.keys() : ρσ_Iter158) : Object.keys(ρσ_Iter158));
+            for (var ρσ_Index158 of ρσ_Iter158) {
+                sc_name = ρσ_Index158;
                 entry = scd[(typeof sc_name === "number" && sc_name < 0) ? scd.length + sc_name : sc_name];
                 shortcuts = entry.shortcuts;
                 if (custom_shortcuts && custom_shortcuts[(typeof sc_name === "number" && sc_name < 0) ? custom_shortcuts.length + sc_name : sc_name]) {
                     shortcuts = custom_shortcuts[(typeof sc_name === "number" && sc_name < 0) ? custom_shortcuts.length + sc_name : sc_name];
                 }
-                var ρσ_Iter175 = shortcuts;
-                ρσ_Iter175 = ((typeof ρσ_Iter175[Symbol.iterator] === "function") ? (ρσ_Iter175 instanceof Map ? ρσ_Iter175.keys() : ρσ_Iter175) : Object.keys(ρσ_Iter175));
-                for (var ρσ_Index175 of ρσ_Iter175) {
-                    sc = ρσ_Index175;
+                var ρσ_Iter159 = shortcuts;
+                ρσ_Iter159 = ((typeof ρσ_Iter159[Symbol.iterator] === "function") ? (ρσ_Iter159 instanceof Map ? ρσ_Iter159.keys() : ρσ_Iter159) : Object.keys(ρσ_Iter159));
+                for (var ρσ_Index159 of ρσ_Iter159) {
+                    sc = ρσ_Index159;
                     ans[ρσ_bound_index(keyevent_to_index(sc), ans)] = sc_name;
                 }
             }
@@ -27330,6 +26701,1388 @@ return this.__repr__();
         ρσ_modules["read_book.shortcuts"].add_standalone_viewer_shortcuts = add_standalone_viewer_shortcuts;
         ρσ_modules["read_book.shortcuts"].create_shortcut_map = create_shortcut_map;
         ρσ_modules["read_book.shortcuts"].shortcut_for_key_event = shortcut_for_key_event;
+    })();
+
+    (function(){
+        var __name__ = "read_book.smil";
+        var is_anchor_on_screen = ρσ_modules["read_book.anchor_visibility"].is_anchor_on_screen;
+
+        var get_boss = ρσ_modules["read_book.globals"].get_boss;
+
+        function flatten_seq(seq, par_list) {
+            var par, child;
+            if (seq.par) {
+                var ρσ_Iter160 = seq.par;
+                ρσ_Iter160 = ((typeof ρσ_Iter160[Symbol.iterator] === "function") ? (ρσ_Iter160 instanceof Map ? ρσ_Iter160.keys() : ρσ_Iter160) : Object.keys(ρσ_Iter160));
+                for (var ρσ_Index160 of ρσ_Iter160) {
+                    par = ρσ_Index160;
+                    if (par.anchor) {
+                        par_list.push(par);
+                    }
+                }
+            }
+            if (seq.seq) {
+                var ρσ_Iter161 = seq.seq;
+                ρσ_Iter161 = ((typeof ρσ_Iter161[Symbol.iterator] === "function") ? (ρσ_Iter161 instanceof Map ? ρσ_Iter161.keys() : ρσ_Iter161) : Object.keys(ρσ_Iter161));
+                for (var ρσ_Index161 of ρσ_Iter161) {
+                    child = ρσ_Index161;
+                    flatten_seq(child, par_list);
+                }
+            }
+        };
+        if (!flatten_seq.__argnames__) Object.defineProperties(flatten_seq, {
+            __argnames__ : {value: ["seq", "par_list"]},
+            __module__ : {value: "read_book.smil"}
+        });
+
+        function flatten_smil_map(smil_map) {
+            var anchor_map, par_list, i;
+            anchor_map = Object.create(null);
+            par_list = [];
+            if (smil_map) {
+                flatten_seq(smil_map, par_list);
+            }
+            par_list.sort((function() {
+                var ρσ_anonfunc = function (a, b) {
+                    return a.num - b.num;
+                };
+                if (!ρσ_anonfunc.__argnames__) Object.defineProperties(ρσ_anonfunc, {
+                    __argnames__ : {value: ["a", "b"]},
+                    __module__ : {value: "read_book.smil"}
+                });
+                return ρσ_anonfunc;
+            })());
+            for (var ρσ_Index162 = 0; ρσ_Index162 < par_list.length; ρσ_Index162++) {
+                i = ρσ_Index162;
+                anchor_map[ρσ_bound_index(par_list[(typeof i === "number" && i < 0) ? par_list.length + i : i].anchor, anchor_map)] = i;
+            }
+            return [anchor_map, par_list];
+        };
+        if (!flatten_smil_map.__argnames__) Object.defineProperties(flatten_smil_map, {
+            __argnames__ : {value: ["smil_map"]},
+            __module__ : {value: "read_book.smil"}
+        });
+
+        function get_smil_audio_map(smil_map) {
+            var audio_map, v;
+            audio_map = Object.create(null);
+            function flatten(seq) {
+                var a, par, child;
+                if (seq.par) {
+                    var ρσ_Iter163 = seq.par;
+                    ρσ_Iter163 = ((typeof ρσ_Iter163[Symbol.iterator] === "function") ? (ρσ_Iter163 instanceof Map ? ρσ_Iter163.keys() : ρσ_Iter163) : Object.keys(ρσ_Iter163));
+                    for (var ρσ_Index163 of ρσ_Iter163) {
+                        par = ρσ_Index163;
+                        if (par.audio) {
+                            a = audio_map[ρσ_bound_index(par.audio, audio_map)];
+                            if (!a) {
+                                a = audio_map[ρσ_bound_index(par.audio, audio_map)] = [];
+                            }
+                            a.push(par);
+                        }
+                    }
+                }
+                if (seq.seq) {
+                    var ρσ_Iter164 = seq.seq;
+                    ρσ_Iter164 = ((typeof ρσ_Iter164[Symbol.iterator] === "function") ? (ρσ_Iter164 instanceof Map ? ρσ_Iter164.keys() : ρσ_Iter164) : Object.keys(ρσ_Iter164));
+                    for (var ρσ_Index164 of ρσ_Iter164) {
+                        child = ρσ_Index164;
+                        flatten(child);
+                    }
+                }
+            };
+            if (!flatten.__argnames__) Object.defineProperties(flatten, {
+                __argnames__ : {value: ["seq"]},
+                __module__ : {value: "read_book.smil"}
+            });
+
+            if (smil_map) {
+                flatten(smil_map);
+                var ρσ_Iter165 = Object.values(audio_map);
+                ρσ_Iter165 = ((typeof ρσ_Iter165[Symbol.iterator] === "function") ? (ρσ_Iter165 instanceof Map ? ρσ_Iter165.keys() : ρσ_Iter165) : Object.keys(ρσ_Iter165));
+                for (var ρσ_Index165 of ρσ_Iter165) {
+                    v = ρσ_Index165;
+                    v.sort((function() {
+                        var ρσ_anonfunc = function (a, b) {
+                            return a.start - b.start;
+                        };
+                        if (!ρσ_anonfunc.__argnames__) Object.defineProperties(ρσ_anonfunc, {
+                            __argnames__ : {value: ["a", "b"]},
+                            __module__ : {value: "read_book.smil"}
+                        });
+                        return ρσ_anonfunc;
+                    })());
+                }
+            }
+            return (function(){
+                var ρσ_d = Object.create(null);
+                ρσ_d["audio_files"] = audio_map;
+                return ρσ_d;
+            }).call(this);
+        };
+        if (!get_smil_audio_map.__argnames__) Object.defineProperties(get_smil_audio_map, {
+            __argnames__ : {value: ["smil_map"]},
+            __module__ : {value: "read_book.smil"}
+        });
+
+        function get_smil_id_for_timestamp(audio_file_name, timestamp, smil_audio_map, prev_idx) {
+            var pars, i;
+            pars = (ρσ_expr_temp = smil_audio_map.audio_files)[(typeof audio_file_name === "number" && audio_file_name < 0) ? ρσ_expr_temp.length + audio_file_name : audio_file_name];
+            if (!pars) {
+                return [null, null];
+            }
+            prev_idx = prev_idx || 0;
+            if (prev_idx >= pars.length || prev_idx < 0) {
+                prev_idx = 0;
+            }
+            for (var ρσ_Index166 = prev_idx; ρσ_Index166 < pars.length; ρσ_Index166++) {
+                i = ρσ_Index166;
+                if (pars[(typeof i === "number" && i < 0) ? pars.length + i : i].start <= timestamp && timestamp <= pars[(typeof i === "number" && i < 0) ? pars.length + i : i].end) {
+                    return [pars[(typeof i === "number" && i < 0) ? pars.length + i : i].anchor, i];
+                }
+            }
+            for (var ρσ_Index167 = 0; ρσ_Index167 < prev_idx; ρσ_Index167++) {
+                i = ρσ_Index167;
+                if (pars[(typeof i === "number" && i < 0) ? pars.length + i : i].start <= timestamp && timestamp <= pars[(typeof i === "number" && i < 0) ? pars.length + i : i].end) {
+                    return [pars[(typeof i === "number" && i < 0) ? pars.length + i : i].anchor, i];
+                }
+            }
+            return [null, null];
+        };
+        if (!get_smil_id_for_timestamp.__argnames__) Object.defineProperties(get_smil_id_for_timestamp, {
+            __argnames__ : {value: ["audio_file_name", "timestamp", "smil_audio_map", "prev_idx"]},
+            __module__ : {value: "read_book.smil"}
+        });
+
+        function next_audio_file_for_spine_item(audio_file_name, smil_audio_map) {
+            var keys, idx;
+            if (audio_file_name) {
+                keys = Object.keys(smil_audio_map);
+                idx = keys.indexOf(audio_file_name);
+                if (0 <= idx && idx < keys.length - 1) {
+                    return [keys[ρσ_bound_index(idx + 1, keys)], smil_audio_map[ρσ_bound_index(keys[ρσ_bound_index(idx + 1, keys)], smil_audio_map)]];
+                }
+            }
+            return [null, null];
+        };
+        if (!next_audio_file_for_spine_item.__argnames__) Object.defineProperties(next_audio_file_for_spine_item, {
+            __argnames__ : {value: ["audio_file_name", "smil_audio_map"]},
+            __module__ : {value: "read_book.smil"}
+        });
+
+        function first_par(smil_map) {
+            var par_list, par;
+            par_list = flatten_smil_map(smil_map)[1];
+            var ρσ_Iter168 = par_list;
+            ρσ_Iter168 = ((typeof ρσ_Iter168[Symbol.iterator] === "function") ? (ρσ_Iter168 instanceof Map ? ρσ_Iter168.keys() : ρσ_Iter168) : Object.keys(ρσ_Iter168));
+            for (var ρσ_Index168 of ρσ_Iter168) {
+                par = ρσ_Index168;
+                if (par.anchor) {
+                    return par;
+                }
+            }
+            return null;
+        };
+        if (!first_par.__argnames__) Object.defineProperties(first_par, {
+            __argnames__ : {value: ["smil_map"]},
+            __module__ : {value: "read_book.smil"}
+        });
+
+        function find_next_audio_in_spine(spine_idx, book_manifest) {
+            var spine, file_map, q, f, par, i;
+            spine = book_manifest.spine;
+            file_map = book_manifest.files;
+            for (var ρσ_Index169 = spine_idx + 1; ρσ_Index169 < spine.length; ρσ_Index169++) {
+                i = ρσ_Index169;
+                q = spine[(typeof i === "number" && i < 0) ? spine.length + i : i];
+                f = file_map[(typeof q === "number" && q < 0) ? file_map.length + q : q];
+                if (f && f.smil_map) {
+                    par = first_par(f.smil_map);
+                    if (par) {
+                        return [q, par];
+                    }
+                }
+            }
+            return [null, null];
+        };
+        if (!find_next_audio_in_spine.__argnames__) Object.defineProperties(find_next_audio_in_spine, {
+            __argnames__ : {value: ["spine_idx", "book_manifest"]},
+            __module__ : {value: "read_book.smil"}
+        });
+
+        function smil_element_at(pos, anchor_map, par_list) {
+            var elem, af, br, par;
+            if (pos) {
+                elem = document.elementFromPoint(pos.x, pos.y);
+                if (elem && elem.id && ρσ_exists.n(anchor_map[ρσ_bound_index(elem.id, anchor_map)])) {
+                    return par_list[ρσ_bound_index(anchor_map[ρσ_bound_index(elem.id, anchor_map)], par_list)];
+                }
+                af = get_boss().anchor_funcs;
+                var ρσ_Iter170 = par_list;
+                ρσ_Iter170 = ((typeof ρσ_Iter170[Symbol.iterator] === "function") ? (ρσ_Iter170 instanceof Map ? ρσ_Iter170.keys() : ρσ_Iter170) : Object.keys(ρσ_Iter170));
+                for (var ρσ_Index170 of ρσ_Iter170) {
+                    par = ρσ_Index170;
+                    if (par.anchor && par.audio) {
+                        elem = document.getElementById(par.anchor);
+                        if (elem) {
+                            br = af.get_bounding_client_rect(elem);
+                            if (br.x <= (ρσ_cond_temp = pos.x) && ρσ_cond_temp <= br.x + br.width && br.y <= (ρσ_cond_temp = pos.y) && ρσ_cond_temp <= br.y + br.height) {
+                                return par;
+                            }
+                        }
+                    }
+                }
+                return null;
+            } else {
+                var ρσ_Iter171 = par_list;
+                ρσ_Iter171 = ((typeof ρσ_Iter171[Symbol.iterator] === "function") ? (ρσ_Iter171 instanceof Map ? ρσ_Iter171.keys() : ρσ_Iter171) : Object.keys(ρσ_Iter171));
+                for (var ρσ_Index171 of ρσ_Iter171) {
+                    par = ρσ_Index171;
+                    if (par.anchor && par.audio && is_anchor_on_screen(par.anchor)) {
+                        return par;
+                    }
+                }
+                var ρσ_Iter172 = par_list;
+                ρσ_Iter172 = ((typeof ρσ_Iter172[Symbol.iterator] === "function") ? (ρσ_Iter172 instanceof Map ? ρσ_Iter172.keys() : ρσ_Iter172) : Object.keys(ρσ_Iter172));
+                for (var ρσ_Index172 of ρσ_Iter172) {
+                    par = ρσ_Index172;
+                    if (par.audio) {
+                        return par;
+                    }
+                }
+                return null;
+            }
+        };
+        if (!smil_element_at.__argnames__) Object.defineProperties(smil_element_at, {
+            __argnames__ : {value: ["pos", "anchor_map", "par_list"]},
+            __module__ : {value: "read_book.smil"}
+        });
+
+        function mark_smil_element(anchor) {
+            var elem, sel;
+            elem = document.getElementById(anchor);
+            if (elem) {
+                sel = window.getSelection();
+                sel.selectAllChildren(elem);
+                return bool(sel.rangeCount && sel.toString());
+            }
+            return false;
+        };
+        if (!mark_smil_element.__argnames__) Object.defineProperties(mark_smil_element, {
+            __argnames__ : {value: ["anchor"]},
+            __module__ : {value: "read_book.smil"}
+        });
+
+        ρσ_modules["read_book.smil"].flatten_seq = flatten_seq;
+        ρσ_modules["read_book.smil"].flatten_smil_map = flatten_smil_map;
+        ρσ_modules["read_book.smil"].get_smil_audio_map = get_smil_audio_map;
+        ρσ_modules["read_book.smil"].get_smil_id_for_timestamp = get_smil_id_for_timestamp;
+        ρσ_modules["read_book.smil"].next_audio_file_for_spine_item = next_audio_file_for_spine_item;
+        ρσ_modules["read_book.smil"].first_par = first_par;
+        ρσ_modules["read_book.smil"].find_next_audio_in_spine = find_next_audio_in_spine;
+        ρσ_modules["read_book.smil"].smil_element_at = smil_element_at;
+        ρσ_modules["read_book.smil"].mark_smil_element = mark_smil_element;
+    })();
+
+    (function(){
+        var __name__ = "read_book.hints";
+        var E = ρσ_modules.elementmaker.E;
+
+        var _ = ρσ_modules.gettext.gettext;
+
+        var get_color = ρσ_modules["book_list.theme"].get_color;
+
+        var clear = ρσ_modules.dom.clear;
+
+        var shortcut_for_key_event = ρσ_modules["read_book.shortcuts"].shortcut_for_key_event;
+
+        function Hints() {
+            if (this.ρσ_object_id === undefined) Object.defineProperty(this, "ρσ_object_id", {"value":++ρσ_object_counter});
+            Hints.prototype.__bind_methods__.call(this);
+            Hints.prototype.__init__.apply(this, arguments);
+        }
+        Object.defineProperty(Hints.prototype, "__bind_methods__", {value: function () {
+            this.reset = Hints.prototype.reset.bind(this);
+            this.focus = Hints.prototype.focus.bind(this);
+            this.hide = Hints.prototype.hide.bind(this);
+            this.show = Hints.prototype.show.bind(this);
+            this.on_keydown = Hints.prototype.on_keydown.bind(this);
+            this.container_clicked = Hints.prototype.container_clicked.bind(this);
+            this.apply_prefix = Hints.prototype.apply_prefix.bind(this);
+            this.send_message = Hints.prototype.send_message.bind(this);
+            this.handle_message = Hints.prototype.handle_message.bind(this);
+            this.no_hints_found = Hints.prototype.no_hints_found.bind(this);
+        }});
+        Object.defineProperties(Hints.prototype,  {
+            "container": {
+                "enumerable": true, 
+                "get": function container() {
+                    var self = this;
+                    return document.getElementById("book-hints-overlay");
+                }, 
+                "set": function () { throw new AttributeError("can't set attribute") }
+            }, 
+            "is_visible": {
+                "enumerable": true, 
+                "get": function is_visible() {
+                    var self = this;
+                    return self.container.style.display !== "none";
+                }, 
+                "set": function () { throw new AttributeError("can't set attribute") }
+            }, 
+        });
+        Hints.prototype.__init__ = function __init__(view) {
+            var self = this;
+            var container;
+            self.view = view;
+            container = self.container;
+            container.setAttribute("tabindex", "0");
+            container.style.overflow = "hidden";
+            container.addEventListener("keydown", self.on_keydown, (function(){
+                var ρσ_d = Object.create(null);
+                ρσ_d["passive"] = false;
+                return ρσ_d;
+            }).call(this));
+            container.addEventListener("click", self.container_clicked, (function(){
+                var ρσ_d = Object.create(null);
+                ρσ_d["passive"] = false;
+                return ρσ_d;
+            }).call(this));
+            self.reset();
+        };
+        if (!Hints.prototype.__init__.__argnames__) Object.defineProperties(Hints.prototype.__init__, {
+            __argnames__ : {value: ["view"]},
+            __module__ : {value: "read_book.hints"}
+        });
+        Hints.__argnames__ = Hints.prototype.__init__.__argnames__;
+        Hints.__handles_kwarg_interpolation__ = Hints.prototype.__init__.__handles_kwarg_interpolation__;
+        Hints.prototype.reset = function reset() {
+            var self = this;
+            self.hints_map = Object.create(null);
+            self.current_prefix = "";
+        };
+        if (!Hints.prototype.reset.__module__) Object.defineProperties(Hints.prototype.reset, {
+            __module__ : {value: "read_book.hints"}
+        });
+        Hints.prototype.focus = function focus() {
+            var self = this;
+            self.container.focus();
+        };
+        if (!Hints.prototype.focus.__module__) Object.defineProperties(Hints.prototype.focus, {
+            __module__ : {value: "read_book.hints"}
+        });
+        Hints.prototype.hide = function hide() {
+            var self = this;
+            if (self.is_visible) {
+                self.container.style.display = "none";
+                self.send_message("hide");
+                self.reset();
+                self.view.focus_iframe();
+            }
+        };
+        if (!Hints.prototype.hide.__module__) Object.defineProperties(Hints.prototype.hide, {
+            __module__ : {value: "read_book.hints"}
+        });
+        Hints.prototype.show = function show() {
+            var self = this;
+            var c;
+            if (!self.is_visible) {
+                self.reset();
+                c = self.container;
+                c.style.display = "block";
+                clear(c);
+                self.focus();
+                self.send_message("show");
+            }
+        };
+        if (!Hints.prototype.show.__module__) Object.defineProperties(Hints.prototype.show, {
+            __module__ : {value: "read_book.hints"}
+        });
+        Hints.prototype.on_keydown = function on_keydown(ev) {
+            var self = this;
+            var hint_keys, q, sc_name;
+            [ev.preventDefault(), ev.stopPropagation()];
+            if (ev.key === "Escape") {
+                self.hide();
+                return;
+            }
+            if (ev.key === "Enter") {
+                if (self.current_prefix) {
+                    self.apply_prefix(true);
+                }
+                return;
+            }
+            if (ev.key === "Backspace") {
+                if (self.current_prefix) {
+                    self.current_prefix = self.current_prefix.slice(0, -1);
+                    self.apply_prefix();
+                }
+                return;
+            }
+            hint_keys = list("1234567890abcdefghijklmnopqrstuvwxyz");
+            q = ev.key.toLowerCase();
+            if (hint_keys.indexOf(q) > -1) {
+                self.current_prefix += q;
+                self.apply_prefix();
+            }
+            sc_name = shortcut_for_key_event(ev, self.view.keyboard_shortcut_map);
+            if (!sc_name) {
+                return;
+            }
+        };
+        if (!Hints.prototype.on_keydown.__argnames__) Object.defineProperties(Hints.prototype.on_keydown, {
+            __argnames__ : {value: ["ev"]},
+            __module__ : {value: "read_book.hints"}
+        });
+        Hints.prototype.container_clicked = function container_clicked(ev) {
+            var self = this;
+            [ev.stopPropagation(), ev.preventDefault()];
+            self.hide();
+        };
+        if (!Hints.prototype.container_clicked.__argnames__) Object.defineProperties(Hints.prototype.container_clicked, {
+            __argnames__ : {value: ["ev"]},
+            __module__ : {value: "read_book.hints"}
+        });
+        Hints.prototype.apply_prefix = function apply_prefix(accept_full_match) {
+            var self = this;
+            var matches, q, k;
+            matches = [];
+            if (self.current_prefix) {
+                var ρσ_Iter173 = Object.keys(self.hints_map);
+                ρσ_Iter173 = ((typeof ρσ_Iter173[Symbol.iterator] === "function") ? (ρσ_Iter173 instanceof Map ? ρσ_Iter173.keys() : ρσ_Iter173) : Object.keys(ρσ_Iter173));
+                for (var ρσ_Index173 of ρσ_Iter173) {
+                    k = ρσ_Index173;
+                    if (k === "_length") {
+                        continue;
+                    }
+                    q = encode(int(k));
+                    if (accept_full_match) {
+                        if (q === self.current_prefix) {
+                            matches.push(k);
+                            break;
+                        }
+                    } else if (q.startswith(self.current_prefix)) {
+                        matches.push(k);
+                    }
+                }
+            }
+            if (matches.length === 1) {
+                ρσ_interpolate_kwargs.call(self, self.send_message, ["activate"].concat([ρσ_desugar_kwargs({hint: (ρσ_expr_temp = self.hints_map)[ρσ_bound_index(matches[0], ρσ_expr_temp)]})]));
+                self.hide();
+            } else {
+                ρσ_interpolate_kwargs.call(self, self.send_message, ["apply_prefix"].concat([ρσ_desugar_kwargs({prefix: self.current_prefix})]));
+            }
+        };
+        if (!Hints.prototype.apply_prefix.__argnames__) Object.defineProperties(Hints.prototype.apply_prefix, {
+            __argnames__ : {value: ["accept_full_match"]},
+            __module__ : {value: "read_book.hints"}
+        });
+        Hints.prototype.send_message = function send_message() {
+            var self = this;
+            var type = ( 0 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true) ? undefined : arguments[0];
+            var kw = arguments[arguments.length-1];
+            if (kw === null || typeof kw !== "object" || kw [ρσ_kwargs_symbol] !== true) kw = {};
+            ρσ_interpolate_kwargs.call(self.view.iframe_wrapper, self.view.iframe_wrapper.send_message, ["hints"].concat([ρσ_desugar_kwargs(kw, {type: type})]));
+        };
+        if (!Hints.prototype.send_message.__handles_kwarg_interpolation__) Object.defineProperties(Hints.prototype.send_message, {
+            __handles_kwarg_interpolation__ : {value: true},
+            __argnames__ : {value: ["type"]},
+            __module__ : {value: "read_book.hints"}
+        });
+        Hints.prototype.handle_message = function handle_message(msg) {
+            var self = this;
+            if (msg.type === "shown") {
+                self.reset();
+                self.hints_map = msg.hints_map;
+                if (!self.hints_map._length) {
+                    self.no_hints_found();
+                }
+            }
+        };
+        if (!Hints.prototype.handle_message.__argnames__) Object.defineProperties(Hints.prototype.handle_message, {
+            __argnames__ : {value: ["msg"]},
+            __module__ : {value: "read_book.hints"}
+        });
+        Hints.prototype.no_hints_found = function no_hints_found() {
+            var self = this;
+            var c;
+            c = self.container;
+            c.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [_("No links found. Press Esc to close")].concat([ρσ_desugar_kwargs({style: "position: absolute; margin: auto; top: 50%; left: 50%; background: " + ρσ_str.format("{}", get_color("window-background")) + ";" + " padding: 1rem; border: var(--calibre-border-style-strong); border-radius: 4px; transform: translate(-50%, -50%);"})])));
+        };
+        if (!Hints.prototype.no_hints_found.__module__) Object.defineProperties(Hints.prototype.no_hints_found, {
+            __module__ : {value: "read_book.hints"}
+        });
+        Hints.prototype.__repr__ = function __repr__ () {
+                        return "<" + __name__ + "." + this.constructor.name + " #" + this.ρσ_object_id + ">";
+        };
+        Hints.prototype.__str__ = function __str__ () {
+            return this.__repr__();
+        };
+        Object.defineProperty(Hints.prototype, "__bases__", {value: []});
+        
+        
+
+        function is_visible(a) {
+            var rect;
+            if (!a.offsetParent) {
+                return false;
+            }
+            rect = a.getBoundingClientRect();
+            return rect.left >= 0 && rect.top >= 0 && rect.left < window.innerWidth && rect.top < window.innerHeight;
+        };
+        if (!is_visible.__argnames__) Object.defineProperties(is_visible, {
+            __argnames__ : {value: ["a"]},
+            __module__ : {value: "read_book.hints"}
+        });
+
+        function encode(i) {
+            return i.toString(36).toLowerCase();
+        };
+        if (!encode.__argnames__) Object.defineProperties(encode, {
+            __argnames__ : {value: ["i"]},
+            __module__ : {value: "read_book.hints"}
+        });
+
+        function hint_visible_links() {
+            var i, hint_map, h, a;
+            i = 0;
+            hint_map = Object.create(null);
+            var ρσ_Iter174 = document.body.querySelectorAll("a[href]");
+            ρσ_Iter174 = ((typeof ρσ_Iter174[Symbol.iterator] === "function") ? (ρσ_Iter174 instanceof Map ? ρσ_Iter174.keys() : ρσ_Iter174) : Object.keys(ρσ_Iter174));
+            for (var ρσ_Index174 of ρσ_Iter174) {
+                a = ρσ_Index174;
+                if (is_visible(a)) {
+                    i += 1;
+                    h = i + "";
+                    a.dataset.calibreHintRender = encode(i);
+                    a.dataset.calibreHintValue = h;
+                    a.classList.add("calibre-hint-visible");
+                    hint_map[(typeof h === "number" && h < 0) ? hint_map.length + h : h] = (function(){
+                        var ρσ_d = Object.create(null);
+                        ρσ_d["type"] = "link";
+                        ρσ_d["value"] = i;
+                        return ρσ_d;
+                    }).call(this);
+                }
+            }
+            hint_map._length = i;
+            return hint_map;
+        };
+        if (!hint_visible_links.__module__) Object.defineProperties(hint_visible_links, {
+            __module__ : {value: "read_book.hints"}
+        });
+
+        function unhint_links() {
+            var a;
+            var ρσ_Iter175 = document.body.querySelectorAll("a[href]");
+            ρσ_Iter175 = ((typeof ρσ_Iter175[Symbol.iterator] === "function") ? (ρσ_Iter175 instanceof Map ? ρσ_Iter175.keys() : ρσ_Iter175) : Object.keys(ρσ_Iter175));
+            for (var ρσ_Index175 of ρσ_Iter175) {
+                a = ρσ_Index175;
+                a.classList.remove("calibre-hint-visible", "calibre-hint-enter");
+                delete a.dataset.calibreHintRender;
+                delete a.dataset.calibreHintValue;
+            }
+        };
+        if (!unhint_links.__module__) Object.defineProperties(unhint_links, {
+            __module__ : {value: "read_book.hints"}
+        });
+
+        function apply_prefix_to_hints(prefix) {
+            var val, r, leftover, a;
+            var ρσ_Iter176 = document.body.querySelectorAll("[data-calibre-hint-value]");
+            ρσ_Iter176 = ((typeof ρσ_Iter176[Symbol.iterator] === "function") ? (ρσ_Iter176 instanceof Map ? ρσ_Iter176.keys() : ρσ_Iter176) : Object.keys(ρσ_Iter176));
+            for (var ρσ_Index176 of ρσ_Iter176) {
+                a = ρσ_Index176;
+                val = int(a.dataset.calibreHintValue);
+                r = encode(val);
+                a.classList.remove("calibre-hint-enter");
+                if (!prefix || r.startsWith(prefix)) {
+                    a.classList.add("calibre-hint-visible");
+                    a.dataset.calibreHintRender = leftover = r.slice(prefix.length) || " ";
+                    if (leftover === " ") {
+                        a.classList.add("calibre-hint-enter");
+                    }
+                } else {
+                    a.classList.remove("calibre-hint-visible");
+                }
+            }
+        };
+        if (!apply_prefix_to_hints.__argnames__) Object.defineProperties(apply_prefix_to_hints, {
+            __argnames__ : {value: ["prefix"]},
+            __module__ : {value: "read_book.hints"}
+        });
+
+        ρσ_modules["read_book.hints"].Hints = Hints;
+        ρσ_modules["read_book.hints"].is_visible = is_visible;
+        ρσ_modules["read_book.hints"].encode = encode;
+        ρσ_modules["read_book.hints"].hint_visible_links = hint_visible_links;
+        ρσ_modules["read_book.hints"].unhint_links = unhint_links;
+        ρσ_modules["read_book.hints"].apply_prefix_to_hints = apply_prefix_to_hints;
+    })();
+
+    (function(){
+        var __name__ = "read_book.touch";
+        var HOLD_THRESHOLD, TAP_THRESHOLD, SWIPE_THRESHOLD, TAP_LINK_THRESHOLD, PINCH_THRESHOLD, GESTURE, k, gesture_id, main_touch_handler, left_margin_handler, right_margin_handler;
+        var _ = ρσ_modules.gettext.gettext;
+
+        var get_boss = ρσ_modules["read_book.globals"].get_boss;
+        var ltr_page_progression = ρσ_modules["read_book.globals"].ltr_page_progression;
+        var ui_operations = ρσ_modules["read_book.globals"].ui_operations;
+
+        var opts = ρσ_modules["read_book.settings"].opts;
+
+        var get_unit_size_in_pixels = ρσ_modules["read_book.viewport"].get_unit_size_in_pixels;
+        var scroll_viewport = ρσ_modules["read_book.viewport"].scroll_viewport;
+
+        HOLD_THRESHOLD = 750;
+        TAP_THRESHOLD = 8;
+        SWIPE_THRESHOLD = 64;
+        TAP_LINK_THRESHOLD = 5;
+        PINCH_THRESHOLD = 20;
+        GESTURE = (function() {
+            var ρσ_Iter = [
+    'back_zone_tap',
+    'forward_zone_tap',
+    'control_zone_tap',
+    'long_tap',
+    'two_finger_tap',
+    'pinch_in',
+    'pinch_out',
+
+    'flick_inline_backward',
+    'flick_inline_forward',
+    'flick_block_backward',
+    'flick_block_forward',
+
+    'swipe_inline_backward_in_progress',
+    'swipe_inline_forward_in_progress',
+    'swipe_block_backward_in_progress',
+    'swipe_block_forward_in_progress',
+
+    'swipe_inline_backward_hold',
+    'swipe_inline_forward_hold',
+    'swipe_block_backward_hold',
+    'swipe_block_forward_hold',
+
+    'tap',
+    'swipe',
+    'pinch',
+], ρσ_Result = Object.create(null), k;
+            ρσ_Iter = ((typeof ρσ_Iter[Symbol.iterator] === "function") ? (ρσ_Iter instanceof Map ? ρσ_Iter.keys() : ρσ_Iter) : Object.keys(ρσ_Iter));
+            for (var ρσ_Index of ρσ_Iter) {
+                k = ρσ_Index;
+                ρσ_Result[k] = (k);
+            }
+            return ρσ_Result;
+        })();
+        function GESTURE_NAMES() {
+            var ans;
+            ans = GESTURE_NAMES.ans;
+            if (!ans) {
+                GESTURE_NAMES.ans = ans = (function(){
+                    var ρσ_d = Object.create(null);
+                    ρσ_d["back_zone_tap"] = _("Tap on back zone");
+                    ρσ_d["forward_zone_tap"] = _("Tap on forward zone");
+                    ρσ_d["control_zone_tap"] = _("Tap in the controls zone");
+                    ρσ_d["long_tap"] = _("Long tap");
+                    ρσ_d["two_finger_tap"] = _("Two finger tap");
+                    ρσ_d["pinch_in"] = _("Pinch in");
+                    ρσ_d["pinch_out"] = _("Pinch out");
+                    ρσ_d["flick_inline_backward"] = _("Flick in writing direction, to go back");
+                    ρσ_d["flick_inline_forward"] = _("Flick in writing direction, to go forward");
+                    ρσ_d["flick_block_backward"] = _("Flick perpendicular to writing direction, to go forward");
+                    ρσ_d["flick_block_forward"] = _("Flick perpendicular to writing direction, to go back");
+                    ρσ_d["swipe_inline_backward_in_progress"] = _("Drag finger in writing direction, to go back");
+                    ρσ_d["swipe_inline_forward_in_progress"] = _("Drag finger in writing direction, to go forward");
+                    ρσ_d["swipe_block_backward_in_progress"] = _("Drag finger perpendicular to writing direction, to go back");
+                    ρσ_d["swipe_block_forward_in_progress"] = _("Drag finger perpendicular to writing direction, to go forward");
+                    ρσ_d["swipe_inline_backward_hold"] = _("Drag and hold finger in writing direction, to go back");
+                    ρσ_d["swipe_inline_forward_hold"] = _("Drag and hold finger in writing direction, to go forward");
+                    ρσ_d["swipe_block_backward_hold"] = _("Drag and hold finger perpendicular to writing direction, to go back");
+                    ρσ_d["swipe_block_forward_hold"] = _("Drag and hold finger perpendicular to writing direction, to go forward");
+                    return ρσ_d;
+                }).call(this);
+            }
+            return ans;
+        };
+        if (!GESTURE_NAMES.__module__) Object.defineProperties(GESTURE_NAMES, {
+            __module__ : {value: "read_book.touch"}
+        });
+
+        gesture_id = 0;
+        function touch_id(touch) {
+            return touch.identifier + "";
+        };
+        if (!touch_id.__argnames__) Object.defineProperties(touch_id, {
+            __argnames__ : {value: ["touch"]},
+            __module__ : {value: "read_book.touch"}
+        });
+
+        function copy_touch(t) {
+            var now;
+            now = window.performance.now();
+            return (function(){
+                var ρσ_d = Object.create(null);
+                ρσ_d["identifier"] = touch_id(t);
+                ρσ_d["page_x"] = [ t.pageX ];
+                ρσ_d["page_y"] = [ t.pageY ];
+                ρσ_d["viewport_x"] = [ t.clientX ];
+                ρσ_d["viewport_y"] = [ t.clientY ];
+                ρσ_d["active"] = true;
+                ρσ_d["mtimes"] = [ now ];
+                ρσ_d["ctime"] = now;
+                ρσ_d["is_held"] = false;
+                ρσ_d["x_velocity"] = 0;
+                ρσ_d["y_velocity"] = 0;
+                return ρσ_d;
+            }).call(this);
+        };
+        if (!copy_touch.__argnames__) Object.defineProperties(copy_touch, {
+            __argnames__ : {value: ["t"]},
+            __module__ : {value: "read_book.touch"}
+        });
+
+        function update_touch(t, touch) {
+            var now;
+            now = window.performance.now();
+            t.mtimes.push(now);
+            [t.page_x.push(touch.pageX), t.page_y.push(touch.pageY)];
+            [t.viewport_x.push(touch.clientX), t.viewport_y.push(touch.clientY)];
+        };
+        if (!update_touch.__argnames__) Object.defineProperties(update_touch, {
+            __argnames__ : {value: ["t", "touch"]},
+            __module__ : {value: "read_book.touch"}
+        });
+
+        function max_displacement(points) {
+            var ans, first, delta, p;
+            ans = 0;
+            first = points[0];
+            if (!(typeof first !== "undefined" && first !== null)) {
+                return ans;
+            }
+            var ρσ_Iter177 = points;
+            ρσ_Iter177 = ((typeof ρσ_Iter177[Symbol.iterator] === "function") ? (ρσ_Iter177 instanceof Map ? ρσ_Iter177.keys() : ρσ_Iter177) : Object.keys(ρσ_Iter177));
+            for (var ρσ_Index177 of ρσ_Iter177) {
+                p = ρσ_Index177;
+                delta = abs(p - first);
+                if (delta > ans) {
+                    ans = delta;
+                }
+            }
+            return ans;
+        };
+        if (!max_displacement.__argnames__) Object.defineProperties(max_displacement, {
+            __argnames__ : {value: ["points"]},
+            __module__ : {value: "read_book.touch"}
+        });
+
+        function is_tap(touch) {
+            return max(max_displacement(touch.viewport_x), max_displacement(touch.viewport_y)) < TAP_THRESHOLD;
+        };
+        if (!is_tap.__argnames__) Object.defineProperties(is_tap, {
+            __argnames__ : {value: ["touch"]},
+            __module__ : {value: "read_book.touch"}
+        });
+
+        function is_held(touch, now) {
+            if (is_tap(touch)) {
+                return now - touch.ctime >= opts.long_tap_duration;
+            }
+            return now - (ρσ_expr_temp = touch.mtimes)[ρσ_expr_temp.length-1] > HOLD_THRESHOLD;
+        };
+        if (!is_held.__argnames__) Object.defineProperties(is_held, {
+            __argnames__ : {value: ["touch", "now"]},
+            __module__ : {value: "read_book.touch"}
+        });
+
+        function interpret_single_gesture(touch, gesture_id) {
+            var ans, delta_x, delta_y, max_disp, pts, positive;
+            ans = (function(){
+                var ρσ_d = Object.create(null);
+                ρσ_d["active"] = touch.active;
+                ρσ_d["is_held"] = touch.is_held;
+                ρσ_d["id"] = gesture_id;
+                ρσ_d["start_time"] = touch.ctime;
+                return ρσ_d;
+            }).call(this);
+            if (is_tap(touch)) {
+                ans.type = GESTURE.tap;
+                ans.viewport_x = touch.viewport_x[0];
+                ans.viewport_y = touch.viewport_y[0];
+                return ans;
+            }
+            if (touch.viewport_y.length < 2) {
+                return ans;
+            }
+            delta_x = abs((ρσ_expr_temp = touch.viewport_x)[ρσ_expr_temp.length-1] - touch.viewport_x[0]);
+            delta_y = abs((ρσ_expr_temp = touch.viewport_y)[ρσ_expr_temp.length-1] - touch.viewport_y[0]);
+            max_disp = max(delta_y, delta_x);
+            if (max_disp > SWIPE_THRESHOLD && min(delta_x, delta_y) / max_disp < .35) {
+                ans.type = GESTURE.swipe;
+                ans.axis = (delta_y > delta_x) ? "vertical" : "horizontal";
+                ans.points = pts = (ans.axis === "vertical") ? touch.viewport_y : touch.viewport_x;
+                ans.times = touch.mtimes;
+                positive = pts[pts.length-1] > pts[0];
+                if (ans.axis === "vertical") {
+                    ans.direction = (positive) ? "down" : "up";
+                    ans.velocity = touch.y_velocity;
+                } else {
+                    ans.direction = (positive) ? "right" : "left";
+                    ans.velocity = touch.x_velocity;
+                }
+                return ans;
+            }
+            return ans;
+        };
+        if (!interpret_single_gesture.__argnames__) Object.defineProperties(interpret_single_gesture, {
+            __argnames__ : {value: ["touch", "gesture_id"]},
+            __module__ : {value: "read_book.touch"}
+        });
+
+        function interpret_double_gesture(touch1, touch2, gesture_id) {
+            var ans, max_x_displacement1, max_x_displacement2, max_y_displacement1, max_y_displacement2, initial_distance, final_distance, distance;
+            ans = (function(){
+                var ρσ_d = Object.create(null);
+                ρσ_d["active"] = touch1.active || touch2.active;
+                ρσ_d["is_held"] = touch1.is_held || touch2.is_held;
+                ρσ_d["id"] = gesture_id;
+                return ρσ_d;
+            }).call(this);
+            max_x_displacement1 = max_displacement(touch1.viewport_x);
+            max_x_displacement2 = max_displacement(touch2.viewport_x);
+            max_y_displacement1 = max_displacement(touch1.viewport_y);
+            max_y_displacement2 = max_displacement(touch2.viewport_y);
+            if (max(max_x_displacement1, max_y_displacement1) < TAP_THRESHOLD && max(max_x_displacement2, max_y_displacement2) < TAP_THRESHOLD) {
+                ans.type = GESTURE.two_finger_tap;
+                ans.viewport_x1 = touch1.viewport_x[0];
+                ans.viewport_y1 = touch1.viewport_y[0];
+                ans.viewport_x2 = touch2.viewport_x[0];
+                ans.viewport_y2 = touch2.viewport_y[0];
+                return ans;
+            }
+            initial_distance = Math.sqrt(Math.pow((touch1.viewport_x[0] - touch2.viewport_x[0]), 2) + Math.pow((touch1.viewport_y[0] - touch2.viewport_y[0]), 2));
+            final_distance = Math.sqrt(Math.pow(((ρσ_expr_temp = touch1.viewport_x)[ρσ_expr_temp.length-1] - (ρσ_expr_temp = touch2.viewport_x)[ρσ_expr_temp.length-1]), 2) + Math.pow(((ρσ_expr_temp = touch1.viewport_y)[ρσ_expr_temp.length-1] - (ρσ_expr_temp = touch2.viewport_y)[ρσ_expr_temp.length-1]), 2));
+            distance = abs(final_distance - initial_distance);
+            if (distance > PINCH_THRESHOLD) {
+                ans.type = GESTURE.pinch;
+                ans.direction = (final_distance < initial_distance) ? "in" : "out";
+                ans.distance = distance;
+                return ans;
+            }
+            return ans;
+        };
+        if (!interpret_double_gesture.__argnames__) Object.defineProperties(interpret_double_gesture, {
+            __argnames__ : {value: ["touch1", "touch2", "gesture_id"]},
+            __module__ : {value: "read_book.touch"}
+        });
+
+        function element_from_point(x, y) {
+            return document.elementFromPoint(x, y);
+        };
+        if (!element_from_point.__argnames__) Object.defineProperties(element_from_point, {
+            __argnames__ : {value: ["x", "y"]},
+            __module__ : {value: "read_book.touch"}
+        });
+
+        function find_link(x, y) {
+            var p;
+            p = element_from_point(x, y);
+            while (p) {
+                if (p.tagName && p.tagName.toLowerCase() === "a" && p.hasAttribute("href")) {
+                    return p;
+                }
+                p = p.parentNode;
+            }
+        };
+        if (!find_link.__argnames__) Object.defineProperties(find_link, {
+            __argnames__ : {value: ["x", "y"]},
+            __module__ : {value: "read_book.touch"}
+        });
+
+        function tap_on_link(gesture) {
+            var x, y, link, delta_y, delta_x;
+            var ρσ_Iter178 = [ 0, TAP_LINK_THRESHOLD, -TAP_LINK_THRESHOLD ];
+            ρσ_Iter178 = ((typeof ρσ_Iter178[Symbol.iterator] === "function") ? (ρσ_Iter178 instanceof Map ? ρσ_Iter178.keys() : ρσ_Iter178) : Object.keys(ρσ_Iter178));
+            for (var ρσ_Index178 of ρσ_Iter178) {
+                delta_x = ρσ_Index178;
+                var ρσ_Iter179 = [ 0, TAP_LINK_THRESHOLD, -TAP_LINK_THRESHOLD ];
+                ρσ_Iter179 = ((typeof ρσ_Iter179[Symbol.iterator] === "function") ? (ρσ_Iter179 instanceof Map ? ρσ_Iter179.keys() : ρσ_Iter179) : Object.keys(ρσ_Iter179));
+                for (var ρσ_Index179 of ρσ_Iter179) {
+                    delta_y = ρσ_Index179;
+                    x = gesture.viewport_x + delta_x;
+                    y = gesture.viewport_y + delta_y;
+                    link = find_link(x, y);
+                    if (link) {
+                        link.click();
+                        return true;
+                    }
+                }
+            }
+            return false;
+        };
+        if (!tap_on_link.__argnames__) Object.defineProperties(tap_on_link, {
+            __argnames__ : {value: ["gesture"]},
+            __module__ : {value: "read_book.touch"}
+        });
+
+        function TouchHandler() {
+            if (this.ρσ_object_id === undefined) Object.defineProperty(this, "ρσ_object_id", {"value":++ρσ_object_counter});
+            TouchHandler.prototype.__bind_methods__.call(this);
+            TouchHandler.prototype.__init__.apply(this, arguments);
+        }
+        Object.defineProperty(TouchHandler.prototype, "__bind_methods__", {value: function () {
+            this.prune_expired_touches = TouchHandler.prototype.prune_expired_touches.bind(this);
+            this.reset_handlers = TouchHandler.prototype.reset_handlers.bind(this);
+            this.start_hold_timer = TouchHandler.prototype.start_hold_timer.bind(this);
+            this.stop_hold_timer = TouchHandler.prototype.stop_hold_timer.bind(this);
+            this.check_for_hold = TouchHandler.prototype.check_for_hold.bind(this);
+            this.handle_touchstart = TouchHandler.prototype.handle_touchstart.bind(this);
+            this.handle_touchmove = TouchHandler.prototype.handle_touchmove.bind(this);
+            this.handle_touchend = TouchHandler.prototype.handle_touchend.bind(this);
+            this.handle_touchcancel = TouchHandler.prototype.handle_touchcancel.bind(this);
+            this.dispatch_gesture = TouchHandler.prototype.dispatch_gesture.bind(this);
+        }});
+        Object.defineProperties(TouchHandler.prototype,  {
+            "has_active_touches": {
+                "enumerable": true, 
+                "get": function has_active_touches() {
+                    var self = this;
+                    var t, tid;
+                    var ρσ_Iter180 = self.ongoing_touches;
+                    ρσ_Iter180 = ((typeof ρσ_Iter180[Symbol.iterator] === "function") ? (ρσ_Iter180 instanceof Map ? ρσ_Iter180.keys() : ρσ_Iter180) : Object.keys(ρσ_Iter180));
+                    for (var ρσ_Index180 of ρσ_Iter180) {
+                        tid = ρσ_Index180;
+                        t = (ρσ_expr_temp = self.ongoing_touches)[(typeof tid === "number" && tid < 0) ? ρσ_expr_temp.length + tid : tid];
+                        if (t.active) {
+                            return true;
+                        }
+                    }
+                    return false;
+                }, 
+                "set": function () { throw new AttributeError("can't set attribute") }
+            }, 
+        });
+        TouchHandler.prototype.__init__ = function __init__() {
+            var self = this;
+            self.ongoing_touches = Object.create(null);
+            self.gesture_id = null;
+            self.hold_timer = null;
+            self.handled_tap_hold = false;
+        };
+        if (!TouchHandler.prototype.__init__.__module__) Object.defineProperties(TouchHandler.prototype.__init__, {
+            __module__ : {value: "read_book.touch"}
+        });
+        TouchHandler.__argnames__ = TouchHandler.prototype.__init__.__argnames__;
+        TouchHandler.__handles_kwarg_interpolation__ = TouchHandler.prototype.__init__.__handles_kwarg_interpolation__;
+        TouchHandler.prototype.prune_expired_touches = function prune_expired_touches() {
+            var self = this;
+            var now, expired, t, tid;
+            now = window.performance.now();
+            expired = [];
+            var ρσ_Iter181 = self.ongoing_touches;
+            ρσ_Iter181 = ((typeof ρσ_Iter181[Symbol.iterator] === "function") ? (ρσ_Iter181 instanceof Map ? ρσ_Iter181.keys() : ρσ_Iter181) : Object.keys(ρσ_Iter181));
+            for (var ρσ_Index181 of ρσ_Iter181) {
+                tid = ρσ_Index181;
+                t = (ρσ_expr_temp = self.ongoing_touches)[(typeof tid === "number" && tid < 0) ? ρσ_expr_temp.length + tid : tid];
+                if (t.active) {
+                    if (now - (ρσ_expr_temp = t.mtimes)[ρσ_expr_temp.length-1] > 3e3) {
+                        expired.push(touch_id(t));
+                    }
+                }
+            }
+            var ρσ_Iter182 = expired;
+            ρσ_Iter182 = ((typeof ρσ_Iter182[Symbol.iterator] === "function") ? (ρσ_Iter182 instanceof Map ? ρσ_Iter182.keys() : ρσ_Iter182) : Object.keys(ρσ_Iter182));
+            for (var ρσ_Index182 of ρσ_Iter182) {
+                tid = ρσ_Index182;
+                delete self.ongoing_touches[tid];
+            }
+        };
+        if (!TouchHandler.prototype.prune_expired_touches.__module__) Object.defineProperties(TouchHandler.prototype.prune_expired_touches, {
+            __module__ : {value: "read_book.touch"}
+        });
+        TouchHandler.prototype.reset_handlers = function reset_handlers() {
+            var self = this;
+            self.stop_hold_timer();
+            self.ongoing_touches = Object.create(null);
+            self.gesture_id = null;
+            self.handled_tap_hold = false;
+        };
+        if (!TouchHandler.prototype.reset_handlers.__module__) Object.defineProperties(TouchHandler.prototype.reset_handlers, {
+            __module__ : {value: "read_book.touch"}
+        });
+        TouchHandler.prototype.start_hold_timer = function start_hold_timer() {
+            var self = this;
+            self.stop_hold_timer();
+            self.hold_timer = window.setTimeout(self.check_for_hold, 50);
+        };
+        if (!TouchHandler.prototype.start_hold_timer.__module__) Object.defineProperties(TouchHandler.prototype.start_hold_timer, {
+            __module__ : {value: "read_book.touch"}
+        });
+        TouchHandler.prototype.stop_hold_timer = function stop_hold_timer() {
+            var self = this;
+            if (self.hold_timer !== null) {
+                window.clearTimeout(self.hold_timer);
+                self.hold_timer = null;
+            }
+        };
+        if (!TouchHandler.prototype.stop_hold_timer.__module__) Object.defineProperties(TouchHandler.prototype.stop_hold_timer, {
+            __module__ : {value: "read_book.touch"}
+        });
+        TouchHandler.prototype.check_for_hold = function check_for_hold() {
+            var self = this;
+            var now, found_hold, touch, touchid;
+            if (len(self.ongoing_touches) > 0) {
+                now = window.performance.now();
+                found_hold = false;
+                var ρσ_Iter183 = self.ongoing_touches;
+                ρσ_Iter183 = ((typeof ρσ_Iter183[Symbol.iterator] === "function") ? (ρσ_Iter183 instanceof Map ? ρσ_Iter183.keys() : ρσ_Iter183) : Object.keys(ρσ_Iter183));
+                for (var ρσ_Index183 of ρσ_Iter183) {
+                    touchid = ρσ_Index183;
+                    touch = (ρσ_expr_temp = self.ongoing_touches)[(typeof touchid === "number" && touchid < 0) ? ρσ_expr_temp.length + touchid : touchid];
+                    if (touch.active && is_held(touch, now)) {
+                        touch.is_held = true;
+                        found_hold = true;
+                    }
+                }
+                if (found_hold) {
+                    self.dispatch_gesture();
+                }
+                self.start_hold_timer();
+            }
+        };
+        if (!TouchHandler.prototype.check_for_hold.__module__) Object.defineProperties(TouchHandler.prototype.check_for_hold, {
+            __module__ : {value: "read_book.touch"}
+        });
+        TouchHandler.prototype.handle_touchstart = function handle_touchstart(ev) {
+            var self = this;
+            var touch;
+            if (typeof ev.cancelable !== "boolean" || ev.cancelable) {
+                ev.preventDefault();
+            }
+            ev.stopPropagation();
+            self.prune_expired_touches();
+            var ρσ_Iter184 = ev.changedTouches;
+            ρσ_Iter184 = ((typeof ρσ_Iter184[Symbol.iterator] === "function") ? (ρσ_Iter184 instanceof Map ? ρσ_Iter184.keys() : ρσ_Iter184) : Object.keys(ρσ_Iter184));
+            for (var ρσ_Index184 of ρσ_Iter184) {
+                touch = ρσ_Index184;
+                (ρσ_expr_temp = self.ongoing_touches)[ρσ_bound_index(touch_id(touch), ρσ_expr_temp)] = copy_touch(touch);
+                if (self.gesture_id === null) {
+                    gesture_id += 1;
+                    self.gesture_id = gesture_id;
+                    self.handled_tap_hold = false;
+                }
+            }
+            if (len(self.ongoing_touches) > 0) {
+                self.start_hold_timer();
+            }
+        };
+        if (!TouchHandler.prototype.handle_touchstart.__argnames__) Object.defineProperties(TouchHandler.prototype.handle_touchstart, {
+            __argnames__ : {value: ["ev"]},
+            __module__ : {value: "read_book.touch"}
+        });
+        TouchHandler.prototype.handle_touchmove = function handle_touchmove(ev) {
+            var self = this;
+            var t, touch;
+            if (typeof ev.cancelable !== "boolean" || ev.cancelable) {
+                ev.preventDefault();
+            }
+            ev.stopPropagation();
+            var ρσ_Iter185 = ev.changedTouches;
+            ρσ_Iter185 = ((typeof ρσ_Iter185[Symbol.iterator] === "function") ? (ρσ_Iter185 instanceof Map ? ρσ_Iter185.keys() : ρσ_Iter185) : Object.keys(ρσ_Iter185));
+            for (var ρσ_Index185 of ρσ_Iter185) {
+                touch = ρσ_Index185;
+                t = (ρσ_expr_temp = self.ongoing_touches)[ρσ_bound_index(touch_id(touch), ρσ_expr_temp)];
+                if (t) {
+                    update_touch(t, touch);
+                    self.dispatch_gesture();
+                }
+            }
+        };
+        if (!TouchHandler.prototype.handle_touchmove.__argnames__) Object.defineProperties(TouchHandler.prototype.handle_touchmove, {
+            __argnames__ : {value: ["ev"]},
+            __module__ : {value: "read_book.touch"}
+        });
+        TouchHandler.prototype.handle_touchend = function handle_touchend(ev) {
+            var self = this;
+            var t, touch;
+            if (typeof ev.cancelable !== "boolean" || ev.cancelable) {
+                ev.preventDefault();
+            }
+            ev.stopPropagation();
+            var ρσ_Iter186 = ev.changedTouches;
+            ρσ_Iter186 = ((typeof ρσ_Iter186[Symbol.iterator] === "function") ? (ρσ_Iter186 instanceof Map ? ρσ_Iter186.keys() : ρσ_Iter186) : Object.keys(ρσ_Iter186));
+            for (var ρσ_Index186 of ρσ_Iter186) {
+                touch = ρσ_Index186;
+                t = (ρσ_expr_temp = self.ongoing_touches)[ρσ_bound_index(touch_id(touch), ρσ_expr_temp)];
+                if (t) {
+                    t.active = false;
+                    update_touch(t, touch);
+                }
+            }
+            self.prune_expired_touches();
+            if (!self.has_active_touches) {
+                self.dispatch_gesture();
+                self.reset_handlers();
+            }
+        };
+        if (!TouchHandler.prototype.handle_touchend.__argnames__) Object.defineProperties(TouchHandler.prototype.handle_touchend, {
+            __argnames__ : {value: ["ev"]},
+            __module__ : {value: "read_book.touch"}
+        });
+        TouchHandler.prototype.handle_touchcancel = function handle_touchcancel(ev) {
+            var self = this;
+            var tid, touch;
+            if (typeof ev.cancelable !== "boolean" || ev.cancelable) {
+                ev.preventDefault();
+            }
+            ev.stopPropagation();
+            var ρσ_Iter187 = ev.changedTouches;
+            ρσ_Iter187 = ((typeof ρσ_Iter187[Symbol.iterator] === "function") ? (ρσ_Iter187 instanceof Map ? ρσ_Iter187.keys() : ρσ_Iter187) : Object.keys(ρσ_Iter187));
+            for (var ρσ_Index187 of ρσ_Iter187) {
+                touch = ρσ_Index187;
+                tid = touch_id(touch);
+                delete self.ongoing_touches[tid];
+            }
+            self.gesture_id = null;
+            self.handled_tap_hold = false;
+        };
+        if (!TouchHandler.prototype.handle_touchcancel.__argnames__) Object.defineProperties(TouchHandler.prototype.handle_touchcancel, {
+            __argnames__ : {value: ["ev"]},
+            __module__ : {value: "read_book.touch"}
+        });
+        TouchHandler.prototype.dispatch_gesture = function dispatch_gesture() {
+            var self = this;
+            var touches, num, gesture, t;
+            touches = self.ongoing_touches;
+            num = len(touches);
+            gesture = Object.create(null);
+            if (num === 1) {
+                gesture = interpret_single_gesture(touches[ρσ_bound_index(Object.keys(touches)[0], touches)], self.gesture_id);
+            } else if (num === 2) {
+                t = Object.keys(touches);
+                gesture = interpret_double_gesture(touches[ρσ_bound_index(t[0], touches)], touches[ρσ_bound_index(t[1], touches)], self.gesture_id);
+            }
+            if (!(typeof gesture !== "undefined" && gesture !== null ? gesture : Object.create(null)).type) {
+                return;
+            }
+            self.handle_gesture(gesture);
+        };
+        if (!TouchHandler.prototype.dispatch_gesture.__module__) Object.defineProperties(TouchHandler.prototype.dispatch_gesture, {
+            __module__ : {value: "read_book.touch"}
+        });
+        TouchHandler.prototype.__repr__ = function __repr__ () {
+                        return "<" + __name__ + "." + this.constructor.name + " #" + this.ρσ_object_id + ">";
+        };
+        TouchHandler.prototype.__str__ = function __str__ () {
+            return this.__repr__();
+        };
+        Object.defineProperty(TouchHandler.prototype, "__bases__", {value: []});
+        
+
+        function inch_in_pixels() {
+            var ans;
+            ans = inch_in_pixels.ans;
+            if (!ans) {
+                ans = inch_in_pixels.ans = max(2, get_unit_size_in_pixels("in"));
+            }
+            return ans;
+        };
+        if (!inch_in_pixels.__module__) Object.defineProperties(inch_in_pixels, {
+            __module__ : {value: "read_book.touch"}
+        });
+
+        function BookTouchHandler() {
+            if (this.ρσ_object_id === undefined) Object.defineProperty(this, "ρσ_object_id", {"value":++ρσ_object_counter});
+            BookTouchHandler.prototype.__bind_methods__.call(this);
+            BookTouchHandler.prototype.__init__.apply(this, arguments);
+        }
+        ρσ_extends(BookTouchHandler, TouchHandler);
+        Object.defineProperty(BookTouchHandler.prototype, "__bind_methods__", {value: function () {
+            TouchHandler.prototype.__bind_methods__ && TouchHandler.prototype.__bind_methods__.call(this);
+            this.handle_gesture = BookTouchHandler.prototype.handle_gesture.bind(this);
+            this.__repr__ = BookTouchHandler.prototype.__repr__.bind(this);
+        }});
+        BookTouchHandler.prototype.__init__ = function __init__() {
+            var self = this;
+            var for_side_margin = (arguments[0] === undefined || ( 0 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? __init__.__defaults__.for_side_margin : arguments[0];
+            var ρσ_kwargs_obj = arguments[arguments.length-1];
+            if (ρσ_kwargs_obj === null || typeof ρσ_kwargs_obj !== "object" || ρσ_kwargs_obj [ρσ_kwargs_symbol] !== true) ρσ_kwargs_obj = {};
+            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "for_side_margin")){
+                for_side_margin = ρσ_kwargs_obj.for_side_margin;
+            }
+            self.for_side_margin = for_side_margin;
+            TouchHandler.prototype.__init__.call(self);
+        };
+        if (!BookTouchHandler.prototype.__init__.__defaults__) Object.defineProperties(BookTouchHandler.prototype.__init__, {
+            __defaults__ : {value: {for_side_margin:null}},
+            __handles_kwarg_interpolation__ : {value: true},
+            __argnames__ : {value: ["for_side_margin"]},
+            __module__ : {value: "read_book.touch"}
+        });
+        BookTouchHandler.__argnames__ = BookTouchHandler.prototype.__init__.__argnames__;
+        BookTouchHandler.__handles_kwarg_interpolation__ = BookTouchHandler.prototype.__init__.__handles_kwarg_interpolation__;
+        BookTouchHandler.prototype.handle_gesture = function handle_gesture(gesture) {
+            var self = this;
+            var inch, limit, backward_dir, direction, inline_dir, axis;
+            if (gesture.type === GESTURE.tap) {
+                if (gesture.is_held) {
+                    if (!self.for_side_margin && !self.handled_tap_hold && window.performance.now() - gesture.start_time >= opts.long_tap_duration) {
+                        self.handled_tap_hold = true;
+                        gesture.type = GESTURE.long_tap;
+                        get_boss().handle_gesture(gesture);
+                    }
+                    return;
+                }
+                if (!gesture.active) {
+                    if (self.for_side_margin || !tap_on_link(gesture)) {
+                        inch = inch_in_pixels();
+                        if (gesture.viewport_y < min(100, scroll_viewport.height() / 4)) {
+                            gesture.type = GESTURE.control_zone_tap;
+                        } else {
+                            limit = inch;
+                            if (ltr_page_progression() && !opts.reverse_page_turn_zones) {
+                                if (gesture.viewport_x < min(limit, scroll_viewport.width() / 4)) {
+                                    gesture.type = GESTURE.back_zone_tap;
+                                } else {
+                                    gesture.type = GESTURE.forward_zone_tap;
+                                }
+                            } else {
+                                if (gesture.viewport_x > max(scroll_viewport.width() - limit, scroll_viewport.width() * (3 / 4))) {
+                                    gesture.type = GESTURE.back_zone_tap;
+                                } else {
+                                    gesture.type = GESTURE.forward_zone_tap;
+                                }
+                            }
+                        }
+                    }
+                }
+            } else if (gesture.type === GESTURE.pinch) {
+                if (gesture.active) {
+                    return;
+                }
+                gesture.type = (gesture.direction === "in") ? GESTURE.pinch_in : GESTURE.pinch_out;
+            } else if (gesture.type === GESTURE.two_finger_tap) {
+                if (gesture.active) {
+                    return;
+                }
+            } else if (gesture.type === "swipe") {
+                backward_dir = (gesture.axis === "vertical") ? "down" : (ltr_page_progression()) ? "right" : "left";
+                direction = (gesture.direction === backward_dir) ? "backward" : "forward";
+                inline_dir = (scroll_viewport.vertical_writing_mode) ? "vertical" : "horizontal";
+                axis = (gesture.axis === inline_dir) ? "inline" : "block";
+                if (gesture.active) {
+                    gesture.type = GESTURE[ρσ_bound_index("swipe_" + ρσ_str.format("{}", axis) + "_" + ρσ_str.format("{}", direction) + "" + ((gesture.is_held) ? "_hold" : "_in_progress"), GESTURE)];
+                } else if (!gesture.is_held) {
+                    gesture.type = GESTURE[ρσ_bound_index("flick_" + ρσ_str.format("{}", axis) + "_" + ρσ_str.format("{}", direction) + "", GESTURE)];
+                }
+            }
+            if (self.for_side_margin) {
+                ui_operations.forward_gesture(gesture);
+            } else {
+                get_boss().handle_gesture(gesture);
+            }
+        };
+        if (!BookTouchHandler.prototype.handle_gesture.__argnames__) Object.defineProperties(BookTouchHandler.prototype.handle_gesture, {
+            __argnames__ : {value: ["gesture"]},
+            __module__ : {value: "read_book.touch"}
+        });
+        BookTouchHandler.prototype.__repr__ = function __repr__() {
+            var self = this;
+            return "BookTouchHandler:for_side_margin:" + self.for_side_margin;
+        };
+        if (!BookTouchHandler.prototype.__repr__.__module__) Object.defineProperties(BookTouchHandler.prototype.__repr__, {
+            __module__ : {value: "read_book.touch"}
+        });
+        BookTouchHandler.prototype.__str__ = function __str__ () {
+            if(TouchHandler.prototype.__str__) return TouchHandler.prototype.__str__.call(this);
+return this.__repr__();
+        };
+        Object.defineProperty(BookTouchHandler.prototype, "__bases__", {value: [TouchHandler]});
+
+        main_touch_handler = new BookTouchHandler;
+        left_margin_handler = new BookTouchHandler("left");
+        right_margin_handler = new BookTouchHandler("right");
+        function install_handlers(elem, handler, passive) {
+            var options;
+            options = (function(){
+                var ρσ_d = Object.create(null);
+                ρσ_d["capture"] = true;
+                ρσ_d["passive"] = !!passive;
+                return ρσ_d;
+            }).call(this);
+            elem.addEventListener("touchstart", handler.handle_touchstart, options);
+            elem.addEventListener("touchmove", handler.handle_touchmove, options);
+            elem.addEventListener("touchend", handler.handle_touchend, options);
+            elem.addEventListener("touchcancel", handler.handle_touchcancel, options);
+        };
+        if (!install_handlers.__argnames__) Object.defineProperties(install_handlers, {
+            __argnames__ : {value: ["elem", "handler", "passive"]},
+            __module__ : {value: "read_book.touch"}
+        });
+
+        function create_handlers() {
+            install_handlers(document, main_touch_handler);
+            document.body.style.touchAction = "none";
+        };
+        if (!create_handlers.__module__) Object.defineProperties(create_handlers, {
+            __module__ : {value: "read_book.touch"}
+        });
+
+        function reset_handlers() {
+            main_touch_handler.reset_handlers();
+        };
+        if (!reset_handlers.__module__) Object.defineProperties(reset_handlers, {
+            __module__ : {value: "read_book.touch"}
+        });
+
+        function set_left_margin_handler(elem) {
+            install_handlers(elem, left_margin_handler);
+        };
+        if (!set_left_margin_handler.__argnames__) Object.defineProperties(set_left_margin_handler, {
+            __argnames__ : {value: ["elem"]},
+            __module__ : {value: "read_book.touch"}
+        });
+
+        function set_right_margin_handler(elem) {
+            install_handlers(elem, right_margin_handler);
+        };
+        if (!set_right_margin_handler.__argnames__) Object.defineProperties(set_right_margin_handler, {
+            __argnames__ : {value: ["elem"]},
+            __module__ : {value: "read_book.touch"}
+        });
+
+        ρσ_modules["read_book.touch"].HOLD_THRESHOLD = HOLD_THRESHOLD;
+        ρσ_modules["read_book.touch"].TAP_THRESHOLD = TAP_THRESHOLD;
+        ρσ_modules["read_book.touch"].SWIPE_THRESHOLD = SWIPE_THRESHOLD;
+        ρσ_modules["read_book.touch"].TAP_LINK_THRESHOLD = TAP_LINK_THRESHOLD;
+        ρσ_modules["read_book.touch"].PINCH_THRESHOLD = PINCH_THRESHOLD;
+        ρσ_modules["read_book.touch"].GESTURE = GESTURE;
+        ρσ_modules["read_book.touch"].k = k;
+        ρσ_modules["read_book.touch"].gesture_id = gesture_id;
+        ρσ_modules["read_book.touch"].main_touch_handler = main_touch_handler;
+        ρσ_modules["read_book.touch"].left_margin_handler = left_margin_handler;
+        ρσ_modules["read_book.touch"].right_margin_handler = right_margin_handler;
+        ρσ_modules["read_book.touch"].GESTURE_NAMES = GESTURE_NAMES;
+        ρσ_modules["read_book.touch"].touch_id = touch_id;
+        ρσ_modules["read_book.touch"].copy_touch = copy_touch;
+        ρσ_modules["read_book.touch"].update_touch = update_touch;
+        ρσ_modules["read_book.touch"].max_displacement = max_displacement;
+        ρσ_modules["read_book.touch"].is_tap = is_tap;
+        ρσ_modules["read_book.touch"].is_held = is_held;
+        ρσ_modules["read_book.touch"].interpret_single_gesture = interpret_single_gesture;
+        ρσ_modules["read_book.touch"].interpret_double_gesture = interpret_double_gesture;
+        ρσ_modules["read_book.touch"].element_from_point = element_from_point;
+        ρσ_modules["read_book.touch"].find_link = find_link;
+        ρσ_modules["read_book.touch"].tap_on_link = tap_on_link;
+        ρσ_modules["read_book.touch"].TouchHandler = TouchHandler;
+        ρσ_modules["read_book.touch"].inch_in_pixels = inch_in_pixels;
+        ρσ_modules["read_book.touch"].BookTouchHandler = BookTouchHandler;
+        ρσ_modules["read_book.touch"].install_handlers = install_handlers;
+        ρσ_modules["read_book.touch"].create_handlers = create_handlers;
+        ρσ_modules["read_book.touch"].reset_handlers = reset_handlers;
+        ρσ_modules["read_book.touch"].set_left_margin_handler = set_left_margin_handler;
+        ρσ_modules["read_book.touch"].set_right_margin_handler = set_right_margin_handler;
     })();
 
     (function(){
@@ -27582,841 +28335,6 @@ return this.__repr__();
         ρσ_modules["read_book.gestures"].allowed_actions_for_paged_mode_swipe = allowed_actions_for_paged_mode_swipe;
         ρσ_modules["read_book.gestures"].allowed_actions_for_flow_mode_flick = allowed_actions_for_flow_mode_flick;
         ρσ_modules["read_book.gestures"].allowed_actions_for_flow_mode_drag = allowed_actions_for_flow_mode_drag;
-    })();
-
-    (function(){
-        var __name__ = "read_book.hints";
-        var E = ρσ_modules.elementmaker.E;
-
-        var _ = ρσ_modules.gettext.gettext;
-
-        var get_color = ρσ_modules["book_list.theme"].get_color;
-
-        var clear = ρσ_modules.dom.clear;
-
-        var shortcut_for_key_event = ρσ_modules["read_book.shortcuts"].shortcut_for_key_event;
-
-        function Hints() {
-            if (this.ρσ_object_id === undefined) Object.defineProperty(this, "ρσ_object_id", {"value":++ρσ_object_counter});
-            Hints.prototype.__bind_methods__.call(this);
-            Hints.prototype.__init__.apply(this, arguments);
-        }
-        Object.defineProperty(Hints.prototype, "__bind_methods__", {value: function () {
-            this.reset = Hints.prototype.reset.bind(this);
-            this.focus = Hints.prototype.focus.bind(this);
-            this.hide = Hints.prototype.hide.bind(this);
-            this.show = Hints.prototype.show.bind(this);
-            this.on_keydown = Hints.prototype.on_keydown.bind(this);
-            this.container_clicked = Hints.prototype.container_clicked.bind(this);
-            this.apply_prefix = Hints.prototype.apply_prefix.bind(this);
-            this.send_message = Hints.prototype.send_message.bind(this);
-            this.handle_message = Hints.prototype.handle_message.bind(this);
-            this.no_hints_found = Hints.prototype.no_hints_found.bind(this);
-        }});
-        Object.defineProperties(Hints.prototype,  {
-            "container": {
-                "enumerable": true, 
-                "get": function container() {
-                    var self = this;
-                    return document.getElementById("book-hints-overlay");
-                }, 
-                "set": function () { throw new AttributeError("can't set attribute") }
-            }, 
-            "is_visible": {
-                "enumerable": true, 
-                "get": function is_visible() {
-                    var self = this;
-                    return self.container.style.display !== "none";
-                }, 
-                "set": function () { throw new AttributeError("can't set attribute") }
-            }, 
-        });
-        Hints.prototype.__init__ = function __init__(view) {
-            var self = this;
-            var container;
-            self.view = view;
-            container = self.container;
-            container.setAttribute("tabindex", "0");
-            container.style.overflow = "hidden";
-            container.addEventListener("keydown", self.on_keydown, (function(){
-                var ρσ_d = Object.create(null);
-                ρσ_d["passive"] = false;
-                return ρσ_d;
-            }).call(this));
-            container.addEventListener("click", self.container_clicked, (function(){
-                var ρσ_d = Object.create(null);
-                ρσ_d["passive"] = false;
-                return ρσ_d;
-            }).call(this));
-            self.reset();
-        };
-        if (!Hints.prototype.__init__.__argnames__) Object.defineProperties(Hints.prototype.__init__, {
-            __argnames__ : {value: ["view"]},
-            __module__ : {value: "read_book.hints"}
-        });
-        Hints.__argnames__ = Hints.prototype.__init__.__argnames__;
-        Hints.__handles_kwarg_interpolation__ = Hints.prototype.__init__.__handles_kwarg_interpolation__;
-        Hints.prototype.reset = function reset() {
-            var self = this;
-            self.hints_map = Object.create(null);
-            self.current_prefix = "";
-        };
-        if (!Hints.prototype.reset.__module__) Object.defineProperties(Hints.prototype.reset, {
-            __module__ : {value: "read_book.hints"}
-        });
-        Hints.prototype.focus = function focus() {
-            var self = this;
-            self.container.focus();
-        };
-        if (!Hints.prototype.focus.__module__) Object.defineProperties(Hints.prototype.focus, {
-            __module__ : {value: "read_book.hints"}
-        });
-        Hints.prototype.hide = function hide() {
-            var self = this;
-            if (self.is_visible) {
-                self.container.style.display = "none";
-                self.send_message("hide");
-                self.reset();
-                self.view.focus_iframe();
-            }
-        };
-        if (!Hints.prototype.hide.__module__) Object.defineProperties(Hints.prototype.hide, {
-            __module__ : {value: "read_book.hints"}
-        });
-        Hints.prototype.show = function show() {
-            var self = this;
-            var c;
-            if (!self.is_visible) {
-                self.reset();
-                c = self.container;
-                c.style.display = "block";
-                clear(c);
-                self.focus();
-                self.send_message("show");
-            }
-        };
-        if (!Hints.prototype.show.__module__) Object.defineProperties(Hints.prototype.show, {
-            __module__ : {value: "read_book.hints"}
-        });
-        Hints.prototype.on_keydown = function on_keydown(ev) {
-            var self = this;
-            var hint_keys, q, sc_name;
-            [ev.preventDefault(), ev.stopPropagation()];
-            if (ev.key === "Escape") {
-                self.hide();
-                return;
-            }
-            if (ev.key === "Enter") {
-                if (self.current_prefix) {
-                    self.apply_prefix(true);
-                }
-                return;
-            }
-            if (ev.key === "Backspace") {
-                if (self.current_prefix) {
-                    self.current_prefix = self.current_prefix.slice(0, -1);
-                    self.apply_prefix();
-                }
-                return;
-            }
-            hint_keys = list("1234567890abcdefghijklmnopqrstuvwxyz");
-            q = ev.key.toLowerCase();
-            if (hint_keys.indexOf(q) > -1) {
-                self.current_prefix += q;
-                self.apply_prefix();
-            }
-            sc_name = shortcut_for_key_event(ev, self.view.keyboard_shortcut_map);
-            if (!sc_name) {
-                return;
-            }
-        };
-        if (!Hints.prototype.on_keydown.__argnames__) Object.defineProperties(Hints.prototype.on_keydown, {
-            __argnames__ : {value: ["ev"]},
-            __module__ : {value: "read_book.hints"}
-        });
-        Hints.prototype.container_clicked = function container_clicked(ev) {
-            var self = this;
-            [ev.stopPropagation(), ev.preventDefault()];
-            self.hide();
-        };
-        if (!Hints.prototype.container_clicked.__argnames__) Object.defineProperties(Hints.prototype.container_clicked, {
-            __argnames__ : {value: ["ev"]},
-            __module__ : {value: "read_book.hints"}
-        });
-        Hints.prototype.apply_prefix = function apply_prefix(accept_full_match) {
-            var self = this;
-            var matches, q, k;
-            matches = [];
-            if (self.current_prefix) {
-                var ρσ_Iter176 = Object.keys(self.hints_map);
-                ρσ_Iter176 = ((typeof ρσ_Iter176[Symbol.iterator] === "function") ? (ρσ_Iter176 instanceof Map ? ρσ_Iter176.keys() : ρσ_Iter176) : Object.keys(ρσ_Iter176));
-                for (var ρσ_Index176 of ρσ_Iter176) {
-                    k = ρσ_Index176;
-                    if (k === "_length") {
-                        continue;
-                    }
-                    q = encode(int(k));
-                    if (accept_full_match) {
-                        if (q === self.current_prefix) {
-                            matches.push(k);
-                            break;
-                        }
-                    } else if (q.startswith(self.current_prefix)) {
-                        matches.push(k);
-                    }
-                }
-            }
-            if (matches.length === 1) {
-                ρσ_interpolate_kwargs.call(self, self.send_message, ["activate"].concat([ρσ_desugar_kwargs({hint: (ρσ_expr_temp = self.hints_map)[ρσ_bound_index(matches[0], ρσ_expr_temp)]})]));
-                self.hide();
-            } else {
-                ρσ_interpolate_kwargs.call(self, self.send_message, ["apply_prefix"].concat([ρσ_desugar_kwargs({prefix: self.current_prefix})]));
-            }
-        };
-        if (!Hints.prototype.apply_prefix.__argnames__) Object.defineProperties(Hints.prototype.apply_prefix, {
-            __argnames__ : {value: ["accept_full_match"]},
-            __module__ : {value: "read_book.hints"}
-        });
-        Hints.prototype.send_message = function send_message() {
-            var self = this;
-            var type = ( 0 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true) ? undefined : arguments[0];
-            var kw = arguments[arguments.length-1];
-            if (kw === null || typeof kw !== "object" || kw [ρσ_kwargs_symbol] !== true) kw = {};
-            ρσ_interpolate_kwargs.call(self.view.iframe_wrapper, self.view.iframe_wrapper.send_message, ["hints"].concat([ρσ_desugar_kwargs(kw, {type: type})]));
-        };
-        if (!Hints.prototype.send_message.__handles_kwarg_interpolation__) Object.defineProperties(Hints.prototype.send_message, {
-            __handles_kwarg_interpolation__ : {value: true},
-            __argnames__ : {value: ["type"]},
-            __module__ : {value: "read_book.hints"}
-        });
-        Hints.prototype.handle_message = function handle_message(msg) {
-            var self = this;
-            if (msg.type === "shown") {
-                self.reset();
-                self.hints_map = msg.hints_map;
-                if (!self.hints_map._length) {
-                    self.no_hints_found();
-                }
-            }
-        };
-        if (!Hints.prototype.handle_message.__argnames__) Object.defineProperties(Hints.prototype.handle_message, {
-            __argnames__ : {value: ["msg"]},
-            __module__ : {value: "read_book.hints"}
-        });
-        Hints.prototype.no_hints_found = function no_hints_found() {
-            var self = this;
-            var c;
-            c = self.container;
-            c.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [_("No links found. Press Esc to close")].concat([ρσ_desugar_kwargs({style: "position: absolute; margin: auto; top: 50%; left: 50%; background: " + ρσ_str.format("{}", get_color("window-background")) + ";" + " padding: 1rem; border: var(--calibre-border-style-strong); border-radius: 4px; transform: translate(-50%, -50%);"})])));
-        };
-        if (!Hints.prototype.no_hints_found.__module__) Object.defineProperties(Hints.prototype.no_hints_found, {
-            __module__ : {value: "read_book.hints"}
-        });
-        Hints.prototype.__repr__ = function __repr__ () {
-                        return "<" + __name__ + "." + this.constructor.name + " #" + this.ρσ_object_id + ">";
-        };
-        Hints.prototype.__str__ = function __str__ () {
-            return this.__repr__();
-        };
-        Object.defineProperty(Hints.prototype, "__bases__", {value: []});
-        
-        
-
-        function is_visible(a) {
-            var rect;
-            if (!a.offsetParent) {
-                return false;
-            }
-            rect = a.getBoundingClientRect();
-            return rect.left >= 0 && rect.top >= 0 && rect.left < window.innerWidth && rect.top < window.innerHeight;
-        };
-        if (!is_visible.__argnames__) Object.defineProperties(is_visible, {
-            __argnames__ : {value: ["a"]},
-            __module__ : {value: "read_book.hints"}
-        });
-
-        function encode(i) {
-            return i.toString(36).toLowerCase();
-        };
-        if (!encode.__argnames__) Object.defineProperties(encode, {
-            __argnames__ : {value: ["i"]},
-            __module__ : {value: "read_book.hints"}
-        });
-
-        function hint_visible_links() {
-            var i, hint_map, h, a;
-            i = 0;
-            hint_map = Object.create(null);
-            var ρσ_Iter177 = document.body.querySelectorAll("a[href]");
-            ρσ_Iter177 = ((typeof ρσ_Iter177[Symbol.iterator] === "function") ? (ρσ_Iter177 instanceof Map ? ρσ_Iter177.keys() : ρσ_Iter177) : Object.keys(ρσ_Iter177));
-            for (var ρσ_Index177 of ρσ_Iter177) {
-                a = ρσ_Index177;
-                if (is_visible(a)) {
-                    i += 1;
-                    h = i + "";
-                    a.dataset.calibreHintRender = encode(i);
-                    a.dataset.calibreHintValue = h;
-                    a.classList.add("calibre-hint-visible");
-                    hint_map[(typeof h === "number" && h < 0) ? hint_map.length + h : h] = (function(){
-                        var ρσ_d = Object.create(null);
-                        ρσ_d["type"] = "link";
-                        ρσ_d["value"] = i;
-                        return ρσ_d;
-                    }).call(this);
-                }
-            }
-            hint_map._length = i;
-            return hint_map;
-        };
-        if (!hint_visible_links.__module__) Object.defineProperties(hint_visible_links, {
-            __module__ : {value: "read_book.hints"}
-        });
-
-        function unhint_links() {
-            var a;
-            var ρσ_Iter178 = document.body.querySelectorAll("a[href]");
-            ρσ_Iter178 = ((typeof ρσ_Iter178[Symbol.iterator] === "function") ? (ρσ_Iter178 instanceof Map ? ρσ_Iter178.keys() : ρσ_Iter178) : Object.keys(ρσ_Iter178));
-            for (var ρσ_Index178 of ρσ_Iter178) {
-                a = ρσ_Index178;
-                a.classList.remove("calibre-hint-visible", "calibre-hint-enter");
-                delete a.dataset.calibreHintRender;
-                delete a.dataset.calibreHintValue;
-            }
-        };
-        if (!unhint_links.__module__) Object.defineProperties(unhint_links, {
-            __module__ : {value: "read_book.hints"}
-        });
-
-        function apply_prefix_to_hints(prefix) {
-            var val, r, leftover, a;
-            var ρσ_Iter179 = document.body.querySelectorAll("[data-calibre-hint-value]");
-            ρσ_Iter179 = ((typeof ρσ_Iter179[Symbol.iterator] === "function") ? (ρσ_Iter179 instanceof Map ? ρσ_Iter179.keys() : ρσ_Iter179) : Object.keys(ρσ_Iter179));
-            for (var ρσ_Index179 of ρσ_Iter179) {
-                a = ρσ_Index179;
-                val = int(a.dataset.calibreHintValue);
-                r = encode(val);
-                a.classList.remove("calibre-hint-enter");
-                if (!prefix || r.startsWith(prefix)) {
-                    a.classList.add("calibre-hint-visible");
-                    a.dataset.calibreHintRender = leftover = r.slice(prefix.length) || " ";
-                    if (leftover === " ") {
-                        a.classList.add("calibre-hint-enter");
-                    }
-                } else {
-                    a.classList.remove("calibre-hint-visible");
-                }
-            }
-        };
-        if (!apply_prefix_to_hints.__argnames__) Object.defineProperties(apply_prefix_to_hints, {
-            __argnames__ : {value: ["prefix"]},
-            __module__ : {value: "read_book.hints"}
-        });
-
-        ρσ_modules["read_book.hints"].Hints = Hints;
-        ρσ_modules["read_book.hints"].is_visible = is_visible;
-        ρσ_modules["read_book.hints"].encode = encode;
-        ρσ_modules["read_book.hints"].hint_visible_links = hint_visible_links;
-        ρσ_modules["read_book.hints"].unhint_links = unhint_links;
-        ρσ_modules["read_book.hints"].apply_prefix_to_hints = apply_prefix_to_hints;
-    })();
-
-    (function(){
-        var __name__ = "book_list.item_list";
-        var CLASS_NAME;
-        var E = ρσ_modules.elementmaker.E;
-
-        var get_font_size = ρσ_modules["book_list.theme"].get_font_size;
-        var get_color = ρσ_modules["book_list.theme"].get_color;
-
-        var add_extra_css = ρσ_modules.dom.add_extra_css;
-        var build_rule = ρσ_modules.dom.build_rule;
-        var button_space_key_event = ρσ_modules.dom.button_space_key_event;
-        var clear = ρσ_modules.dom.clear;
-        var ensure_id = ρσ_modules.dom.ensure_id;
-        var svgicon = ρσ_modules.dom.svgicon;
-
-        CLASS_NAME = "generic-items-list";
-        add_extra_css((function() {
-            var ρσ_anonfunc = function () {
-                var sel, style;
-                sel = "." + CLASS_NAME + " ";
-                style = "";
-                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel].concat([ρσ_desugar_kwargs({padding: "0.75rem 1rem"})]));
-                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + " > p"].concat([ρσ_desugar_kwargs({margin: "0 0 0.75rem 0", padding: "0.6rem 0.75rem", border: "var(--calibre-border-style-subtle)", border_radius: "12px", background_color: "var(--calibre-color-faint-background)", font_style: "normal", opacity: "0.8"})]));
-                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + " ul"].concat([ρσ_desugar_kwargs({list_style: "none", margin: "0", padding: "0", display: "flex", flex_direction: "column", gap: "0.5rem"})]));
-                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + "li"].concat([ρσ_desugar_kwargs({padding: "0", border: "var(--calibre-border-style-subtle)", border_radius: "14px", background_color: get_color("window-background"), box_shadow: "var(--calibre-shadow-hairline)", cursor: "pointer", overflow: "hidden"})]));
-                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + "li:hover"].concat([ρσ_desugar_kwargs({background_color: "var(--calibre-color-primary-light)", box_shadow: "var(--calibre-shadow-lift)", transform: "translateY(-1px)"})]));
-                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + "li:active"].concat([ρσ_desugar_kwargs({transform: "translateY(0px)"})]));
-                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + " .item-title-body .item-title"].concat([ρσ_desugar_kwargs({font_size: get_font_size("item-list-title"), font_weight: "700"})]));
-                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + " .item-subtitle"].concat([ρσ_desugar_kwargs({font_size: get_font_size("item-list-subtitle"), font_style: "normal", opacity: "0.78"})]));
-                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + ".item-primary-action:focus-visible"].concat([ρσ_desugar_kwargs({outline: "2px solid " + get_color("link-foreground"), outline_offset: "3px", border_radius: "4px"})]));
-                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + "button.item-side-action"].concat([ρσ_desugar_kwargs({display: "block", margin: "0", padding: "0.5rem", border: "0", background: "none", color: "inherit", font: "inherit", text_align: "inherit"})]));
-                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + "button.item-side-action:not([aria-disabled=\"true\"]):hover"].concat([ρσ_desugar_kwargs({color: get_color("window-hover-foreground")})]));
-                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + "button.item-side-action[aria-disabled=\"true\"]"].concat([ρσ_desugar_kwargs({cursor: "default", opacity: "0.4"})]));
-                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + "button.item-side-action[aria-disabled=\"true\"]:active"].concat([ρσ_desugar_kwargs({transform: "none"})]));
-                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + "button.item-side-action:focus-visible"].concat([ρσ_desugar_kwargs({outline: "2px solid " + get_color("link-foreground"), outline_offset: "-2px"})]));
-                sel += " li > div:nth-child(1)";
-                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel].concat([ρσ_desugar_kwargs({padding: "0.85rem 0.95rem", position: "relative", display: "flex", align_items: "flex-start", flex_wrap: "wrap", gap: "0.5rem", box_sizing: "border-box"})]));
-                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + " .item-title-body"].concat([ρσ_desugar_kwargs({display: "flex", align_items: "center", gap: "0.5rem", min_width: "0", flex: "1 1 auto"})]));
-                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + " .item-title-body > span:not(.item-title)"].concat([ρσ_desugar_kwargs({opacity: "0.8"})]));
-                style += "\n@media (max-width: 420px) {\n  .generic-items-list { padding: 0.6rem 0.75rem; }\n  .generic-items-list ul { gap: 0.45rem; }\n  .generic-items-list li > div:nth-child(1) { padding: 0.75rem 0.75rem; }\n}\n";
-                return style;
-            };
-            if (!ρσ_anonfunc.__module__) Object.defineProperties(ρσ_anonfunc, {
-                __module__ : {value: "book_list.item_list"}
-            });
-            return ρσ_anonfunc;
-        })());
-        function side_action(action, ev) {
-            var li;
-            [ev.stopPropagation(), ev.preventDefault()];
-            if (action) {
-                li = ev.currentTarget.closest("li");
-                action(li, ev.currentTarget);
-            }
-        };
-        if (!side_action.__argnames__) Object.defineProperties(side_action, {
-            __argnames__ : {value: ["action", "ev"]},
-            __module__ : {value: "book_list.item_list"}
-        });
-
-        function primary_action_key_event(ev) {
-            var target;
-            target = ev.currentTarget;
-            target.item_pointer_focus = false;
-            if (button_space_key_event(ev)) {
-                return;
-            }
-            if (ev.key === "Enter" && ev.type === "keydown" && !ev.ctrlKey && !ev.altKey && !ev.metaKey) {
-                [ev.preventDefault(), ev.stopPropagation()];
-                target.click();
-            }
-        };
-        if (!primary_action_key_event.__argnames__) Object.defineProperties(primary_action_key_event, {
-            __argnames__ : {value: ["ev"]},
-            __module__ : {value: "book_list.item_list"}
-        });
-
-        function primary_action_pointer_down(ev) {
-            ev.currentTarget.item_pointer_focus = true;
-        };
-        if (!primary_action_pointer_down.__argnames__) Object.defineProperties(primary_action_pointer_down, {
-            __argnames__ : {value: ["ev"]},
-            __module__ : {value: "book_list.item_list"}
-        });
-
-        function primary_action_blur(ev) {
-            ev.currentTarget.item_pointer_focus = false;
-            button_space_key_event(ev);
-        };
-        if (!primary_action_blur.__argnames__) Object.defineProperties(primary_action_blur, {
-            __argnames__ : {value: ["ev"]},
-            __module__ : {value: "book_list.item_list"}
-        });
-
-        function make_primary_action(elem, description) {
-            elem.classList.add("item-primary-action");
-            elem.setAttribute("role", "button");
-            elem.setAttribute("tabindex", "0");
-            if (description) {
-                elem.setAttribute("aria-describedby", ensure_id(description, "item-desc"));
-            }
-            elem.addEventListener("keydown", primary_action_key_event);
-            elem.addEventListener("keyup", primary_action_key_event);
-            elem.addEventListener("pointerdown", primary_action_pointer_down);
-            elem.addEventListener("blur", primary_action_blur);
-        };
-        if (!make_primary_action.__argnames__) Object.defineProperties(make_primary_action, {
-            __argnames__ : {value: ["elem", "description"]},
-            __module__ : {value: "book_list.item_list"}
-        });
-
-        function is_visible(elem) {
-            return bool(elem && elem.isConnected && elem.getClientRects().length);
-        };
-        if (!is_visible.__argnames__) Object.defineProperties(is_visible, {
-            __argnames__ : {value: ["elem"]},
-            __module__ : {value: "book_list.item_list"}
-        });
-
-        function side_action_buttons(row) {
-            return (function() {
-                var ρσ_Iter = row.querySelectorAll("button.item-side-action"), ρσ_Result = [], b;
-                ρσ_Iter = ((typeof ρσ_Iter[Symbol.iterator] === "function") ? (ρσ_Iter instanceof Map ? ρσ_Iter.keys() : ρσ_Iter) : Object.keys(ρσ_Iter));
-                for (var ρσ_Index of ρσ_Iter) {
-                    b = ρσ_Index;
-                    if (b.getAttribute("aria-disabled") !== "true") {
-                        ρσ_Result.push(b);
-                    }
-                }
-                ρσ_Result = ρσ_list_constructor(ρσ_Result);
-                return ρσ_Result;
-            })();
-        };
-        if (!side_action_buttons.__argnames__) Object.defineProperties(side_action_buttons, {
-            __argnames__ : {value: ["row"]},
-            __module__ : {value: "book_list.item_list"}
-        });
-
-        function focus_item_action_near() {
-            var container = ( 0 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true) ? undefined : arguments[0];
-            var row_index = ( 1 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true) ? undefined : arguments[1];
-            var action_index = (arguments[2] === undefined || ( 2 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? focus_item_action_near.__defaults__.action_index : arguments[2];
-            var fallback = (arguments[3] === undefined || ( 3 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? focus_item_action_near.__defaults__.fallback : arguments[3];
-            var primary = (arguments[4] === undefined || ( 4 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? focus_item_action_near.__defaults__.primary : arguments[4];
-            var ρσ_kwargs_obj = arguments[arguments.length-1];
-            if (ρσ_kwargs_obj === null || typeof ρσ_kwargs_obj !== "object" || ρσ_kwargs_obj [ρσ_kwargs_symbol] !== true) ρσ_kwargs_obj = {};
-            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "action_index")){
-                action_index = ρσ_kwargs_obj.action_index;
-            }
-            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "fallback")){
-                fallback = ρσ_kwargs_obj.fallback;
-            }
-            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "primary")){
-                primary = ρσ_kwargs_obj.primary;
-            }
-            var active, ul, rows, candidates, i, row, buttons, x;
-            active = document.activeElement;
-            if (active && active !== document.body && is_visible(active)) {
-                return false;
-            }
-            ul = (container.tagName === "UL") ? container : container.querySelector("ul");
-            rows = (ul) ? ul.children : [];
-            candidates = (function() {
-                var ρσ_Iter = range(row_index, rows.length), ρσ_Result = [], i;
-                ρσ_Iter = ((typeof ρσ_Iter[Symbol.iterator] === "function") ? (ρσ_Iter instanceof Map ? ρσ_Iter.keys() : ρσ_Iter) : Object.keys(ρσ_Iter));
-                for (var ρσ_Index of ρσ_Iter) {
-                    i = ρσ_Index;
-                    ρσ_Result.push(i);
-                }
-                ρσ_Result = ρσ_list_constructor(ρσ_Result);
-                return ρσ_Result;
-            })();
-            for (var ρσ_Index180 = min(row_index, rows.length) - 1; ρσ_Index180 > -1; ρσ_Index180-=1) {
-                i = ρσ_Index180;
-                candidates.push(i);
-            }
-            var ρσ_Iter181 = candidates;
-            ρσ_Iter181 = ((typeof ρσ_Iter181[Symbol.iterator] === "function") ? (ρσ_Iter181 instanceof Map ? ρσ_Iter181.keys() : ρσ_Iter181) : Object.keys(ρσ_Iter181));
-            for (var ρσ_Index181 of ρσ_Iter181) {
-                i = ρσ_Index181;
-                row = rows[(typeof i === "number" && i < 0) ? rows.length + i : i];
-                if (is_visible(row)) {
-                    if (primary) {
-                        buttons = (function() {
-                            var ρσ_Iter = [ row.querySelector(".item-primary-action") ], ρσ_Result = [], x;
-                            ρσ_Iter = ((typeof ρσ_Iter[Symbol.iterator] === "function") ? (ρσ_Iter instanceof Map ? ρσ_Iter.keys() : ρσ_Iter) : Object.keys(ρσ_Iter));
-                            for (var ρσ_Index of ρσ_Iter) {
-                                x = ρσ_Index;
-                                if (x) {
-                                    ρσ_Result.push(x);
-                                }
-                            }
-                            ρσ_Result = ρσ_list_constructor(ρσ_Result);
-                            return ρσ_Result;
-                        })();
-                    } else {
-                        buttons = side_action_buttons(row);
-                    }
-                    if (buttons.length) {
-                        buttons[ρσ_bound_index(min(action_index, buttons.length - 1), buttons)].focus();
-                        return true;
-                    }
-                }
-            }
-            if (is_visible(fallback)) {
-                fallback.focus();
-                return true;
-            }
-            return false;
-        };
-        if (!focus_item_action_near.__defaults__) Object.defineProperties(focus_item_action_near, {
-            __defaults__ : {value: {action_index:0, fallback:null, primary:false}},
-            __handles_kwarg_interpolation__ : {value: true},
-            __argnames__ : {value: ["container", "row_index", "action_index", "fallback", "primary"]},
-            __module__ : {value: "book_list.item_list"}
-        });
-
-        function focused_item_action(container) {
-            var active, primary, li, title;
-            active = document.activeElement;
-            if (!active || !active.classList || !container.contains(active)) {
-                return null;
-            }
-            primary = active.classList.contains("item-primary-action");
-            if (primary) {
-                if (active.item_pointer_focus) {
-                    return null;
-                }
-            } else if (!active.classList.contains("item-side-action")) {
-                return null;
-            }
-            li = active.closest("li");
-            title = li.querySelector(".item-title") || li.querySelector(".item-primary-action");
-            return (function(){
-                var ρσ_d = Object.create(null);
-                ρσ_d["row"] = Array.prototype.indexOf.call(li.parentNode.children, li);
-                ρσ_d["action"] = (primary) ? 0 : Array.prototype.indexOf.call(active.parentNode.children, active);
-                ρσ_d["title"] = (title) ? title.textContent : null;
-                ρσ_d["primary"] = primary;
-                return ρσ_d;
-            }).call(this);
-        };
-        if (!focused_item_action.__argnames__) Object.defineProperties(focused_item_action, {
-            __argnames__ : {value: ["container"]},
-            __module__ : {value: "book_list.item_list"}
-        });
-
-        function restore_item_action_focus(container, state) {
-            var ul, row_index, title, ρσ_unpack, i, row;
-            ul = container.querySelector("ul");
-            row_index = state.row;
-            if (state.title !== null) {
-                var ρσ_Iter182 = enumerate(ul.children);
-                ρσ_Iter182 = ((typeof ρσ_Iter182[Symbol.iterator] === "function") ? (ρσ_Iter182 instanceof Map ? ρσ_Iter182.keys() : ρσ_Iter182) : Object.keys(ρσ_Iter182));
-                for (var ρσ_Index182 of ρσ_Iter182) {
-                    ρσ_unpack = ρσ_Index182;
-                    i = ρσ_unpack[0];
-                    row = ρσ_unpack[1];
-                    title = row.querySelector(".item-title") || row.querySelector(".item-primary-action");
-                    if (title && title.textContent === state.title) {
-                        row_index = i;
-                        break;
-                    }
-                }
-            }
-            ρσ_interpolate_kwargs.call(this, focus_item_action_near, [ul, row_index, state.action].concat([ρσ_desugar_kwargs({primary: state.primary})]));
-        };
-        if (!restore_item_action_focus.__argnames__) Object.defineProperties(restore_item_action_focus, {
-            __argnames__ : {value: ["container", "state"]},
-            __module__ : {value: "book_list.item_list"}
-        });
-
-        function add_classes(elem, class_names) {
-            var cls;
-            var ρσ_Iter183 = (class_names || "").toString().split(/\s+/);
-            ρσ_Iter183 = ((typeof ρσ_Iter183[Symbol.iterator] === "function") ? (ρσ_Iter183 instanceof Map ? ρσ_Iter183.keys() : ρσ_Iter183) : Object.keys(ρσ_Iter183));
-            for (var ρσ_Index183 of ρσ_Iter183) {
-                cls = ρσ_Index183;
-                if (cls) {
-                    elem.classList.add(cls);
-                }
-            }
-        };
-        if (!add_classes.__argnames__) Object.defineProperties(add_classes, {
-            __argnames__ : {value: ["elem", "class_names"]},
-            __module__ : {value: "book_list.item_list"}
-        });
-
-        function build_list(container, items, subtitle) {
-            var c, focus_state, ul, has_icons, item, title_body, ic, tit, row, nm, description, li, s, x;
-            c = container;
-            focus_state = focused_item_action(c);
-            clear(c);
-            c.classList.add(CLASS_NAME);
-            if (subtitle) {
-                c.appendChild(ρσ_interpolate_kwargs.call(E, E.p, [subtitle].concat([ρσ_desugar_kwargs({style: "font-style:normal; font-weight:700; padding: 1em 1ex; border-bottom: var(--calibre-border-style-strong)"})])));
-            }
-            ul = E.ul();
-            c.appendChild(ul);
-            has_icons = false;
-            var ρσ_Iter184 = items;
-            ρσ_Iter184 = ((typeof ρσ_Iter184[Symbol.iterator] === "function") ? (ρσ_Iter184 instanceof Map ? ρσ_Iter184.keys() : ρσ_Iter184) : Object.keys(ρσ_Iter184));
-            for (var ρσ_Index184 of ρσ_Iter184) {
-                item = ρσ_Index184;
-                if (item.icon) {
-                    has_icons = true;
-                    break;
-                }
-            }
-            var ρσ_Iter185 = items;
-            ρσ_Iter185 = ((typeof ρσ_Iter185[Symbol.iterator] === "function") ? (ρσ_Iter185 instanceof Map ? ρσ_Iter185.keys() : ρσ_Iter185) : Object.keys(ρσ_Iter185));
-            for (var ρσ_Index185 of ρσ_Iter185) {
-                item = ρσ_Index185;
-                title_body = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({class_: "item-title-body"})]);
-                if (has_icons) {
-                    ic = "";
-                    if (item.icon) {
-                        ic = svgicon(item.icon);
-                    }
-                    title_body.appendChild(E.span(ic, " "));
-                }
-                tit = item.title;
-                if (typeof tit === "string") {
-                    tit = ρσ_interpolate_kwargs.call(E, E.span, [tit || ""].concat([ρσ_desugar_kwargs({class_: "item-title"})]));
-                }
-                title_body.appendChild(tit);
-                row = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({class_: "item-first-row"})]);
-                add_classes(row, item.row_class);
-                row.appendChild(title_body);
-                nm = item.nav_list_meta;
-                description = null;
-                if (nm && (nm.rating || nm.count)) {
-                    description = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({class_: "item-subtitle item-subtitle-nav"})]);
-                    if (nm.rating) {
-                        description.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [nm.rating].concat([ρσ_desugar_kwargs({class_: "item-subtitle-rating"})])));
-                    }
-                    if (nm.count) {
-                        description.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [nm.count].concat([ρσ_desugar_kwargs({class_: "item-subtitle-count"})])));
-                    }
-                    row.appendChild(description);
-                } else if (item.subtitle) {
-                    description = ρσ_interpolate_kwargs.call(E, E.div, [item.subtitle].concat([ρσ_desugar_kwargs({class_: "item-subtitle", style: "padding-top:1ex"})]));
-                    row.appendChild(description);
-                }
-                if (item.action) {
-                    make_primary_action(tit, description);
-                }
-                li = E.li(row);
-                add_classes(li, item.li_class);
-                ul.appendChild(li);
-                if (item.action) {
-                    li.addEventListener("click", item.action);
-                }
-                if (item.data) {
-                    li.dataset.userData = item.data;
-                }
-                if (ρσ_exists.d(item.side_actions).length) {
-                    s = li.style;
-                    s.display = "flex";
-                    s.alignItems = "center";
-                    li.firstChild.style.flexGrow = "10";
-                    li.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({style: "display: flex; align-items: center; margin-left: 0.5rem"})]));
-                    var ρσ_Iter186 = item.side_actions;
-                    ρσ_Iter186 = ((typeof ρσ_Iter186[Symbol.iterator] === "function") ? (ρσ_Iter186 instanceof Map ? ρσ_Iter186.keys() : ρσ_Iter186) : Object.keys(ρσ_Iter186));
-                    for (var ρσ_Index186 of ρσ_Iter186) {
-                        x = ρσ_Index186;
-                        li.lastChild.appendChild(ρσ_interpolate_kwargs.call(E, E.button, [svgicon(x.icon)].concat([ρσ_desugar_kwargs({type: "button", class_: "simple-link item-side-action", aria_disabled: (x.action) ? "false" : "true", title: x.tooltip || "", aria_label: x.tooltip || "", onclick: side_action.bind(null, x.action)})])));
-                    }
-                }
-            }
-            if (focus_state) {
-                restore_item_action_focus(c, focus_state);
-            }
-        };
-        if (!build_list.__argnames__) Object.defineProperties(build_list, {
-            __argnames__ : {value: ["container", "items", "subtitle"]},
-            __module__ : {value: "book_list.item_list"}
-        });
-
-        function create_side_action() {
-            var icon = ( 0 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true) ? undefined : arguments[0];
-            var action = (arguments[1] === undefined || ( 1 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_side_action.__defaults__.action : arguments[1];
-            var tooltip = (arguments[2] === undefined || ( 2 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_side_action.__defaults__.tooltip : arguments[2];
-            var ρσ_kwargs_obj = arguments[arguments.length-1];
-            if (ρσ_kwargs_obj === null || typeof ρσ_kwargs_obj !== "object" || ρσ_kwargs_obj [ρσ_kwargs_symbol] !== true) ρσ_kwargs_obj = {};
-            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "action")){
-                action = ρσ_kwargs_obj.action;
-            }
-            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "tooltip")){
-                tooltip = ρσ_kwargs_obj.tooltip;
-            }
-            return (function(){
-                var ρσ_d = Object.create(null);
-                ρσ_d["icon"] = icon;
-                ρσ_d["action"] = action;
-                ρσ_d["tooltip"] = tooltip;
-                return ρσ_d;
-            }).call(this);
-        };
-        if (!create_side_action.__defaults__) Object.defineProperties(create_side_action, {
-            __defaults__ : {value: {action:null, tooltip:null}},
-            __handles_kwarg_interpolation__ : {value: true},
-            __argnames__ : {value: ["icon", "action", "tooltip"]},
-            __module__ : {value: "book_list.item_list"}
-        });
-
-        function create_item() {
-            var title = ( 0 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true) ? undefined : arguments[0];
-            var action = (arguments[1] === undefined || ( 1 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_item.__defaults__.action : arguments[1];
-            var subtitle = (arguments[2] === undefined || ( 2 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_item.__defaults__.subtitle : arguments[2];
-            var icon = (arguments[3] === undefined || ( 3 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_item.__defaults__.icon : arguments[3];
-            var data = (arguments[4] === undefined || ( 4 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_item.__defaults__.data : arguments[4];
-            var side_actions = (arguments[5] === undefined || ( 5 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_item.__defaults__.side_actions : arguments[5];
-            var nav_list_meta = (arguments[6] === undefined || ( 6 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_item.__defaults__.nav_list_meta : arguments[6];
-            var li_class = (arguments[7] === undefined || ( 7 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_item.__defaults__.li_class : arguments[7];
-            var row_class = (arguments[8] === undefined || ( 8 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_item.__defaults__.row_class : arguments[8];
-            var ρσ_kwargs_obj = arguments[arguments.length-1];
-            if (ρσ_kwargs_obj === null || typeof ρσ_kwargs_obj !== "object" || ρσ_kwargs_obj [ρσ_kwargs_symbol] !== true) ρσ_kwargs_obj = {};
-            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "action")){
-                action = ρσ_kwargs_obj.action;
-            }
-            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "subtitle")){
-                subtitle = ρσ_kwargs_obj.subtitle;
-            }
-            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "icon")){
-                icon = ρσ_kwargs_obj.icon;
-            }
-            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "data")){
-                data = ρσ_kwargs_obj.data;
-            }
-            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "side_actions")){
-                side_actions = ρσ_kwargs_obj.side_actions;
-            }
-            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "nav_list_meta")){
-                nav_list_meta = ρσ_kwargs_obj.nav_list_meta;
-            }
-            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "li_class")){
-                li_class = ρσ_kwargs_obj.li_class;
-            }
-            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "row_class")){
-                row_class = ρσ_kwargs_obj.row_class;
-            }
-            return (function(){
-                var ρσ_d = Object.create(null);
-                ρσ_d["title"] = title;
-                ρσ_d["action"] = action;
-                ρσ_d["subtitle"] = subtitle;
-                ρσ_d["icon"] = icon;
-                ρσ_d["data"] = data;
-                ρσ_d["side_actions"] = side_actions || [];
-                ρσ_d["nav_list_meta"] = nav_list_meta;
-                ρσ_d["li_class"] = li_class;
-                ρσ_d["row_class"] = row_class;
-                return ρσ_d;
-            }).call(this);
-        };
-        if (!create_item.__defaults__) Object.defineProperties(create_item, {
-            __defaults__ : {value: {action:null, subtitle:null, icon:null, data:null, side_actions:null, nav_list_meta:null, li_class:null, row_class:null}},
-            __handles_kwarg_interpolation__ : {value: true},
-            __argnames__ : {value: ["title", "action", "subtitle", "icon", "data", "side_actions", "nav_list_meta", "li_class", "row_class"]},
-            __module__ : {value: "book_list.item_list"}
-        });
-
-        function create_item_list() {
-            var container = ( 0 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true) ? undefined : arguments[0];
-            var items = ( 1 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true) ? undefined : arguments[1];
-            var subtitle = (arguments[2] === undefined || ( 2 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_item_list.__defaults__.subtitle : arguments[2];
-            var ρσ_kwargs_obj = arguments[arguments.length-1];
-            if (ρσ_kwargs_obj === null || typeof ρσ_kwargs_obj !== "object" || ρσ_kwargs_obj [ρσ_kwargs_symbol] !== true) ρσ_kwargs_obj = {};
-            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "subtitle")){
-                subtitle = ρσ_kwargs_obj.subtitle;
-            }
-            build_list(container, items, subtitle);
-        };
-        if (!create_item_list.__defaults__) Object.defineProperties(create_item_list, {
-            __defaults__ : {value: {subtitle:null}},
-            __handles_kwarg_interpolation__ : {value: true},
-            __argnames__ : {value: ["container", "items", "subtitle"]},
-            __module__ : {value: "book_list.item_list"}
-        });
-
-        ρσ_modules["book_list.item_list"].CLASS_NAME = CLASS_NAME;
-        ρσ_modules["book_list.item_list"].side_action = side_action;
-        ρσ_modules["book_list.item_list"].primary_action_key_event = primary_action_key_event;
-        ρσ_modules["book_list.item_list"].primary_action_pointer_down = primary_action_pointer_down;
-        ρσ_modules["book_list.item_list"].primary_action_blur = primary_action_blur;
-        ρσ_modules["book_list.item_list"].make_primary_action = make_primary_action;
-        ρσ_modules["book_list.item_list"].is_visible = is_visible;
-        ρσ_modules["book_list.item_list"].side_action_buttons = side_action_buttons;
-        ρσ_modules["book_list.item_list"].focus_item_action_near = focus_item_action_near;
-        ρσ_modules["book_list.item_list"].focused_item_action = focused_item_action;
-        ρσ_modules["book_list.item_list"].restore_item_action_focus = restore_item_action_focus;
-        ρσ_modules["book_list.item_list"].add_classes = add_classes;
-        ρσ_modules["book_list.item_list"].build_list = build_list;
-        ρσ_modules["book_list.item_list"].create_side_action = create_side_action;
-        ρσ_modules["book_list.item_list"].create_item = create_item;
-        ρσ_modules["book_list.item_list"].create_item_list = create_item_list;
     })();
 
     (function(){
@@ -28692,10 +28610,10 @@ return this.__repr__();
                 button.addEventListener("click", trigger);
             }
             if (associated_widgets !== null) {
-                var ρσ_Iter187 = associated_widgets;
-                ρσ_Iter187 = ((typeof ρσ_Iter187[Symbol.iterator] === "function") ? (ρσ_Iter187 instanceof Map ? ρσ_Iter187.keys() : ρσ_Iter187) : Object.keys(ρσ_Iter187));
-                for (var ρσ_Index187 of ρσ_Iter187) {
-                    w = ρσ_Index187;
+                var ρσ_Iter188 = associated_widgets;
+                ρσ_Iter188 = ((typeof ρσ_Iter188[Symbol.iterator] === "function") ? (ρσ_Iter188 instanceof Map ? ρσ_Iter188.keys() : ρσ_Iter188) : Object.keys(ρσ_Iter188));
+                for (var ρσ_Index188 of ρσ_Iter188) {
+                    w = ρσ_Index188;
                     ewc.add_associated_widget(w);
                 }
             }
@@ -28775,6 +28693,1208 @@ return this.__repr__();
         ρσ_modules.complete.EditWithComplete = EditWithComplete;
         ρσ_modules.complete.create_search_bar = create_search_bar;
         ρσ_modules.complete.create_simple_input_with_history = create_simple_input_with_history;
+    })();
+
+    (function(){
+        var __name__ = "read_book.toc";
+        var E = ρσ_modules.elementmaker.E;
+
+        var _ = ρσ_modules.gettext.gettext;
+
+        var create_search_bar = ρσ_modules.complete.create_search_bar;
+
+        var ensure_id = ρσ_modules.dom.ensure_id;
+        var set_css = ρσ_modules.dom.set_css;
+        var svgicon = ρσ_modules.dom.svgicon;
+
+        var error_dialog = ρσ_modules.modals.error_dialog;
+
+        var position_for_anchor = ρσ_modules["read_book.anchor_visibility"].position_for_anchor;
+
+        var current_book = ρσ_modules["read_book.globals"].current_book;
+        var current_layout_mode = ρσ_modules["read_book.globals"].current_layout_mode;
+        var current_spine_item = ρσ_modules["read_book.globals"].current_spine_item;
+        var get_boss = ρσ_modules["read_book.globals"].get_boss;
+        var set_toc_anchor_map = ρσ_modules["read_book.globals"].set_toc_anchor_map;
+        var toc_anchor_map = ρσ_modules["read_book.globals"].toc_anchor_map;
+
+        var scroll_viewport = ρσ_modules["read_book.viewport"].scroll_viewport;
+
+        var create_tree = ρσ_modules.widgets.create_tree;
+        var find_text_in_tree = ρσ_modules.widgets.find_text_in_tree;
+        var scroll_tree_item_into_view = ρσ_modules.widgets.scroll_tree_item_into_view;
+
+        function update_visible_toc_nodes(visible_anchors) {
+            update_visible_toc_nodes.data = visible_anchors;
+        };
+        if (!update_visible_toc_nodes.__argnames__) Object.defineProperties(update_visible_toc_nodes, {
+            __argnames__ : {value: ["visible_anchors"]},
+            __module__ : {value: "read_book.toc"}
+        });
+
+        update_visible_toc_nodes.data = Object.create(null);
+        function iter_toc_descendants(node, callback) {
+            var child;
+            var ρσ_Iter189 = node.children;
+            ρσ_Iter189 = ((typeof ρσ_Iter189[Symbol.iterator] === "function") ? (ρσ_Iter189 instanceof Map ? ρσ_Iter189.keys() : ρσ_Iter189) : Object.keys(ρσ_Iter189));
+            for (var ρσ_Index189 of ρσ_Iter189) {
+                child = ρσ_Index189;
+                if (callback(child)) {
+                    return;
+                }
+                iter_toc_descendants(child, callback);
+            }
+        };
+        if (!iter_toc_descendants.__argnames__) Object.defineProperties(iter_toc_descendants, {
+            __argnames__ : {value: ["node", "callback"]},
+            __module__ : {value: "read_book.toc"}
+        });
+
+        function get_toc_nodes_bordering_spine_item(toc, csi) {
+            var spine, ρσ_unpack, spine_before, spine_after, which, before, after, prev, name;
+            toc = toc || current_book().manifest.toc;
+            csi = csi || current_spine_item();
+            spine = current_book().manifest.spine;
+            ρσ_unpack = [Object.create(null), Object.create(null)];
+            spine_before = ρσ_unpack[0];
+            spine_after = ρσ_unpack[1];
+            which = spine_before;
+            before = after = prev = null;
+            var ρσ_Iter190 = spine;
+            ρσ_Iter190 = ((typeof ρσ_Iter190[Symbol.iterator] === "function") ? (ρσ_Iter190 instanceof Map ? ρσ_Iter190.keys() : ρσ_Iter190) : Object.keys(ρσ_Iter190));
+            for (var ρσ_Index190 of ρσ_Iter190) {
+                name = ρσ_Index190;
+                if (name === csi) {
+                    which = spine_after;
+                } else {
+                    which[(typeof name === "number" && name < 0) ? which.length + name : name] = true;
+                }
+            }
+            iter_toc_descendants(toc, (function() {
+                var ρσ_anonfunc = function (node) {
+                    if (node.dest) {
+                        if (spine_before[ρσ_bound_index(node.dest, spine_before)]) {
+                            prev = node;
+                        } else if (spine_after[ρσ_bound_index(node.dest, spine_after)]) {
+                            if (!before) {
+                                before = prev;
+                            }
+                            if (!after) {
+                                after = node;
+                            }
+                            return true;
+                        }
+                    }
+                };
+                if (!ρσ_anonfunc.__argnames__) Object.defineProperties(ρσ_anonfunc, {
+                    __argnames__ : {value: ["node"]},
+                    __module__ : {value: "read_book.toc"}
+                });
+                return ρσ_anonfunc;
+            })());
+            if (!before && prev !== null) {
+                before = prev;
+            }
+            return [before, after];
+        };
+        if (!get_toc_nodes_bordering_spine_item.__argnames__) Object.defineProperties(get_toc_nodes_bordering_spine_item, {
+            __argnames__ : {value: ["toc", "csi"]},
+            __module__ : {value: "read_book.toc"}
+        });
+
+        function get_border_nodes(toc, id_map) {
+            var data, ρσ_unpack, before, after, sb, sa;
+            data = update_visible_toc_nodes.data;
+            ρσ_unpack = [data.before, data.after];
+            before = ρσ_unpack[0];
+            after = ρσ_unpack[1];
+            if (before) {
+                before = id_map[(typeof before === "number" && before < 0) ? id_map.length + before : before];
+            }
+            if (after) {
+                after = id_map[(typeof after === "number" && after < 0) ? id_map.length + after : after];
+            }
+            if (before && after) {
+                return [before, after];
+            }
+            ρσ_unpack = get_toc_nodes_bordering_spine_item(toc);
+ρσ_unpack = ρσ_unpack_asarray(2, ρσ_unpack);
+            sb = ρσ_unpack[0];
+            sa = ρσ_unpack[1];
+            before = before || sb;
+            after = after || sa;
+            return [before, after];
+        };
+        if (!get_border_nodes.__argnames__) Object.defineProperties(get_border_nodes, {
+            __argnames__ : {value: ["toc", "id_map"]},
+            __module__ : {value: "read_book.toc"}
+        });
+
+        function family_for_toc_node(toc_node_id, parent_map, id_map) {
+            var toc, ρσ_unpack, family, node, parent;
+            if (!id_map || !parent_map) {
+                toc = current_book().manifest.toc;
+                ρσ_unpack = get_toc_maps(toc);
+ρσ_unpack = ρσ_unpack_asarray(2, ρσ_unpack);
+                parent_map = ρσ_unpack[0];
+                id_map = ρσ_unpack[1];
+            }
+            family = [];
+            node = id_map[(typeof toc_node_id === "number" && toc_node_id < 0) ? id_map.length + toc_node_id : toc_node_id];
+            while (node && node.title) {
+                family.unshift(node);
+                parent = parent_map[ρσ_bound_index(node.id, parent_map)];
+                node = null;
+                if (parent) {
+                    node = id_map[ρσ_bound_index(parent.id, id_map)];
+                }
+            }
+            return family;
+        };
+        if (!family_for_toc_node.__argnames__) Object.defineProperties(family_for_toc_node, {
+            __argnames__ : {value: ["toc_node_id", "parent_map", "id_map"]},
+            __module__ : {value: "read_book.toc"}
+        });
+
+        function get_page_list_id_map(page_list) {
+            return (function() {
+                var ρσ_Iter = page_list, ρσ_Result = Object.create(null), x;
+                ρσ_Iter = ((typeof ρσ_Iter[Symbol.iterator] === "function") ? (ρσ_Iter instanceof Map ? ρσ_Iter.keys() : ρσ_Iter) : Object.keys(ρσ_Iter));
+                for (var ρσ_Index of ρσ_Iter) {
+                    x = ρσ_Index;
+                    ρσ_Result[x.id] = (x);
+                }
+                return ρσ_Result;
+            })();
+        };
+        if (!get_page_list_id_map.__argnames__) Object.defineProperties(get_page_list_id_map, {
+            __argnames__ : {value: ["page_list"]},
+            __module__ : {value: "read_book.toc"}
+        });
+
+        function get_page_list_before(page_list, id_map) {
+            var csi, spine, ρσ_unpack, spine_before, spine_after, which, before, prev, name, item;
+            csi = csi || current_spine_item();
+            spine = current_book().manifest.spine;
+            ρσ_unpack = [Object.create(null), Object.create(null)];
+            spine_before = ρσ_unpack[0];
+            spine_after = ρσ_unpack[1];
+            which = spine_before;
+            before = prev = null;
+            var ρσ_Iter191 = spine;
+            ρσ_Iter191 = ((typeof ρσ_Iter191[Symbol.iterator] === "function") ? (ρσ_Iter191 instanceof Map ? ρσ_Iter191.keys() : ρσ_Iter191) : Object.keys(ρσ_Iter191));
+            for (var ρσ_Index191 of ρσ_Iter191) {
+                name = ρσ_Index191;
+                if (name === csi) {
+                    which = spine_after;
+                } else {
+                    which[(typeof name === "number" && name < 0) ? which.length + name : name] = true;
+                }
+            }
+            var ρσ_Iter192 = page_list;
+            ρσ_Iter192 = ((typeof ρσ_Iter192[Symbol.iterator] === "function") ? (ρσ_Iter192 instanceof Map ? ρσ_Iter192.keys() : ρσ_Iter192) : Object.keys(ρσ_Iter192));
+            for (var ρσ_Index192 of ρσ_Iter192) {
+                item = ρσ_Index192;
+                if (item.dest) {
+                    if (spine_before[ρσ_bound_index(item.dest, spine_before)]) {
+                        prev = item;
+                    } else if (spine_after[ρσ_bound_index(item.dest, spine_after)]) {
+                        if (!before) {
+                            before = prev;
+                        }
+                        break;
+                    }
+                }
+            }
+            return before;
+        };
+        if (!get_page_list_before.__argnames__) Object.defineProperties(get_page_list_before, {
+            __argnames__ : {value: ["page_list", "id_map"]},
+            __module__ : {value: "read_book.toc"}
+        });
+
+        function get_current_pagelist_items() {
+            var ans, page_list, data, id_map, before;
+            ans = Object.create(null);
+            page_list = current_book().manifest.page_list;
+            data = ρσ_exists.d(update_visible_toc_nodes.data).page_list;
+            if (!data || !page_list) {
+                return ans;
+            }
+            id_map = get_page_list_id_map(page_list);
+            if (data.has_visible) {
+                ans = data.visible_anchors;
+            } else {
+                if (ρσ_exists.n(data.before)) {
+                    ans[ρσ_bound_index(data.before, ans)] = true;
+                } else {
+                    before = get_page_list_before(page_list, id_map);
+                    if ((typeof before !== "undefined" && before !== null)) {
+                        ans[ρσ_bound_index(before.id, ans)] = true;
+                    }
+                }
+            }
+            return (function() {
+                var ρσ_Iter = Object.keys(ans), ρσ_Result = [], x;
+                ρσ_Iter = ((typeof ρσ_Iter[Symbol.iterator] === "function") ? (ρσ_Iter instanceof Map ? ρσ_Iter.keys() : ρσ_Iter) : Object.keys(ρσ_Iter));
+                for (var ρσ_Index of ρσ_Iter) {
+                    x = ρσ_Index;
+                    ρσ_Result.push(id_map[(typeof x === "number" && x < 0) ? id_map.length + x : x]);
+                }
+                ρσ_Result = ρσ_list_constructor(ρσ_Result);
+                return ρσ_Result;
+            })();
+        };
+        if (!get_current_pagelist_items.__module__) Object.defineProperties(get_current_pagelist_items, {
+            __module__ : {value: "read_book.toc"}
+        });
+
+        function get_current_toc_nodes() {
+            var toc, ρσ_unpack, parent_map, id_map, data, ans, before, r, fam, x;
+            toc = current_book().manifest.toc;
+            ρσ_unpack = get_toc_maps(toc);
+ρσ_unpack = ρσ_unpack_asarray(2, ρσ_unpack);
+            parent_map = ρσ_unpack[0];
+            id_map = ρσ_unpack[1];
+            data = update_visible_toc_nodes.data;
+            ans = Object.create(null);
+            if (data.has_visible) {
+                ans = data.visible_anchors;
+            } else {
+                if (data.before) {
+                    ans[ρσ_bound_index(data.before, ans)] = true;
+                } else {
+                    before = get_border_nodes(toc, id_map)[0];
+                    if (before) {
+                        ans[ρσ_bound_index(before.id, ans)] = true;
+                    }
+                }
+            }
+            r = [];
+            var ρσ_Iter193 = Object.keys(ans);
+            ρσ_Iter193 = ((typeof ρσ_Iter193[Symbol.iterator] === "function") ? (ρσ_Iter193 instanceof Map ? ρσ_Iter193.keys() : ρσ_Iter193) : Object.keys(ρσ_Iter193));
+            for (var ρσ_Index193 of ρσ_Iter193) {
+                x = ρσ_Index193;
+                fam = family_for_toc_node(x, parent_map, id_map);
+                if ((typeof fam !== "undefined" && fam !== null ? fam : Object.create(null)).length) {
+                    r.push(fam);
+                }
+            }
+            return r;
+        };
+        if (!get_current_toc_nodes.__module__) Object.defineProperties(get_current_toc_nodes, {
+            __module__ : {value: "read_book.toc"}
+        });
+
+        function get_highlighted_toc_nodes(toc, parent_map, id_map, skip_parents) {
+            var data, ans, before, p, node_id;
+            data = update_visible_toc_nodes.data;
+            ans = Object.create(null);
+            if (data.has_visible) {
+                ans = data.visible_anchors;
+            } else {
+                if (data.before) {
+                    ans[ρσ_bound_index(data.before, ans)] = true;
+                } else {
+                    before = get_border_nodes(toc, id_map)[0];
+                    if (before) {
+                        ans[ρσ_bound_index(before.id, ans)] = true;
+                    }
+                }
+            }
+            if (!skip_parents) {
+                var ρσ_Iter194 = Object.keys(ans);
+                ρσ_Iter194 = ((typeof ρσ_Iter194[Symbol.iterator] === "function") ? (ρσ_Iter194 instanceof Map ? ρσ_Iter194.keys() : ρσ_Iter194) : Object.keys(ρσ_Iter194));
+                for (var ρσ_Index194 of ρσ_Iter194) {
+                    node_id = ρσ_Index194;
+                    p = parent_map[(typeof node_id === "number" && node_id < 0) ? parent_map.length + node_id : node_id];
+                    while (p && p.title) {
+                        ans[ρσ_bound_index(p.id, ans)] = true;
+                        p = parent_map[ρσ_bound_index(p.id, parent_map)];
+                    }
+                }
+            }
+            return ans;
+        };
+        if (!get_highlighted_toc_nodes.__argnames__) Object.defineProperties(get_highlighted_toc_nodes, {
+            __argnames__ : {value: ["toc", "parent_map", "id_map", "skip_parents"]},
+            __module__ : {value: "read_book.toc"}
+        });
+
+        function get_toc_maps(toc) {
+            var ρσ_unpack, parent_map, id_map;
+            if (!toc) {
+                toc = current_book().manifest.toc;
+            }
+            ρσ_unpack = [Object.create(null), Object.create(null)];
+            parent_map = ρσ_unpack[0];
+            id_map = ρσ_unpack[1];
+            function process_node(node, parent) {
+                var c;
+                id_map[ρσ_bound_index(node.id, id_map)] = node;
+                parent_map[ρσ_bound_index(node.id, parent_map)] = parent;
+                var ρσ_Iter195 = node.children;
+                ρσ_Iter195 = ((typeof ρσ_Iter195[Symbol.iterator] === "function") ? (ρσ_Iter195 instanceof Map ? ρσ_Iter195.keys() : ρσ_Iter195) : Object.keys(ρσ_Iter195));
+                for (var ρσ_Index195 of ρσ_Iter195) {
+                    c = ρσ_Index195;
+                    process_node(c, node);
+                }
+            };
+            if (!process_node.__argnames__) Object.defineProperties(process_node, {
+                __argnames__ : {value: ["node", "parent"]},
+                __module__ : {value: "read_book.toc"}
+            });
+
+            process_node(toc);
+            return [parent_map, id_map];
+        };
+        if (!get_toc_maps.__argnames__) Object.defineProperties(get_toc_maps, {
+            __argnames__ : {value: ["toc"]},
+            __module__ : {value: "read_book.toc"}
+        });
+
+        function get_book_mark_title() {
+            var toc, ρσ_unpack, parent_map, id_map, highlighted_toc_nodes, node, node_id;
+            toc = current_book().manifest.toc;
+            ρσ_unpack = get_toc_maps(toc);
+ρσ_unpack = ρσ_unpack_asarray(2, ρσ_unpack);
+            parent_map = ρσ_unpack[0];
+            id_map = ρσ_unpack[1];
+            highlighted_toc_nodes = get_highlighted_toc_nodes(toc, parent_map, id_map, true);
+            var ρσ_Iter196 = Object.keys(highlighted_toc_nodes);
+            ρσ_Iter196 = ((typeof ρσ_Iter196[Symbol.iterator] === "function") ? (ρσ_Iter196 instanceof Map ? ρσ_Iter196.keys() : ρσ_Iter196) : Object.keys(ρσ_Iter196));
+            for (var ρσ_Index196 of ρσ_Iter196) {
+                node_id = ρσ_Index196;
+                node = id_map[(typeof node_id === "number" && node_id < 0) ? id_map.length + node_id : node_id];
+                if (node.title) {
+                    return node.title;
+                }
+            }
+            return "";
+        };
+        if (!get_book_mark_title.__module__) Object.defineProperties(get_book_mark_title, {
+            __module__ : {value: "read_book.toc"}
+        });
+
+        function create_toc_tree(toc, onclick) {
+            var ρσ_unpack, parent_map, id_map, highlighted_toc_nodes;
+            ρσ_unpack = get_toc_maps(toc);
+ρσ_unpack = ρσ_unpack_asarray(2, ρσ_unpack);
+            parent_map = ρσ_unpack[0];
+            id_map = ρσ_unpack[1];
+            highlighted_toc_nodes = get_highlighted_toc_nodes(toc, parent_map, id_map);
+            function populate_data(node, li, a) {
+                var title;
+                li.dataset.tocDest = node.dest || "";
+                li.dataset.tocFrag = node.frag || "";
+                title = node.title || "";
+                if (highlighted_toc_nodes[ρσ_bound_index(node.id, highlighted_toc_nodes)]) {
+                    a.appendChild(E.b(E.i(title)));
+                } else {
+                    a.textContent = title;
+                }
+            };
+            if (!populate_data.__argnames__) Object.defineProperties(populate_data, {
+                __argnames__ : {value: ["node", "li", "a"]},
+                __module__ : {value: "read_book.toc"}
+            });
+
+            return create_tree(toc, populate_data, onclick);
+        };
+        if (!create_toc_tree.__argnames__) Object.defineProperties(create_toc_tree, {
+            __argnames__ : {value: ["toc", "onclick"]},
+            __module__ : {value: "read_book.toc"}
+        });
+
+        function do_search(text) {
+            var container, a;
+            container = document.getElementById(this);
+            a = find_text_in_tree(container, text);
+            if (!text) {
+                return;
+            }
+            if (!a) {
+                return error_dialog(_("No matches found"), _("The text \"{}\" was not found in the Table of Contents").format(text));
+            }
+            scroll_tree_item_into_view(a);
+        };
+        if (!do_search.__argnames__) Object.defineProperties(do_search, {
+            __argnames__ : {value: ["text"]},
+            __module__ : {value: "read_book.toc"}
+        });
+
+        function create_toc_panel(book, container, onclick) {
+            var toc_panel, toc_panel_id, search_button, t, search_bar, child;
+            function handle_click(event, li) {
+                if (event.button === 0) {
+                    onclick(li.dataset.tocDest, li.dataset.tocFrag);
+                }
+            };
+            if (!handle_click.__argnames__) Object.defineProperties(handle_click, {
+                __argnames__ : {value: ["event", "li"]},
+                __module__ : {value: "read_book.toc"}
+            });
+
+            toc_panel = create_toc_tree(book.manifest.toc, handle_click);
+            toc_panel_id = ensure_id(toc_panel);
+            ρσ_interpolate_kwargs.call(this, set_css, [container].concat([ρσ_desugar_kwargs({display: "flex", flex_direction: "column", height: "100%", min_height: "100%", overflow: "hidden", max_height: "100vh", max_width: "100vw"})]));
+            ρσ_interpolate_kwargs.call(this, set_css, [toc_panel].concat([ρσ_desugar_kwargs({flex_grow: "10"})]));
+            container.appendChild(toc_panel);
+            search_button = ρσ_interpolate_kwargs.call(E, E.a, [svgicon("search")].concat([ρσ_desugar_kwargs({class_: "calibre-icon-button", href: "javascript:void(0)", title: _("Search"), onmousedown: (function() {
+                var ρσ_anonfunc = function (e) {
+                    e.preventDefault();
+                };
+                if (!ρσ_anonfunc.__argnames__) Object.defineProperties(ρσ_anonfunc, {
+                    __argnames__ : {value: ["e"]},
+                    __module__ : {value: "read_book.toc"}
+                });
+                return ρσ_anonfunc;
+            })()})]));
+            t = _("Search Table of Contents");
+            search_bar = ρσ_interpolate_kwargs.call(this, create_search_bar, [do_search.bind(toc_panel_id), "search-book-toc"].concat([ρσ_desugar_kwargs({button: search_button, placeholder: t})]));
+            ρσ_interpolate_kwargs.call(this, set_css, [search_bar].concat([ρσ_desugar_kwargs({flex_grow: "10", margin_right: "1em"})]));
+            container.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [search_bar, search_button].concat([ρσ_desugar_kwargs({style: "margin: 1ex 1em; display: flex; align-items: center"})])));
+            var ρσ_Iter197 = container.childNodes;
+            ρσ_Iter197 = ((typeof ρσ_Iter197[Symbol.iterator] === "function") ? (ρσ_Iter197 instanceof Map ? ρσ_Iter197.keys() : ρσ_Iter197) : Object.keys(ρσ_Iter197));
+            for (var ρσ_Index197 of ρσ_Iter197) {
+                child = ρσ_Index197;
+                child.style.flexShrink = "0";
+            }
+            toc_panel.style.flexGrow = "100";
+            toc_panel.style.flexShrink = "1";
+            toc_panel.style.overflow = "auto";
+        };
+        if (!create_toc_panel.__argnames__) Object.defineProperties(create_toc_panel, {
+            __argnames__ : {value: ["book", "container", "onclick"]},
+            __module__ : {value: "read_book.toc"}
+        });
+
+        function recalculate_toc_anchor_positions(tam, plam) {
+            var name, am, anchors, pos_map, ρσ_unpack, i, anchor, anchor_funcs, current_map;
+            name = current_spine_item().name;
+            am = Object.create(null);
+            anchors = [];
+            pos_map = Object.create(null);
+            var ρσ_Iter198 = enumerate(tam[(typeof name === "number" && name < 0) ? tam.length + name : name] || []);
+            ρσ_Iter198 = ((typeof ρσ_Iter198[Symbol.iterator] === "function") ? (ρσ_Iter198 instanceof Map ? ρσ_Iter198.keys() : ρσ_Iter198) : Object.keys(ρσ_Iter198));
+            for (var ρσ_Index198 of ρσ_Iter198) {
+                ρσ_unpack = ρσ_Index198;
+                i = ρσ_unpack[0];
+                anchor = ρσ_unpack[1];
+                am[ρσ_bound_index(anchor.id, am)] = position_for_anchor(anchor.frag);
+                anchors.push(anchor.id);
+                pos_map[ρσ_bound_index(anchor.id, pos_map)] = i;
+            }
+            anchor_funcs = get_boss().anchor_funcs;
+            anchors.sort((function() {
+                var ρσ_anonfunc = function (a, b) {
+                    return anchor_funcs.cmp(am[(typeof a === "number" && a < 0) ? am.length + a : a], am[(typeof b === "number" && b < 0) ? am.length + b : b]) || pos_map[(typeof a === "number" && a < 0) ? pos_map.length + a : a] - pos_map[(typeof b === "number" && b < 0) ? pos_map.length + b : b];
+                };
+                if (!ρσ_anonfunc.__argnames__) Object.defineProperties(ρσ_anonfunc, {
+                    __argnames__ : {value: ["a", "b"]},
+                    __module__ : {value: "read_book.toc"}
+                });
+                return ρσ_anonfunc;
+            })());
+            current_map = (function(){
+                var ρσ_d = Object.create(null);
+                ρσ_d["layout_mode"] = current_layout_mode();
+                ρσ_d["width"] = scroll_viewport.width();
+                ρσ_d["height"] = scroll_viewport.height();
+                ρσ_d["pos_map"] = am;
+                ρσ_d["sorted_anchors"] = anchors;
+                return ρσ_d;
+            }).call(this);
+            am = Object.create(null);
+            anchors = [];
+            pos_map = Object.create(null);
+            if (plam) {
+                var ρσ_Iter199 = enumerate(plam[(typeof name === "number" && name < 0) ? plam.length + name : name] || []);
+                ρσ_Iter199 = ((typeof ρσ_Iter199[Symbol.iterator] === "function") ? (ρσ_Iter199 instanceof Map ? ρσ_Iter199.keys() : ρσ_Iter199) : Object.keys(ρσ_Iter199));
+                for (var ρσ_Index199 of ρσ_Iter199) {
+                    ρσ_unpack = ρσ_Index199;
+                    i = ρσ_unpack[0];
+                    anchor = ρσ_unpack[1];
+                    am[ρσ_bound_index(anchor.id, am)] = position_for_anchor(anchor.frag, true);
+                    anchors.push(anchor.id);
+                    pos_map[ρσ_bound_index(anchor.id, pos_map)] = i;
+                }
+            }
+            anchors.sort((function() {
+                var ρσ_anonfunc = function (a, b) {
+                    return anchor_funcs.cmp(am[(typeof a === "number" && a < 0) ? am.length + a : a], am[(typeof b === "number" && b < 0) ? am.length + b : b]) || pos_map[(typeof a === "number" && a < 0) ? pos_map.length + a : a] - pos_map[(typeof b === "number" && b < 0) ? pos_map.length + b : b];
+                };
+                if (!ρσ_anonfunc.__argnames__) Object.defineProperties(ρσ_anonfunc, {
+                    __argnames__ : {value: ["a", "b"]},
+                    __module__ : {value: "read_book.toc"}
+                });
+                return ρσ_anonfunc;
+            })());
+            current_map.page_list_pos_map = am;
+            current_map.page_list_sorted_anchors = anchors;
+            set_toc_anchor_map(current_map);
+            return current_map;
+        };
+        if (!recalculate_toc_anchor_positions.__argnames__) Object.defineProperties(recalculate_toc_anchor_positions, {
+            __argnames__ : {value: ["tam", "plam"]},
+            __module__ : {value: "read_book.toc"}
+        });
+
+        function toc_anchor_map_is_current() {
+            var current_map;
+            current_map = toc_anchor_map();
+            return bool(current_map && current_map.layout_mode === current_layout_mode() && current_map.width === scroll_viewport.width() && current_map.height === scroll_viewport.height());
+        };
+        if (!toc_anchor_map_is_current.__module__) Object.defineProperties(toc_anchor_map_is_current, {
+            __module__ : {value: "read_book.toc"}
+        });
+
+        function current_toc_anchor_map(tam, plam) {
+            if (toc_anchor_map_is_current()) {
+                return toc_anchor_map();
+            }
+            return recalculate_toc_anchor_positions(tam, plam);
+        };
+        if (!current_toc_anchor_map.__argnames__) Object.defineProperties(current_toc_anchor_map, {
+            __argnames__ : {value: ["tam", "plam"]},
+            __module__ : {value: "read_book.toc"}
+        });
+
+        function update_visible_toc_anchors(toc_anchor_map, page_list_anchor_map, recalculate) {
+            var anchor_funcs, tam, before, after, visible_anchors, has_visible, pos, visibility, anchor_id, ans;
+            if (recalculate) {
+                recalculate_toc_anchor_positions(toc_anchor_map, page_list_anchor_map);
+            }
+            anchor_funcs = get_boss().anchor_funcs;
+            tam = current_toc_anchor_map(toc_anchor_map, page_list_anchor_map);
+            before = after = null;
+            visible_anchors = Object.create(null);
+            has_visible = false;
+            var ρσ_Iter200 = tam.sorted_anchors;
+            ρσ_Iter200 = ((typeof ρσ_Iter200[Symbol.iterator] === "function") ? (ρσ_Iter200 instanceof Map ? ρσ_Iter200.keys() : ρσ_Iter200) : Object.keys(ρσ_Iter200));
+            for (var ρσ_Index200 of ρσ_Iter200) {
+                anchor_id = ρσ_Index200;
+                pos = (ρσ_expr_temp = tam.pos_map)[(typeof anchor_id === "number" && anchor_id < 0) ? ρσ_expr_temp.length + anchor_id : anchor_id];
+                visibility = anchor_funcs.visibility(pos);
+                if (visibility < 0) {
+                    before = anchor_id;
+                } else if (visibility === 0) {
+                    has_visible = true;
+                    visible_anchors[(typeof anchor_id === "number" && anchor_id < 0) ? visible_anchors.length + anchor_id : anchor_id] = true;
+                } else if (visibility > 0) {
+                    after = anchor_id;
+                    break;
+                }
+            }
+            ans = (function(){
+                var ρσ_d = Object.create(null);
+                ρσ_d["visible_anchors"] = visible_anchors;
+                ρσ_d["has_visible"] = has_visible;
+                ρσ_d["before"] = before;
+                ρσ_d["after"] = after;
+                ρσ_d["sorted_anchors"] = tam.sorted_anchors;
+                return ρσ_d;
+            }).call(this);
+            before = after = null;
+            visible_anchors = Object.create(null);
+            has_visible = false;
+            var ρσ_Iter201 = tam.page_list_sorted_anchors;
+            ρσ_Iter201 = ((typeof ρσ_Iter201[Symbol.iterator] === "function") ? (ρσ_Iter201 instanceof Map ? ρσ_Iter201.keys() : ρσ_Iter201) : Object.keys(ρσ_Iter201));
+            for (var ρσ_Index201 of ρσ_Iter201) {
+                anchor_id = ρσ_Index201;
+                pos = (ρσ_expr_temp = tam.page_list_pos_map)[(typeof anchor_id === "number" && anchor_id < 0) ? ρσ_expr_temp.length + anchor_id : anchor_id];
+                visibility = anchor_funcs.visibility(pos);
+                if (visibility < 0) {
+                    before = anchor_id;
+                } else if (visibility === 0) {
+                    has_visible = true;
+                    visible_anchors[(typeof anchor_id === "number" && anchor_id < 0) ? visible_anchors.length + anchor_id : anchor_id] = true;
+                } else if (visibility > 0) {
+                    after = anchor_id;
+                    break;
+                }
+            }
+            ans.page_list = (function(){
+                var ρσ_d = Object.create(null);
+                ρσ_d["visible_anchors"] = visible_anchors;
+                ρσ_d["has_visible"] = has_visible;
+                ρσ_d["before"] = before;
+                ρσ_d["after"] = after;
+                ρσ_d["sorted_anchors"] = tam.page_list_sorted_anchors;
+                return ρσ_d;
+            }).call(this);
+            return ans;
+        };
+        if (!update_visible_toc_anchors.__argnames__) Object.defineProperties(update_visible_toc_anchors, {
+            __argnames__ : {value: ["toc_anchor_map", "page_list_anchor_map", "recalculate"]},
+            __module__ : {value: "read_book.toc"}
+        });
+
+        function find_anchor_before_range(r, toc_anchor_map, page_list_anchor_map) {
+            var name, prev_anchor, tam, anchors, amap, x, anchor, is_before, elem, q, anchor_id;
+            name = current_spine_item().name;
+            prev_anchor = null;
+            tam = current_toc_anchor_map(toc_anchor_map, page_list_anchor_map);
+            anchors = toc_anchor_map[(typeof name === "number" && name < 0) ? toc_anchor_map.length + name : name];
+            if (anchors) {
+                amap = (function() {
+                    var ρσ_Iter = anchors, ρσ_Result = Object.create(null), x;
+                    ρσ_Iter = ((typeof ρσ_Iter[Symbol.iterator] === "function") ? (ρσ_Iter instanceof Map ? ρσ_Iter.keys() : ρσ_Iter) : Object.keys(ρσ_Iter));
+                    for (var ρσ_Index of ρσ_Iter) {
+                        x = ρσ_Index;
+                        ρσ_Result[x.id] = (x);
+                    }
+                    return ρσ_Result;
+                })();
+                var ρσ_Iter202 = tam.sorted_anchors;
+                ρσ_Iter202 = ((typeof ρσ_Iter202[Symbol.iterator] === "function") ? (ρσ_Iter202 instanceof Map ? ρσ_Iter202.keys() : ρσ_Iter202) : Object.keys(ρσ_Iter202));
+                for (var ρσ_Index202 of ρσ_Iter202) {
+                    anchor_id = ρσ_Index202;
+                    anchor = amap[(typeof anchor_id === "number" && anchor_id < 0) ? amap.length + anchor_id : anchor_id];
+                    is_before = true;
+                    if (anchor.frag) {
+                        elem = document.getElementById(anchor.frag);
+                        if (elem) {
+                            q = document.createRange();
+                            q.selectNode(elem);
+                            if (q.compareBoundaryPoints(window.Range.START_TO_START, r) > 0) {
+                                is_before = false;
+                            }
+                        }
+                    }
+                    if (is_before) {
+                        prev_anchor = anchor;
+                    } else {
+                        break;
+                    }
+                }
+            }
+            return prev_anchor;
+        };
+        if (!find_anchor_before_range.__argnames__) Object.defineProperties(find_anchor_before_range, {
+            __argnames__ : {value: ["r", "toc_anchor_map", "page_list_anchor_map"]},
+            __module__ : {value: "read_book.toc"}
+        });
+
+        ρσ_modules["read_book.toc"].update_visible_toc_nodes = update_visible_toc_nodes;
+        ρσ_modules["read_book.toc"].iter_toc_descendants = iter_toc_descendants;
+        ρσ_modules["read_book.toc"].get_toc_nodes_bordering_spine_item = get_toc_nodes_bordering_spine_item;
+        ρσ_modules["read_book.toc"].get_border_nodes = get_border_nodes;
+        ρσ_modules["read_book.toc"].family_for_toc_node = family_for_toc_node;
+        ρσ_modules["read_book.toc"].get_page_list_id_map = get_page_list_id_map;
+        ρσ_modules["read_book.toc"].get_page_list_before = get_page_list_before;
+        ρσ_modules["read_book.toc"].get_current_pagelist_items = get_current_pagelist_items;
+        ρσ_modules["read_book.toc"].get_current_toc_nodes = get_current_toc_nodes;
+        ρσ_modules["read_book.toc"].get_highlighted_toc_nodes = get_highlighted_toc_nodes;
+        ρσ_modules["read_book.toc"].get_toc_maps = get_toc_maps;
+        ρσ_modules["read_book.toc"].get_book_mark_title = get_book_mark_title;
+        ρσ_modules["read_book.toc"].create_toc_tree = create_toc_tree;
+        ρσ_modules["read_book.toc"].do_search = do_search;
+        ρσ_modules["read_book.toc"].create_toc_panel = create_toc_panel;
+        ρσ_modules["read_book.toc"].recalculate_toc_anchor_positions = recalculate_toc_anchor_positions;
+        ρσ_modules["read_book.toc"].toc_anchor_map_is_current = toc_anchor_map_is_current;
+        ρσ_modules["read_book.toc"].current_toc_anchor_map = current_toc_anchor_map;
+        ρσ_modules["read_book.toc"].update_visible_toc_anchors = update_visible_toc_anchors;
+        ρσ_modules["read_book.toc"].find_anchor_before_range = find_anchor_before_range;
+    })();
+
+    (function(){
+        var __name__ = "book_list.item_list";
+        var CLASS_NAME;
+        var E = ρσ_modules.elementmaker.E;
+
+        var get_font_size = ρσ_modules["book_list.theme"].get_font_size;
+        var get_color = ρσ_modules["book_list.theme"].get_color;
+
+        var add_extra_css = ρσ_modules.dom.add_extra_css;
+        var build_rule = ρσ_modules.dom.build_rule;
+        var button_space_key_event = ρσ_modules.dom.button_space_key_event;
+        var clear = ρσ_modules.dom.clear;
+        var ensure_id = ρσ_modules.dom.ensure_id;
+        var svgicon = ρσ_modules.dom.svgicon;
+
+        CLASS_NAME = "generic-items-list";
+        add_extra_css((function() {
+            var ρσ_anonfunc = function () {
+                var sel, style;
+                sel = "." + CLASS_NAME + " ";
+                style = "";
+                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel].concat([ρσ_desugar_kwargs({padding: "0.75rem 1rem"})]));
+                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + " > p"].concat([ρσ_desugar_kwargs({margin: "0 0 0.75rem 0", padding: "0.6rem 0.75rem", border: "var(--calibre-border-style-subtle)", border_radius: "12px", background_color: "var(--calibre-color-faint-background)", font_style: "normal", opacity: "0.8"})]));
+                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + " ul"].concat([ρσ_desugar_kwargs({list_style: "none", margin: "0", padding: "0", display: "flex", flex_direction: "column", gap: "0.5rem"})]));
+                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + "li"].concat([ρσ_desugar_kwargs({padding: "0", border: "var(--calibre-border-style-subtle)", border_radius: "14px", background_color: get_color("window-background"), box_shadow: "var(--calibre-shadow-hairline)", cursor: "pointer", overflow: "hidden"})]));
+                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + "li:hover"].concat([ρσ_desugar_kwargs({background_color: "var(--calibre-color-primary-light)", box_shadow: "var(--calibre-shadow-lift)", transform: "translateY(-1px)"})]));
+                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + "li:active"].concat([ρσ_desugar_kwargs({transform: "translateY(0px)"})]));
+                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + " .item-title-body .item-title"].concat([ρσ_desugar_kwargs({font_size: get_font_size("item-list-title"), font_weight: "700"})]));
+                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + " .item-subtitle"].concat([ρσ_desugar_kwargs({font_size: get_font_size("item-list-subtitle"), font_style: "normal", opacity: "0.78"})]));
+                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + ".item-primary-action:focus-visible"].concat([ρσ_desugar_kwargs({outline: "2px solid " + get_color("link-foreground"), outline_offset: "3px", border_radius: "4px"})]));
+                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + "button.item-side-action"].concat([ρσ_desugar_kwargs({display: "block", margin: "0", padding: "0.5rem", border: "0", background: "none", color: "inherit", font: "inherit", text_align: "inherit"})]));
+                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + "button.item-side-action:not([aria-disabled=\"true\"]):hover"].concat([ρσ_desugar_kwargs({color: get_color("window-hover-foreground")})]));
+                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + "button.item-side-action[aria-disabled=\"true\"]"].concat([ρσ_desugar_kwargs({cursor: "default", opacity: "0.4"})]));
+                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + "button.item-side-action[aria-disabled=\"true\"]:active"].concat([ρσ_desugar_kwargs({transform: "none"})]));
+                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + "button.item-side-action:focus-visible"].concat([ρσ_desugar_kwargs({outline: "2px solid " + get_color("link-foreground"), outline_offset: "-2px"})]));
+                sel += " li > div:nth-child(1)";
+                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel].concat([ρσ_desugar_kwargs({padding: "0.85rem 0.95rem", position: "relative", display: "flex", align_items: "flex-start", flex_wrap: "wrap", gap: "0.5rem", box_sizing: "border-box"})]));
+                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + " .item-title-body"].concat([ρσ_desugar_kwargs({display: "flex", align_items: "center", gap: "0.5rem", min_width: "0", flex: "1 1 auto"})]));
+                style += ρσ_interpolate_kwargs.call(this, build_rule, [sel + " .item-title-body > span:not(.item-title)"].concat([ρσ_desugar_kwargs({opacity: "0.8"})]));
+                style += "\n@media (max-width: 420px) {\n  .generic-items-list { padding: 0.6rem 0.75rem; }\n  .generic-items-list ul { gap: 0.45rem; }\n  .generic-items-list li > div:nth-child(1) { padding: 0.75rem 0.75rem; }\n}\n";
+                return style;
+            };
+            if (!ρσ_anonfunc.__module__) Object.defineProperties(ρσ_anonfunc, {
+                __module__ : {value: "book_list.item_list"}
+            });
+            return ρσ_anonfunc;
+        })());
+        function side_action(action, ev) {
+            var li;
+            [ev.stopPropagation(), ev.preventDefault()];
+            if (action) {
+                li = ev.currentTarget.closest("li");
+                action(li, ev.currentTarget);
+            }
+        };
+        if (!side_action.__argnames__) Object.defineProperties(side_action, {
+            __argnames__ : {value: ["action", "ev"]},
+            __module__ : {value: "book_list.item_list"}
+        });
+
+        function primary_action_key_event(ev) {
+            var target;
+            target = ev.currentTarget;
+            target.item_pointer_focus = false;
+            if (button_space_key_event(ev)) {
+                return;
+            }
+            if (ev.key === "Enter" && ev.type === "keydown" && !ev.ctrlKey && !ev.altKey && !ev.metaKey) {
+                [ev.preventDefault(), ev.stopPropagation()];
+                target.click();
+            }
+        };
+        if (!primary_action_key_event.__argnames__) Object.defineProperties(primary_action_key_event, {
+            __argnames__ : {value: ["ev"]},
+            __module__ : {value: "book_list.item_list"}
+        });
+
+        function primary_action_pointer_down(ev) {
+            ev.currentTarget.item_pointer_focus = true;
+        };
+        if (!primary_action_pointer_down.__argnames__) Object.defineProperties(primary_action_pointer_down, {
+            __argnames__ : {value: ["ev"]},
+            __module__ : {value: "book_list.item_list"}
+        });
+
+        function primary_action_blur(ev) {
+            ev.currentTarget.item_pointer_focus = false;
+            button_space_key_event(ev);
+        };
+        if (!primary_action_blur.__argnames__) Object.defineProperties(primary_action_blur, {
+            __argnames__ : {value: ["ev"]},
+            __module__ : {value: "book_list.item_list"}
+        });
+
+        function make_primary_action(elem, description) {
+            elem.classList.add("item-primary-action");
+            elem.setAttribute("role", "button");
+            elem.setAttribute("tabindex", "0");
+            if (description) {
+                elem.setAttribute("aria-describedby", ensure_id(description, "item-desc"));
+            }
+            elem.addEventListener("keydown", primary_action_key_event);
+            elem.addEventListener("keyup", primary_action_key_event);
+            elem.addEventListener("pointerdown", primary_action_pointer_down);
+            elem.addEventListener("blur", primary_action_blur);
+        };
+        if (!make_primary_action.__argnames__) Object.defineProperties(make_primary_action, {
+            __argnames__ : {value: ["elem", "description"]},
+            __module__ : {value: "book_list.item_list"}
+        });
+
+        function is_visible(elem) {
+            return bool(elem && elem.isConnected && elem.getClientRects().length);
+        };
+        if (!is_visible.__argnames__) Object.defineProperties(is_visible, {
+            __argnames__ : {value: ["elem"]},
+            __module__ : {value: "book_list.item_list"}
+        });
+
+        function side_action_buttons(row) {
+            return (function() {
+                var ρσ_Iter = row.querySelectorAll("button.item-side-action"), ρσ_Result = [], b;
+                ρσ_Iter = ((typeof ρσ_Iter[Symbol.iterator] === "function") ? (ρσ_Iter instanceof Map ? ρσ_Iter.keys() : ρσ_Iter) : Object.keys(ρσ_Iter));
+                for (var ρσ_Index of ρσ_Iter) {
+                    b = ρσ_Index;
+                    if (b.getAttribute("aria-disabled") !== "true") {
+                        ρσ_Result.push(b);
+                    }
+                }
+                ρσ_Result = ρσ_list_constructor(ρσ_Result);
+                return ρσ_Result;
+            })();
+        };
+        if (!side_action_buttons.__argnames__) Object.defineProperties(side_action_buttons, {
+            __argnames__ : {value: ["row"]},
+            __module__ : {value: "book_list.item_list"}
+        });
+
+        function focus_item_action_near() {
+            var container = ( 0 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true) ? undefined : arguments[0];
+            var row_index = ( 1 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true) ? undefined : arguments[1];
+            var action_index = (arguments[2] === undefined || ( 2 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? focus_item_action_near.__defaults__.action_index : arguments[2];
+            var fallback = (arguments[3] === undefined || ( 3 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? focus_item_action_near.__defaults__.fallback : arguments[3];
+            var primary = (arguments[4] === undefined || ( 4 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? focus_item_action_near.__defaults__.primary : arguments[4];
+            var ρσ_kwargs_obj = arguments[arguments.length-1];
+            if (ρσ_kwargs_obj === null || typeof ρσ_kwargs_obj !== "object" || ρσ_kwargs_obj [ρσ_kwargs_symbol] !== true) ρσ_kwargs_obj = {};
+            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "action_index")){
+                action_index = ρσ_kwargs_obj.action_index;
+            }
+            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "fallback")){
+                fallback = ρσ_kwargs_obj.fallback;
+            }
+            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "primary")){
+                primary = ρσ_kwargs_obj.primary;
+            }
+            var active, ul, rows, candidates, i, row, buttons, x;
+            active = document.activeElement;
+            if (active && active !== document.body && is_visible(active)) {
+                return false;
+            }
+            ul = (container.tagName === "UL") ? container : container.querySelector("ul");
+            rows = (ul) ? ul.children : [];
+            candidates = (function() {
+                var ρσ_Iter = range(row_index, rows.length), ρσ_Result = [], i;
+                ρσ_Iter = ((typeof ρσ_Iter[Symbol.iterator] === "function") ? (ρσ_Iter instanceof Map ? ρσ_Iter.keys() : ρσ_Iter) : Object.keys(ρσ_Iter));
+                for (var ρσ_Index of ρσ_Iter) {
+                    i = ρσ_Index;
+                    ρσ_Result.push(i);
+                }
+                ρσ_Result = ρσ_list_constructor(ρσ_Result);
+                return ρσ_Result;
+            })();
+            for (var ρσ_Index203 = min(row_index, rows.length) - 1; ρσ_Index203 > -1; ρσ_Index203-=1) {
+                i = ρσ_Index203;
+                candidates.push(i);
+            }
+            var ρσ_Iter204 = candidates;
+            ρσ_Iter204 = ((typeof ρσ_Iter204[Symbol.iterator] === "function") ? (ρσ_Iter204 instanceof Map ? ρσ_Iter204.keys() : ρσ_Iter204) : Object.keys(ρσ_Iter204));
+            for (var ρσ_Index204 of ρσ_Iter204) {
+                i = ρσ_Index204;
+                row = rows[(typeof i === "number" && i < 0) ? rows.length + i : i];
+                if (is_visible(row)) {
+                    if (primary) {
+                        buttons = (function() {
+                            var ρσ_Iter = [ row.querySelector(".item-primary-action") ], ρσ_Result = [], x;
+                            ρσ_Iter = ((typeof ρσ_Iter[Symbol.iterator] === "function") ? (ρσ_Iter instanceof Map ? ρσ_Iter.keys() : ρσ_Iter) : Object.keys(ρσ_Iter));
+                            for (var ρσ_Index of ρσ_Iter) {
+                                x = ρσ_Index;
+                                if (x) {
+                                    ρσ_Result.push(x);
+                                }
+                            }
+                            ρσ_Result = ρσ_list_constructor(ρσ_Result);
+                            return ρσ_Result;
+                        })();
+                    } else {
+                        buttons = side_action_buttons(row);
+                    }
+                    if (buttons.length) {
+                        buttons[ρσ_bound_index(min(action_index, buttons.length - 1), buttons)].focus();
+                        return true;
+                    }
+                }
+            }
+            if (is_visible(fallback)) {
+                fallback.focus();
+                return true;
+            }
+            return false;
+        };
+        if (!focus_item_action_near.__defaults__) Object.defineProperties(focus_item_action_near, {
+            __defaults__ : {value: {action_index:0, fallback:null, primary:false}},
+            __handles_kwarg_interpolation__ : {value: true},
+            __argnames__ : {value: ["container", "row_index", "action_index", "fallback", "primary"]},
+            __module__ : {value: "book_list.item_list"}
+        });
+
+        function focused_item_action(container) {
+            var active, primary, li, title;
+            active = document.activeElement;
+            if (!active || !active.classList || !container.contains(active)) {
+                return null;
+            }
+            primary = active.classList.contains("item-primary-action");
+            if (primary) {
+                if (active.item_pointer_focus) {
+                    return null;
+                }
+            } else if (!active.classList.contains("item-side-action")) {
+                return null;
+            }
+            li = active.closest("li");
+            title = li.querySelector(".item-title") || li.querySelector(".item-primary-action");
+            return (function(){
+                var ρσ_d = Object.create(null);
+                ρσ_d["row"] = Array.prototype.indexOf.call(li.parentNode.children, li);
+                ρσ_d["action"] = (primary) ? 0 : Array.prototype.indexOf.call(active.parentNode.children, active);
+                ρσ_d["title"] = (title) ? title.textContent : null;
+                ρσ_d["primary"] = primary;
+                return ρσ_d;
+            }).call(this);
+        };
+        if (!focused_item_action.__argnames__) Object.defineProperties(focused_item_action, {
+            __argnames__ : {value: ["container"]},
+            __module__ : {value: "book_list.item_list"}
+        });
+
+        function restore_item_action_focus(container, state) {
+            var ul, row_index, title, ρσ_unpack, i, row;
+            ul = container.querySelector("ul");
+            row_index = state.row;
+            if (state.title !== null) {
+                var ρσ_Iter205 = enumerate(ul.children);
+                ρσ_Iter205 = ((typeof ρσ_Iter205[Symbol.iterator] === "function") ? (ρσ_Iter205 instanceof Map ? ρσ_Iter205.keys() : ρσ_Iter205) : Object.keys(ρσ_Iter205));
+                for (var ρσ_Index205 of ρσ_Iter205) {
+                    ρσ_unpack = ρσ_Index205;
+                    i = ρσ_unpack[0];
+                    row = ρσ_unpack[1];
+                    title = row.querySelector(".item-title") || row.querySelector(".item-primary-action");
+                    if (title && title.textContent === state.title) {
+                        row_index = i;
+                        break;
+                    }
+                }
+            }
+            ρσ_interpolate_kwargs.call(this, focus_item_action_near, [ul, row_index, state.action].concat([ρσ_desugar_kwargs({primary: state.primary})]));
+        };
+        if (!restore_item_action_focus.__argnames__) Object.defineProperties(restore_item_action_focus, {
+            __argnames__ : {value: ["container", "state"]},
+            __module__ : {value: "book_list.item_list"}
+        });
+
+        function add_classes(elem, class_names) {
+            var cls;
+            var ρσ_Iter206 = (class_names || "").toString().split(/\s+/);
+            ρσ_Iter206 = ((typeof ρσ_Iter206[Symbol.iterator] === "function") ? (ρσ_Iter206 instanceof Map ? ρσ_Iter206.keys() : ρσ_Iter206) : Object.keys(ρσ_Iter206));
+            for (var ρσ_Index206 of ρσ_Iter206) {
+                cls = ρσ_Index206;
+                if (cls) {
+                    elem.classList.add(cls);
+                }
+            }
+        };
+        if (!add_classes.__argnames__) Object.defineProperties(add_classes, {
+            __argnames__ : {value: ["elem", "class_names"]},
+            __module__ : {value: "book_list.item_list"}
+        });
+
+        function build_list(container, items, subtitle) {
+            var c, focus_state, ul, has_icons, item, title_body, ic, tit, row, nm, description, li, s, x;
+            c = container;
+            focus_state = focused_item_action(c);
+            clear(c);
+            c.classList.add(CLASS_NAME);
+            if (subtitle) {
+                c.appendChild(ρσ_interpolate_kwargs.call(E, E.p, [subtitle].concat([ρσ_desugar_kwargs({style: "font-style:normal; font-weight:700; padding: 1em 1ex; border-bottom: var(--calibre-border-style-strong)"})])));
+            }
+            ul = E.ul();
+            c.appendChild(ul);
+            has_icons = false;
+            var ρσ_Iter207 = items;
+            ρσ_Iter207 = ((typeof ρσ_Iter207[Symbol.iterator] === "function") ? (ρσ_Iter207 instanceof Map ? ρσ_Iter207.keys() : ρσ_Iter207) : Object.keys(ρσ_Iter207));
+            for (var ρσ_Index207 of ρσ_Iter207) {
+                item = ρσ_Index207;
+                if (item.icon) {
+                    has_icons = true;
+                    break;
+                }
+            }
+            var ρσ_Iter208 = items;
+            ρσ_Iter208 = ((typeof ρσ_Iter208[Symbol.iterator] === "function") ? (ρσ_Iter208 instanceof Map ? ρσ_Iter208.keys() : ρσ_Iter208) : Object.keys(ρσ_Iter208));
+            for (var ρσ_Index208 of ρσ_Iter208) {
+                item = ρσ_Index208;
+                title_body = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({class_: "item-title-body"})]);
+                if (has_icons) {
+                    ic = "";
+                    if (item.icon) {
+                        ic = svgicon(item.icon);
+                    }
+                    title_body.appendChild(E.span(ic, " "));
+                }
+                tit = item.title;
+                if (typeof tit === "string") {
+                    tit = ρσ_interpolate_kwargs.call(E, E.span, [tit || ""].concat([ρσ_desugar_kwargs({class_: "item-title"})]));
+                }
+                title_body.appendChild(tit);
+                row = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({class_: "item-first-row"})]);
+                add_classes(row, item.row_class);
+                row.appendChild(title_body);
+                nm = item.nav_list_meta;
+                description = null;
+                if (nm && (nm.rating || nm.count)) {
+                    description = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({class_: "item-subtitle item-subtitle-nav"})]);
+                    if (nm.rating) {
+                        description.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [nm.rating].concat([ρσ_desugar_kwargs({class_: "item-subtitle-rating"})])));
+                    }
+                    if (nm.count) {
+                        description.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [nm.count].concat([ρσ_desugar_kwargs({class_: "item-subtitle-count"})])));
+                    }
+                    row.appendChild(description);
+                } else if (item.subtitle) {
+                    description = ρσ_interpolate_kwargs.call(E, E.div, [item.subtitle].concat([ρσ_desugar_kwargs({class_: "item-subtitle", style: "padding-top:1ex"})]));
+                    row.appendChild(description);
+                }
+                if (item.action) {
+                    make_primary_action(tit, description);
+                }
+                li = E.li(row);
+                add_classes(li, item.li_class);
+                ul.appendChild(li);
+                if (item.action) {
+                    li.addEventListener("click", item.action);
+                }
+                if (item.data) {
+                    li.dataset.userData = item.data;
+                }
+                if (ρσ_exists.d(item.side_actions).length) {
+                    s = li.style;
+                    s.display = "flex";
+                    s.alignItems = "center";
+                    li.firstChild.style.flexGrow = "10";
+                    li.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({style: "display: flex; align-items: center; margin-left: 0.5rem"})]));
+                    var ρσ_Iter209 = item.side_actions;
+                    ρσ_Iter209 = ((typeof ρσ_Iter209[Symbol.iterator] === "function") ? (ρσ_Iter209 instanceof Map ? ρσ_Iter209.keys() : ρσ_Iter209) : Object.keys(ρσ_Iter209));
+                    for (var ρσ_Index209 of ρσ_Iter209) {
+                        x = ρσ_Index209;
+                        li.lastChild.appendChild(ρσ_interpolate_kwargs.call(E, E.button, [svgicon(x.icon)].concat([ρσ_desugar_kwargs({type: "button", class_: "simple-link item-side-action", aria_disabled: (x.action) ? "false" : "true", title: x.tooltip || "", aria_label: x.tooltip || "", onclick: side_action.bind(null, x.action)})])));
+                    }
+                }
+            }
+            if (focus_state) {
+                restore_item_action_focus(c, focus_state);
+            }
+        };
+        if (!build_list.__argnames__) Object.defineProperties(build_list, {
+            __argnames__ : {value: ["container", "items", "subtitle"]},
+            __module__ : {value: "book_list.item_list"}
+        });
+
+        function create_side_action() {
+            var icon = ( 0 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true) ? undefined : arguments[0];
+            var action = (arguments[1] === undefined || ( 1 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_side_action.__defaults__.action : arguments[1];
+            var tooltip = (arguments[2] === undefined || ( 2 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_side_action.__defaults__.tooltip : arguments[2];
+            var ρσ_kwargs_obj = arguments[arguments.length-1];
+            if (ρσ_kwargs_obj === null || typeof ρσ_kwargs_obj !== "object" || ρσ_kwargs_obj [ρσ_kwargs_symbol] !== true) ρσ_kwargs_obj = {};
+            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "action")){
+                action = ρσ_kwargs_obj.action;
+            }
+            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "tooltip")){
+                tooltip = ρσ_kwargs_obj.tooltip;
+            }
+            return (function(){
+                var ρσ_d = Object.create(null);
+                ρσ_d["icon"] = icon;
+                ρσ_d["action"] = action;
+                ρσ_d["tooltip"] = tooltip;
+                return ρσ_d;
+            }).call(this);
+        };
+        if (!create_side_action.__defaults__) Object.defineProperties(create_side_action, {
+            __defaults__ : {value: {action:null, tooltip:null}},
+            __handles_kwarg_interpolation__ : {value: true},
+            __argnames__ : {value: ["icon", "action", "tooltip"]},
+            __module__ : {value: "book_list.item_list"}
+        });
+
+        function create_item() {
+            var title = ( 0 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true) ? undefined : arguments[0];
+            var action = (arguments[1] === undefined || ( 1 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_item.__defaults__.action : arguments[1];
+            var subtitle = (arguments[2] === undefined || ( 2 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_item.__defaults__.subtitle : arguments[2];
+            var icon = (arguments[3] === undefined || ( 3 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_item.__defaults__.icon : arguments[3];
+            var data = (arguments[4] === undefined || ( 4 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_item.__defaults__.data : arguments[4];
+            var side_actions = (arguments[5] === undefined || ( 5 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_item.__defaults__.side_actions : arguments[5];
+            var nav_list_meta = (arguments[6] === undefined || ( 6 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_item.__defaults__.nav_list_meta : arguments[6];
+            var li_class = (arguments[7] === undefined || ( 7 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_item.__defaults__.li_class : arguments[7];
+            var row_class = (arguments[8] === undefined || ( 8 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_item.__defaults__.row_class : arguments[8];
+            var ρσ_kwargs_obj = arguments[arguments.length-1];
+            if (ρσ_kwargs_obj === null || typeof ρσ_kwargs_obj !== "object" || ρσ_kwargs_obj [ρσ_kwargs_symbol] !== true) ρσ_kwargs_obj = {};
+            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "action")){
+                action = ρσ_kwargs_obj.action;
+            }
+            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "subtitle")){
+                subtitle = ρσ_kwargs_obj.subtitle;
+            }
+            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "icon")){
+                icon = ρσ_kwargs_obj.icon;
+            }
+            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "data")){
+                data = ρσ_kwargs_obj.data;
+            }
+            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "side_actions")){
+                side_actions = ρσ_kwargs_obj.side_actions;
+            }
+            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "nav_list_meta")){
+                nav_list_meta = ρσ_kwargs_obj.nav_list_meta;
+            }
+            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "li_class")){
+                li_class = ρσ_kwargs_obj.li_class;
+            }
+            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "row_class")){
+                row_class = ρσ_kwargs_obj.row_class;
+            }
+            return (function(){
+                var ρσ_d = Object.create(null);
+                ρσ_d["title"] = title;
+                ρσ_d["action"] = action;
+                ρσ_d["subtitle"] = subtitle;
+                ρσ_d["icon"] = icon;
+                ρσ_d["data"] = data;
+                ρσ_d["side_actions"] = side_actions || [];
+                ρσ_d["nav_list_meta"] = nav_list_meta;
+                ρσ_d["li_class"] = li_class;
+                ρσ_d["row_class"] = row_class;
+                return ρσ_d;
+            }).call(this);
+        };
+        if (!create_item.__defaults__) Object.defineProperties(create_item, {
+            __defaults__ : {value: {action:null, subtitle:null, icon:null, data:null, side_actions:null, nav_list_meta:null, li_class:null, row_class:null}},
+            __handles_kwarg_interpolation__ : {value: true},
+            __argnames__ : {value: ["title", "action", "subtitle", "icon", "data", "side_actions", "nav_list_meta", "li_class", "row_class"]},
+            __module__ : {value: "book_list.item_list"}
+        });
+
+        function create_item_list() {
+            var container = ( 0 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true) ? undefined : arguments[0];
+            var items = ( 1 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true) ? undefined : arguments[1];
+            var subtitle = (arguments[2] === undefined || ( 2 === arguments.length-1 && arguments[arguments.length-1] !== null && typeof arguments[arguments.length-1] === "object" && arguments[arguments.length-1] [ρσ_kwargs_symbol] === true)) ? create_item_list.__defaults__.subtitle : arguments[2];
+            var ρσ_kwargs_obj = arguments[arguments.length-1];
+            if (ρσ_kwargs_obj === null || typeof ρσ_kwargs_obj !== "object" || ρσ_kwargs_obj [ρσ_kwargs_symbol] !== true) ρσ_kwargs_obj = {};
+            if (Object.prototype.hasOwnProperty.call(ρσ_kwargs_obj, "subtitle")){
+                subtitle = ρσ_kwargs_obj.subtitle;
+            }
+            build_list(container, items, subtitle);
+        };
+        if (!create_item_list.__defaults__) Object.defineProperties(create_item_list, {
+            __defaults__ : {value: {subtitle:null}},
+            __handles_kwarg_interpolation__ : {value: true},
+            __argnames__ : {value: ["container", "items", "subtitle"]},
+            __module__ : {value: "book_list.item_list"}
+        });
+
+        ρσ_modules["book_list.item_list"].CLASS_NAME = CLASS_NAME;
+        ρσ_modules["book_list.item_list"].side_action = side_action;
+        ρσ_modules["book_list.item_list"].primary_action_key_event = primary_action_key_event;
+        ρσ_modules["book_list.item_list"].primary_action_pointer_down = primary_action_pointer_down;
+        ρσ_modules["book_list.item_list"].primary_action_blur = primary_action_blur;
+        ρσ_modules["book_list.item_list"].make_primary_action = make_primary_action;
+        ρσ_modules["book_list.item_list"].is_visible = is_visible;
+        ρσ_modules["book_list.item_list"].side_action_buttons = side_action_buttons;
+        ρσ_modules["book_list.item_list"].focus_item_action_near = focus_item_action_near;
+        ρσ_modules["book_list.item_list"].focused_item_action = focused_item_action;
+        ρσ_modules["book_list.item_list"].restore_item_action_focus = restore_item_action_focus;
+        ρσ_modules["book_list.item_list"].add_classes = add_classes;
+        ρσ_modules["book_list.item_list"].build_list = build_list;
+        ρσ_modules["book_list.item_list"].create_side_action = create_side_action;
+        ρσ_modules["book_list.item_list"].create_item = create_item;
+        ρσ_modules["book_list.item_list"].create_item_list = create_item_list;
     })();
 
     (function(){
@@ -28867,10 +29987,10 @@ return this.__repr__();
         function all_builtin_styles() {
             var ans, col, which;
             ans = [];
-            var ρσ_Iter188 = builtin_colors_light;
-            ρσ_Iter188 = ((typeof ρσ_Iter188[Symbol.iterator] === "function") ? (ρσ_Iter188 instanceof Map ? ρσ_Iter188.keys() : ρσ_Iter188) : Object.keys(ρσ_Iter188));
-            for (var ρσ_Index188 of ρσ_Iter188) {
-                col = ρσ_Index188;
+            var ρσ_Iter210 = builtin_colors_light;
+            ρσ_Iter210 = ((typeof ρσ_Iter210[Symbol.iterator] === "function") ? (ρσ_Iter210 instanceof Map ? ρσ_Iter210.keys() : ρσ_Iter210) : Object.keys(ρσ_Iter210));
+            for (var ρσ_Index210 of ρσ_Iter210) {
+                col = ρσ_Index210;
                 ans.push((function(){
                     var ρσ_d = Object.create(null);
                     ρσ_d["type"] = "builtin";
@@ -28879,10 +29999,10 @@ return this.__repr__();
                     return ρσ_d;
                 }).call(this));
             }
-            var ρσ_Iter189 = builtin_decorations_light;
-            ρσ_Iter189 = ((typeof ρσ_Iter189[Symbol.iterator] === "function") ? (ρσ_Iter189 instanceof Map ? ρσ_Iter189.keys() : ρσ_Iter189) : Object.keys(ρσ_Iter189));
-            for (var ρσ_Index189 of ρσ_Iter189) {
-                which = ρσ_Index189;
+            var ρσ_Iter211 = builtin_decorations_light;
+            ρσ_Iter211 = ((typeof ρσ_Iter211[Symbol.iterator] === "function") ? (ρσ_Iter211 instanceof Map ? ρσ_Iter211.keys() : ρσ_Iter211) : Object.keys(ρσ_Iter211));
+            for (var ρσ_Index211 of ρσ_Iter211) {
+                which = ρσ_Index211;
                 ans.push((function(){
                     var ρσ_d = Object.create(null);
                     ρσ_d["type"] = "builtin";
@@ -29138,19 +30258,19 @@ return this.__repr__();
         function custom_styles_equal(a, b) {
             var seen, k;
             seen = Object.create(null);
-            var ρσ_Iter190 = a;
-            ρσ_Iter190 = ((typeof ρσ_Iter190[Symbol.iterator] === "function") ? (ρσ_Iter190 instanceof Map ? ρσ_Iter190.keys() : ρσ_Iter190) : Object.keys(ρσ_Iter190));
-            for (var ρσ_Index190 of ρσ_Iter190) {
-                k = ρσ_Index190;
+            var ρσ_Iter212 = a;
+            ρσ_Iter212 = ((typeof ρσ_Iter212[Symbol.iterator] === "function") ? (ρσ_Iter212 instanceof Map ? ρσ_Iter212.keys() : ρσ_Iter212) : Object.keys(ρσ_Iter212));
+            for (var ρσ_Index212 of ρσ_Iter212) {
+                k = ρσ_Index212;
                 seen[(typeof k === "number" && k < 0) ? seen.length + k : k] = true;
                 if (a[(typeof k === "number" && k < 0) ? a.length + k : k] !== b[(typeof k === "number" && k < 0) ? b.length + k : k]) {
                     return false;
                 }
             }
-            var ρσ_Iter191 = b;
-            ρσ_Iter191 = ((typeof ρσ_Iter191[Symbol.iterator] === "function") ? (ρσ_Iter191 instanceof Map ? ρσ_Iter191.keys() : ρσ_Iter191) : Object.keys(ρσ_Iter191));
-            for (var ρσ_Index191 of ρσ_Iter191) {
-                k = ρσ_Index191;
+            var ρσ_Iter213 = b;
+            ρσ_Iter213 = ((typeof ρσ_Iter213[Symbol.iterator] === "function") ? (ρσ_Iter213 instanceof Map ? ρσ_Iter213.keys() : ρσ_Iter213) : Object.keys(ρσ_Iter213));
+            for (var ρσ_Index213 of ρσ_Iter213) {
+                k = ρσ_Index213;
                 if (!seen[(typeof k === "number" && k < 0) ? seen.length + k : k]) {
                     if (a[(typeof k === "number" && k < 0) ? a.length + k : k] !== b[(typeof k === "number" && k < 0) ? b.length + k : k]) {
                         return false;
@@ -29168,16 +30288,16 @@ return this.__repr__();
             var ans, custom_highlight_styles, raw;
             ans = [];
             custom_highlight_styles = get_session_data().get("custom_highlight_styles");
-            var ρσ_Iter192 = custom_highlight_styles;
-            ρσ_Iter192 = ((typeof ρσ_Iter192[Symbol.iterator] === "function") ? (ρσ_Iter192 instanceof Map ? ρσ_Iter192.keys() : ρσ_Iter192) : Object.keys(ρσ_Iter192));
-            for (var ρσ_Index192 of ρσ_Iter192) {
-                raw = ρσ_Index192;
+            var ρσ_Iter214 = custom_highlight_styles;
+            ρσ_Iter214 = ((typeof ρσ_Iter214[Symbol.iterator] === "function") ? (ρσ_Iter214 instanceof Map ? ρσ_Iter214.keys() : ρσ_Iter214) : Object.keys(ρσ_Iter214));
+            for (var ρσ_Index214 of ρσ_Iter214) {
+                raw = ρσ_Index214;
                 ans.push(new HighlightStyle(raw));
             }
-            var ρσ_Iter193 = all_builtin_styles();
-            ρσ_Iter193 = ((typeof ρσ_Iter193[Symbol.iterator] === "function") ? (ρσ_Iter193 instanceof Map ? ρσ_Iter193.keys() : ρσ_Iter193) : Object.keys(ρσ_Iter193));
-            for (var ρσ_Index193 of ρσ_Iter193) {
-                raw = ρσ_Index193;
+            var ρσ_Iter215 = all_builtin_styles();
+            ρσ_Iter215 = ((typeof ρσ_Iter215[Symbol.iterator] === "function") ? (ρσ_Iter215 instanceof Map ? ρσ_Iter215.keys() : ρσ_Iter215) : Object.keys(ρσ_Iter215));
+            for (var ρσ_Index215 of ρσ_Iter215) {
+                raw = ρσ_Index215;
                 ans.push(new HighlightStyle(raw));
             }
             return ans;
@@ -29449,16 +30569,16 @@ return this.__repr__();
             })(), self.hide_add_style);
             self.seen_colors = Object.create(null);
             custom_highlight_styles = get_session_data().get("custom_highlight_styles");
-            var ρσ_Iter194 = custom_highlight_styles;
-            ρσ_Iter194 = ((typeof ρσ_Iter194[Symbol.iterator] === "function") ? (ρσ_Iter194 instanceof Map ? ρσ_Iter194.keys() : ρσ_Iter194) : Object.keys(ρσ_Iter194));
-            for (var ρσ_Index194 of ρσ_Iter194) {
-                raw = ρσ_Index194;
+            var ρσ_Iter216 = custom_highlight_styles;
+            ρσ_Iter216 = ((typeof ρσ_Iter216[Symbol.iterator] === "function") ? (ρσ_Iter216 instanceof Map ? ρσ_Iter216.keys() : ρσ_Iter216) : Object.keys(ρσ_Iter216));
+            for (var ρσ_Index216 of ρσ_Iter216) {
+                raw = ρσ_Index216;
                 self.add_color(new HighlightStyle(raw)).classList.add("custom-style");
             }
-            var ρσ_Iter195 = all_builtin_styles();
-            ρσ_Iter195 = ((typeof ρσ_Iter195[Symbol.iterator] === "function") ? (ρσ_Iter195 instanceof Map ? ρσ_Iter195.keys() : ρσ_Iter195) : Object.keys(ρσ_Iter195));
-            for (var ρσ_Index195 of ρσ_Iter195) {
-                raw = ρσ_Index195;
+            var ρσ_Iter217 = all_builtin_styles();
+            ρσ_Iter217 = ((typeof ρσ_Iter217[Symbol.iterator] === "function") ? (ρσ_Iter217 instanceof Map ? ρσ_Iter217.keys() : ρσ_Iter217) : Object.keys(ρσ_Iter217));
+            for (var ρσ_Index217 of ρσ_Iter217) {
+                raw = ρσ_Index217;
                 self.add_color(new HighlightStyle(raw));
             }
             if (!c.querySelector(".current-swatch")) {
@@ -29513,10 +30633,10 @@ return this.__repr__();
             hs = new HighlightStyle(new_style);
             item = self.add_color(hs, true);
             if (!item) {
-                var ρσ_Iter196 = self.container.getElementsByClassName("swatch");
-                ρσ_Iter196 = ((typeof ρσ_Iter196[Symbol.iterator] === "function") ? (ρσ_Iter196 instanceof Map ? ρσ_Iter196.keys() : ρσ_Iter196) : Object.keys(ρσ_Iter196));
-                for (var ρσ_Index196 of ρσ_Iter196) {
-                    q = ρσ_Index196;
+                var ρσ_Iter218 = self.container.getElementsByClassName("swatch");
+                ρσ_Iter218 = ((typeof ρσ_Iter218[Symbol.iterator] === "function") ? (ρσ_Iter218 instanceof Map ? ρσ_Iter218.keys() : ρσ_Iter218) : Object.keys(ρσ_Iter218));
+                for (var ρσ_Index218 of ρσ_Iter218) {
+                    q = ρσ_Index218;
                     if (q.dataset.key === hs.key) {
                         item = q;
                         break;
@@ -29533,10 +30653,10 @@ return this.__repr__();
                     ρσ_d[hs.key] = true;
                     return ρσ_d;
                 }).call(this);
-                var ρσ_Iter197 = sd.get("custom_highlight_styles");
-                ρσ_Iter197 = ((typeof ρσ_Iter197[Symbol.iterator] === "function") ? (ρσ_Iter197 instanceof Map ? ρσ_Iter197.keys() : ρσ_Iter197) : Object.keys(ρσ_Iter197));
-                for (var ρσ_Index197 of ρσ_Iter197) {
-                    style = ρσ_Index197;
+                var ρσ_Iter219 = sd.get("custom_highlight_styles");
+                ρσ_Iter219 = ((typeof ρσ_Iter219[Symbol.iterator] === "function") ? (ρσ_Iter219 instanceof Map ? ρσ_Iter219.keys() : ρσ_Iter219) : Object.keys(ρσ_Iter219));
+                for (var ρσ_Index219 of ρσ_Iter219) {
+                    style = ρσ_Index219;
                     hso = new HighlightStyle(style);
                     if (!seen[ρσ_bound_index(hso.key, seen)]) {
                         new_styles.push(style);
@@ -29619,10 +30739,10 @@ return this.__repr__();
             sd = get_session_data();
             custom_highlight_styles = sd.get("custom_highlight_styles");
             ans = [];
-            var ρσ_Iter198 = custom_highlight_styles;
-            ρσ_Iter198 = ((typeof ρσ_Iter198[Symbol.iterator] === "function") ? (ρσ_Iter198 instanceof Map ? ρσ_Iter198.keys() : ρσ_Iter198) : Object.keys(ρσ_Iter198));
-            for (var ρσ_Index198 of ρσ_Iter198) {
-                x = ρσ_Index198;
+            var ρσ_Iter220 = custom_highlight_styles;
+            ρσ_Iter220 = ((typeof ρσ_Iter220[Symbol.iterator] === "function") ? (ρσ_Iter220 instanceof Map ? ρσ_Iter220.keys() : ρσ_Iter220) : Object.keys(ρσ_Iter220));
+            for (var ρσ_Index220 of ρσ_Iter220) {
+                x = ρσ_Index220;
                 if (!custom_styles_equal(x, cct)) {
                     ans.push(x);
                 }
@@ -29644,10 +30764,10 @@ return this.__repr__();
         EditNotesAndColors.prototype.make_swatch_current = function make_swatch_current(item) {
             var self = this;
             var child;
-            var ρσ_Iter199 = item.parentNode.childNodes;
-            ρσ_Iter199 = ((typeof ρσ_Iter199[Symbol.iterator] === "function") ? (ρσ_Iter199 instanceof Map ? ρσ_Iter199.keys() : ρσ_Iter199) : Object.keys(ρσ_Iter199));
-            for (var ρσ_Index199 of ρσ_Iter199) {
-                child = ρσ_Index199;
+            var ρσ_Iter221 = item.parentNode.childNodes;
+            ρσ_Iter221 = ((typeof ρσ_Iter221[Symbol.iterator] === "function") ? (ρσ_Iter221 instanceof Map ? ρσ_Iter221.keys() : ρσ_Iter221) : Object.keys(ρσ_Iter221));
+            for (var ρσ_Index221 of ρσ_Iter221) {
+                child = ρσ_Index221;
                 child.style.backgroundColor = "unset";
                 child.classList.remove("current-swatch");
             }
@@ -29797,10 +30917,10 @@ return this.__repr__();
                 titles = [ _("Unknown chapter") ];
             }
             node = self;
-            var ρσ_Iter200 = titles;
-            ρσ_Iter200 = ((typeof ρσ_Iter200[Symbol.iterator] === "function") ? (ρσ_Iter200 instanceof Map ? ρσ_Iter200.keys() : ρσ_Iter200) : Object.keys(ρσ_Iter200));
-            for (var ρσ_Index200 of ρσ_Iter200) {
-                title = ρσ_Index200;
+            var ρσ_Iter222 = titles;
+            ρσ_Iter222 = ((typeof ρσ_Iter222[Symbol.iterator] === "function") ? (ρσ_Iter222 instanceof Map ? ρσ_Iter222.keys() : ρσ_Iter222) : Object.keys(ρσ_Iter222));
+            for (var ρσ_Index222 of ρσ_Iter222) {
+                title = ρσ_Index222;
                 node = node.group_for_title(title);
             }
             node.annotations.push(a);
@@ -29831,16 +30951,16 @@ return this.__repr__();
                 lines.push("#".repeat(self.level) + " " + self.title);
                 lines.push("");
             }
-            var ρσ_Iter201 = self.annotations;
-            ρσ_Iter201 = ((typeof ρσ_Iter201[Symbol.iterator] === "function") ? (ρσ_Iter201 instanceof Map ? ρσ_Iter201.keys() : ρσ_Iter201) : Object.keys(ρσ_Iter201));
-            for (var ρσ_Index201 of ρσ_Iter201) {
-                hl = ρσ_Index201;
+            var ρσ_Iter223 = self.annotations;
+            ρσ_Iter223 = ((typeof ρσ_Iter223[Symbol.iterator] === "function") ? (ρσ_Iter223 instanceof Map ? ρσ_Iter223.keys() : ρσ_Iter223) : Object.keys(ρσ_Iter223));
+            for (var ρσ_Index223 of ρσ_Iter223) {
+                hl = ρσ_Index223;
                 render_highlight_as_text(hl, lines, link_prefix, current_query, as_markdown);
             }
-            var ρσ_Iter202 = self.subgroups_in_order;
-            ρσ_Iter202 = ((typeof ρσ_Iter202[Symbol.iterator] === "function") ? (ρσ_Iter202 instanceof Map ? ρσ_Iter202.keys() : ρσ_Iter202) : Object.keys(ρσ_Iter202));
-            for (var ρσ_Index202 of ρσ_Iter202) {
-                title = ρσ_Index202;
+            var ρσ_Iter224 = self.subgroups_in_order;
+            ρσ_Iter224 = ((typeof ρσ_Iter224[Symbol.iterator] === "function") ? (ρσ_Iter224 instanceof Map ? ρσ_Iter224.keys() : ρσ_Iter224) : Object.keys(ρσ_Iter224));
+            for (var ρσ_Index224 of ρσ_Iter224) {
+                title = ρσ_Index224;
                 sg = (ρσ_expr_temp = self.subgroups)[(typeof title === "number" && title < 0) ? ρσ_expr_temp.length + title : title];
                 sg.render_as_text(lines, link_prefix, current_query, as_markdown);
             }
@@ -29911,10 +31031,10 @@ return this.__repr__();
                 as_markdown = fmt === "markdown";
                 lines = [];
                 root = new ChapterGroup;
-                var ρσ_Iter203 = all_highlights;
-                ρσ_Iter203 = ((typeof ρσ_Iter203[Symbol.iterator] === "function") ? (ρσ_Iter203 instanceof Map ? ρσ_Iter203.keys() : ρσ_Iter203) : Object.keys(ρσ_Iter203));
-                for (var ρσ_Index203 of ρσ_Iter203) {
-                    a = ρσ_Index203;
+                var ρσ_Iter225 = all_highlights;
+                ρσ_Iter225 = ((typeof ρσ_Iter225[Symbol.iterator] === "function") ? (ρσ_Iter225 instanceof Map ? ρσ_Iter225.keys() : ρσ_Iter225) : Object.keys(ρσ_Iter225));
+                for (var ρσ_Index225 of ρσ_Iter225) {
+                    a = ρσ_Index225;
                     root.add_annot(a);
                 }
                 root.render_as_text(lines, link_prefix, current_query, as_markdown);
@@ -30070,10 +31190,10 @@ return this.__repr__();
             num_before = ρσ_unpack[1];
             num_upto = ρσ_unpack[2];
             seen_current = false;
-            var ρσ_Iter204 = c.querySelectorAll(".highlight");
-            ρσ_Iter204 = ((typeof ρσ_Iter204[Symbol.iterator] === "function") ? (ρσ_Iter204 instanceof Map ? ρσ_Iter204.keys() : ρσ_Iter204) : Object.keys(ρσ_Iter204));
-            for (var ρσ_Index204 of ρσ_Iter204) {
-                h = ρσ_Index204;
+            var ρσ_Iter226 = c.querySelectorAll(".highlight");
+            ρσ_Iter226 = ((typeof ρσ_Iter226[Symbol.iterator] === "function") ? (ρσ_Iter226 instanceof Map ? ρσ_Iter226.keys() : ρσ_Iter226) : Object.keys(ρσ_Iter226));
+            for (var ρσ_Index226 of ρσ_Iter226) {
+                h = ρσ_Index226;
                 if (h === current) {
                     seen_current = true;
                 }
@@ -30164,6 +31284,7 @@ return this.__repr__();
                 ans += ρσ_interpolate_kwargs.call(this, build_rule, [qsel + " .title > button:focus-visible"].concat([ρσ_desugar_kwargs({box_shadow: "none"})]));
                 ans += ρσ_interpolate_kwargs.call(this, build_rule, [qsel + " .title:has(> button:focus-visible)"].concat([ρσ_desugar_kwargs({box_shadow: "var(--calibre-focus-ring)", border_radius: "4px"})]));
                 ans += ρσ_interpolate_kwargs.call(this, build_rule, [qsel + " .title-row"].concat([ρσ_desugar_kwargs({display: "flex", align_items: "center", justify_content: "space-between"})]));
+                ans += ρσ_interpolate_kwargs.call(this, build_rule, [qsel + " .unanchored"].concat([ρσ_desugar_kwargs({font_style: "italic", font_size: "smaller", margin_top: "0.5ex", color: get_color("window-error-foreground")})]));
                 current = qsel + ".current";
                 ans += ρσ_interpolate_kwargs.call(this, build_rule, [current + " .title"].concat([ρσ_desugar_kwargs({font_weight: "bold", font_size: "larger"})]));
                 ans += ρσ_interpolate_kwargs.call(this, build_rule, [current + " .notes"].concat([ρσ_desugar_kwargs({display: "block"})]));
@@ -30238,10 +31359,10 @@ return this.__repr__();
                     return;
                 }
                 pos = 0;
-                var ρσ_Iter205 = urls;
-                ρσ_Iter205 = ((typeof ρσ_Iter205[Symbol.iterator] === "function") ? (ρσ_Iter205 instanceof Map ? ρσ_Iter205.keys() : ρσ_Iter205) : Object.keys(ρσ_Iter205));
-                for (var ρσ_Index205 of ρσ_Iter205) {
-                    ρσ_unpack = ρσ_Index205;
+                var ρσ_Iter227 = urls;
+                ρσ_Iter227 = ((typeof ρσ_Iter227[Symbol.iterator] === "function") ? (ρσ_Iter227 instanceof Map ? ρσ_Iter227.keys() : ρσ_Iter227) : Object.keys(ρσ_Iter227));
+                for (var ρσ_Index227 of ρσ_Iter227) {
+                    ρσ_unpack = ρσ_Index227;
                     s = ρσ_unpack[0];
                     e = ρσ_unpack[1];
                     if (s > pos) {
@@ -30258,10 +31379,10 @@ return this.__repr__();
                 __module__ : {value: "read_book.highlights"}
             });
 
-            var ρσ_Iter206 = notes.splitlines();
-            ρσ_Iter206 = ((typeof ρσ_Iter206[Symbol.iterator] === "function") ? (ρσ_Iter206 instanceof Map ? ρσ_Iter206.keys() : ρσ_Iter206) : Object.keys(ρσ_Iter206));
-            for (var ρσ_Index206 of ρσ_Iter206) {
-                line = ρσ_Index206;
+            var ρσ_Iter228 = notes.splitlines();
+            ρσ_Iter228 = ((typeof ρσ_Iter228[Symbol.iterator] === "function") ? (ρσ_Iter228 instanceof Map ? ρσ_Iter228.keys() : ρσ_Iter228) : Object.keys(ρσ_Iter228));
+            for (var ρσ_Index228 of ρσ_Iter228) {
+                line = ρσ_Index228;
                 if (!line || !line.strip()) {
                     if (current_para.childNodes.length) {
                         add_para();
@@ -30299,10 +31420,10 @@ return this.__repr__();
 
         function set_current_highlight_entry(entry) {
             var h;
-            var ρσ_Iter207 = get_container().querySelectorAll(".highlight.current");
-            ρσ_Iter207 = ((typeof ρσ_Iter207[Symbol.iterator] === "function") ? (ρσ_Iter207 instanceof Map ? ρσ_Iter207.keys() : ρσ_Iter207) : Object.keys(ρσ_Iter207));
-            for (var ρσ_Index207 of ρσ_Iter207) {
-                h = ρσ_Index207;
+            var ρσ_Iter229 = get_container().querySelectorAll(".highlight.current");
+            ρσ_Iter229 = ((typeof ρσ_Iter229[Symbol.iterator] === "function") ? (ρσ_Iter229 instanceof Map ? ρσ_Iter229.keys() : ρσ_Iter229) : Object.keys(ρσ_Iter229));
+            for (var ρσ_Index229 of ρσ_Iter229) {
+                h = ρσ_Index229;
                 if (h !== entry) {
                     set_highlight_entry_expanded(h, false);
                 }
@@ -30360,10 +31481,10 @@ return this.__repr__();
                 return ρσ_Result;
             })();
             neighbor = (following.length) ? following[0] : (preceding.length) ? preceding[preceding.length-1] : null;
-            var ρσ_Iter208 = entries;
-            ρσ_Iter208 = ((typeof ρσ_Iter208[Symbol.iterator] === "function") ? (ρσ_Iter208 instanceof Map ? ρσ_Iter208.keys() : ρσ_Iter208) : Object.keys(ρσ_Iter208));
-            for (var ρσ_Index208 of ρσ_Iter208) {
-                entry = ρσ_Index208;
+            var ρσ_Iter230 = entries;
+            ρσ_Iter230 = ((typeof ρσ_Iter230[Symbol.iterator] === "function") ? (ρσ_Iter230 instanceof Map ? ρσ_Iter230.keys() : ρσ_Iter230) : Object.keys(ρσ_Iter230));
+            for (var ρσ_Index230 of ρσ_Iter230) {
+                entry = ρσ_Index230;
                 view.highlight_action(entry.dataset.uuid, "delete");
                 group = entry.closest(".toc-group");
                 entry.remove();
@@ -30380,10 +31501,10 @@ return this.__repr__();
             if (neighbor) {
                 candidates = [ neighbor.querySelector(".title > button"), neighbor.closest(".toc-group").querySelector("h3 > button") ].concat(candidates);
             }
-            var ρσ_Iter209 = candidates;
-            ρσ_Iter209 = ((typeof ρσ_Iter209[Symbol.iterator] === "function") ? (ρσ_Iter209 instanceof Map ? ρσ_Iter209.keys() : ρσ_Iter209) : Object.keys(ρσ_Iter209));
-            for (var ρσ_Index209 of ρσ_Iter209) {
-                w = ρσ_Index209;
+            var ρσ_Iter231 = candidates;
+            ρσ_Iter231 = ((typeof ρσ_Iter231[Symbol.iterator] === "function") ? (ρσ_Iter231 instanceof Map ? ρσ_Iter231.keys() : ρσ_Iter231) : Object.keys(ρσ_Iter231));
+            for (var ρσ_Index231 of ρσ_Iter231) {
+                w = ρσ_Index231;
                 if (is_visible(w)) {
                     w.focus();
                     break;
@@ -30474,10 +31595,10 @@ return this.__repr__();
         function item_select_toggled() {
             var entries, e;
             entries = all_selected_entries();
-            var ρσ_Iter210 = document.querySelectorAll("#" + ρσ_str.format("{}", get_container_id()) + " .sel-button");
-            ρσ_Iter210 = ((typeof ρσ_Iter210[Symbol.iterator] === "function") ? (ρσ_Iter210 instanceof Map ? ρσ_Iter210.keys() : ρσ_Iter210) : Object.keys(ρσ_Iter210));
-            for (var ρσ_Index210 of ρσ_Iter210) {
-                e = ρσ_Index210;
+            var ρσ_Iter232 = document.querySelectorAll("#" + ρσ_str.format("{}", get_container_id()) + " .sel-button");
+            ρσ_Iter232 = ((typeof ρσ_Iter232[Symbol.iterator] === "function") ? (ρσ_Iter232 instanceof Map ? ρσ_Iter232.keys() : ρσ_Iter232) : Object.keys(ρσ_Iter232));
+            for (var ρσ_Index232 of ρσ_Iter232) {
+                e = ρσ_Index232;
                 e.style.display = (entries.length) ? "inline-flex" : "none";
             }
         };
@@ -30487,10 +31608,10 @@ return this.__repr__();
 
         function clear_selection() {
             var e;
-            var ρσ_Iter211 = document.querySelectorAll(".highlight input:checked");
-            ρσ_Iter211 = ((typeof ρσ_Iter211[Symbol.iterator] === "function") ? (ρσ_Iter211 instanceof Map ? ρσ_Iter211.keys() : ρσ_Iter211) : Object.keys(ρσ_Iter211));
-            for (var ρσ_Index211 of ρσ_Iter211) {
-                e = ρσ_Index211;
+            var ρσ_Iter233 = document.querySelectorAll(".highlight input:checked");
+            ρσ_Iter233 = ((typeof ρσ_Iter233[Symbol.iterator] === "function") ? (ρσ_Iter233 instanceof Map ? ρσ_Iter233.keys() : ρσ_Iter233) : Object.keys(ρσ_Iter233));
+            for (var ρσ_Index233 of ρσ_Iter233) {
+                e = ρσ_Index233;
                 e.checked = false;
             }
             item_select_toggled();
@@ -30501,10 +31622,10 @@ return this.__repr__();
 
         function select_all() {
             var e;
-            var ρσ_Iter212 = document.querySelectorAll(".highlight input");
-            ρσ_Iter212 = ((typeof ρσ_Iter212[Symbol.iterator] === "function") ? (ρσ_Iter212 instanceof Map ? ρσ_Iter212.keys() : ρσ_Iter212) : Object.keys(ρσ_Iter212));
-            for (var ρσ_Index212 of ρσ_Iter212) {
-                e = ρσ_Index212;
+            var ρσ_Iter234 = document.querySelectorAll(".highlight input");
+            ρσ_Iter234 = ((typeof ρσ_Iter234[Symbol.iterator] === "function") ? (ρσ_Iter234 instanceof Map ? ρσ_Iter234.keys() : ρσ_Iter234) : Object.keys(ρσ_Iter234));
+            for (var ρσ_Index234 of ρσ_Iter234) {
+                e = ρσ_Index234;
                 e.checked = true;
             }
         };
@@ -30537,7 +31658,14 @@ return this.__repr__();
             __module__ : {value: "read_book.highlights"}
         });
 
-        function highlight_entry(h, onclick, view, hide_panel) {
+        function unanchored_highlight_message() {
+            return _("The highlighted text was not found in the book, it may have been changed by editing the book");
+        };
+        if (!unanchored_highlight_message.__module__) Object.defineProperties(unanchored_highlight_message, {
+            __module__ : {value: "read_book.highlights"}
+        });
+
+        function highlight_entry(h, onclick, view, hide_panel, is_unanchored) {
             var hs, swatch, ρσ_unpack, title_id, actions_id, notes_id, ans;
             function action(func, ev) {
                 [ev.stopPropagation(), ev.preventDefault()];
@@ -30578,6 +31706,9 @@ return this.__repr__();
                 });
                 return ρσ_anonfunc;
             })()})]))].concat([ρσ_desugar_kwargs({class_: "title-row"})])), ρσ_interpolate_kwargs.call(E, E.div, [create_button(_("Show in book"), "book", action.bind(null, show_in_text.bind(null, h.uuid))), E.span(" "), create_button(_("Edit notes"), "edit", edit_notes.bind(null, h.uuid, view)), E.span(" "), create_button(_("Remove highlight"), "trash", remove_highlight.bind(null, h.uuid, view))].concat([ρσ_desugar_kwargs({class_: "actions", id: actions_id})])), ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({class_: "notes", id: notes_id})])].concat([ρσ_desugar_kwargs({class_: "highlight", data_uuid: h.uuid, onclick: highlight_entry_clicked})]));
+            if (is_unanchored) {
+                ans.querySelector(".title-row").after(ρσ_interpolate_kwargs.call(E, E.div, [unanchored_highlight_message()].concat([ρσ_desugar_kwargs({class_: "unanchored"})])));
+            }
             if (h.notes) {
                 render_notes(h.notes, ans.querySelector(".notes"), true);
             }
@@ -30586,7 +31717,7 @@ return this.__repr__();
             return ans;
         };
         if (!highlight_entry.__argnames__) Object.defineProperties(highlight_entry, {
-            __argnames__ : {value: ["h", "onclick", "view", "hide_panel"]},
+            __argnames__ : {value: ["h", "onclick", "view", "hide_panel", "is_unanchored"]},
             __module__ : {value: "read_book.highlights"}
         });
 
@@ -30672,10 +31803,10 @@ return this.__repr__();
             container.appendChild(c);
             toc_groups = Object.create(null);
             toc_tt = Object.create(null);
-            var ρσ_Iter213 = annotations_manager.all_highlights();
-            ρσ_Iter213 = ((typeof ρσ_Iter213[Symbol.iterator] === "function") ? (ρσ_Iter213 instanceof Map ? ρσ_Iter213.keys() : ρσ_Iter213) : Object.keys(ρσ_Iter213));
-            for (var ρσ_Index213 of ρσ_Iter213) {
-                h = ρσ_Index213;
+            var ρσ_Iter235 = annotations_manager.all_highlights();
+            ρσ_Iter235 = ((typeof ρσ_Iter235[Symbol.iterator] === "function") ? (ρσ_Iter235 instanceof Map ? ρσ_Iter235.keys() : ρσ_Iter235) : Object.keys(ρσ_Iter235));
+            for (var ρσ_Index235 of ρσ_Iter235) {
+                h = ρσ_Index235;
                 toc = _("Unknown");
                 if (ρσ_exists.d(h.toc_family_titles).length) {
                     toc = (ρσ_expr_temp = h.toc_family_titles)[ρσ_expr_temp.length-1];
@@ -30684,10 +31815,10 @@ return this.__repr__();
                     toc_groups[(typeof toc === "number" && toc < 0) ? toc_groups.length + toc : toc] = [];
                     if (ρσ_exists.d(h.toc_family_titles).length) {
                         lines = [];
-                        var ρσ_Iter214 = enumerate(h.toc_family_titles);
-                        ρσ_Iter214 = ((typeof ρσ_Iter214[Symbol.iterator] === "function") ? (ρσ_Iter214 instanceof Map ? ρσ_Iter214.keys() : ρσ_Iter214) : Object.keys(ρσ_Iter214));
-                        for (var ρσ_Index214 of ρσ_Iter214) {
-                            ρσ_unpack = ρσ_Index214;
+                        var ρσ_Iter236 = enumerate(h.toc_family_titles);
+                        ρσ_Iter236 = ((typeof ρσ_Iter236[Symbol.iterator] === "function") ? (ρσ_Iter236 instanceof Map ? ρσ_Iter236.keys() : ρσ_Iter236) : Object.keys(ρσ_Iter236));
+                        for (var ρσ_Index236 of ρσ_Iter236) {
+                            ρσ_unpack = ρσ_Index236;
                             i = ρσ_unpack[0];
                             node = ρσ_unpack[1];
                             lines.push("  ".repeat(i) + "➤ " + node);
@@ -30710,20 +31841,20 @@ return this.__repr__();
                 __module__ : {value: "read_book.highlights"}
             });
 
-            var ρσ_Iter215 = Object.keys(toc_groups);
-            ρσ_Iter215 = ((typeof ρσ_Iter215[Symbol.iterator] === "function") ? (ρσ_Iter215 instanceof Map ? ρσ_Iter215.keys() : ρσ_Iter215) : Object.keys(ρσ_Iter215));
-            for (var ρσ_Index215 of ρσ_Iter215) {
-                group = ρσ_Index215;
+            var ρσ_Iter237 = Object.keys(toc_groups);
+            ρσ_Iter237 = ((typeof ρσ_Iter237[Symbol.iterator] === "function") ? (ρσ_Iter237 instanceof Map ? ρσ_Iter237.keys() : ρσ_Iter237) : Object.keys(ρσ_Iter237));
+            for (var ρσ_Index237 of ρσ_Iter237) {
+                group = ρσ_Index237;
                 highlights = toc_groups[(typeof group === "number" && group < 0) ? toc_groups.length + group : group];
                 group_id = unique_id("highlight-group");
                 g = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_interpolate_kwargs.call(E, E.h3, [ρσ_interpolate_kwargs.call(E, E.button, [tree_icon("caret-right"), tree_icon("caret-down"), E.span(" " + group)].concat([ρσ_desugar_kwargs({type: "button", class_: "calibre-plain-button", aria_expanded: "true", aria_controls: group_id, onclick: toggle_highlight_group})]))].concat([ρσ_desugar_kwargs({title: toc_tt[(typeof group === "number" && group < 0) ? toc_tt.length + group : group] || ""})])), ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({id: group_id, style: "margin-left: 1rem"})])].concat([ρσ_desugar_kwargs({class_: "toc-group expanded"})]));
                 c.appendChild(g);
                 ic = g.lastChild;
-                var ρσ_Iter216 = highlights;
-                ρσ_Iter216 = ((typeof ρσ_Iter216[Symbol.iterator] === "function") ? (ρσ_Iter216 instanceof Map ? ρσ_Iter216.keys() : ρσ_Iter216) : Object.keys(ρσ_Iter216));
-                for (var ρσ_Index216 of ρσ_Iter216) {
-                    h = ρσ_Index216;
-                    ic.appendChild(highlight_entry(h, onclick, annotations_manager.view, hide_panel));
+                var ρσ_Iter238 = highlights;
+                ρσ_Iter238 = ((typeof ρσ_Iter238[Symbol.iterator] === "function") ? (ρσ_Iter238 instanceof Map ? ρσ_Iter238.keys() : ρσ_Iter238) : Object.keys(ρσ_Iter238));
+                for (var ρσ_Index238 of ρσ_Iter238) {
+                    h = ρσ_Index238;
+                    ic.appendChild(highlight_entry(h, onclick, annotations_manager.view, hide_panel, annotations_manager.is_highlight_unanchored(h.uuid)));
                 }
             }
         };
@@ -30786,714 +31917,12 @@ return this.__repr__();
         ρσ_modules["read_book.highlights"].clear_selection = clear_selection;
         ρσ_modules["read_book.highlights"].select_all = select_all;
         ρσ_modules["read_book.highlights"].delete_selection = delete_selection;
+        ρσ_modules["read_book.highlights"].unanchored_highlight_message = unanchored_highlight_message;
         ρσ_modules["read_book.highlights"].highlight_entry = highlight_entry;
         ρσ_modules["read_book.highlights"].create_icon_button = create_icon_button;
         ρσ_modules["read_book.highlights"].set_highlight_group_expanded = set_highlight_group_expanded;
         ρσ_modules["read_book.highlights"].toggle_highlight_group = toggle_highlight_group;
         ρσ_modules["read_book.highlights"].create_highlights_panel = create_highlights_panel;
-    })();
-
-    (function(){
-        var __name__ = "read_book.toc";
-        var E = ρσ_modules.elementmaker.E;
-
-        var _ = ρσ_modules.gettext.gettext;
-
-        var create_search_bar = ρσ_modules.complete.create_search_bar;
-
-        var ensure_id = ρσ_modules.dom.ensure_id;
-        var set_css = ρσ_modules.dom.set_css;
-        var svgicon = ρσ_modules.dom.svgicon;
-
-        var error_dialog = ρσ_modules.modals.error_dialog;
-
-        var position_for_anchor = ρσ_modules["read_book.anchor_visibility"].position_for_anchor;
-
-        var current_book = ρσ_modules["read_book.globals"].current_book;
-        var current_layout_mode = ρσ_modules["read_book.globals"].current_layout_mode;
-        var current_spine_item = ρσ_modules["read_book.globals"].current_spine_item;
-        var get_boss = ρσ_modules["read_book.globals"].get_boss;
-        var set_toc_anchor_map = ρσ_modules["read_book.globals"].set_toc_anchor_map;
-        var toc_anchor_map = ρσ_modules["read_book.globals"].toc_anchor_map;
-
-        var scroll_viewport = ρσ_modules["read_book.viewport"].scroll_viewport;
-
-        var create_tree = ρσ_modules.widgets.create_tree;
-        var find_text_in_tree = ρσ_modules.widgets.find_text_in_tree;
-        var scroll_tree_item_into_view = ρσ_modules.widgets.scroll_tree_item_into_view;
-
-        function update_visible_toc_nodes(visible_anchors) {
-            update_visible_toc_nodes.data = visible_anchors;
-        };
-        if (!update_visible_toc_nodes.__argnames__) Object.defineProperties(update_visible_toc_nodes, {
-            __argnames__ : {value: ["visible_anchors"]},
-            __module__ : {value: "read_book.toc"}
-        });
-
-        update_visible_toc_nodes.data = Object.create(null);
-        function iter_toc_descendants(node, callback) {
-            var child;
-            var ρσ_Iter217 = node.children;
-            ρσ_Iter217 = ((typeof ρσ_Iter217[Symbol.iterator] === "function") ? (ρσ_Iter217 instanceof Map ? ρσ_Iter217.keys() : ρσ_Iter217) : Object.keys(ρσ_Iter217));
-            for (var ρσ_Index217 of ρσ_Iter217) {
-                child = ρσ_Index217;
-                if (callback(child)) {
-                    return;
-                }
-                iter_toc_descendants(child, callback);
-            }
-        };
-        if (!iter_toc_descendants.__argnames__) Object.defineProperties(iter_toc_descendants, {
-            __argnames__ : {value: ["node", "callback"]},
-            __module__ : {value: "read_book.toc"}
-        });
-
-        function get_toc_nodes_bordering_spine_item(toc, csi) {
-            var spine, ρσ_unpack, spine_before, spine_after, which, before, after, prev, name;
-            toc = toc || current_book().manifest.toc;
-            csi = csi || current_spine_item();
-            spine = current_book().manifest.spine;
-            ρσ_unpack = [Object.create(null), Object.create(null)];
-            spine_before = ρσ_unpack[0];
-            spine_after = ρσ_unpack[1];
-            which = spine_before;
-            before = after = prev = null;
-            var ρσ_Iter218 = spine;
-            ρσ_Iter218 = ((typeof ρσ_Iter218[Symbol.iterator] === "function") ? (ρσ_Iter218 instanceof Map ? ρσ_Iter218.keys() : ρσ_Iter218) : Object.keys(ρσ_Iter218));
-            for (var ρσ_Index218 of ρσ_Iter218) {
-                name = ρσ_Index218;
-                if (name === csi) {
-                    which = spine_after;
-                } else {
-                    which[(typeof name === "number" && name < 0) ? which.length + name : name] = true;
-                }
-            }
-            iter_toc_descendants(toc, (function() {
-                var ρσ_anonfunc = function (node) {
-                    if (node.dest) {
-                        if (spine_before[ρσ_bound_index(node.dest, spine_before)]) {
-                            prev = node;
-                        } else if (spine_after[ρσ_bound_index(node.dest, spine_after)]) {
-                            if (!before) {
-                                before = prev;
-                            }
-                            if (!after) {
-                                after = node;
-                            }
-                            return true;
-                        }
-                    }
-                };
-                if (!ρσ_anonfunc.__argnames__) Object.defineProperties(ρσ_anonfunc, {
-                    __argnames__ : {value: ["node"]},
-                    __module__ : {value: "read_book.toc"}
-                });
-                return ρσ_anonfunc;
-            })());
-            if (!before && prev !== null) {
-                before = prev;
-            }
-            return [before, after];
-        };
-        if (!get_toc_nodes_bordering_spine_item.__argnames__) Object.defineProperties(get_toc_nodes_bordering_spine_item, {
-            __argnames__ : {value: ["toc", "csi"]},
-            __module__ : {value: "read_book.toc"}
-        });
-
-        function get_border_nodes(toc, id_map) {
-            var data, ρσ_unpack, before, after, sb, sa;
-            data = update_visible_toc_nodes.data;
-            ρσ_unpack = [data.before, data.after];
-            before = ρσ_unpack[0];
-            after = ρσ_unpack[1];
-            if (before) {
-                before = id_map[(typeof before === "number" && before < 0) ? id_map.length + before : before];
-            }
-            if (after) {
-                after = id_map[(typeof after === "number" && after < 0) ? id_map.length + after : after];
-            }
-            if (before && after) {
-                return [before, after];
-            }
-            ρσ_unpack = get_toc_nodes_bordering_spine_item(toc);
-ρσ_unpack = ρσ_unpack_asarray(2, ρσ_unpack);
-            sb = ρσ_unpack[0];
-            sa = ρσ_unpack[1];
-            before = before || sb;
-            after = after || sa;
-            return [before, after];
-        };
-        if (!get_border_nodes.__argnames__) Object.defineProperties(get_border_nodes, {
-            __argnames__ : {value: ["toc", "id_map"]},
-            __module__ : {value: "read_book.toc"}
-        });
-
-        function family_for_toc_node(toc_node_id, parent_map, id_map) {
-            var toc, ρσ_unpack, family, node, parent;
-            if (!id_map || !parent_map) {
-                toc = current_book().manifest.toc;
-                ρσ_unpack = get_toc_maps(toc);
-ρσ_unpack = ρσ_unpack_asarray(2, ρσ_unpack);
-                parent_map = ρσ_unpack[0];
-                id_map = ρσ_unpack[1];
-            }
-            family = [];
-            node = id_map[(typeof toc_node_id === "number" && toc_node_id < 0) ? id_map.length + toc_node_id : toc_node_id];
-            while (node && node.title) {
-                family.unshift(node);
-                parent = parent_map[ρσ_bound_index(node.id, parent_map)];
-                node = null;
-                if (parent) {
-                    node = id_map[ρσ_bound_index(parent.id, id_map)];
-                }
-            }
-            return family;
-        };
-        if (!family_for_toc_node.__argnames__) Object.defineProperties(family_for_toc_node, {
-            __argnames__ : {value: ["toc_node_id", "parent_map", "id_map"]},
-            __module__ : {value: "read_book.toc"}
-        });
-
-        function get_page_list_id_map(page_list) {
-            return (function() {
-                var ρσ_Iter = page_list, ρσ_Result = Object.create(null), x;
-                ρσ_Iter = ((typeof ρσ_Iter[Symbol.iterator] === "function") ? (ρσ_Iter instanceof Map ? ρσ_Iter.keys() : ρσ_Iter) : Object.keys(ρσ_Iter));
-                for (var ρσ_Index of ρσ_Iter) {
-                    x = ρσ_Index;
-                    ρσ_Result[x.id] = (x);
-                }
-                return ρσ_Result;
-            })();
-        };
-        if (!get_page_list_id_map.__argnames__) Object.defineProperties(get_page_list_id_map, {
-            __argnames__ : {value: ["page_list"]},
-            __module__ : {value: "read_book.toc"}
-        });
-
-        function get_page_list_before(page_list, id_map) {
-            var csi, spine, ρσ_unpack, spine_before, spine_after, which, before, prev, name, item;
-            csi = csi || current_spine_item();
-            spine = current_book().manifest.spine;
-            ρσ_unpack = [Object.create(null), Object.create(null)];
-            spine_before = ρσ_unpack[0];
-            spine_after = ρσ_unpack[1];
-            which = spine_before;
-            before = prev = null;
-            var ρσ_Iter219 = spine;
-            ρσ_Iter219 = ((typeof ρσ_Iter219[Symbol.iterator] === "function") ? (ρσ_Iter219 instanceof Map ? ρσ_Iter219.keys() : ρσ_Iter219) : Object.keys(ρσ_Iter219));
-            for (var ρσ_Index219 of ρσ_Iter219) {
-                name = ρσ_Index219;
-                if (name === csi) {
-                    which = spine_after;
-                } else {
-                    which[(typeof name === "number" && name < 0) ? which.length + name : name] = true;
-                }
-            }
-            var ρσ_Iter220 = page_list;
-            ρσ_Iter220 = ((typeof ρσ_Iter220[Symbol.iterator] === "function") ? (ρσ_Iter220 instanceof Map ? ρσ_Iter220.keys() : ρσ_Iter220) : Object.keys(ρσ_Iter220));
-            for (var ρσ_Index220 of ρσ_Iter220) {
-                item = ρσ_Index220;
-                if (item.dest) {
-                    if (spine_before[ρσ_bound_index(item.dest, spine_before)]) {
-                        prev = item;
-                    } else if (spine_after[ρσ_bound_index(item.dest, spine_after)]) {
-                        if (!before) {
-                            before = prev;
-                        }
-                        break;
-                    }
-                }
-            }
-            return before;
-        };
-        if (!get_page_list_before.__argnames__) Object.defineProperties(get_page_list_before, {
-            __argnames__ : {value: ["page_list", "id_map"]},
-            __module__ : {value: "read_book.toc"}
-        });
-
-        function get_current_pagelist_items() {
-            var ans, page_list, data, id_map, before;
-            ans = Object.create(null);
-            page_list = current_book().manifest.page_list;
-            data = ρσ_exists.d(update_visible_toc_nodes.data).page_list;
-            if (!data || !page_list) {
-                return ans;
-            }
-            id_map = get_page_list_id_map(page_list);
-            if (data.has_visible) {
-                ans = data.visible_anchors;
-            } else {
-                if (ρσ_exists.n(data.before)) {
-                    ans[ρσ_bound_index(data.before, ans)] = true;
-                } else {
-                    before = get_page_list_before(page_list, id_map);
-                    if ((typeof before !== "undefined" && before !== null)) {
-                        ans[ρσ_bound_index(before.id, ans)] = true;
-                    }
-                }
-            }
-            return (function() {
-                var ρσ_Iter = Object.keys(ans), ρσ_Result = [], x;
-                ρσ_Iter = ((typeof ρσ_Iter[Symbol.iterator] === "function") ? (ρσ_Iter instanceof Map ? ρσ_Iter.keys() : ρσ_Iter) : Object.keys(ρσ_Iter));
-                for (var ρσ_Index of ρσ_Iter) {
-                    x = ρσ_Index;
-                    ρσ_Result.push(id_map[(typeof x === "number" && x < 0) ? id_map.length + x : x]);
-                }
-                ρσ_Result = ρσ_list_constructor(ρσ_Result);
-                return ρσ_Result;
-            })();
-        };
-        if (!get_current_pagelist_items.__module__) Object.defineProperties(get_current_pagelist_items, {
-            __module__ : {value: "read_book.toc"}
-        });
-
-        function get_current_toc_nodes() {
-            var toc, ρσ_unpack, parent_map, id_map, data, ans, before, r, fam, x;
-            toc = current_book().manifest.toc;
-            ρσ_unpack = get_toc_maps(toc);
-ρσ_unpack = ρσ_unpack_asarray(2, ρσ_unpack);
-            parent_map = ρσ_unpack[0];
-            id_map = ρσ_unpack[1];
-            data = update_visible_toc_nodes.data;
-            ans = Object.create(null);
-            if (data.has_visible) {
-                ans = data.visible_anchors;
-            } else {
-                if (data.before) {
-                    ans[ρσ_bound_index(data.before, ans)] = true;
-                } else {
-                    before = get_border_nodes(toc, id_map)[0];
-                    if (before) {
-                        ans[ρσ_bound_index(before.id, ans)] = true;
-                    }
-                }
-            }
-            r = [];
-            var ρσ_Iter221 = Object.keys(ans);
-            ρσ_Iter221 = ((typeof ρσ_Iter221[Symbol.iterator] === "function") ? (ρσ_Iter221 instanceof Map ? ρσ_Iter221.keys() : ρσ_Iter221) : Object.keys(ρσ_Iter221));
-            for (var ρσ_Index221 of ρσ_Iter221) {
-                x = ρσ_Index221;
-                fam = family_for_toc_node(x, parent_map, id_map);
-                if ((typeof fam !== "undefined" && fam !== null ? fam : Object.create(null)).length) {
-                    r.push(fam);
-                }
-            }
-            return r;
-        };
-        if (!get_current_toc_nodes.__module__) Object.defineProperties(get_current_toc_nodes, {
-            __module__ : {value: "read_book.toc"}
-        });
-
-        function get_highlighted_toc_nodes(toc, parent_map, id_map, skip_parents) {
-            var data, ans, before, p, node_id;
-            data = update_visible_toc_nodes.data;
-            ans = Object.create(null);
-            if (data.has_visible) {
-                ans = data.visible_anchors;
-            } else {
-                if (data.before) {
-                    ans[ρσ_bound_index(data.before, ans)] = true;
-                } else {
-                    before = get_border_nodes(toc, id_map)[0];
-                    if (before) {
-                        ans[ρσ_bound_index(before.id, ans)] = true;
-                    }
-                }
-            }
-            if (!skip_parents) {
-                var ρσ_Iter222 = Object.keys(ans);
-                ρσ_Iter222 = ((typeof ρσ_Iter222[Symbol.iterator] === "function") ? (ρσ_Iter222 instanceof Map ? ρσ_Iter222.keys() : ρσ_Iter222) : Object.keys(ρσ_Iter222));
-                for (var ρσ_Index222 of ρσ_Iter222) {
-                    node_id = ρσ_Index222;
-                    p = parent_map[(typeof node_id === "number" && node_id < 0) ? parent_map.length + node_id : node_id];
-                    while (p && p.title) {
-                        ans[ρσ_bound_index(p.id, ans)] = true;
-                        p = parent_map[ρσ_bound_index(p.id, parent_map)];
-                    }
-                }
-            }
-            return ans;
-        };
-        if (!get_highlighted_toc_nodes.__argnames__) Object.defineProperties(get_highlighted_toc_nodes, {
-            __argnames__ : {value: ["toc", "parent_map", "id_map", "skip_parents"]},
-            __module__ : {value: "read_book.toc"}
-        });
-
-        function get_toc_maps(toc) {
-            var ρσ_unpack, parent_map, id_map;
-            if (!toc) {
-                toc = current_book().manifest.toc;
-            }
-            ρσ_unpack = [Object.create(null), Object.create(null)];
-            parent_map = ρσ_unpack[0];
-            id_map = ρσ_unpack[1];
-            function process_node(node, parent) {
-                var c;
-                id_map[ρσ_bound_index(node.id, id_map)] = node;
-                parent_map[ρσ_bound_index(node.id, parent_map)] = parent;
-                var ρσ_Iter223 = node.children;
-                ρσ_Iter223 = ((typeof ρσ_Iter223[Symbol.iterator] === "function") ? (ρσ_Iter223 instanceof Map ? ρσ_Iter223.keys() : ρσ_Iter223) : Object.keys(ρσ_Iter223));
-                for (var ρσ_Index223 of ρσ_Iter223) {
-                    c = ρσ_Index223;
-                    process_node(c, node);
-                }
-            };
-            if (!process_node.__argnames__) Object.defineProperties(process_node, {
-                __argnames__ : {value: ["node", "parent"]},
-                __module__ : {value: "read_book.toc"}
-            });
-
-            process_node(toc);
-            return [parent_map, id_map];
-        };
-        if (!get_toc_maps.__argnames__) Object.defineProperties(get_toc_maps, {
-            __argnames__ : {value: ["toc"]},
-            __module__ : {value: "read_book.toc"}
-        });
-
-        function get_book_mark_title() {
-            var toc, ρσ_unpack, parent_map, id_map, highlighted_toc_nodes, node, node_id;
-            toc = current_book().manifest.toc;
-            ρσ_unpack = get_toc_maps(toc);
-ρσ_unpack = ρσ_unpack_asarray(2, ρσ_unpack);
-            parent_map = ρσ_unpack[0];
-            id_map = ρσ_unpack[1];
-            highlighted_toc_nodes = get_highlighted_toc_nodes(toc, parent_map, id_map, true);
-            var ρσ_Iter224 = Object.keys(highlighted_toc_nodes);
-            ρσ_Iter224 = ((typeof ρσ_Iter224[Symbol.iterator] === "function") ? (ρσ_Iter224 instanceof Map ? ρσ_Iter224.keys() : ρσ_Iter224) : Object.keys(ρσ_Iter224));
-            for (var ρσ_Index224 of ρσ_Iter224) {
-                node_id = ρσ_Index224;
-                node = id_map[(typeof node_id === "number" && node_id < 0) ? id_map.length + node_id : node_id];
-                if (node.title) {
-                    return node.title;
-                }
-            }
-            return "";
-        };
-        if (!get_book_mark_title.__module__) Object.defineProperties(get_book_mark_title, {
-            __module__ : {value: "read_book.toc"}
-        });
-
-        function create_toc_tree(toc, onclick) {
-            var ρσ_unpack, parent_map, id_map, highlighted_toc_nodes;
-            ρσ_unpack = get_toc_maps(toc);
-ρσ_unpack = ρσ_unpack_asarray(2, ρσ_unpack);
-            parent_map = ρσ_unpack[0];
-            id_map = ρσ_unpack[1];
-            highlighted_toc_nodes = get_highlighted_toc_nodes(toc, parent_map, id_map);
-            function populate_data(node, li, a) {
-                var title;
-                li.dataset.tocDest = node.dest || "";
-                li.dataset.tocFrag = node.frag || "";
-                title = node.title || "";
-                if (highlighted_toc_nodes[ρσ_bound_index(node.id, highlighted_toc_nodes)]) {
-                    a.appendChild(E.b(E.i(title)));
-                } else {
-                    a.textContent = title;
-                }
-            };
-            if (!populate_data.__argnames__) Object.defineProperties(populate_data, {
-                __argnames__ : {value: ["node", "li", "a"]},
-                __module__ : {value: "read_book.toc"}
-            });
-
-            return create_tree(toc, populate_data, onclick);
-        };
-        if (!create_toc_tree.__argnames__) Object.defineProperties(create_toc_tree, {
-            __argnames__ : {value: ["toc", "onclick"]},
-            __module__ : {value: "read_book.toc"}
-        });
-
-        function do_search(text) {
-            var container, a;
-            container = document.getElementById(this);
-            a = find_text_in_tree(container, text);
-            if (!text) {
-                return;
-            }
-            if (!a) {
-                return error_dialog(_("No matches found"), _("The text \"{}\" was not found in the Table of Contents").format(text));
-            }
-            scroll_tree_item_into_view(a);
-        };
-        if (!do_search.__argnames__) Object.defineProperties(do_search, {
-            __argnames__ : {value: ["text"]},
-            __module__ : {value: "read_book.toc"}
-        });
-
-        function create_toc_panel(book, container, onclick) {
-            var toc_panel, toc_panel_id, search_button, t, search_bar, child;
-            function handle_click(event, li) {
-                if (event.button === 0) {
-                    onclick(li.dataset.tocDest, li.dataset.tocFrag);
-                }
-            };
-            if (!handle_click.__argnames__) Object.defineProperties(handle_click, {
-                __argnames__ : {value: ["event", "li"]},
-                __module__ : {value: "read_book.toc"}
-            });
-
-            toc_panel = create_toc_tree(book.manifest.toc, handle_click);
-            toc_panel_id = ensure_id(toc_panel);
-            ρσ_interpolate_kwargs.call(this, set_css, [container].concat([ρσ_desugar_kwargs({display: "flex", flex_direction: "column", height: "100%", min_height: "100%", overflow: "hidden", max_height: "100vh", max_width: "100vw"})]));
-            ρσ_interpolate_kwargs.call(this, set_css, [toc_panel].concat([ρσ_desugar_kwargs({flex_grow: "10"})]));
-            container.appendChild(toc_panel);
-            search_button = ρσ_interpolate_kwargs.call(E, E.a, [svgicon("search")].concat([ρσ_desugar_kwargs({class_: "calibre-icon-button", href: "javascript:void(0)", title: _("Search"), onmousedown: (function() {
-                var ρσ_anonfunc = function (e) {
-                    e.preventDefault();
-                };
-                if (!ρσ_anonfunc.__argnames__) Object.defineProperties(ρσ_anonfunc, {
-                    __argnames__ : {value: ["e"]},
-                    __module__ : {value: "read_book.toc"}
-                });
-                return ρσ_anonfunc;
-            })()})]));
-            t = _("Search Table of Contents");
-            search_bar = ρσ_interpolate_kwargs.call(this, create_search_bar, [do_search.bind(toc_panel_id), "search-book-toc"].concat([ρσ_desugar_kwargs({button: search_button, placeholder: t})]));
-            ρσ_interpolate_kwargs.call(this, set_css, [search_bar].concat([ρσ_desugar_kwargs({flex_grow: "10", margin_right: "1em"})]));
-            container.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [search_bar, search_button].concat([ρσ_desugar_kwargs({style: "margin: 1ex 1em; display: flex; align-items: center"})])));
-            var ρσ_Iter225 = container.childNodes;
-            ρσ_Iter225 = ((typeof ρσ_Iter225[Symbol.iterator] === "function") ? (ρσ_Iter225 instanceof Map ? ρσ_Iter225.keys() : ρσ_Iter225) : Object.keys(ρσ_Iter225));
-            for (var ρσ_Index225 of ρσ_Iter225) {
-                child = ρσ_Index225;
-                child.style.flexShrink = "0";
-            }
-            toc_panel.style.flexGrow = "100";
-            toc_panel.style.flexShrink = "1";
-            toc_panel.style.overflow = "auto";
-        };
-        if (!create_toc_panel.__argnames__) Object.defineProperties(create_toc_panel, {
-            __argnames__ : {value: ["book", "container", "onclick"]},
-            __module__ : {value: "read_book.toc"}
-        });
-
-        function recalculate_toc_anchor_positions(tam, plam) {
-            var name, am, anchors, pos_map, ρσ_unpack, i, anchor, anchor_funcs, current_map;
-            name = current_spine_item().name;
-            am = Object.create(null);
-            anchors = [];
-            pos_map = Object.create(null);
-            var ρσ_Iter226 = enumerate(tam[(typeof name === "number" && name < 0) ? tam.length + name : name] || []);
-            ρσ_Iter226 = ((typeof ρσ_Iter226[Symbol.iterator] === "function") ? (ρσ_Iter226 instanceof Map ? ρσ_Iter226.keys() : ρσ_Iter226) : Object.keys(ρσ_Iter226));
-            for (var ρσ_Index226 of ρσ_Iter226) {
-                ρσ_unpack = ρσ_Index226;
-                i = ρσ_unpack[0];
-                anchor = ρσ_unpack[1];
-                am[ρσ_bound_index(anchor.id, am)] = position_for_anchor(anchor.frag);
-                anchors.push(anchor.id);
-                pos_map[ρσ_bound_index(anchor.id, pos_map)] = i;
-            }
-            anchor_funcs = get_boss().anchor_funcs;
-            anchors.sort((function() {
-                var ρσ_anonfunc = function (a, b) {
-                    return anchor_funcs.cmp(am[(typeof a === "number" && a < 0) ? am.length + a : a], am[(typeof b === "number" && b < 0) ? am.length + b : b]) || pos_map[(typeof a === "number" && a < 0) ? pos_map.length + a : a] - pos_map[(typeof b === "number" && b < 0) ? pos_map.length + b : b];
-                };
-                if (!ρσ_anonfunc.__argnames__) Object.defineProperties(ρσ_anonfunc, {
-                    __argnames__ : {value: ["a", "b"]},
-                    __module__ : {value: "read_book.toc"}
-                });
-                return ρσ_anonfunc;
-            })());
-            current_map = (function(){
-                var ρσ_d = Object.create(null);
-                ρσ_d["layout_mode"] = current_layout_mode();
-                ρσ_d["width"] = scroll_viewport.width();
-                ρσ_d["height"] = scroll_viewport.height();
-                ρσ_d["pos_map"] = am;
-                ρσ_d["sorted_anchors"] = anchors;
-                return ρσ_d;
-            }).call(this);
-            am = Object.create(null);
-            anchors = [];
-            pos_map = Object.create(null);
-            if (plam) {
-                var ρσ_Iter227 = enumerate(plam[(typeof name === "number" && name < 0) ? plam.length + name : name] || []);
-                ρσ_Iter227 = ((typeof ρσ_Iter227[Symbol.iterator] === "function") ? (ρσ_Iter227 instanceof Map ? ρσ_Iter227.keys() : ρσ_Iter227) : Object.keys(ρσ_Iter227));
-                for (var ρσ_Index227 of ρσ_Iter227) {
-                    ρσ_unpack = ρσ_Index227;
-                    i = ρσ_unpack[0];
-                    anchor = ρσ_unpack[1];
-                    am[ρσ_bound_index(anchor.id, am)] = position_for_anchor(anchor.frag, true);
-                    anchors.push(anchor.id);
-                    pos_map[ρσ_bound_index(anchor.id, pos_map)] = i;
-                }
-            }
-            anchors.sort((function() {
-                var ρσ_anonfunc = function (a, b) {
-                    return anchor_funcs.cmp(am[(typeof a === "number" && a < 0) ? am.length + a : a], am[(typeof b === "number" && b < 0) ? am.length + b : b]) || pos_map[(typeof a === "number" && a < 0) ? pos_map.length + a : a] - pos_map[(typeof b === "number" && b < 0) ? pos_map.length + b : b];
-                };
-                if (!ρσ_anonfunc.__argnames__) Object.defineProperties(ρσ_anonfunc, {
-                    __argnames__ : {value: ["a", "b"]},
-                    __module__ : {value: "read_book.toc"}
-                });
-                return ρσ_anonfunc;
-            })());
-            current_map.page_list_pos_map = am;
-            current_map.page_list_sorted_anchors = anchors;
-            set_toc_anchor_map(current_map);
-            return current_map;
-        };
-        if (!recalculate_toc_anchor_positions.__argnames__) Object.defineProperties(recalculate_toc_anchor_positions, {
-            __argnames__ : {value: ["tam", "plam"]},
-            __module__ : {value: "read_book.toc"}
-        });
-
-        function toc_anchor_map_is_current() {
-            var current_map;
-            current_map = toc_anchor_map();
-            return bool(current_map && current_map.layout_mode === current_layout_mode() && current_map.width === scroll_viewport.width() && current_map.height === scroll_viewport.height());
-        };
-        if (!toc_anchor_map_is_current.__module__) Object.defineProperties(toc_anchor_map_is_current, {
-            __module__ : {value: "read_book.toc"}
-        });
-
-        function current_toc_anchor_map(tam, plam) {
-            if (toc_anchor_map_is_current()) {
-                return toc_anchor_map();
-            }
-            return recalculate_toc_anchor_positions(tam, plam);
-        };
-        if (!current_toc_anchor_map.__argnames__) Object.defineProperties(current_toc_anchor_map, {
-            __argnames__ : {value: ["tam", "plam"]},
-            __module__ : {value: "read_book.toc"}
-        });
-
-        function update_visible_toc_anchors(toc_anchor_map, page_list_anchor_map, recalculate) {
-            var anchor_funcs, tam, before, after, visible_anchors, has_visible, pos, visibility, anchor_id, ans;
-            if (recalculate) {
-                recalculate_toc_anchor_positions(toc_anchor_map, page_list_anchor_map);
-            }
-            anchor_funcs = get_boss().anchor_funcs;
-            tam = current_toc_anchor_map(toc_anchor_map, page_list_anchor_map);
-            before = after = null;
-            visible_anchors = Object.create(null);
-            has_visible = false;
-            var ρσ_Iter228 = tam.sorted_anchors;
-            ρσ_Iter228 = ((typeof ρσ_Iter228[Symbol.iterator] === "function") ? (ρσ_Iter228 instanceof Map ? ρσ_Iter228.keys() : ρσ_Iter228) : Object.keys(ρσ_Iter228));
-            for (var ρσ_Index228 of ρσ_Iter228) {
-                anchor_id = ρσ_Index228;
-                pos = (ρσ_expr_temp = tam.pos_map)[(typeof anchor_id === "number" && anchor_id < 0) ? ρσ_expr_temp.length + anchor_id : anchor_id];
-                visibility = anchor_funcs.visibility(pos);
-                if (visibility < 0) {
-                    before = anchor_id;
-                } else if (visibility === 0) {
-                    has_visible = true;
-                    visible_anchors[(typeof anchor_id === "number" && anchor_id < 0) ? visible_anchors.length + anchor_id : anchor_id] = true;
-                } else if (visibility > 0) {
-                    after = anchor_id;
-                    break;
-                }
-            }
-            ans = (function(){
-                var ρσ_d = Object.create(null);
-                ρσ_d["visible_anchors"] = visible_anchors;
-                ρσ_d["has_visible"] = has_visible;
-                ρσ_d["before"] = before;
-                ρσ_d["after"] = after;
-                ρσ_d["sorted_anchors"] = tam.sorted_anchors;
-                return ρσ_d;
-            }).call(this);
-            before = after = null;
-            visible_anchors = Object.create(null);
-            has_visible = false;
-            var ρσ_Iter229 = tam.page_list_sorted_anchors;
-            ρσ_Iter229 = ((typeof ρσ_Iter229[Symbol.iterator] === "function") ? (ρσ_Iter229 instanceof Map ? ρσ_Iter229.keys() : ρσ_Iter229) : Object.keys(ρσ_Iter229));
-            for (var ρσ_Index229 of ρσ_Iter229) {
-                anchor_id = ρσ_Index229;
-                pos = (ρσ_expr_temp = tam.page_list_pos_map)[(typeof anchor_id === "number" && anchor_id < 0) ? ρσ_expr_temp.length + anchor_id : anchor_id];
-                visibility = anchor_funcs.visibility(pos);
-                if (visibility < 0) {
-                    before = anchor_id;
-                } else if (visibility === 0) {
-                    has_visible = true;
-                    visible_anchors[(typeof anchor_id === "number" && anchor_id < 0) ? visible_anchors.length + anchor_id : anchor_id] = true;
-                } else if (visibility > 0) {
-                    after = anchor_id;
-                    break;
-                }
-            }
-            ans.page_list = (function(){
-                var ρσ_d = Object.create(null);
-                ρσ_d["visible_anchors"] = visible_anchors;
-                ρσ_d["has_visible"] = has_visible;
-                ρσ_d["before"] = before;
-                ρσ_d["after"] = after;
-                ρσ_d["sorted_anchors"] = tam.page_list_sorted_anchors;
-                return ρσ_d;
-            }).call(this);
-            return ans;
-        };
-        if (!update_visible_toc_anchors.__argnames__) Object.defineProperties(update_visible_toc_anchors, {
-            __argnames__ : {value: ["toc_anchor_map", "page_list_anchor_map", "recalculate"]},
-            __module__ : {value: "read_book.toc"}
-        });
-
-        function find_anchor_before_range(r, toc_anchor_map, page_list_anchor_map) {
-            var name, prev_anchor, tam, anchors, amap, x, anchor, is_before, elem, q, anchor_id;
-            name = current_spine_item().name;
-            prev_anchor = null;
-            tam = current_toc_anchor_map(toc_anchor_map, page_list_anchor_map);
-            anchors = toc_anchor_map[(typeof name === "number" && name < 0) ? toc_anchor_map.length + name : name];
-            if (anchors) {
-                amap = (function() {
-                    var ρσ_Iter = anchors, ρσ_Result = Object.create(null), x;
-                    ρσ_Iter = ((typeof ρσ_Iter[Symbol.iterator] === "function") ? (ρσ_Iter instanceof Map ? ρσ_Iter.keys() : ρσ_Iter) : Object.keys(ρσ_Iter));
-                    for (var ρσ_Index of ρσ_Iter) {
-                        x = ρσ_Index;
-                        ρσ_Result[x.id] = (x);
-                    }
-                    return ρσ_Result;
-                })();
-                var ρσ_Iter230 = tam.sorted_anchors;
-                ρσ_Iter230 = ((typeof ρσ_Iter230[Symbol.iterator] === "function") ? (ρσ_Iter230 instanceof Map ? ρσ_Iter230.keys() : ρσ_Iter230) : Object.keys(ρσ_Iter230));
-                for (var ρσ_Index230 of ρσ_Iter230) {
-                    anchor_id = ρσ_Index230;
-                    anchor = amap[(typeof anchor_id === "number" && anchor_id < 0) ? amap.length + anchor_id : anchor_id];
-                    is_before = true;
-                    if (anchor.frag) {
-                        elem = document.getElementById(anchor.frag);
-                        if (elem) {
-                            q = document.createRange();
-                            q.selectNode(elem);
-                            if (q.compareBoundaryPoints(window.Range.START_TO_START, r) > 0) {
-                                is_before = false;
-                            }
-                        }
-                    }
-                    if (is_before) {
-                        prev_anchor = anchor;
-                    } else {
-                        break;
-                    }
-                }
-            }
-            return prev_anchor;
-        };
-        if (!find_anchor_before_range.__argnames__) Object.defineProperties(find_anchor_before_range, {
-            __argnames__ : {value: ["r", "toc_anchor_map", "page_list_anchor_map"]},
-            __module__ : {value: "read_book.toc"}
-        });
-
-        ρσ_modules["read_book.toc"].update_visible_toc_nodes = update_visible_toc_nodes;
-        ρσ_modules["read_book.toc"].iter_toc_descendants = iter_toc_descendants;
-        ρσ_modules["read_book.toc"].get_toc_nodes_bordering_spine_item = get_toc_nodes_bordering_spine_item;
-        ρσ_modules["read_book.toc"].get_border_nodes = get_border_nodes;
-        ρσ_modules["read_book.toc"].family_for_toc_node = family_for_toc_node;
-        ρσ_modules["read_book.toc"].get_page_list_id_map = get_page_list_id_map;
-        ρσ_modules["read_book.toc"].get_page_list_before = get_page_list_before;
-        ρσ_modules["read_book.toc"].get_current_pagelist_items = get_current_pagelist_items;
-        ρσ_modules["read_book.toc"].get_current_toc_nodes = get_current_toc_nodes;
-        ρσ_modules["read_book.toc"].get_highlighted_toc_nodes = get_highlighted_toc_nodes;
-        ρσ_modules["read_book.toc"].get_toc_maps = get_toc_maps;
-        ρσ_modules["read_book.toc"].get_book_mark_title = get_book_mark_title;
-        ρσ_modules["read_book.toc"].create_toc_tree = create_toc_tree;
-        ρσ_modules["read_book.toc"].do_search = do_search;
-        ρσ_modules["read_book.toc"].create_toc_panel = create_toc_panel;
-        ρσ_modules["read_book.toc"].recalculate_toc_anchor_positions = recalculate_toc_anchor_positions;
-        ρσ_modules["read_book.toc"].toc_anchor_map_is_current = toc_anchor_map_is_current;
-        ρσ_modules["read_book.toc"].current_toc_anchor_map = current_toc_anchor_map;
-        ρσ_modules["read_book.toc"].update_visible_toc_anchors = update_visible_toc_anchors;
-        ρσ_modules["read_book.toc"].find_anchor_before_range = find_anchor_before_range;
     })();
 
     (function(){
@@ -31571,6 +32000,10 @@ return this.__repr__();
         var set_current_spine_item = ρσ_modules["read_book.globals"].set_current_spine_item;
         var set_layout_mode = ρσ_modules["read_book.globals"].set_layout_mode;
         var set_toc_anchor_map = ρσ_modules["read_book.globals"].set_toc_anchor_map;
+
+        var range_intersects_math = ρσ_modules["read_book.highlight_anchoring"].range_intersects_math;
+        var range_matches_text = ρσ_modules["read_book.highlight_anchoring"].range_matches_text;
+        var reanchor_highlights = ρσ_modules["read_book.highlight_anchoring"].reanchor_highlights;
 
         var highlight_style_as_css = ρσ_modules["read_book.highlights"].highlight_style_as_css;
 
@@ -31656,6 +32089,7 @@ return this.__repr__();
 
         var scroll_viewport = ρσ_modules["read_book.viewport"].scroll_viewport;
 
+        var caret_position_from_point = ρσ_modules.select.caret_position_from_point;
         var first_visible_word = ρσ_modules.select.first_visible_word;
         var is_start_closer_to_point = ρσ_modules.select.is_start_closer_to_point;
         var move_end_of_selection = ρσ_modules.select.move_end_of_selection;
@@ -31666,7 +32100,7 @@ return this.__repr__();
         var is_ios = ρσ_modules.utils.is_ios;
 
         FORCE_FLOW_MODE = false;
-        CALIBRE_VERSION = "9.20.0";
+        CALIBRE_VERSION = "9.21.0";
         ONSCROLL_DEBOUNCE_TIME = 1e3;
         ERS_SUPPORTED_FEATURES = (function(){
             var s = ρσ_set();
@@ -31858,12 +32292,15 @@ return this.__repr__();
             this.set_reference_mode = IframeBoss.prototype.set_reference_mode.bind(this);
             this.apply_highlight = IframeBoss.prototype.apply_highlight.bind(this);
             this.annotations_msg_received = IframeBoss.prototype.annotations_msg_received.bind(this);
+            this.wrap_highlight = IframeBoss.prototype.wrap_highlight.bind(this);
+            this.toc_anchor_before_range = IframeBoss.prototype.toc_anchor_before_range.bind(this);
             this.apply_highlights_on_load = IframeBoss.prototype.apply_highlights_on_load.bind(this);
             this.replace_highlights = IframeBoss.prototype.replace_highlights.bind(this);
             this.add_highlight_listeners = IframeBoss.prototype.add_highlight_listeners.bind(this);
             this.highlight_wrapper_dblclicked = IframeBoss.prototype.highlight_wrapper_dblclicked.bind(this);
             this.copy_selection = IframeBoss.prototype.copy_selection.bind(this);
             this.tts_msg_received = IframeBoss.prototype.tts_msg_received.bind(this);
+            this.select_for_read_aloud = IframeBoss.prototype.select_for_read_aloud.bind(this);
             this.mark_word_being_spoken = IframeBoss.prototype.mark_word_being_spoken.bind(this);
             this.audio_ebook_msg_received = IframeBoss.prototype.audio_ebook_msg_received.bind(this);
             this.hints_msg_received = IframeBoss.prototype.hints_msg_received.bind(this);
@@ -31876,6 +32313,7 @@ return this.__repr__();
             self.last_cfi = null;
             self.last_toc_position = null;
             self.last_search_at = -1001;
+            self.read_aloud_selected = false;
             self.reference_mode_enabled = false;
             self.replace_history_on_next_cfi_update = true;
             self.blob_url_map = Object.create(null);
@@ -32151,10 +32589,10 @@ return this.__repr__();
                 return ρσ_d;
             }).call(this));
             self.last_cfi = null;
-            var ρσ_Iter231 = self.blob_url_map;
-            ρσ_Iter231 = ((typeof ρσ_Iter231[Symbol.iterator] === "function") ? (ρσ_Iter231 instanceof Map ? ρσ_Iter231.keys() : ρσ_Iter231) : Object.keys(ρσ_Iter231));
-            for (var ρσ_Index231 of ρσ_Iter231) {
-                name = ρσ_Index231;
+            var ρσ_Iter239 = self.blob_url_map;
+            ρσ_Iter239 = ((typeof ρσ_Iter239[Symbol.iterator] === "function") ? (ρσ_Iter239 instanceof Map ? ρσ_Iter239.keys() : ρσ_Iter239) : Object.keys(ρσ_Iter239));
+            for (var ρσ_Index239 of ρσ_Iter239) {
+                name = ρσ_Index239;
                 window.URL.revokeObjectURL((ρσ_expr_temp = self.blob_url_map)[(typeof name === "number" && name < 0) ? ρσ_expr_temp.length + name : name]);
             }
             document.body.style.removeProperty("font-family");
@@ -32488,8 +32926,8 @@ return this.__repr__();
             spine_index = csi.index;
             self.length_before = 0;
             if (spine_index > -1) {
-                for (var ρσ_Index232 = 0; ρσ_Index232 < spine_index; ρσ_Index232++) {
-                    i = ρσ_Index232;
+                for (var ρσ_Index240 = 0; ρσ_Index240 < spine_index; ρσ_Index240++) {
+                    i = ρσ_Index240;
                     si = spine[(typeof i === "number" && i < 0) ? spine.length + i : i];
                     if (si) {
                         self.length_before += ρσ_exists.d(files[(typeof si === "number" && si < 0) ? files.length + si : si]).length || 0;
@@ -32842,17 +33280,17 @@ return this.__repr__();
         IframeBoss.prototype.connect_links = function connect_links() {
             var self = this;
             var a;
-            var ρσ_Iter233 = document.body.querySelectorAll("a[" + ρσ_str.format("{}", self.link_attr) + "],area[" + ρσ_str.format("{}", self.link_attr) + "]");
-            ρσ_Iter233 = ((typeof ρσ_Iter233[Symbol.iterator] === "function") ? (ρσ_Iter233 instanceof Map ? ρσ_Iter233.keys() : ρσ_Iter233) : Object.keys(ρσ_Iter233));
-            for (var ρσ_Index233 of ρσ_Iter233) {
-                a = ρσ_Index233;
+            var ρσ_Iter241 = document.body.querySelectorAll("a[" + ρσ_str.format("{}", self.link_attr) + "],area[" + ρσ_str.format("{}", self.link_attr) + "]");
+            ρσ_Iter241 = ((typeof ρσ_Iter241[Symbol.iterator] === "function") ? (ρσ_Iter241 instanceof Map ? ρσ_Iter241.keys() : ρσ_Iter241) : Object.keys(ρσ_Iter241));
+            for (var ρσ_Index241 of ρσ_Iter241) {
+                a = ρσ_Index241;
                 a.addEventListener("click", self.link_activated);
             }
             if (runtime.is_standalone_viewer) {
-                var ρσ_Iter234 = document.body.querySelectorAll("a[target]");
-                ρσ_Iter234 = ((typeof ρσ_Iter234[Symbol.iterator] === "function") ? (ρσ_Iter234 instanceof Map ? ρσ_Iter234.keys() : ρσ_Iter234) : Object.keys(ρσ_Iter234));
-                for (var ρσ_Index234 of ρσ_Iter234) {
-                    a = ρσ_Index234;
+                var ρσ_Iter242 = document.body.querySelectorAll("a[target]");
+                ρσ_Iter242 = ((typeof ρσ_Iter242[Symbol.iterator] === "function") ? (ρσ_Iter242 instanceof Map ? ρσ_Iter242.keys() : ρσ_Iter242) : Object.keys(ρσ_Iter242));
+                for (var ρσ_Index242 of ρσ_Iter242) {
+                    a = ρσ_Index242;
                     a.removeAttribute("target");
                 }
             }
@@ -32863,10 +33301,10 @@ return this.__repr__();
         IframeBoss.prototype.listen_for_image_double_clicks = function listen_for_image_double_clicks() {
             var self = this;
             var img;
-            var ρσ_Iter235 = document.querySelectorAll("img, image");
-            ρσ_Iter235 = ((typeof ρσ_Iter235[Symbol.iterator] === "function") ? (ρσ_Iter235 instanceof Map ? ρσ_Iter235.keys() : ρσ_Iter235) : Object.keys(ρσ_Iter235));
-            for (var ρσ_Index235 of ρσ_Iter235) {
-                img = ρσ_Index235;
+            var ρσ_Iter243 = document.querySelectorAll("img, image");
+            ρσ_Iter243 = ((typeof ρσ_Iter243[Symbol.iterator] === "function") ? (ρσ_Iter243 instanceof Map ? ρσ_Iter243.keys() : ρσ_Iter243) : Object.keys(ρσ_Iter243));
+            for (var ρσ_Index243 of ρσ_Iter243) {
+                img = ρσ_Index243;
                 img.addEventListener("dblclick", self.image_double_clicked, (function(){
                     var ρσ_d = Object.create(null);
                     ρσ_d["passive"] = true;
@@ -33144,10 +33582,10 @@ return this.__repr__();
                     intersecting_wrappers = [];
                 }
                 removed_highlights = Object.create(null);
-                var ρσ_Iter236 = intersecting_wrappers;
-                ρσ_Iter236 = ((typeof ρσ_Iter236[Symbol.iterator] === "function") ? (ρσ_Iter236 instanceof Map ? ρσ_Iter236.keys() : ρσ_Iter236) : Object.keys(ρσ_Iter236));
-                for (var ρσ_Index236 of ρσ_Iter236) {
-                    crw = ρσ_Index236;
+                var ρσ_Iter244 = intersecting_wrappers;
+                ρσ_Iter244 = ((typeof ρσ_Iter244[Symbol.iterator] === "function") ? (ρσ_Iter244 instanceof Map ? ρσ_Iter244.keys() : ρσ_Iter244) : Object.keys(ρσ_Iter244));
+                for (var ρσ_Index244 of ρσ_Iter244) {
+                    crw = ρσ_Index244;
                     unwrap_crw(crw);
                     if (annot_id_uuid_map[(typeof crw === "number" && crw < 0) ? annot_id_uuid_map.length + crw : crw]) {
                         if (annot_id_uuid_map[(typeof crw === "number" && crw < 0) ? annot_id_uuid_map.length + crw : crw] !== uuid) {
@@ -33212,10 +33650,10 @@ return this.__repr__();
                 self.scroll_to_extend_annotation(data.backwards);
             } else if (dtype === "edit-highlight") {
                 found_highlight_to_edit = false;
-                var ρσ_Iter237 = Object.entries(annot_id_uuid_map);
-                ρσ_Iter237 = ((typeof ρσ_Iter237[Symbol.iterator] === "function") ? (ρσ_Iter237 instanceof Map ? ρσ_Iter237.keys() : ρσ_Iter237) : Object.keys(ρσ_Iter237));
-                for (var ρσ_Index237 of ρσ_Iter237) {
-                    ρσ_unpack = ρσ_Index237;
+                var ρσ_Iter245 = Object.entries(annot_id_uuid_map);
+                ρσ_Iter245 = ((typeof ρσ_Iter245[Symbol.iterator] === "function") ? (ρσ_Iter245 instanceof Map ? ρσ_Iter245.keys() : ρσ_Iter245) : Object.keys(ρσ_Iter245));
+                for (var ρσ_Index245 of ρσ_Iter245) {
+                    ρσ_unpack = ρσ_Index245;
                     qcrw = ρσ_unpack[0];
                     quuid = ρσ_unpack[1];
                     if (quuid === data.uuid && select_crw(qcrw)) {
@@ -33239,10 +33677,10 @@ return this.__repr__();
                 }
             } else if (dtype === "notes-edited") {
                 cls = "crw-has-dot";
-                var ρσ_Iter238 = Object.entries(annot_id_uuid_map);
-                ρσ_Iter238 = ((typeof ρσ_Iter238[Symbol.iterator] === "function") ? (ρσ_Iter238 instanceof Map ? ρσ_Iter238.keys() : ρσ_Iter238) : Object.keys(ρσ_Iter238));
-                for (var ρσ_Index238 of ρσ_Iter238) {
-                    ρσ_unpack = ρσ_Index238;
+                var ρσ_Iter246 = Object.entries(annot_id_uuid_map);
+                ρσ_Iter246 = ((typeof ρσ_Iter246[Symbol.iterator] === "function") ? (ρσ_Iter246 instanceof Map ? ρσ_Iter246.keys() : ρσ_Iter246) : Object.keys(ρσ_Iter246));
+                for (var ρσ_Index246 of ρσ_Iter246) {
+                    ρσ_unpack = ρσ_Index246;
                     qcrw = ρσ_unpack[0];
                     quuid = ρσ_unpack[1];
                     if (quuid === data.uuid) {
@@ -33259,10 +33697,10 @@ return this.__repr__();
                 }
             } else if (dtype === "remove-highlight") {
                 found_highlight_to_remove = false;
-                var ρσ_Iter239 = Object.entries(annot_id_uuid_map);
-                ρσ_Iter239 = ((typeof ρσ_Iter239[Symbol.iterator] === "function") ? (ρσ_Iter239 instanceof Map ? ρσ_Iter239.keys() : ρσ_Iter239) : Object.keys(ρσ_Iter239));
-                for (var ρσ_Index239 of ρσ_Iter239) {
-                    ρσ_unpack = ρσ_Index239;
+                var ρσ_Iter247 = Object.entries(annot_id_uuid_map);
+                ρσ_Iter247 = ((typeof ρσ_Iter247[Symbol.iterator] === "function") ? (ρσ_Iter247 instanceof Map ? ρσ_Iter247.keys() : ρσ_Iter247) : Object.keys(ρσ_Iter247));
+                for (var ρσ_Index247 of ρσ_Iter247) {
+                    ρσ_unpack = ρσ_Index247;
                     qcrw = ρσ_unpack[0];
                     quuid = ρσ_unpack[1];
                     if (quuid === data.uuid) {
@@ -33299,9 +33737,68 @@ return this.__repr__();
             __argnames__ : {value: ["data"]},
             __module__ : {value: "read_book.iframe"}
         });
+        IframeBoss.prototype.wrap_highlight = function wrap_highlight(h, r) {
+            var self = this;
+            var style, cls, title, ρσ_unpack, annot_id, intersecting_wrappers, crw;
+            style = highlight_style_as_css(h.style, opts.is_dark_theme, opts.color_scheme.foreground);
+            cls = (h.notes) ? "crw-has-dot" : null;
+            title = (opts.hide_tooltips) ? null : h.notes;
+            ρσ_unpack = wrap_text_in_range(style, r, cls, self.add_highlight_listeners, title);
+ρσ_unpack = ρσ_unpack_asarray(2, ρσ_unpack);
+            annot_id = ρσ_unpack[0];
+            intersecting_wrappers = ρσ_unpack[1];
+            if (annot_id !== null) {
+                annot_id_uuid_map[(typeof annot_id === "number" && annot_id < 0) ? annot_id_uuid_map.length + annot_id : annot_id] = h.uuid;
+                var ρσ_Iter248 = intersecting_wrappers;
+                ρσ_Iter248 = ((typeof ρσ_Iter248[Symbol.iterator] === "function") ? (ρσ_Iter248 instanceof Map ? ρσ_Iter248.keys() : ρσ_Iter248) : Object.keys(ρσ_Iter248));
+                for (var ρσ_Index248 of ρσ_Iter248) {
+                    crw = ρσ_Index248;
+                    unwrap_crw(crw);
+                    delete annot_id_uuid_map[crw];
+                }
+            }
+        };
+        if (!IframeBoss.prototype.wrap_highlight.__argnames__) Object.defineProperties(IframeBoss.prototype.wrap_highlight, {
+            __argnames__ : {value: ["h", "r"]},
+            __module__ : {value: "read_book.iframe"}
+        });
+        IframeBoss.prototype.toc_anchor_before_range = function toc_anchor_before_range(r) {
+            var self = this;
+            var ans, ans_range, elem, q, ρσ_unpack, anchor;
+            ans = ans_range = null;
+            var ρσ_Iter249 = (ρσ_expr_temp = self.book.manifest.toc_anchor_map)[ρσ_bound_index(current_spine_item().name, ρσ_expr_temp)] || [];
+            ρσ_Iter249 = ((typeof ρσ_Iter249[Symbol.iterator] === "function") ? (ρσ_Iter249 instanceof Map ? ρσ_Iter249.keys() : ρσ_Iter249) : Object.keys(ρσ_Iter249));
+            for (var ρσ_Index249 of ρσ_Iter249) {
+                anchor = ρσ_Index249;
+                if (!anchor.frag) {
+                    if (!ans) {
+                        ans = anchor;
+                    }
+                    continue;
+                }
+                elem = document.getElementById(anchor.frag);
+                if (!elem) {
+                    continue;
+                }
+                q = document.createRange();
+                q.selectNode(elem);
+                if (q.compareBoundaryPoints(window.Range.START_TO_START, r) <= 0) {
+                    if (!ans_range || q.compareBoundaryPoints(window.Range.START_TO_START, ans_range) > 0) {
+                        ρσ_unpack = [anchor, q];
+                        ans = ρσ_unpack[0];
+                        ans_range = ρσ_unpack[1];
+                    }
+                }
+            }
+            return ans;
+        };
+        if (!IframeBoss.prototype.toc_anchor_before_range.__argnames__) Object.defineProperties(IframeBoss.prototype.toc_anchor_before_range, {
+            __argnames__ : {value: ["r"]},
+            __module__ : {value: "read_book.iframe"}
+        });
         IframeBoss.prototype.apply_highlights_on_load = function apply_highlights_on_load(highlights) {
             var self = this;
-            var strcmp, r, style, cls, title, ρσ_unpack, annot_id, intersecting_wrappers, crw, h;
+            var strcmp, ρσ_unpack, checked, misplaced, anchored_ranges, bounds_map, r, h, reanchored, unanchored, new_bounds, b;
             clear_annot_id_uuid_map();
             reset_highlight_counter();
             strcmp = new Intl.Collator().compare;
@@ -33315,31 +33812,89 @@ return this.__repr__();
                 });
                 return ρσ_anonfunc;
             })());
-            var ρσ_Iter240 = highlights;
-            ρσ_Iter240 = ((typeof ρσ_Iter240[Symbol.iterator] === "function") ? (ρσ_Iter240 instanceof Map ? ρσ_Iter240.keys() : ρσ_Iter240) : Object.keys(ρσ_Iter240));
-            for (var ρσ_Index240 of ρσ_Iter240) {
-                h = ρσ_Index240;
+            ρσ_unpack = [[], [], []];
+            checked = ρσ_unpack[0];
+            misplaced = ρσ_unpack[1];
+            anchored_ranges = ρσ_unpack[2];
+            bounds_map = Object.create(null);
+            var ρσ_Iter250 = highlights;
+            ρσ_Iter250 = ((typeof ρσ_Iter250[Symbol.iterator] === "function") ? (ρσ_Iter250 instanceof Map ? ρσ_Iter250.keys() : ρσ_Iter250) : Object.keys(ρσ_Iter250));
+            for (var ρσ_Index250 of ρσ_Iter250) {
+                h = ρσ_Index250;
                 r = range_from_cfi(h.start_cfi, h.end_cfi);
-                if (!r) {
-                    continue;
-                }
-                style = highlight_style_as_css(h.style, opts.is_dark_theme, opts.color_scheme.foreground);
-                cls = (h.notes) ? "crw-has-dot" : null;
-                title = (opts.hide_tooltips) ? null : h.notes;
-                ρσ_unpack = wrap_text_in_range(style, r, cls, self.add_highlight_listeners, title);
-ρσ_unpack = ρσ_unpack_asarray(2, ρσ_unpack);
-                annot_id = ρσ_unpack[0];
-                intersecting_wrappers = ρσ_unpack[1];
-                if (annot_id !== null) {
-                    annot_id_uuid_map[(typeof annot_id === "number" && annot_id < 0) ? annot_id_uuid_map.length + annot_id : annot_id] = h.uuid;
-                    var ρσ_Iter241 = intersecting_wrappers;
-                    ρσ_Iter241 = ((typeof ρσ_Iter241[Symbol.iterator] === "function") ? (ρσ_Iter241 instanceof Map ? ρσ_Iter241.keys() : ρσ_Iter241) : Object.keys(ρσ_Iter241));
-                    for (var ρσ_Index241 of ρσ_Iter241) {
-                        crw = ρσ_Index241;
-                        unwrap_crw(crw);
-                        delete annot_id_uuid_map[crw];
+                if (h.highlighted_text && !((r && range_intersects_math(r)))) {
+                    checked.push(h.uuid);
+                    if (!r || !range_matches_text(r, h.highlighted_text)) {
+                        misplaced.push(h);
+                        continue;
                     }
                 }
+                if (r) {
+                    anchored_ranges.push(r);
+                    bounds_map[ρσ_bound_index(h.uuid, bounds_map)] = (function(){
+                        var ρσ_d = Object.create(null);
+                        ρσ_d["start"] = h.start_cfi;
+                        ρσ_d["end"] = h.end_cfi;
+                        return ρσ_d;
+                    }).call(this);
+                }
+            }
+            ρσ_unpack = [[], []];
+            reanchored = ρσ_unpack[0];
+            unanchored = ρσ_unpack[1];
+            if (misplaced.length) {
+                try {
+                    new_bounds = reanchor_highlights(misplaced, anchored_ranges);
+                } catch (ρσ_Exception) {
+                    ρσ_last_exception = ρσ_Exception;
+                    if (ρσ_Exception instanceof Error) {
+                        var err = ρσ_Exception;
+                        (console.error || console.log)("Failed to re-anchor highlights: " + ρσ_str.format("{}", err) + "");
+                        new_bounds = Object.create(null);
+                    } else {
+                        throw ρσ_Exception;
+                    }
+                }
+                var ρσ_Iter251 = misplaced;
+                ρσ_Iter251 = ((typeof ρσ_Iter251[Symbol.iterator] === "function") ? (ρσ_Iter251 instanceof Map ? ρσ_Iter251.keys() : ρσ_Iter251) : Object.keys(ρσ_Iter251));
+                for (var ρσ_Index251 of ρσ_Iter251) {
+                    h = ρσ_Index251;
+                    b = new_bounds[ρσ_bound_index(h.uuid, new_bounds)];
+                    if (b) {
+                        bounds_map[ρσ_bound_index(h.uuid, bounds_map)] = b;
+                        r = range_from_cfi(b.start, b.end);
+                        reanchored.push((function(){
+                            var ρσ_d = Object.create(null);
+                            ρσ_d["uuid"] = h.uuid;
+                            ρσ_d["start_cfi"] = b.start;
+                            ρσ_d["end_cfi"] = b.end;
+                            ρσ_d["old_start_cfi"] = h.start_cfi;
+                            ρσ_d["old_end_cfi"] = h.end_cfi;
+                            ρσ_d["anchor_before"] = (r) ? self.toc_anchor_before_range(r) : null;
+                            return ρσ_d;
+                        }).call(this));
+                    } else {
+                        unanchored.push(h.uuid);
+                    }
+                }
+            }
+            var ρσ_Iter252 = highlights;
+            ρσ_Iter252 = ((typeof ρσ_Iter252[Symbol.iterator] === "function") ? (ρσ_Iter252 instanceof Map ? ρσ_Iter252.keys() : ρσ_Iter252) : Object.keys(ρσ_Iter252));
+            for (var ρσ_Index252 of ρσ_Iter252) {
+                h = ρσ_Index252;
+                b = bounds_map[ρσ_bound_index(h.uuid, bounds_map)];
+                if (b) {
+                    r = range_from_cfi(b.start, b.end);
+                    if (r) {
+                        self.wrap_highlight(h, r);
+                    }
+                }
+            }
+            if (reanchored.length) {
+                reset_find_caches();
+            }
+            if (checked.length) {
+                ρσ_interpolate_kwargs.call(self, self.send_message, ["annotations"].concat([ρσ_desugar_kwargs({type: "highlights-anchoring-checked", checked: checked, reanchored: reanchored, unanchored: unanchored})]));
             }
         };
         if (!IframeBoss.prototype.apply_highlights_on_load.__argnames__) Object.defineProperties(IframeBoss.prototype.apply_highlights_on_load, {
@@ -33394,8 +33949,8 @@ return this.__repr__();
             text = s.toString();
             if (text) {
                 container = document.createElement("div");
-                for (var ρσ_Index242 = 0; ρσ_Index242 < s.rangeCount; ρσ_Index242++) {
-                    i = ρσ_Index242;
+                for (var ρσ_Index253 = 0; ρσ_Index253 < s.rangeCount; ρσ_Index253++) {
+                    i = ρσ_Index253;
                     container.appendChild(s.getRangeAt(i).cloneContents());
                 }
                 ρσ_interpolate_kwargs.call(self, self.send_message, ["copy_text_to_clipboard"].concat([ρσ_desugar_kwargs({text: text, html: container.innerHTML})]));
@@ -33409,6 +33964,8 @@ return this.__repr__();
             var r, marked_text, entry, sel;
             if (data.type === "mark") {
                 self.mark_word_being_spoken(data.num);
+            } else if (data.type === "select") {
+                self.select_for_read_aloud(data);
             } else if (data.type === "play") {
                 if (data.pos) {
                     r = word_at_point(data.pos.x, data.pos.y);
@@ -33430,6 +33987,48 @@ return this.__repr__();
             }
         };
         if (!IframeBoss.prototype.tts_msg_received.__argnames__) Object.defineProperties(IframeBoss.prototype.tts_msg_received, {
+            __argnames__ : {value: ["data"]},
+            __module__ : {value: "read_book.iframe"}
+        });
+        IframeBoss.prototype.select_for_read_aloud = function select_for_read_aloud(data) {
+            var self = this;
+            var sel, a, b, r, ρσ_unpack, selected;
+            if (data.pos) {
+                sel = window.getSelection();
+                if (data.start) {
+                    a = caret_position_from_point(data.start.x, data.start.y);
+                    b = caret_position_from_point(data.pos.x, data.pos.y);
+                    if (a && b) {
+                        sel.setBaseAndExtent(a.offsetNode, a.offset, b.offsetNode, b.offset);
+                        self.read_aloud_selected = true;
+                    }
+                } else {
+                    r = word_at_point(data.pos.x, data.pos.y);
+                    if (r) {
+                        sel.removeAllRanges();
+                        sel.addRange(r);
+                        self.read_aloud_selected = true;
+                    }
+                }
+                if (self.read_aloud_selected) {
+                    self.last_search_at = -1001;
+                }
+            }
+            if (data.dragging) {
+                ρσ_unpack = [data.pos.x, data.pos.y];
+                drag_mouse_position.x = ρσ_unpack[0];
+                drag_mouse_position.y = ρσ_unpack[1];
+                return;
+            }
+            drag_mouse_position.x = drag_mouse_position.y = null;
+            ρσ_unpack = [self.read_aloud_selected, false];
+            selected = ρσ_unpack[0];
+            self.read_aloud_selected = ρσ_unpack[1];
+            if (selected && data.pos) {
+                self.onselectionchange();
+            }
+        };
+        if (!IframeBoss.prototype.select_for_read_aloud.__argnames__) Object.defineProperties(IframeBoss.prototype.select_for_read_aloud, {
             __argnames__ : {value: ["data"]},
             __module__ : {value: "read_book.iframe"}
         });
@@ -33603,10 +34202,10 @@ return this.__repr__();
                 items = [];
                 c.appendChild(ρσ_interpolate_kwargs.call(E, E.h2, [_("Recently viewed books")].concat([ρσ_desugar_kwargs({style: "margin-top: 1rem"})])));
                 c.appendChild(E.div());
-                var ρσ_Iter243 = rl;
-                ρσ_Iter243 = ((typeof ρσ_Iter243[Symbol.iterator] === "function") ? (ρσ_Iter243 instanceof Map ? ρσ_Iter243.keys() : ρσ_Iter243) : Object.keys(ρσ_Iter243));
-                for (var ρσ_Index243 of ρσ_Iter243) {
-                    entry = ρσ_Index243;
+                var ρσ_Iter254 = rl;
+                ρσ_Iter254 = ((typeof ρσ_Iter254[Symbol.iterator] === "function") ? (ρσ_Iter254 instanceof Map ? ρσ_Iter254.keys() : ρσ_Iter254) : Object.keys(ρσ_Iter254));
+                for (var ρσ_Index254 of ρσ_Iter254) {
+                    entry = ρσ_Index254;
                     if (current_opened_book_path && current_opened_book_path === entry.pathtoebook) {
                         continue;
                     }
@@ -33656,10 +34255,10 @@ return this.__repr__();
             }).call(this);
             ans = [];
             ans.push(new_entry);
-            var ρσ_Iter244 = rl;
-            ρσ_Iter244 = ((typeof ρσ_Iter244[Symbol.iterator] === "function") ? (ρσ_Iter244 instanceof Map ? ρσ_Iter244.keys() : ρσ_Iter244) : Object.keys(ρσ_Iter244));
-            for (var ρσ_Index244 of ρσ_Iter244) {
-                entry = ρσ_Index244;
+            var ρσ_Iter255 = rl;
+            ρσ_Iter255 = ((typeof ρσ_Iter255[Symbol.iterator] === "function") ? (ρσ_Iter255 instanceof Map ? ρσ_Iter255.keys() : ρσ_Iter255) : Object.keys(ρσ_Iter255));
+            for (var ρσ_Index255 of ρσ_Iter255) {
+                entry = ρσ_Index255;
                 if (entry.key !== key) {
                     ans.push(entry);
                 }
@@ -33678,10 +34277,10 @@ return this.__repr__();
             rl = sd.get("standalone_recently_opened");
             newl = [];
             if (path) {
-                var ρσ_Iter245 = rl;
-                ρσ_Iter245 = ((typeof ρσ_Iter245[Symbol.iterator] === "function") ? (ρσ_Iter245 instanceof Map ? ρσ_Iter245.keys() : ρσ_Iter245) : Object.keys(ρσ_Iter245));
-                for (var ρσ_Index245 of ρσ_Iter245) {
-                    entry = ρσ_Index245;
+                var ρσ_Iter256 = rl;
+                ρσ_Iter256 = ((typeof ρσ_Iter256[Symbol.iterator] === "function") ? (ρσ_Iter256 instanceof Map ? ρσ_Iter256.keys() : ρσ_Iter256) : Object.keys(ρσ_Iter256));
+                for (var ρσ_Index256 of ρσ_Iter256) {
+                    entry = ρσ_Index256;
                     if (entry.key !== path) {
                         newl.push(entry);
                     }
@@ -33731,10 +34330,10 @@ return this.__repr__();
                 rbutton = E.div(" ");
             }
             obutton = ρσ_interpolate_kwargs.call(this, create_button, [_("OK")].concat([ρσ_desugar_kwargs({action: apply_func})]));
-            var ρσ_Iter246 = [ rbutton, obutton, cbutton ];
-            ρσ_Iter246 = ((typeof ρσ_Iter246[Symbol.iterator] === "function") ? (ρσ_Iter246 instanceof Map ? ρσ_Iter246.keys() : ρσ_Iter246) : Object.keys(ρσ_Iter246));
-            for (var ρσ_Index246 of ρσ_Iter246) {
-                b = ρσ_Index246;
+            var ρσ_Iter257 = [ rbutton, obutton, cbutton ];
+            ρσ_Iter257 = ((typeof ρσ_Iter257[Symbol.iterator] === "function") ? (ρσ_Iter257 instanceof Map ? ρσ_Iter257.keys() : ρσ_Iter257) : Object.keys(ρσ_Iter257));
+            for (var ρσ_Index257 of ρσ_Iter257) {
+                b = ρσ_Index257;
                 b.style.marginTop = "1ex";
             }
             return ρσ_interpolate_kwargs.call(E, E.div, [rbutton, ρσ_interpolate_kwargs.call(E, E.div, [obutton, E.div(" "), cbutton].concat([ρσ_desugar_kwargs({style: "margin-left: 1rem; display: flex; align-items: flex-start; flex-wrap: wrap"})]))].concat([ρσ_desugar_kwargs({style: "margin-top: 1rem; display: flex; justify-content: space-between; align-items: flex-start"})]));
@@ -33834,15 +34433,15 @@ return this.__repr__();
 
         function apply_setting(table, val) {
             var sel, opt, x, region;
-            var ρσ_Iter247 = "left middle right".split(" ");
-            ρσ_Iter247 = ((typeof ρσ_Iter247[Symbol.iterator] === "function") ? (ρσ_Iter247 instanceof Map ? ρσ_Iter247.keys() : ρσ_Iter247) : Object.keys(ρσ_Iter247));
-            for (var ρσ_Index247 of ρσ_Iter247) {
-                region = ρσ_Index247;
+            var ρσ_Iter258 = "left middle right".split(" ");
+            ρσ_Iter258 = ((typeof ρσ_Iter258[Symbol.iterator] === "function") ? (ρσ_Iter258 instanceof Map ? ρσ_Iter258.keys() : ρσ_Iter258) : Object.keys(ρσ_Iter258));
+            for (var ρσ_Index258 of ρσ_Iter258) {
+                region = ρσ_Index258;
                 sel = table.querySelector("select[data-region=" + ρσ_str.format("{}", region) + "]");
-                var ρσ_Iter248 = sel.selectedOptions;
-                ρσ_Iter248 = ((typeof ρσ_Iter248[Symbol.iterator] === "function") ? (ρσ_Iter248 instanceof Map ? ρσ_Iter248.keys() : ρσ_Iter248) : Object.keys(ρσ_Iter248));
-                for (var ρσ_Index248 of ρσ_Iter248) {
-                    opt = ρσ_Index248;
+                var ρσ_Iter259 = sel.selectedOptions;
+                ρσ_Iter259 = ((typeof ρσ_Iter259[Symbol.iterator] === "function") ? (ρσ_Iter259 instanceof Map ? ρσ_Iter259.keys() : ρσ_Iter259) : Object.keys(ρσ_Iter259));
+                for (var ρσ_Index259 of ρσ_Iter259) {
+                    opt = ρσ_Index259;
                     opt.selected = false;
                 }
                 x = val[(typeof region === "number" && region < 0) ? val.length + region : region] || "empty";
@@ -33862,10 +34461,10 @@ return this.__repr__();
         function get_setting(table) {
             var ans, sel, region;
             ans = Object.create(null);
-            var ρσ_Iter249 = "left middle right".split(" ");
-            ρσ_Iter249 = ((typeof ρσ_Iter249[Symbol.iterator] === "function") ? (ρσ_Iter249 instanceof Map ? ρσ_Iter249.keys() : ρσ_Iter249) : Object.keys(ρσ_Iter249));
-            for (var ρσ_Index249 of ρσ_Iter249) {
-                region = ρσ_Index249;
+            var ρσ_Iter260 = "left middle right".split(" ");
+            ρσ_Iter260 = ((typeof ρσ_Iter260[Symbol.iterator] === "function") ? (ρσ_Iter260 instanceof Map ? ρσ_Iter260.keys() : ρσ_Iter260) : Object.keys(ρσ_Iter260));
+            for (var ρσ_Index260 of ρσ_Iter260) {
+                region = ρσ_Index260;
                 sel = table.querySelector("select[data-region=" + ρσ_str.format("{}", region) + "]");
                 if (sel.selectedIndex > -1) {
                     ans[(typeof region === "number" && region < 0) ? ans.length + region : region] = (ρσ_expr_temp = sel.options)[ρσ_bound_index(sel.selectedIndex, ρσ_expr_temp)].value;
@@ -33896,10 +34495,10 @@ return this.__repr__();
         function restore_defaults() {
             var container, table, which;
             container = document.getElementById(CONTAINER);
-            var ρσ_Iter250 = Object.keys(groups());
-            ρσ_Iter250 = ((typeof ρσ_Iter250[Symbol.iterator] === "function") ? (ρσ_Iter250 instanceof Map ? ρσ_Iter250.keys() : ρσ_Iter250) : Object.keys(ρσ_Iter250));
-            for (var ρσ_Index250 of ρσ_Iter250) {
-                which = ρσ_Index250;
+            var ρσ_Iter261 = Object.keys(groups());
+            ρσ_Iter261 = ((typeof ρσ_Iter261[Symbol.iterator] === "function") ? (ρσ_Iter261 instanceof Map ? ρσ_Iter261.keys() : ρσ_Iter261) : Object.keys(ρσ_Iter261));
+            for (var ρσ_Index261 of ρσ_Iter261) {
+                which = ρσ_Index261;
                 table = container.querySelector("table[data-which=" + ρσ_str.format("{}", which) + "]");
                 apply_setting(table, (ρσ_expr_temp = session_defaults())[(typeof which === "number" && which < 0) ? ρσ_expr_temp.length + which : which] || Object.create(null));
             }
@@ -33913,10 +34512,10 @@ return this.__repr__();
             gr = groups();
             container.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({id: CONTAINER})]));
             container = container.lastChild;
-            var ρσ_Iter251 = gr;
-            ρσ_Iter251 = ((typeof ρσ_Iter251[Symbol.iterator] === "function") ? (ρσ_Iter251 instanceof Map ? ρσ_Iter251.keys() : ρσ_Iter251) : Object.keys(ρσ_Iter251));
-            for (var ρσ_Index251 of ρσ_Iter251) {
-                key = ρσ_Index251;
+            var ρσ_Iter262 = gr;
+            ρσ_Iter262 = ((typeof ρσ_Iter262[Symbol.iterator] === "function") ? (ρσ_Iter262 instanceof Map ? ρσ_Iter262.keys() : ρσ_Iter262) : Object.keys(ρσ_Iter262));
+            for (var ρσ_Index262 of ρσ_Iter262) {
+                key = ρσ_Index262;
                 s = "margin: 1rem;";
                 if (container.childNodes.length > 0) {
                     s += "margin-top: 0;";
@@ -33927,10 +34526,10 @@ return this.__repr__();
             }
             container.removeChild(container.lastChild);
             sd = get_session_data();
-            var ρσ_Iter252 = Object.keys(gr);
-            ρσ_Iter252 = ((typeof ρσ_Iter252[Symbol.iterator] === "function") ? (ρσ_Iter252 instanceof Map ? ρσ_Iter252.keys() : ρσ_Iter252) : Object.keys(ρσ_Iter252));
-            for (var ρσ_Index252 of ρσ_Iter252) {
-                which = ρσ_Index252;
+            var ρσ_Iter263 = Object.keys(gr);
+            ρσ_Iter263 = ((typeof ρσ_Iter263[Symbol.iterator] === "function") ? (ρσ_Iter263 instanceof Map ? ρσ_Iter263.keys() : ρσ_Iter263) : Object.keys(ρσ_Iter263));
+            for (var ρσ_Index263 of ρσ_Iter263) {
+                which = ρσ_Index263;
                 table = container.querySelector("table[data-which=" + ρσ_str.format("{}", which) + "]");
                 apply_setting(table, sd.get(which) || Object.create(null));
             }
@@ -33945,17 +34544,17 @@ return this.__repr__();
             var sd, changed, prev, table, current, region, which;
             sd = get_session_data();
             changed = false;
-            var ρσ_Iter253 = Object.keys(groups());
-            ρσ_Iter253 = ((typeof ρσ_Iter253[Symbol.iterator] === "function") ? (ρσ_Iter253 instanceof Map ? ρσ_Iter253.keys() : ρσ_Iter253) : Object.keys(ρσ_Iter253));
-            for (var ρσ_Index253 of ρσ_Iter253) {
-                which = ρσ_Index253;
+            var ρσ_Iter264 = Object.keys(groups());
+            ρσ_Iter264 = ((typeof ρσ_Iter264[Symbol.iterator] === "function") ? (ρσ_Iter264 instanceof Map ? ρσ_Iter264.keys() : ρσ_Iter264) : Object.keys(ρσ_Iter264));
+            for (var ρσ_Index264 of ρσ_Iter264) {
+                which = ρσ_Index264;
                 prev = sd.get(which) || Object.create(null);
                 table = container.querySelector("table[data-which=" + ρσ_str.format("{}", which) + "]");
                 current = get_setting(table);
-                var ρσ_Iter254 = "left middle right".split(" ");
-                ρσ_Iter254 = ((typeof ρσ_Iter254[Symbol.iterator] === "function") ? (ρσ_Iter254 instanceof Map ? ρσ_Iter254.keys() : ρσ_Iter254) : Object.keys(ρσ_Iter254));
-                for (var ρσ_Index254 of ρσ_Iter254) {
-                    region = ρσ_Index254;
+                var ρσ_Iter265 = "left middle right".split(" ");
+                ρσ_Iter265 = ((typeof ρσ_Iter265[Symbol.iterator] === "function") ? (ρσ_Iter265 instanceof Map ? ρσ_Iter265.keys() : ρσ_Iter265) : Object.keys(ρσ_Iter265));
+                for (var ρσ_Index265 of ρσ_Iter265) {
+                    region = ρσ_Index265;
                     if (prev[(typeof region === "number" && region < 0) ? prev.length + region : region] !== current[(typeof region === "number" && region < 0) ? current.length + region : region]) {
                         changed = true;
                     }
@@ -34230,10 +34829,10 @@ return this.__repr__();
             var new_title, b;
             new_title = window.prompt(_("Enter new title for bookmark:"), state.title);
             if (new_title && new_title !== state.title) {
-                var ρσ_Iter255 = annotations_manager.all_bookmarks();
-                ρσ_Iter255 = ((typeof ρσ_Iter255[Symbol.iterator] === "function") ? (ρσ_Iter255 instanceof Map ? ρσ_Iter255.keys() : ρσ_Iter255) : Object.keys(ρσ_Iter255));
-                for (var ρσ_Index255 of ρσ_Iter255) {
-                    b = ρσ_Index255;
+                var ρσ_Iter266 = annotations_manager.all_bookmarks();
+                ρσ_Iter266 = ((typeof ρσ_Iter266[Symbol.iterator] === "function") ? (ρσ_Iter266 instanceof Map ? ρσ_Iter266.keys() : ρσ_Iter266) : Object.keys(ρσ_Iter266));
+                for (var ρσ_Index266 of ρσ_Iter266) {
+                    b = ρσ_Index266;
                     if (b.title === new_title && !b.removed) {
                         error_dialog(_("Duplicate bookmark"), _("A bookmark with the title {} already exists").format(new_title));
                         return;
@@ -34305,10 +34904,10 @@ return this.__repr__();
                 })()})]));
             }
             items = [];
-            var ρσ_Iter256 = bookmarks;
-            ρσ_Iter256 = ((typeof ρσ_Iter256[Symbol.iterator] === "function") ? (ρσ_Iter256 instanceof Map ? ρσ_Iter256.keys() : ρσ_Iter256) : Object.keys(ρσ_Iter256));
-            for (var ρσ_Index256 of ρσ_Iter256) {
-                bookmark = ρσ_Index256;
+            var ρσ_Iter267 = bookmarks;
+            ρσ_Iter267 = ((typeof ρσ_Iter267[Symbol.iterator] === "function") ? (ρσ_Iter267 instanceof Map ? ρσ_Iter267.keys() : ρσ_Iter267) : Object.keys(ρσ_Iter267));
+            for (var ρσ_Index267 of ρσ_Iter267) {
+                bookmark = ρσ_Index267;
                 state = (function(){
                     var ρσ_d = Object.create(null);
                     ρσ_d["title"] = bookmark.title;
@@ -35065,10 +35664,10 @@ return this.__repr__();
                     return ρσ_anonfunc;
                 })())})])));
             }
-            var ρσ_Iter257 = landmarks;
-            ρσ_Iter257 = ((typeof ρσ_Iter257[Symbol.iterator] === "function") ? (ρσ_Iter257 instanceof Map ? ρσ_Iter257.keys() : ρσ_Iter257) : Object.keys(ρσ_Iter257));
-            for (var ρσ_Index257 of ρσ_Iter257) {
-                l = ρσ_Index257;
+            var ρσ_Iter268 = landmarks;
+            ρσ_Iter268 = ((typeof ρσ_Iter268[Symbol.iterator] === "function") ? (ρσ_Iter268 instanceof Map ? ρσ_Iter268.keys() : ρσ_Iter268) : Object.keys(ρσ_Iter268));
+            for (var ρσ_Index268 of ρσ_Iter268) {
+                l = ρσ_Index268;
                 items.push(ρσ_interpolate_kwargs.call(this, create_item, [l.title].concat([ρσ_desugar_kwargs({action: onclick.bind(null, l.dest, l.frag)})])));
             }
             build_list(ans, items);
@@ -35135,20 +35734,20 @@ return this.__repr__();
 
             function goto_matching_page(text) {
                 var x, q;
-                var ρσ_Iter258 = page_list;
-                ρσ_Iter258 = ((typeof ρσ_Iter258[Symbol.iterator] === "function") ? (ρσ_Iter258 instanceof Map ? ρσ_Iter258.keys() : ρσ_Iter258) : Object.keys(ρσ_Iter258));
-                for (var ρσ_Index258 of ρσ_Iter258) {
-                    x = ρσ_Index258;
+                var ρσ_Iter269 = page_list;
+                ρσ_Iter269 = ((typeof ρσ_Iter269[Symbol.iterator] === "function") ? (ρσ_Iter269 instanceof Map ? ρσ_Iter269.keys() : ρσ_Iter269) : Object.keys(ρσ_Iter269));
+                for (var ρσ_Index269 of ρσ_Iter269) {
+                    x = ρσ_Index269;
                     if (x.pagenum === text) {
                         goto(x);
                         return;
                     }
                 }
                 q = text.toLowerCase();
-                var ρσ_Iter259 = page_list;
-                ρσ_Iter259 = ((typeof ρσ_Iter259[Symbol.iterator] === "function") ? (ρσ_Iter259 instanceof Map ? ρσ_Iter259.keys() : ρσ_Iter259) : Object.keys(ρσ_Iter259));
-                for (var ρσ_Index259 of ρσ_Iter259) {
-                    x = ρσ_Index259;
+                var ρσ_Iter270 = page_list;
+                ρσ_Iter270 = ((typeof ρσ_Iter270[Symbol.iterator] === "function") ? (ρσ_Iter270 instanceof Map ? ρσ_Iter270.keys() : ρσ_Iter270) : Object.keys(ρσ_Iter270));
+                for (var ρσ_Index270 of ρσ_Iter270) {
+                    x = ρσ_Index270;
                     if (x.pagenum.toLowerCase() === q) {
                         goto(x);
                         return;
@@ -35189,10 +35788,10 @@ return this.__repr__();
             container.appendChild(list_container);
             page_list = book.manifest.page_list || [];
             items = [];
-            var ρσ_Iter260 = page_list;
-            ρσ_Iter260 = ((typeof ρσ_Iter260[Symbol.iterator] === "function") ? (ρσ_Iter260 instanceof Map ? ρσ_Iter260.keys() : ρσ_Iter260) : Object.keys(ρσ_Iter260));
-            for (var ρσ_Index260 of ρσ_Iter260) {
-                x = ρσ_Index260;
+            var ρσ_Iter271 = page_list;
+            ρσ_Iter271 = ((typeof ρσ_Iter271[Symbol.iterator] === "function") ? (ρσ_Iter271 instanceof Map ? ρσ_Iter271.keys() : ρσ_Iter271) : Object.keys(ρσ_Iter271));
+            for (var ρσ_Index271 of ρσ_Iter271) {
+                x = ρσ_Index271;
                 items.push(ρσ_interpolate_kwargs.call(this, create_item, [x.pagenum].concat([ρσ_desugar_kwargs({action: goto.bind(null, x)})])));
             }
             build_list(list_container, items);
@@ -35476,10 +36075,10 @@ return this.__repr__();
             } else if (ucs[(typeof cs === "number" && cs < 0) ? ucs.length + cs : cs] && ucs[(typeof cs === "number" && cs < 0) ? ucs.length + cs : cs].foreground && ucs[(typeof cs === "number" && cs < 0) ? ucs.length + cs : cs].background) {
                 ans = ucs[(typeof cs === "number" && cs < 0) ? ucs.length + cs : cs];
             } else {
-                var ρσ_Iter261 = default_color_schemes;
-                ρσ_Iter261 = ((typeof ρσ_Iter261[Symbol.iterator] === "function") ? (ρσ_Iter261 instanceof Map ? ρσ_Iter261.keys() : ρσ_Iter261) : Object.keys(ρσ_Iter261));
-                for (var ρσ_Index261 of ρσ_Iter261) {
-                    sn = ρσ_Index261;
+                var ρσ_Iter272 = default_color_schemes;
+                ρσ_Iter272 = ((typeof ρσ_Iter272[Symbol.iterator] === "function") ? (ρσ_Iter272 instanceof Map ? ρσ_Iter272.keys() : ρσ_Iter272) : Object.keys(ρσ_Iter272));
+                for (var ρσ_Index272 of ρσ_Iter272) {
+                    sn = ρσ_Index272;
                     ans = default_color_schemes[(typeof sn === "number" && sn < 0) ? default_color_schemes.length + sn : sn];
                     break;
                 }
@@ -35498,10 +36097,10 @@ return this.__repr__();
             container = document.getElementById(EDIT_SCHEME);
             container.style.display = "block";
             container.opened_by = (ev) ? ev.currentTarget : null;
-            var ρσ_Iter262 = container.querySelectorAll("input");
-            ρσ_Iter262 = ((typeof ρσ_Iter262[Symbol.iterator] === "function") ? (ρσ_Iter262 instanceof Map ? ρσ_Iter262.keys() : ρσ_Iter262) : Object.keys(ρσ_Iter262));
-            for (var ρσ_Index262 of ρσ_Iter262) {
-                inp = ρσ_Index262;
+            var ρσ_Iter273 = container.querySelectorAll("input");
+            ρσ_Iter273 = ((typeof ρσ_Iter273[Symbol.iterator] === "function") ? (ρσ_Iter273 instanceof Map ? ρσ_Iter273.keys() : ρσ_Iter273) : Object.keys(ρσ_Iter273));
+            for (var ρσ_Index273 of ρσ_Iter273) {
+                inp = ρσ_Index273;
                 if (inp.name.endswith("_color_type")) {
                     inp.checked = inp.value === "default";
                 } else if (inp.name.startswith("margin_")) {
@@ -35539,10 +36138,10 @@ return this.__repr__();
                 if (scheme.link) {
                     container.querySelector("input[name=link]").value = scheme.link;
                 }
-                var ρσ_Iter263 = MARGINS;
-                ρσ_Iter263 = ((typeof ρσ_Iter263[Symbol.iterator] === "function") ? (ρσ_Iter263 instanceof Map ? ρσ_Iter263.keys() : ρσ_Iter263) : Object.keys(ρσ_Iter263));
-                for (var ρσ_Index263 of ρσ_Iter263) {
-                    which = ρσ_Index263;
+                var ρσ_Iter274 = MARGINS;
+                ρσ_Iter274 = ((typeof ρσ_Iter274[Symbol.iterator] === "function") ? (ρσ_Iter274 instanceof Map ? ρσ_Iter274.keys() : ρσ_Iter274) : Object.keys(ρσ_Iter274));
+                for (var ρσ_Index274 of ρσ_Iter274) {
+                    which = ρσ_Index274;
                     attr = "margin_" + ρσ_str.format("{}", which) + "";
                     val = scheme[(typeof attr === "number" && attr < 0) ? scheme.length + attr : attr];
                     set_radio_group_value(container, "" + ρσ_str.format("{}", attr) + "_color_type", (val) ? "custom" : "default");
@@ -35604,10 +36203,10 @@ return this.__repr__();
             var ul, li, x;
             ul = document.getElementById(COLOR_LIST);
             li = null;
-            var ρσ_Iter264 = choice_list_items(ul);
-            ρσ_Iter264 = ((typeof ρσ_Iter264[Symbol.iterator] === "function") ? (ρσ_Iter264 instanceof Map ? ρσ_Iter264.keys() : ρσ_Iter264) : Object.keys(ρσ_Iter264));
-            for (var ρσ_Index264 of ρσ_Iter264) {
-                x = ρσ_Index264;
+            var ρσ_Iter275 = choice_list_items(ul);
+            ρσ_Iter275 = ((typeof ρσ_Iter275[Symbol.iterator] === "function") ? (ρσ_Iter275 instanceof Map ? ρσ_Iter275.keys() : ρσ_Iter275) : Object.keys(ρσ_Iter275));
+            for (var ρσ_Index275 of ρσ_Iter275) {
+                x = ρσ_Index275;
                 if (x.getAttribute("data-value") === value) {
                     li = x;
                     break;
@@ -35648,22 +36247,22 @@ return this.__repr__();
                     error_dialog(_("Name not specified"), _("You must specify a name for the color scheme"));
                     return;
                 }
-                var ρσ_Iter265 = [ "bg", "fg", "link" ];
-                ρσ_Iter265 = ((typeof ρσ_Iter265[Symbol.iterator] === "function") ? (ρσ_Iter265 instanceof Map ? ρσ_Iter265.keys() : ρσ_Iter265) : Object.keys(ρσ_Iter265));
-                for (var ρσ_Index265 of ρσ_Iter265) {
-                    col = ρσ_Index265;
+                var ρσ_Iter276 = [ "bg", "fg", "link" ];
+                ρσ_Iter276 = ((typeof ρσ_Iter276[Symbol.iterator] === "function") ? (ρσ_Iter276 instanceof Map ? ρσ_Iter276.keys() : ρσ_Iter276) : Object.keys(ρσ_Iter276));
+                for (var ρσ_Index276 of ρσ_Iter276) {
+                    col = ρσ_Index276;
                     if (!check_color(col)) {
                         return;
                     }
                 }
-                var ρσ_Iter266 = MARGINS;
-                ρσ_Iter266 = ((typeof ρσ_Iter266[Symbol.iterator] === "function") ? (ρσ_Iter266 instanceof Map ? ρσ_Iter266.keys() : ρσ_Iter266) : Object.keys(ρσ_Iter266));
-                for (var ρσ_Index266 of ρσ_Iter266) {
-                    margin = ρσ_Index266;
-                    var ρσ_Iter267 = [ "fg", "bg" ];
-                    ρσ_Iter267 = ((typeof ρσ_Iter267[Symbol.iterator] === "function") ? (ρσ_Iter267 instanceof Map ? ρσ_Iter267.keys() : ρσ_Iter267) : Object.keys(ρσ_Iter267));
-                    for (var ρσ_Index267 of ρσ_Iter267) {
-                        which = ρσ_Index267;
+                var ρσ_Iter277 = MARGINS;
+                ρσ_Iter277 = ((typeof ρσ_Iter277[Symbol.iterator] === "function") ? (ρσ_Iter277 instanceof Map ? ρσ_Iter277.keys() : ρσ_Iter277) : Object.keys(ρσ_Iter277));
+                for (var ρσ_Index277 of ρσ_Iter277) {
+                    margin = ρσ_Index277;
+                    var ρσ_Iter278 = [ "fg", "bg" ];
+                    ρσ_Iter278 = ((typeof ρσ_Iter278[Symbol.iterator] === "function") ? (ρσ_Iter278 instanceof Map ? ρσ_Iter278.keys() : ρσ_Iter278) : Object.keys(ρσ_Iter278));
+                    for (var ρσ_Index278 of ρσ_Iter278) {
+                        which = ρσ_Index278;
                         if (!check_color("margin_" + ρσ_str.format("{}", margin) + "_" + ρσ_str.format("{}", which) + "")) {
                             return;
                         }
@@ -35682,10 +36281,10 @@ return this.__repr__();
                 if (div.querySelector("input[name=link_color_type]:checked").value === "custom") {
                     ucs[(typeof key === "number" && key < 0) ? ucs.length + key : key].link = colors.link;
                 }
-                var ρσ_Iter268 = MARGINS;
-                ρσ_Iter268 = ((typeof ρσ_Iter268[Symbol.iterator] === "function") ? (ρσ_Iter268 instanceof Map ? ρσ_Iter268.keys() : ρσ_Iter268) : Object.keys(ρσ_Iter268));
-                for (var ρσ_Index268 of ρσ_Iter268) {
-                    margin = ρσ_Index268;
+                var ρσ_Iter279 = MARGINS;
+                ρσ_Iter279 = ((typeof ρσ_Iter279[Symbol.iterator] === "function") ? (ρσ_Iter279 instanceof Map ? ρσ_Iter279.keys() : ρσ_Iter279) : Object.keys(ρσ_Iter279));
+                for (var ρσ_Index279 of ρσ_Iter279) {
+                    margin = ρσ_Index279;
                     if (div.querySelector("input[name=margin_" + ρσ_str.format("{}", margin) + "_color_type]:checked").value === "custom") {
                         (ρσ_expr_temp = ucs[(typeof key === "number" && key < 0) ? ucs.length + key : key])[ρσ_bound_index("margin_" + ρσ_str.format("{}", margin) + "", ρσ_expr_temp)] = colors[ρσ_bound_index("margin_" + ρσ_str.format("{}", margin) + "_bg", colors)] + ":" + colors[ρσ_bound_index("margin_" + ρσ_str.format("{}", margin) + "_fg", colors)];
                     }
@@ -35711,18 +36310,18 @@ return this.__repr__();
         function all_color_schemes() {
             var all_schemes, k, sd, ucs;
             all_schemes = Object.create(null);
-            var ρσ_Iter269 = default_color_schemes;
-            ρσ_Iter269 = ((typeof ρσ_Iter269[Symbol.iterator] === "function") ? (ρσ_Iter269 instanceof Map ? ρσ_Iter269.keys() : ρσ_Iter269) : Object.keys(ρσ_Iter269));
-            for (var ρσ_Index269 of ρσ_Iter269) {
-                k = ρσ_Index269;
+            var ρσ_Iter280 = default_color_schemes;
+            ρσ_Iter280 = ((typeof ρσ_Iter280[Symbol.iterator] === "function") ? (ρσ_Iter280 instanceof Map ? ρσ_Iter280.keys() : ρσ_Iter280) : Object.keys(ρσ_Iter280));
+            for (var ρσ_Index280 of ρσ_Iter280) {
+                k = ρσ_Index280;
                 all_schemes[(typeof k === "number" && k < 0) ? all_schemes.length + k : k] = default_color_schemes[(typeof k === "number" && k < 0) ? default_color_schemes.length + k : k];
             }
             sd = get_session_data();
             ucs = sd.get("user_color_schemes");
-            var ρσ_Iter270 = ucs;
-            ρσ_Iter270 = ((typeof ρσ_Iter270[Symbol.iterator] === "function") ? (ρσ_Iter270 instanceof Map ? ρσ_Iter270.keys() : ρσ_Iter270) : Object.keys(ρσ_Iter270));
-            for (var ρσ_Index270 of ρσ_Iter270) {
-                k = ρσ_Index270;
+            var ρσ_Iter281 = ucs;
+            ρσ_Iter281 = ((typeof ρσ_Iter281[Symbol.iterator] === "function") ? (ρσ_Iter281 instanceof Map ? ρσ_Iter281.keys() : ρσ_Iter281) : Object.keys(ρσ_Iter281));
+            for (var ρσ_Index281 of ρσ_Iter281) {
+                k = ρσ_Index281;
                 all_schemes[(typeof k === "number" && k < 0) ? all_schemes.length + k : k] = ucs[(typeof k === "number" && k < 0) ? ucs.length + k : k];
             }
             return all_schemes;
@@ -35773,10 +36372,10 @@ return this.__repr__();
             ccs = current_color_scheme(container);
             is_custom = ccs.startswith("*");
             is_first = true;
-            var ρσ_Iter271 = container.querySelectorAll("#" + ACTION_BUTTONS + " > span");
-            ρσ_Iter271 = ((typeof ρσ_Iter271[Symbol.iterator] === "function") ? (ρσ_Iter271 instanceof Map ? ρσ_Iter271.keys() : ρσ_Iter271) : Object.keys(ρσ_Iter271));
-            for (var ρσ_Index271 of ρσ_Iter271) {
-                button = ρσ_Index271;
+            var ρσ_Iter282 = container.querySelectorAll("#" + ACTION_BUTTONS + " > span");
+            ρσ_Iter282 = ((typeof ρσ_Iter282[Symbol.iterator] === "function") ? (ρσ_Iter282 instanceof Map ? ρσ_Iter282.keys() : ρσ_Iter282) : Object.keys(ρσ_Iter282));
+            for (var ρσ_Index282 of ρσ_Iter282) {
+                button = ρσ_Index282;
                 if (is_first) {
                     is_first = false;
                 } else {
@@ -36022,16 +36621,16 @@ return this.__repr__();
             sz += "";
             c = document.getElementById(CONTAINER);
             c.dataset.cfs = sz;
-            var ρσ_Iter272 = c.querySelectorAll("button.quick-size");
-            ρσ_Iter272 = ((typeof ρσ_Iter272[Symbol.iterator] === "function") ? (ρσ_Iter272 instanceof Map ? ρσ_Iter272.keys() : ρσ_Iter272) : Object.keys(ρσ_Iter272));
-            for (var ρσ_Index272 of ρσ_Iter272) {
-                b = ρσ_Index272;
+            var ρσ_Iter283 = c.querySelectorAll("button.quick-size");
+            ρσ_Iter283 = ((typeof ρσ_Iter283[Symbol.iterator] === "function") ? (ρσ_Iter283 instanceof Map ? ρσ_Iter283.keys() : ρσ_Iter283) : Object.keys(ρσ_Iter283));
+            for (var ρσ_Index283 of ρσ_Iter283) {
+                b = ρσ_Index283;
                 b.setAttribute("aria-pressed", (b.value === sz) ? "true" : "false");
             }
-            var ρσ_Iter273 = c.querySelectorAll("input");
-            ρσ_Iter273 = ((typeof ρσ_Iter273[Symbol.iterator] === "function") ? (ρσ_Iter273 instanceof Map ? ρσ_Iter273.keys() : ρσ_Iter273) : Object.keys(ρσ_Iter273));
-            for (var ρσ_Index273 of ρσ_Iter273) {
-                inp = ρσ_Index273;
+            var ρσ_Iter284 = c.querySelectorAll("input");
+            ρσ_Iter284 = ((typeof ρσ_Iter284[Symbol.iterator] === "function") ? (ρσ_Iter284 instanceof Map ? ρσ_Iter284.keys() : ρσ_Iter284) : Object.keys(ρσ_Iter284));
+            for (var ρσ_Index284 of ρσ_Iter284) {
+                inp = ρσ_Index284;
                 inp.value = sz;
             }
             c.querySelector(".cfs_preview").style.fontSize = "" + ρσ_str.format("{}", sz) + "px";
@@ -36060,10 +36659,10 @@ return this.__repr__();
             container.dataset.cfs = cfs + "";
             quick = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({role: "group", aria_label: _("Quick font sizes"), style: "display:flex; justify-content:space-around; flex-wrap: wrap; align-items: baseline;"})]);
             container.appendChild(quick);
-            var ρσ_Iter274 = [ 10, 12, 14, 16, 18, 20, 22 ];
-            ρσ_Iter274 = ((typeof ρσ_Iter274[Symbol.iterator] === "function") ? (ρσ_Iter274 instanceof Map ? ρσ_Iter274.keys() : ρσ_Iter274) : Object.keys(ρσ_Iter274));
-            for (var ρσ_Index274 of ρσ_Iter274) {
-                sz = ρσ_Index274;
+            var ρσ_Iter285 = [ 10, 12, 14, 16, 18, 20, 22 ];
+            ρσ_Iter285 = ((typeof ρσ_Iter285[Symbol.iterator] === "function") ? (ρσ_Iter285 instanceof Map ? ρσ_Iter285.keys() : ρσ_Iter285) : Object.keys(ρσ_Iter285));
+            for (var ρσ_Index285 of ρσ_Iter285) {
+                sz = ρσ_Index285;
                 label = _("{} px").format(sz);
                 quick.appendChild(ρσ_interpolate_kwargs.call(E, E.button, ["Aa"].concat([ρσ_desugar_kwargs({type: "button", class_: "quick-size", title: label, aria_label: label, aria_pressed: (cfs === sz) ? "true" : "false", value: sz + "", style: "font-size:" + ρσ_str.format("{}", sz) + "px", onclick: set_quick_size})])));
             }
@@ -36159,10 +36758,10 @@ return this.__repr__();
             if (!current_val) {
                 ans.lastChild.setAttribute("selected", "selected");
             }
-            var ρσ_Iter275 = runtime.all_font_families;
-            ρσ_Iter275 = ((typeof ρσ_Iter275[Symbol.iterator] === "function") ? (ρσ_Iter275 instanceof Map ? ρσ_Iter275.keys() : ρσ_Iter275) : Object.keys(ρσ_Iter275));
-            for (var ρσ_Index275 of ρσ_Iter275) {
-                family = ρσ_Index275;
+            var ρσ_Iter286 = runtime.all_font_families;
+            ρσ_Iter286 = ((typeof ρσ_Iter286[Symbol.iterator] === "function") ? (ρσ_Iter286 instanceof Map ? ρσ_Iter286.keys() : ρσ_Iter286) : Object.keys(ρσ_Iter286));
+            for (var ρσ_Index286 of ρσ_Iter286) {
+                family = ρσ_Index286;
                 if (family) {
                     ans.appendChild(E.option(family));
                     if (family === current_val) {
@@ -36225,10 +36824,10 @@ return this.__repr__();
         function restore_defaults() {
             var container, q;
             container = get_container();
-            var ρσ_Iter276 = [ "serif_family", "sans_family", "mono_family" ];
-            ρσ_Iter276 = ((typeof ρσ_Iter276[Symbol.iterator] === "function") ? (ρσ_Iter276 instanceof Map ? ρσ_Iter276.keys() : ρσ_Iter276) : Object.keys(ρσ_Iter276));
-            for (var ρσ_Index276 of ρσ_Iter276) {
-                q = ρσ_Index276;
+            var ρσ_Iter287 = [ "serif_family", "sans_family", "mono_family" ];
+            ρσ_Iter287 = ((typeof ρσ_Iter287[Symbol.iterator] === "function") ? (ρσ_Iter287 instanceof Map ? ρσ_Iter287.keys() : ρσ_Iter287) : Object.keys(ρσ_Iter287));
+            for (var ρσ_Index287 of ρσ_Iter287) {
+                q = ρσ_Index287;
                 container.querySelector("[name=" + ρσ_str.format("{}", q) + "]").value = "";
             }
             container.querySelector("[name=zoom_step_size]").value = DEFAULT_ZOOM_STEP_SIZE + "";
@@ -36289,10 +36888,10 @@ return this.__repr__();
             if (sf !== DEFAULT_STANDARD_FONT) {
                 vals.standard_font = sf;
             }
-            var ρσ_Iter277 = [ "serif_family", "sans_family", "mono_family" ];
-            ρσ_Iter277 = ((typeof ρσ_Iter277[Symbol.iterator] === "function") ? (ρσ_Iter277 instanceof Map ? ρσ_Iter277.keys() : ρσ_Iter277) : Object.keys(ρσ_Iter277));
-            for (var ρσ_Index277 of ρσ_Iter277) {
-                q = ρσ_Index277;
+            var ρσ_Iter288 = [ "serif_family", "sans_family", "mono_family" ];
+            ρσ_Iter288 = ((typeof ρσ_Iter288[Symbol.iterator] === "function") ? (ρσ_Iter288 instanceof Map ? ρσ_Iter288.keys() : ρσ_Iter288) : Object.keys(ρσ_Iter288));
+            for (var ρσ_Index288 of ρσ_Iter288) {
+                q = ρσ_Index288;
                 val = container.querySelector("[name=" + ρσ_str.format("{}", q) + "]").value;
                 if (val) {
                     vals[(typeof q === "number" && q < 0) ? vals.length + q : q] = val;
@@ -36351,10 +36950,10 @@ return this.__repr__();
         function restore_defaults() {
             var container, val, control;
             container = get_container();
-            var ρσ_Iter278 = container.querySelectorAll("input[name]");
-            ρσ_Iter278 = ((typeof ρσ_Iter278[Symbol.iterator] === "function") ? (ρσ_Iter278 instanceof Map ? ρσ_Iter278.keys() : ρσ_Iter278) : Object.keys(ρσ_Iter278));
-            for (var ρσ_Index278 of ρσ_Iter278) {
-                control = ρσ_Index278;
+            var ρσ_Iter289 = container.querySelectorAll("input[name]");
+            ρσ_Iter289 = ((typeof ρσ_Iter289[Symbol.iterator] === "function") ? (ρσ_Iter289 instanceof Map ? ρσ_Iter289.keys() : ρσ_Iter289) : Object.keys(ρσ_Iter289));
+            for (var ρσ_Index289 of ρσ_Iter289) {
+                control = ρσ_Index289;
                 val = (ρσ_expr_temp = session_defaults())[ρσ_bound_index(control.getAttribute("name"), ρσ_expr_temp)];
                 if (control.type === "checkbox") {
                     control.checked = val;
@@ -36362,10 +36961,10 @@ return this.__repr__();
                     control.valueAsNumber = val;
                 }
             }
-            var ρσ_Iter279 = container.querySelectorAll("select[name]");
-            ρσ_Iter279 = ((typeof ρσ_Iter279[Symbol.iterator] === "function") ? (ρσ_Iter279 instanceof Map ? ρσ_Iter279.keys() : ρσ_Iter279) : Object.keys(ρσ_Iter279));
-            for (var ρσ_Index279 of ρσ_Iter279) {
-                control = ρσ_Index279;
+            var ρσ_Iter290 = container.querySelectorAll("select[name]");
+            ρσ_Iter290 = ((typeof ρσ_Iter290[Symbol.iterator] === "function") ? (ρσ_Iter290 instanceof Map ? ρσ_Iter290.keys() : ρσ_Iter290) : Object.keys(ρσ_Iter290));
+            for (var ρσ_Index290 of ρσ_Iter290) {
+                control = ρσ_Index290;
                 control.value = (ρσ_expr_temp = session_defaults())[ρσ_bound_index(control.getAttribute("name"), ρσ_expr_temp)];
             }
         };
@@ -36420,10 +37019,10 @@ return this.__repr__();
                 if (kwargs === null || typeof kwargs !== "object" || kwargs [ρσ_kwargs_symbol] !== true) kwargs = {};
                 var ans, ρσ_unpack, key, val;
                 ans = ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "number", name: name, id: name})]);
-                var ρσ_Iter280 = Object.entries(kwargs);
-                ρσ_Iter280 = ((typeof ρσ_Iter280[Symbol.iterator] === "function") ? (ρσ_Iter280 instanceof Map ? ρσ_Iter280.keys() : ρσ_Iter280) : Object.keys(ρσ_Iter280));
-                for (var ρσ_Index280 of ρσ_Iter280) {
-                    ρσ_unpack = ρσ_Index280;
+                var ρσ_Iter291 = Object.entries(kwargs);
+                ρσ_Iter291 = ((typeof ρσ_Iter291[Symbol.iterator] === "function") ? (ρσ_Iter291 instanceof Map ? ρσ_Iter291.keys() : ρσ_Iter291) : Object.keys(ρσ_Iter291));
+                for (var ρσ_Index291 of ρσ_Iter291) {
+                    ρσ_unpack = ρσ_Index291;
                     key = ρσ_unpack[0];
                     val = ρσ_unpack[1];
                     ans[(typeof key === "number" && key < 0) ? ans.length + key : key] = val;
@@ -36442,10 +37041,10 @@ return this.__repr__();
                 var ans, current, ρσ_unpack, value, label;
                 ans = ρσ_interpolate_kwargs.call(E, E.select, [ρσ_desugar_kwargs({name: name, id: name, title: title || ""})]);
                 current = sd.get(name, (ρσ_expr_temp = session_defaults())[(typeof name === "number" && name < 0) ? ρσ_expr_temp.length + name : name]);
-                var ρσ_Iter281 = choices;
-                ρσ_Iter281 = ((typeof ρσ_Iter281[Symbol.iterator] === "function") ? (ρσ_Iter281 instanceof Map ? ρσ_Iter281.keys() : ρσ_Iter281) : Object.keys(ρσ_Iter281));
-                for (var ρσ_Index281 of ρσ_Iter281) {
-                    ρσ_unpack = ρσ_Index281;
+                var ρσ_Iter292 = choices;
+                ρσ_Iter292 = ((typeof ρσ_Iter292[Symbol.iterator] === "function") ? (ρσ_Iter292 instanceof Map ? ρσ_Iter292.keys() : ρσ_Iter292) : Object.keys(ρσ_Iter292));
+                for (var ρσ_Index292 of ρσ_Iter292) {
+                    ρσ_unpack = ρσ_Index292;
                     value = ρσ_unpack[0];
                     label = ρσ_unpack[1];
                     ans.appendChild(ρσ_interpolate_kwargs.call(E, E.option, [label].concat([ρσ_desugar_kwargs({value: value})])));
@@ -36495,10 +37094,10 @@ return this.__repr__();
             sd = get_session_data();
             container = get_container();
             changed = false;
-            var ρσ_Iter282 = container.querySelectorAll("input[name]");
-            ρσ_Iter282 = ((typeof ρσ_Iter282[Symbol.iterator] === "function") ? (ρσ_Iter282 instanceof Map ? ρσ_Iter282.keys() : ρσ_Iter282) : Object.keys(ρσ_Iter282));
-            for (var ρσ_Index282 of ρσ_Iter282) {
-                control = ρσ_Index282;
+            var ρσ_Iter293 = container.querySelectorAll("input[name]");
+            ρσ_Iter293 = ((typeof ρσ_Iter293[Symbol.iterator] === "function") ? (ρσ_Iter293 instanceof Map ? ρσ_Iter293.keys() : ρσ_Iter293) : Object.keys(ρσ_Iter293));
+            for (var ρσ_Index293 of ρσ_Iter293) {
+                control = ρσ_Index293;
                 name = control.getAttribute("name");
                 val = (control.type === "checkbox") ? control.checked : control.valueAsNumber;
                 if (val !== sd.get(name) && control.validity.valid) {
@@ -36506,10 +37105,10 @@ return this.__repr__();
                     changed = true;
                 }
             }
-            var ρσ_Iter283 = container.querySelectorAll("select[name]");
-            ρσ_Iter283 = ((typeof ρσ_Iter283[Symbol.iterator] === "function") ? (ρσ_Iter283 instanceof Map ? ρσ_Iter283.keys() : ρσ_Iter283) : Object.keys(ρσ_Iter283));
-            for (var ρσ_Index283 of ρσ_Iter283) {
-                control = ρσ_Index283;
+            var ρσ_Iter294 = container.querySelectorAll("select[name]");
+            ρσ_Iter294 = ((typeof ρσ_Iter294[Symbol.iterator] === "function") ? (ρσ_Iter294 instanceof Map ? ρσ_Iter294.keys() : ρσ_Iter294) : Object.keys(ρσ_Iter294));
+            for (var ρσ_Index294 of ρσ_Iter294) {
+                control = ρσ_Index294;
                 name = control.getAttribute("name");
                 if (control.value !== sd.get(name)) {
                     sd.set(name, control.value);
@@ -37017,6 +37616,163 @@ return this.__repr__();
     })();
 
     (function(){
+        var __name__ = "read_book.timers";
+        var THRESHOLD, FILTER_THRESHOLD, MAX_SAMPLES;
+        var ui_operations = ρσ_modules["read_book.globals"].ui_operations;
+
+        THRESHOLD = 5;
+        FILTER_THRESHOLD = 25;
+        MAX_SAMPLES = 256;
+        function Timers() {
+            if (this.ρσ_object_id === undefined) Object.defineProperty(this, "ρσ_object_id", {"value":++ρσ_object_counter});
+            Timers.prototype.__bind_methods__.call(this);
+            Timers.prototype.__init__.apply(this, arguments);
+        }
+        Object.defineProperty(Timers.prototype, "__bind_methods__", {value: function () {
+            this.start_book = Timers.prototype.start_book.bind(this);
+            this.set_chapter = Timers.prototype.set_chapter.bind(this);
+            this.reset_read_timer = Timers.prototype.reset_read_timer.bind(this);
+            this.calculate = Timers.prototype.calculate.bind(this);
+            this.on_human_scroll = Timers.prototype.on_human_scroll.bind(this);
+            this.time_for = Timers.prototype.time_for.bind(this);
+        }});
+        Timers.prototype.__init__ = function __init__() {
+            var self = this;
+            self.reset_read_timer();
+            self.rates = [];
+            self.average = self.stddev = 0;
+            self.chapter_times = {};
+            self.current_chapter = null;
+        };
+        if (!Timers.prototype.__init__.__module__) Object.defineProperties(Timers.prototype.__init__, {
+            __module__ : {value: "read_book.timers"}
+        });
+        Timers.__argnames__ = Timers.prototype.__init__.__argnames__;
+        Timers.__handles_kwarg_interpolation__ = Timers.prototype.__init__.__handles_kwarg_interpolation__;
+        Timers.prototype.start_book = function start_book(book) {
+            var self = this;
+            self.reset_read_timer();
+            self.rates = [];
+            self.chapter_times = {};
+            self.current_chapter = null;
+            if (ρσ_exists.d((typeof book !== "undefined" && book !== null ? book : Object.create(null)).saved_reading_rates).rates) {
+                self.rates = book.saved_reading_rates.rates.slice(0);
+                self.calculate();
+            }
+            if (ρσ_exists.d((typeof book !== "undefined" && book !== null ? book : Object.create(null)).saved_reading_rates).chapter_times) {
+                self.chapter_times = Object.assign({}, book.saved_reading_rates.chapter_times);
+            }
+        };
+        if (!Timers.prototype.start_book.__argnames__) Object.defineProperties(Timers.prototype.start_book, {
+            __argnames__ : {value: ["book"]},
+            __module__ : {value: "read_book.timers"}
+        });
+        Timers.prototype.set_chapter = function set_chapter(name) {
+            var self = this;
+            self.current_chapter = name;
+        };
+        if (!Timers.prototype.set_chapter.__argnames__) Object.defineProperties(Timers.prototype.set_chapter, {
+            __argnames__ : {value: ["name"]},
+            __module__ : {value: "read_book.timers"}
+        });
+        Timers.prototype.reset_read_timer = function reset_read_timer() {
+            var self = this;
+            self.last_scroll_at = null;
+        };
+        if (!Timers.prototype.reset_read_timer.__module__) Object.defineProperties(Timers.prototype.reset_read_timer, {
+            __module__ : {value: "read_book.timers"}
+        });
+        Timers.prototype.calculate = function calculate() {
+            var self = this;
+            var rates, rlen, avg, sq, x;
+            rates = self.rates;
+            rlen = rates.length;
+            if (rlen >= THRESHOLD) {
+                avg = 0;
+                for (var i = 0; i < rlen; i++) {
+                    avg += rates[(typeof i === "number" && i < 0) ? rates.length + i : i];
+                }
+                avg /= rlen;
+                self.average = avg;
+                sq = 0;
+                for (var i = 0; i < rlen; i++) {
+                    x = rates[(typeof i === "number" && i < 0) ? rates.length + i : i] - avg;
+                    sq += x * x;
+                }
+                self.stddev = Math.sqrt(sq / (rlen - 1));
+            } else {
+                self.average = self.stddev = 0;
+            }
+        };
+        if (!Timers.prototype.calculate.__module__) Object.defineProperties(Timers.prototype.calculate, {
+            __module__ : {value: "read_book.timers"}
+        });
+        Timers.prototype.on_human_scroll = function on_human_scroll(amt_scrolled) {
+            var self = this;
+            var last_scroll_at, now, time_since_last_scroll, rate;
+            last_scroll_at = self.last_scroll_at;
+            self.last_scroll_at = now = window.performance.now();
+            if (last_scroll_at === null) {
+                return;
+            }
+            time_since_last_scroll = (now - last_scroll_at) / 1e3;
+            if (time_since_last_scroll <= 0 || time_since_last_scroll >= 300) {
+                return;
+            }
+            if (self.current_chapter) {
+                (ρσ_expr_temp = self.chapter_times)[ρσ_bound_index(self.current_chapter, ρσ_expr_temp)] = ((ρσ_expr_temp = self.chapter_times)[ρσ_bound_index(self.current_chapter, ρσ_expr_temp)] || 0) + time_since_last_scroll;
+            }
+            if (time_since_last_scroll < 2) {
+                return;
+            }
+            rate = amt_scrolled / time_since_last_scroll;
+            if (self.rates.length >= FILTER_THRESHOLD && Math.abs(rate - self.average) > 2 * self.stddev) {
+                return;
+            }
+            if (self.rates.length >= MAX_SAMPLES) {
+                self.rates.shift();
+            }
+            self.rates.push(rate);
+            self.calculate();
+            if (ui_operations.update_reading_rates) {
+                ui_operations.update_reading_rates((function(){
+                    var ρσ_d = Object.create(null);
+                    ρσ_d["rates"] = self.rates.slice(0);
+                    ρσ_d["chapter_times"] = Object.assign({}, self.chapter_times);
+                    return ρσ_d;
+                }).call(this));
+            }
+        };
+        if (!Timers.prototype.on_human_scroll.__argnames__) Object.defineProperties(Timers.prototype.on_human_scroll, {
+            __argnames__ : {value: ["amt_scrolled"]},
+            __module__ : {value: "read_book.timers"}
+        });
+        Timers.prototype.time_for = function time_for(length) {
+            var self = this;
+            if (length >= 0 && self.rates.length >= THRESHOLD && self.average > 0) {
+                return length / self.average;
+            }
+            return null;
+        };
+        if (!Timers.prototype.time_for.__argnames__) Object.defineProperties(Timers.prototype.time_for, {
+            __argnames__ : {value: ["length"]},
+            __module__ : {value: "read_book.timers"}
+        });
+        Timers.prototype.__repr__ = function __repr__ () {
+                        return "<" + __name__ + "." + this.constructor.name + " #" + this.ρσ_object_id + ">";
+        };
+        Timers.prototype.__str__ = function __str__ () {
+            return this.__repr__();
+        };
+        Object.defineProperty(Timers.prototype, "__bases__", {value: []});
+
+        ρσ_modules["read_book.timers"].THRESHOLD = THRESHOLD;
+        ρσ_modules["read_book.timers"].FILTER_THRESHOLD = FILTER_THRESHOLD;
+        ρσ_modules["read_book.timers"].MAX_SAMPLES = MAX_SAMPLES;
+        ρσ_modules["read_book.timers"].Timers = Timers;
+    })();
+
+    (function(){
         var __name__ = "read_book.selection_bar";
         var DRAG_SCROLL_ZONE_MIN_HEIGHT, BUTTON_MARGIN, HIDDEN, WAITING, DRAGGING, EDITING;
         var E = ρσ_modules.elementmaker.E;
@@ -37438,6 +38194,22 @@ return this.__repr__();
         WAITING = 1;
         DRAGGING = 2;
         EDITING = 3;
+        function toc_family_for_anchor(anchor_before) {
+            var before;
+            if (anchor_before) {
+                return family_for_toc_node(anchor_before.id);
+            }
+            before = get_toc_nodes_bordering_spine_item()[0];
+            if (before) {
+                return family_for_toc_node(before.id);
+            }
+            return [];
+        };
+        if (!toc_family_for_anchor.__argnames__) Object.defineProperties(toc_family_for_anchor, {
+            __argnames__ : {value: ["anchor_before"]},
+            __module__ : {value: "read_book.selection_bar"}
+        });
+
         function SelectionBar() {
             if (this.ρσ_object_id === undefined) Object.defineProperty(this, "ρσ_object_id", {"value":++ρσ_object_counter});
             SelectionBar.prototype.__bind_methods__.call(this);
@@ -37726,10 +38498,10 @@ return this.__repr__();
             start_handle.id = self.start_handle_id;
             end_handle = selection_handle();
             end_handle.id = self.end_handle_id;
-            var ρσ_Iter284 = [ start_handle, end_handle ];
-            ρσ_Iter284 = ((typeof ρσ_Iter284[Symbol.iterator] === "function") ? (ρσ_Iter284 instanceof Map ? ρσ_Iter284.keys() : ρσ_Iter284) : Object.keys(ρσ_Iter284));
-            for (var ρσ_Index284 of ρσ_Iter284) {
-                h = ρσ_Index284;
+            var ρσ_Iter295 = [ start_handle, end_handle ];
+            ρσ_Iter295 = ((typeof ρσ_Iter295[Symbol.iterator] === "function") ? (ρσ_Iter295 instanceof Map ? ρσ_Iter295.keys() : ρσ_Iter295) : Object.keys(ρσ_Iter295));
+            for (var ρσ_Index295 of ρσ_Iter295) {
+                h = ρσ_Index295;
                 h.addEventListener("mousedown", self.mousedown_on_handle, (function(){
                     var ρσ_d = Object.create(null);
                     ρσ_d["passive"] = false;
@@ -37776,10 +38548,10 @@ return this.__repr__();
             var handle_fill, fg, h;
             handle_fill = get_color("window-background");
             fg = self.view.current_color_scheme.foreground;
-            var ρσ_Iter285 = [ self.start_handle, self.end_handle ];
-            ρσ_Iter285 = ((typeof ρσ_Iter285[Symbol.iterator] === "function") ? (ρσ_Iter285 instanceof Map ? ρσ_Iter285.keys() : ρσ_Iter285) : Object.keys(ρσ_Iter285));
-            for (var ρσ_Index285 of ρσ_Iter285) {
-                h = ρσ_Index285;
+            var ρσ_Iter296 = [ self.start_handle, self.end_handle ];
+            ρσ_Iter296 = ((typeof ρσ_Iter296[Symbol.iterator] === "function") ? (ρσ_Iter296 instanceof Map ? ρσ_Iter296.keys() : ρσ_Iter296) : Object.keys(ρσ_Iter296));
+            for (var ρσ_Index296 of ρσ_Iter296) {
+                h = ρσ_Index296;
                 set_handle_color(h, handle_fill, fg);
             }
         };
@@ -37809,10 +38581,10 @@ return this.__repr__();
                 ρσ_d["passive"] = false;
                 return ρσ_d;
             }).call(this));
-            var ρσ_Iter286 = [ ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({style: "height: 4ex; display: flex; align-items: center; padding: 5px; justify-content: center"})]), ρσ_interpolate_kwargs.call(E, E.hr, [ρσ_desugar_kwargs({style: "border-top: solid 1px; margin: 0; padding: 0; display: none"})]), ρσ_interpolate_kwargs.call(E, E.div, [notes_container].concat([ρσ_desugar_kwargs({style: "display: none; padding: 5px;"})])) ];
-            ρσ_Iter286 = ((typeof ρσ_Iter286[Symbol.iterator] === "function") ? (ρσ_Iter286 instanceof Map ? ρσ_Iter286.keys() : ρσ_Iter286) : Object.keys(ρσ_Iter286));
-            for (var ρσ_Index286 of ρσ_Iter286) {
-                x = ρσ_Index286;
+            var ρσ_Iter297 = [ ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({style: "height: 4ex; display: flex; align-items: center; padding: 5px; justify-content: center"})]), ρσ_interpolate_kwargs.call(E, E.hr, [ρσ_desugar_kwargs({style: "border-top: solid 1px; margin: 0; padding: 0; display: none"})]), ρσ_interpolate_kwargs.call(E, E.div, [notes_container].concat([ρσ_desugar_kwargs({style: "display: none; padding: 5px;"})])) ];
+            ρσ_Iter297 = ((typeof ρσ_Iter297[Symbol.iterator] === "function") ? (ρσ_Iter297 instanceof Map ? ρσ_Iter297.keys() : ρσ_Iter297) : Object.keys(ρσ_Iter297));
+            for (var ρσ_Index297 of ρσ_Iter297) {
+                x = ρσ_Index297;
                 bar_container.appendChild(x);
             }
             bar = bar_container.firstChild;
@@ -37843,11 +38615,14 @@ return this.__repr__();
 
             actions = all_actions();
             sd = get_session_data();
-            var ρσ_Iter287 = sd.get("selection_bar_actions");
-            ρσ_Iter287 = ((typeof ρσ_Iter287[Symbol.iterator] === "function") ? (ρσ_Iter287 instanceof Map ? ρσ_Iter287.keys() : ρσ_Iter287) : Object.keys(ρσ_Iter287));
-            for (var ρσ_Index287 of ρσ_Iter287) {
-                acname = ρσ_Index287;
+            var ρσ_Iter298 = sd.get("selection_bar_actions");
+            ρσ_Iter298 = ((typeof ρσ_Iter298[Symbol.iterator] === "function") ? (ρσ_Iter298 instanceof Map ? ρσ_Iter298.keys() : ρσ_Iter298) : Object.keys(ρσ_Iter298));
+            for (var ρσ_Index298 of ρσ_Iter298) {
+                acname = ρσ_Index298;
                 ac = actions[(typeof acname === "number" && acname < 0) ? actions.length + acname : acname];
+                if ((acname === "speak" || acname === "search") && self.view.read_aloud.is_visible) {
+                    continue;
+                }
                 if (ac && (!ac.needs_highlight || !!annot_id)) {
                     bar.appendChild(cb(ac, self[ρσ_bound_index(ac.function_name, self)]));
                 }
@@ -37904,10 +38679,10 @@ return this.__repr__();
             self.quick_highlight_styles = actions;
             bar.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({style: "background: currentColor; width: 1px; height: " + ρσ_str.format("{}", ICON_SIZE) + "; margin-left: " + ρσ_str.format("{}", BUTTON_MARGIN) + "; margin-right: " + ρσ_str.format("{}", BUTTON_MARGIN) + ""})]));
             dark = self.view.current_color_scheme.is_dark_theme;
-            var ρσ_Iter288 = enumerate(actions);
-            ρσ_Iter288 = ((typeof ρσ_Iter288[Symbol.iterator] === "function") ? (ρσ_Iter288 instanceof Map ? ρσ_Iter288.keys() : ρσ_Iter288) : Object.keys(ρσ_Iter288));
-            for (var ρσ_Index288 of ρσ_Iter288) {
-                ρσ_unpack = ρσ_Index288;
+            var ρσ_Iter299 = enumerate(actions);
+            ρσ_Iter299 = ((typeof ρσ_Iter299[Symbol.iterator] === "function") ? (ρσ_Iter299 instanceof Map ? ρσ_Iter299.keys() : ρσ_Iter299) : Object.keys(ρσ_Iter299));
+            for (var ρσ_Index299 of ρσ_Iter299) {
+                ρσ_unpack = ρσ_Index299;
                 i = ρσ_unpack[0];
                 key = ρσ_unpack[1];
                 hs = all[(typeof key === "number" && key < 0) ? all.length + key : key];
@@ -37961,10 +38736,10 @@ return this.__repr__();
             var touch;
             [ev.stopPropagation(), ev.preventDefault()];
             if (self.state === WAITING) {
-                var ρσ_Iter289 = ev.changedTouches;
-                ρσ_Iter289 = ((typeof ρσ_Iter289[Symbol.iterator] === "function") ? (ρσ_Iter289 instanceof Map ? ρσ_Iter289.keys() : ρσ_Iter289) : Object.keys(ρσ_Iter289));
-                for (var ρσ_Index289 of ρσ_Iter289) {
-                    touch = ρσ_Index289;
+                var ρσ_Iter300 = ev.changedTouches;
+                ρσ_Iter300 = ((typeof ρσ_Iter300[Symbol.iterator] === "function") ? (ρσ_Iter300 instanceof Map ? ρσ_Iter300.keys() : ρσ_Iter300) : Object.keys(ρσ_Iter300));
+                for (var ρσ_Index300 of ρσ_Iter300) {
+                    touch = ρσ_Index300;
                     self.active_touch = touch.identifier;
                     self.start_handle_drag(touch, ev.currentTarget);
                     break;
@@ -37991,6 +38766,11 @@ return this.__repr__();
         SelectionBar.prototype.container_context_menu_requested = function container_context_menu_requested(ev) {
             var self = this;
             var pos;
+            if (self.view.read_aloud.is_visible) {
+                ev.preventDefault();
+                self.view.read_aloud.toggle();
+                return;
+            }
             pos = (function(){
                 var ρσ_d = Object.create(null);
                 ρσ_d["x"] = ev.clientX;
@@ -38028,10 +38808,10 @@ return this.__repr__();
                     self.send_message("extend-to-paragraph");
                     return;
                 }
-                var ρσ_Iter290 = [ self.bar, self.start_handle, self.end_handle ];
-                ρσ_Iter290 = ((typeof ρσ_Iter290[Symbol.iterator] === "function") ? (ρσ_Iter290 instanceof Map ? ρσ_Iter290.keys() : ρσ_Iter290) : Object.keys(ρσ_Iter290));
-                for (var ρσ_Index290 of ρσ_Iter290) {
-                    x = ρσ_Index290;
+                var ρσ_Iter301 = [ self.bar, self.start_handle, self.end_handle ];
+                ρσ_Iter301 = ((typeof ρσ_Iter301[Symbol.iterator] === "function") ? (ρσ_Iter301 instanceof Map ? ρσ_Iter301.keys() : ρσ_Iter301) : Object.keys(ρσ_Iter301));
+                for (var ρσ_Index301 of ρσ_Iter301) {
+                    x = ρσ_Index301;
                     if (near_element(x, ev.clientX, ev.clientY)) {
                         return;
                     }
@@ -38062,10 +38842,10 @@ return this.__repr__();
                 return;
             }
             [ev.stopPropagation(), ev.preventDefault()];
-            var ρσ_Iter291 = ev.changedTouches;
-            ρσ_Iter291 = ((typeof ρσ_Iter291[Symbol.iterator] === "function") ? (ρσ_Iter291 instanceof Map ? ρσ_Iter291.keys() : ρσ_Iter291) : Object.keys(ρσ_Iter291));
-            for (var ρσ_Index291 of ρσ_Iter291) {
-                touch = ρσ_Index291;
+            var ρσ_Iter302 = ev.changedTouches;
+            ρσ_Iter302 = ((typeof ρσ_Iter302[Symbol.iterator] === "function") ? (ρσ_Iter302 instanceof Map ? ρσ_Iter302.keys() : ρσ_Iter302) : Object.keys(ρσ_Iter302));
+            for (var ρσ_Index302 of ρσ_Iter302) {
+                touch = ρσ_Index302;
                 if (touch.identifier === self.active_touch) {
                     self.move_handle(touch);
                     return;
@@ -38138,10 +38918,10 @@ return this.__repr__();
             var touch;
             if (self.state === DRAGGING) {
                 [ev.preventDefault(), ev.stopPropagation()];
-                var ρσ_Iter292 = ev.changedTouches;
-                ρσ_Iter292 = ((typeof ρσ_Iter292[Symbol.iterator] === "function") ? (ρσ_Iter292 instanceof Map ? ρσ_Iter292.keys() : ρσ_Iter292) : Object.keys(ρσ_Iter292));
-                for (var ρσ_Index292 of ρσ_Iter292) {
-                    touch = ρσ_Index292;
+                var ρσ_Iter303 = ev.changedTouches;
+                ρσ_Iter303 = ((typeof ρσ_Iter303[Symbol.iterator] === "function") ? (ρσ_Iter303 instanceof Map ? ρσ_Iter303.keys() : ρσ_Iter303) : Object.keys(ρσ_Iter303));
+                for (var ρσ_Index303 of ρσ_Iter303) {
+                    touch = ρσ_Index303;
                     if (touch.identifier === self.active_touch) {
                         self.active_touch = null;
                         self.end_handle_drag();
@@ -38157,7 +38937,7 @@ return this.__repr__();
         SelectionBar.prototype.on_wheel = function on_wheel(ev) {
             var self = this;
             [ev.stopPropagation(), ev.preventDefault()];
-            if (self.state !== EDITING) {
+            if (self.state !== EDITING && !self.view.read_aloud.is_visible) {
                 self.view.send_wheel_event_to_iframe(ev, "selection-mode");
             }
         };
@@ -38167,7 +38947,7 @@ return this.__repr__();
         });
         SelectionBar.prototype.on_keydown = function on_keydown(ev) {
             var self = this;
-            var k, all, x, key, hs, sc_name, forwarded;
+            var k, all, x, key, hs, read_aloud, sc_name, forwarded;
             [ev.stopPropagation(), ev.preventDefault()];
             if (ev.key === "Escape") {
                 if (self.state === EDITING) {
@@ -38192,7 +38972,9 @@ return this.__repr__();
                     return;
                 }
                 if (k === "f") {
-                    self.book_search();
+                    if (!self.view.read_aloud.is_visible) {
+                        self.book_search();
+                    }
                     return;
                 }
                 if (k === "s") {
@@ -38237,8 +39019,17 @@ return this.__repr__();
                     return;
                 }
             }
+            read_aloud = self.view.read_aloud;
+            if (read_aloud.is_visible && ev.key === " " && self.state !== EDITING) {
+                read_aloud.toggle();
+                return;
+            }
             sc_name = shortcut_for_key_event(ev, self.view.keyboard_shortcut_map);
             if (!sc_name) {
+                return;
+            }
+            if (read_aloud.is_visible && ρσ_in(sc_name, ["up", "down", "pageup", "pagedown", 
+            "left", "right", "start_search"])) {
                 return;
             }
             forwarded = (function(){
@@ -38376,6 +39167,7 @@ return this.__repr__();
             was_shown = self.state !== HIDDEN;
             self.state = HIDDEN;
             self.container.style.display = "none";
+            self.view.read_aloud.selection_bar_visibility_changed(false);
             self.view.focus_iframe();
             if (!was_shown && self.spoken_aloud_at_least_once) {
                 ui_operations.speak_simple_text("");
@@ -38392,6 +39184,7 @@ return this.__repr__();
             if (self.state === HIDDEN) {
                 if (sd.get("show_selection_bar")) {
                     self.container.style.display = "block";
+                    self.view.read_aloud.selection_bar_visibility_changed(true);
                     self.state = WAITING;
                     self.focus();
                 }
@@ -38438,10 +39231,10 @@ return this.__repr__();
             self.rtl = cs.rtl;
             self.ltr = !self.rtl;
             self.vertical = cs.vertical;
-            var ρσ_Iter293 = [ self.start_handle, self.end_handle ];
-            ρσ_Iter293 = ((typeof ρσ_Iter293[Symbol.iterator] === "function") ? (ρσ_Iter293 instanceof Map ? ρσ_Iter293.keys() : ρσ_Iter293) : Object.keys(ρσ_Iter293));
-            for (var ρσ_Index293 of ρσ_Iter293) {
-                h = ρσ_Index293;
+            var ρσ_Iter304 = [ self.start_handle, self.end_handle ];
+            ρσ_Iter304 = ((typeof ρσ_Iter304[Symbol.iterator] === "function") ? (ρσ_Iter304 instanceof Map ? ρσ_Iter304.keys() : ρσ_Iter304) : Object.keys(ρσ_Iter304));
+            for (var ρσ_Index304 of ρσ_Iter304) {
+                h = ρσ_Index304;
                 if (h.vertical !== self.vertical) {
                     h.vertical = self.vertical;
                     change_icon_image(h, (h.vertical) ? "selection-handle-vertical" : "selection-handle");
@@ -38648,10 +39441,10 @@ return this.__repr__();
         SelectionBar.prototype.show_editor = function show_editor(highlight_style, notes) {
             var self = this;
             var x, container, cs;
-            var ρσ_Iter294 = [ self.bar, self.start_handle, self.end_handle ];
-            ρσ_Iter294 = ((typeof ρσ_Iter294[Symbol.iterator] === "function") ? (ρσ_Iter294 instanceof Map ? ρσ_Iter294.keys() : ρσ_Iter294) : Object.keys(ρσ_Iter294));
-            for (var ρσ_Index294 of ρσ_Iter294) {
-                x = ρσ_Index294;
+            var ρσ_Iter305 = [ self.bar, self.start_handle, self.end_handle ];
+            ρσ_Iter305 = ((typeof ρσ_Iter305[Symbol.iterator] === "function") ? (ρσ_Iter305 instanceof Map ? ρσ_Iter305.keys() : ρσ_Iter305) : Object.keys(ρσ_Iter305));
+            for (var ρσ_Index305 of ρσ_Iter305) {
+                x = ρσ_Index305;
                 x.style.display = "none";
             }
             container = self.editor;
@@ -38846,6 +39639,9 @@ return this.__repr__();
         SelectionBar.prototype.speak_aloud = function speak_aloud() {
             var self = this;
             var text;
+            if (self.view.read_aloud.is_visible) {
+                return;
+            }
             text = self.view.currently_showing.selection.text;
             if (text) {
                 ui_operations.speak_simple_text(text);
@@ -38987,23 +39783,14 @@ return this.__repr__();
         });
         SelectionBar.prototype.handle_message = function handle_message(msg) {
             var self = this;
-            var notes, toc_family, before, annot_id, data, spine_index, cfi, url, ρσ_unpack, key, value, info, copy_info, link_prefix, text;
+            var notes, n, x, annot_id, data, spine_index, cfi, url, ρσ_unpack, key, value, info, copy_info, link_prefix, text;
             if (msg.type === "highlight-applied") {
                 notes = self.current_notes;
                 self.current_notes = "";
                 if (!msg.ok) {
                     return error_dialog(_("Highlighting failed"), _("Failed to apply highlighting, try adjusting extent of highlight"));
                 }
-                toc_family = [];
-                if (msg.anchor_before) {
-                    toc_family = family_for_toc_node(msg.anchor_before.id);
-                } else {
-                    before = get_toc_nodes_bordering_spine_item()[0];
-                    if (before) {
-                        toc_family = family_for_toc_node(before.id);
-                    }
-                }
-                self.annotations_manager.add_highlight(msg, msg.style, notes, toc_family);
+                self.annotations_manager.add_highlight(msg, msg.style, notes, toc_family_for_anchor(msg.anchor_before));
             } else if (msg.type === "highlight-overlapped") {
                 question_dialog(_("Are you sure?"), _("This highlight overlaps existing highlights. Creating it will cause notes in the existing highlights to be lost. Create it anyway?"), (function() {
                     var ρσ_anonfunc = function (yes) {
@@ -39027,6 +39814,25 @@ return this.__repr__();
                 }
             } else if (msg.type === "edit-highlight-failed") {
                 self.report_failed_edit_highlight(msg.uuid);
+            } else if (msg.type === "highlights-anchoring-checked") {
+                var ρσ_Iter306 = msg.reanchored;
+                ρσ_Iter306 = ((typeof ρσ_Iter306[Symbol.iterator] === "function") ? (ρσ_Iter306 instanceof Map ? ρσ_Iter306.keys() : ρσ_Iter306) : Object.keys(ρσ_Iter306));
+                for (var ρσ_Index306 of ρσ_Iter306) {
+                    x = ρσ_Index306;
+                    x.toc_family_titles = (function() {
+                        var ρσ_Iter = toc_family_for_anchor(x.anchor_before) || [], ρσ_Result = [], n;
+                        ρσ_Iter = ((typeof ρσ_Iter[Symbol.iterator] === "function") ? (ρσ_Iter instanceof Map ? ρσ_Iter.keys() : ρσ_Iter) : Object.keys(ρσ_Iter));
+                        for (var ρσ_Index of ρσ_Iter) {
+                            n = ρσ_Index;
+                            if (n.title) {
+                                ρσ_Result.push(n.title);
+                            }
+                        }
+                        ρσ_Result = ρσ_list_constructor(ρσ_Result);
+                        return ρσ_Result;
+                    })();
+                }
+                self.annotations_manager.update_highlight_anchors(msg.checked, msg.reanchored, msg.unanchored);
             } else if (msg.type === "double-click") {
                 self.last_double_click_at = window.performance.now();
             } else if (msg.type === "cite-data") {
@@ -39039,10 +39845,10 @@ return this.__repr__();
                         url = get_current_link_prefix() + "?open_at=" + cfi;
                     } else {
                         url = get_current_link_prefix() + ("bookpos=" + ρσ_str.format("{}", cfi) + "");
-                        var ρσ_Iter295 = Object.entries(parse_url_params());
-                        ρσ_Iter295 = ((typeof ρσ_Iter295[Symbol.iterator] === "function") ? (ρσ_Iter295 instanceof Map ? ρσ_Iter295.keys() : ρσ_Iter295) : Object.keys(ρσ_Iter295));
-                        for (var ρσ_Index295 of ρσ_Iter295) {
-                            ρσ_unpack = ρσ_Index295;
+                        var ρσ_Iter307 = Object.entries(parse_url_params());
+                        ρσ_Iter307 = ((typeof ρσ_Iter307[Symbol.iterator] === "function") ? (ρσ_Iter307 instanceof Map ? ρσ_Iter307.keys() : ρσ_Iter307) : Object.keys(ρσ_Iter307));
+                        for (var ρσ_Index307 of ρσ_Iter307) {
+                            ρσ_unpack = ρσ_Index307;
                             key = ρσ_unpack[0];
                             value = ρσ_unpack[1];
                             if ((key !== "bookpos" && (typeof key !== "object" || ρσ_not_equals(key, "bookpos")))) {
@@ -39123,169 +39929,13 @@ return this.__repr__();
         ρσ_modules["read_book.selection_bar"].selection_handle = selection_handle;
         ρσ_modules["read_book.selection_bar"].set_handle_color = set_handle_color;
         ρσ_modules["read_book.selection_bar"].elements_overlap = elements_overlap;
+        ρσ_modules["read_book.selection_bar"].toc_family_for_anchor = toc_family_for_anchor;
         ρσ_modules["read_book.selection_bar"].SelectionBar = SelectionBar;
     })();
 
     (function(){
-        var __name__ = "read_book.timers";
-        var THRESHOLD, FILTER_THRESHOLD, MAX_SAMPLES;
-        var ui_operations = ρσ_modules["read_book.globals"].ui_operations;
-
-        THRESHOLD = 5;
-        FILTER_THRESHOLD = 25;
-        MAX_SAMPLES = 256;
-        function Timers() {
-            if (this.ρσ_object_id === undefined) Object.defineProperty(this, "ρσ_object_id", {"value":++ρσ_object_counter});
-            Timers.prototype.__bind_methods__.call(this);
-            Timers.prototype.__init__.apply(this, arguments);
-        }
-        Object.defineProperty(Timers.prototype, "__bind_methods__", {value: function () {
-            this.start_book = Timers.prototype.start_book.bind(this);
-            this.set_chapter = Timers.prototype.set_chapter.bind(this);
-            this.reset_read_timer = Timers.prototype.reset_read_timer.bind(this);
-            this.calculate = Timers.prototype.calculate.bind(this);
-            this.on_human_scroll = Timers.prototype.on_human_scroll.bind(this);
-            this.time_for = Timers.prototype.time_for.bind(this);
-        }});
-        Timers.prototype.__init__ = function __init__() {
-            var self = this;
-            self.reset_read_timer();
-            self.rates = [];
-            self.average = self.stddev = 0;
-            self.chapter_times = {};
-            self.current_chapter = null;
-        };
-        if (!Timers.prototype.__init__.__module__) Object.defineProperties(Timers.prototype.__init__, {
-            __module__ : {value: "read_book.timers"}
-        });
-        Timers.__argnames__ = Timers.prototype.__init__.__argnames__;
-        Timers.__handles_kwarg_interpolation__ = Timers.prototype.__init__.__handles_kwarg_interpolation__;
-        Timers.prototype.start_book = function start_book(book) {
-            var self = this;
-            self.reset_read_timer();
-            self.rates = [];
-            self.chapter_times = {};
-            self.current_chapter = null;
-            if (ρσ_exists.d((typeof book !== "undefined" && book !== null ? book : Object.create(null)).saved_reading_rates).rates) {
-                self.rates = book.saved_reading_rates.rates.slice(0);
-                self.calculate();
-            }
-            if (ρσ_exists.d((typeof book !== "undefined" && book !== null ? book : Object.create(null)).saved_reading_rates).chapter_times) {
-                self.chapter_times = Object.assign({}, book.saved_reading_rates.chapter_times);
-            }
-        };
-        if (!Timers.prototype.start_book.__argnames__) Object.defineProperties(Timers.prototype.start_book, {
-            __argnames__ : {value: ["book"]},
-            __module__ : {value: "read_book.timers"}
-        });
-        Timers.prototype.set_chapter = function set_chapter(name) {
-            var self = this;
-            self.current_chapter = name;
-        };
-        if (!Timers.prototype.set_chapter.__argnames__) Object.defineProperties(Timers.prototype.set_chapter, {
-            __argnames__ : {value: ["name"]},
-            __module__ : {value: "read_book.timers"}
-        });
-        Timers.prototype.reset_read_timer = function reset_read_timer() {
-            var self = this;
-            self.last_scroll_at = null;
-        };
-        if (!Timers.prototype.reset_read_timer.__module__) Object.defineProperties(Timers.prototype.reset_read_timer, {
-            __module__ : {value: "read_book.timers"}
-        });
-        Timers.prototype.calculate = function calculate() {
-            var self = this;
-            var rates, rlen, avg, sq, x;
-            rates = self.rates;
-            rlen = rates.length;
-            if (rlen >= THRESHOLD) {
-                avg = 0;
-                for (var i = 0; i < rlen; i++) {
-                    avg += rates[(typeof i === "number" && i < 0) ? rates.length + i : i];
-                }
-                avg /= rlen;
-                self.average = avg;
-                sq = 0;
-                for (var i = 0; i < rlen; i++) {
-                    x = rates[(typeof i === "number" && i < 0) ? rates.length + i : i] - avg;
-                    sq += x * x;
-                }
-                self.stddev = Math.sqrt(sq / (rlen - 1));
-            } else {
-                self.average = self.stddev = 0;
-            }
-        };
-        if (!Timers.prototype.calculate.__module__) Object.defineProperties(Timers.prototype.calculate, {
-            __module__ : {value: "read_book.timers"}
-        });
-        Timers.prototype.on_human_scroll = function on_human_scroll(amt_scrolled) {
-            var self = this;
-            var last_scroll_at, now, time_since_last_scroll, rate;
-            last_scroll_at = self.last_scroll_at;
-            self.last_scroll_at = now = window.performance.now();
-            if (last_scroll_at === null) {
-                return;
-            }
-            time_since_last_scroll = (now - last_scroll_at) / 1e3;
-            if (time_since_last_scroll <= 0 || time_since_last_scroll >= 300) {
-                return;
-            }
-            if (self.current_chapter) {
-                (ρσ_expr_temp = self.chapter_times)[ρσ_bound_index(self.current_chapter, ρσ_expr_temp)] = ((ρσ_expr_temp = self.chapter_times)[ρσ_bound_index(self.current_chapter, ρσ_expr_temp)] || 0) + time_since_last_scroll;
-            }
-            if (time_since_last_scroll < 2) {
-                return;
-            }
-            rate = amt_scrolled / time_since_last_scroll;
-            if (self.rates.length >= FILTER_THRESHOLD && Math.abs(rate - self.average) > 2 * self.stddev) {
-                return;
-            }
-            if (self.rates.length >= MAX_SAMPLES) {
-                self.rates.shift();
-            }
-            self.rates.push(rate);
-            self.calculate();
-            if (ui_operations.update_reading_rates) {
-                ui_operations.update_reading_rates((function(){
-                    var ρσ_d = Object.create(null);
-                    ρσ_d["rates"] = self.rates.slice(0);
-                    ρσ_d["chapter_times"] = Object.assign({}, self.chapter_times);
-                    return ρσ_d;
-                }).call(this));
-            }
-        };
-        if (!Timers.prototype.on_human_scroll.__argnames__) Object.defineProperties(Timers.prototype.on_human_scroll, {
-            __argnames__ : {value: ["amt_scrolled"]},
-            __module__ : {value: "read_book.timers"}
-        });
-        Timers.prototype.time_for = function time_for(length) {
-            var self = this;
-            if (length >= 0 && self.rates.length >= THRESHOLD && self.average > 0) {
-                return length / self.average;
-            }
-            return null;
-        };
-        if (!Timers.prototype.time_for.__argnames__) Object.defineProperties(Timers.prototype.time_for, {
-            __argnames__ : {value: ["length"]},
-            __module__ : {value: "read_book.timers"}
-        });
-        Timers.prototype.__repr__ = function __repr__ () {
-                        return "<" + __name__ + "." + this.constructor.name + " #" + this.ρσ_object_id + ">";
-        };
-        Timers.prototype.__str__ = function __str__ () {
-            return this.__repr__();
-        };
-        Object.defineProperty(Timers.prototype, "__bases__", {value: []});
-
-        ρσ_modules["read_book.timers"].THRESHOLD = THRESHOLD;
-        ρσ_modules["read_book.timers"].FILTER_THRESHOLD = FILTER_THRESHOLD;
-        ρσ_modules["read_book.timers"].MAX_SAMPLES = MAX_SAMPLES;
-        ρσ_modules["read_book.timers"].Timers = Timers;
-    })();
-
-    (function(){
         var __name__ = "read_book.read_aloud";
-        var HIDDEN, WAITING_FOR_PLAY_TO_START, PAUSED, PLAYING, STOPPED, SLEEP_TIMER_CHOICES;
+        var HIDDEN, WAITING_FOR_PLAY_TO_START, PAUSED, PLAYING, STOPPED, SLEEP_TIMER_CHOICES, DRAG_THRESHOLD, LONG_PRESS_SLOP, LONG_PRESS_DELAY;
         var E = ρσ_modules.elementmaker.E;
 
         var _ = ρσ_modules.gettext.gettext;
@@ -39321,6 +39971,9 @@ return this.__repr__();
         PLAYING = 3;
         STOPPED = 4;
         SLEEP_TIMER_CHOICES = [15, 30, 45, 60, 90];
+        DRAG_THRESHOLD = 4;
+        LONG_PRESS_SLOP = 10;
+        LONG_PRESS_DELAY = 500;
         function format_time(timestamp) {
             return new Date(timestamp).toLocaleTimeString([], (function(){
                 var ρσ_d = Object.create(null);
@@ -39383,6 +40036,18 @@ return this.__repr__();
             this.pause = ReadAloud.prototype.pause.bind(this);
             this.stop = ReadAloud.prototype.stop.bind(this);
             this.toggle = ReadAloud.prototype.toggle.bind(this);
+            this.cancel_press = ReadAloud.prototype.cancel_press.bind(this);
+            this.pointer_down = ReadAloud.prototype.pointer_down.bind(this);
+            this.pointer_move = ReadAloud.prototype.pointer_move.bind(this);
+            this.pointer_up = ReadAloud.prototype.pointer_up.bind(this);
+            this.pointer_cancel = ReadAloud.prototype.pointer_cancel.bind(this);
+            this.long_pressed = ReadAloud.prototype.long_pressed.bind(this);
+            this.select_text = ReadAloud.prototype.select_text.bind(this);
+            this.context_menu_requested = ReadAloud.prototype.context_menu_requested.bind(this);
+            this.replace_user_selection = ReadAloud.prototype.replace_user_selection.bind(this);
+            this.selection_changed = ReadAloud.prototype.selection_changed.bind(this);
+            this.selection_bar_visibility_changed = ReadAloud.prototype.selection_bar_visibility_changed.bind(this);
+            this.update_pointer_events = ReadAloud.prototype.update_pointer_events.bind(this);
             this.container_clicked = ReadAloud.prototype.container_clicked.bind(this);
             this.on_keydown = ReadAloud.prototype.on_keydown.bind(this);
             this.handle_tts_event = ReadAloud.prototype.handle_tts_event.bind(this);
@@ -39428,6 +40093,14 @@ return this.__repr__();
                     }
                 }
             }, 
+            "can_select": {
+                "enumerable": true, 
+                "get": function can_select() {
+                    var self = this;
+                    return self.state === PAUSED || self.state === STOPPED;
+                }, 
+                "set": function () { throw new AttributeError("can't set attribute") }
+            }, 
         });
         ReadAloud.prototype.__init__ = function __init__(view) {
             var self = this;
@@ -39438,23 +40111,33 @@ return this.__repr__();
             self.sleep_timer_deadline = 0;
             self.sleep_timer_id = null;
             self.sleep_timer_expired = false;
+            self.last_mark = null;
+            self.has_user_selection = false;
+            self.press = null;
+            self.suppress_next_click = false;
+            self.selection_bar_visible = false;
             self.bar_id = unique_id("bar");
             container = self.container;
             container.setAttribute("tabindex", "0");
             container.style.overflow = "hidden";
-            container.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({id: self.bar_id})]));
+            container.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({id: self.bar_id, style: "pointer-events: auto"})]));
             container.appendChild(E.style("#" + ρσ_str.format("{}", self.bar_id) + ".floating" + "{ border: var(--calibre-border-style-strong); border-radius: 5px; display: flex;" + " flex-direction: column; margin: 1rem; }\n\n", "#" + ρσ_str.format("{}", self.bar_id) + ".docked" + "{ border-radius: 1em; height: 2em; padding:0.5em; display: flex; justify-content: center; align-items: center; }\n\n", "#" + ρσ_str.format("{}", self.bar_id) + ".speaking " + "{ opacity: 0.5 }\n\n", "#" + ρσ_str.format("{}", self.bar_id) + ".speaking:hover " + "{ opacity: 1.0 }\n\n", "#" + ρσ_str.format("{}", self.bar_id) + ".speaking:focus-within " + "{ opacity: 1.0 }\n\n", "#" + ρσ_str.format("{}", self.bar_id) + " button" + "{ padding: 0; border: none; background: none; color: inherit; font: inherit; line-height: 0 }\n\n", "#" + ρσ_str.format("{}", self.bar_id) + " button:focus-visible" + "{ outline: 2px solid " + get_color("link-foreground") + "; outline-offset: 2px }\n\n"));
             container.addEventListener("keydown", self.on_keydown, (function(){
                 var ρσ_d = Object.create(null);
                 ρσ_d["passive"] = false;
                 return ρσ_d;
             }).call(this));
+            container.addEventListener("pointerdown", self.pointer_down);
+            container.addEventListener("pointermove", self.pointer_move);
+            container.addEventListener("pointerup", self.pointer_up);
+            container.addEventListener("pointercancel", self.pointer_cancel);
+            container.addEventListener("lostpointercapture", self.pointer_cancel);
             container.addEventListener("click", self.container_clicked, (function(){
                 var ρσ_d = Object.create(null);
                 ρσ_d["passive"] = false;
                 return ρσ_d;
             }).call(this));
-            container.addEventListener("contextmenu", self.toggle, (function(){
+            container.addEventListener("contextmenu", self.context_menu_requested, (function(){
                 var ρσ_d = Object.create(null);
                 ρσ_d["passive"] = false;
                 return ρσ_d;
@@ -39470,6 +40153,10 @@ return this.__repr__();
             var self = this;
             if (self.state !== HIDDEN) {
                 self.cancel_sleep_timer();
+                self.cancel_press(true);
+                self.suppress_next_click = self.has_user_selection = false;
+                self.last_mark = null;
+                self.container.style.pointerEvents = "";
                 ui_operations.tts("stop");
                 self.state = HIDDEN;
                 self.container.style.display = "none";
@@ -39639,10 +40326,10 @@ return this.__repr__();
             container = self.container;
             container.style.alignItems = (is_flow_mode()) ? "flex-end" : "flex-start";
             container.style.justifyContent = "flex-end";
-            var ρσ_Iter296 = [ ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({style: "height: 4ex; display: flex; align-items: center; padding: 5px; justify-content: center"})]), ρσ_interpolate_kwargs.call(E, E.hr, [ρσ_desugar_kwargs({style: "border-top: solid 1px; margin: 0; padding: 0; display: none"})]), ρσ_interpolate_kwargs.call(E, E.div, [E.div()].concat([ρσ_desugar_kwargs({style: "display: none; padding: 5px; font-size: smaller"})])) ];
-            ρσ_Iter296 = ((typeof ρσ_Iter296[Symbol.iterator] === "function") ? (ρσ_Iter296 instanceof Map ? ρσ_Iter296.keys() : ρσ_Iter296) : Object.keys(ρσ_Iter296));
-            for (var ρσ_Index296 of ρσ_Iter296) {
-                x = ρσ_Index296;
+            var ρσ_Iter308 = [ ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({style: "height: 4ex; display: flex; align-items: center; padding: 5px; justify-content: center"})]), ρσ_interpolate_kwargs.call(E, E.hr, [ρσ_desugar_kwargs({style: "border-top: solid 1px; margin: 0; padding: 0; display: none"})]), ρσ_interpolate_kwargs.call(E, E.div, [E.div()].concat([ρσ_desugar_kwargs({style: "display: none; padding: 5px; font-size: smaller"})])) ];
+            ρσ_Iter308 = ((typeof ρσ_Iter308[Symbol.iterator] === "function") ? (ρσ_Iter308 instanceof Map ? ρσ_Iter308.keys() : ρσ_Iter308) : Object.keys(ρσ_Iter308));
+            for (var ρσ_Index308 of ρσ_Iter308) {
+                x = ρσ_Index308;
                 bar_container.appendChild(x);
             }
             self.create_buttons(bar_container.firstChild);
@@ -39651,11 +40338,11 @@ return this.__repr__();
                 notes_container.style.display = notes_container.previousSibling.style.display = "block";
                 notes_container = notes_container.lastChild;
                 if (self.state === STOPPED) {
-                    notes_container.textContent = _("Tap/click on a word to start from there");
+                    notes_container.textContent = _("Tap/click on a word to start from there, long press or drag to select text");
                 } else if (self.state === PLAYING) {
                     notes_container.textContent = _("Tap/click on a word to skip to it");
                 } else {
-                    notes_container.textContent = _("Tap/click on a word to continue from there");
+                    notes_container.textContent = _("Tap/click on a word to continue from there, long press or drag to select text");
                 }
             }
         };
@@ -39756,10 +40443,10 @@ return this.__repr__();
                 }
                 parent.appendChild(E.p(_("Pause Read aloud after:")));
                 buttons = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({style: "display: flex; flex-wrap: wrap; gap: 0.5em; margin-top: 1ex"})]);
-                var ρσ_Iter297 = SLEEP_TIMER_CHOICES;
-                ρσ_Iter297 = ((typeof ρσ_Iter297[Symbol.iterator] === "function") ? (ρσ_Iter297 instanceof Map ? ρσ_Iter297.keys() : ρσ_Iter297) : Object.keys(ρσ_Iter297));
-                for (var ρσ_Index297 of ρσ_Iter297) {
-                    minutes = ρσ_Index297;
+                var ρσ_Iter309 = SLEEP_TIMER_CHOICES;
+                ρσ_Iter309 = ((typeof ρσ_Iter309[Symbol.iterator] === "function") ? (ρσ_Iter309 instanceof Map ? ρσ_Iter309.keys() : ρσ_Iter309) : Object.keys(ρσ_Iter309));
+                for (var ρσ_Index309 of ρσ_Iter309) {
+                    minutes = ρσ_Index309;
                     buttons.appendChild(ρσ_interpolate_kwargs.call(this, create_button, [ngettext("{} minute", "{} minutes", minutes).format(minutes)].concat([ρσ_desugar_kwargs({action: choose.bind(null, minutes)})])));
                 }
                 if (self.sleep_timer_deadline) {
@@ -39804,11 +40491,14 @@ return this.__repr__();
         ReadAloud.prototype.play = function play() {
             var self = this;
             self.sleep_timer_expired = false;
+            self.cancel_press(false);
             if (self.state === PAUSED) {
+                self.replace_user_selection();
                 ui_operations.tts((self.waiting_for_configure) ? "resume_after_configure" : "resume");
                 self.waiting_for_configure = false;
                 self.state = PLAYING;
             } else if (self.state === STOPPED) {
+                self.has_user_selection = false;
                 self.send_message("play");
                 self.state = WAITING_FOR_PLAY_TO_START;
             }
@@ -39841,6 +40531,7 @@ return this.__repr__();
             var self = this;
             if (self.state === PLAYING || self.state === PAUSED) {
                 ui_operations.tts("stop");
+                self.last_mark = null;
                 self.state = STOPPED;
             }
         };
@@ -39858,6 +40549,246 @@ return this.__repr__();
         if (!ReadAloud.prototype.toggle.__module__) Object.defineProperties(ReadAloud.prototype.toggle, {
             __module__ : {value: "read_book.read_aloud"}
         });
+        ReadAloud.prototype.cancel_press = function cancel_press(finish_selection) {
+            var self = this;
+            var p;
+            p = self.press;
+            if (p) {
+                self.press = null;
+                window.clearTimeout(p.timer);
+                if (p.dragging) {
+                    if (finish_selection) {
+                        self.select_text(p.last, p.start, false);
+                    } else {
+                        ρσ_interpolate_kwargs.call(self, self.send_message, ["select"].concat([ρσ_desugar_kwargs({pos: null, start: null, dragging: false})]));
+                    }
+                }
+                self.update_pointer_events();
+            }
+        };
+        if (!ReadAloud.prototype.cancel_press.__argnames__) Object.defineProperties(ReadAloud.prototype.cancel_press, {
+            __argnames__ : {value: ["finish_selection"]},
+            __module__ : {value: "read_book.read_aloud"}
+        });
+        ReadAloud.prototype.pointer_down = function pointer_down(ev) {
+            var self = this;
+            var pos;
+            self.cancel_press(true);
+            self.suppress_next_click = false;
+            if (ev.target !== self.container || !ev.isPrimary || ev.button !== 0 || !self.can_select) {
+                return;
+            }
+            pos = (function(){
+                var ρσ_d = Object.create(null);
+                ρσ_d["x"] = ev.clientX;
+                ρσ_d["y"] = ev.clientY;
+                return ρσ_d;
+            }).call(this);
+            self.press = (function(){
+                var ρσ_d = Object.create(null);
+                ρσ_d["id"] = ev.pointerId;
+                ρσ_d["is_mouse"] = ev.pointerType === "mouse";
+                ρσ_d["dragging"] = false;
+                ρσ_d["selected"] = false;
+                ρσ_d["start"] = pos;
+                ρσ_d["last"] = pos;
+                ρσ_d["timer"] = window.setTimeout(self.long_pressed, LONG_PRESS_DELAY);
+                return ρσ_d;
+            }).call(this);
+            if (self.press.is_mouse) {
+                self.container.setPointerCapture(ev.pointerId);
+            }
+        };
+        if (!ReadAloud.prototype.pointer_down.__argnames__) Object.defineProperties(ReadAloud.prototype.pointer_down, {
+            __argnames__ : {value: ["ev"]},
+            __module__ : {value: "read_book.read_aloud"}
+        });
+        ReadAloud.prototype.pointer_move = function pointer_move(ev) {
+            var self = this;
+            var p, pos, distance;
+            p = self.press;
+            if (!p || ev.pointerId !== p.id || p.selected) {
+                return;
+            }
+            if (!self.can_select) {
+                self.cancel_press(false);
+                return;
+            }
+            pos = (function(){
+                var ρσ_d = Object.create(null);
+                ρσ_d["x"] = ev.clientX;
+                ρσ_d["y"] = ev.clientY;
+                return ρσ_d;
+            }).call(this);
+            if (!p.dragging) {
+                distance = Math.hypot(pos.x - p.start.x, pos.y - p.start.y);
+                if (p.is_mouse) {
+                    if (distance < DRAG_THRESHOLD) {
+                        return;
+                    }
+                    window.clearTimeout(p.timer);
+                    p.dragging = true;
+                } else {
+                    if (distance > LONG_PRESS_SLOP) {
+                        self.cancel_press(false);
+                    }
+                    return;
+                }
+            }
+            p.last = pos;
+            self.select_text(pos, p.start, true);
+        };
+        if (!ReadAloud.prototype.pointer_move.__argnames__) Object.defineProperties(ReadAloud.prototype.pointer_move, {
+            __argnames__ : {value: ["ev"]},
+            __module__ : {value: "read_book.read_aloud"}
+        });
+        ReadAloud.prototype.pointer_up = function pointer_up(ev) {
+            var self = this;
+            var p;
+            p = self.press;
+            if (!p || ev.pointerId !== p.id) {
+                return;
+            }
+            if (p.dragging) {
+                p.last = (function(){
+                    var ρσ_d = Object.create(null);
+                    ρσ_d["x"] = ev.clientX;
+                    ρσ_d["y"] = ev.clientY;
+                    return ρσ_d;
+                }).call(this);
+            }
+            if (p.dragging || p.selected) {
+                self.suppress_next_click = true;
+            }
+            self.cancel_press(true);
+        };
+        if (!ReadAloud.prototype.pointer_up.__argnames__) Object.defineProperties(ReadAloud.prototype.pointer_up, {
+            __argnames__ : {value: ["ev"]},
+            __module__ : {value: "read_book.read_aloud"}
+        });
+        ReadAloud.prototype.pointer_cancel = function pointer_cancel(ev) {
+            var self = this;
+            var p;
+            p = self.press;
+            if (p && ev.pointerId === p.id) {
+                self.cancel_press(true);
+            }
+        };
+        if (!ReadAloud.prototype.pointer_cancel.__argnames__) Object.defineProperties(ReadAloud.prototype.pointer_cancel, {
+            __argnames__ : {value: ["ev"]},
+            __module__ : {value: "read_book.read_aloud"}
+        });
+        ReadAloud.prototype.long_pressed = function long_pressed() {
+            var self = this;
+            var p;
+            p = self.press;
+            if (!p || p.dragging || p.selected) {
+                return;
+            }
+            window.clearTimeout(p.timer);
+            if (self.can_select) {
+                p.selected = true;
+                self.select_text(p.start, null, false);
+            } else {
+                self.cancel_press(false);
+            }
+        };
+        if (!ReadAloud.prototype.long_pressed.__module__) Object.defineProperties(ReadAloud.prototype.long_pressed, {
+            __module__ : {value: "read_book.read_aloud"}
+        });
+        ReadAloud.prototype.select_text = function select_text(pos, start, dragging) {
+            var self = this;
+            var margins;
+            margins = get_margins();
+            pos = map_to_iframe_coords((function(){
+                var ρσ_d = Object.create(null);
+                ρσ_d["x"] = pos.x;
+                ρσ_d["y"] = pos.y;
+                return ρσ_d;
+            }).call(this), margins);
+            if (start) {
+                start = map_to_iframe_coords((function(){
+                    var ρσ_d = Object.create(null);
+                    ρσ_d["x"] = start.x;
+                    ρσ_d["y"] = start.y;
+                    return ρσ_d;
+                }).call(this), margins);
+            }
+            ρσ_interpolate_kwargs.call(self, self.send_message, ["select"].concat([ρσ_desugar_kwargs({pos: pos, start: start, dragging: dragging})]));
+        };
+        if (!ReadAloud.prototype.select_text.__argnames__) Object.defineProperties(ReadAloud.prototype.select_text, {
+            __argnames__ : {value: ["pos", "start", "dragging"]},
+            __module__ : {value: "read_book.read_aloud"}
+        });
+        ReadAloud.prototype.context_menu_requested = function context_menu_requested(ev) {
+            var self = this;
+            if (self.press) {
+                ev.preventDefault();
+                self.long_pressed();
+                return;
+            }
+            self.toggle();
+        };
+        if (!ReadAloud.prototype.context_menu_requested.__argnames__) Object.defineProperties(ReadAloud.prototype.context_menu_requested, {
+            __argnames__ : {value: ["ev"]},
+            __module__ : {value: "read_book.read_aloud"}
+        });
+        ReadAloud.prototype.replace_user_selection = function replace_user_selection() {
+            var self = this;
+            if (self.has_user_selection) {
+                self.has_user_selection = false;
+                if (self.last_mark === null) {
+                    self.view.on_handle_shortcut((function(){
+                        var ρσ_d = Object.create(null);
+                        ρσ_d["name"] = "clear_selection";
+                        return ρσ_d;
+                    }).call(this));
+                } else {
+                    ρσ_interpolate_kwargs.call(self, self.send_message, ["mark"].concat([ρσ_desugar_kwargs({num: self.last_mark})]));
+                }
+            }
+        };
+        if (!ReadAloud.prototype.replace_user_selection.__module__) Object.defineProperties(ReadAloud.prototype.replace_user_selection, {
+            __module__ : {value: "read_book.read_aloud"}
+        });
+        ReadAloud.prototype.selection_changed = function selection_changed(empty, caused_by_speech) {
+            var self = this;
+            if (self.state === HIDDEN) {
+                return;
+            }
+            if (empty) {
+                if (self.has_user_selection) {
+                    self.has_user_selection = false;
+                    if (self.state === PAUSED && self.last_mark !== null) {
+                        ρσ_interpolate_kwargs.call(self, self.send_message, ["mark"].concat([ρσ_desugar_kwargs({num: self.last_mark})]));
+                    }
+                }
+            } else if (!caused_by_speech && self.can_select) {
+                self.has_user_selection = true;
+            }
+        };
+        if (!ReadAloud.prototype.selection_changed.__argnames__) Object.defineProperties(ReadAloud.prototype.selection_changed, {
+            __argnames__ : {value: ["empty", "caused_by_speech"]},
+            __module__ : {value: "read_book.read_aloud"}
+        });
+        ReadAloud.prototype.selection_bar_visibility_changed = function selection_bar_visibility_changed(visible) {
+            var self = this;
+            self.selection_bar_visible = visible;
+            self.update_pointer_events();
+        };
+        if (!ReadAloud.prototype.selection_bar_visibility_changed.__argnames__) Object.defineProperties(ReadAloud.prototype.selection_bar_visibility_changed, {
+            __argnames__ : {value: ["visible"]},
+            __module__ : {value: "read_book.read_aloud"}
+        });
+        ReadAloud.prototype.update_pointer_events = function update_pointer_events() {
+            var self = this;
+            var passthrough;
+            passthrough = self.selection_bar_visible && self.state !== HIDDEN && !self.press;
+            self.container.style.pointerEvents = (passthrough) ? "none" : "";
+        };
+        if (!ReadAloud.prototype.update_pointer_events.__module__) Object.defineProperties(ReadAloud.prototype.update_pointer_events, {
+            __module__ : {value: "read_book.read_aloud"}
+        });
         ReadAloud.prototype.container_clicked = function container_clicked(ev) {
             var self = this;
             var margins, pos;
@@ -39865,6 +40796,10 @@ return this.__repr__();
                 return;
             }
             [ev.stopPropagation(), ev.preventDefault()];
+            if (self.suppress_next_click) {
+                self.suppress_next_click = false;
+                return;
+            }
             self.sleep_timer_expired = false;
             margins = get_margins();
             pos = (function(){
@@ -39883,6 +40818,11 @@ return this.__repr__();
         ReadAloud.prototype.on_keydown = function on_keydown(ev) {
             var self = this;
             var sc_name;
+            if (self.view.overlay.is_visible) {
+                ev.stopPropagation();
+                self.view.handle_keypress(ev);
+                return;
+            }
             if (ev.key === "Tab" && !ev.ctrlKey && !ev.altKey && !ev.metaKey) {
                 [ev.stopPropagation(), ev.preventDefault()];
                 cycle_focus(self.controls(), ev.shiftKey);
@@ -39893,6 +40833,16 @@ return this.__repr__();
                 return;
             }
             [ev.stopPropagation(), ev.preventDefault()];
+            if (self.has_user_selection && !ev.ctrlKey && !ev.altKey && !ev.metaKey) {
+                if (ev.key === "Escape") {
+                    self.replace_user_selection();
+                    return;
+                }
+                if (ev.key === "l" || ev.key === "L") {
+                    self.view.selection_bar.lookup();
+                    return;
+                }
+            }
             if (ev.key === "Escape") {
                 self.hide();
                 return;
@@ -39919,6 +40869,8 @@ return this.__repr__();
             }
             if (sc_name === "show_chrome") {
                 self.hide();
+            } else if (sc_name === "toggle_lookup" && ui_operations.toggle_lookup) {
+                ui_operations.toggle_lookup();
             } else if (sc_name === "quit") {
                 self.hide();
                 ui_operations.quit();
@@ -39931,6 +40883,7 @@ return this.__repr__();
         ReadAloud.prototype.handle_tts_event = function handle_tts_event(which, data) {
             var self = this;
             if (which === "mark") {
+                self.last_mark = data;
                 ρσ_interpolate_kwargs.call(self, self.send_message, ["mark"].concat([ρσ_desugar_kwargs({num: data})]));
                 self.check_sleep_timer();
             } else if (which === "begin" || which === "resume") {
@@ -39946,6 +40899,7 @@ return this.__repr__();
                 self.state = PAUSED;
                 self.sleep_timer_expired = false;
             } else if (which === "end") {
+                self.last_mark = null;
                 self.state = STOPPED;
                 self.view.show_next_spine_item();
             } else if (which === "configured") {
@@ -39977,15 +40931,16 @@ return this.__repr__();
             var self = this;
             var has_words, x;
             if (msg.type === "text-extracted") {
+                self.last_mark = null;
                 if (msg.pos) {
                     self.sleep_timer_expired = false;
                     self.stop();
                 }
                 has_words = false;
-                var ρσ_Iter298 = msg.marked_text;
-                ρσ_Iter298 = ((typeof ρσ_Iter298[Symbol.iterator] === "function") ? (ρσ_Iter298 instanceof Map ? ρσ_Iter298.keys() : ρσ_Iter298) : Object.keys(ρσ_Iter298));
-                for (var ρσ_Index298 of ρσ_Iter298) {
-                    x = ρσ_Index298;
+                var ρσ_Iter310 = msg.marked_text;
+                ρσ_Iter310 = ((typeof ρσ_Iter310[Symbol.iterator] === "function") ? (ρσ_Iter310 instanceof Map ? ρσ_Iter310.keys() : ρσ_Iter310) : Object.keys(ρσ_Iter310));
+                for (var ρσ_Index310 of ρσ_Iter310) {
+                    x = ρσ_Index310;
                     if (typeof x === "number") {
                         has_words = true;
                         break;
@@ -40024,6 +40979,7 @@ return this.__repr__();
         
         
         
+        
 
         ρσ_modules["read_book.read_aloud"].HIDDEN = HIDDEN;
         ρσ_modules["read_book.read_aloud"].WAITING_FOR_PLAY_TO_START = WAITING_FOR_PLAY_TO_START;
@@ -40031,6 +40987,9 @@ return this.__repr__();
         ρσ_modules["read_book.read_aloud"].PLAYING = PLAYING;
         ρσ_modules["read_book.read_aloud"].STOPPED = STOPPED;
         ρσ_modules["read_book.read_aloud"].SLEEP_TIMER_CHOICES = SLEEP_TIMER_CHOICES;
+        ρσ_modules["read_book.read_aloud"].DRAG_THRESHOLD = DRAG_THRESHOLD;
+        ρσ_modules["read_book.read_aloud"].LONG_PRESS_SLOP = LONG_PRESS_SLOP;
+        ρσ_modules["read_book.read_aloud"].LONG_PRESS_DELAY = LONG_PRESS_DELAY;
         ρσ_modules["read_book.read_aloud"].format_time = format_time;
         ρσ_modules["read_book.read_aloud"].is_flow_mode = is_flow_mode;
         ρσ_modules["read_book.read_aloud"].bar_class_and_position = bar_class_and_position;
@@ -40270,10 +41229,10 @@ return this.__repr__();
                 __module__ : {value: "read_book.read_audio_ebook"}
             });
 
-            var ρσ_Iter299 = [ ρσ_interpolate_kwargs.call(E, E.div, [create_button("toggle", "pause", _("Pause audio"))].concat([ρσ_desugar_kwargs({style: "height: 3ex; display: flex; align-items: center; justify-content: center"})])), ρσ_interpolate_kwargs.call(E, E.div, [E.text("")].concat([ρσ_desugar_kwargs({data_component: "time_display"})])), ρσ_interpolate_kwargs.call(E, E.div, [ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({style: "display:block; width: 0%; background-color:" + ρσ_str.format("{}", get_color("window-foreground")) + "; height:100%"})])].concat([ρσ_desugar_kwargs({data_component: "progress_bar", role: "slider", tabindex: "0", aria_label: _("Audio position"), aria_valuemin: "0", aria_valuemax: "0", aria_valuenow: "0", style: "height:1.5em; border-radius: 0.75em; overflow: hidden; flex-grow: 100; display:block;" + (" background-color:" + ρσ_str.format("{}", get_color("window-background2")) + "; margin:1em; cursor: pointer")})])), ρσ_interpolate_kwargs.call(E, E.div, [create_button("slower", "slower", _("Slow down audio")), create_button("faster", "faster", _("Speed up audio")), create_button("hide", "off", _("Close Read aloud"))].concat([ρσ_desugar_kwargs({style: "height: 3ex; display: flex; align-items: center; justify-content: center"})])) ];
-            ρσ_Iter299 = ((typeof ρσ_Iter299[Symbol.iterator] === "function") ? (ρσ_Iter299 instanceof Map ? ρσ_Iter299.keys() : ρσ_Iter299) : Object.keys(ρσ_Iter299));
-            for (var ρσ_Index299 of ρσ_Iter299) {
-                x = ρσ_Index299;
+            var ρσ_Iter311 = [ ρσ_interpolate_kwargs.call(E, E.div, [create_button("toggle", "pause", _("Pause audio"))].concat([ρσ_desugar_kwargs({style: "height: 3ex; display: flex; align-items: center; justify-content: center"})])), ρσ_interpolate_kwargs.call(E, E.div, [E.text("")].concat([ρσ_desugar_kwargs({data_component: "time_display"})])), ρσ_interpolate_kwargs.call(E, E.div, [ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({style: "display:block; width: 0%; background-color:" + ρσ_str.format("{}", get_color("window-foreground")) + "; height:100%"})])].concat([ρσ_desugar_kwargs({data_component: "progress_bar", role: "slider", tabindex: "0", aria_label: _("Audio position"), aria_valuemin: "0", aria_valuemax: "0", aria_valuenow: "0", style: "height:1.5em; border-radius: 0.75em; overflow: hidden; flex-grow: 100; display:block;" + (" background-color:" + ρσ_str.format("{}", get_color("window-background2")) + "; margin:1em; cursor: pointer")})])), ρσ_interpolate_kwargs.call(E, E.div, [create_button("slower", "slower", _("Slow down audio")), create_button("faster", "faster", _("Speed up audio")), create_button("hide", "off", _("Close Read aloud"))].concat([ρσ_desugar_kwargs({style: "height: 3ex; display: flex; align-items: center; justify-content: center"})])) ];
+            ρσ_Iter311 = ((typeof ρσ_Iter311[Symbol.iterator] === "function") ? (ρσ_Iter311 instanceof Map ? ρσ_Iter311.keys() : ρσ_Iter311) : Object.keys(ρσ_Iter311));
+            for (var ρσ_Index311 of ρσ_Iter311) {
+                x = ρσ_Index311;
                 bar_container.appendChild(x);
             }
             bar_container.addEventListener("click", self.on_bar_clicked, (function(){
@@ -40841,37 +41800,6 @@ return this.__repr__();
     })();
 
     (function(){
-        var __name__ = "worker";
-        var main_js = ρσ_modules["book_list.globals"].main_js;
-
-        function worker_js_url(entry_point) {
-            if (!worker_js_url.ans) {
-                worker_js_url.ans = window.URL.createObjectURL(new Blob([ main_js() ]), (function(){
-                    var ρσ_d = Object.create(null);
-                    ρσ_d["type"] = "text/javascript";
-                    return ρσ_d;
-                }).call(this));
-            }
-            return worker_js_url.ans + "#" + entry_point;
-        };
-        if (!worker_js_url.__argnames__) Object.defineProperties(worker_js_url, {
-            __argnames__ : {value: ["entry_point"]},
-            __module__ : {value: "worker"}
-        });
-
-        function start_worker(entry_point) {
-            return new window.Worker(worker_js_url(entry_point));
-        };
-        if (!start_worker.__argnames__) Object.defineProperties(start_worker, {
-            __argnames__ : {value: ["entry_point"]},
-            __module__ : {value: "worker"}
-        });
-
-        ρσ_modules.worker.worker_js_url = worker_js_url;
-        ρσ_modules.worker.start_worker = start_worker;
-    })();
-
-    (function(){
         var __name__ = "book_list.top_bar";
         var CLASS_NAME, SPACING, VSPACING, THROBBER_NAME;
         var E = ρσ_modules.elementmaker.E;
@@ -41072,10 +42000,10 @@ return this.__repr__();
                     throw ρσ_Exception;
                 }
             }
-            var ρσ_Iter300 = enumerate(bars);
-            ρσ_Iter300 = ((typeof ρσ_Iter300[Symbol.iterator] === "function") ? (ρσ_Iter300 instanceof Map ? ρσ_Iter300.keys() : ρσ_Iter300) : Object.keys(ρσ_Iter300));
-            for (var ρσ_Index300 of ρσ_Iter300) {
-                ρσ_unpack = ρσ_Index300;
+            var ρσ_Iter312 = enumerate(bars);
+            ρσ_Iter312 = ((typeof ρσ_Iter312[Symbol.iterator] === "function") ? (ρσ_Iter312 instanceof Map ? ρσ_Iter312.keys() : ρσ_Iter312) : Object.keys(ρσ_Iter312));
+            for (var ρσ_Index312 of ρσ_Iter312) {
+                ρσ_unpack = ρσ_Index312;
                 i = ρσ_unpack[0];
                 bar = ρσ_unpack[1];
                 left = bar.firstChild;
@@ -41176,10 +42104,10 @@ return this.__repr__();
         function set_title(container, text) {
             var bars, left, el, bar;
             bars = get_bars(container);
-            var ρσ_Iter301 = bars;
-            ρσ_Iter301 = ((typeof ρσ_Iter301[Symbol.iterator] === "function") ? (ρσ_Iter301 instanceof Map ? ρσ_Iter301.keys() : ρσ_Iter301) : Object.keys(ρσ_Iter301));
-            for (var ρσ_Index301 of ρσ_Iter301) {
-                bar = ρσ_Index301;
+            var ρσ_Iter313 = bars;
+            ρσ_Iter313 = ((typeof ρσ_Iter313[Symbol.iterator] === "function") ? (ρσ_Iter313 instanceof Map ? ρσ_Iter313.keys() : ρσ_Iter313) : Object.keys(ρσ_Iter313));
+            for (var ρσ_Index313 of ρσ_Iter313) {
+                bar = ρσ_Index313;
                 left = bar.firstChild;
                 el = (left) ? left.querySelector(".top-bar-title") : null;
                 if (el) {
@@ -41307,10 +42235,10 @@ return this.__repr__();
                     return;
                 }
                 fields.appendChild(ρσ_interpolate_kwargs.call(E, E.dt, [label].concat([ρσ_desugar_kwargs({style: "font-weight: bold"})])));
-                var ρσ_Iter302 = values;
-                ρσ_Iter302 = ((typeof ρσ_Iter302[Symbol.iterator] === "function") ? (ρσ_Iter302 instanceof Map ? ρσ_Iter302.keys() : ρσ_Iter302) : Object.keys(ρσ_Iter302));
-                for (var ρσ_Index302 of ρσ_Iter302) {
-                    value = ρσ_Index302;
+                var ρσ_Iter314 = values;
+                ρσ_Iter314 = ((typeof ρσ_Iter314[Symbol.iterator] === "function") ? (ρσ_Iter314 instanceof Map ? ρσ_Iter314.keys() : ρσ_Iter314) : Object.keys(ρσ_Iter314));
+                for (var ρσ_Index314 of ρσ_Iter314) {
+                    value = ρσ_Index314;
                     fields.appendChild(ρσ_interpolate_kwargs.call(E, E.dd, [label_for(vocabulary, value)].concat([ρσ_desugar_kwargs({style: "margin-inline-start: 1em"})])));
                 }
             };
@@ -41324,15 +42252,15 @@ return this.__repr__();
             field(_("Accessibility summary"), metadata["schema:accessibilitySummary"]);
             field(_("Access modes"), metadata["schema:accessMode"], modes);
             sufficient = [];
-            var ρσ_Iter303 = metadata["schema:accessModeSufficient"] || [];
-            ρσ_Iter303 = ((typeof ρσ_Iter303[Symbol.iterator] === "function") ? (ρσ_Iter303 instanceof Map ? ρσ_Iter303.keys() : ρσ_Iter303) : Object.keys(ρσ_Iter303));
-            for (var ρσ_Index303 of ρσ_Iter303) {
-                val = ρσ_Index303;
+            var ρσ_Iter315 = metadata["schema:accessModeSufficient"] || [];
+            ρσ_Iter315 = ((typeof ρσ_Iter315[Symbol.iterator] === "function") ? (ρσ_Iter315 instanceof Map ? ρσ_Iter315.keys() : ρσ_Iter315) : Object.keys(ρσ_Iter315));
+            for (var ρσ_Index315 of ρσ_Iter315) {
+                val = ρσ_Index315;
                 labels = [];
-                var ρσ_Iter304 = val.split(",");
-                ρσ_Iter304 = ((typeof ρσ_Iter304[Symbol.iterator] === "function") ? (ρσ_Iter304 instanceof Map ? ρσ_Iter304.keys() : ρσ_Iter304) : Object.keys(ρσ_Iter304));
-                for (var ρσ_Index304 of ρσ_Iter304) {
-                    x = ρσ_Index304;
+                var ρσ_Iter316 = val.split(",");
+                ρσ_Iter316 = ((typeof ρσ_Iter316[Symbol.iterator] === "function") ? (ρσ_Iter316 instanceof Map ? ρσ_Iter316.keys() : ρσ_Iter316) : Object.keys(ρσ_Iter316));
+                for (var ρσ_Index316 of ρσ_Iter316) {
+                    x = ρσ_Index316;
                     x = x.trim();
                     if (x) {
                         labels.push(label_for(modes, x));
@@ -41639,10 +42567,10 @@ return this.__repr__();
             pl.appendChild(E.div(_("Load settings from one of the previously saved profiles below…")));
             pl.appendChild(E.div());
             items = [];
-            var ρσ_Iter305 = names;
-            ρσ_Iter305 = ((typeof ρσ_Iter305[Symbol.iterator] === "function") ? (ρσ_Iter305 instanceof Map ? ρσ_Iter305.keys() : ρσ_Iter305) : Object.keys(ρσ_Iter305));
-            for (var ρσ_Index305 of ρσ_Iter305) {
-                name = ρσ_Index305;
+            var ρσ_Iter317 = names;
+            ρσ_Iter317 = ((typeof ρσ_Iter317[Symbol.iterator] === "function") ? (ρσ_Iter317 instanceof Map ? ρσ_Iter317.keys() : ρσ_Iter317) : Object.keys(ρσ_Iter317));
+            for (var ρσ_Index317 of ρσ_Iter317) {
+                name = ρσ_Index317;
                 display_name = name;
                 if (name === "__default__") {
                     display_name = _("Restore settings to default values");
@@ -41892,10 +42820,10 @@ return this.__repr__();
             items = [ create_item(_("Cancel (no removals)"), toggle_custom_container.bind(null, container_id, false)) ];
             sd = get_session_data();
             actions = sd.get("word_actions", []);
-            var ρσ_Iter306 = enumerate(actions);
-            ρσ_Iter306 = ((typeof ρσ_Iter306[Symbol.iterator] === "function") ? (ρσ_Iter306 instanceof Map ? ρσ_Iter306.keys() : ρσ_Iter306) : Object.keys(ρσ_Iter306));
-            for (var ρσ_Index306 of ρσ_Iter306) {
-                ρσ_unpack = ρσ_Index306;
+            var ρσ_Iter318 = enumerate(actions);
+            ρσ_Iter318 = ((typeof ρσ_Iter318[Symbol.iterator] === "function") ? (ρσ_Iter318 instanceof Map ? ρσ_Iter318.keys() : ρσ_Iter318) : Object.keys(ρσ_Iter318));
+            for (var ρσ_Index318 of ρσ_Iter318) {
+                ρσ_unpack = ρσ_Index318;
                 i = ρσ_unpack[0];
                 item = ρσ_unpack[1];
                 items.push(create_item(item.title, remove.bind(null, container_id, i)));
@@ -41924,10 +42852,10 @@ return this.__repr__();
             custom_actions = get_session_data().get("word_actions", []);
             has_custom = custom_actions && custom_actions.length;
             if (has_custom) {
-                var ρσ_Iter307 = custom_actions;
-                ρσ_Iter307 = ((typeof ρσ_Iter307[Symbol.iterator] === "function") ? (ρσ_Iter307 instanceof Map ? ρσ_Iter307.keys() : ρσ_Iter307) : Object.keys(ρσ_Iter307));
-                for (var ρσ_Index307 of ρσ_Iter307) {
-                    entry = ρσ_Index307;
+                var ρσ_Iter319 = custom_actions;
+                ρσ_Iter319 = ((typeof ρσ_Iter319[Symbol.iterator] === "function") ? (ρσ_Iter319 instanceof Map ? ρσ_Iter319.keys() : ρσ_Iter319) : Object.keys(ρσ_Iter319));
+                for (var ρσ_Index319 of ρσ_Iter319) {
+                    entry = ρσ_Index319;
                     if (entry.title && entry.url) {
                         a(entry.title, entry.url);
                     }
@@ -42174,6 +43102,37 @@ return this.__repr__();
     })();
 
     (function(){
+        var __name__ = "worker";
+        var main_js = ρσ_modules["book_list.globals"].main_js;
+
+        function worker_js_url(entry_point) {
+            if (!worker_js_url.ans) {
+                worker_js_url.ans = window.URL.createObjectURL(new Blob([ main_js() ]), (function(){
+                    var ρσ_d = Object.create(null);
+                    ρσ_d["type"] = "text/javascript";
+                    return ρσ_d;
+                }).call(this));
+            }
+            return worker_js_url.ans + "#" + entry_point;
+        };
+        if (!worker_js_url.__argnames__) Object.defineProperties(worker_js_url, {
+            __argnames__ : {value: ["entry_point"]},
+            __module__ : {value: "worker"}
+        });
+
+        function start_worker(entry_point) {
+            return new window.Worker(worker_js_url(entry_point));
+        };
+        if (!start_worker.__argnames__) Object.defineProperties(start_worker, {
+            __argnames__ : {value: ["entry_point"]},
+            __module__ : {value: "worker"}
+        });
+
+        ρσ_modules.worker.worker_js_url = worker_js_url;
+        ρσ_modules.worker.start_worker = start_worker;
+    })();
+
+    (function(){
         var __name__ = "read_book.search_worker";
         var GET_SPINE_FAILED, CONNECT_FAILED, UNHANDLED_ERROR, DB_ERROR, _RE_ESCAPE, quote_map, qpat, spat, invisible_chars, _ESCAPED_ATOM, wc;
         var format_exception = ρσ_modules.traceback.format_exception;
@@ -42225,17 +43184,17 @@ return this.__repr__();
             if (has_leading) {
                 ans.push("\\s+");
             }
-            var ρσ_Iter308 = split_string(spat, text.strip());
-            ρσ_Iter308 = ((typeof ρσ_Iter308[Symbol.iterator] === "function") ? (ρσ_Iter308 instanceof Map ? ρσ_Iter308.keys() : ρσ_Iter308) : Object.keys(ρσ_Iter308));
-            for (var ρσ_Index308 of ρσ_Iter308) {
-                wpart = ρσ_Index308;
+            var ρσ_Iter320 = split_string(spat, text.strip());
+            ρσ_Iter320 = ((typeof ρσ_Iter320[Symbol.iterator] === "function") ? (ρσ_Iter320 instanceof Map ? ρσ_Iter320.keys() : ρσ_Iter320) : Object.keys(ρσ_Iter320));
+            for (var ρσ_Index320 of ρσ_Iter320) {
+                wpart = ρσ_Index320;
                 if (!wpart.strip()) {
                     ans.push("\\s+");
                 } else {
-                    var ρσ_Iter309 = split_string(qpat, wpart);
-                    ρσ_Iter309 = ((typeof ρσ_Iter309[Symbol.iterator] === "function") ? (ρσ_Iter309 instanceof Map ? ρσ_Iter309.keys() : ρσ_Iter309) : Object.keys(ρσ_Iter309));
-                    for (var ρσ_Index309 of ρσ_Iter309) {
-                        part = ρσ_Index309;
+                    var ρσ_Iter321 = split_string(qpat, wpart);
+                    ρσ_Iter321 = ((typeof ρσ_Iter321[Symbol.iterator] === "function") ? (ρσ_Iter321 instanceof Map ? ρσ_Iter321.keys() : ρσ_Iter321) : Object.keys(ρσ_Iter321));
+                    for (var ρσ_Index321 of ρσ_Iter321) {
+                        part = ρσ_Index321;
                         r = quote_map[(typeof part === "number" && part < 0) ? quote_map.length + part : part];
                         if (r) {
                             ans.push("[" + r + "]");
@@ -42283,10 +43242,10 @@ return this.__repr__();
             var self = this;
             var matches, q, node, ans, ancestors, parent;
             matches = [];
-            var ρσ_Iter310 = self.toc_nodes;
-            ρσ_Iter310 = ((typeof ρσ_Iter310[Symbol.iterator] === "function") ? (ρσ_Iter310 instanceof Map ? ρσ_Iter310.keys() : ρσ_Iter310) : Object.keys(ρσ_Iter310));
-            for (var ρσ_Index310 of ρσ_Iter310) {
-                node = ρσ_Index310;
+            var ρσ_Iter322 = self.toc_nodes;
+            ρσ_Iter322 = ((typeof ρσ_Iter322[Symbol.iterator] === "function") ? (ρσ_Iter322 instanceof Map ? ρσ_Iter322.keys() : ρσ_Iter322) : Object.keys(ρσ_Iter322));
+            for (var ρσ_Index322 of ρσ_Iter322) {
+                node = ρσ_Index322;
                 q = (ρσ_expr_temp = self.offset_map)[ρσ_bound_index(node.id, ρσ_expr_temp)];
                 if ((typeof q !== "undefined" && q !== null)) {
                     if (q > offset) {
@@ -42342,10 +43301,10 @@ return this.__repr__();
                 return (ρσ_expr_temp = wc.toc_offset_map_cache)[(typeof name === "number" && name < 0) ? ρσ_expr_temp.length + name : name];
             }
             offset_map = Object.create(null);
-            var ρσ_Iter311 = toc_nodes;
-            ρσ_Iter311 = ((typeof ρσ_Iter311[Symbol.iterator] === "function") ? (ρσ_Iter311 instanceof Map ? ρσ_Iter311.keys() : ρσ_Iter311) : Object.keys(ρσ_Iter311));
-            for (var ρσ_Index311 of ρσ_Iter311) {
-                node = ρσ_Index311;
+            var ρσ_Iter323 = toc_nodes;
+            ρσ_Iter323 = ((typeof ρσ_Iter323[Symbol.iterator] === "function") ? (ρσ_Iter323 instanceof Map ? ρσ_Iter323.keys() : ρσ_Iter323) : Object.keys(ρσ_Iter323));
+            for (var ρσ_Index323 of ρσ_Iter323) {
+                node = ρσ_Index323;
                 node_id = node.id;
                 if ((typeof node_id !== "undefined" && node_id !== null)) {
                     aid = node.frag;
@@ -42572,10 +43531,10 @@ return this.__repr__();
             if (query.mode !== "regex") {
                 if (query.mode === "word") {
                     words = [];
-                    var ρσ_Iter312 = expr.split(" ");
-                    ρσ_Iter312 = ((typeof ρσ_Iter312[Symbol.iterator] === "function") ? (ρσ_Iter312 instanceof Map ? ρσ_Iter312.keys() : ρσ_Iter312) : Object.keys(ρσ_Iter312));
-                    for (var ρσ_Index312 of ρσ_Iter312) {
-                        part = ρσ_Index312;
+                    var ρσ_Iter324 = expr.split(" ");
+                    ρσ_Iter324 = ((typeof ρσ_Iter324[Symbol.iterator] === "function") ? (ρσ_Iter324 instanceof Map ? ρσ_Iter324.keys() : ρσ_Iter324) : Object.keys(ρσ_Iter324));
+                    for (var ρσ_Index324 of ρσ_Iter324) {
+                        part = ρσ_Index324;
                         words.push("\\b" + text_to_regex(part) + "\\b");
                     }
                     expr = words.join("\\s+");
@@ -42814,10 +43773,10 @@ return this.__repr__();
                 }
                 children = node.children;
                 if (children) {
-                    var ρσ_Iter313 = children;
-                    ρσ_Iter313 = ((typeof ρσ_Iter313[Symbol.iterator] === "function") ? (ρσ_Iter313 instanceof Map ? ρσ_Iter313.keys() : ρσ_Iter313) : Object.keys(ρσ_Iter313));
-                    for (var ρσ_Index313 of ρσ_Iter313) {
-                        child = ρσ_Index313;
+                    var ρσ_Iter325 = children;
+                    ρσ_Iter325 = ((typeof ρσ_Iter325[Symbol.iterator] === "function") ? (ρσ_Iter325 instanceof Map ? ρσ_Iter325.keys() : ρσ_Iter325) : Object.keys(ρσ_Iter325));
+                    for (var ρσ_Index325 of ρσ_Iter325) {
+                        child = ρσ_Index325;
                         parent_map[ρσ_bound_index(child.id, parent_map)] = node;
                         process_node(child);
                     }
@@ -43035,10 +43994,10 @@ return this.__repr__();
             c.appendChild(self.search_status);
             c.appendChild(E.hr());
             c.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [ρσ_interpolate_kwargs.call(E, E.div, [E.div(create_spinner("4em", "4em")), ρσ_interpolate_kwargs.call(E, E.div, [_("Searching, please wait…")].concat([ρσ_desugar_kwargs({style: "margin-top: 1ex"})]))].concat([ρσ_desugar_kwargs({style: "text-align: center"})])), E.div()].concat([ρσ_desugar_kwargs({style: "display: none; overflow: auto", tabindex: "0"})])));
-            var ρσ_Iter314 = c.childNodes;
-            ρσ_Iter314 = ((typeof ρσ_Iter314[Symbol.iterator] === "function") ? (ρσ_Iter314 instanceof Map ? ρσ_Iter314.keys() : ρσ_Iter314) : Object.keys(ρσ_Iter314));
-            for (var ρσ_Index314 of ρσ_Iter314) {
-                child = ρσ_Index314;
+            var ρσ_Iter326 = c.childNodes;
+            ρσ_Iter326 = ((typeof ρσ_Iter326[Symbol.iterator] === "function") ? (ρσ_Iter326 instanceof Map ? ρσ_Iter326.keys() : ρσ_Iter326) : Object.keys(ρσ_Iter326));
+            for (var ρσ_Index326 of ρσ_Iter326) {
+                child = ρσ_Index326;
                 if (child !== c.lastChild) {
                     child.style.flexShrink = "0";
                 }
@@ -43288,10 +44247,10 @@ return this.__repr__();
                 results_id = unique_id("book-search-results");
                 group = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_interpolate_kwargs.call(E, E.button, [ρσ_interpolate_kwargs.call(E, E.span, ["+ "].concat([ρσ_desugar_kwargs({style: "display: none", aria_hidden: "true"})])), E.span((typeof toc_node !== "undefined" && toc_node !== null ? toc_node : Object.create(null)).title || _("Unknown"))].concat([ρσ_desugar_kwargs({type: "button", class_: "calibre-plain-button book-search-button", aria_expanded: "true", aria_controls: results_id, title: _("Click to show/hide the results in this chapter"), onclick: self.toggle_chapter})])), ρσ_interpolate_kwargs.call(E, E.ul, [ρσ_desugar_kwargs({id: results_id})])].concat([ρσ_desugar_kwargs({data_toc_node_id: toc_node_id + "", data_spine_index: result.spine_idx + ""})]));
                 appended = false;
-                var ρσ_Iter315 = c.querySelectorAll("[data-spine-index]");
-                ρσ_Iter315 = ((typeof ρσ_Iter315[Symbol.iterator] === "function") ? (ρσ_Iter315 instanceof Map ? ρσ_Iter315.keys() : ρσ_Iter315) : Object.keys(ρσ_Iter315));
-                for (var ρσ_Index315 of ρσ_Iter315) {
-                    child = ρσ_Index315;
+                var ρσ_Iter327 = c.querySelectorAll("[data-spine-index]");
+                ρσ_Iter327 = ((typeof ρσ_Iter327[Symbol.iterator] === "function") ? (ρσ_Iter327 instanceof Map ? ρσ_Iter327.keys() : ρσ_Iter327) : Object.keys(ρσ_Iter327));
+                for (var ρσ_Index327 of ρσ_Iter327) {
+                    child = ρσ_Index327;
                     csi = parseInt(child.dataset.spineIndex);
                     if (csi > result.spine_idx) {
                         appended = true;
@@ -43307,10 +44266,10 @@ return this.__repr__();
             tt = "";
             if (result.toc_nodes.length) {
                 lines = [];
-                var ρσ_Iter316 = enumerate(result.toc_nodes);
-                ρσ_Iter316 = ((typeof ρσ_Iter316[Symbol.iterator] === "function") ? (ρσ_Iter316 instanceof Map ? ρσ_Iter316.keys() : ρσ_Iter316) : Object.keys(ρσ_Iter316));
-                for (var ρσ_Index316 of ρσ_Iter316) {
-                    ρσ_unpack = ρσ_Index316;
+                var ρσ_Iter328 = enumerate(result.toc_nodes);
+                ρσ_Iter328 = ((typeof ρσ_Iter328[Symbol.iterator] === "function") ? (ρσ_Iter328 instanceof Map ? ρσ_Iter328.keys() : ρσ_Iter328) : Object.keys(ρσ_Iter328));
+                for (var ρσ_Index328 of ρσ_Iter328) {
+                    ρσ_unpack = ρσ_Index328;
                     i = ρσ_unpack[0];
                     node_id = ρσ_unpack[1];
                     lines.push("  ".repeat(i) + "➤ " + (ρσ_exists.d((ρσ_expr_temp = self.toc_data.toc_id_map)[(typeof node_id === "number" && node_id < 0) ? ρσ_expr_temp.length + node_id : node_id]).title || _("Unknown")));
@@ -43337,10 +44296,10 @@ return this.__repr__();
             var self = this;
             var q, li;
             q = result_num + "";
-            var ρσ_Iter317 = self.container.querySelectorAll("[data-result-num]");
-            ρσ_Iter317 = ((typeof ρσ_Iter317[Symbol.iterator] === "function") ? (ρσ_Iter317 instanceof Map ? ρσ_Iter317.keys() : ρσ_Iter317) : Object.keys(ρσ_Iter317));
-            for (var ρσ_Index317 of ρσ_Iter317) {
-                li = ρσ_Index317;
+            var ρσ_Iter329 = self.container.querySelectorAll("[data-result-num]");
+            ρσ_Iter329 = ((typeof ρσ_Iter329[Symbol.iterator] === "function") ? (ρσ_Iter329 instanceof Map ? ρσ_Iter329.keys() : ρσ_Iter329) : Object.keys(ρσ_Iter329));
+            for (var ρσ_Index329 of ρσ_Iter329) {
+                li = ρσ_Index329;
                 if (li.dataset.resultNum === q) {
                     li.classList.add("current");
                     li.scrollIntoView();
@@ -43583,6 +44542,293 @@ return this.__repr__();
     })();
 
     (function(){
+        var __name__ = "read_book.prefs.touch";
+        var CONTAINER, develop;
+        var E = ρσ_modules.elementmaker.E;
+
+        var _ = ρσ_modules.gettext.gettext;
+
+        var get_session_data = ρσ_modules["book_list.globals"].get_session_data;
+
+        var svgicon = ρσ_modules.dom.svgicon;
+
+        var unique_id = ρσ_modules.dom.unique_id;
+
+        var allowed_actions_for_flow_mode_drag = ρσ_modules["read_book.gestures"].allowed_actions_for_flow_mode_drag;
+        var allowed_actions_for_flow_mode_flick = ρσ_modules["read_book.gestures"].allowed_actions_for_flow_mode_flick;
+        var allowed_actions_for_paged_mode_swipe = ρσ_modules["read_book.gestures"].allowed_actions_for_paged_mode_swipe;
+        var allowed_actions_for_tap = ρσ_modules["read_book.gestures"].allowed_actions_for_tap;
+        var allowed_actions_for_two_fingers = ρσ_modules["read_book.gestures"].allowed_actions_for_two_fingers;
+        var current_action_for_gesture_type = ρσ_modules["read_book.gestures"].current_action_for_gesture_type;
+        var get_action_descriptions = ρσ_modules["read_book.gestures"].get_action_descriptions;
+
+        var create_button_box = ρσ_modules["read_book.prefs.utils"].create_button_box;
+
+        var MAX_LONG_TAP_DURATION = ρσ_modules["read_book.settings"].MAX_LONG_TAP_DURATION;
+        var MIN_LONG_TAP_DURATION = ρσ_modules["read_book.settings"].MIN_LONG_TAP_DURATION;
+
+        var GESTURE = ρσ_modules["read_book.touch"].GESTURE;
+        var GESTURE_NAMES = ρσ_modules["read_book.touch"].GESTURE_NAMES;
+
+        var session_defaults = ρσ_modules.session.session_defaults;
+
+        CONTAINER = unique_id("touch-settings");
+        function restore_defaults() {
+            apply_settings_to_ui(Object.create(null));
+            long_tap_duration_control().valueAsNumber = session_defaults().long_tap_duration;
+        };
+        if (!restore_defaults.__module__) Object.defineProperties(restore_defaults, {
+            __module__ : {value: "read_book.prefs.touch"}
+        });
+
+        function get_container() {
+            return document.getElementById(CONTAINER);
+        };
+        if (!get_container.__module__) Object.defineProperties(get_container, {
+            __module__ : {value: "read_book.prefs.touch"}
+        });
+
+        function long_tap_duration_control() {
+            return get_container().querySelector("input[name=long_tap_duration]");
+        };
+        if (!long_tap_duration_control.__module__) Object.defineProperties(long_tap_duration_control, {
+            __module__ : {value: "read_book.prefs.touch"}
+        });
+
+        function apply_settings_to_ui(overrides) {
+            var group_name, in_flow_mode, allowed_actions, option, gesture_type, current_action, select, group;
+            overrides = overrides || Object.create(null);
+            var ρσ_Iter330 = get_container().querySelectorAll("[data-group]");
+            ρσ_Iter330 = ((typeof ρσ_Iter330[Symbol.iterator] === "function") ? (ρσ_Iter330 instanceof Map ? ρσ_Iter330.keys() : ρσ_Iter330) : Object.keys(ρσ_Iter330));
+            for (var ρσ_Index330 of ρσ_Iter330) {
+                group = ρσ_Index330;
+                group_name = group.dataset.group;
+                in_flow_mode = group_name.indexOf("flow") >= 0;
+                var ρσ_Iter331 = group.querySelectorAll("select");
+                ρσ_Iter331 = ((typeof ρσ_Iter331[Symbol.iterator] === "function") ? (ρσ_Iter331 instanceof Map ? ρσ_Iter331.keys() : ρσ_Iter331) : Object.keys(ρσ_Iter331));
+                for (var ρσ_Index331 of ρσ_Iter331) {
+                    select = ρσ_Index331;
+                    allowed_actions = [];
+                    var ρσ_Iter332 = select.querySelectorAll("option");
+                    ρσ_Iter332 = ((typeof ρσ_Iter332[Symbol.iterator] === "function") ? (ρσ_Iter332 instanceof Map ? ρσ_Iter332.keys() : ρσ_Iter332) : Object.keys(ρσ_Iter332));
+                    for (var ρσ_Index332 of ρσ_Iter332) {
+                        option = ρσ_Index332;
+                        allowed_actions.push(option.value);
+                    }
+                    gesture_type = select.name;
+                    current_action = current_action_for_gesture_type(overrides, gesture_type, in_flow_mode);
+                    if (allowed_actions.indexOf(current_action) < 0) {
+                        current_action = current_action_for_gesture_type(Object.create(null), gesture_type, in_flow_mode);
+                    }
+                    if (!current_action || allowed_actions.indexOf(current_action) < 0) {
+                        current_action = "none";
+                    }
+                    select.value = current_action;
+                    select.dispatchEvent(new Event("change", (function(){
+                        var ρσ_d = Object.create(null);
+                        ρσ_d["view"] = window;
+                        ρσ_d["bubbles"] = true;
+                        return ρσ_d;
+                    }).call(this)));
+                }
+            }
+        };
+        if (!apply_settings_to_ui.__argnames__) Object.defineProperties(apply_settings_to_ui, {
+            __argnames__ : {value: ["overrides"]},
+            __module__ : {value: "read_book.prefs.touch"}
+        });
+
+        function get_overrides_from_ui() {
+            var ans, group_name, in_flow_mode, attr, val, defval, select, group, which;
+            ans = Object.create(null);
+            var ρσ_Iter333 = get_container().querySelectorAll("[data-group]");
+            ρσ_Iter333 = ((typeof ρσ_Iter333[Symbol.iterator] === "function") ? (ρσ_Iter333 instanceof Map ? ρσ_Iter333.keys() : ρσ_Iter333) : Object.keys(ρσ_Iter333));
+            for (var ρσ_Index333 of ρσ_Iter333) {
+                group = ρσ_Index333;
+                group_name = group.dataset.group;
+                in_flow_mode = group_name.indexOf("flow") >= 0;
+                if (group_name === "paged_swipe") {
+                    attr = "paged_mode";
+                } else if (group_name === "flow_swipe") {
+                    attr = "flow_mode";
+                } else {
+                    attr = "common";
+                }
+                if (!ans[(typeof attr === "number" && attr < 0) ? ans.length + attr : attr]) {
+                    ans[(typeof attr === "number" && attr < 0) ? ans.length + attr : attr] = Object.create(null);
+                }
+                var ρσ_Iter334 = group.querySelectorAll("select");
+                ρσ_Iter334 = ((typeof ρσ_Iter334[Symbol.iterator] === "function") ? (ρσ_Iter334 instanceof Map ? ρσ_Iter334.keys() : ρσ_Iter334) : Object.keys(ρσ_Iter334));
+                for (var ρσ_Index334 of ρσ_Iter334) {
+                    select = ρσ_Index334;
+                    val = select.value;
+                    defval = current_action_for_gesture_type(Object.create(null), select.name, in_flow_mode);
+                    if (val !== defval) {
+                        (ρσ_expr_temp = ans[(typeof attr === "number" && attr < 0) ? ans.length + attr : attr])[ρσ_bound_index(select.name, ρσ_expr_temp)] = val;
+                    }
+                }
+            }
+            var ρσ_Iter335 = Object.keys(ans);
+            ρσ_Iter335 = ((typeof ρσ_Iter335[Symbol.iterator] === "function") ? (ρσ_Iter335 instanceof Map ? ρσ_Iter335.keys() : ρσ_Iter335) : Object.keys(ρσ_Iter335));
+            for (var ρσ_Index335 of ρσ_Iter335) {
+                which = ρσ_Index335;
+                if (Object.keys(ans[(typeof which === "number" && which < 0) ? ans.length + which : which]).length === 0) {
+                    delete ans[which];
+                }
+            }
+            return ans;
+        };
+        if (!get_overrides_from_ui.__module__) Object.defineProperties(get_overrides_from_ui, {
+            __module__ : {value: "read_book.prefs.touch"}
+        });
+
+        function create_touch_panel(container, apply_func, cancel_func) {
+            var sd, overrides, action_descriptions, in_flow_mode, c, aat, sid, duration, aap, aaf;
+            container.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({id: CONTAINER, style: "margin: 1rem"})]));
+            container = container.lastChild;
+            sd = get_session_data();
+            overrides = sd.get("gesture_overrides");
+            action_descriptions = get_action_descriptions();
+            in_flow_mode = false;
+            function on_select_change(ev) {
+                var select, ad, span;
+                select = ev.target;
+                ad = action_descriptions[ρσ_bound_index(select.value, action_descriptions)];
+                span = select.parentNode.parentNode.querySelector(".help-text");
+                span.textContent = ad.long;
+            };
+            if (!on_select_change.__argnames__) Object.defineProperties(on_select_change, {
+                __argnames__ : {value: ["ev"]},
+                __module__ : {value: "read_book.prefs.touch"}
+            });
+
+            function make_setting(gesture_type, allowed_actions) {
+                var ans, title, sid, select, ad, action, c;
+                ans = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({style: "margin-top: 1ex; display: flex; flex-direction: column"})]);
+                title = (ρσ_expr_temp = GESTURE_NAMES())[(typeof gesture_type === "number" && gesture_type < 0) ? ρσ_expr_temp.length + gesture_type : gesture_type];
+                sid = unique_id(gesture_type);
+                ans.appendChild(E.h4(ρσ_interpolate_kwargs.call(E, E.label, [title].concat([ρσ_desugar_kwargs({"for": sid})]))));
+                select = ρσ_interpolate_kwargs.call(E, E.select, [ρσ_desugar_kwargs({name: gesture_type, id: sid})]);
+                var ρσ_Iter336 = allowed_actions;
+                ρσ_Iter336 = ((typeof ρσ_Iter336[Symbol.iterator] === "function") ? (ρσ_Iter336 instanceof Map ? ρσ_Iter336.keys() : ρσ_Iter336) : Object.keys(ρσ_Iter336));
+                for (var ρσ_Index336 of ρσ_Iter336) {
+                    action = ρσ_Index336;
+                    ad = action_descriptions[(typeof action === "number" && action < 0) ? action_descriptions.length + action : action];
+                    select.appendChild(ρσ_interpolate_kwargs.call(E, E.option, [ad.short].concat([ρσ_desugar_kwargs({value: action})])));
+                }
+                select.addEventListener("change", on_select_change);
+                c = ρσ_interpolate_kwargs.call(E, E.div, [select, E.span(svgicon("angle-down"))].concat([ρσ_desugar_kwargs({data_component: "select"})]));
+                ans.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [c, ρσ_interpolate_kwargs.call(E, E.span, [ρσ_desugar_kwargs({class_: "help-text", style: "font-size: smaller; font-style: italic"})])].concat([ρσ_desugar_kwargs({style: "display: flex; flex-wrap: wrap; gap: 1ex; align-items: center"})])));
+                on_select_change((function(){
+                    var ρσ_d = Object.create(null);
+                    ρσ_d["target"] = select;
+                    return ρσ_d;
+                }).call(this));
+                return ans;
+            };
+            if (!make_setting.__argnames__) Object.defineProperties(make_setting, {
+                __argnames__ : {value: ["gesture_type", "allowed_actions"]},
+                __module__ : {value: "read_book.prefs.touch"}
+            });
+
+            container.appendChild(E.h2(_("Tapping")));
+            container.appendChild(E.div(_("There are three tap zones, depending on where on the screen you tap. When the tap is on a link, the link is followed, otherwise a configurable action based on the zone is performed.")));
+            c = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({"data-group": "tap"})]);
+            container.appendChild(c);
+            aat = allowed_actions_for_tap();
+            c.appendChild(make_setting(GESTURE.control_zone_tap, aat));
+            c.appendChild(make_setting(GESTURE.forward_zone_tap, aat));
+            c.appendChild(make_setting(GESTURE.back_zone_tap, aat));
+            c.appendChild(make_setting(GESTURE.long_tap, aat));
+            sid = unique_id("long_tap_duration");
+            duration = ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "number", name: "long_tap_duration", id: sid, min: str(MIN_LONG_TAP_DURATION), max: str(MAX_LONG_TAP_DURATION)})]);
+            duration.valueAsNumber = sd.get("long_tap_duration");
+            container.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [E.h4(ρσ_interpolate_kwargs.call(E, E.label, [_("Long tap duration (milliseconds)")].concat([ρσ_desugar_kwargs({"for": sid})]))), ρσ_interpolate_kwargs.call(E, E.div, [duration, ρσ_interpolate_kwargs.call(E, E.span, [_("How long a finger must rest on the screen for a tap to count as a long tap")].concat([ρσ_desugar_kwargs({style: "font-size: smaller; font-style: italic"})]))].concat([ρσ_desugar_kwargs({style: "display: flex; flex-wrap: wrap; gap: 1ex; align-items: center"})]))].concat([ρσ_desugar_kwargs({style: "margin-top: 1ex; display: flex; flex-direction: column"})])));
+            container.appendChild(ρσ_interpolate_kwargs.call(E, E.hr, [ρσ_desugar_kwargs({style: "margin-top:1ex; margin-bottom: 1ex"})]));
+            container.appendChild(E.h2(_("Two finger gestures")));
+            c = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({"data-group": "two_finger"})]);
+            container.appendChild(c);
+            aat = allowed_actions_for_two_fingers();
+            c.appendChild(make_setting(GESTURE.two_finger_tap, aat));
+            c.appendChild(make_setting(GESTURE.pinch_in, aat));
+            c.appendChild(make_setting(GESTURE.pinch_out, aat));
+            container.appendChild(ρσ_interpolate_kwargs.call(E, E.hr, [ρσ_desugar_kwargs({style: "margin-top:1ex; margin-bottom: 1ex"})]));
+            container.appendChild(E.h2(_("Swiping")));
+            container.appendChild(E.div(_("Swiping works differently in paged and flow mode, with different actions. For an English like language, swiping in the writing direction means swiping horizontally. For languages written vertically, it means swiping vertically. For languages written left-to-right \"going forward\" means swiping right-to-left, like turning a page with your finger.")));
+            container.appendChild(ρσ_interpolate_kwargs.call(E, E.h3, [_("Swiping in paged mode")].concat([ρσ_desugar_kwargs({style: "padding-top: 1ex"})])));
+            c = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({"data-group": "paged_swipe"})]);
+            container.appendChild(c);
+            aap = allowed_actions_for_paged_mode_swipe();
+            c.appendChild(make_setting(GESTURE.flick_block_forward, aap));
+            c.appendChild(make_setting(GESTURE.flick_block_backward, aap));
+            c.appendChild(make_setting(GESTURE.flick_inline_forward, aap));
+            c.appendChild(make_setting(GESTURE.flick_inline_backward, aap));
+            c.appendChild(make_setting(GESTURE.swipe_inline_forward_hold, aap));
+            c.appendChild(make_setting(GESTURE.swipe_inline_backward_hold, aap));
+            c.appendChild(make_setting(GESTURE.swipe_block_forward_hold, aap));
+            c.appendChild(make_setting(GESTURE.swipe_block_backward_hold, aap));
+            container.appendChild(ρσ_interpolate_kwargs.call(E, E.hr, [ρσ_desugar_kwargs({style: "margin-top:1ex; margin-bottom: 1ex"})]));
+            container.appendChild(ρσ_interpolate_kwargs.call(E, E.h3, [_("Swiping in flow mode")].concat([ρσ_desugar_kwargs({style: "padding-top: 1ex"})])));
+            c = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({"data-group": "flow_swipe"})]);
+            container.appendChild(c);
+            in_flow_mode = true;
+            in_flow_mode;
+            aaf = allowed_actions_for_flow_mode_flick();
+            c.appendChild(make_setting(GESTURE.flick_block_forward, aaf));
+            c.appendChild(make_setting(GESTURE.flick_block_backward, aaf));
+            c.appendChild(make_setting(GESTURE.flick_inline_forward, aaf));
+            c.appendChild(make_setting(GESTURE.flick_inline_backward, aaf));
+            aaf = allowed_actions_for_flow_mode_drag();
+            c.appendChild(make_setting(GESTURE.swipe_inline_backward_in_progress, aaf));
+            c.appendChild(make_setting(GESTURE.swipe_inline_forward_in_progress, aaf));
+            c.appendChild(make_setting(GESTURE.swipe_block_backward_in_progress, aaf));
+            c.appendChild(make_setting(GESTURE.swipe_block_forward_in_progress, aaf));
+            container.appendChild(ρσ_interpolate_kwargs.call(E, E.hr, [ρσ_desugar_kwargs({style: "margin-top:1ex; margin-bottom: 1ex"})]));
+            container.appendChild(create_button_box(restore_defaults, apply_func, cancel_func));
+            apply_settings_to_ui(overrides);
+        };
+        if (!create_touch_panel.__argnames__) Object.defineProperties(create_touch_panel, {
+            __argnames__ : {value: ["container", "apply_func", "cancel_func"]},
+            __module__ : {value: "read_book.prefs.touch"}
+        });
+
+        develop = create_touch_panel;
+        function commit_touch(onchange) {
+            var sd, current_overrides, overrides, changed, control, duration;
+            sd = get_session_data();
+            current_overrides = sd.get("gesture_overrides");
+            overrides = get_overrides_from_ui();
+            changed = (overrides !== current_overrides && (typeof overrides !== "object" || ρσ_not_equals(overrides, current_overrides)));
+            if (changed) {
+                sd.set("gesture_overrides", overrides);
+            }
+            control = long_tap_duration_control();
+            duration = control.valueAsNumber;
+            if (control.validity.valid && !isNaN(duration) && duration !== sd.get("long_tap_duration")) {
+                sd.set("long_tap_duration", duration);
+                changed = true;
+            }
+            if (changed) {
+                onchange();
+            }
+        };
+        if (!commit_touch.__argnames__) Object.defineProperties(commit_touch, {
+            __argnames__ : {value: ["onchange"]},
+            __module__ : {value: "read_book.prefs.touch"}
+        });
+
+        ρσ_modules["read_book.prefs.touch"].CONTAINER = CONTAINER;
+        ρσ_modules["read_book.prefs.touch"].develop = develop;
+        ρσ_modules["read_book.prefs.touch"].restore_defaults = restore_defaults;
+        ρσ_modules["read_book.prefs.touch"].get_container = get_container;
+        ρσ_modules["read_book.prefs.touch"].long_tap_duration_control = long_tap_duration_control;
+        ρσ_modules["read_book.prefs.touch"].apply_settings_to_ui = apply_settings_to_ui;
+        ρσ_modules["read_book.prefs.touch"].get_overrides_from_ui = get_overrides_from_ui;
+        ρσ_modules["read_book.prefs.touch"].create_touch_panel = create_touch_panel;
+        ρσ_modules["read_book.prefs.touch"].commit_touch = commit_touch;
+    })();
+
+    (function(){
         var __name__ = "book_list.details_list";
         var DETAILS_LIST_CLASS, ITEM_CLASS, THUMBNAIL_MAX_WIDTH, THUMBNAIL_MAX_HEIGHT, BORDER_RADIUS;
         var build_rule = ρσ_modules.dom.build_rule;
@@ -43676,10 +44922,10 @@ return this.__repr__();
         function restore_defaults(close_func) {
             var q, item;
             get_container().dataset.changed = "true";
-            var ρσ_Iter318 = get_container().querySelectorAll("[data-user-data]");
-            ρσ_Iter318 = ((typeof ρσ_Iter318[Symbol.iterator] === "function") ? (ρσ_Iter318 instanceof Map ? ρσ_Iter318.keys() : ρσ_Iter318) : Object.keys(ρσ_Iter318));
-            for (var ρσ_Index318 of ρσ_Iter318) {
-                item = ρσ_Index318;
+            var ρσ_Iter337 = get_container().querySelectorAll("[data-user-data]");
+            ρσ_Iter337 = ((typeof ρσ_Iter337[Symbol.iterator] === "function") ? (ρσ_Iter337 instanceof Map ? ρσ_Iter337.keys() : ρσ_Iter337) : Object.keys(ρσ_Iter337));
+            for (var ρσ_Index337 of ρσ_Iter337) {
+                item = ρσ_Index337;
                 q = JSON.parse(item.dataset.userData);
                 q.shortcuts = (ρσ_expr_temp = shortcuts_definition())[ρσ_bound_index(q.name, ρσ_expr_temp)].shortcuts;
                 item.dataset.userData = JSON.stringify(q);
@@ -43694,10 +44940,10 @@ return this.__repr__();
         function as_groups(shortcuts) {
             var ans, sc, sc_name;
             ans = Object.create(null);
-            var ρσ_Iter319 = Object.keys(shortcuts);
-            ρσ_Iter319 = ((typeof ρσ_Iter319[Symbol.iterator] === "function") ? (ρσ_Iter319 instanceof Map ? ρσ_Iter319.keys() : ρσ_Iter319) : Object.keys(ρσ_Iter319));
-            for (var ρσ_Index319 of ρσ_Iter319) {
-                sc_name = ρσ_Index319;
+            var ρσ_Iter338 = Object.keys(shortcuts);
+            ρσ_Iter338 = ((typeof ρσ_Iter338[Symbol.iterator] === "function") ? (ρσ_Iter338 instanceof Map ? ρσ_Iter338.keys() : ρσ_Iter338) : Object.keys(ρσ_Iter338));
+            for (var ρσ_Index338 of ρσ_Iter338) {
+                sc_name = ρσ_Index338;
                 sc = shortcuts[(typeof sc_name === "number" && sc_name < 0) ? shortcuts.length + sc_name : sc_name];
                 if (!ans[ρσ_bound_index(sc.group, ans)]) {
                     ans[ρσ_bound_index(sc.group, ans)] = Object.create(null);
@@ -43745,10 +44991,10 @@ return this.__repr__();
                 if (neighbor) {
                     neighbor.querySelector(".calibre-push-button").focus();
                 } else {
-                    var ρσ_Iter320 = editor.querySelectorAll(".calibre-push-button, input");
-                    ρσ_Iter320 = ((typeof ρσ_Iter320[Symbol.iterator] === "function") ? (ρσ_Iter320 instanceof Map ? ρσ_Iter320.keys() : ρσ_Iter320) : Object.keys(ρσ_Iter320));
-                    for (var ρσ_Index320 of ρσ_Iter320) {
-                        x = ρσ_Index320;
+                    var ρσ_Iter339 = editor.querySelectorAll(".calibre-push-button, input");
+                    ρσ_Iter339 = ((typeof ρσ_Iter339[Symbol.iterator] === "function") ? (ρσ_Iter339 instanceof Map ? ρσ_Iter339.keys() : ρσ_Iter339) : Object.keys(ρσ_Iter339));
+                    for (var ρσ_Index339 of ρσ_Iter339) {
+                        x = ρσ_Index339;
                         if (is_visible(x)) {
                             x.focus();
                             break;
@@ -43777,10 +45023,10 @@ return this.__repr__();
             container.firstChild.nextSibling.style.display = "block";
             container.lastChild.style.display = "none";
             if (close_customize_shortcut.shortcut_being_customized) {
-                var ρσ_Iter321 = container.firstChild.nextSibling.querySelectorAll("[data-user-data]");
-                ρσ_Iter321 = ((typeof ρσ_Iter321[Symbol.iterator] === "function") ? (ρσ_Iter321 instanceof Map ? ρσ_Iter321.keys() : ρσ_Iter321) : Object.keys(ρσ_Iter321));
-                for (var ρσ_Index321 of ρσ_Iter321) {
-                    item = ρσ_Index321;
+                var ρσ_Iter340 = container.firstChild.nextSibling.querySelectorAll("[data-user-data]");
+                ρσ_Iter340 = ((typeof ρσ_Iter340[Symbol.iterator] === "function") ? (ρσ_Iter340 instanceof Map ? ρσ_Iter340.keys() : ρσ_Iter340) : Object.keys(ρσ_Iter340));
+                for (var ρσ_Index340 of ρσ_Iter340) {
+                    item = ρσ_Index340;
                     q = JSON.parse(item.dataset.userData);
                     if (q.name === close_customize_shortcut.shortcut_being_customized) {
                         row_index = Array.prototype.indexOf.call(item.parentNode.children, item);
@@ -43793,18 +45039,18 @@ return this.__repr__();
             }
             if (apply_changes) {
                 shortcuts = [];
-                var ρσ_Iter322 = container.lastChild.querySelectorAll("[data-shortcut]");
-                ρσ_Iter322 = ((typeof ρσ_Iter322[Symbol.iterator] === "function") ? (ρσ_Iter322 instanceof Map ? ρσ_Iter322.keys() : ρσ_Iter322) : Object.keys(ρσ_Iter322));
-                for (var ρσ_Index322 of ρσ_Iter322) {
-                    x = ρσ_Index322;
+                var ρσ_Iter341 = container.lastChild.querySelectorAll("[data-shortcut]");
+                ρσ_Iter341 = ((typeof ρσ_Iter341[Symbol.iterator] === "function") ? (ρσ_Iter341 instanceof Map ? ρσ_Iter341.keys() : ρσ_Iter341) : Object.keys(ρσ_Iter341));
+                for (var ρσ_Index341 of ρσ_Iter341) {
+                    x = ρσ_Index341;
                     sc = JSON.parse(x.dataset.shortcut);
                     shortcuts.push(sc);
                 }
                 sc_name = container.lastChild.dataset.scName;
-                var ρσ_Iter323 = container.querySelectorAll("[data-user-data]");
-                ρσ_Iter323 = ((typeof ρσ_Iter323[Symbol.iterator] === "function") ? (ρσ_Iter323 instanceof Map ? ρσ_Iter323.keys() : ρσ_Iter323) : Object.keys(ρσ_Iter323));
-                for (var ρσ_Index323 of ρσ_Iter323) {
-                    item = ρσ_Index323;
+                var ρσ_Iter342 = container.querySelectorAll("[data-user-data]");
+                ρσ_Iter342 = ((typeof ρσ_Iter342[Symbol.iterator] === "function") ? (ρσ_Iter342 instanceof Map ? ρσ_Iter342.keys() : ρσ_Iter342) : Object.keys(ρσ_Iter342));
+                for (var ρσ_Index342 of ρσ_Iter342) {
+                    item = ρσ_Index342;
                     q = JSON.parse(item.dataset.userData);
                     if (q.name === sc_name) {
                         q.shortcuts = shortcuts;
@@ -43895,10 +45141,10 @@ return this.__repr__();
             container.lastChild.style.display = "block";
             close_customize_shortcut.shortcut_being_customized = sc_name;
             shortcuts = [];
-            var ρσ_Iter324 = container.querySelectorAll("[data-user-data]");
-            ρσ_Iter324 = ((typeof ρσ_Iter324[Symbol.iterator] === "function") ? (ρσ_Iter324 instanceof Map ? ρσ_Iter324.keys() : ρσ_Iter324) : Object.keys(ρσ_Iter324));
-            for (var ρσ_Index324 of ρσ_Iter324) {
-                item = ρσ_Index324;
+            var ρσ_Iter343 = container.querySelectorAll("[data-user-data]");
+            ρσ_Iter343 = ((typeof ρσ_Iter343[Symbol.iterator] === "function") ? (ρσ_Iter343 instanceof Map ? ρσ_Iter343.keys() : ρσ_Iter343) : Object.keys(ρσ_Iter343));
+            for (var ρσ_Index343 of ρσ_Iter343) {
+                item = ρσ_Index343;
                 q = JSON.parse(item.dataset.userData);
                 if (q.name === sc_name) {
                     shortcuts = q.shortcuts;
@@ -43915,10 +45161,10 @@ return this.__repr__();
             }
             container.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [_("Existing shortcuts:")].concat([ρσ_desugar_kwargs({style: "margin-top: 1rem"})])));
             key_con = container.appendChild(ρσ_interpolate_kwargs.call(E, E.table, [ρσ_desugar_kwargs({class_: "key-container"})]));
-            var ρσ_Iter325 = shortcuts;
-            ρσ_Iter325 = ((typeof ρσ_Iter325[Symbol.iterator] === "function") ? (ρσ_Iter325 instanceof Map ? ρσ_Iter325.keys() : ρσ_Iter325) : Object.keys(ρσ_Iter325));
-            for (var ρσ_Index325 of ρσ_Iter325) {
-                key = ρσ_Index325;
+            var ρσ_Iter344 = shortcuts;
+            ρσ_Iter344 = ((typeof ρσ_Iter344[Symbol.iterator] === "function") ? (ρσ_Iter344 instanceof Map ? ρσ_Iter344.keys() : ρσ_Iter344) : Object.keys(ρσ_Iter344));
+            for (var ρσ_Index344 of ρσ_Iter344) {
+                key = ρσ_Index344;
                 key_con.appendChild(key_widget(key));
             }
             add_widget = add_key_widget();
@@ -43936,10 +45182,10 @@ return this.__repr__();
             container = get_container();
             query = container.querySelector("[name=search-for-sc]").value || "";
             query = query.toLowerCase();
-            var ρσ_Iter326 = get_container().querySelectorAll("[data-user-data]");
-            ρσ_Iter326 = ((typeof ρσ_Iter326[Symbol.iterator] === "function") ? (ρσ_Iter326 instanceof Map ? ρσ_Iter326.keys() : ρσ_Iter326) : Object.keys(ρσ_Iter326));
-            for (var ρσ_Index326 of ρσ_Iter326) {
-                item = ρσ_Index326;
+            var ρσ_Iter345 = get_container().querySelectorAll("[data-user-data]");
+            ρσ_Iter345 = ((typeof ρσ_Iter345[Symbol.iterator] === "function") ? (ρσ_Iter345 instanceof Map ? ρσ_Iter345.keys() : ρσ_Iter345) : Object.keys(ρσ_Iter345));
+            for (var ρσ_Index345 of ρσ_Iter345) {
+                item = ρσ_Index345;
                 q = item.textContent.toLowerCase();
                 matches = !query || q.indexOf(query) > -1;
                 item.style.display = (matches) ? "list-item" : "none";
@@ -43966,17 +45212,17 @@ return this.__repr__();
             sd = get_session_data();
             custom_shortcuts = sd.get("keyboard_shortcuts");
             groups = as_groups(shortcuts_definition());
-            var ρσ_Iter327 = Object.keys(groups);
-            ρσ_Iter327 = ((typeof ρσ_Iter327[Symbol.iterator] === "function") ? (ρσ_Iter327 instanceof Map ? ρσ_Iter327.keys() : ρσ_Iter327) : Object.keys(ρσ_Iter327));
-            for (var ρσ_Index327 of ρσ_Iter327) {
-                group_name = ρσ_Index327;
+            var ρσ_Iter346 = Object.keys(groups);
+            ρσ_Iter346 = ((typeof ρσ_Iter346[Symbol.iterator] === "function") ? (ρσ_Iter346 instanceof Map ? ρσ_Iter346.keys() : ρσ_Iter346) : Object.keys(ρσ_Iter346));
+            for (var ρσ_Index346 of ρσ_Iter346) {
+                group_name = ρσ_Index346;
                 container.appendChild(ρσ_interpolate_kwargs.call(E, E.h3, [(ρσ_expr_temp = shortcuts_group_desc())[(typeof group_name === "number" && group_name < 0) ? ρσ_expr_temp.length + group_name : group_name]].concat([ρσ_desugar_kwargs({style: "margin-top: 1ex"})])));
                 group = groups[(typeof group_name === "number" && group_name < 0) ? groups.length + group_name : group_name];
                 items = [];
-                var ρσ_Iter328 = ρσ_interpolate_kwargs.call(this, sorted, [Object.keys(group)].concat([ρσ_desugar_kwargs({key: sort_group_key.bind(null, group)})]));
-                ρσ_Iter328 = ((typeof ρσ_Iter328[Symbol.iterator] === "function") ? (ρσ_Iter328 instanceof Map ? ρσ_Iter328.keys() : ρσ_Iter328) : Object.keys(ρσ_Iter328));
-                for (var ρσ_Index328 of ρσ_Iter328) {
-                    sc_name = ρσ_Index328;
+                var ρσ_Iter347 = ρσ_interpolate_kwargs.call(this, sorted, [Object.keys(group)].concat([ρσ_desugar_kwargs({key: sort_group_key.bind(null, group)})]));
+                ρσ_Iter347 = ((typeof ρσ_Iter347[Symbol.iterator] === "function") ? (ρσ_Iter347 instanceof Map ? ρσ_Iter347.keys() : ρσ_Iter347) : Object.keys(ρσ_Iter347));
+                for (var ρσ_Index347 of ρσ_Iter347) {
+                    sc_name = ρσ_Index347;
                     sc = group[(typeof sc_name === "number" && sc_name < 0) ? group.length + sc_name : sc_name];
                     items.push(sc_as_item(sc_name, sc, custom_shortcuts[(typeof sc_name === "number" && sc_name < 0) ? custom_shortcuts.length + sc_name : sc_name]));
                 }
@@ -43996,10 +45242,10 @@ return this.__repr__();
             if (a.length !== b.length) {
                 return true;
             }
-            var ρσ_Iter329 = zip(a, b);
-            ρσ_Iter329 = ((typeof ρσ_Iter329[Symbol.iterator] === "function") ? (ρσ_Iter329 instanceof Map ? ρσ_Iter329.keys() : ρσ_Iter329) : Object.keys(ρσ_Iter329));
-            for (var ρσ_Index329 of ρσ_Iter329) {
-                ρσ_unpack = ρσ_Index329;
+            var ρσ_Iter348 = zip(a, b);
+            ρσ_Iter348 = ((typeof ρσ_Iter348[Symbol.iterator] === "function") ? (ρσ_Iter348 instanceof Map ? ρσ_Iter348.keys() : ρσ_Iter348) : Object.keys(ρσ_Iter348));
+            for (var ρσ_Index348 of ρσ_Iter348) {
+                ρσ_unpack = ρσ_Index348;
                 x = ρσ_unpack[0];
                 y = ρσ_unpack[1];
                 if (shortcut_differs(x, y)) {
@@ -44017,10 +45263,10 @@ return this.__repr__();
             var sd, vals, q, item;
             sd = get_session_data();
             vals = Object.create(null);
-            var ρσ_Iter330 = get_container().querySelectorAll("[data-user-data]");
-            ρσ_Iter330 = ((typeof ρσ_Iter330[Symbol.iterator] === "function") ? (ρσ_Iter330 instanceof Map ? ρσ_Iter330.keys() : ρσ_Iter330) : Object.keys(ρσ_Iter330));
-            for (var ρσ_Index330 of ρσ_Iter330) {
-                item = ρσ_Index330;
+            var ρσ_Iter349 = get_container().querySelectorAll("[data-user-data]");
+            ρσ_Iter349 = ((typeof ρσ_Iter349[Symbol.iterator] === "function") ? (ρσ_Iter349 instanceof Map ? ρσ_Iter349.keys() : ρσ_Iter349) : Object.keys(ρσ_Iter349));
+            for (var ρσ_Index349 of ρσ_Iter349) {
+                item = ρσ_Index349;
                 q = JSON.parse(item.dataset.userData);
                 if (shortcuts_differ(q.shortcuts, (ρσ_expr_temp = shortcuts_definition())[ρσ_bound_index(q.name, ρσ_expr_temp)].shortcuts)) {
                     vals[ρσ_bound_index(q.name, vals)] = q.shortcuts;
@@ -44058,141 +45304,277 @@ return this.__repr__();
     })();
 
     (function(){
-        var __name__ = "book_list.cover_grid";
-        var COVER_GRID_CLASS, COVER_GRID_VIEWPORT_FRAC, COVER_GRID_PCT_DEFAULT, COVER_GRID_PCT_MIN, COVER_GRID_PCT_MAX, THUMBNAIL_MAX_WIDTH, THUMBNAIL_MAX_HEIGHT, THUMBNAIL_MIN_WIDTH, THUMBNAIL_MIN_HEIGHT, BORDER_RADIUS, COVER_GRID_ROW_GAP;
-        var build_rule = ρσ_modules.dom.build_rule;
+        var __name__ = "read_book.prefs.layout";
+        var CONTAINER, MARGINS, READ_MODE, FS_MODE, COLS, TEXT_AREA, develop;
+        var E = ρσ_modules.elementmaker.E;
 
-        COVER_GRID_CLASS = "book-list-cover-grid";
-        COVER_GRID_VIEWPORT_FRAC = .165;
-        COVER_GRID_PCT_DEFAULT = Math.round(100 * COVER_GRID_VIEWPORT_FRAC);
-        COVER_GRID_PCT_MIN = 8;
-        COVER_GRID_PCT_MAX = 45;
-        THUMBNAIL_MAX_WIDTH = 3 * 85;
-        THUMBNAIL_MAX_HEIGHT = int(THUMBNAIL_MAX_WIDTH * 3 / 2);
-        THUMBNAIL_MIN_WIDTH = 3 * 16;
-        THUMBNAIL_MIN_HEIGHT = int(THUMBNAIL_MIN_WIDTH * 3 / 2);
-        BORDER_RADIUS = 10;
-        COVER_GRID_ROW_GAP = 10;
-        function cover_grid_css() {
-            var grid_root, sel, item_sel, margin_unit, ans;
-            grid_root = "." + COVER_GRID_CLASS;
-            sel = grid_root;
-            item_sel = sel + " > a";
-            margin_unit = "px";
-            ans = ":root { --cs-cover-grid-pct: %s; }\n" % COVER_GRID_PCT_DEFAULT;
-            ans += ".book-list-cover-grid { --cs-cover-tile-px: 120px; }\n";
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel].concat([ρσ_desugar_kwargs({display: "grid", justify_items: "stretch", align_items: "end", justify_content: "start", user_select: "none", overflow: "visible", position: "relative", margin_top: "5" + margin_unit, row_gap: str(COVER_GRID_ROW_GAP) + margin_unit, column_gap: "0" + margin_unit, width: "100%", min_width: "0", max_width: "100%", box_sizing: "border-box"})]));
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, [".book-list-container .cs-book-list-wrap, .local-books-list .cs-book-list-wrap"].concat([ρσ_desugar_kwargs({width: "100%", min_width: "0", max_width: "100%", box_sizing: "border-box"})]));
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, [".book-list-container [data-component=\"book_list\"], .local-books-list [data-component=\"book_list\"]"].concat([ρσ_desugar_kwargs({display: "block", width: "100%", min_width: "0", max_width: "100%", box_sizing: "border-box"})]));
-            sel = item_sel;
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel].concat([ρσ_desugar_kwargs({margin: "0", display: "block", width: "100%", min_width: "0", max_width: "100%", height: "auto", aspect_ratio: "2 / 3", cursor: "pointer", position: "relative", overflow: "visible", box_sizing: "border-box", transition: "background-color 160ms ease, width 0.2s ease", container_type: "inline-size"})]));
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", sel) + ":hover"].concat([ρσ_desugar_kwargs({background_color: "var(--calibre-color-primary-light)"})]));
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", sel) + ":active"].concat([ρσ_desugar_kwargs({background_color: "var(--calibre-color-primary-light-2)"})]));
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", item_sel) + " > .cs-cover-frame"].concat([ρσ_desugar_kwargs({position: "relative", width: "100%", height: "100%", overflow: "hidden", border_radius: BORDER_RADIUS + "px", box_shadow: "0 clamp(10px, 1.8vh, 14px) clamp(26px, 4.2vh, 48px) var(--calibre-color-shadow-strong)", border: "var(--calibre-border-style-subtle)", background_color: "var(--calibre-color-faint-background)", transition: "box-shadow 160ms ease, background-color 160ms ease, border-color 160ms ease"})]));
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", item_sel) + ":hover > .cs-cover-frame"].concat([ρσ_desugar_kwargs({background_color: "var(--calibre-color-primary-light)", border_color: "var(--calibre-color-border)", box_shadow: "0 clamp(14px, 2.6vh, 18px) clamp(34px, 5.2vh, 62px) var(--calibre-color-shadow-strong), 0 0 0 4px var(--calibre-color-primary-light)"})]));
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", item_sel) + " .cs-cover-frame > .cs-cover-mask"].concat([ρσ_desugar_kwargs({position: "absolute", left: "0", right: "0", bottom: "0", padding: "0.85rem 0.75rem 0.6rem 0.75rem", display: "flex", flex_direction: "column", gap: "0.25rem", justify_content: "flex-end", align_items: "stretch", text_align: "right", background: "linear-gradient(to top, rgba(0,0,0,0.97) 0%, rgba(0,0,0,0.88) 18%, rgba(0,0,0,0.62) 48%, rgba(0,0,0,0.20) 78%, rgba(0,0,0,0.0) 100%)", color: "rgba(255,255,255,0.97)", text_shadow: "0 2px 10px rgba(0,0,0,0.65)", pointer_events: "none"})]));
-            ans += "\n@container (max-width: 10ch) {\n                .cs-cover-mask { display: none !important; }\n            }\n            ";
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", item_sel) + " .cs-cover-frame > .cs-cover-mask .cs-cover-mask-title"].concat([ρσ_desugar_kwargs({font_size: "0.95rem", font_weight: "800", width: "100%", white_space: "nowrap", overflow: "hidden", text_overflow: "ellipsis"})]));
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", item_sel) + " .cs-cover-frame > .cs-cover-mask .cs-cover-mask-authors"].concat([ρσ_desugar_kwargs({font_size: "0.82rem", font_weight: "600", opacity: "0.92", width: "100%", white_space: "nowrap", overflow: "hidden", text_overflow: "ellipsis"})]));
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, [grid_root + " > .cover-grid-filler"].concat([ρσ_desugar_kwargs({position: "absolute", left: "0", top: "0", width: "1px", height: "1px", margin: "0", padding: "0", overflow: "hidden", visibility: "hidden", pointer_events: "none", z_index: "-1"})]));
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel + " > div"].concat([ρσ_desugar_kwargs({position: "relative", top: "-50%", transform: "translateY(50%)", margin: "0"})]));
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", item_sel) + " .cs-cover-frame > img"].concat([ρσ_desugar_kwargs({width: "100%", height: "100%", display: "block", object_fit: "cover"})]));
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, [".cs-cover-grid-size-control"].concat([ρσ_desugar_kwargs({display: "inline-flex", align_items: "center", gap: "0.65rem", flex: "1 1 15rem", min_width: "min(100%, 13rem)", max_width: "24rem", box_sizing: "border-box"})]));
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, [".cs-cover-grid-size-control .cs-cover-grid-size-label"].concat([ρσ_desugar_kwargs({font_size: "0.88rem", font_weight: "600", opacity: "0.88", white_space: "nowrap", flex_shrink: "0"})]));
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, [".cs-cover-grid-size-control .cs-cover-grid-size-range"].concat([ρσ_desugar_kwargs({flex: "1 1 auto", min_width: "3rem", margin: "0"})]));
-            return ans;
-        };
-        if (!cover_grid_css.__module__) Object.defineProperties(cover_grid_css, {
-            __module__ : {value: "book_list.cover_grid"}
-        });
+        var _ = ρσ_modules.gettext.gettext;
 
-        ρσ_modules["book_list.cover_grid"].COVER_GRID_CLASS = COVER_GRID_CLASS;
-        ρσ_modules["book_list.cover_grid"].COVER_GRID_VIEWPORT_FRAC = COVER_GRID_VIEWPORT_FRAC;
-        ρσ_modules["book_list.cover_grid"].COVER_GRID_PCT_DEFAULT = COVER_GRID_PCT_DEFAULT;
-        ρσ_modules["book_list.cover_grid"].COVER_GRID_PCT_MIN = COVER_GRID_PCT_MIN;
-        ρσ_modules["book_list.cover_grid"].COVER_GRID_PCT_MAX = COVER_GRID_PCT_MAX;
-        ρσ_modules["book_list.cover_grid"].THUMBNAIL_MAX_WIDTH = THUMBNAIL_MAX_WIDTH;
-        ρσ_modules["book_list.cover_grid"].THUMBNAIL_MAX_HEIGHT = THUMBNAIL_MAX_HEIGHT;
-        ρσ_modules["book_list.cover_grid"].THUMBNAIL_MIN_WIDTH = THUMBNAIL_MIN_WIDTH;
-        ρσ_modules["book_list.cover_grid"].THUMBNAIL_MIN_HEIGHT = THUMBNAIL_MIN_HEIGHT;
-        ρσ_modules["book_list.cover_grid"].BORDER_RADIUS = BORDER_RADIUS;
-        ρσ_modules["book_list.cover_grid"].COVER_GRID_ROW_GAP = COVER_GRID_ROW_GAP;
-        ρσ_modules["book_list.cover_grid"].cover_grid_css = cover_grid_css;
-    })();
-
-    (function(){
-        var __name__ = "book_list.home";
-        var CLASS_NAME, ρσ_unpack, COVER_WIDTH, COVER_HEIGHT, recently_read_by_user;
-        var BORDER_RADIUS = ρσ_modules["book_list.cover_grid"].BORDER_RADIUS;
+        var get_session_data = ρσ_modules["book_list.globals"].get_session_data;
 
         var add_extra_css = ρσ_modules.dom.add_extra_css;
         var build_rule = ρσ_modules.dom.build_rule;
+        var element = ρσ_modules.dom.element;
+        var unique_id = ρσ_modules.dom.unique_id;
 
-        CLASS_NAME = "home-page";
-        ρσ_unpack = [118, 177];
-        COVER_WIDTH = ρσ_unpack[0];
-        COVER_HEIGHT = ρσ_unpack[1];
+        var runtime = ρσ_modules["read_book.globals"].runtime;
+
+        var create_button_box = ρσ_modules["read_book.prefs.utils"].create_button_box;
+
+        var session_defaults = ρσ_modules.session.session_defaults;
+
+        var safe_set_inner_html = ρσ_modules.utils.safe_set_inner_html;
+
+        CONTAINER = unique_id("reader-page-layout");
+        MARGINS = unique_id("reader-page-margins");
+        READ_MODE = unique_id("read-mode");
+        FS_MODE = unique_id("fs-mode");
+        COLS = unique_id("cols-per-screen");
+        TEXT_AREA = unique_id("text-area");
         add_extra_css((function() {
             var ρσ_anonfunc = function () {
-                var ans, sel, img_sel;
-                ans = "";
-                sel = "." + ρσ_str.format("{}", CLASS_NAME) + " ";
-                ans += ρσ_interpolate_kwargs.call(this, build_rule, ["." + CLASS_NAME].concat([ρσ_desugar_kwargs({min_width: "0", max_width: "100%", box_sizing: "border-box"})]));
-                ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel + ".cs-home-content"].concat([ρσ_desugar_kwargs({padding: "0.75rem 1rem 1rem 1rem", max_width: "980px", width: "100%", min_width: "0", box_sizing: "border-box", margin_left: "auto", margin_right: "auto"})]));
-                ans += "\n@media (max-width: 720px) {\n  .home-page .cs-home-content { padding-left: 0.75rem; padding-right: 0.75rem; }\n}\n@media (max-width: 380px) {\n  .home-page .cs-home-content { padding-left: 0.5rem; padding-right: 0.5rem; }\n}\n";
-                ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel + ".cs-home-section"].concat([ρσ_desugar_kwargs({margin_top: "0.95rem", padding: "1rem", border_radius: "18px", border: "var(--calibre-border-style-subtle)", background: "var(--calibre-color-surface-1)", box_shadow: "var(--calibre-shadow-card)", min_width: "0", max_width: "100%", box_sizing: "border-box", overflow_x: "hidden"})]));
-                ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel + ".cs-home-section:first-child"].concat([ρσ_desugar_kwargs({margin_top: "0"})]));
-                ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel + ".cs-home-section h2"].concat([ρσ_desugar_kwargs({margin: "0 0 0.85rem 0", padding: "0", font_size: "1.1em", font_weight: "800", opacity: "0.92"})]));
-                ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel + ".cs-home-actions"].concat([ρσ_desugar_kwargs({display: "flex", flex_wrap: "wrap", gap: "0.65rem", min_width: "0", max_width: "100%"})]));
-                ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel + ".cs-home-download-actions"].concat([ρσ_desugar_kwargs({margin_top: "0.55rem"})]));
-                ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel + ".cs-home-actions a.calibre-push-button"].concat([ρσ_desugar_kwargs({margin: "0"})]));
-                ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel + ".cs-home-covers"].concat([ρσ_desugar_kwargs({display: "flex", flex_wrap: "wrap", align_items: "flex-start", align_content: "flex-start", gap: "10px", row_gap: "10px", column_gap: "10px", width: "100%", min_width: "0", max_width: "100%", box_sizing: "border-box"})]));
-                ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel + ".cs-home-covers > div"].concat([ρσ_desugar_kwargs({margin: "0", flex_grow: "0", flex_shrink: "1", flex_basis: "auto", min_width: "0", width: "min(" + ρσ_str.format("{}", COVER_WIDTH) + "px, max(72px, calc((100% - 20px) / 3.15)))", max_width: "100%", box_sizing: "border-box"})]));
-                ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel + ".cs-home-covers > div > a"].concat([ρσ_desugar_kwargs({display: "block", width: "100%", min_width: "0", box_sizing: "border-box"})]));
-                img_sel = sel + ".recently-read img";
-                ans += ρσ_interpolate_kwargs.call(this, build_rule, [img_sel].concat([ρσ_desugar_kwargs({width: "100%", height: "auto", aspect_ratio: "" + ρσ_str.format("{}", COVER_WIDTH) + " / " + ρσ_str.format("{}", COVER_HEIGHT) + "", border_radius: "" + ρσ_str.format("{}", BORDER_RADIUS) + "px", display: "block", object_fit: "cover", border: "var(--calibre-border-style)", box_shadow: "var(--calibre-shadow-cover)", transition: "box-shadow 160ms ease, filter 160ms ease"})]));
-                ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", img_sel) + ":hover"].concat([ρσ_desugar_kwargs({box_shadow: "var(--calibre-shadow-cover-lift), 0 0 0 4px var(--calibre-color-primary-light)", filter: "brightness(1.03)"})]));
-                ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", img_sel) + ":active"].concat([ρσ_desugar_kwargs({box_shadow: "var(--calibre-shadow-cover-lift), 0 0 0 4px var(--calibre-color-primary-light-2)", filter: "brightness(1.01)"})]));
-                return ans;
+                var sel, style;
+                sel = "#" + MARGINS;
+                style = ρσ_interpolate_kwargs.call(this, build_rule, [sel].concat([ρσ_desugar_kwargs({margin_left: "1rem", margin_top: "-1ex"})]));
+                style += ρσ_interpolate_kwargs.call(this, build_rule, ["#{} td".format(CONTAINER)].concat([ρσ_desugar_kwargs({padding: "1ex"})]));
+                return style;
             };
             if (!ρσ_anonfunc.__module__) Object.defineProperties(ρσ_anonfunc, {
-                __module__ : {value: "book_list.home"}
+                __module__ : {value: "read_book.prefs.layout"}
             });
             return ρσ_anonfunc;
         })());
-        recently_read_by_user = (function(){
-            var ρσ_d = Object.create(null);
-            ρσ_d["updated"] = false;
-            return ρσ_d;
-        }).call(this);
-        function update_book_in_recently_read_by_user_on_home_page(library_id, book_id, book_format, cfi) {
-            var item;
-            if (recently_read_by_user.items) {
-                var ρσ_Iter331 = recently_read_by_user.items;
-                ρσ_Iter331 = ((typeof ρσ_Iter331[Symbol.iterator] === "function") ? (ρσ_Iter331 instanceof Map ? ρσ_Iter331.keys() : ρσ_Iter331) : Object.keys(ρσ_Iter331));
-                for (var ρσ_Index331 of ρσ_Iter331) {
-                    item = ρσ_Index331;
-                    if (item.library_id === library_id && item.book_id === book_id && item.format === book_format) {
-                        item.cfi = cfi;
-                    }
-                }
+        function restore_defaults() {
+            var defaults, container, which, name;
+            defaults = session_defaults();
+            container = document.getElementById(CONTAINER);
+            var ρσ_Iter350 = "top bottom left right".split(" ");
+            ρσ_Iter350 = ((typeof ρσ_Iter350[Symbol.iterator] === "function") ? (ρσ_Iter350 instanceof Map ? ρσ_Iter350.keys() : ρσ_Iter350) : Object.keys(ρσ_Iter350));
+            for (var ρσ_Index350 of ρσ_Iter350) {
+                which = ρσ_Index350;
+                container.querySelector("input[name={}]".format(which)).value = str(defaults[ρσ_bound_index("margin_" + which, defaults)]);
             }
+            var ρσ_Iter351 = "paged flow".split(" ");
+            ρσ_Iter351 = ((typeof ρσ_Iter351[Symbol.iterator] === "function") ? (ρσ_Iter351 instanceof Map ? ρσ_Iter351.keys() : ρσ_Iter351) : Object.keys(ρσ_Iter351));
+            for (var ρσ_Index351 of ρσ_Iter351) {
+                name = ρσ_Index351;
+                container.querySelector("#" + ρσ_str.format("{}", READ_MODE) + " input[data-name=" + ρσ_str.format("{}", name) + "]").checked = defaults.read_mode === name;
+            }
+            if (!runtime.is_standalone_viewer) {
+                container.querySelector("#" + ρσ_str.format("{}", FS_MODE) + " input[value=" + ρσ_str.format("{}", defaults.fullscreen_when_opening) + "]").checked = true;
+                container.querySelector("input[name=end_of_book_popup]").checked = defaults.end_of_book_popup;
+            }
+            var ρσ_Iter352 = "portrait landscape".split(" ");
+            ρσ_Iter352 = ((typeof ρσ_Iter352[Symbol.iterator] === "function") ? (ρσ_Iter352 instanceof Map ? ρσ_Iter352.keys() : ρσ_Iter352) : Object.keys(ρσ_Iter352));
+            for (var ρσ_Index352 of ρσ_Iter352) {
+                name = ρσ_Index352;
+                container.querySelector("input[name={}]".format(name)).value = str((ρσ_expr_temp = defaults.columns_per_screen)[(typeof name === "number" && name < 0) ? ρσ_expr_temp.length + name : name]);
+            }
+            var ρσ_Iter353 = "width height".split(" ");
+            ρσ_Iter353 = ((typeof ρσ_Iter353[Symbol.iterator] === "function") ? (ρσ_Iter353 instanceof Map ? ρσ_Iter353.keys() : ρσ_Iter353) : Object.keys(ρσ_Iter353));
+            for (var ρσ_Index353 of ρσ_Iter353) {
+                which = ρσ_Index353;
+                container.querySelector("input[name={}]".format(which)).value = str(defaults[ρσ_bound_index("max_text_" + which, defaults)]);
+            }
+            container.querySelector("input[name=cover_preserve_aspect_ratio]").checked = defaults.cover_preserve_aspect_ratio;
         };
-        if (!update_book_in_recently_read_by_user_on_home_page.__argnames__) Object.defineProperties(update_book_in_recently_read_by_user_on_home_page, {
-            __argnames__ : {value: ["library_id", "book_id", "book_format", "cfi"]},
-            __module__ : {value: "book_list.home"}
+        if (!restore_defaults.__module__) Object.defineProperties(restore_defaults, {
+            __module__ : {value: "read_book.prefs.layout"}
         });
 
-        ρσ_modules["book_list.home"].CLASS_NAME = CLASS_NAME;
-        ρσ_modules["book_list.home"].ρσ_unpack = ρσ_unpack;
-        ρσ_modules["book_list.home"].COVER_WIDTH = COVER_WIDTH;
-        ρσ_modules["book_list.home"].COVER_HEIGHT = COVER_HEIGHT;
-        ρσ_modules["book_list.home"].recently_read_by_user = recently_read_by_user;
-        ρσ_modules["book_list.home"].update_book_in_recently_read_by_user_on_home_page = update_book_in_recently_read_by_user_on_home_page;
+        function create_layout_panel(container, apply_func, cancel_func) {
+            var sd, labels, rm, cps, name, val;
+            container.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({id: CONTAINER})]));
+            container = container.lastChild;
+            sd = get_session_data();
+            container.appendChild(ρσ_interpolate_kwargs.call(E, E.p, [ρσ_desugar_kwargs({style: "margin:1ex 1rem; padding: 1ex 0"})]));
+            safe_set_inner_html(container.lastChild, _("Current window size is: <b>{0}x{1}</b> pixels").format(window.innerWidth, window.innerHeight));
+            container.appendChild(ρσ_interpolate_kwargs.call(E, E.p, [_("Change the page margins (in pixels) below")].concat([ρσ_desugar_kwargs({style: "margin:1ex 1rem; padding: 1ex 0"})])));
+            container.appendChild(ρσ_interpolate_kwargs.call(E, E.table, [ρσ_desugar_kwargs({id: MARGINS})]));
+            labels = (function(){
+                var ρσ_d = Object.create(null);
+                ρσ_d["top"] = _("Top:");
+                ρσ_d["bottom"] = _("Bottom:");
+                ρσ_d["left"] = _("Left:");
+                ρσ_d["right"] = _("Right:");
+                return ρσ_d;
+            }).call(this);
+            function item(which, tr) {
+                tr.appendChild(E.td(labels[(typeof which === "number" && which < 0) ? labels.length + which : which]));
+                tr.appendChild(E.td(ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "number", max: "9999", min: "0", step: "1", name: which, value: str(sd.get("margin_" + which))})])));
+            };
+            if (!item.__argnames__) Object.defineProperties(item, {
+                __argnames__ : {value: ["which", "tr"]},
+                __module__ : {value: "read_book.prefs.layout"}
+            });
+
+            container.lastChild.appendChild(E.tr());
+            item("left", container.lastChild.lastChild);
+            item("right", container.lastChild.lastChild);
+            container.lastChild.appendChild(E.tr());
+            item("top", container.lastChild.lastChild);
+            item("bottom", container.lastChild.lastChild);
+            function sec(text) {
+                container.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [text].concat([ρσ_desugar_kwargs({style: "margin: 2ex 1rem; padding-top:2ex; border-top: solid 1px; max-width: 50em"})])));
+            };
+            if (!sec.__argnames__) Object.defineProperties(sec, {
+                __argnames__ : {value: ["text"]},
+                __module__ : {value: "read_book.prefs.layout"}
+            });
+
+            sec(_("Choose the page layout mode. In paged mode, the text is split up into individual pages, as in a paper book. In flow mode text is presented as one long scrolling page, as in web browsers."));
+            container.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({id: READ_MODE, style: "margin: 1ex 2rem; display: flex;"})]));
+            rm = sd.get("read_mode");
+            rm = (rm === "flow") ? "flow" : "paged";
+            function rb(name, text) {
+                var d;
+                d = container.lastChild;
+                d.appendChild(E.label(ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "radio", name: "page-layout-mode", data_name: name, checked: rm === name})]), text));
+            };
+            if (!rb.__argnames__) Object.defineProperties(rb, {
+                __argnames__ : {value: ["name", "text"]},
+                __module__ : {value: "read_book.prefs.layout"}
+            });
+
+            rb("paged", _("Paged mode"));
+            container.lastChild.appendChild(ρσ_interpolate_kwargs.call(E, E.span, [" "].concat([ρσ_desugar_kwargs({style: "width:3em"})])));
+            rb("flow", _("Flow mode"));
+            sec(_("In paged mode, control the number of pages per screen. A setting of zero means the number of pages is set based on the screen size."));
+            cps = sd.get("columns_per_screen");
+            container.appendChild(ρσ_interpolate_kwargs.call(E, E.table, [E.tr(E.td(_("Portrait:")), E.td(ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "number", name: "portrait", min: "0", step: "1", max: "20", value: str(cps.portrait)})])), E.td(_("Landscape:")), E.td(ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "number", name: "landscape", min: "0", step: "1", max: "20", value: str(cps.landscape)})])))].concat([ρσ_desugar_kwargs({style: "margin: 1ex 1rem", id: COLS})])));
+            sec(_("Change the maximum screen area (in pixels) used to display text. A value of zero means that all available screen area is used."));
+            container.appendChild(ρσ_interpolate_kwargs.call(E, E.table, [E.tr(E.td(_("Width:")), E.td(ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "number", name: "width", min: "0", step: "10", max: "99999", value: str(sd.get("max_text_width"))})])), E.td(_("Height:")), E.td(ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "number", name: "height", min: "0", step: "10", max: "99999", value: str(sd.get("max_text_height"))})])))].concat([ρσ_desugar_kwargs({style: "margin: 1ex 1rem", id: TEXT_AREA})])));
+            sec(_("Miscellaneous"));
+            container.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [E.label(ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "checkbox", name: "cover_preserve_aspect_ratio", checked: sd.get("cover_preserve_aspect_ratio")})]), _("Preserve cover aspect ratio"))].concat([ρσ_desugar_kwargs({style: "margin: 1ex 2rem; display: flex;"})])));
+            if (!runtime.is_standalone_viewer) {
+                name = "fullscreen_when_opening";
+                val = sd.get(name);
+                if ("auto always never".split(" ").indexOf(val || "") < 0) {
+                    val = session_defaults().fullscreen_when_opening;
+                }
+                container.appendChild(E.div(ρσ_interpolate_kwargs.call(E, E.div, [_("When opening a book enter fullscreen:"), " ", E.label(ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "radio", name: name, value: "auto", checked: val === "auto"})]), _("Auto")), " ", E.label(ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "radio", name: name, value: "always", checked: val === "always"})]), _("Always")), " ", E.label(ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "radio", name: name, value: "never", checked: val === "never"})]), _("Never"))].concat([ρσ_desugar_kwargs({style: "margin: 1ex 2rem", id: FS_MODE})]))));
+                container.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [E.label(ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "checkbox", name: "end_of_book_popup", checked: sd.get("end_of_book_popup")})]), _("Offer to rate and remove the book when reaching its end"))].concat([ρσ_desugar_kwargs({style: "margin: 1ex 2rem; display: flex;"})])));
+            }
+            container.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [create_button_box(restore_defaults, apply_func, cancel_func)].concat([ρσ_desugar_kwargs({style: "margin: 1rem"})])));
+        };
+        if (!create_layout_panel.__argnames__) Object.defineProperties(create_layout_panel, {
+            __argnames__ : {value: ["container", "apply_func", "cancel_func"]},
+            __module__ : {value: "read_book.prefs.layout"}
+        });
+
+        develop = create_layout_panel;
+        function commit_layout(onchange, container) {
+            var was_changed, sd, i, val, which, rm, crm, fs, cfs, end_of_book_popup, cps, inp, cover_preserve_aspect_ratio;
+            was_changed = false;
+            sd = get_session_data();
+            var ρσ_Iter354 = "top bottom left right".split(" ");
+            ρσ_Iter354 = ((typeof ρσ_Iter354[Symbol.iterator] === "function") ? (ρσ_Iter354 instanceof Map ? ρσ_Iter354.keys() : ρσ_Iter354) : Object.keys(ρσ_Iter354));
+            for (var ρσ_Index354 of ρσ_Iter354) {
+                which = ρσ_Index354;
+                i = element(MARGINS, "[name={}]".format(which));
+                try {
+                    val = int(i.value);
+                } catch (ρσ_Exception) {
+                    ρσ_last_exception = ρσ_Exception;
+                    {
+                        continue;
+                    } 
+                }
+                if (val !== sd.get("margin_" + which)) {
+                    was_changed = true;
+                    sd.set("margin_" + which, val);
+                }
+            }
+            rm = sd.get("read_mode");
+            rm = (rm === "flow") ? "flow" : "paged";
+            crm = (element(READ_MODE, "input").checked) ? "paged" : "flow";
+            if (rm !== crm) {
+                was_changed = true;
+                sd.set("read_mode", crm);
+            }
+            if (!runtime.is_standalone_viewer) {
+                fs = sd.get("fullscreen_when_opening");
+                cfs = document.querySelector("#" + ρσ_str.format("{}", FS_MODE) + " input[name=\"fullscreen_when_opening\"]:checked").value;
+                if (cfs !== fs) {
+                    was_changed = true;
+                    sd.set("fullscreen_when_opening", cfs);
+                }
+                end_of_book_popup = element(CONTAINER, "input[name=end_of_book_popup]").checked;
+                if (end_of_book_popup !== sd.get("end_of_book_popup")) {
+                    sd.set("end_of_book_popup", end_of_book_popup);
+                }
+            }
+            cps = sd.get("columns_per_screen");
+            cps = (function(){
+                var ρσ_d = Object.create(null);
+                ρσ_d["portrait"] = cps.portrait;
+                ρσ_d["landscape"] = cps.landscape;
+                return ρσ_d;
+            }).call(this);
+            var ρσ_Iter355 = [ "portrait", "landscape" ];
+            ρσ_Iter355 = ((typeof ρσ_Iter355[Symbol.iterator] === "function") ? (ρσ_Iter355 instanceof Map ? ρσ_Iter355.keys() : ρσ_Iter355) : Object.keys(ρσ_Iter355));
+            for (var ρσ_Index355 of ρσ_Iter355) {
+                which = ρσ_Index355;
+                inp = element(COLS, "input[name={}]".format(which));
+                try {
+                    val = int(inp.value);
+                } catch (ρσ_Exception) {
+                    ρσ_last_exception = ρσ_Exception;
+                    {
+                        continue;
+                    } 
+                }
+                if (cps[(typeof which === "number" && which < 0) ? cps.length + which : which] !== val) {
+                    cps[(typeof which === "number" && which < 0) ? cps.length + which : which] = val;
+                    sd.set("columns_per_screen", cps);
+                    was_changed = true;
+                }
+            }
+            var ρσ_Iter356 = [ "width", "height" ];
+            ρσ_Iter356 = ((typeof ρσ_Iter356[Symbol.iterator] === "function") ? (ρσ_Iter356 instanceof Map ? ρσ_Iter356.keys() : ρσ_Iter356) : Object.keys(ρσ_Iter356));
+            for (var ρσ_Index356 of ρσ_Iter356) {
+                which = ρσ_Index356;
+                try {
+                    val = int(element(TEXT_AREA, "input[name={}]".format(which)).value);
+                } catch (ρσ_Exception) {
+                    ρσ_last_exception = ρσ_Exception;
+                    {
+                        continue;
+                    } 
+                }
+                if (val !== sd.get("max_text_" + which)) {
+                    was_changed = true;
+                    sd.set("max_text_" + which, val);
+                }
+            }
+            cover_preserve_aspect_ratio = element(CONTAINER, "input[name=cover_preserve_aspect_ratio]").checked;
+            if (cover_preserve_aspect_ratio !== sd.get("cover_preserve_aspect_ratio")) {
+                was_changed = true;
+                sd.set("cover_preserve_aspect_ratio", cover_preserve_aspect_ratio);
+            }
+            if (was_changed) {
+                onchange();
+            }
+        };
+        if (!commit_layout.__argnames__) Object.defineProperties(commit_layout, {
+            __argnames__ : {value: ["onchange", "container"]},
+            __module__ : {value: "read_book.prefs.layout"}
+        });
+
+        ρσ_modules["read_book.prefs.layout"].CONTAINER = CONTAINER;
+        ρσ_modules["read_book.prefs.layout"].MARGINS = MARGINS;
+        ρσ_modules["read_book.prefs.layout"].READ_MODE = READ_MODE;
+        ρσ_modules["read_book.prefs.layout"].FS_MODE = FS_MODE;
+        ρσ_modules["read_book.prefs.layout"].COLS = COLS;
+        ρσ_modules["read_book.prefs.layout"].TEXT_AREA = TEXT_AREA;
+        ρσ_modules["read_book.prefs.layout"].develop = develop;
+        ρσ_modules["read_book.prefs.layout"].restore_defaults = restore_defaults;
+        ρσ_modules["read_book.prefs.layout"].create_layout_panel = create_layout_panel;
+        ρσ_modules["read_book.prefs.layout"].commit_layout = commit_layout;
     })();
 
     (function(){
-        var __name__ = "read_book.prefs.touch";
+        var __name__ = "read_book.prefs.misc";
         var CONTAINER, develop;
         var E = ρσ_modules.elementmaker.E;
 
@@ -44200,256 +45582,122 @@ return this.__repr__();
 
         var get_session_data = ρσ_modules["book_list.globals"].get_session_data;
 
-        var svgicon = ρσ_modules.dom.svgicon;
-
         var unique_id = ρσ_modules.dom.unique_id;
 
-        var allowed_actions_for_flow_mode_drag = ρσ_modules["read_book.gestures"].allowed_actions_for_flow_mode_drag;
-        var allowed_actions_for_flow_mode_flick = ρσ_modules["read_book.gestures"].allowed_actions_for_flow_mode_flick;
-        var allowed_actions_for_paged_mode_swipe = ρσ_modules["read_book.gestures"].allowed_actions_for_paged_mode_swipe;
-        var allowed_actions_for_tap = ρσ_modules["read_book.gestures"].allowed_actions_for_tap;
-        var allowed_actions_for_two_fingers = ρσ_modules["read_book.gestures"].allowed_actions_for_two_fingers;
-        var current_action_for_gesture_type = ρσ_modules["read_book.gestures"].current_action_for_gesture_type;
-        var get_action_descriptions = ρσ_modules["read_book.gestures"].get_action_descriptions;
+        var ui_operations = ρσ_modules["read_book.globals"].ui_operations;
 
         var create_button_box = ρσ_modules["read_book.prefs.utils"].create_button_box;
 
-        var GESTURE = ρσ_modules["read_book.touch"].GESTURE;
-        var GESTURE_NAMES = ρσ_modules["read_book.touch"].GESTURE_NAMES;
+        var session_defaults = ρσ_modules.session.session_defaults;
+        var DEFAULTS = ρσ_modules.session.standalone_reader_defaults;
 
-        CONTAINER = unique_id("touch-settings");
+        var create_button = ρσ_modules.widgets.create_button;
+
+        CONTAINER = unique_id("standalone-misc-settings");
         function restore_defaults() {
-            apply_settings_to_ui(Object.create(null));
+            var container, control, q;
+            container = get_container();
+            var ρσ_Iter357 = Object.keys(DEFAULTS);
+            ρσ_Iter357 = ((typeof ρσ_Iter357[Symbol.iterator] === "function") ? (ρσ_Iter357 instanceof Map ? ρσ_Iter357.keys() : ρσ_Iter357) : Object.keys(ρσ_Iter357));
+            for (var ρσ_Index357 of ρσ_Iter357) {
+                q = ρσ_Index357;
+                control = container.querySelector("[name=" + ρσ_str.format("{}", q) + "]");
+                if (typeof DEFAULTS[(typeof q === "number" && q < 0) ? DEFAULTS.length + q : q] === "boolean") {
+                    control.checked = DEFAULTS[(typeof q === "number" && q < 0) ? DEFAULTS.length + q : q];
+                } else {
+                    control.value = DEFAULTS[(typeof q === "number" && q < 0) ? DEFAULTS.length + q : q];
+                }
+            }
+            container.querySelector("[name=hide_tooltips]").checked = session_defaults().hide_tooltips;
         };
         if (!restore_defaults.__module__) Object.defineProperties(restore_defaults, {
-            __module__ : {value: "read_book.prefs.touch"}
+            __module__ : {value: "read_book.prefs.misc"}
         });
 
         function get_container() {
             return document.getElementById(CONTAINER);
         };
         if (!get_container.__module__) Object.defineProperties(get_container, {
-            __module__ : {value: "read_book.prefs.touch"}
+            __module__ : {value: "read_book.prefs.misc"}
         });
 
-        function apply_settings_to_ui(overrides) {
-            var group_name, in_flow_mode, allowed_actions, option, gesture_type, current_action, select, group;
-            overrides = overrides || Object.create(null);
-            var ρσ_Iter332 = get_container().querySelectorAll("[data-group]");
-            ρσ_Iter332 = ((typeof ρσ_Iter332[Symbol.iterator] === "function") ? (ρσ_Iter332 instanceof Map ? ρσ_Iter332.keys() : ρσ_Iter332) : Object.keys(ρσ_Iter332));
-            for (var ρσ_Index332 of ρσ_Iter332) {
-                group = ρσ_Index332;
-                group_name = group.dataset.group;
-                in_flow_mode = group_name.indexOf("flow") >= 0;
-                var ρσ_Iter333 = group.querySelectorAll("select");
-                ρσ_Iter333 = ((typeof ρσ_Iter333[Symbol.iterator] === "function") ? (ρσ_Iter333 instanceof Map ? ρσ_Iter333.keys() : ρσ_Iter333) : Object.keys(ρσ_Iter333));
-                for (var ρσ_Index333 of ρσ_Iter333) {
-                    select = ρσ_Index333;
-                    allowed_actions = [];
-                    var ρσ_Iter334 = select.querySelectorAll("option");
-                    ρσ_Iter334 = ((typeof ρσ_Iter334[Symbol.iterator] === "function") ? (ρσ_Iter334 instanceof Map ? ρσ_Iter334.keys() : ρσ_Iter334) : Object.keys(ρσ_Iter334));
-                    for (var ρσ_Index334 of ρσ_Iter334) {
-                        option = ρσ_Index334;
-                        allowed_actions.push(option.value);
-                    }
-                    gesture_type = select.name;
-                    current_action = current_action_for_gesture_type(overrides, gesture_type, in_flow_mode);
-                    if (allowed_actions.indexOf(current_action) < 0) {
-                        current_action = current_action_for_gesture_type(Object.create(null), gesture_type, in_flow_mode);
-                    }
-                    if (!current_action || allowed_actions.indexOf(current_action) < 0) {
-                        current_action = "none";
-                    }
-                    select.value = current_action;
-                    select.dispatchEvent(new Event("change", (function(){
-                        var ρσ_d = Object.create(null);
-                        ρσ_d["view"] = window;
-                        ρσ_d["bubbles"] = true;
-                        return ρσ_d;
-                    }).call(this)));
-                }
-            }
-        };
-        if (!apply_settings_to_ui.__argnames__) Object.defineProperties(apply_settings_to_ui, {
-            __argnames__ : {value: ["overrides"]},
-            __module__ : {value: "read_book.prefs.touch"}
-        });
-
-        function get_overrides_from_ui() {
-            var ans, group_name, in_flow_mode, attr, val, defval, select, group, which;
-            ans = Object.create(null);
-            var ρσ_Iter335 = get_container().querySelectorAll("[data-group]");
-            ρσ_Iter335 = ((typeof ρσ_Iter335[Symbol.iterator] === "function") ? (ρσ_Iter335 instanceof Map ? ρσ_Iter335.keys() : ρσ_Iter335) : Object.keys(ρσ_Iter335));
-            for (var ρσ_Index335 of ρσ_Iter335) {
-                group = ρσ_Index335;
-                group_name = group.dataset.group;
-                in_flow_mode = group_name.indexOf("flow") >= 0;
-                if (group_name === "paged_swipe") {
-                    attr = "paged_mode";
-                } else if (group_name === "flow_swipe") {
-                    attr = "flow_mode";
-                } else {
-                    attr = "common";
-                }
-                if (!ans[(typeof attr === "number" && attr < 0) ? ans.length + attr : attr]) {
-                    ans[(typeof attr === "number" && attr < 0) ? ans.length + attr : attr] = Object.create(null);
-                }
-                var ρσ_Iter336 = group.querySelectorAll("select");
-                ρσ_Iter336 = ((typeof ρσ_Iter336[Symbol.iterator] === "function") ? (ρσ_Iter336 instanceof Map ? ρσ_Iter336.keys() : ρσ_Iter336) : Object.keys(ρσ_Iter336));
-                for (var ρσ_Index336 of ρσ_Iter336) {
-                    select = ρσ_Index336;
-                    val = select.value;
-                    defval = current_action_for_gesture_type(Object.create(null), select.name, in_flow_mode);
-                    if (val !== defval) {
-                        (ρσ_expr_temp = ans[(typeof attr === "number" && attr < 0) ? ans.length + attr : attr])[ρσ_bound_index(select.name, ρσ_expr_temp)] = val;
-                    }
-                }
-            }
-            var ρσ_Iter337 = Object.keys(ans);
-            ρσ_Iter337 = ((typeof ρσ_Iter337[Symbol.iterator] === "function") ? (ρσ_Iter337 instanceof Map ? ρσ_Iter337.keys() : ρσ_Iter337) : Object.keys(ρσ_Iter337));
-            for (var ρσ_Index337 of ρσ_Iter337) {
-                which = ρσ_Index337;
-                if (Object.keys(ans[(typeof which === "number" && which < 0) ? ans.length + which : which]).length === 0) {
-                    delete ans[which];
-                }
-            }
-            return ans;
-        };
-        if (!get_overrides_from_ui.__module__) Object.defineProperties(get_overrides_from_ui, {
-            __module__ : {value: "read_book.prefs.touch"}
-        });
-
-        function create_touch_panel(container, apply_func, cancel_func) {
-            var sd, overrides, action_descriptions, in_flow_mode, c, aat, aap, aaf;
+        function create_misc_panel(container, apply_func, cancel_func) {
+            var sd, settings, sai, sync_annots;
             container.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({id: CONTAINER, style: "margin: 1rem"})]));
             container = container.lastChild;
             sd = get_session_data();
-            overrides = sd.get("gesture_overrides");
-            action_descriptions = get_action_descriptions();
-            in_flow_mode = false;
-            function on_select_change(ev) {
-                var select, ad, span;
-                select = ev.target;
-                ad = action_descriptions[ρσ_bound_index(select.value, action_descriptions)];
-                span = select.parentNode.parentNode.querySelector(".help-text");
-                span.textContent = ad.long;
+            settings = sd.get("standalone_misc_settings");
+            settings.hide_tooltips = sd.get("hide_tooltips");
+            function cb(name, text) {
+                var ans;
+                ans = ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "checkbox", name: name})]);
+                ans.checked = (typeof settings[(typeof name === "number" && name < 0) ? settings.length + name : name] === "boolean") ? settings[(typeof name === "number" && name < 0) ? settings.length + name : name] : DEFAULTS[(typeof name === "number" && name < 0) ? DEFAULTS.length + name : name];
+                return ρσ_interpolate_kwargs.call(E, E.div, [E.label(ans, " " + text)].concat([ρσ_desugar_kwargs({style: "margin-top:1ex"})]));
             };
-            if (!on_select_change.__argnames__) Object.defineProperties(on_select_change, {
-                __argnames__ : {value: ["ev"]},
-                __module__ : {value: "read_book.prefs.touch"}
+            if (!cb.__argnames__) Object.defineProperties(cb, {
+                __argnames__ : {value: ["name", "text"]},
+                __module__ : {value: "read_book.prefs.misc"}
             });
 
-            function make_setting(gesture_type, allowed_actions) {
-                var ans, title, sid, select, ad, action, c;
-                ans = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({style: "margin-top: 1ex; display: flex; flex-direction: column"})]);
-                title = (ρσ_expr_temp = GESTURE_NAMES())[(typeof gesture_type === "number" && gesture_type < 0) ? ρσ_expr_temp.length + gesture_type : gesture_type];
-                sid = unique_id(gesture_type);
-                ans.appendChild(E.h4(ρσ_interpolate_kwargs.call(E, E.label, [title].concat([ρσ_desugar_kwargs({"for": sid})]))));
-                select = ρσ_interpolate_kwargs.call(E, E.select, [ρσ_desugar_kwargs({name: gesture_type, id: sid})]);
-                var ρσ_Iter338 = allowed_actions;
-                ρσ_Iter338 = ((typeof ρσ_Iter338[Symbol.iterator] === "function") ? (ρσ_Iter338 instanceof Map ? ρσ_Iter338.keys() : ρσ_Iter338) : Object.keys(ρσ_Iter338));
-                for (var ρσ_Index338 of ρσ_Iter338) {
-                    action = ρσ_Index338;
-                    ad = action_descriptions[(typeof action === "number" && action < 0) ? action_descriptions.length + action : action];
-                    select.appendChild(ρσ_interpolate_kwargs.call(E, E.option, [ad.short].concat([ρσ_desugar_kwargs({value: action})])));
-                }
-                select.addEventListener("change", on_select_change);
-                c = ρσ_interpolate_kwargs.call(E, E.div, [select, E.span(svgicon("angle-down"))].concat([ρσ_desugar_kwargs({data_component: "select"})]));
-                ans.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [c, ρσ_interpolate_kwargs.call(E, E.span, [ρσ_desugar_kwargs({class_: "help-text", style: "font-size: smaller; font-style: italic"})])].concat([ρσ_desugar_kwargs({style: "display: flex; flex-wrap: wrap; gap: 1ex; align-items: center"})])));
-                on_select_change((function(){
-                    var ρσ_d = Object.create(null);
-                    ρσ_d["target"] = select;
-                    return ρσ_d;
-                }).call(this));
-                return ans;
-            };
-            if (!make_setting.__argnames__) Object.defineProperties(make_setting, {
-                __argnames__ : {value: ["gesture_type", "allowed_actions"]},
-                __module__ : {value: "read_book.prefs.touch"}
-            });
-
-            container.appendChild(E.h2(_("Tapping")));
-            container.appendChild(E.div(_("There are three tap zones, depending on where on the screen you tap. When the tap is on a link, the link is followed, otherwise a configurable action based on the zone is performed.")));
-            c = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({"data-group": "tap"})]);
-            container.appendChild(c);
-            aat = allowed_actions_for_tap();
-            c.appendChild(make_setting(GESTURE.control_zone_tap, aat));
-            c.appendChild(make_setting(GESTURE.forward_zone_tap, aat));
-            c.appendChild(make_setting(GESTURE.back_zone_tap, aat));
-            c.appendChild(make_setting(GESTURE.long_tap, aat));
-            container.appendChild(ρσ_interpolate_kwargs.call(E, E.hr, [ρσ_desugar_kwargs({style: "margin-top:1ex; margin-bottom: 1ex"})]));
-            container.appendChild(E.h2(_("Two finger gestures")));
-            c = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({"data-group": "two_finger"})]);
-            container.appendChild(c);
-            aat = allowed_actions_for_two_fingers();
-            c.appendChild(make_setting(GESTURE.two_finger_tap, aat));
-            c.appendChild(make_setting(GESTURE.pinch_in, aat));
-            c.appendChild(make_setting(GESTURE.pinch_out, aat));
-            container.appendChild(ρσ_interpolate_kwargs.call(E, E.hr, [ρσ_desugar_kwargs({style: "margin-top:1ex; margin-bottom: 1ex"})]));
-            container.appendChild(E.h2(_("Swiping")));
-            container.appendChild(E.div(_("Swiping works differently in paged and flow mode, with different actions. For an English like language, swiping in the writing direction means swiping horizontally. For languages written vertically, it means swiping vertically. For languages written left-to-right \"going forward\" means swiping right-to-left, like turning a page with your finger.")));
-            container.appendChild(ρσ_interpolate_kwargs.call(E, E.h3, [_("Swiping in paged mode")].concat([ρσ_desugar_kwargs({style: "padding-top: 1ex"})])));
-            c = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({"data-group": "paged_swipe"})]);
-            container.appendChild(c);
-            aap = allowed_actions_for_paged_mode_swipe();
-            c.appendChild(make_setting(GESTURE.flick_block_forward, aap));
-            c.appendChild(make_setting(GESTURE.flick_block_backward, aap));
-            c.appendChild(make_setting(GESTURE.flick_inline_forward, aap));
-            c.appendChild(make_setting(GESTURE.flick_inline_backward, aap));
-            c.appendChild(make_setting(GESTURE.swipe_inline_forward_hold, aap));
-            c.appendChild(make_setting(GESTURE.swipe_inline_backward_hold, aap));
-            c.appendChild(make_setting(GESTURE.swipe_block_forward_hold, aap));
-            c.appendChild(make_setting(GESTURE.swipe_block_backward_hold, aap));
-            container.appendChild(ρσ_interpolate_kwargs.call(E, E.hr, [ρσ_desugar_kwargs({style: "margin-top:1ex; margin-bottom: 1ex"})]));
-            container.appendChild(ρσ_interpolate_kwargs.call(E, E.h3, [_("Swiping in flow mode")].concat([ρσ_desugar_kwargs({style: "padding-top: 1ex"})])));
-            c = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({"data-group": "flow_swipe"})]);
-            container.appendChild(c);
-            in_flow_mode = true;
-            in_flow_mode;
-            aaf = allowed_actions_for_flow_mode_flick();
-            c.appendChild(make_setting(GESTURE.flick_block_forward, aaf));
-            c.appendChild(make_setting(GESTURE.flick_block_backward, aaf));
-            c.appendChild(make_setting(GESTURE.flick_inline_forward, aaf));
-            c.appendChild(make_setting(GESTURE.flick_inline_backward, aaf));
-            aaf = allowed_actions_for_flow_mode_drag();
-            c.appendChild(make_setting(GESTURE.swipe_inline_backward_in_progress, aaf));
-            c.appendChild(make_setting(GESTURE.swipe_inline_forward_in_progress, aaf));
-            c.appendChild(make_setting(GESTURE.swipe_block_backward_in_progress, aaf));
-            c.appendChild(make_setting(GESTURE.swipe_block_forward_in_progress, aaf));
-            container.appendChild(ρσ_interpolate_kwargs.call(E, E.hr, [ρσ_desugar_kwargs({style: "margin-top:1ex; margin-bottom: 1ex"})]));
+            sai = ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({name: "sync_annots_user", type: "text", title: _("The username of a Content server user that you want all annotations synced with. For books in your calibre library, this syncs bookmarks, highlights, the last read position and any data saved by scripts in the book. Use the special value * to sync with anonymous users")})]);
+            sai.value = (typeof settings.sync_annots_user === "string") ? settings.sync_annots_user : DEFAULTS.sync_annots_user;
+            sync_annots = ρσ_interpolate_kwargs.call(E, E.div, [E.label(_("Sync bookmarks/highlights with Content server user:") + " ", sai)].concat([ρσ_desugar_kwargs({style: "margin-top: 1ex; margin-left: 3px"})]));
+            container.append(cb("remember_window_geometry", _("Remember last used window size and position")));
+            container.append(cb("show_actions_toolbar", _("Show a toolbar with the most useful actions")));
+            container.lastChild.append(E.span(" "));
+            container.lastChild.append(ρσ_interpolate_kwargs.call(this, create_button, [_("Customize toolbar")].concat([ρσ_desugar_kwargs({action: ui_operations.customize_toolbar})])));
+            container.append(cb("show_actions_toolbar_in_fullscreen", _("Keep the toolbar in full screen mode (needs restart)")));
+            container.append(cb("remember_last_read", _("Resume reading at the last read position when opening a book")));
+            container.lastChild.title = _("The last read position is always recorded, this setting only controls whether the book is opened at that position. The position is also saved in the e-book file if keeping a copy of annotations in the e-book file is enabled.");
+            container.append(cb("restore_docks", _("Restore open panels such as Table of Contents, Search, etc. on restart")));
+            container.append(cb("save_annotations_in_ebook", _("Keep a copy of annotations/bookmarks in the e-book file (EPUB only), for easy sharing")));
+            container.append(sync_annots);
+            container.append(cb("singleinstance", _("Allow only a single instance of the viewer (needs restart)")));
+            container.append(cb("hide_tooltips", _("Hide mouse-over tooltips in the book text")));
+            container.append(cb("auto_hide_mouse", _("Auto hide the mouse cursor when unused for a few seconds")));
             container.appendChild(create_button_box(restore_defaults, apply_func, cancel_func));
-            apply_settings_to_ui(overrides);
         };
-        if (!create_touch_panel.__argnames__) Object.defineProperties(create_touch_panel, {
+        if (!create_misc_panel.__argnames__) Object.defineProperties(create_misc_panel, {
             __argnames__ : {value: ["container", "apply_func", "cancel_func"]},
-            __module__ : {value: "read_book.prefs.touch"}
+            __module__ : {value: "read_book.prefs.misc"}
         });
 
-        develop = create_touch_panel;
-        function commit_touch(onchange) {
-            var sd, current_overrides, overrides, changed;
+        develop = create_misc_panel;
+        function commit_misc(onchange) {
+            var sd, container, vals, control, val, q, hide_tooltips;
             sd = get_session_data();
-            current_overrides = sd.get("gesture_overrides");
-            overrides = get_overrides_from_ui();
-            changed = (overrides !== current_overrides && (typeof overrides !== "object" || ρσ_not_equals(overrides, current_overrides)));
-            if (changed) {
-                sd.set("gesture_overrides", overrides);
-                onchange();
+            container = get_container();
+            vals = Object.create(null);
+            var ρσ_Iter358 = Object.keys(DEFAULTS);
+            ρσ_Iter358 = ((typeof ρσ_Iter358[Symbol.iterator] === "function") ? (ρσ_Iter358 instanceof Map ? ρσ_Iter358.keys() : ρσ_Iter358) : Object.keys(ρσ_Iter358));
+            for (var ρσ_Index358 of ρσ_Iter358) {
+                q = ρσ_Index358;
+                control = container.querySelector("[name=" + ρσ_str.format("{}", q) + "]");
+                if (typeof DEFAULTS[(typeof q === "number" && q < 0) ? DEFAULTS.length + q : q] === "boolean") {
+                    val = control.checked;
+                } else {
+                    val = control.value.strip();
+                }
+                if (val !== DEFAULTS[(typeof q === "number" && q < 0) ? DEFAULTS.length + q : q]) {
+                    vals[(typeof q === "number" && q < 0) ? vals.length + q : q] = val;
+                }
             }
+            sd.set("standalone_misc_settings", vals);
+            hide_tooltips = container.querySelector("[name=hide_tooltips]").checked;
+            sd.set("hide_tooltips", (hide_tooltips === session_defaults().hide_tooltips) ? null : hide_tooltips);
+            onchange();
         };
-        if (!commit_touch.__argnames__) Object.defineProperties(commit_touch, {
+        if (!commit_misc.__argnames__) Object.defineProperties(commit_misc, {
             __argnames__ : {value: ["onchange"]},
-            __module__ : {value: "read_book.prefs.touch"}
+            __module__ : {value: "read_book.prefs.misc"}
         });
 
-        ρσ_modules["read_book.prefs.touch"].CONTAINER = CONTAINER;
-        ρσ_modules["read_book.prefs.touch"].develop = develop;
-        ρσ_modules["read_book.prefs.touch"].restore_defaults = restore_defaults;
-        ρσ_modules["read_book.prefs.touch"].get_container = get_container;
-        ρσ_modules["read_book.prefs.touch"].apply_settings_to_ui = apply_settings_to_ui;
-        ρσ_modules["read_book.prefs.touch"].get_overrides_from_ui = get_overrides_from_ui;
-        ρσ_modules["read_book.prefs.touch"].create_touch_panel = create_touch_panel;
-        ρσ_modules["read_book.prefs.touch"].commit_touch = commit_touch;
+        ρσ_modules["read_book.prefs.misc"].CONTAINER = CONTAINER;
+        ρσ_modules["read_book.prefs.misc"].develop = develop;
+        ρσ_modules["read_book.prefs.misc"].restore_defaults = restore_defaults;
+        ρσ_modules["read_book.prefs.misc"].get_container = get_container;
+        ρσ_modules["read_book.prefs.misc"].create_misc_panel = create_misc_panel;
+        ρσ_modules["read_book.prefs.misc"].commit_misc = commit_misc;
     })();
 
     (function(){
@@ -44543,10 +45791,10 @@ return this.__repr__();
             var container, sd, val, control, ta;
             container = get_container();
             sd = session_defaults();
-            var ρσ_Iter339 = container.querySelectorAll("input[name]");
-            ρσ_Iter339 = ((typeof ρσ_Iter339[Symbol.iterator] === "function") ? (ρσ_Iter339 instanceof Map ? ρσ_Iter339.keys() : ρσ_Iter339) : Object.keys(ρσ_Iter339));
-            for (var ρσ_Index339 of ρσ_Iter339) {
-                control = ρσ_Index339;
+            var ρσ_Iter359 = container.querySelectorAll("input[name]");
+            ρσ_Iter359 = ((typeof ρσ_Iter359[Symbol.iterator] === "function") ? (ρσ_Iter359 instanceof Map ? ρσ_Iter359.keys() : ρσ_Iter359) : Object.keys(ρσ_Iter359));
+            for (var ρσ_Index359 of ρσ_Iter359) {
+                control = ρσ_Index359;
                 val = sd[ρσ_bound_index(control.getAttribute("name"), sd)];
                 if (control.type === "checkbox") {
                     control.checked = val;
@@ -44556,10 +45804,10 @@ return this.__repr__();
                     control.value = val;
                 }
             }
-            var ρσ_Iter340 = container.querySelectorAll("textarea[name]");
-            ρσ_Iter340 = ((typeof ρσ_Iter340[Symbol.iterator] === "function") ? (ρσ_Iter340 instanceof Map ? ρσ_Iter340.keys() : ρσ_Iter340) : Object.keys(ρσ_Iter340));
-            for (var ρσ_Index340 of ρσ_Iter340) {
-                ta = ρσ_Index340;
+            var ρσ_Iter360 = container.querySelectorAll("textarea[name]");
+            ρσ_Iter360 = ((typeof ρσ_Iter360[Symbol.iterator] === "function") ? (ρσ_Iter360 instanceof Map ? ρσ_Iter360.keys() : ρσ_Iter360) : Object.keys(ρσ_Iter360));
+            for (var ρσ_Index360 of ρσ_Iter360) {
+                ta = ρσ_Index360;
                 val = sd[ρσ_bound_index(ta.getAttribute("name"), sd)];
                 ta.value = val;
             }
@@ -44701,10 +45949,10 @@ return this.__repr__();
             adef = all_actions();
             table = ρσ_interpolate_kwargs.call(E, E.table, [ρσ_desugar_kwargs({style: "margin-left: 2rem"})]);
             container.appendChild(table);
-            var ρσ_Iter341 = JSON.parse(container.dataset.actions);
-            ρσ_Iter341 = ((typeof ρσ_Iter341[Symbol.iterator] === "function") ? (ρσ_Iter341 instanceof Map ? ρσ_Iter341.keys() : ρσ_Iter341) : Object.keys(ρσ_Iter341));
-            for (var ρσ_Index341 of ρσ_Iter341) {
-                action_name = ρσ_Index341;
+            var ρσ_Iter361 = JSON.parse(container.dataset.actions);
+            ρσ_Iter361 = ((typeof ρσ_Iter361[Symbol.iterator] === "function") ? (ρσ_Iter361 instanceof Map ? ρσ_Iter361.keys() : ρσ_Iter361) : Object.keys(ρσ_Iter361));
+            for (var ρσ_Index361 of ρσ_Iter361) {
+                action_name = ρσ_Index361;
                 ac = adef[(typeof action_name === "number" && action_name < 0) ? adef.length + action_name : action_name];
                 if (is_current) {
                     buttons = E.td(action_link(_("Remove"), _("Remove {}").format(ac.text), "remove", action_name, remove_action.bind(null, action_name)), ρσ_interpolate_kwargs.call(E, E.span, [" "].concat([ρσ_desugar_kwargs({style: "min-width: 2rem; display: inline-block"})])), action_link(_("Up"), _("Move {} up").format(ac.text), "up", action_name, move_action.bind(null, action_name, true)), ρσ_interpolate_kwargs.call(E, E.span, [" "].concat([ρσ_desugar_kwargs({style: "min-width: 2rem; display: inline-block"})])), action_link(_("Down"), _("Move {} down").format(ac.text), "down", action_name, move_action.bind(null, action_name, false)));
@@ -44763,10 +46011,10 @@ return this.__repr__();
                 });
                 return ρσ_anonfunc;
             })()})]);
-            var ρσ_Iter342 = actions;
-            ρσ_Iter342 = ((typeof ρσ_Iter342[Symbol.iterator] === "function") ? (ρσ_Iter342 instanceof Map ? ρσ_Iter342.keys() : ρσ_Iter342) : Object.keys(ρσ_Iter342));
-            for (var ρσ_Index342 of ρσ_Iter342) {
-                hs = ρσ_Index342;
+            var ρσ_Iter362 = actions;
+            ρσ_Iter362 = ((typeof ρσ_Iter362[Symbol.iterator] === "function") ? (ρσ_Iter362 instanceof Map ? ρσ_Iter362.keys() : ρσ_Iter362) : Object.keys(ρσ_Iter362));
+            for (var ρσ_Index362 of ρσ_Iter362) {
+                hs = ρσ_Index362;
                 c.appendChild(ρσ_interpolate_kwargs.call(E, E.label, [hs.make_swatch(E.span(), is_dark_theme()), " ", ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "checkbox", value: hs.key, checked: current[ρσ_bound_index(hs.key, current)]})]), " ", hs.friendly_name].concat([ρσ_desugar_kwargs({style: "margin: 1ex; display: flex; align-contents: center"})])));
             }
         };
@@ -44778,10 +46026,10 @@ return this.__repr__();
             var ans, c, inp;
             ans = [];
             c = get_container().querySelector(".quick-actions");
-            var ρσ_Iter343 = c.querySelectorAll("input:checked");
-            ρσ_Iter343 = ((typeof ρσ_Iter343[Symbol.iterator] === "function") ? (ρσ_Iter343 instanceof Map ? ρσ_Iter343.keys() : ρσ_Iter343) : Object.keys(ρσ_Iter343));
-            for (var ρσ_Index343 of ρσ_Iter343) {
-                inp = ρσ_Index343;
+            var ρσ_Iter363 = c.querySelectorAll("input:checked");
+            ρσ_Iter363 = ((typeof ρσ_Iter363[Symbol.iterator] === "function") ? (ρσ_Iter363 instanceof Map ? ρσ_Iter363.keys() : ρσ_Iter363) : Object.keys(ρσ_Iter363));
+            for (var ρσ_Index363 of ρσ_Iter363) {
+                inp = ρσ_Index363;
                 if (inp.value) {
                     ans.push(inp.value);
                 }
@@ -44862,16 +46110,16 @@ return this.__repr__();
             container = get_container();
             changed = false;
             save_ev = new Event("save_history");
-            var ρσ_Iter344 = container.querySelectorAll("[data-calibre-history-input]");
-            ρσ_Iter344 = ((typeof ρσ_Iter344[Symbol.iterator] === "function") ? (ρσ_Iter344 instanceof Map ? ρσ_Iter344.keys() : ρσ_Iter344) : Object.keys(ρσ_Iter344));
-            for (var ρσ_Index344 of ρσ_Iter344) {
-                x = ρσ_Index344;
+            var ρσ_Iter364 = container.querySelectorAll("[data-calibre-history-input]");
+            ρσ_Iter364 = ((typeof ρσ_Iter364[Symbol.iterator] === "function") ? (ρσ_Iter364 instanceof Map ? ρσ_Iter364.keys() : ρσ_Iter364) : Object.keys(ρσ_Iter364));
+            for (var ρσ_Index364 of ρσ_Iter364) {
+                x = ρσ_Index364;
                 x.dispatchEvent(save_ev);
             }
-            var ρσ_Iter345 = container.querySelectorAll("input[name]");
-            ρσ_Iter345 = ((typeof ρσ_Iter345[Symbol.iterator] === "function") ? (ρσ_Iter345 instanceof Map ? ρσ_Iter345.keys() : ρσ_Iter345) : Object.keys(ρσ_Iter345));
-            for (var ρσ_Index345 of ρσ_Iter345) {
-                control = ρσ_Index345;
+            var ρσ_Iter365 = container.querySelectorAll("input[name]");
+            ρσ_Iter365 = ((typeof ρσ_Iter365[Symbol.iterator] === "function") ? (ρσ_Iter365 instanceof Map ? ρσ_Iter365.keys() : ρσ_Iter365) : Object.keys(ρσ_Iter365));
+            for (var ρσ_Index365 of ρσ_Iter365) {
+                control = ρσ_Index365;
                 name = control.getAttribute("name");
                 if (control.type === "checkbox") {
                     val = control.checked;
@@ -44895,10 +46143,10 @@ return this.__repr__();
                 changed = true;
                 sd.set("selection_bar_quick_highlights", quick_highlights);
             }
-            var ρσ_Iter346 = container.querySelectorAll("textarea[name]");
-            ρσ_Iter346 = ((typeof ρσ_Iter346[Symbol.iterator] === "function") ? (ρσ_Iter346 instanceof Map ? ρσ_Iter346.keys() : ρσ_Iter346) : Object.keys(ρσ_Iter346));
-            for (var ρσ_Index346 of ρσ_Iter346) {
-                ta = ρσ_Index346;
+            var ρσ_Iter366 = container.querySelectorAll("textarea[name]");
+            ρσ_Iter366 = ((typeof ρσ_Iter366[Symbol.iterator] === "function") ? (ρσ_Iter366 instanceof Map ? ρσ_Iter366.keys() : ρσ_Iter366) : Object.keys(ρσ_Iter366));
+            for (var ρσ_Index366 of ρσ_Iter366) {
+                ta = ρσ_Index366;
                 name = ta.getAttribute("name");
                 val = (ta.value || "").strip() || (ρσ_expr_temp = session_defaults())[(typeof name === "number" && name < 0) ? ρσ_expr_temp.length + name : name];
                 old = sd.get(name);
@@ -44938,399 +46186,66 @@ return this.__repr__();
     })();
 
     (function(){
-        var __name__ = "read_book.prefs.layout";
-        var CONTAINER, MARGINS, READ_MODE, FS_MODE, COLS, TEXT_AREA, develop;
-        var E = ρσ_modules.elementmaker.E;
-
-        var _ = ρσ_modules.gettext.gettext;
-
-        var get_session_data = ρσ_modules["book_list.globals"].get_session_data;
-
-        var add_extra_css = ρσ_modules.dom.add_extra_css;
+        var __name__ = "book_list.cover_grid";
+        var COVER_GRID_CLASS, COVER_GRID_VIEWPORT_FRAC, COVER_GRID_PCT_DEFAULT, COVER_GRID_PCT_MIN, COVER_GRID_PCT_MAX, THUMBNAIL_MAX_WIDTH, THUMBNAIL_MAX_HEIGHT, THUMBNAIL_MIN_WIDTH, THUMBNAIL_MIN_HEIGHT, BORDER_RADIUS, COVER_GRID_ROW_GAP;
         var build_rule = ρσ_modules.dom.build_rule;
-        var element = ρσ_modules.dom.element;
-        var unique_id = ρσ_modules.dom.unique_id;
 
-        var runtime = ρσ_modules["read_book.globals"].runtime;
-
-        var create_button_box = ρσ_modules["read_book.prefs.utils"].create_button_box;
-
-        var session_defaults = ρσ_modules.session.session_defaults;
-
-        var safe_set_inner_html = ρσ_modules.utils.safe_set_inner_html;
-
-        CONTAINER = unique_id("reader-page-layout");
-        MARGINS = unique_id("reader-page-margins");
-        READ_MODE = unique_id("read-mode");
-        FS_MODE = unique_id("fs-mode");
-        COLS = unique_id("cols-per-screen");
-        TEXT_AREA = unique_id("text-area");
-        add_extra_css((function() {
-            var ρσ_anonfunc = function () {
-                var sel, style;
-                sel = "#" + MARGINS;
-                style = ρσ_interpolate_kwargs.call(this, build_rule, [sel].concat([ρσ_desugar_kwargs({margin_left: "1rem", margin_top: "-1ex"})]));
-                style += ρσ_interpolate_kwargs.call(this, build_rule, ["#{} td".format(CONTAINER)].concat([ρσ_desugar_kwargs({padding: "1ex"})]));
-                return style;
-            };
-            if (!ρσ_anonfunc.__module__) Object.defineProperties(ρσ_anonfunc, {
-                __module__ : {value: "read_book.prefs.layout"}
-            });
-            return ρσ_anonfunc;
-        })());
-        function restore_defaults() {
-            var defaults, container, which, name;
-            defaults = session_defaults();
-            container = document.getElementById(CONTAINER);
-            var ρσ_Iter347 = "top bottom left right".split(" ");
-            ρσ_Iter347 = ((typeof ρσ_Iter347[Symbol.iterator] === "function") ? (ρσ_Iter347 instanceof Map ? ρσ_Iter347.keys() : ρσ_Iter347) : Object.keys(ρσ_Iter347));
-            for (var ρσ_Index347 of ρσ_Iter347) {
-                which = ρσ_Index347;
-                container.querySelector("input[name={}]".format(which)).value = str(defaults[ρσ_bound_index("margin_" + which, defaults)]);
-            }
-            var ρσ_Iter348 = "paged flow".split(" ");
-            ρσ_Iter348 = ((typeof ρσ_Iter348[Symbol.iterator] === "function") ? (ρσ_Iter348 instanceof Map ? ρσ_Iter348.keys() : ρσ_Iter348) : Object.keys(ρσ_Iter348));
-            for (var ρσ_Index348 of ρσ_Iter348) {
-                name = ρσ_Index348;
-                container.querySelector("#" + ρσ_str.format("{}", READ_MODE) + " input[data-name=" + ρσ_str.format("{}", name) + "]").checked = defaults.read_mode === name;
-            }
-            if (!runtime.is_standalone_viewer) {
-                container.querySelector("#" + ρσ_str.format("{}", FS_MODE) + " input[value=" + ρσ_str.format("{}", defaults.fullscreen_when_opening) + "]").checked = true;
-                container.querySelector("input[name=end_of_book_popup]").checked = defaults.end_of_book_popup;
-            }
-            var ρσ_Iter349 = "portrait landscape".split(" ");
-            ρσ_Iter349 = ((typeof ρσ_Iter349[Symbol.iterator] === "function") ? (ρσ_Iter349 instanceof Map ? ρσ_Iter349.keys() : ρσ_Iter349) : Object.keys(ρσ_Iter349));
-            for (var ρσ_Index349 of ρσ_Iter349) {
-                name = ρσ_Index349;
-                container.querySelector("input[name={}]".format(name)).value = str((ρσ_expr_temp = defaults.columns_per_screen)[(typeof name === "number" && name < 0) ? ρσ_expr_temp.length + name : name]);
-            }
-            var ρσ_Iter350 = "width height".split(" ");
-            ρσ_Iter350 = ((typeof ρσ_Iter350[Symbol.iterator] === "function") ? (ρσ_Iter350 instanceof Map ? ρσ_Iter350.keys() : ρσ_Iter350) : Object.keys(ρσ_Iter350));
-            for (var ρσ_Index350 of ρσ_Iter350) {
-                which = ρσ_Index350;
-                container.querySelector("input[name={}]".format(which)).value = str(defaults[ρσ_bound_index("max_text_" + which, defaults)]);
-            }
-            container.querySelector("input[name=cover_preserve_aspect_ratio]").checked = defaults.cover_preserve_aspect_ratio;
+        COVER_GRID_CLASS = "book-list-cover-grid";
+        COVER_GRID_VIEWPORT_FRAC = .165;
+        COVER_GRID_PCT_DEFAULT = Math.round(100 * COVER_GRID_VIEWPORT_FRAC);
+        COVER_GRID_PCT_MIN = 8;
+        COVER_GRID_PCT_MAX = 45;
+        THUMBNAIL_MAX_WIDTH = 3 * 85;
+        THUMBNAIL_MAX_HEIGHT = int(THUMBNAIL_MAX_WIDTH * 3 / 2);
+        THUMBNAIL_MIN_WIDTH = 3 * 16;
+        THUMBNAIL_MIN_HEIGHT = int(THUMBNAIL_MIN_WIDTH * 3 / 2);
+        BORDER_RADIUS = 10;
+        COVER_GRID_ROW_GAP = 10;
+        function cover_grid_css() {
+            var grid_root, sel, item_sel, margin_unit, ans;
+            grid_root = "." + COVER_GRID_CLASS;
+            sel = grid_root;
+            item_sel = sel + " > a";
+            margin_unit = "px";
+            ans = ":root { --cs-cover-grid-pct: %s; }\n" % COVER_GRID_PCT_DEFAULT;
+            ans += ".book-list-cover-grid { --cs-cover-tile-px: 120px; }\n";
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel].concat([ρσ_desugar_kwargs({display: "grid", justify_items: "stretch", align_items: "end", justify_content: "start", user_select: "none", overflow: "visible", position: "relative", margin_top: "5" + margin_unit, row_gap: str(COVER_GRID_ROW_GAP) + margin_unit, column_gap: "0" + margin_unit, width: "100%", min_width: "0", max_width: "100%", box_sizing: "border-box"})]));
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, [".book-list-container .cs-book-list-wrap, .local-books-list .cs-book-list-wrap"].concat([ρσ_desugar_kwargs({width: "100%", min_width: "0", max_width: "100%", box_sizing: "border-box"})]));
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, [".book-list-container [data-component=\"book_list\"], .local-books-list [data-component=\"book_list\"]"].concat([ρσ_desugar_kwargs({display: "block", width: "100%", min_width: "0", max_width: "100%", box_sizing: "border-box"})]));
+            sel = item_sel;
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel].concat([ρσ_desugar_kwargs({margin: "0", display: "block", width: "100%", min_width: "0", max_width: "100%", height: "auto", aspect_ratio: "2 / 3", cursor: "pointer", position: "relative", overflow: "visible", box_sizing: "border-box", transition: "background-color 160ms ease, width 0.2s ease", container_type: "inline-size"})]));
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", sel) + ":hover"].concat([ρσ_desugar_kwargs({background_color: "var(--calibre-color-primary-light)"})]));
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", sel) + ":active"].concat([ρσ_desugar_kwargs({background_color: "var(--calibre-color-primary-light-2)"})]));
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", item_sel) + " > .cs-cover-frame"].concat([ρσ_desugar_kwargs({position: "relative", width: "100%", height: "100%", overflow: "hidden", border_radius: BORDER_RADIUS + "px", box_shadow: "0 clamp(10px, 1.8vh, 14px) clamp(26px, 4.2vh, 48px) var(--calibre-color-shadow-strong)", border: "var(--calibre-border-style-subtle)", background_color: "var(--calibre-color-faint-background)", transition: "box-shadow 160ms ease, background-color 160ms ease, border-color 160ms ease"})]));
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", item_sel) + ":hover > .cs-cover-frame"].concat([ρσ_desugar_kwargs({background_color: "var(--calibre-color-primary-light)", border_color: "var(--calibre-color-border)", box_shadow: "0 clamp(14px, 2.6vh, 18px) clamp(34px, 5.2vh, 62px) var(--calibre-color-shadow-strong), 0 0 0 4px var(--calibre-color-primary-light)"})]));
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", item_sel) + " .cs-cover-frame > .cs-cover-mask"].concat([ρσ_desugar_kwargs({position: "absolute", left: "0", right: "0", bottom: "0", padding: "0.85rem 0.75rem 0.6rem 0.75rem", display: "flex", flex_direction: "column", gap: "0.25rem", justify_content: "flex-end", align_items: "stretch", text_align: "right", background: "linear-gradient(to top, rgba(0,0,0,0.97) 0%, rgba(0,0,0,0.88) 18%, rgba(0,0,0,0.62) 48%, rgba(0,0,0,0.20) 78%, rgba(0,0,0,0.0) 100%)", color: "rgba(255,255,255,0.97)", text_shadow: "0 2px 10px rgba(0,0,0,0.65)", pointer_events: "none"})]));
+            ans += "\n@container (max-width: 10ch) {\n                .cs-cover-mask { display: none !important; }\n            }\n            ";
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", item_sel) + " .cs-cover-frame > .cs-cover-mask .cs-cover-mask-title"].concat([ρσ_desugar_kwargs({font_size: "0.95rem", font_weight: "800", width: "100%", white_space: "nowrap", overflow: "hidden", text_overflow: "ellipsis"})]));
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", item_sel) + " .cs-cover-frame > .cs-cover-mask .cs-cover-mask-authors"].concat([ρσ_desugar_kwargs({font_size: "0.82rem", font_weight: "600", opacity: "0.92", width: "100%", white_space: "nowrap", overflow: "hidden", text_overflow: "ellipsis"})]));
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, [grid_root + " > .cover-grid-filler"].concat([ρσ_desugar_kwargs({position: "absolute", left: "0", top: "0", width: "1px", height: "1px", margin: "0", padding: "0", overflow: "hidden", visibility: "hidden", pointer_events: "none", z_index: "-1"})]));
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel + " > div"].concat([ρσ_desugar_kwargs({position: "relative", top: "-50%", transform: "translateY(50%)", margin: "0"})]));
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", item_sel) + " .cs-cover-frame > img"].concat([ρσ_desugar_kwargs({width: "100%", height: "100%", display: "block", object_fit: "cover"})]));
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, [".cs-cover-grid-size-control"].concat([ρσ_desugar_kwargs({display: "inline-flex", align_items: "center", gap: "0.65rem", flex: "1 1 15rem", min_width: "min(100%, 13rem)", max_width: "24rem", box_sizing: "border-box"})]));
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, [".cs-cover-grid-size-control .cs-cover-grid-size-label"].concat([ρσ_desugar_kwargs({font_size: "0.88rem", font_weight: "600", opacity: "0.88", white_space: "nowrap", flex_shrink: "0"})]));
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, [".cs-cover-grid-size-control .cs-cover-grid-size-range"].concat([ρσ_desugar_kwargs({flex: "1 1 auto", min_width: "3rem", margin: "0"})]));
+            return ans;
         };
-        if (!restore_defaults.__module__) Object.defineProperties(restore_defaults, {
-            __module__ : {value: "read_book.prefs.layout"}
+        if (!cover_grid_css.__module__) Object.defineProperties(cover_grid_css, {
+            __module__ : {value: "book_list.cover_grid"}
         });
 
-        function create_layout_panel(container, apply_func, cancel_func) {
-            var sd, labels, rm, cps, name, val;
-            container.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({id: CONTAINER})]));
-            container = container.lastChild;
-            sd = get_session_data();
-            container.appendChild(ρσ_interpolate_kwargs.call(E, E.p, [ρσ_desugar_kwargs({style: "margin:1ex 1rem; padding: 1ex 0"})]));
-            safe_set_inner_html(container.lastChild, _("Current window size is: <b>{0}x{1}</b> pixels").format(window.innerWidth, window.innerHeight));
-            container.appendChild(ρσ_interpolate_kwargs.call(E, E.p, [_("Change the page margins (in pixels) below")].concat([ρσ_desugar_kwargs({style: "margin:1ex 1rem; padding: 1ex 0"})])));
-            container.appendChild(ρσ_interpolate_kwargs.call(E, E.table, [ρσ_desugar_kwargs({id: MARGINS})]));
-            labels = (function(){
-                var ρσ_d = Object.create(null);
-                ρσ_d["top"] = _("Top:");
-                ρσ_d["bottom"] = _("Bottom:");
-                ρσ_d["left"] = _("Left:");
-                ρσ_d["right"] = _("Right:");
-                return ρσ_d;
-            }).call(this);
-            function item(which, tr) {
-                tr.appendChild(E.td(labels[(typeof which === "number" && which < 0) ? labels.length + which : which]));
-                tr.appendChild(E.td(ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "number", max: "9999", min: "0", step: "1", name: which, value: str(sd.get("margin_" + which))})])));
-            };
-            if (!item.__argnames__) Object.defineProperties(item, {
-                __argnames__ : {value: ["which", "tr"]},
-                __module__ : {value: "read_book.prefs.layout"}
-            });
-
-            container.lastChild.appendChild(E.tr());
-            item("left", container.lastChild.lastChild);
-            item("right", container.lastChild.lastChild);
-            container.lastChild.appendChild(E.tr());
-            item("top", container.lastChild.lastChild);
-            item("bottom", container.lastChild.lastChild);
-            function sec(text) {
-                container.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [text].concat([ρσ_desugar_kwargs({style: "margin: 2ex 1rem; padding-top:2ex; border-top: solid 1px; max-width: 50em"})])));
-            };
-            if (!sec.__argnames__) Object.defineProperties(sec, {
-                __argnames__ : {value: ["text"]},
-                __module__ : {value: "read_book.prefs.layout"}
-            });
-
-            sec(_("Choose the page layout mode. In paged mode, the text is split up into individual pages, as in a paper book. In flow mode text is presented as one long scrolling page, as in web browsers."));
-            container.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({id: READ_MODE, style: "margin: 1ex 2rem; display: flex;"})]));
-            rm = sd.get("read_mode");
-            rm = (rm === "flow") ? "flow" : "paged";
-            function rb(name, text) {
-                var d;
-                d = container.lastChild;
-                d.appendChild(E.label(ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "radio", name: "page-layout-mode", data_name: name, checked: rm === name})]), text));
-            };
-            if (!rb.__argnames__) Object.defineProperties(rb, {
-                __argnames__ : {value: ["name", "text"]},
-                __module__ : {value: "read_book.prefs.layout"}
-            });
-
-            rb("paged", _("Paged mode"));
-            container.lastChild.appendChild(ρσ_interpolate_kwargs.call(E, E.span, [" "].concat([ρσ_desugar_kwargs({style: "width:3em"})])));
-            rb("flow", _("Flow mode"));
-            sec(_("In paged mode, control the number of pages per screen. A setting of zero means the number of pages is set based on the screen size."));
-            cps = sd.get("columns_per_screen");
-            container.appendChild(ρσ_interpolate_kwargs.call(E, E.table, [E.tr(E.td(_("Portrait:")), E.td(ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "number", name: "portrait", min: "0", step: "1", max: "20", value: str(cps.portrait)})])), E.td(_("Landscape:")), E.td(ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "number", name: "landscape", min: "0", step: "1", max: "20", value: str(cps.landscape)})])))].concat([ρσ_desugar_kwargs({style: "margin: 1ex 1rem", id: COLS})])));
-            sec(_("Change the maximum screen area (in pixels) used to display text. A value of zero means that all available screen area is used."));
-            container.appendChild(ρσ_interpolate_kwargs.call(E, E.table, [E.tr(E.td(_("Width:")), E.td(ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "number", name: "width", min: "0", step: "10", max: "99999", value: str(sd.get("max_text_width"))})])), E.td(_("Height:")), E.td(ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "number", name: "height", min: "0", step: "10", max: "99999", value: str(sd.get("max_text_height"))})])))].concat([ρσ_desugar_kwargs({style: "margin: 1ex 1rem", id: TEXT_AREA})])));
-            sec(_("Miscellaneous"));
-            container.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [E.label(ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "checkbox", name: "cover_preserve_aspect_ratio", checked: sd.get("cover_preserve_aspect_ratio")})]), _("Preserve cover aspect ratio"))].concat([ρσ_desugar_kwargs({style: "margin: 1ex 2rem; display: flex;"})])));
-            if (!runtime.is_standalone_viewer) {
-                name = "fullscreen_when_opening";
-                val = sd.get(name);
-                if ("auto always never".split(" ").indexOf(val || "") < 0) {
-                    val = session_defaults().fullscreen_when_opening;
-                }
-                container.appendChild(E.div(ρσ_interpolate_kwargs.call(E, E.div, [_("When opening a book enter fullscreen:"), " ", E.label(ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "radio", name: name, value: "auto", checked: val === "auto"})]), _("Auto")), " ", E.label(ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "radio", name: name, value: "always", checked: val === "always"})]), _("Always")), " ", E.label(ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "radio", name: name, value: "never", checked: val === "never"})]), _("Never"))].concat([ρσ_desugar_kwargs({style: "margin: 1ex 2rem", id: FS_MODE})]))));
-                container.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [E.label(ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "checkbox", name: "end_of_book_popup", checked: sd.get("end_of_book_popup")})]), _("Offer to rate and remove the book when reaching its end"))].concat([ρσ_desugar_kwargs({style: "margin: 1ex 2rem; display: flex;"})])));
-            }
-            container.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [create_button_box(restore_defaults, apply_func, cancel_func)].concat([ρσ_desugar_kwargs({style: "margin: 1rem"})])));
-        };
-        if (!create_layout_panel.__argnames__) Object.defineProperties(create_layout_panel, {
-            __argnames__ : {value: ["container", "apply_func", "cancel_func"]},
-            __module__ : {value: "read_book.prefs.layout"}
-        });
-
-        develop = create_layout_panel;
-        function commit_layout(onchange, container) {
-            var was_changed, sd, i, val, which, rm, crm, fs, cfs, end_of_book_popup, cps, inp, cover_preserve_aspect_ratio;
-            was_changed = false;
-            sd = get_session_data();
-            var ρσ_Iter351 = "top bottom left right".split(" ");
-            ρσ_Iter351 = ((typeof ρσ_Iter351[Symbol.iterator] === "function") ? (ρσ_Iter351 instanceof Map ? ρσ_Iter351.keys() : ρσ_Iter351) : Object.keys(ρσ_Iter351));
-            for (var ρσ_Index351 of ρσ_Iter351) {
-                which = ρσ_Index351;
-                i = element(MARGINS, "[name={}]".format(which));
-                try {
-                    val = int(i.value);
-                } catch (ρσ_Exception) {
-                    ρσ_last_exception = ρσ_Exception;
-                    {
-                        continue;
-                    } 
-                }
-                if (val !== sd.get("margin_" + which)) {
-                    was_changed = true;
-                    sd.set("margin_" + which, val);
-                }
-            }
-            rm = sd.get("read_mode");
-            rm = (rm === "flow") ? "flow" : "paged";
-            crm = (element(READ_MODE, "input").checked) ? "paged" : "flow";
-            if (rm !== crm) {
-                was_changed = true;
-                sd.set("read_mode", crm);
-            }
-            if (!runtime.is_standalone_viewer) {
-                fs = sd.get("fullscreen_when_opening");
-                cfs = document.querySelector("#" + ρσ_str.format("{}", FS_MODE) + " input[name=\"fullscreen_when_opening\"]:checked").value;
-                if (cfs !== fs) {
-                    was_changed = true;
-                    sd.set("fullscreen_when_opening", cfs);
-                }
-                end_of_book_popup = element(CONTAINER, "input[name=end_of_book_popup]").checked;
-                if (end_of_book_popup !== sd.get("end_of_book_popup")) {
-                    sd.set("end_of_book_popup", end_of_book_popup);
-                }
-            }
-            cps = sd.get("columns_per_screen");
-            cps = (function(){
-                var ρσ_d = Object.create(null);
-                ρσ_d["portrait"] = cps.portrait;
-                ρσ_d["landscape"] = cps.landscape;
-                return ρσ_d;
-            }).call(this);
-            var ρσ_Iter352 = [ "portrait", "landscape" ];
-            ρσ_Iter352 = ((typeof ρσ_Iter352[Symbol.iterator] === "function") ? (ρσ_Iter352 instanceof Map ? ρσ_Iter352.keys() : ρσ_Iter352) : Object.keys(ρσ_Iter352));
-            for (var ρσ_Index352 of ρσ_Iter352) {
-                which = ρσ_Index352;
-                inp = element(COLS, "input[name={}]".format(which));
-                try {
-                    val = int(inp.value);
-                } catch (ρσ_Exception) {
-                    ρσ_last_exception = ρσ_Exception;
-                    {
-                        continue;
-                    } 
-                }
-                if (cps[(typeof which === "number" && which < 0) ? cps.length + which : which] !== val) {
-                    cps[(typeof which === "number" && which < 0) ? cps.length + which : which] = val;
-                    sd.set("columns_per_screen", cps);
-                    was_changed = true;
-                }
-            }
-            var ρσ_Iter353 = [ "width", "height" ];
-            ρσ_Iter353 = ((typeof ρσ_Iter353[Symbol.iterator] === "function") ? (ρσ_Iter353 instanceof Map ? ρσ_Iter353.keys() : ρσ_Iter353) : Object.keys(ρσ_Iter353));
-            for (var ρσ_Index353 of ρσ_Iter353) {
-                which = ρσ_Index353;
-                try {
-                    val = int(element(TEXT_AREA, "input[name={}]".format(which)).value);
-                } catch (ρσ_Exception) {
-                    ρσ_last_exception = ρσ_Exception;
-                    {
-                        continue;
-                    } 
-                }
-                if (val !== sd.get("max_text_" + which)) {
-                    was_changed = true;
-                    sd.set("max_text_" + which, val);
-                }
-            }
-            cover_preserve_aspect_ratio = element(CONTAINER, "input[name=cover_preserve_aspect_ratio]").checked;
-            if (cover_preserve_aspect_ratio !== sd.get("cover_preserve_aspect_ratio")) {
-                was_changed = true;
-                sd.set("cover_preserve_aspect_ratio", cover_preserve_aspect_ratio);
-            }
-            if (was_changed) {
-                onchange();
-            }
-        };
-        if (!commit_layout.__argnames__) Object.defineProperties(commit_layout, {
-            __argnames__ : {value: ["onchange", "container"]},
-            __module__ : {value: "read_book.prefs.layout"}
-        });
-
-        ρσ_modules["read_book.prefs.layout"].CONTAINER = CONTAINER;
-        ρσ_modules["read_book.prefs.layout"].MARGINS = MARGINS;
-        ρσ_modules["read_book.prefs.layout"].READ_MODE = READ_MODE;
-        ρσ_modules["read_book.prefs.layout"].FS_MODE = FS_MODE;
-        ρσ_modules["read_book.prefs.layout"].COLS = COLS;
-        ρσ_modules["read_book.prefs.layout"].TEXT_AREA = TEXT_AREA;
-        ρσ_modules["read_book.prefs.layout"].develop = develop;
-        ρσ_modules["read_book.prefs.layout"].restore_defaults = restore_defaults;
-        ρσ_modules["read_book.prefs.layout"].create_layout_panel = create_layout_panel;
-        ρσ_modules["read_book.prefs.layout"].commit_layout = commit_layout;
-    })();
-
-    (function(){
-        var __name__ = "read_book.prefs.misc";
-        var CONTAINER, develop;
-        var E = ρσ_modules.elementmaker.E;
-
-        var _ = ρσ_modules.gettext.gettext;
-
-        var get_session_data = ρσ_modules["book_list.globals"].get_session_data;
-
-        var unique_id = ρσ_modules.dom.unique_id;
-
-        var ui_operations = ρσ_modules["read_book.globals"].ui_operations;
-
-        var create_button_box = ρσ_modules["read_book.prefs.utils"].create_button_box;
-
-        var session_defaults = ρσ_modules.session.session_defaults;
-        var DEFAULTS = ρσ_modules.session.standalone_reader_defaults;
-
-        var create_button = ρσ_modules.widgets.create_button;
-
-        CONTAINER = unique_id("standalone-misc-settings");
-        function restore_defaults() {
-            var container, control, q;
-            container = get_container();
-            var ρσ_Iter354 = Object.keys(DEFAULTS);
-            ρσ_Iter354 = ((typeof ρσ_Iter354[Symbol.iterator] === "function") ? (ρσ_Iter354 instanceof Map ? ρσ_Iter354.keys() : ρσ_Iter354) : Object.keys(ρσ_Iter354));
-            for (var ρσ_Index354 of ρσ_Iter354) {
-                q = ρσ_Index354;
-                control = container.querySelector("[name=" + ρσ_str.format("{}", q) + "]");
-                if (typeof DEFAULTS[(typeof q === "number" && q < 0) ? DEFAULTS.length + q : q] === "boolean") {
-                    control.checked = DEFAULTS[(typeof q === "number" && q < 0) ? DEFAULTS.length + q : q];
-                } else {
-                    control.value = DEFAULTS[(typeof q === "number" && q < 0) ? DEFAULTS.length + q : q];
-                }
-            }
-            container.querySelector("[name=hide_tooltips]").checked = session_defaults().hide_tooltips;
-        };
-        if (!restore_defaults.__module__) Object.defineProperties(restore_defaults, {
-            __module__ : {value: "read_book.prefs.misc"}
-        });
-
-        function get_container() {
-            return document.getElementById(CONTAINER);
-        };
-        if (!get_container.__module__) Object.defineProperties(get_container, {
-            __module__ : {value: "read_book.prefs.misc"}
-        });
-
-        function create_misc_panel(container, apply_func, cancel_func) {
-            var sd, settings, sai, sync_annots;
-            container.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({id: CONTAINER, style: "margin: 1rem"})]));
-            container = container.lastChild;
-            sd = get_session_data();
-            settings = sd.get("standalone_misc_settings");
-            settings.hide_tooltips = sd.get("hide_tooltips");
-            function cb(name, text) {
-                var ans;
-                ans = ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({type: "checkbox", name: name})]);
-                ans.checked = (typeof settings[(typeof name === "number" && name < 0) ? settings.length + name : name] === "boolean") ? settings[(typeof name === "number" && name < 0) ? settings.length + name : name] : DEFAULTS[(typeof name === "number" && name < 0) ? DEFAULTS.length + name : name];
-                return ρσ_interpolate_kwargs.call(E, E.div, [E.label(ans, " " + text)].concat([ρσ_desugar_kwargs({style: "margin-top:1ex"})]));
-            };
-            if (!cb.__argnames__) Object.defineProperties(cb, {
-                __argnames__ : {value: ["name", "text"]},
-                __module__ : {value: "read_book.prefs.misc"}
-            });
-
-            sai = ρσ_interpolate_kwargs.call(E, E.input, [ρσ_desugar_kwargs({name: "sync_annots_user", type: "text", title: _("The username of a Content server user that you want all annotations synced with. Use the special value * to sync with anonymous users")})]);
-            sai.value = (typeof settings.sync_annots_user === "string") ? settings.sync_annots_user : DEFAULTS.sync_annots_user;
-            sync_annots = ρσ_interpolate_kwargs.call(E, E.div, [E.label(_("Sync bookmarks/highlights with Content server user:") + " ", sai)].concat([ρσ_desugar_kwargs({style: "margin-top: 1ex; margin-left: 3px"})]));
-            container.append(cb("remember_window_geometry", _("Remember last used window size and position")));
-            container.append(cb("show_actions_toolbar", _("Show a toolbar with the most useful actions")));
-            container.lastChild.append(E.span(" "));
-            container.lastChild.append(ρσ_interpolate_kwargs.call(this, create_button, [_("Customize toolbar")].concat([ρσ_desugar_kwargs({action: ui_operations.customize_toolbar})])));
-            container.append(cb("show_actions_toolbar_in_fullscreen", _("Keep the toolbar in full screen mode (needs restart)")));
-            container.append(cb("remember_last_read", _("Remember current page when quitting")));
-            container.append(cb("restore_docks", _("Restore open panels such as Table of Contents, Search, etc. on restart")));
-            container.append(cb("save_annotations_in_ebook", _("Keep a copy of annotations/bookmarks in the e-book file, for easy sharing")));
-            container.append(sync_annots);
-            container.append(cb("singleinstance", _("Allow only a single instance of the viewer (needs restart)")));
-            container.append(cb("hide_tooltips", _("Hide mouse-over tooltips in the book text")));
-            container.append(cb("auto_hide_mouse", _("Auto hide the mouse cursor when unused for a few seconds")));
-            container.appendChild(create_button_box(restore_defaults, apply_func, cancel_func));
-        };
-        if (!create_misc_panel.__argnames__) Object.defineProperties(create_misc_panel, {
-            __argnames__ : {value: ["container", "apply_func", "cancel_func"]},
-            __module__ : {value: "read_book.prefs.misc"}
-        });
-
-        develop = create_misc_panel;
-        function commit_misc(onchange) {
-            var sd, container, vals, control, val, q, hide_tooltips;
-            sd = get_session_data();
-            container = get_container();
-            vals = Object.create(null);
-            var ρσ_Iter355 = Object.keys(DEFAULTS);
-            ρσ_Iter355 = ((typeof ρσ_Iter355[Symbol.iterator] === "function") ? (ρσ_Iter355 instanceof Map ? ρσ_Iter355.keys() : ρσ_Iter355) : Object.keys(ρσ_Iter355));
-            for (var ρσ_Index355 of ρσ_Iter355) {
-                q = ρσ_Index355;
-                control = container.querySelector("[name=" + ρσ_str.format("{}", q) + "]");
-                if (typeof DEFAULTS[(typeof q === "number" && q < 0) ? DEFAULTS.length + q : q] === "boolean") {
-                    val = control.checked;
-                } else {
-                    val = control.value.strip();
-                }
-                if (val !== DEFAULTS[(typeof q === "number" && q < 0) ? DEFAULTS.length + q : q]) {
-                    vals[(typeof q === "number" && q < 0) ? vals.length + q : q] = val;
-                }
-            }
-            sd.set("standalone_misc_settings", vals);
-            hide_tooltips = container.querySelector("[name=hide_tooltips]").checked;
-            sd.set("hide_tooltips", (hide_tooltips === session_defaults().hide_tooltips) ? null : hide_tooltips);
-            onchange();
-        };
-        if (!commit_misc.__argnames__) Object.defineProperties(commit_misc, {
-            __argnames__ : {value: ["onchange"]},
-            __module__ : {value: "read_book.prefs.misc"}
-        });
-
-        ρσ_modules["read_book.prefs.misc"].CONTAINER = CONTAINER;
-        ρσ_modules["read_book.prefs.misc"].develop = develop;
-        ρσ_modules["read_book.prefs.misc"].restore_defaults = restore_defaults;
-        ρσ_modules["read_book.prefs.misc"].get_container = get_container;
-        ρσ_modules["read_book.prefs.misc"].create_misc_panel = create_misc_panel;
-        ρσ_modules["read_book.prefs.misc"].commit_misc = commit_misc;
+        ρσ_modules["book_list.cover_grid"].COVER_GRID_CLASS = COVER_GRID_CLASS;
+        ρσ_modules["book_list.cover_grid"].COVER_GRID_VIEWPORT_FRAC = COVER_GRID_VIEWPORT_FRAC;
+        ρσ_modules["book_list.cover_grid"].COVER_GRID_PCT_DEFAULT = COVER_GRID_PCT_DEFAULT;
+        ρσ_modules["book_list.cover_grid"].COVER_GRID_PCT_MIN = COVER_GRID_PCT_MIN;
+        ρσ_modules["book_list.cover_grid"].COVER_GRID_PCT_MAX = COVER_GRID_PCT_MAX;
+        ρσ_modules["book_list.cover_grid"].THUMBNAIL_MAX_WIDTH = THUMBNAIL_MAX_WIDTH;
+        ρσ_modules["book_list.cover_grid"].THUMBNAIL_MAX_HEIGHT = THUMBNAIL_MAX_HEIGHT;
+        ρσ_modules["book_list.cover_grid"].THUMBNAIL_MIN_WIDTH = THUMBNAIL_MIN_WIDTH;
+        ρσ_modules["book_list.cover_grid"].THUMBNAIL_MIN_HEIGHT = THUMBNAIL_MIN_HEIGHT;
+        ρσ_modules["book_list.cover_grid"].BORDER_RADIUS = BORDER_RADIUS;
+        ρσ_modules["book_list.cover_grid"].COVER_GRID_ROW_GAP = COVER_GRID_ROW_GAP;
+        ρσ_modules["book_list.cover_grid"].cover_grid_css = cover_grid_css;
     })();
 
     (function(){
@@ -45742,6 +46657,77 @@ return this.__repr__();
     })();
 
     (function(){
+        var __name__ = "book_list.home";
+        var CLASS_NAME, ρσ_unpack, COVER_WIDTH, COVER_HEIGHT, recently_read_by_user;
+        var BORDER_RADIUS = ρσ_modules["book_list.cover_grid"].BORDER_RADIUS;
+
+        var add_extra_css = ρσ_modules.dom.add_extra_css;
+        var build_rule = ρσ_modules.dom.build_rule;
+
+        CLASS_NAME = "home-page";
+        ρσ_unpack = [118, 177];
+        COVER_WIDTH = ρσ_unpack[0];
+        COVER_HEIGHT = ρσ_unpack[1];
+        add_extra_css((function() {
+            var ρσ_anonfunc = function () {
+                var ans, sel, img_sel;
+                ans = "";
+                sel = "." + ρσ_str.format("{}", CLASS_NAME) + " ";
+                ans += ρσ_interpolate_kwargs.call(this, build_rule, ["." + CLASS_NAME].concat([ρσ_desugar_kwargs({min_width: "0", max_width: "100%", box_sizing: "border-box"})]));
+                ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel + ".cs-home-content"].concat([ρσ_desugar_kwargs({padding: "0.75rem 1rem 1rem 1rem", max_width: "980px", width: "100%", min_width: "0", box_sizing: "border-box", margin_left: "auto", margin_right: "auto"})]));
+                ans += "\n@media (max-width: 720px) {\n  .home-page .cs-home-content { padding-left: 0.75rem; padding-right: 0.75rem; }\n}\n@media (max-width: 380px) {\n  .home-page .cs-home-content { padding-left: 0.5rem; padding-right: 0.5rem; }\n}\n";
+                ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel + ".cs-home-section"].concat([ρσ_desugar_kwargs({margin_top: "0.95rem", padding: "1rem", border_radius: "18px", border: "var(--calibre-border-style-subtle)", background: "var(--calibre-color-surface-1)", box_shadow: "var(--calibre-shadow-card)", min_width: "0", max_width: "100%", box_sizing: "border-box", overflow_x: "hidden"})]));
+                ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel + ".cs-home-section:first-child"].concat([ρσ_desugar_kwargs({margin_top: "0"})]));
+                ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel + ".cs-home-section h2"].concat([ρσ_desugar_kwargs({margin: "0 0 0.85rem 0", padding: "0", font_size: "1.1em", font_weight: "800", opacity: "0.92"})]));
+                ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel + ".cs-home-actions"].concat([ρσ_desugar_kwargs({display: "flex", flex_wrap: "wrap", gap: "0.65rem", min_width: "0", max_width: "100%"})]));
+                ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel + ".cs-home-download-actions"].concat([ρσ_desugar_kwargs({margin_top: "0.55rem"})]));
+                ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel + ".cs-home-actions a.calibre-push-button"].concat([ρσ_desugar_kwargs({margin: "0"})]));
+                ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel + ".cs-home-covers"].concat([ρσ_desugar_kwargs({display: "flex", flex_wrap: "wrap", align_items: "flex-start", align_content: "flex-start", gap: "10px", row_gap: "10px", column_gap: "10px", width: "100%", min_width: "0", max_width: "100%", box_sizing: "border-box"})]));
+                ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel + ".cs-home-covers > div"].concat([ρσ_desugar_kwargs({margin: "0", flex_grow: "0", flex_shrink: "1", flex_basis: "auto", min_width: "0", width: "min(" + ρσ_str.format("{}", COVER_WIDTH) + "px, max(72px, calc((100% - 20px) / 3.15)))", max_width: "100%", box_sizing: "border-box"})]));
+                ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel + ".cs-home-covers > div > a"].concat([ρσ_desugar_kwargs({display: "block", width: "100%", min_width: "0", box_sizing: "border-box"})]));
+                img_sel = sel + ".recently-read img";
+                ans += ρσ_interpolate_kwargs.call(this, build_rule, [img_sel].concat([ρσ_desugar_kwargs({width: "100%", height: "auto", aspect_ratio: "" + ρσ_str.format("{}", COVER_WIDTH) + " / " + ρσ_str.format("{}", COVER_HEIGHT) + "", border_radius: "" + ρσ_str.format("{}", BORDER_RADIUS) + "px", display: "block", object_fit: "cover", border: "var(--calibre-border-style)", box_shadow: "var(--calibre-shadow-cover)", transition: "box-shadow 160ms ease, filter 160ms ease"})]));
+                ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", img_sel) + ":hover"].concat([ρσ_desugar_kwargs({box_shadow: "var(--calibre-shadow-cover-lift), 0 0 0 4px var(--calibre-color-primary-light)", filter: "brightness(1.03)"})]));
+                ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", img_sel) + ":active"].concat([ρσ_desugar_kwargs({box_shadow: "var(--calibre-shadow-cover-lift), 0 0 0 4px var(--calibre-color-primary-light-2)", filter: "brightness(1.01)"})]));
+                return ans;
+            };
+            if (!ρσ_anonfunc.__module__) Object.defineProperties(ρσ_anonfunc, {
+                __module__ : {value: "book_list.home"}
+            });
+            return ρσ_anonfunc;
+        })());
+        recently_read_by_user = (function(){
+            var ρσ_d = Object.create(null);
+            ρσ_d["updated"] = false;
+            return ρσ_d;
+        }).call(this);
+        function update_book_in_recently_read_by_user_on_home_page(library_id, book_id, book_format, cfi) {
+            var item;
+            if (recently_read_by_user.items) {
+                var ρσ_Iter367 = recently_read_by_user.items;
+                ρσ_Iter367 = ((typeof ρσ_Iter367[Symbol.iterator] === "function") ? (ρσ_Iter367 instanceof Map ? ρσ_Iter367.keys() : ρσ_Iter367) : Object.keys(ρσ_Iter367));
+                for (var ρσ_Index367 of ρσ_Iter367) {
+                    item = ρσ_Index367;
+                    if (item.library_id === library_id && item.book_id === book_id && item.format === book_format) {
+                        item.cfi = cfi;
+                    }
+                }
+            }
+        };
+        if (!update_book_in_recently_read_by_user_on_home_page.__argnames__) Object.defineProperties(update_book_in_recently_read_by_user_on_home_page, {
+            __argnames__ : {value: ["library_id", "book_id", "book_format", "cfi"]},
+            __module__ : {value: "book_list.home"}
+        });
+
+        ρσ_modules["book_list.home"].CLASS_NAME = CLASS_NAME;
+        ρσ_modules["book_list.home"].ρσ_unpack = ρσ_unpack;
+        ρσ_modules["book_list.home"].COVER_WIDTH = COVER_WIDTH;
+        ρσ_modules["book_list.home"].COVER_HEIGHT = COVER_HEIGHT;
+        ρσ_modules["book_list.home"].recently_read_by_user = recently_read_by_user;
+        ρσ_modules["book_list.home"].update_book_in_recently_read_by_user_on_home_page = update_book_in_recently_read_by_user_on_home_page;
+    })();
+
+    (function(){
         var __name__ = "book_list.add";
         var state;
         var _ = ρσ_modules.gettext.gettext;
@@ -45815,6 +46801,42 @@ return this.__repr__();
 
         ρσ_modules["book_list.add"].state = state;
         ρσ_modules["book_list.add"].write_access_error = write_access_error;
+    })();
+
+    (function(){
+        var __name__ = "book_list.custom_list";
+        var CUSTOM_LIST_CLASS, ITEM_CLASS;
+        var BORDER_RADIUS = ρσ_modules["book_list.details_list"].BORDER_RADIUS;
+
+        var build_rule = ρσ_modules.dom.build_rule;
+
+        CUSTOM_LIST_CLASS = "book-list-custom-list";
+        ITEM_CLASS = CUSTOM_LIST_CLASS + "-item";
+        function custom_list_css() {
+            var ans, sel, s;
+            ans = "";
+            sel = "." + CUSTOM_LIST_CLASS;
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel].concat([ρσ_desugar_kwargs({cursor: "pointer", user_select: "none"})]));
+            sel += " ." + ITEM_CLASS;
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel].concat([ρσ_desugar_kwargs({margin: "1ex 1em", padding_bottom: "1ex", border_bottom: "var(--calibre-border-style)", min_width: "0", max_width: "100%", box_sizing: "border-box", overflow: "hidden"})]));
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel + ":hover"].concat([ρσ_desugar_kwargs({text_decoration: "none"})]));
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", sel) + ":hover"].concat([ρσ_desugar_kwargs({background_color: "var(--calibre-color-primary-light)", border_radius: "14px"})]));
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", sel) + ":active"].concat([ρσ_desugar_kwargs({background_color: "var(--calibre-color-primary-light-2)"})]));
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", sel) + ":hover .custom-list-left > img"].concat([ρσ_desugar_kwargs({box_shadow: "var(--calibre-shadow-cover)"})]));
+            s = sel + " .custom-list-left";
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, [s].concat([ρσ_desugar_kwargs({margin_right: "1em"})]));
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, [s + " > img"].concat([ρσ_desugar_kwargs({border_radius: BORDER_RADIUS + "px", transition: "box-shadow 160ms ease"})]));
+            sel += " iframe";
+            ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel].concat([ρσ_desugar_kwargs({flex_grow: "10", cursor: "pointer", pointer_events: "none"})]));
+            return ans;
+        };
+        if (!custom_list_css.__module__) Object.defineProperties(custom_list_css, {
+            __module__ : {value: "book_list.custom_list"}
+        });
+
+        ρσ_modules["book_list.custom_list"].CUSTOM_LIST_CLASS = CUSTOM_LIST_CLASS;
+        ρσ_modules["book_list.custom_list"].ITEM_CLASS = ITEM_CLASS;
+        ρσ_modules["book_list.custom_list"].custom_list_css = custom_list_css;
     })();
 
     (function(){
@@ -45999,42 +47021,6 @@ return this.__repr__();
         ρσ_modules["book_list.delete_book"].choose_which_delete = choose_which_delete;
         ρσ_modules["book_list.delete_book"].delete_book_stage2 = delete_book_stage2;
         ρσ_modules["book_list.delete_book"].start_delete_book = start_delete_book;
-    })();
-
-    (function(){
-        var __name__ = "book_list.custom_list";
-        var CUSTOM_LIST_CLASS, ITEM_CLASS;
-        var BORDER_RADIUS = ρσ_modules["book_list.details_list"].BORDER_RADIUS;
-
-        var build_rule = ρσ_modules.dom.build_rule;
-
-        CUSTOM_LIST_CLASS = "book-list-custom-list";
-        ITEM_CLASS = CUSTOM_LIST_CLASS + "-item";
-        function custom_list_css() {
-            var ans, sel, s;
-            ans = "";
-            sel = "." + CUSTOM_LIST_CLASS;
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel].concat([ρσ_desugar_kwargs({cursor: "pointer", user_select: "none"})]));
-            sel += " ." + ITEM_CLASS;
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel].concat([ρσ_desugar_kwargs({margin: "1ex 1em", padding_bottom: "1ex", border_bottom: "var(--calibre-border-style)", min_width: "0", max_width: "100%", box_sizing: "border-box", overflow: "hidden"})]));
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel + ":hover"].concat([ρσ_desugar_kwargs({text_decoration: "none"})]));
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", sel) + ":hover"].concat([ρσ_desugar_kwargs({background_color: "var(--calibre-color-primary-light)", border_radius: "14px"})]));
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", sel) + ":active"].concat([ρσ_desugar_kwargs({background_color: "var(--calibre-color-primary-light-2)"})]));
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, ["" + ρσ_str.format("{}", sel) + ":hover .custom-list-left > img"].concat([ρσ_desugar_kwargs({box_shadow: "var(--calibre-shadow-cover)"})]));
-            s = sel + " .custom-list-left";
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, [s].concat([ρσ_desugar_kwargs({margin_right: "1em"})]));
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, [s + " > img"].concat([ρσ_desugar_kwargs({border_radius: BORDER_RADIUS + "px", transition: "box-shadow 160ms ease"})]));
-            sel += " iframe";
-            ans += ρσ_interpolate_kwargs.call(this, build_rule, [sel].concat([ρσ_desugar_kwargs({flex_grow: "10", cursor: "pointer", pointer_events: "none"})]));
-            return ans;
-        };
-        if (!custom_list_css.__module__) Object.defineProperties(custom_list_css, {
-            __module__ : {value: "book_list.custom_list"}
-        });
-
-        ρσ_modules["book_list.custom_list"].CUSTOM_LIST_CLASS = CUSTOM_LIST_CLASS;
-        ρσ_modules["book_list.custom_list"].ITEM_CLASS = ITEM_CLASS;
-        ρσ_modules["book_list.custom_list"].custom_list_css = custom_list_css;
     })();
 
     (function(){
@@ -46309,10 +47295,10 @@ return this.__repr__();
             if (formats.length && formats.indexOf(fmt) === -1) {
                 found = false;
                 formats = ρσ_interpolate_kwargs.call(this, sorted, [formats].concat([ρσ_desugar_kwargs({key: sort_formats_key})]));
-                var ρσ_Iter356 = formats;
-                ρσ_Iter356 = ((typeof ρσ_Iter356[Symbol.iterator] === "function") ? (ρσ_Iter356 instanceof Map ? ρσ_Iter356.keys() : ρσ_Iter356) : Object.keys(ρσ_Iter356));
-                for (var ρσ_Index356 of ρσ_Iter356) {
-                    q = ρσ_Index356;
+                var ρσ_Iter368 = formats;
+                ρσ_Iter368 = ((typeof ρσ_Iter368[Symbol.iterator] === "function") ? (ρσ_Iter368 instanceof Map ? ρσ_Iter368.keys() : ρσ_Iter368) : Object.keys(ρσ_Iter368));
+                for (var ρσ_Index368 of ρσ_Iter368) {
+                    q = ρσ_Index368;
                     if (input_formats[(typeof q === "number" && q < 0) ? input_formats.length + q : q]) {
                         fmt = q;
                         found = true;
@@ -46386,7 +47372,7 @@ return this.__repr__();
                 use_quotes = ρσ_kwargs_obj.use_quotes;
             }
             var query, q;
-            query = ((use_quotes) ? "{}:\"={}\"" : "{}:{}").format(name, str.replace(val, "\"", "\\\""));
+            query = ((use_quotes) ? "{}:\"={}\"" : "{}:{}").format(name, str.replace(str.replace(val, "\\", "\\\\"), "\"", "\\\""));
             q = search_query_for(query);
             return query_as_href(q);
         };
@@ -46451,10 +47437,10 @@ return this.__repr__();
         function setup_iframe(iframe) {
             var de, a, key;
             de = adjust_iframe_height(iframe);
-            var ρσ_Iter357 = de.querySelectorAll("a[href]");
-            ρσ_Iter357 = ((typeof ρσ_Iter357[Symbol.iterator] === "function") ? (ρσ_Iter357 instanceof Map ? ρσ_Iter357.keys() : ρσ_Iter357) : Object.keys(ρσ_Iter357));
-            for (var ρσ_Index357 of ρσ_Iter357) {
-                a = ρσ_Index357;
+            var ρσ_Iter369 = de.querySelectorAll("a[href]");
+            ρσ_Iter369 = ((typeof ρσ_Iter369[Symbol.iterator] === "function") ? (ρσ_Iter369 instanceof Map ? ρσ_Iter369.keys() : ρσ_Iter369) : Object.keys(ρσ_Iter369));
+            for (var ρσ_Index369 of ρσ_Iter369) {
+                a = ρσ_Index369;
                 a.setAttribute("target", "_parent");
             }
             function forward_touch_events(ev) {
@@ -46470,10 +47456,10 @@ return this.__repr__();
                 __module__ : {value: "book_list.book_details"}
             });
 
-            var ρσ_Iter358 = [ "start", "move", "end", "cancel" ];
-            ρσ_Iter358 = ((typeof ρσ_Iter358[Symbol.iterator] === "function") ? (ρσ_Iter358 instanceof Map ? ρσ_Iter358.keys() : ρσ_Iter358) : Object.keys(ρσ_Iter358));
-            for (var ρσ_Index358 of ρσ_Iter358) {
-                key = ρσ_Index358;
+            var ρσ_Iter370 = [ "start", "move", "end", "cancel" ];
+            ρσ_Iter370 = ((typeof ρσ_Iter370[Symbol.iterator] === "function") ? (ρσ_Iter370 instanceof Map ? ρσ_Iter370.keys() : ρσ_Iter370) : Object.keys(ρσ_Iter370));
+            for (var ρσ_Index370 of ρσ_Iter370) {
+                key = ρσ_Index370;
                 iframe.contentWindow.addEventListener("touch" + ρσ_str.format("{}", key) + "", forward_touch_events);
             }
         };
@@ -46484,10 +47470,10 @@ return this.__repr__();
 
         function adjust_all_iframes(ev) {
             var ww, iframe;
-            var ρσ_Iter359 = document.querySelectorAll("." + ρσ_str.format("{}", CLASS_NAME) + " iframe");
-            ρσ_Iter359 = ((typeof ρσ_Iter359[Symbol.iterator] === "function") ? (ρσ_Iter359 instanceof Map ? ρσ_Iter359.keys() : ρσ_Iter359) : Object.keys(ρσ_Iter359));
-            for (var ρσ_Index359 of ρσ_Iter359) {
-                iframe = ρσ_Index359;
+            var ρσ_Iter371 = document.querySelectorAll("." + ρσ_str.format("{}", CLASS_NAME) + " iframe");
+            ρσ_Iter371 = ((typeof ρσ_Iter371[Symbol.iterator] === "function") ? (ρσ_Iter371 instanceof Map ? ρσ_Iter371.keys() : ρσ_Iter371) : Object.keys(ρσ_Iter371));
+            for (var ρσ_Index371 of ρσ_Iter371) {
+                iframe = ρσ_Index371;
                 ww = parseInt(iframe.dataset.last_window_width);
                 if (ww !== window.innerWidth) {
                     adjust_iframe_height(iframe);
@@ -46501,8 +47487,8 @@ return this.__repr__();
 
         function add_stars_to(stars, val, allow_half_stars) {
             var i;
-            for (var ρσ_Index360 = 0; ρσ_Index360 < Math.floor(val / 2); ρσ_Index360++) {
-                i = ρσ_Index360;
+            for (var ρσ_Index372 = 0; ρσ_Index372 < Math.floor(val / 2); ρσ_Index372++) {
+                i = ρσ_Index372;
                 stars.appendChild(svgicon("star"));
             }
             if (allow_half_stars && val % 2) {
@@ -46833,10 +47819,10 @@ return this.__repr__();
                     if (!join) {
                         add_val(val);
                     } else {
-                        var ρσ_Iter361 = val;
-                        ρσ_Iter361 = ((typeof ρσ_Iter361[Symbol.iterator] === "function") ? (ρσ_Iter361 instanceof Map ? ρσ_Iter361.keys() : ρσ_Iter361) : Object.keys(ρσ_Iter361));
-                        for (var ρσ_Index361 of ρσ_Iter361) {
-                            v = ρσ_Index361;
+                        var ρσ_Iter373 = val;
+                        ρσ_Iter373 = ((typeof ρσ_Iter373[Symbol.iterator] === "function") ? (ρσ_Iter373 instanceof Map ? ρσ_Iter373.keys() : ρσ_Iter373) : Object.keys(ρσ_Iter373));
+                        for (var ρσ_Index373 of ρσ_Iter373) {
+                            v = ρσ_Index373;
                             add_val(v);
                             if (v !== val[val.length-1]) {
                                 if (is_vertical) {
@@ -46896,10 +47882,10 @@ return this.__repr__();
                 if (val.length && (typeof book_id !== "undefined" && book_id !== null)) {
                     table.appendChild(E.tr(E.td(name), E.td()));
                     td = table.lastChild.lastChild;
-                    var ρσ_Iter362 = val;
-                    ρσ_Iter362 = ((typeof ρσ_Iter362[Symbol.iterator] === "function") ? (ρσ_Iter362 instanceof Map ? ρσ_Iter362.keys() : ρσ_Iter362) : Object.keys(ρσ_Iter362));
-                    for (var ρσ_Index362 of ρσ_Iter362) {
-                        fmt = ρσ_Index362;
+                    var ρσ_Iter374 = val;
+                    ρσ_Iter374 = ((typeof ρσ_Iter374[Symbol.iterator] === "function") ? (ρσ_Iter374 instanceof Map ? ρσ_Iter374.keys() : ρσ_Iter374) : Object.keys(ρσ_Iter374));
+                    for (var ρσ_Index374 of ρσ_Iter374) {
+                        fmt = ρσ_Index374;
                         fmt = fmt.toUpperCase();
                         td.appendChild(ρσ_interpolate_kwargs.call(E, E.a, [fmt].concat([ρσ_desugar_kwargs({class_: "blue-link", href: "javascript:void(0)", title: _("Read or download this book in the {} format").format(fmt), onclick: on_fmt_click.bind([ mi.title, (ρσ_expr_temp = mi.format_sizes)[(typeof fmt === "number" && fmt < 0) ? ρσ_expr_temp.length + fmt : fmt] || 0 ]), data_format: fmt, data_book_id: "" + book_id})])));
                         if (fmt !== val[val.length-1]) {
@@ -46939,10 +47925,10 @@ return this.__repr__();
 
                 if (val && mi.urls_from_identifiers && mi.urls_from_identifiers.length > 0) {
                     td = E.td();
-                    var ρσ_Iter363 = ρσ_interpolate_kwargs.call(this, sorted, [mi.urls_from_identifiers || []].concat([ρσ_desugar_kwargs({key: ids_sorter})]));
-                    ρσ_Iter363 = ((typeof ρσ_Iter363[Symbol.iterator] === "function") ? (ρσ_Iter363 instanceof Map ? ρσ_Iter363.keys() : ρσ_Iter363) : Object.keys(ρσ_Iter363));
-                    for (var ρσ_Index363 of ρσ_Iter363) {
-                        ρσ_unpack = ρσ_flatten(ρσ_Index363);
+                    var ρσ_Iter375 = ρσ_interpolate_kwargs.call(this, sorted, [mi.urls_from_identifiers || []].concat([ρσ_desugar_kwargs({key: ids_sorter})]));
+                    ρσ_Iter375 = ((typeof ρσ_Iter375[Symbol.iterator] === "function") ? (ρσ_Iter375 instanceof Map ? ρσ_Iter375.keys() : ρσ_Iter375) : Object.keys(ρσ_Iter375));
+                    for (var ρσ_Index375 of ρσ_Iter375) {
+                        ρσ_unpack = ρσ_flatten(ρσ_Index375);
                         _ = ρσ_unpack[0];
                         id_name = ρσ_unpack[1];
                         id_value = ρσ_unpack[2];
@@ -46985,10 +47971,10 @@ return this.__repr__();
                 if (val && val.length) {
                     table.appendChild(E.tr(E.td(name), E.td()));
                     td = table.lastChild.lastChild;
-                    var ρσ_Iter364 = val;
-                    ρσ_Iter364 = ((typeof ρσ_Iter364[Symbol.iterator] === "function") ? (ρσ_Iter364 instanceof Map ? ρσ_Iter364.keys() : ρσ_Iter364) : Object.keys(ρσ_Iter364));
-                    for (var ρσ_Index364 of ρσ_Iter364) {
-                        k = ρσ_Index364;
+                    var ρσ_Iter376 = val;
+                    ρσ_Iter376 = ((typeof ρσ_Iter376[Symbol.iterator] === "function") ? (ρσ_Iter376 instanceof Map ? ρσ_Iter376.keys() : ρσ_Iter376) : Object.keys(ρσ_Iter376));
+                    for (var ρσ_Index376 of ρσ_Iter376) {
+                        k = ρσ_Index376;
                         if (mi.lang_names) {
                             lang = (ρσ_expr_temp = mi.lang_names)[(typeof k === "number" && k < 0) ? ρσ_expr_temp.length + k : k] || k;
                         } else {
@@ -47161,10 +48147,10 @@ return this.__repr__();
                 __module__ : {value: "book_list.book_details"}
             });
 
-            var ρσ_Iter365 = fields;
-            ρσ_Iter365 = ((typeof ρσ_Iter365[Symbol.iterator] === "function") ? (ρσ_Iter365 instanceof Map ? ρσ_Iter365.keys() : ρσ_Iter365) : Object.keys(ρσ_Iter365));
-            for (var ρσ_Index365 of ρσ_Iter365) {
-                field = ρσ_Index365;
+            var ρσ_Iter377 = fields;
+            ρσ_Iter377 = ((typeof ρσ_Iter377[Symbol.iterator] === "function") ? (ρσ_Iter377 instanceof Map ? ρσ_Iter377.keys() : ρσ_Iter377) : Object.keys(ρσ_Iter377));
+            for (var ρσ_Index377 of ρσ_Iter377) {
+                field = ρσ_Index377;
                 fm = field_metadata[(typeof field === "number" && field < 0) ? field_metadata.length + field : field];
                 if (!fm) {
                     continue;
@@ -47182,10 +48168,10 @@ return this.__repr__();
                 }
             }
             all_html = "";
-            var ρσ_Iter366 = comments;
-            ρσ_Iter366 = ((typeof ρσ_Iter366[Symbol.iterator] === "function") ? (ρσ_Iter366 instanceof Map ? ρσ_Iter366.keys() : ρσ_Iter366) : Object.keys(ρσ_Iter366));
-            for (var ρσ_Index366 of ρσ_Iter366) {
-                ρσ_unpack = ρσ_Index366;
+            var ρσ_Iter378 = comments;
+            ρσ_Iter378 = ((typeof ρσ_Iter378[Symbol.iterator] === "function") ? (ρσ_Iter378 instanceof Map ? ρσ_Iter378.keys() : ρσ_Iter378) : Object.keys(ρσ_Iter378));
+            for (var ρσ_Index378 of ρσ_Iter378) {
+                ρσ_unpack = ρσ_Index378;
                 field = ρσ_unpack[0];
                 comment = ρσ_unpack[1];
                 if (comment) {
@@ -47597,10 +48583,10 @@ return this.__repr__();
             container_id = container.id;
             function has_active_touches() {
                 var t, tid;
-                var ρσ_Iter367 = ongoing_touches;
-                ρσ_Iter367 = ((typeof ρσ_Iter367[Symbol.iterator] === "function") ? (ρσ_Iter367 instanceof Map ? ρσ_Iter367.keys() : ρσ_Iter367) : Object.keys(ρσ_Iter367));
-                for (var ρσ_Index367 of ρσ_Iter367) {
-                    tid = ρσ_Index367;
+                var ρσ_Iter379 = ongoing_touches;
+                ρσ_Iter379 = ((typeof ρσ_Iter379[Symbol.iterator] === "function") ? (ρσ_Iter379 instanceof Map ? ρσ_Iter379.keys() : ρσ_Iter379) : Object.keys(ρσ_Iter379));
+                for (var ρσ_Index379 of ρσ_Iter379) {
+                    tid = ρσ_Index379;
                     t = ongoing_touches[(typeof tid === "number" && tid < 0) ? ongoing_touches.length + tid : tid];
                     if (t.active) {
                         return true;
@@ -47619,35 +48605,35 @@ return this.__repr__();
                     return;
                 }
                 if (ev.type === "touchstart") {
-                    var ρσ_Iter368 = ev.changedTouches;
-                    ρσ_Iter368 = ((typeof ρσ_Iter368[Symbol.iterator] === "function") ? (ρσ_Iter368 instanceof Map ? ρσ_Iter368.keys() : ρσ_Iter368) : Object.keys(ρσ_Iter368));
-                    for (var ρσ_Index368 of ρσ_Iter368) {
-                        touch = ρσ_Index368;
+                    var ρσ_Iter380 = ev.changedTouches;
+                    ρσ_Iter380 = ((typeof ρσ_Iter380[Symbol.iterator] === "function") ? (ρσ_Iter380 instanceof Map ? ρσ_Iter380.keys() : ρσ_Iter380) : Object.keys(ρσ_Iter380));
+                    for (var ρσ_Index380 of ρσ_Iter380) {
+                        touch = ρσ_Index380;
                         ongoing_touches[ρσ_bound_index(touch_id(touch), ongoing_touches)] = copy_touch(touch);
                         gesture_id += 1;
                     }
                 } else if (ev.type === "touchmove") {
-                    var ρσ_Iter369 = ev.changedTouches;
-                    ρσ_Iter369 = ((typeof ρσ_Iter369[Symbol.iterator] === "function") ? (ρσ_Iter369 instanceof Map ? ρσ_Iter369.keys() : ρσ_Iter369) : Object.keys(ρσ_Iter369));
-                    for (var ρσ_Index369 of ρσ_Iter369) {
-                        touch = ρσ_Index369;
+                    var ρσ_Iter381 = ev.changedTouches;
+                    ρσ_Iter381 = ((typeof ρσ_Iter381[Symbol.iterator] === "function") ? (ρσ_Iter381 instanceof Map ? ρσ_Iter381.keys() : ρσ_Iter381) : Object.keys(ρσ_Iter381));
+                    for (var ρσ_Index381 of ρσ_Iter381) {
+                        touch = ρσ_Index381;
                         t = ongoing_touches[ρσ_bound_index(touch_id(touch), ongoing_touches)];
                         if (t) {
                             update_touch(t, touch);
                         }
                     }
                 } else if (ev.type === "touchcancel") {
-                    var ρσ_Iter370 = ev.changedTouches;
-                    ρσ_Iter370 = ((typeof ρσ_Iter370[Symbol.iterator] === "function") ? (ρσ_Iter370 instanceof Map ? ρσ_Iter370.keys() : ρσ_Iter370) : Object.keys(ρσ_Iter370));
-                    for (var ρσ_Index370 of ρσ_Iter370) {
-                        touch = ρσ_Index370;
+                    var ρσ_Iter382 = ev.changedTouches;
+                    ρσ_Iter382 = ((typeof ρσ_Iter382[Symbol.iterator] === "function") ? (ρσ_Iter382 instanceof Map ? ρσ_Iter382.keys() : ρσ_Iter382) : Object.keys(ρσ_Iter382));
+                    for (var ρσ_Index382 of ρσ_Iter382) {
+                        touch = ρσ_Index382;
                         delete ongoing_touches[touch_id(touch)];
                     }
                 } else if (ev.type === "touchend") {
-                    var ρσ_Iter371 = ev.changedTouches;
-                    ρσ_Iter371 = ((typeof ρσ_Iter371[Symbol.iterator] === "function") ? (ρσ_Iter371 instanceof Map ? ρσ_Iter371.keys() : ρσ_Iter371) : Object.keys(ρσ_Iter371));
-                    for (var ρσ_Index371 of ρσ_Iter371) {
-                        touch = ρσ_Index371;
+                    var ρσ_Iter383 = ev.changedTouches;
+                    ρσ_Iter383 = ((typeof ρσ_Iter383[Symbol.iterator] === "function") ? (ρσ_Iter383 instanceof Map ? ρσ_Iter383.keys() : ρσ_Iter383) : Object.keys(ρσ_Iter383));
+                    for (var ρσ_Index383 of ρσ_Iter383) {
+                        touch = ρσ_Index383;
                         t = ongoing_touches[ρσ_bound_index(touch_id(touch), ongoing_touches)];
                         if (t) {
                             t.active = false;
@@ -48163,8 +49149,8 @@ return this.__repr__();
                 current = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({class_: "end-of-book-current-rating calibre-visually-hidden"})]);
                 stars = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({class_: "end-of-book-rating", role: "group", aria_labelledby: ensure_id(label, "end-of-book-rating-label"), aria_describedby: ensure_id(current, "end-of-book-current-rating"), style: "display: flex; justify-content: center; margin: 1rem 0; font-size: 2rem"})]);
                 star_style = "position: relative; margin: 0 0.2em; padding: 0; border: none; background: none; font: inherit; color: currentColor; cursor: pointer";
-                for (var ρσ_Index372 = 1; ρσ_Index372 < 6; ρσ_Index372++) {
-                    i = ρσ_Index372;
+                for (var ρσ_Index384 = 1; ρσ_Index384 < 6; ρσ_Index384++) {
+                    i = ρσ_Index384;
                     half = svgicon("star-half");
                     half.style.position = "absolute";
                     half.style.left = "0";
@@ -48294,10 +49280,10 @@ return this.__repr__();
             if (!c) {
                 return;
             }
-            var ρσ_Iter373 = c.querySelectorAll(".end-of-book-rating > button");
-            ρσ_Iter373 = ((typeof ρσ_Iter373[Symbol.iterator] === "function") ? (ρσ_Iter373 instanceof Map ? ρσ_Iter373.keys() : ρσ_Iter373) : Object.keys(ρσ_Iter373));
-            for (var ρσ_Index373 of ρσ_Iter373) {
-                b = ρσ_Index373;
+            var ρσ_Iter385 = c.querySelectorAll(".end-of-book-rating > button");
+            ρσ_Iter385 = ((typeof ρσ_Iter385[Symbol.iterator] === "function") ? (ρσ_Iter385 instanceof Map ? ρσ_Iter385.keys() : ρσ_Iter385) : Object.keys(ρσ_Iter385));
+            for (var ρσ_Index385 of ρσ_Iter385) {
+                b = ρσ_Index385;
                 full = int(b.dataset.stars) * 2;
                 b.firstChild.style.opacity = (full <= self.rating) ? "1" : "0.3";
                 b.lastChild.style.display = (full - 1 === self.rating) ? "inline" : "none";
@@ -48551,10 +49537,10 @@ return this.__repr__();
             epoch = 0;
             ans = null;
             new_annotations_map = null;
-            var ρσ_Iter374 = data;
-            ρσ_Iter374 = ((typeof ρσ_Iter374[Symbol.iterator] === "function") ? (ρσ_Iter374 instanceof Map ? ρσ_Iter374.keys() : ρσ_Iter374) : Object.keys(ρσ_Iter374));
-            for (var ρσ_Index374 of ρσ_Iter374) {
-                key = ρσ_Index374;
+            var ρσ_Iter386 = data;
+            ρσ_Iter386 = ((typeof ρσ_Iter386[Symbol.iterator] === "function") ? (ρσ_Iter386 instanceof Map ? ρσ_Iter386.keys() : ρσ_Iter386) : Object.keys(ρσ_Iter386));
+            for (var ρσ_Index386 of ρσ_Iter386) {
+                key = ρσ_Index386;
                 ρσ_unpack = ρσ_eslice(key.partition(":"), 2);
 ρσ_unpack = ρσ_unpack_asarray(2, ρσ_unpack);
                 book_id = ρσ_unpack[0];
@@ -48563,10 +49549,10 @@ return this.__repr__();
                     new_vals = data[(typeof key === "number" && key < 0) ? data.length + key : key];
                     last_read_positions = new_vals.last_read_positions;
                     new_annotations_map = new_vals.annotations_map;
-                    var ρσ_Iter375 = last_read_positions;
-                    ρσ_Iter375 = ((typeof ρσ_Iter375[Symbol.iterator] === "function") ? (ρσ_Iter375 instanceof Map ? ρσ_Iter375.keys() : ρσ_Iter375) : Object.keys(ρσ_Iter375));
-                    for (var ρσ_Index375 of ρσ_Iter375) {
-                        d = ρσ_Index375;
+                    var ρσ_Iter387 = last_read_positions;
+                    ρσ_Iter387 = ((typeof ρσ_Iter387[Symbol.iterator] === "function") ? (ρσ_Iter387 instanceof Map ? ρσ_Iter387.keys() : ρσ_Iter387) : Object.keys(ρσ_Iter387));
+                    for (var ρσ_Index387 of ρσ_Iter387) {
+                        d = ρσ_Index387;
                         if (d.device !== dev && d.epoch > epoch) {
                             epoch = d.epoch;
                             ans = d;
@@ -49390,6 +50376,7 @@ return this.__repr__();
             return this.__repr__();
         };
         Object.defineProperty(WordActionsOverlay.prototype, "__bases__", {value: []});
+        WordActionsOverlay.prototype.keeps_read_aloud = true;
 
         function PrefsOverlay() {
             if (this.ρσ_object_id === undefined) Object.defineProperty(this, "ρσ_object_id", {"value":++ρσ_object_counter});
@@ -49708,8 +50695,8 @@ return this.__repr__();
                 next_chapter_time = view.timers.time_for(next_length);
             }
             book_remaining_chars = remaining_chars;
-            for (var ρσ_Index376 = next_idx; ρσ_Index376 < spine.length; ρσ_Index376++) {
-                spine_idx = ρσ_Index376;
+            for (var ρσ_Index388 = next_idx; ρσ_Index388 < spine.length; ρσ_Index388++) {
+                spine_idx = ρσ_Index388;
                 book_remaining_chars += ρσ_exists.d((ρσ_expr_temp = book.manifest.files)[ρσ_bound_index(spine[(typeof spine_idx === "number" && spine_idx < 0) ? spine.length + spine_idx : spine_idx], ρσ_expr_temp)]).length || 0;
             }
             book_remaining_time = view.timers.time_for(book_remaining_chars);
@@ -49740,8 +50727,8 @@ return this.__repr__();
             chapter_times = view.timers.chapter_times;
             bar_data = [];
             max_time = 0;
-            for (var ρσ_Index377 = 0; ρσ_Index377 < spine.length; ρσ_Index377++) {
-                i = ρσ_Index377;
+            for (var ρσ_Index389 = 0; ρσ_Index389 < spine.length; ρσ_Index389++) {
+                i = ρσ_Index389;
                 name = spine[(typeof i === "number" && i < 0) ? spine.length + i : i];
                 length = ρσ_exists.d((ρσ_expr_temp = book.manifest.files)[(typeof name === "number" && name < 0) ? ρσ_expr_temp.length + name : name]).length || 0;
                 is_current = (i === current_idx || typeof i === "object" && ρσ_equals(i, current_idx));
@@ -49786,8 +50773,8 @@ return this.__repr__();
             graph_section.appendChild(ρσ_interpolate_kwargs.call(E, E.div, [_("Chapter reading times")].concat([ρσ_desugar_kwargs({style: "font-size: smaller; font-weight: bold; margin-bottom: 0.5ex"})])));
             if (max_time > 0) {
                 bars_row = ρσ_interpolate_kwargs.call(E, E.div, [ρσ_desugar_kwargs({style: "display: flex; align-items: flex-end; overflow-x: auto; " + ("border-bottom: var(--calibre-border-style-strong); min-height: " + ρσ_str.format("{}", BAR_H + 4) + "px; padding-top: 4px")})]);
-                for (var ρσ_Index378 = 0; ρσ_Index378 < bar_data.length; ρσ_Index378++) {
-                    i = ρσ_Index378;
+                for (var ρσ_Index390 = 0; ρσ_Index390 < bar_data.length; ρσ_Index390++) {
+                    i = ρσ_Index390;
                     bd = bar_data[(typeof i === "number" && i < 0) ? bar_data.length + i : i];
                     t = bd.t;
                     if (t !== null && t > 0) {
@@ -50268,10 +51255,10 @@ return this.__repr__();
                 }
                 container.lastChild.appendChild(table);
                 render_metadata(mi, table, null, "html { font-size: " + ρσ_str.format("{}", document.documentElement.style.fontSize) + " }");
-                var ρσ_Iter379 = table.querySelectorAll("a[href]");
-                ρσ_Iter379 = ((typeof ρσ_Iter379[Symbol.iterator] === "function") ? (ρσ_Iter379 instanceof Map ? ρσ_Iter379.keys() : ρσ_Iter379) : Object.keys(ρσ_Iter379));
-                for (var ρσ_Index379 of ρσ_Iter379) {
-                    a = ρσ_Index379;
+                var ρσ_Iter391 = table.querySelectorAll("a[href]");
+                ρσ_Iter391 = ((typeof ρσ_Iter391[Symbol.iterator] === "function") ? (ρσ_Iter391 instanceof Map ? ρσ_Iter391.keys() : ρσ_Iter391) : Object.keys(ρσ_Iter391));
+                for (var ρσ_Index391 of ρσ_Iter391) {
+                    a = ρσ_Index391;
                     a.removeAttribute("href");
                     a.removeAttribute("title");
                     a.classList.remove("blue-link");
@@ -50536,6 +51523,8 @@ return this.__repr__();
         var SearchOverlay = ρσ_modules["read_book.search"].SearchOverlay;
 
         var SelectionBar = ρσ_modules["read_book.selection_bar"].SelectionBar;
+
+        var update_long_tap_duration = ρσ_modules["read_book.settings"].update_long_tap_duration;
 
         var create_shortcut_map = ρσ_modules["read_book.shortcuts"].create_shortcut_map;
 
@@ -50841,6 +51830,7 @@ return this.__repr__();
             this.show_next_spine_item = View.prototype.show_next_spine_item.bind(this);
             this.on_next_spine_item = View.prototype.on_next_spine_item.bind(this);
             this.iframe_rect = View.prototype.iframe_rect.bind(this);
+            this.page_rect = View.prototype.page_rect.bind(this);
             this.on_page_turn = View.prototype.on_page_turn.bind(this);
             this.page_turn_ready = View.prototype.page_turn_ready.bind(this);
             this.on_end_of_book = View.prototype.on_end_of_book.bind(this);
@@ -50889,10 +51879,10 @@ return this.__repr__();
                 "get": function overlay_prevents_navigation() {
                     var self = this;
                     var x;
-                    var ρσ_Iter380 = self.modal_overlays;
-                    ρσ_Iter380 = ((typeof ρσ_Iter380[Symbol.iterator] === "function") ? (ρσ_Iter380 instanceof Map ? ρσ_Iter380.keys() : ρσ_Iter380) : Object.keys(ρσ_Iter380));
-                    for (var ρσ_Index380 of ρσ_Iter380) {
-                        x = ρσ_Index380;
+                    var ρσ_Iter392 = self.modal_overlays;
+                    ρσ_Iter392 = ((typeof ρσ_Iter392[Symbol.iterator] === "function") ? (ρσ_Iter392 instanceof Map ? ρσ_Iter392.keys() : ρσ_Iter392) : Object.keys(ρσ_Iter392));
+                    for (var ρσ_Index392 of ρσ_Iter392) {
+                        x = ρσ_Index392;
                         if (x.is_visible && x.prevent_navigation) {
                             return true;
                         }
@@ -50949,7 +51939,7 @@ return this.__repr__();
             self.current_toc_node = self.current_toc_toplevel_node = self.current_toc_parent_node = null;
             self.current_toc_families = [];
             self.report_cfi_callbacks = Object.create(null);
-            self.page_turn_old_rect = null;
+            self.page_turn_old_rect = self.page_turn_old_page_rect = null;
             self.get_cfi_counter = 0;
             self.show_loading_callback_timer = null;
             self.timer_ids = (function(){
@@ -51284,10 +52274,10 @@ return this.__repr__();
                 ρσ_d["location"] = location;
                 return ρσ_d;
             }).call(this);
-            var ρσ_Iter381 = [ "deltaX", "deltaY", "deltaMode", "altKey", "ctrlKey", "shiftKey", "metaKey" ];
-            ρσ_Iter381 = ((typeof ρσ_Iter381[Symbol.iterator] === "function") ? (ρσ_Iter381 instanceof Map ? ρσ_Iter381.keys() : ρσ_Iter381) : Object.keys(ρσ_Iter381));
-            for (var ρσ_Index381 of ρσ_Iter381) {
-                attr = ρσ_Index381;
+            var ρσ_Iter393 = [ "deltaX", "deltaY", "deltaMode", "altKey", "ctrlKey", "shiftKey", "metaKey" ];
+            ρσ_Iter393 = ((typeof ρσ_Iter393[Symbol.iterator] === "function") ? (ρσ_Iter393 instanceof Map ? ρσ_Iter393.keys() : ρσ_Iter393) : Object.keys(ρσ_Iter393));
+            for (var ρσ_Index393 of ρσ_Iter393) {
+                attr = ρσ_Index393;
                 evt[(typeof attr === "number" && attr < 0) ? evt.length + attr : attr] = event[(typeof attr === "number" && attr < 0) ? event.length + attr : attr];
             }
             ρσ_interpolate_kwargs.call(self.iframe_wrapper, self.iframe_wrapper.send_message, ["fake_wheel_event"].concat([ρσ_desugar_kwargs({evt: evt})]));
@@ -51393,7 +52383,7 @@ return this.__repr__();
         });
         View.prototype.overlay_visibility_changed = function overlay_visibility_changed(visible) {
             var self = this;
-            var x;
+            var panel, keep_read_aloud, x;
             if (self.iframe_wrapper.send_message) {
                 ρσ_interpolate_kwargs.call(self.iframe_wrapper, self.iframe_wrapper.send_message, ["overlay_visibility_changed"].concat([ρσ_desugar_kwargs({visible: visible})]));
             }
@@ -51401,11 +52391,15 @@ return this.__repr__();
                 ui_operations.overlay_visibility_changed(visible);
             }
             if (visible) {
-                var ρσ_Iter382 = self.modal_overlays;
-                ρσ_Iter382 = ((typeof ρσ_Iter382[Symbol.iterator] === "function") ? (ρσ_Iter382 instanceof Map ? ρσ_Iter382.keys() : ρσ_Iter382) : Object.keys(ρσ_Iter382));
-                for (var ρσ_Index382 of ρσ_Iter382) {
-                    x = ρσ_Index382;
-                    x.hide();
+                panel = (self.overlay.panels.length) ? (ρσ_expr_temp = self.overlay.panels)[ρσ_expr_temp.length-1] : null;
+                keep_read_aloud = panel !== null && panel.keeps_read_aloud === true;
+                var ρσ_Iter394 = self.modal_overlays;
+                ρσ_Iter394 = ((typeof ρσ_Iter394[Symbol.iterator] === "function") ? (ρσ_Iter394 instanceof Map ? ρσ_Iter394.keys() : ρσ_Iter394) : Object.keys(ρσ_Iter394));
+                for (var ρσ_Index394 of ρσ_Iter394) {
+                    x = ρσ_Index394;
+                    if (!keep_read_aloud || x !== self.read_aloud) {
+                        x.hide();
+                    }
                 }
             } else {
                 self.selection_bar.update_position();
@@ -51586,6 +52580,7 @@ return this.__repr__();
             if (ui_operations.selection_changed) {
                 ui_operations.selection_changed(self.currently_showing.selection.text, self.currently_showing.selection.annot_id);
             }
+            self.read_aloud.selection_changed(data.empty, data.selection_change_caused_by_search);
             self.selection_bar.update_position();
         };
         if (!View.prototype.on_selection_change.__argnames__) Object.defineProperties(View.prototype.on_selection_change, {
@@ -51739,10 +52734,10 @@ return this.__repr__();
         View.prototype.focus_iframe = function focus_iframe() {
             var self = this;
             var x;
-            var ρσ_Iter383 = self.modal_overlays;
-            ρσ_Iter383 = ((typeof ρσ_Iter383[Symbol.iterator] === "function") ? (ρσ_Iter383 instanceof Map ? ρσ_Iter383.keys() : ρσ_Iter383) : Object.keys(ρσ_Iter383));
-            for (var ρσ_Index383 of ρσ_Iter383) {
-                x = ρσ_Index383;
+            var ρσ_Iter395 = self.modal_overlays;
+            ρσ_Iter395 = ((typeof ρσ_Iter395[Symbol.iterator] === "function") ? (ρσ_Iter395 instanceof Map ? ρσ_Iter395.keys() : ρσ_Iter395) : Object.keys(ρσ_Iter395));
+            for (var ρσ_Index395 of ρσ_Iter395) {
+                x = ρσ_Index395;
                 if (x.is_visible) {
                     x.focus();
                     return;
@@ -51757,20 +52752,20 @@ return this.__repr__();
             var self = this;
             var x;
             if (self.book.manifest.has_smil) {
-                var ρσ_Iter384 = self.modal_overlays;
-                ρσ_Iter384 = ((typeof ρσ_Iter384[Symbol.iterator] === "function") ? (ρσ_Iter384 instanceof Map ? ρσ_Iter384.keys() : ρσ_Iter384) : Object.keys(ρσ_Iter384));
-                for (var ρσ_Index384 of ρσ_Iter384) {
-                    x = ρσ_Index384;
+                var ρσ_Iter396 = self.modal_overlays;
+                ρσ_Iter396 = ((typeof ρσ_Iter396[Symbol.iterator] === "function") ? (ρσ_Iter396 instanceof Map ? ρσ_Iter396.keys() : ρσ_Iter396) : Object.keys(ρσ_Iter396));
+                for (var ρσ_Index396 of ρσ_Iter396) {
+                    x = ρσ_Index396;
                     if (x !== self.read_audio_ebook) {
                         x.hide();
                     }
                 }
                 self.read_audio_ebook.show();
             } else {
-                var ρσ_Iter385 = self.modal_overlays;
-                ρσ_Iter385 = ((typeof ρσ_Iter385[Symbol.iterator] === "function") ? (ρσ_Iter385 instanceof Map ? ρσ_Iter385.keys() : ρσ_Iter385) : Object.keys(ρσ_Iter385));
-                for (var ρσ_Index385 of ρσ_Iter385) {
-                    x = ρσ_Index385;
+                var ρσ_Iter397 = self.modal_overlays;
+                ρσ_Iter397 = ((typeof ρσ_Iter397[Symbol.iterator] === "function") ? (ρσ_Iter397 instanceof Map ? ρσ_Iter397.keys() : ρσ_Iter397) : Object.keys(ρσ_Iter397));
+                for (var ρσ_Index397 of ρσ_Iter397) {
+                    x = ρσ_Index397;
                     if (x !== self.read_aloud) {
                         x.hide();
                     }
@@ -51804,10 +52799,10 @@ return this.__repr__();
             if (self.hints.is_visible) {
                 self.hints.hide();
             } else {
-                var ρσ_Iter386 = self.modal_overlays;
-                ρσ_Iter386 = ((typeof ρσ_Iter386[Symbol.iterator] === "function") ? (ρσ_Iter386 instanceof Map ? ρσ_Iter386.keys() : ρσ_Iter386) : Object.keys(ρσ_Iter386));
-                for (var ρσ_Index386 of ρσ_Iter386) {
-                    x = ρσ_Index386;
+                var ρσ_Iter398 = self.modal_overlays;
+                ρσ_Iter398 = ((typeof ρσ_Iter398[Symbol.iterator] === "function") ? (ρσ_Iter398 instanceof Map ? ρσ_Iter398.keys() : ρσ_Iter398) : Object.keys(ρσ_Iter398));
+                for (var ρσ_Index398 of ρσ_Iter398) {
+                    x = ρσ_Index398;
                     if (x !== self.hints) {
                         x.hide();
                     }
@@ -52016,10 +53011,10 @@ return this.__repr__();
                 iframe.style.colorScheme = (self.current_color_scheme.is_dark_theme) ? "dark" : "light";
             }
             is_dark_theme(self.current_color_scheme.is_dark_theme);
-            var ρσ_Iter387 = "left top right bottom".split(" ");
-            ρσ_Iter387 = ((typeof ρσ_Iter387[Symbol.iterator] === "function") ? (ρσ_Iter387 instanceof Map ? ρσ_Iter387.keys() : ρσ_Iter387) : Object.keys(ρσ_Iter387));
-            for (var ρσ_Index387 of ρσ_Iter387) {
-                which = ρσ_Index387;
+            var ρσ_Iter399 = "left top right bottom".split(" ");
+            ρσ_Iter399 = ((typeof ρσ_Iter399[Symbol.iterator] === "function") ? (ρσ_Iter399 instanceof Map ? ρσ_Iter399.keys() : ρσ_Iter399) : Object.keys(ρσ_Iter399));
+            for (var ρσ_Index399 of ρσ_Iter399) {
+                which = ρσ_Index399;
                 m = document.getElementById("book-{}-margin".format(which));
                 s = m.style;
                 mc = ans[ρσ_bound_index("margin_" + ρσ_str.format("{}", which) + "", ans)];
@@ -52034,10 +53029,10 @@ return this.__repr__();
                 }
             }
             sd = get_session_data();
-            var ρσ_Iter388 = [ iframe, iframe.parentNode ];
-            ρσ_Iter388 = ((typeof ρσ_Iter388[Symbol.iterator] === "function") ? (ρσ_Iter388 instanceof Map ? ρσ_Iter388.keys() : ρσ_Iter388) : Object.keys(ρσ_Iter388));
-            for (var ρσ_Index388 of ρσ_Iter388) {
-                node = ρσ_Index388;
+            var ρσ_Iter400 = [ iframe, iframe.parentNode ];
+            ρσ_Iter400 = ((typeof ρσ_Iter400[Symbol.iterator] === "function") ? (ρσ_Iter400 instanceof Map ? ρσ_Iter400.keys() : ρσ_Iter400) : Object.keys(ρσ_Iter400));
+            for (var ρσ_Index400 of ρσ_Iter400) {
+                node = ρσ_Index400;
                 node.style.backgroundColor = "transparent";
                 node.style.backgroundImage = "none";
             }
@@ -52050,10 +53045,10 @@ return this.__repr__();
                     rgba = cached_color_to_rgba(ans.background);
                     bg_image_fade = "rgba(" + ρσ_str.format("{}", rgba[0]) + ", " + ρσ_str.format("{}", rgba[1]) + ", " + ρσ_str.format("{}", rgba[2]) + ", " + ρσ_str.format("{}", fade / 100) + ")";
                     iframe.parentNode.style.backgroundColor = bg_image_fade;
-                    var ρσ_Iter389 = "left right".split(" ");
-                    ρσ_Iter389 = ((typeof ρσ_Iter389[Symbol.iterator] === "function") ? (ρσ_Iter389 instanceof Map ? ρσ_Iter389.keys() : ρσ_Iter389) : Object.keys(ρσ_Iter389));
-                    for (var ρσ_Index389 of ρσ_Iter389) {
-                        which = ρσ_Index389;
+                    var ρσ_Iter401 = "left right".split(" ");
+                    ρσ_Iter401 = ((typeof ρσ_Iter401[Symbol.iterator] === "function") ? (ρσ_Iter401 instanceof Map ? ρσ_Iter401.keys() : ρσ_Iter401) : Object.keys(ρσ_Iter401));
+                    for (var ρσ_Index401 of ρσ_Iter401) {
+                        which = ρσ_Index401;
                         ms = document.getElementById("book-" + ρσ_str.format("{}", which) + "-margin").style;
                         if (ms.backgroundColor === "transparent") {
                             ms.backgroundColor = bg_image_fade;
@@ -52237,6 +53232,7 @@ return this.__repr__();
                     self.annotations_manager.set_bookmarks(bm || []);
                 }
                 self.annotations_manager.set_highlights(hl || []);
+                self.annotations_manager.clear_unanchored_highlights();
                 if (runtime.is_standalone_viewer) {
                     add_book_to_recently_viewed(book);
                 }
@@ -52368,6 +53364,7 @@ return this.__repr__();
                 ρσ_d["scroll_stop_boundaries"] = sd.get("scroll_stop_boundaries");
                 ρσ_d["reverse_page_turn_zones"] = sd.get("reverse_page_turn_zones");
                 ρσ_d["gesture_overrides"] = sd.get("gesture_overrides");
+                ρσ_d["long_tap_duration"] = sd.get("long_tap_duration");
                 return ρσ_d;
             }).call(this);
         };
@@ -52416,6 +53413,7 @@ return this.__repr__();
                 ρσ_d["animated"] = !!animated;
                 return ρσ_d;
             }).call(this);
+            update_long_tap_duration(self.currently_showing.settings.long_tap_duration);
             self.timers.set_chapter(name);
             self.show_loading();
             set_current_spine_item(name);
@@ -52475,10 +53473,10 @@ return this.__repr__();
             page = total_length * frac;
             chapter_frac = 0;
             chapter_name = null;
-            var ρσ_Iter390 = self.book.manifest.spine;
-            ρσ_Iter390 = ((typeof ρσ_Iter390[Symbol.iterator] === "function") ? (ρσ_Iter390 instanceof Map ? ρσ_Iter390.keys() : ρσ_Iter390) : Object.keys(ρσ_Iter390));
-            for (var ρσ_Index390 of ρσ_Iter390) {
-                name = ρσ_Index390;
+            var ρσ_Iter402 = self.book.manifest.spine;
+            ρσ_Iter402 = ((typeof ρσ_Iter402[Symbol.iterator] === "function") ? (ρσ_Iter402 instanceof Map ? ρσ_Iter402.keys() : ρσ_Iter402) : Object.keys(ρσ_Iter402));
+            for (var ρσ_Index402 of ρσ_Iter402) {
+                name = ρσ_Index402;
                 chapter_length = ρσ_exists.d((ρσ_expr_temp = self.book.manifest.files)[(typeof name === "number" && name < 0) ? ρσ_expr_temp.length + name : name]).length || 0;
                 chapter_end_page = chapter_start_page + chapter_length;
                 if (chapter_start_page <= page && page <= chapter_end_page) {
@@ -52685,10 +53683,10 @@ return this.__repr__();
                     found = true;
                     return;
                 }
-                var ρσ_Iter391 = x.children;
-                ρσ_Iter391 = ((typeof ρσ_Iter391[Symbol.iterator] === "function") ? (ρσ_Iter391 instanceof Map ? ρσ_Iter391.keys() : ρσ_Iter391) : Object.keys(ρσ_Iter391));
-                for (var ρσ_Index391 of ρσ_Iter391) {
-                    c = ρσ_Index391;
+                var ρσ_Iter403 = x.children;
+                ρσ_Iter403 = ((typeof ρσ_Iter403[Symbol.iterator] === "function") ? (ρσ_Iter403 instanceof Map ? ρσ_Iter403.keys() : ρσ_Iter403) : Object.keys(ρσ_Iter403));
+                for (var ρσ_Index403 of ρσ_Iter403) {
+                    c = ρσ_Index403;
                     process_node(c);
                 }
             };
@@ -52829,11 +53827,24 @@ return this.__repr__();
         if (!View.prototype.iframe_rect.__module__) Object.defineProperties(View.prototype.iframe_rect, {
             __module__ : {value: "read_book.view"}
         });
+        View.prototype.page_rect = function page_rect() {
+            var self = this;
+            var l, r, t, b;
+            l = document.getElementById("book-left-margin").getBoundingClientRect();
+            r = document.getElementById("book-right-margin").getBoundingClientRect();
+            t = document.getElementById("book-top-margin").getBoundingClientRect();
+            b = document.getElementById("book-bottom-margin").getBoundingClientRect();
+            return [ l.left, t.top, r.right - l.left, b.bottom - t.top ];
+        };
+        if (!View.prototype.page_rect.__module__) Object.defineProperties(View.prototype.page_rect, {
+            __module__ : {value: "read_book.view"}
+        });
         View.prototype.on_page_turn = function on_page_turn(data) {
             var self = this;
             var params;
             if (data.which === "snapshot") {
                 self.page_turn_old_rect = self.iframe_rect();
+                self.page_turn_old_page_rect = self.page_rect();
                 if (ui_operations.page_turn) {
                     ui_operations.page_turn("snapshot", (function(){
                         var ρσ_d = Object.create(null);
@@ -52853,10 +53864,12 @@ return this.__repr__();
                     if (params) {
                         params.old_rect = self.page_turn_old_rect || self.iframe_rect();
                         params.new_rect = self.iframe_rect();
+                        params.old_page_rect = self.page_turn_old_page_rect || self.page_rect();
+                        params.new_page_rect = self.page_rect();
                     }
                     ui_operations.page_turn(data.which, params);
                 }
-                self.page_turn_old_rect = null;
+                self.page_turn_old_rect = self.page_turn_old_page_rect = null;
             } else if (data.which === "load_timeout") {
                 if (self.currently_showing.loading) {
                     self.iframe.style.visibility = "hidden";
@@ -53128,10 +54141,10 @@ return this.__repr__();
                 __module__ : {value: "read_book.view"}
             });
 
-            var ρσ_Iter392 = [ "left", "right", "top", "bottom" ];
-            ρσ_Iter392 = ((typeof ρσ_Iter392[Symbol.iterator] === "function") ? (ρσ_Iter392 instanceof Map ? ρσ_Iter392.keys() : ρσ_Iter392) : Object.keys(ρσ_Iter392));
-            for (var ρσ_Index392 of ρσ_Iter392) {
-                edge = ρσ_Index392;
+            var ρσ_Iter404 = [ "left", "right", "top", "bottom" ];
+            ρσ_Iter404 = ((typeof ρσ_Iter404[Symbol.iterator] === "function") ? (ρσ_Iter404 instanceof Map ? ρσ_Iter404.keys() : ρσ_Iter404) : Object.keys(ρσ_Iter404));
+            for (var ρσ_Index404 of ρσ_Iter404) {
+                edge = ρσ_Index404;
                 div = document.getElementById("book-" + ρσ_str.format("{}", edge) + "-margin");
                 if (div) {
                     tname = (ρσ_expr_temp = (function(){
@@ -53175,10 +54188,10 @@ return this.__repr__();
             }
             if (runtime.is_standalone_viewer) {
                 r = [];
-                var ρσ_Iter393 = self.current_toc_families;
-                ρσ_Iter393 = ((typeof ρσ_Iter393[Symbol.iterator] === "function") ? (ρσ_Iter393 instanceof Map ? ρσ_Iter393.keys() : ρσ_Iter393) : Object.keys(ρσ_Iter393));
-                for (var ρσ_Index393 of ρσ_Iter393) {
-                    fam = ρσ_Index393;
+                var ρσ_Iter405 = self.current_toc_families;
+                ρσ_Iter405 = ((typeof ρσ_Iter405[Symbol.iterator] === "function") ? (ρσ_Iter405 instanceof Map ? ρσ_Iter405.keys() : ρσ_Iter405) : Object.keys(ρσ_Iter405));
+                for (var ρσ_Index405 of ρσ_Iter405) {
+                    fam = ρσ_Index405;
                     if (fam.length) {
                         r.push(fam[fam.length-1].id);
                     }
@@ -53284,10 +54297,10 @@ return this.__repr__();
         View.prototype.on_content_loaded = function on_content_loaded(data) {
             var self = this;
             var x;
-            var ρσ_Iter394 = self.modal_overlays;
-            ρσ_Iter394 = ((typeof ρσ_Iter394[Symbol.iterator] === "function") ? (ρσ_Iter394 instanceof Map ? ρσ_Iter394.keys() : ρσ_Iter394) : Object.keys(ρσ_Iter394));
-            for (var ρσ_Index394 of ρσ_Iter394) {
-                x = ρσ_Index394;
+            var ρσ_Iter406 = self.modal_overlays;
+            ρσ_Iter406 = ((typeof ρσ_Iter406[Symbol.iterator] === "function") ? (ρσ_Iter406 instanceof Map ? ρσ_Iter406.keys() : ρσ_Iter406) : Object.keys(ρσ_Iter406));
+            for (var ρσ_Index406 of ρσ_Iter406) {
+                x = ρσ_Index406;
                 if (!x.dont_hide_on_content_loaded) {
                     x.hide();
                 }
@@ -53310,10 +54323,10 @@ return this.__repr__();
             if (self.read_aloud.is_visible) {
                 self.read_aloud.play_after_load();
             }
-            var ρσ_Iter395 = self.currently_showing.on_load;
-            ρσ_Iter395 = ((typeof ρσ_Iter395[Symbol.iterator] === "function") ? (ρσ_Iter395 instanceof Map ? ρσ_Iter395.keys() : ρσ_Iter395) : Object.keys(ρσ_Iter395));
-            for (var ρσ_Index395 of ρσ_Iter395) {
-                x = ρσ_Index395;
+            var ρσ_Iter407 = self.currently_showing.on_load;
+            ρσ_Iter407 = ((typeof ρσ_Iter407[Symbol.iterator] === "function") ? (ρσ_Iter407 instanceof Map ? ρσ_Iter407.keys() : ρσ_Iter407) : Object.keys(ρσ_Iter407));
+            for (var ρσ_Index407 of ρσ_Iter407) {
+                x = ρσ_Index407;
                 x();
             }
             self.currently_showing.on_load = [];
@@ -53890,10 +54903,10 @@ return this.__repr__();
             var self = this;
             var defaults, val, key;
             defaults = session_defaults();
-            var ρσ_Iter396 = Object.keys(changes);
-            ρσ_Iter396 = ((typeof ρσ_Iter396[Symbol.iterator] === "function") ? (ρσ_Iter396 instanceof Map ? ρσ_Iter396.keys() : ρσ_Iter396) : Object.keys(ρσ_Iter396));
-            for (var ρσ_Index396 of ρσ_Iter396) {
-                key = ρσ_Index396;
+            var ρσ_Iter408 = Object.keys(changes);
+            ρσ_Iter408 = ((typeof ρσ_Iter408[Symbol.iterator] === "function") ? (ρσ_Iter408 instanceof Map ? ρσ_Iter408.keys() : ρσ_Iter408) : Object.keys(ρσ_Iter408));
+            for (var ρσ_Index408 of ρσ_Iter408) {
+                key = ρσ_Index408;
                 val = changes[(typeof key === "number" && key < 0) ? changes.length + key : key];
                 if (val === null) {
                     (ρσ_expr_temp = self.data)[(typeof key === "number" && key < 0) ? ρσ_expr_temp.length + key : key] = clone(defaults[(typeof key === "number" && key < 0) ? defaults.length + key : key]);
@@ -54901,6 +55914,16 @@ return this.__repr__();
                 };
                 if (!ρσ_anonfunc.__argnames__) Object.defineProperties(ρσ_anonfunc, {
                     __argnames__ : {value: ["amap"]},
+                    __module__ : {value: null}
+                });
+                return ρσ_anonfunc;
+            })();
+            ui_operations.highlights_unanchored = (function() {
+                var ρσ_anonfunc = function (uuids) {
+                    to_python.highlights_unanchored(uuids);
+                };
+                if (!ρσ_anonfunc.__argnames__) Object.defineProperties(ρσ_anonfunc, {
+                    __argnames__ : {value: ["uuids"]},
                     __module__ : {value: null}
                 });
                 return ρσ_anonfunc;

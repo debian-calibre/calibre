@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-DEBUG" "1" "dezembro 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-DEBUG" "1" "dezembro 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-debug \- calibre-debug
 .INDENT 0.0
@@ -52,7 +52,7 @@ Tudo após \fB\-\-\fP será passado ao script como parâmetro.
 Também pode usar \fBcalibre\-debug\fP como uma linha Shebang em scripts, tal como:
 .INDENT 0.0
 .INDENT 3.5
-#!/usr/bin/env \-S \fBcalibre\-debug\fP \-e \fB\-\-\fP \-\-
+#!/usr/bin/env \-S \fBcalibre\-debug\fP \-e \fB\-\-\fP \fB\-\-\fP
 .UNINDENT
 .UNINDENT
 .sp
@@ -81,7 +81,7 @@ Depurar deteção de dispositivos
 .INDENT 0.0
 .TP
 .B \-\-default\-programs
-Retirar o Calibre do registo de programas predefinidos do Windows \fB\-\-default\-programs\fP = \fB(register|unregister)\fP
+Retirar o Calibre do registo de programas predefinidos do Windows \fB\-\-default\-programs\fP\fB=(register|unregister)\fP
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -101,7 +101,7 @@ Executar o código Python no ficheiro.
 .INDENT 0.0
 .TP
 .B \-\-explode\-book, \-x
-Desconstruir o livro para a pasta especificada. Uso: \-x file.epub output_dir Exporta o livro sob a forma de uma coleção de ficheiros HTML e metadados, que poderá editar utilizando ferramentas adequadas à edição de HTML. Aplicável a ficheiros no formato EPUB, AZW3, HTMLZ e DOCX.
+Explode the book into the specified folder. Usage: \-x file.epub output_dir Unpacks the book into the specified folder for editing. The files depend on the input format. For EPUB, AZW3 and HTMLZ files, these are HTML files and metadata, which you can edit using standard HTML editing tools. For DOCX files, edit the WordprocessingML in word/document.xml. Use an empty folder, as when imploding, all files in the folder are included in the book, even ones the book does not reference.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -126,7 +126,7 @@ mostrar esta mensagem de ajuda e sair
 .INDENT 0.0
 .TP
 .B \-\-implode\-book, \-i
-Implodir um livro previamente desconstruído. Uso: \-i output_dir file.epub Importa o livro a partir dos ficheiros que se encontram na output_dir que foram criados por uma invocação prévia de \fB\-\-explode\-book\fP\&. Assegure\-se de que especifica o mesmo tipo de ficheiro que usou aquando da desconstrução (explosão).
+Implode a previously exploded book. Usage: \-i output_dir file.epub Imports the book from the files in output_dir which must have been created by a previous call to \fB\-\-explode\-book\fP\&. Be sure to specify the same file type as was used when exploding. Note that all files in output_dir are included in the book.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -141,7 +141,7 @@ Inspecionar ficheiro(s) MOBI nas localizações especificadas
 .INDENT 0.0
 .TP
 .B \-\-kepubify
-Converter o ficheiro EPUB especificado para KEPUB sem fazer uma conversão completa. É isto que o driver Kobo faz ao enviar ficheiros para o dispositivo.
+Convert the specified EPUB file to KEPUB without doing a full conversion. This is what the Kobo driver does when sending files to the device. The output is saved next to the input, for example, book.epub is converted to book.kepub.epub. An existing output file is replaced.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -181,7 +181,7 @@ Testar módulos binário na produção
 .INDENT 0.0
 .TP
 .B \-\-un\-kepubify
-Converter o ficheiro KEPUB especificado para EPUB sem fazer uma conversão completa. É isto que o driver Kobo faz ao importar ficheiros do dispositivo.
+Convert the specified KEPUB file to EPUB without doing a full conversion. This is what the Kobo driver does when importing files from the device. The output is saved next to the input, for example, book.kepub.epub is converted to book.epub. An existing output file is replaced.
 .UNINDENT
 .INDENT 0.0
 .TP

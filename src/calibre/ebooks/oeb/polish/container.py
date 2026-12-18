@@ -35,6 +35,7 @@ from calibre.ebooks.mobi import MobiError
 from calibre.ebooks.mobi.reader.headers import MetadataHeader
 from calibre.ebooks.oeb.base import (
     DC11_NS,
+    EPUB,
     OEB_DOCS,
     OEB_STYLES,
     OPF,
@@ -175,6 +176,20 @@ def href_to_name(href: str | None, root: str, base: str | None = None) -> str | 
         return unicodedata.normalize('NFC', abspath_to_name(fullpath, root))
     except ValueError:
         return None
+
+
+SMIL_MIME = 'application/smil+xml'
+
+
+def iter_smil_links(root: etree._Element) -> Iterator[tuple[etree._Element, str, str]]:
+    """Iterate over the links in an EPUB 3 media overlay (SMIL) document,
+    yielding (element, attribute name, link). These are the src attributes of
+    the text and audio elements and the epub:textref attributes."""
+    textref = EPUB('textref')
+    for elem in root.iter('*'):
+        for attr in ('src', textref):
+            if link := elem.get(attr):
+                yield elem, attr, link
 
 
 def seconds_to_timestamp(duration: float) -> str:
@@ -465,7 +480,7 @@ class Container(ContainerBase):  # {{{
     def make_name_unique(self, name: str) -> str:
         """Ensure that `name` does not already exist in this book. If it does, return a modified version that does not exist."""
         counter = count()
-        while self.has_name_case_insensitive(name) or self.manifest_has_name(name):
+        while self.has_name_case_insensitive(name) or self.manifest_has_name(name) or self.exists(name):
             c = next(counter) + 1
             base, ext = name.rpartition('.')[::2]
             if c > 1:
@@ -581,7 +596,8 @@ class Container(ContainerBase):  # {{{
         and is replaced only if replace_func returns a URL of the same form.
 
         Links in SVG images, such as the href of <image> elements, are
-        replaced with file_type set to 'svg'."""
+        replaced with file_type set to 'svg'. Links in EPUB 3 media overlays
+        are replaced with file_type set to 'smil'."""
         media_type = self.mime_map.get(name, guess_type(name))
         if name == self.opf_name:
             replace_func.file_type = 'opf'
@@ -608,6 +624,12 @@ class Container(ContainerBase):  # {{{
             replace_func.file_type = 'svg'
             if (root := self.parsed_svg(name)) is not None:
                 rewrite_links(root, replace_func)
+        elif media_type.lower() == SMIL_MIME:
+            replace_func.file_type = 'smil'
+            root = self.parsed(name)
+            assert isinstance(root, etree._Element)
+            for elem, attr, link in iter_smil_links(root):
+                elem.set(attr, replace_func(link))
         elif media_type.lower() == guess_type('toc.ncx'):
             replace_func.file_type = 'ncx'
             root = self.parsed(name)
@@ -628,9 +650,15 @@ class Container(ContainerBase):  # {{{
     def iterlinks(self, name: str, get_line_numbers: bool = True) -> Iterator[tuple[str | None, int | None, int] | str | None]:
         """Iterate over all links in name. If get_line_numbers is True the
         yields results of the form (link, line_number, offset). Where
-        line_number is the line_number at which the link occurs and offset is
-        the number of characters from the start of the line. Note that offset
-        could actually encompass several lines if not zero."""
+        line_number is the line_number at which the link occurs. The meaning of
+        offset depends on the file type and link syntax. For stylesheets, it is
+        the number of characters from the start of the line. For links in
+        (X)HTML attributes, such as href, and in the OPF, NCX and SMIL files, it
+        is always zero, regardless of the position of the link in the line. For
+        links in srcset attributes and in CSS inside (X)HTML, it is the number
+        of characters from the start of the attribute value or element text,
+        which could encompass several lines. So do not use it as a column
+        number in the source."""
         media_type = self.mime_map.get(name, guess_type(name))
         if name == self.opf_name:
             for elem in self.opf_xpath('//*[@href]'):
@@ -656,6 +684,11 @@ class Container(ContainerBase):  # {{{
                             yield link, lnum, col
             else:
                 yield from iter_urls(self.parsed_stylesheet(name))
+        elif media_type.lower() == SMIL_MIME:
+            root = self.parsed(name)
+            assert isinstance(root, etree._Element)
+            for elem, attr, link in iter_smil_links(root):
+                yield (link, elem.sourceline, 0) if get_line_numbers else link
         elif media_type.lower() == guess_type('toc.ncx'):
             root = self.parsed(name)
             assert isinstance(root, etree._Element)
@@ -778,7 +811,10 @@ class Container(ContainerBase):  # {{{
         """
         Return the raw data corresponding to the file specified by name
 
-        :param decode: If True and the file has a text based MIME type, decode it and return a unicode object instead of raw bytes.
+        :param decode: If True and the file is an HTML file, a stylesheet, plain text (:code:`text/plain`) or
+            XML (a MIME type ending in :code:`+xml` or :code:`/xml`), decode it and return a unicode object instead of raw bytes.
+            Other files, including other text based MIME types such as :code:`text/javascript` and :code:`text/csv`, are
+            always returned as bytes.
         :param normalize_to_nfc: If True the returned unicode object is normalized to the NFC normal form as is required for the EPUB and AZW3 file formats.
         """
         with self.open(name) as nf:
@@ -950,6 +986,7 @@ class Container(ContainerBase):  # {{{
             if name == iname:
                 props = frozenset((item.get('properties') or '').split()) | uproperties
                 item.set('properties', ' '.join(props))
+                self.dirty(self.opf_name)
                 return True
         return False
 
@@ -964,7 +1001,10 @@ class Container(ContainerBase):  # {{{
     def spine_iter(self) -> Iterator[tuple[_Element, str, bool]]:
         """An iterator that yields item, name is_linear for every item in the
         books' spine. item is the lxml element, name is the canonical file name
-        and is_linear is True if the item is linear. See also: :attr:`spine_names` and :attr:`spine_items`."""
+        and is_linear is True if the item is linear. Linear items are yielded first, followed by non-linear items, each in their
+        order in the spine, so the position of an item may differ from its position in the OPF. To get the
+        items in OPF order, iterate over :code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` and use
+        :attr:`manifest_id_map` to get the names. See also: :attr:`spine_names` and :attr:`spine_items`."""
         manifest_id_map = self.manifest_id_map
         non_linear = []
         for item in self.opf_xpath('//opf:spine/opf:itemref[@idref]'):
@@ -990,27 +1030,45 @@ class Container(ContainerBase):  # {{{
     @property
     def spine_names(self) -> Iterator[tuple[str, bool]]:
         """An iterator yielding name and is_linear for every item in the
-        books' spine. See also: :attr:`spine_iter` and :attr:`spine_items`."""
+        books' spine. Linear items are yielded first, followed by non-linear items, each in their
+        order in the spine, so the position of an item may differ from its position in the OPF. To get the
+        items in OPF order, iterate over :code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` and use
+        :attr:`manifest_id_map` to get the names. See also: :attr:`spine_iter` and :attr:`spine_items`."""
         for item, name, linear in self.spine_iter:
             yield name, linear
 
     @property
     def spine_items(self) -> Iterator[str]:
         """An iterator yielding the path for every item in the
-        books' spine. See also: :attr:`spine_iter` and :attr:`spine_items`."""
+        books' spine. Linear items are yielded first, followed by non-linear items, each in their
+        order in the spine, so the position of an item may differ from its position in the OPF. To get the
+        items in OPF order, iterate over :code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` and use
+        :attr:`manifest_id_map` to get the names. See also: :attr:`spine_iter` and :attr:`spine_names`."""
         for name, linear in self.spine_names:
             yield self.name_path_map[name]
 
     def remove_from_spine(self, spine_items: Iterable[tuple[str, bool]], remove_if_no_longer_in_spine: bool = True) -> None:
         """
-        Remove the specified items (by canonical name) from the spine. If ``remove_if_no_longer_in_spine``
-        is True, the items are also deleted from the book, not just from the spine.
+        Remove the specified items from the spine. ``spine_items`` must be an
+        iterable of ``(name, remove)`` pairs, in the same order as the items in
+        the current spine, as returned by :attr:`spine_names`, where ``name``
+        is the canonical name of the item and ``remove`` is True if the item
+        should be removed. Items are matched by position, so a pair whose
+        name does not match the spine item at the same position is ignored. If
+        ``remove_if_no_longer_in_spine`` is True, the items are also deleted
+        from the book, not just from the spine. For example, to remove only
+        :file:`second.xhtml` from the spine, while keeping the file in the book::
+
+            flags = [(name, name == 'second.xhtml') for name, linear in container.spine_names]
+            container.remove_from_spine(flags, remove_if_no_longer_in_spine=False)
         """
         nixed: set[str] = set()
         for (name, remove), (item, xname, linear) in zip(spine_items, self.spine_iter):
             if remove and name == xname:
                 self.remove_from_xml(item)
                 nixed.add(name)
+        if nixed:
+            self.dirty(self.opf_name)
         if remove_if_no_longer_in_spine:
             # Remove from the book if no longer in spine
             nixed -= {name for name, linear in self.spine_names}
@@ -1023,16 +1081,19 @@ class Container(ContainerBase):  # {{{
         present in the manifest."""
         imap = self.manifest_id_map
         imap = {name: item_id for item_id, name in imap.items()}
+        # Resolve all names before changing the spine, so that passing in
+        # spine_names works and an invalid name leaves the spine unchanged
+        new_items = [(imap[name], linear) for name, linear in spine_items]
         items = [item for item, name, linear in self.spine_iter]
         tail, last_tail = (items[0].tail, items[-1].tail) if items else ('\n    ', '\n  ')
         for i in items:
             self.remove_from_xml(i)
         spine = self.opf_xpath('//opf:spine')[0]
         spine.text = tail
-        for name, linear in spine_items:
+        for item_id, linear in new_items:
             i = spine.makeelement('{{{}}}itemref'.format(OPF_NAMESPACES['opf']), nsmap={'opf': OPF_NAMESPACES['opf']})
             i.tail = tail
-            i.set('idref', imap[name])
+            i.set('idref', item_id)
             spine.append(i)
             if not linear:
                 i.set('linear', 'no')
@@ -1047,14 +1108,38 @@ class Container(ContainerBase):  # {{{
         any internal caches.
         """
         removed: set[str] = set()
+        removed_fallbacks: dict[str, str | None] = {}
         for elem in self.opf_xpath('//opf:manifest/opf:item[@href]'):
             if self.href_to_name(elem.get('href'), self.opf_name) == name:
                 id_ = elem.get('id', None)
                 if id_ is not None:
                     removed.add(id_)
+                    removed_fallbacks[id_] = elem.get('fallback')
                 self.remove_from_xml(elem)
                 self.dirty(self.opf_name)
         if removed:
+            # Items that use the removed item as a fallback use its fallback instead, if any
+            for item in self.opf_xpath('//opf:manifest/opf:item[@fallback]'):
+                fallback: str | None = item.get('fallback')
+                seen: set[str] = set()
+                while fallback in removed and fallback not in seen:
+                    seen.add(fallback)
+                    fallback = removed_fallbacks.get(fallback)
+                if fallback in removed:
+                    fallback = None
+                if fallback != item.get('fallback'):
+                    if fallback:
+                        item.set('fallback', fallback)
+                    else:
+                        del item.attrib['fallback']
+                    self.dirty(self.opf_name)
+
+            # Items that use the removed item as their media overlay
+            for item in self.opf_xpath('//opf:manifest/opf:item[@media-overlay]'):
+                if item.get('media-overlay') in removed:
+                    del item.attrib['media-overlay']
+                    self.dirty(self.opf_name)
+
             for spine in self.opf_xpath('//opf:spine'):
                 tocref = spine.attrib.get('toc', None)
                 if tocref and tocref in removed:
@@ -1149,7 +1234,11 @@ class Container(ContainerBase):  # {{{
     def generate_item(self, name: str, id_prefix: str | None = None, media_type: str | None = None, unique_href: bool = True) -> _Element:
         """Add an item to the manifest with href derived from the given
         name. Ensures uniqueness of href and id automatically. Returns
-        generated item."""
+        generated item. An empty file is created for the item, replacing any
+        existing file with the same name when ``unique_href`` is False, so write
+        the contents of the file only after calling this method, using the name
+        of the returned item. To add a file along with its contents, use
+        :meth:`add_file` instead."""
         id_prefix = id_prefix or 'id'
         media_type = media_type or self.guess_type(name)
         if unique_href:
@@ -1278,7 +1367,7 @@ class Container(ContainerBase):  # {{{
         """
         Commit all dirtied parsed objects to the filesystem and write out the e-book file at outpath.
 
-        :param output: The path to write the saved e-book file to. If None, the path of the original book file is used.
+        :param outpath: The path to write the saved e-book file to. If None, the path of the original book file is used.
         :param keep_parsed: If True the parsed representations of committed items are kept in the cache.
         """
         for name in tuple(self.dirtied):

@@ -83,11 +83,9 @@ class MetadataWidget(Widget, Ui_Form):
         self.series.currentTextChanged.connect(self.series_changed)
         db = self.db
         assert db is not None
-        cuh = db.new_api.pref('categories_using_hierarchy', default=())
-        if 'series' in cuh:
-            self.series.set_hierarchy_separator('.')
-        if 'tags' in cuh:
-            self.tags.set_hierarchy_separator('.')
+        hseps = db.new_api.hierarchy_separators()
+        self.series.set_hierarchy_separator(hseps.get('series', ''))
+        self.tags.set_hierarchy_separator(hseps.get('tags', ''))
         self.cover.draw_border = False
 
     def change_cover(self, data: bytes) -> None:
@@ -252,11 +250,6 @@ class MetadataWidget(Widget, Ui_Form):
                     self.cover_changed = True
                     self.cpixmap = pix
                     self.cover_data = cover
-
-    def get_recommendations(self) -> dict[str, bool]:
-        return {
-            'prefer_metadata_cover': bool(self.opt_prefer_metadata_cover.isChecked()),
-        }
 
     def pre_commit_check(self) -> bool:
         if self.db is None:

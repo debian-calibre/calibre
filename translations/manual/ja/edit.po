@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-12 07:53+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2016-02-29 11:58+0000\n"
 "Last-Translator: EbXpJ6bp <ebxpj6bp@outlook.jp>, 2018\n"
 "Language-Team: Japanese (http://app.transifex.com/calibre/calibre/language/ja/)\n"
@@ -892,15 +892,27 @@ msgid ""
 "undoing all changes since that checkpoint was created."
 msgstr "利用可能なチェックポイントは :guilabel:`表示->チェックポイント` から確認できます。本の現在の状態と、指定したチェックポイントとは :ref:`diff` ツールを用いて比較することが可能です。それには比較したいチェックポイントを選択して、:guilabel:`比較` ボタンをクリックします。:guilabel:`元に戻す` ボタンを使用すると、本を指定したチェックポイントに戻し、そのチェックポイント以降に行われたすべての変更が取り消されます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:599
+#: ../../../__w/calibre/calibre/manual/edit.rst:598
+msgid ""
+"Note that checkpoints are temporary. They are not saved with the book, so "
+"when you close the book and open it again, you start with a new, empty list "
+"of checkpoints. The editor keeps at most 100 states in the list, including "
+"the current state, older checkpoints, whether created by you or "
+"automatically, are discarded once this limit is reached. Also, if you revert"
+" to a checkpoint and then create a new checkpoint, all checkpoints that came"
+" after the one you reverted to are discarded. To keep a version of the book "
+"for later use, save a copy of it with :guilabel:`File->Save a copy`."
+msgstr "チェックポイントは一時的なものであることに注意してください。本と一緒に保存されないため、本を閉じてもう一度開くと、チェックポイントのリストは新しい空の状態から始まります。エディタがリストに保持する状態は、現在の状態を含めて最大 100 個です。この上限に達すると、自分で作成したものか自動的に作成されたものかにかかわらず、古いチェックポイントは破棄されます。また、チェックポイントまで戻してから新しいチェックポイントを作成すると、戻したチェックポイントより後のチェックポイントはすべて破棄されます。後で使うために本のある版を残しておくには、:guilabel:`ファイル->コピーを保存` で本のコピーを保存してください。"
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:608
 msgid "The Live preview panel"
 msgstr "ライブプレビューパネル"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:601
+#: ../../../__w/calibre/calibre/manual/edit.rst:610
 msgid "The Live preview panel showing a rendering of the current file"
 msgstr "現在のファイルのレンダリングを表示するライブプレビューパネル"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:605
+#: ../../../__w/calibre/calibre/manual/edit.rst:614
 msgid ""
 "The live preview panel shows you the changes you are making live (with a "
 "second or two of delay). As you edit HTML or CSS files, the preview panel is"
@@ -912,7 +924,7 @@ msgid ""
 " will be opened in the edit and the preview panel, automatically."
 msgstr "ライブプレビューパネルでは、変更内容がリアルタイムで表示されます（1～2秒の遅延あり）。HTMLまたはCSSファイルを編集すると、プレビューパネルが自動的に更新され、変更内容が反映されます。エディタ内でカーソルを動かすと、プレビューパネルはその位置を追跡し、本の対応する位置を表示します。プレビューパネル内をクリックすると、エディタ内のカーソルがクリックした要素上に移動します。本の別のファイルへのリンクをクリックすると、そのファイルが自動的にエディタとプレビューパネルで開きます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:614
+#: ../../../__w/calibre/calibre/manual/edit.rst:623
 msgid ""
 "You can turn off the automatic syncing of position and live preview of "
 "changes -- by buttons under the preview panel. The live update of the "
@@ -921,7 +933,7 @@ msgid ""
 "render."
 msgstr "位置の自動的な同期と変更のライブプレビューは、プレビューパネルの下にあるボタンで無効に設定できます。プレビューパネルのライブ更新はエディタ内で入力中でないときにしか行われないため、気を散らされたり、プレビューのレンダリングを待つせいで遅くなったりすることはありません。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:619
+#: ../../../__w/calibre/calibre/manual/edit.rst:628
 msgid ""
 "The preview panel shows you how the text will look when viewed. However, the"
 " preview panel is not a substitute for actually testing your book on an "
@@ -933,18 +945,18 @@ msgid ""
 "reader device or software emulator."
 msgstr "プレビューパネルでは、テキストがどのように表示されるかを確認できます。ただし、プレビューパネルは実際のリーダーデバイスで実際に本をテストする代わりにはなりません。実際のリーダーよりも優れている点と劣る点があります。ほとんどのリーダーデバイスよりも、エラーや不正確なマークアップをはるかに許容します。また、ページ余白、改ページ、フォント名エイリアシングを使用する埋め込みフォントは表示されません。本の作業中はプレビューパネルを使用してください。作業が完了したら、実際のリーダーデバイスまたはソフトウェアエミュレータで確認してください。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:628
+#: ../../../__w/calibre/calibre/manual/edit.rst:637
 msgid ""
 "The preview panel does not support embedded fonts if the name of the font "
 "inside the font file does not match the name in the CSS @font-face rule. You"
 " can use the Check Book tool to quickly find and fix any such problem fonts."
 msgstr "フォントファイル内のフォントの名前がCSS の @font-face 規則にある名前と一致しない場合、プレビューパネルは埋め込みフォントをサポートしません。本のチェックツールを使用すれば、このような問題のあるフォントをすばやく見つけて修正できます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:634
+#: ../../../__w/calibre/calibre/manual/edit.rst:643
 msgid "Splitting HTML files"
 msgstr "HTML ファイルの分割"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:638
+#: ../../../__w/calibre/calibre/manual/edit.rst:647
 msgid ""
 "One, perhaps non-obvious, use of the preview panel is to split long HTML "
 "files. While viewing the file you want to split, click the :guilabel:`Split "
@@ -955,18 +967,18 @@ msgid ""
 "be performed."
 msgstr "おそらく意外に思われるでしょうが、プレビューパネルの利用法のひとつは、長い HTML ファイルを分割することです。分割するファイルを表示しているときに、プレビューパネルの下にある :guilabel:`分割モード` ボタン |spmb| をクリックします。次に、ファイルを分割したい場所にマウスを移動してクリックします。マウスの動きに合わせて、分割が発生する正確な場所が緑の太線で表示されます。分割したい場所が決まったら、クリックするだけで分割が実行されます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:636
+#: ../../../__w/calibre/calibre/manual/edit.rst:645
 msgid "spmb"
 msgstr "spmb"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:645
+#: ../../../__w/calibre/calibre/manual/edit.rst:654
 msgid ""
 "Splitting the file will automatically update all links and references that "
 "pointed into the bottom half of the file and will open the newly split file "
 "in an editor."
 msgstr "ファイルを分割すると、ファイルの下半分を指すすべてのリンクと参照が自動的に更新され、新しく分割されたファイルがエディタで開かれます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:649
+#: ../../../__w/calibre/calibre/manual/edit.rst:658
 msgid ""
 "You can also split a single HTML file at multiple locations automatically, "
 "by right clicking inside the file in the editor and choosing "
@@ -975,15 +987,15 @@ msgid ""
 "on."
 msgstr "ひとつの HTML ファイルを複数の位置で自動的に分割することも可能です。それにはエディタでファイル内を右クリックし、:guilabel:`複数の位置で分割` を選択します。これにより巨大なファイルを、すべての見出しタグや、特定のクラスを持つすべてのタグなどの位置で簡単に分割できます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:659
+#: ../../../__w/calibre/calibre/manual/edit.rst:668
 msgid "The Live CSS panel"
 msgstr "ライブ CSS パネル"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:661
+#: ../../../__w/calibre/calibre/manual/edit.rst:670
 msgid "The Live CSS panel showing the styles for the current element"
 msgstr "現在の要素のスタイルを表示するライブ CSS パネル"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:666
+#: ../../../__w/calibre/calibre/manual/edit.rst:675
 msgid ""
 "The :guilabel:`Live CSS` panel shows you all the style rules that apply to "
 "the tag you are currently editing. The name of tag, along with its line "
@@ -991,7 +1003,7 @@ msgid ""
 "rules."
 msgstr ":guilabel:`ライブCSS` パネルには、現在編集しているタグに適用されるすべてのスタイル規則が表示されます。タグの名前とエディタでの行番号が表示され、その後に一致するスタイル規則の一覧が表示されます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:670
+#: ../../../__w/calibre/calibre/manual/edit.rst:679
 msgid ""
 "It is a great way to quickly see which style rules apply to any tag. The "
 "view also has clickable links (in blue), which take you directly to the "
@@ -1000,30 +1012,30 @@ msgid ""
 "rules that are inherited from parent tags are shown."
 msgstr "これは、タグに適用されているスタイル規則がどれかを手早く確認できる、優れた方法です。ビューにはクリック可能なリンク (青色) もあり、そのスタイル規則を変更したい場合には、スタイルを定義している場所に直接移動できます。タグに直接適用されるスタイル規則と、親タグから継承される規則が表示されます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:676
+#: ../../../__w/calibre/calibre/manual/edit.rst:685
 msgid ""
 "The panel also shows you what the finally calculated styles for the tag are."
 " Properties in the list that are superseded by higher priority rules are "
 "shown with a line through them."
 msgstr "パネルには、そのタグの最終的に計算されたスタイルも表示されます。リスト内のプロパティが優先度の高い規則で上書きされた場合には、打消し線とともに表示されます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:680
+#: ../../../__w/calibre/calibre/manual/edit.rst:689
 msgid "You can enable the Live CSS panel via :guilabel:`View->Live CSS`."
 msgstr "ライブ CSS パネルは :guilabel:`表示->ライブCSS` で有効にできます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:687
+#: ../../../__w/calibre/calibre/manual/edit.rst:696
 msgid "Miscellaneous tools"
 msgstr "その他のツール"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:689
+#: ../../../__w/calibre/calibre/manual/edit.rst:698
 msgid "There are a few more tools that can be useful while you edit the book."
 msgstr "本の編集に役立つツールは、他にもいくつかあります。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:692
+#: ../../../__w/calibre/calibre/manual/edit.rst:701
 msgid "The Table of Contents view"
 msgstr "目次ビュー"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:694
+#: ../../../__w/calibre/calibre/manual/edit.rst:703
 msgid ""
 "The Table of Contents view shows you the current table of contents in the "
 "book. Double clicking on any entry opens the place that entry points to in "
@@ -1032,19 +1044,19 @@ msgid ""
 ":guilabel:`View->Table of Contents`."
 msgstr "目次ビューには、本の現在の目次が表示されます。エントリをダブルクリックすると、そのエントリが指す場所がエディタで開きます。右クリックして目次を編集したり、ビューを更新したり、すべての項目を展開したり折りたたんだりできます。目次ビューには :guilabel:`表示->目次` でアクセスできます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:701
+#: ../../../__w/calibre/calibre/manual/edit.rst:710
 msgid "Checking the spelling of words in the book"
 msgstr "本の中身のスペルチェック"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:703
+#: ../../../__w/calibre/calibre/manual/edit.rst:712
 msgid "You can run a spelling checker via :guilabel:`Tools->Check spelling`."
 msgstr "スペルチェッカは :guilabel:`ツール->スペルチェック` からアクセスできます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:705
+#: ../../../__w/calibre/calibre/manual/edit.rst:714
 msgid "The Check spelling tool"
 msgstr "スペルチェックツール"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:710
+#: ../../../__w/calibre/calibre/manual/edit.rst:719
 msgid ""
 "Words are shown with the number of times they occur in the book and the "
 "language the word belongs to. Language information is taken from the books "
@@ -1055,14 +1067,14 @@ msgid ""
 "English::"
 msgstr "単語は、本の中での出現回数とその単語が属する言語とともに表示されます。言語情報は、書誌と HTML ファイルの ``lang`` 属性から取得されます。そのおかげで複数の言語のテキストを含む本でもスペルチェッカがうまく機能します。たとえば、次の HTML の抜粋では、color という単語はアメリカ英語としてチェックされ、colour という単語はイギリス英語としてチェックされます::"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:720
+#: ../../../__w/calibre/calibre/manual/edit.rst:729
 msgid ""
 "You can double click a word to highlight the next occurrence of that word in"
 " the editor. This is useful if you wish to manually edit the word, or see "
 "what context it is in."
 msgstr "単語をダブルクリックすると、エディタ内でその単語が次に出現する箇所をハイライト表示できます。これは、単語を手動で編集したい場合や、単語がどのような文脈で使われているのかを確認したい場合に便利です。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:724
+#: ../../../__w/calibre/calibre/manual/edit.rst:733
 msgid ""
 "To change a word, simply double click one of the suggested alternative "
 "spellings on the right, or type in your own corrected spelling and click the"
@@ -1072,7 +1084,7 @@ msgid ""
 "menu."
 msgstr "単語を変更するには、右側に提案されている代替スペルのひとつをダブルクリックするか、自分で修正したスペルを入力して、:guilabel:`選択した単語を変更` ボタンをクリックします。これで、本の中にあるその単語がすべて置き換えられます。メインの単語リストで単語を右クリックして、右クリックメニューから単語を簡単に変更することもできます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:730
+#: ../../../__w/calibre/calibre/manual/edit.rst:739
 msgid ""
 "You can have the spelling checker ignore a word for the current session by "
 "clicking the :guilabel:`Ignore` button. You can also add a word to the user "
@@ -1081,7 +1093,7 @@ msgid ""
 "dictionary you want the word added to."
 msgstr ":guilabel:`無視` ボタンをクリックすると、現在のセッションの間、スペルチェッカにその単語を無視させることができます。 :guilabel:`辞書に追加` ボタンをクリックして、ユーザ辞書に単語を追加することもできます。スペルチェッカは複数のユーザ辞書をサポートしており、どの辞書に単語を追加するかを選択できます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:736
+#: ../../../__w/calibre/calibre/manual/edit.rst:745
 msgid ""
 "You can also have the spelling checker display all the words in your book, "
 "not just the incorrectly spelled ones. This is useful to see what words are "
@@ -1089,7 +1101,7 @@ msgid ""
 "individual words."
 msgstr "スペルチェッカでは、単にスペルの間違った単語を表示させるだけでなく、本の中のすべての単語を表示させることも可能です。本の中でどの単語が最もよく使われているのか確認して、それぞれの単語に対して検索と置換を実行するときに役に立ちます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:741
+#: ../../../__w/calibre/calibre/manual/edit.rst:750
 msgid ""
 "If you make any changes to the book by editing files while the spell check "
 "tool is open, you should click the :guilabel:`Refresh` button in the Spell "
@@ -1097,18 +1109,18 @@ msgid ""
 "you could lose the changes you have made in the editor."
 msgstr "スペルチェックツールが開いているときにファイルを編集して本に変更を加えた場合は、スペルチェックツールの :guilabel:`更新` ボタンをクリックする必要があります。これをせずにスペルチェックツールを使い続けると、エディタで行った変更が失われる可能性があります。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:747
+#: ../../../__w/calibre/calibre/manual/edit.rst:756
 msgid ""
 "To exclude an individual file from being spell checked when running the "
 "spell check tool, you can use the :guilabel:`Exclude files` button or add "
 "the following comment just under the opening tag in the file::"
 msgstr "スペルチェックツールの実行時にファイルを対象から除外するには、:guilabel:`ファイルを除外` ボタンを使用するか、ファイルの開始タグのすぐ下に次のコメントを追加します::"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:755
+#: ../../../__w/calibre/calibre/manual/edit.rst:764
 msgid "Adding new dictionaries"
 msgstr "新規辞書の追加"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:757
+#: ../../../__w/calibre/calibre/manual/edit.rst:766
 msgid ""
 "The spelling checker comes with builtin dictionaries for the English and "
 "Spanish languages. You can install your own dictionaries via "
@@ -1118,11 +1130,11 @@ msgid ""
 "Extensions repository <https://extensions.libreoffice.org/?Tags%5B%5D=50>`_."
 msgstr "このスペルチェッカには、英語とスペイン語のビルトイン辞書が付属しています。自分で辞書を追加するには :guilabel:`環境設定->エディタ->スペル辞書の管理` から行います。スペルチェッカは、LibreOffice プログラムの辞書 (.oxt 形式) を使用できます。これらの辞書は、 `The LibreOffice Extensions repository <https://extensions.libreoffice.org/?Tags%5B%5D=50>`_ からダウンロードできます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:766
+#: ../../../__w/calibre/calibre/manual/edit.rst:775
 msgid "Checking the grammar of the book"
 msgstr "本の文法チェック"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:768
+#: ../../../__w/calibre/calibre/manual/edit.rst:777
 msgid ""
 "As you edit HTML files, grammar, style and typography issues are underlined "
 "in the code view. Right click on an underlined issue to replace its text "
@@ -1135,7 +1147,7 @@ msgid ""
 ":guilabel:`Preferences->Editor settings`."
 msgstr "HTML ファイルを編集すると、文法・文体・活字の使い方の問題がコードビューで下線付きで表示されます。下線の付いた問題を右クリックすると、修正候補のどれかでテキストを置き換える、この問題をこのセッションの間だけ無視する、この種類の問題のチェックをやめる、問題の説明を表示する、のいずれかを選べます。問題の上にマウスを置くと説明が表示され、:kbd:`Shift+F8` を押すと現在のファイルの次の問題へ移動します。修正はテキストにだけ行われるので、太字や斜体などの書式は保たれます。下線の表示は :guilabel:`環境設定->エディタ設定` でオフにできます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:777
+#: ../../../__w/calibre/calibre/manual/edit.rst:786
 msgid ""
 "You can see all the issues in the book with :guilabel:`Tools->Check grammar`"
 " (:kbd:`Shift+F7`). Select an issue to see an explanation of it and the "
@@ -1148,7 +1160,7 @@ msgid ""
 "are not errors, such as wordiness."
 msgstr "本のすべての問題は :guilabel:`ツール->文法チェック` (:kbd:`Shift+F7`) で確認できます。問題を選択すると説明と置換の候補が表示されるので、:guilabel:`変更` をクリックして修正するか、:guilabel:`エディタで表示` をクリックして自分でテキストを編集します。問題の一覧はテキストと問題の種類で絞り込めます。問題はこのセッションの間だけ無視でき、関心のない問題を見つけるルールは無効にできます。無効にしたルールは :guilabel:`無効にしたルールの管理` ボタンで再び有効にできます。:guilabel:`細かくチェック` オプションを使うと、冗長な表現など、誤りではない文体上の問題もチェックします。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:787
+#: ../../../__w/calibre/calibre/manual/edit.rst:796
 msgid ""
 "Grammar checking works for many languages. As with spell checking, the "
 "language of the text comes from the book's metadata and ``lang`` attributes "
@@ -1158,20 +1170,21 @@ msgid ""
 "download it, or with the :guilabel:`Check grammar` tool."
 msgstr "文法チェックは多くの言語に対応しています。スペルチェックと同じく、テキストの言語は本の書誌と HTML ファイルの ``lang`` 属性から判断されるので、複数の言語のテキストを含む本も正しくチェックされます。言語のチェックに必要なデータは、最初に必要になったときにダウンロードされます。エディタで右クリックしてダウンロードを選ぶか、:guilabel:`文法チェック` ツールからダウンロードします。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:794
+#: ../../../__w/calibre/calibre/manual/edit.rst:803
 msgid ""
 "For English, there is also a :guilabel:`Deep check` option, which checks "
 "every sentence with a neural network as well. This finds errors that the "
 "rules miss, but is slower and needs the neural network to be downloaded. "
-"Once downloaded, the neural network is also used to put the best suggestions"
-" for corrections first."
-msgstr "英語には :guilabel:`詳細チェック` オプションもあり、すべての文をニューラルネットワークでもチェックします。ルールでは見つからない誤りが見つかりますが、時間がかかり、ニューラルネットワークのダウンロードが必要です。ダウンロードしたニューラルネットワークは、最も適した修正候補を先頭に並べるためにも使われます。"
+"Very long sentences are not checked by the neural network. Once downloaded, "
+"the neural network is also used to put the best suggestions for corrections "
+"first."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:801
+#: ../../../__w/calibre/calibre/manual/edit.rst:810
 msgid "Suggestions for rewriting sentences"
 msgstr "文の書き換え候補"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:803
+#: ../../../__w/calibre/calibre/manual/edit.rst:812
 msgid ""
 "For English text, a neural network can suggest rewrites of sentences, to fix"
 " grammar, make them more fluent or clearer, simpler or more formal, or to "
@@ -1185,7 +1198,7 @@ msgid ""
 "grammar` tool, for the sentence containing the selected issue."
 msgstr "英語のテキストでは、ニューラルネットワークが文の書き換えを提案できます。文法の修正、より流暢に、より明瞭に、より簡潔に、よりフォーマルにする書き換えや、言い換えです。文を右クリックして :guilabel:`文の書き換えを提案` (:kbd:`Ctrl+Shift+F8`) を選ぶとその文の候補が表示されます。また :guilabel:`表示->書き換え候補` パネルを開くと、テキストの中を移動するにつれて、カーソルのある文の候補が表示されます。各候補で変わる部分は強調表示されます。:guilabel:`適用` をクリックすると、書式を保ったまま文が書き換えられます。表示する候補の種類は選択できます。候補は :guilabel:`文法チェック` ツールでも、選択した問題を含む文について表示されます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:814
+#: ../../../__w/calibre/calibre/manual/edit.rst:823
 msgid ""
 "The neural network is downloaded the first time it is needed, it is large, "
 "about a gigabyte. Generating suggestions is faster on a GPU. By default the "
@@ -1194,11 +1207,11 @@ msgid ""
 "in :guilabel:`Preferences->Editor settings`."
 msgstr "ニューラルネットワークは最初に必要になったときにダウンロードされます。サイズは大きく、約 1 ギガバイトあります。候補の作成は GPU のほうが速く行えます。既定では、GPU に対応していて CPU より速い場合に GPU が使われ、その場合は両方の版のニューラルネットワークがダウンロードされます。この設定は :guilabel:`環境設定->エディタ設定` で変更できます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:822
+#: ../../../__w/calibre/calibre/manual/edit.rst:831
 msgid "Inserting special characters"
 msgstr "特殊文字の挿入"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:824
+#: ../../../__w/calibre/calibre/manual/edit.rst:833
 msgid ""
 "You can insert characters that are difficult to type by using the "
 ":guilabel:`Edit->Insert special character` tool. This shows you all Unicode "
@@ -1209,7 +1222,7 @@ msgid ""
 "Search and replace tool."
 msgstr "入力が難しい文字を挿入するには、:guilabel:`編集->特殊文字の挿入` ツールを使用します。このツールはすべての Unicode 文字を表示するので、入力したい文字をクリックします。:kbd:`Ctrl` キーを押しながらクリックすると、選択した文字を挿入した後にウィンドウが勝手に閉じます。このツールを使用すれば、メインテキストや検索と置換ツールなどに特殊文字を挿入できます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:832
+#: ../../../__w/calibre/calibre/manual/edit.rst:841
 msgid ""
 "Because there are a lot of characters, you can define your own "
 ":guilabel:`Favorite` characters, that will be shown first. Simply right "
@@ -1220,7 +1233,7 @@ msgid ""
 "favorites around."
 msgstr "膨大な数の文字があるので、:guilabel:`お気に入り` の文字を定義して、それが最初に表示されるようにすることができます。文字の上で右クリックするだけで、お気に入りとしてマークできます。お気に入りの文字を右クリックして、お気に入りから削除することもできます。最後に、お気に入りの文字の並び順を変更するには、:guilabel:`お気に入りを整理` ボタンをクリックして、お気に入りの文字をドラッグ&ドロップします。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:839
+#: ../../../__w/calibre/calibre/manual/edit.rst:848
 msgid ""
 "You can also directly type in special characters using the keyboard. To do "
 "this, you type the Unicode code for the character (in hexadecimal) and then "
@@ -1228,10 +1241,14 @@ msgid ""
 " the corresponding character. For example, to type ÿ you would type ff and "
 "then :kbd:`Alt+X`. To type a non-breaking space you would use a0 and then "
 ":kbd:`Alt+X`, to type the horizontal ellipsis you would use 2026 and "
-":kbd:`Alt+X` and so on."
-msgstr "キーボードを使用して特殊文字を直接入力することもできます。それには文字の Unicode コードを (16進数で) 入力してから、:kbd:`Alt+X` キーを押すと、前に入力したコードが対応する文字に変換されます。たとえば、ÿ と入力するには、ff と入力してから :kbd:`Alt+X` を押します。ノンブレークスペースを入力するには a0 と入力してから :kbd:`Alt+X` を使用し、水平方向の省略記号を入力するには 2026と入力してから :kbd:`Alt+X` を押します。他も同様です。"
+":kbd:`Alt+X` and so on. Note that if the character before the code is itself"
+" a hexadecimal digit (0-9 or a letter from A to F), it may be treated as "
+"part of the code. In that case, select just the code before pressing "
+":kbd:`Alt+X`. For example, to insert a non-breaking space after the number "
+"1, type 1a0, select just the a0 and then press :kbd:`Alt+X`."
+msgstr "キーボードを使用して特殊文字を直接入力することもできます。それには文字の Unicode コードを (16進数で) 入力してから、:kbd:`Alt+X` キーを押すと、前に入力したコードが対応する文字に変換されます。たとえば、ÿ と入力するには、ff と入力してから :kbd:`Alt+X` を押します。ノンブレークスペースを入力するには a0 と入力してから :kbd:`Alt+X` を使用し、水平方向の省略記号を入力するには 2026と入力してから :kbd:`Alt+X` を押します。他も同様です。なお、コードの前の文字自体が 16 進数字 (0〜9 または A から F までの文字) の場合、その文字もコードの一部として扱われることがあります。その場合は、コードだけを選択してから :kbd:`Alt+X` を押してください。たとえば、数字の 1 の後にノンブレークスペースを挿入するには、1a0 と入力し、a0 だけを選択してから :kbd:`Alt+X` を押します。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:847
+#: ../../../__w/calibre/calibre/manual/edit.rst:860
 msgid ""
 "Finally, you can type in special characters by using HTML named entities. "
 "For example, typing &nbsp; will be replaced by a non breaking space when you"
@@ -1239,11 +1256,11 @@ msgid ""
 "colon."
 msgstr "最後に、HTML の名前付きエンティティを使用して特殊文字を入力することもできます。たとえば &nbsp; と入力するとノンブレークスペースに置き換わります。置換が起きるのはセミコロンを入力したときだけです。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:852
+#: ../../../__w/calibre/calibre/manual/edit.rst:865
 msgid "The code inspector view"
 msgstr "コードインスペクタビュー"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:854
+#: ../../../__w/calibre/calibre/manual/edit.rst:867
 msgid ""
 "This view shows you the HTML coding and CSS that applies to the current "
 "element of interest. You open it by right clicking a location in the preview"
@@ -1255,11 +1272,11 @@ msgid ""
 "ability to live edit inside the Inspector is under development."
 msgstr "このビューには、要素に適用される HTML コーディングと CSS が表示されます。このビューを開くには、プレビューパネル内で右クリックして :guilabel:`要素の検査` を選択します。これでその要素の HTML コーディングが見られるようになり、さらに重要なことに、適用される CSS スタイルも確認できます。スタイルを動的に編集すれば、その変更がどのような影響を与えるかをその場で確認できます。ただしスタイルを編集しても、実際には本のコンテンツは変更されません。手軽に試すことができるだけです。インスペクター内でライブ編集する機能は、現在開発中です。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:864
+#: ../../../__w/calibre/calibre/manual/edit.rst:877
 msgid "Checking external links"
 msgstr "外部リンクのチェック"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:866
+#: ../../../__w/calibre/calibre/manual/edit.rst:879
 msgid ""
 "You can use this tool to check all links in your book that point to external"
 " websites. The tool will try to visit every externally linked website, and "
@@ -1267,11 +1284,11 @@ msgid ""
 "for you to fix."
 msgstr "このツールを使用すると、本の中にあるすべての外部サイトへのリンクを確認できます。このツールはリンクされている外部サイトにアクセスを試み、アクセスに失敗すると、すべてのリンク切れを修正に便利な形式で報告します。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:873
+#: ../../../__w/calibre/calibre/manual/edit.rst:886
 msgid "Downloading external resources"
 msgstr "外部リソースのダウンロード"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:875
+#: ../../../__w/calibre/calibre/manual/edit.rst:888
 msgid ""
 "You can use this tool to automatically download any images/stylesheets/etc. "
 "in the book that are not bundled with the book (i.e. they have URLs pointing"
@@ -1280,11 +1297,11 @@ msgid ""
 " to them to use the downloaded files."
 msgstr "このツールを使用すると、本に付属していない (つまりインターネット上の場所を指す URL が含まれている) 画像/スタイルシートなどを自動的に本の中にダウンロードできます。ツールはそのようなすべてのリソースを見つけて自動的にダウンロードし、本に追加し、ダウンロードしたファイルを使用するようにすべての参照を書き換えます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:883
+#: ../../../__w/calibre/calibre/manual/edit.rst:896
 msgid "Arranging files into folders by type"
 msgstr "ファイルをタイプ別にフォルダに配置"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:885
+#: ../../../__w/calibre/calibre/manual/edit.rst:898
 msgid ""
 "Often when editing EPUB files that you get from somewhere, you will find "
 "that the files inside the EPUB are arranged haphazardly, in different sub-"
@@ -1294,11 +1311,11 @@ msgid ""
 " the EPUB, it does not change how they are displayed in the File browser."
 msgstr "どこかで拾った EPUB ファイルを編集すると、EPUB 内のファイルがさまざまなサブフォルダに無秩序に配置されていることがよくあります。このツールを使用すれば、タイプに基づいてすべてのファイルをサブフォルダに自動的に移動できます。このツールへは :guilabel:`ツール->フォルダに整理` からアクセスできます。ただしこのツールが変更するのは EPUB 内でのファイルの置き場所だけで、ファイルブラウザでどのように表示されるかは変更しません。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:893
+#: ../../../__w/calibre/calibre/manual/edit.rst:906
 msgid "Importing files in other e-book formats as EPUB"
 msgstr "その他の電子書籍形式から EPUB にインポート"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:895
+#: ../../../__w/calibre/calibre/manual/edit.rst:908
 msgid ""
 "The editor includes the ability to import files in some other e-book formats"
 " directly as a new EPUB, without going through a full conversion. This is "
@@ -1307,11 +1324,11 @@ msgid ""
 " as a new book`."
 msgstr "エディタには、完全な変換を行わずに、他の電子書籍形式のファイルを新しい EPUB として直接インポートする機能が含まれています。これは、自分で編集した HTML ファイルから EPUB ファイルを直接作成したい場合に特に有用です。これを行うには、:guilabel:`ファイル->HTML または DOCX を新しい本としてインポート` を実行します。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:908
+#: ../../../__w/calibre/calibre/manual/edit.rst:921
 msgid "The Reports tool"
 msgstr "レポートツール"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:910
+#: ../../../__w/calibre/calibre/manual/edit.rst:923
 msgid ""
 "The editor includes a nice *Reports* tool (via :guilabel:`Tools->Reports`) "
 "that shows summaries of the files, images, links, words, characters and "
@@ -1323,35 +1340,35 @@ msgid ""
 "where the link points."
 msgstr "エディタには便利な *レポート* ツール（ :guilabel:`ツール->レポート` ）が搭載されており、本で使用されているファイル、画像、リンク、単語、文字、スタイルの概要を表示します。レポートの各行はホットリンクされています。行をダブルクリックすると、その項目が使用されている箇所、または定義されている箇所（該当する場合）にジャンプします。例えば、 :guilabel:`リンク` ビューでは、 :guilabel:`ソース` 列のエントリをダブルクリックするとリンクが定義されている箇所にジャンプし、 :guilabel:`ターゲット` 列のエントリをダブルクリックするとリンク先に移動できます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:918
+#: ../../../__w/calibre/calibre/manual/edit.rst:931
 msgid "The Reports tool with information and statistics about the book"
 msgstr "本の情報と統計を表示するレポートツール"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:925
+#: ../../../__w/calibre/calibre/manual/edit.rst:938
 msgid "Special features in the code editor"
 msgstr "コードエディタの特殊な機能"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:927
+#: ../../../__w/calibre/calibre/manual/edit.rst:940
 msgid ""
 "The calibre HTML editor is very powerful. It has many features that make "
 "editing of HTML (and CSS) easier."
 msgstr "calibre の HTML エディタは非常に強力です。HTML (および CSS) の編集を容易にする機能がいくつも備わっています。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:931
+#: ../../../__w/calibre/calibre/manual/edit.rst:944
 msgid "Syntax highlighting"
 msgstr "構文の強調表示"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:933
+#: ../../../__w/calibre/calibre/manual/edit.rst:946
 msgid ""
 "The HTML editor has very sophisticated syntax highlighting. Features "
 "include:"
 msgstr "HTML エディタが持つ構文の強調表示は、非常に洗練されています。この機能には次のものが含まれています:"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:935
+#: ../../../__w/calibre/calibre/manual/edit.rst:948
 msgid "The text inside bold, italic and heading tags is made bold/italic"
 msgstr "太字、イタリック、見出しタグ内のテキストは太字/イタリック体になります"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:936
+#: ../../../__w/calibre/calibre/manual/edit.rst:949
 msgid ""
 "As you move your cursor through the HTML, the matching HTML tags are "
 "highlighted, and you can jump to the opening or closing tag with the "
@@ -1359,45 +1376,45 @@ msgid ""
 "select the contents of a tag with :kbd:`Ctrl+Alt+T` or :kbd:`Ctrl+Shift+T`."
 msgstr "HTML上でカーソルを移動すると、一致するHTMLタグがハイライト表示され、キーボードショートカット :kbd:`Ctrl+{` と :kbd:`Ctrl+}` を使って開始タグまたは終了タグに移動できます。同様に、 :kbd:`Ctrl+Alt+T` または :kbd:`Ctrl+Shift+T` でタグの内容を選択することもできます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:941
+#: ../../../__w/calibre/calibre/manual/edit.rst:954
 msgid "Invalid HTML is highlighted with a red underline"
 msgstr "無効な HTML は赤い下線で強調表示されます"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:942
+#: ../../../__w/calibre/calibre/manual/edit.rst:955
 msgid ""
 "Spelling errors in the text inside HTML tags and attributes such as title "
 "are highlighted. The spell checking is language aware, based on the value of"
 " the ``lang`` attribute of the current tag and the overall book language."
 msgstr "HTML タグ内のテキストや title などの属性のスペルミスが強調表示されます。スペルチェックは言語を認識しますが、それは現在のタグの ``lang`` 属性の値と全体的な本の言語に基づいて判断しています。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:945
+#: ../../../__w/calibre/calibre/manual/edit.rst:958
 msgid "CSS embedded inside ``<style>`` tags is highlighted"
 msgstr "``<style>`` タグの内側に埋め込まれた CSS を強調表示します"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:946
+#: ../../../__w/calibre/calibre/manual/edit.rst:959
 msgid ""
 "Special characters that can be hard to distinguish such as non-breaking "
 "spaces, different types of hyphens, etc. are highlighted."
 msgstr "ノンブレークスペース、さまざまな種類のハイフンなど、識別しにくい特殊文字を強調表示します"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:948
+#: ../../../__w/calibre/calibre/manual/edit.rst:961
 msgid ""
 "Links to other files in ``<a>`` tags, ``<img>`` and ``<link>`` tags all have"
 " the filenames highlighted. If the filename they point to does not exist, "
 "the filename is marked with a red underline."
 msgstr "``<a>`` タグ、``<img>``、および ``<link>`` タグ内にある他のファイルへのリンクはすべて、ファイル名が強調表示されます。リンク先のファイルが存在しない場合、そのファイル名を赤い下線でマークします。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:953
+#: ../../../__w/calibre/calibre/manual/edit.rst:966
 msgid "Context sensitive help"
 msgstr "状況依存のヘルプ"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:955
+#: ../../../__w/calibre/calibre/manual/edit.rst:968
 msgid ""
 "You can right click on an HTML tag name or a CSS property name to get help "
 "for that tag or property."
 msgstr "HTML タグ名または CSS プロパティ名を右クリックすると、そのタグまたはプロパティのヘルプを表示できます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:957
+#: ../../../__w/calibre/calibre/manual/edit.rst:970
 msgid ""
 "You can also hold down the :kbd:`Ctrl` key and click on any filename inside "
 "a link tag to open that file in the editor automatically. Similarly, "
@@ -1405,18 +1422,18 @@ msgid ""
 " matches the tag and class."
 msgstr "リンクタグ内のファイル名を :kbd:`Ctrl` キーを押しながらクリックすると、そのファイルをエディタで自動的に開きます。同様にクラス名を :kbd:`Ctrl` キーを押しながらクリックすると、そのタグとクラスに一致する最初のスタイル規則に移動します。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:961
+#: ../../../__w/calibre/calibre/manual/edit.rst:974
 msgid ""
 "Right clicking a class name in an HTML file will allow you to rename the "
 "class, changing all occurrences of the class throughout the book and all its"
 " stylesheets."
 msgstr "HTMLファイルの中のクラス名を右クリックすると、クラスの名前を変更できます。このとき、本およびスタイルシートの中でそのクラスが使われていればすべて名前が変更されます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:968
+#: ../../../__w/calibre/calibre/manual/edit.rst:981
 msgid "Auto-complete"
 msgstr "自動補完"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:970
+#: ../../../__w/calibre/calibre/manual/edit.rst:983
 msgid ""
 "When editing an e-book, one of the most tedious tasks is creating links to "
 "other files inside the book, or to CSS stylesheets, or images. You have to "
@@ -1424,7 +1441,7 @@ msgid ""
 "has auto-complete to make that easier."
 msgstr "電子書籍を編集するにあたって最も面倒な作業のひとつは、書籍内の他のファイル、CSSスタイルシート、または画像へのリンクを作成することです。正しいファイル名と、ファイルへの相対パスを把握する必要があります。エディタには自動補完があり、作業が簡単になります。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:975
+#: ../../../__w/calibre/calibre/manual/edit.rst:988
 msgid ""
 "As you type a filename, the editor automatically pops up suggestions. Simply"
 " use the :kbd:`Tab` key to select the correct file name. The editor even "
@@ -1434,7 +1451,7 @@ msgid ""
 "the right anchor."
 msgstr "ファイル名を入力すると、自動的にエディタが候補をポップアップ表示します。 :kbd:`Tab` キーを使うだけで、正しいファイル名を選択できます。別の HTML ファイル内のアンカもリンク先の候補として挙がります。 ``#`` 文字を入力した後、エディタはリンク先ファイル内のすべてのアンカを一覧表示します。一覧には、アンカを正しく選択できるよう小さなテキストのスニペットが表示されます。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:981
+#: ../../../__w/calibre/calibre/manual/edit.rst:994
 msgid ""
 "Note that unlike most other completion systems, the editor's completion "
 "system uses subsequence matching. This means that you can type just two or "
@@ -1446,11 +1463,11 @@ msgid ""
 " system, you will find it saves you a lot of time and effort."
 msgstr "ただし他のほとんどの補完システムとは異なり、このエディタの補完システムはサブシーケンスマッチングを使用しています。つまりファイル名のどこか 2 文字または 3 文字を入力するだけで、ファイル名を補完できます。たとえば、ファイル名 ``../images/arrow1.png`` が必要な場合は、``ia1`` と入力してから :kbd:`Tab` キーを押せば、ファイル名が補完されます。一致するものを検索するとき、この補完システムは単語の先頭またはパス区切り文字の直後にある文字を優先します。このシステムに慣れると、多くの時間と労力を節約できることがわかるでしょう。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:991
+#: ../../../__w/calibre/calibre/manual/edit.rst:1004
 msgid "Snippets"
 msgstr "スニペット"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:993
+#: ../../../__w/calibre/calibre/manual/edit.rst:1006
 msgid ""
 "The calibre E-book editor supports *snippets*. A snippet is a piece of text "
 "that is either re-used often or contains a lot of redundant text. The editor"

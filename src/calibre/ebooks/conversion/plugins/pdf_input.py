@@ -115,8 +115,12 @@ class PDFInput(InputFormatPlugin):
             recommended_value=0.45,
             help=_(
                 'Scale used to determine the length at which a line should '
-                'be unwrapped. Valid values are a decimal between 0 and 1. The '
-                'default is 0.45, just below the median line length.'
+                'be unwrapped. Valid values are a decimal between 0 and 1. '
+                'With the calibre engine, it is a fraction of the page width, or of '
+                'the column width on pages split into columns, a line must be longer than '
+                'this to be joined to the next line. With the pdftohtml engine, it is '
+                'a position in the distribution of line lengths, with 0.5 being the median. '
+                'The default is 0.45. Lower it to unwrap shorter lines.'
             ),
         ),
         OptionRecommendation(
@@ -142,7 +146,8 @@ class PDFInput(InputFormatPlugin):
             name='pdf_header_skip',
             recommended_value=-1,
             help=_(
-                'Skip everything to the specified number of pixels at the top of a page.'
+                'Skip text whose top edge is above the specified position, in pixels, measured from the top of a page.'
+                ' Images are not removed.'
                 ' Negative numbers mean auto-detect and remove headers, zero means do not remove headers and positive numbers'
                 ' mean remove headers that appear above that many pixels from the top of the page. Works only'
                 ' with the new PDF engine.'
@@ -152,9 +157,10 @@ class PDFInput(InputFormatPlugin):
             name='pdf_footer_skip',
             recommended_value=-1,
             help=_(
-                'Skip everything to the specified number of pixels at the bottom of a page.'
+                'Skip text whose top edge is below the specified vertical position, in pixels, measured from the top of a page.'
+                ' Images are not removed.'
                 ' Negative numbers mean auto-detect and remove footers, zero means do not remove footers and positive numbers'
-                ' mean remove footers that appear below that many pixels from the bottom of the page. Works only'
+                ' mean remove footers that start below that many pixels from the top of the page. Works only'
                 ' with the calibre PDF engine.'
             ),
         ),
@@ -163,7 +169,9 @@ class PDFInput(InputFormatPlugin):
             recommended_value='',
             help=_(
                 'Regular expression to remove lines at the top of a page. '
-                'This only looks at the first line of a page and works only with the calibre PDF engine.'
+                'This tests the first line of a page. If it matches and is removed, the next line '
+                'is also tested, so up to two lines at the top of a page can be removed. '
+                'Works only with the calibre PDF engine.'
             ),
         ),
         OptionRecommendation(
@@ -171,7 +179,9 @@ class PDFInput(InputFormatPlugin):
             recommended_value='',
             help=_(
                 'Regular expression to remove lines at the bottom of a page. '
-                'This only looks at the last line of a page and works only with the calibre PDF engine.'
+                'This tests the last line of a page. If it matches and is removed, the previous line '
+                'is also tested, so up to two lines at the bottom of a page can be removed. '
+                'Works only with the calibre PDF engine.'
             ),
         ),
     }

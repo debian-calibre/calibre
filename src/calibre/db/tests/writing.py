@@ -628,6 +628,9 @@ class WritingTest(BaseTest):
             set(cache.get_item_ids('authors', ('A1', 'a2')).values()),
             set(cache.get_item_ids('authors', ('a1', 'a2'), case_sensitive=True).values()),
         )
+        self.assertIsNotNone(cache.get_item_id('authors', 'a1', case_sensitive=True))
+        self.assertIsNone(cache.get_item_id('authors', 'A1', case_sensitive=True))
+        self.assertEqual(cache.get_item_ids('authors', ('A1', 'x'), case_sensitive=True), {'A1': None, 'x': None})
         self.assertEqual('a1 & a2', cache.field_for('author_sort', 1))
         cache.set_sort_for_authors({cache.get_item_id('authors', 'a1', case_sensitive=True): 'xy'})
         self.assertEqual('xy & a2', cache.field_for('author_sort', 1))
@@ -716,9 +719,9 @@ class WritingTest(BaseTest):
         cache.set_field('series_index', {1: 8, 2: 9, 3: 3})
         tmap, smap = cache.get_id_map('tags'), cache.get_id_map('series')
         self.assertEqual(cache.remove_items('tags', tmap, restrict_to_book_ids=()), set())
-        self.assertEqual(cache.remove_items('tags', tmap, restrict_to_book_ids={1}), {1})
+        self.assertEqual(cache.remove_items('tags', iter(tmap), restrict_to_book_ids={1}), {1})
         self.assertEqual(cache.remove_items('series', smap, restrict_to_book_ids=()), set())
-        self.assertEqual(cache.remove_items('series', smap, restrict_to_book_ids=(1,)), {1})
+        self.assertEqual(cache.remove_items('series', iter(smap), restrict_to_book_ids=(1,)), {1})
         c2 = self.init_cache()
         for c in (cache, c2):
             self.assertEqual(c.field_for('tags', 1), ())
@@ -837,12 +840,22 @@ class WritingTest(BaseTest):
         tmap = {v: k for k, v in cache.get_id_map('tags').items()}
         self.assertEqual(cache.rename_items('tags', {tmap['a']: 'r'}, restrict_to_book_ids=()), (set(), {}))
         self.assertEqual(cache.rename_items('tags', {tmap['a']: 'r', tmap['b']: 'q'}, restrict_to_book_ids=(1,))[0], {1})
-        self.assertEqual(cache.rename_items('tags', {tmap['x']: 'X'}, restrict_to_book_ids=(2,))[0], {2})
+        # A case change affects the spelling of the item in all books
+        self.assertEqual(cache.rename_items('tags', {tmap['x']: 'X'}, restrict_to_book_ids=(2,))[0], {2, 3})
         c2 = self.init_cache()
         for c in (cache, c2):
             self.assertEqual(c.field_for('tags', 1), ('r', 'q', 'c'))
             self.assertEqual(c.field_for('tags', 2), ('X', 'y', 'z'))
             self.assertEqual(c.field_for('tags', 3), ('a', 'X', 'z'))
+
+        # Test series index change with restriction
+        cache.set_field('series', {1: 'A', 2: 'A', 3: 'B'})
+        cache.set_field('series_index', {1: 1, 2: 2, 3: 1})
+        smap = {v: k for k, v in cache.get_id_map('series').items()}
+        cache.rename_items('series', {smap['A']: 'B'}, restrict_to_book_ids=(1,))
+        self.assertEqual([(cache.field_for('series', i), cache.field_for('series_index', i)) for i in (1, 2, 3)], [('B', 2.0), ('A', 2.0), ('B', 1.0)])
+        cache.rename_items('series', {smap['A']: 'C'}, restrict_to_book_ids=(2,))
+        self.assertEqual(cache.field_for('series_index', 2), 2.0)
 
     # }}}
 
@@ -856,6 +869,13 @@ class WritingTest(BaseTest):
         self.assertTrue(cache.backend.custom_field_metadata(num=num)['editable'])
         cache.set_custom_column_metadata(num, is_editable=False)
         self.assertFalse(cache.backend.custom_field_metadata(num=num)['editable'])
+        cache.close()
+        cache = self.init_cache()
+        self.assertRaises(ValueError, cache.create_custom_column, 'book_index', 'BI', 'text', False)
+        self.assertRaises(ValueError, cache.set_custom_column_metadata, num, label='ce_index')
+        cache.close()
+        cache = self.init_cache()
+        self.assertNotIn('book_index', cache.backend.custom_column_label_map)
         cache.close()
 
     # }}}
@@ -1115,6 +1135,10 @@ class WritingTest(BaseTest):
         e2 = new_book_storage_entry({}, 11)
         ae(cache.update_book_storage_for_book(1, 'FMT1', e2), e2)
         ae(cache.book_storage_for_book(1, 'FMT1'), e2)
+        # Invalid entries are rejected without replacing the existing entry
+        with self.assertRaises(InvalidBookStorage):
+            cache.update_book_storage_for_book(1, 'FMT1', new_book_storage_entry({'k': 'a' * MAX_BOOK_STORAGE_SIZE}, 20))
+        ae(cache.book_storage_for_book(1, 'FMT1'), e2)
         # Saving from the viewer also saves to the sync user
         e3 = new_book_storage_entry({'synced': '1'}, 12)
         cache.save_book_storage(1, 'FMT1', 'webuser', e3)
@@ -1222,6 +1246,12 @@ class WritingTest(BaseTest):
         cache.restore_annotations(1, list(opf.read_annotations()))
         amap = cache.annotations_map_for_book(1, 'moo')
         self.assertEqual([x[0] for x in annot_list], map_as_list(amap))
+        # annotations with removed set to false are counted as active
+        self.assertEqual(2, cache.annotation_count_for_book(1))
+        cache.set_annotations_for_book(2, 'moo', [a(type='bookmark', title='b', removed=False)])
+        self.assertEqual(1, cache.annotation_count_for_book(2))
+        cache.set_annotations_for_book(2, 'moo', [a(type='bookmark', title='b', removed=True)])
+        self.assertEqual(0, cache.annotation_count_for_book(2))
 
         # Test merged highlights are sorted by position in the book
         from calibre.db.annotations import merge_annot_lists
@@ -1319,6 +1349,17 @@ class WritingTest(BaseTest):
         ae(cache.field_for('series_index', 1), 2.0)
         ae(cache.field_for('series_index', 2), 3.5)
 
+        # items_removed supplies the field name like items_renamed
+        removed = []
+
+        def removed_func(t: EventType, library_id: str, data: tuple[object, ...]) -> None:
+            if t is cache.EventType.items_removed:
+                removed.append(data[0])
+
+        cache.add_listener(removed_func)
+        cache.remove_items('tags', (cache.get_item_id('tags', 'bar'),))
+        ae(removed, ['tags'])
+
     def test_link_maps(self) -> None:
         cache = self.init_cache()
 
@@ -1335,6 +1376,11 @@ class WritingTest(BaseTest):
         cache.set_link_map('tags', links)
         links2 = cache.get_link_map('tags')
         self.assertDictEqual(links2, links, 'tags link dict mismatch')
+        foo_id = cache.get_item_id('tags', 'foo')
+        self.assertEqual(cache.link_for('tags', foo_id), 'url')
+        cache.set_link_map('tags', {'foo': ''})
+        self.assertIsNone(cache.link_for('tags', foo_id))
+        cache.set_link_map('tags', links)
 
         # Check getting links for a book and that links are correct
         cache.set_field('publisher', {1: 'random'})

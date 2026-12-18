@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 03:11+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:37+0000\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>, 2014,2016-2026\n"
 "Language-Team: Ukrainian (http://app.transifex.com/calibre/calibre/language/uk/)\n"
@@ -59,7 +59,7 @@ msgid ""
 msgstr "На панелі інструментів програми розташовано зручні кнопки дій, за допомогою яких ви зможете отримувати доступ до типових функціональних можливостей програми. Якщо ви наведете вказівник на стрілочку праворуч від такої кнопки і клацнете лівою кнопкою миші, програма відкриє список варіантів, які є альтернативними до типової дії. Будь ласка, зауважте, що панель інструментів може виглядати у вашій системі трохи інакше — усе залежить від того, чи з’єднано з вашим комп’ютером пристрій для читання електронних книг."
 
 #: ../../../__w/calibre/calibre/manual/gui.rst:41
-#: ../../../__w/calibre/calibre/manual/gui.rst:923
+#: ../../../__w/calibre/calibre/manual/gui.rst:977
 msgid "Add books"
 msgstr "Додати книги"
 
@@ -92,11 +92,17 @@ msgid ""
 "book records. calibre assumes that each folder contains a single book. All "
 "e-book files in a folder are assumed to be the same book in different "
 "formats. This action is the inverse of the :ref:`Save to disk "
-"<save_to_disk_multiple>` action, i.e. you can :guilabel:`Save to disk`, "
-"delete the books and re-add them in single book per folder mode, with no "
-"lost information except for the date (this assumes you have not changed any "
-"of the settings for the Save to disk action)."
-msgstr "**Додати книги з тек і підтек**: надає вам змогу вибрати теку. Програма виконає пошук у теці і усіх її підтеках і додасть усі знайдені книги до бібліотеки. Ви можете вказати програмі, слід додавати усі файли в окремій теці до одного запису книги чи до записів декількох книг. calibre вважатиме, що у кожній теці міститься лише одна книга. Усі файли у теці вважатимуться файлами тієї самої книги у різних форматах. Ця діє є оберненою щодо :ref:`Зберегти на диск <save_to_disk_multiple>`, тобто ви можете виконати :guilabel:`Зберегти на диск`, вилучити книги і повторно додати їх у режимі однієї книги на теку без втрати метаданих, окрім дати додавання (якщо ви нічого не змінювали у параметрах дії «Зберегти на диск»)."
+"<save_to_disk_multiple>` action, i.e. you can :guilabel:`Save to disk` and "
+"re-add the books in single book per folder mode, with no lost information "
+"except for the date and any extra data files (this assumes you have not "
+"changed any of the settings for the Save to disk action). :guilabel:`Save to"
+" disk` exports extra data files into the book's :file:`data` sub-folder. "
+"When re-importing books, :guilabel:`Add books` does not reattach those "
+"files, and files in a supported e-book format may be imported as separate "
+"books. To restore the data files, select the re-imported book and use "
+":guilabel:`Add data files to selected book records`. Check the result before"
+" deleting the original books."
+msgstr "**Додати книги з тек і підтек**: надає вам змогу вибрати теку. Програма виконає пошук у теці і усіх її підтеках і додасть усі знайдені книги до бібліотеки. Ви можете вказати програмі, слід додавати усі файли в окремій теці до одного запису книги чи до записів декількох книг. calibre вважатиме, що у кожній теці міститься лише одна книга. Усі файли у теці вважатимуться файлами тієї самої книги у різних форматах. Ця діє є оберненою щодо :ref:`Зберегти на диск <save_to_disk_multiple>`, тобто ви можете виконати :guilabel:`Зберегти на диск`, вилучити книги і повторно додати їх у режимі однієї книги на теку без втрати метаданих, окрім дати додавання і будь-яких додаткових файлів (якщо ви нічого не змінювали у параметрах дії «Зберегти на диск»). :guilabel:`Зберегти на диск` експортує додаткові ййли даних до підтеки :file:`data` книги. При повторному імпортуванні книг :guilabel:`Додати книги` не призводить до повторного долучення цих файлів, а файли у підтримуваних форматах електронних книг може бути імпортовано як окремі книги. Щоб відновити файли даних, виберіть повторно імпортовану книгу і скористайтеся пунктом :guilabel:`Додати файли даних до позначених записів книг`. Перевірте результат, перш ніж вилучати початкові книги."
 
 #: ../../../__w/calibre/calibre/manual/gui.rst:52
 msgid ""
@@ -122,15 +128,25 @@ msgstr "**Додати з ISBN**: надає змогу додати одну а
 #: ../../../__w/calibre/calibre/manual/gui.rst:58
 msgid ""
 "**Add files to selected book records**: Allows you to add or update the "
-"files associated with an existing book in your library."
-msgstr "**Додати файли до вибраних записів книг**: надає вам змогу додати або оновити файли, пов’язані із наявною у вашій бібліотеці книгою."
+"files associated with an existing book in your library. A book record stores"
+" only one file per format. If you select several files with the same "
+"extension at once, only one of them is added. An archive containing a single"
+" e-book file, such as a ZIP file, may be unpacked and the e-book inside it "
+"will replace an existing file of the same format without asking for "
+"confirmation. To store several files of the same type with a book, use "
+":guilabel:`Add data files to selected book records` instead."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/gui.rst:60
 msgid ""
 "**Add files to selected book records from clipboard**: Allows you to add or "
 "update the files associated with an existing book in your library from the "
-"current contents of the clipboard"
-msgstr "**Додати файли до вибраних записів книг з буфера**: надає вам змогу додати або оновити файли, пов’язані із наявною у вашій бібліотеці книгою, на основі поточного вмісту буфера обміну даними."
+"current contents of the clipboard. If the clipboard contains image files, "
+"the first image is used as the cover, replacing the existing cover of the "
+"selected book without asking (when several books are selected, you are asked"
+" before the same cover is set for all of them). To add an image as an extra "
+"file instead, use :guilabel:`Add data files to selected book records`."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/gui.rst:62
 msgid ""
@@ -168,8 +184,8 @@ msgstr "Перетягнути і скинути позначку файла н�
 #: ../../../__w/calibre/calibre/manual/gui.rst:73
 msgid ""
 "Right click the :guilabel:`Add books` button and choose :guilabel:`Add files"
-" to selected books`."
-msgstr "Натиснути стрілку, праворуч від кнопки :guilabel:`Додати книги` і вибрати пункт :guilabel:`Додати файли до вибраних записів книг`."
+" to selected book records`."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/gui.rst:75
 msgid ""
@@ -229,8 +245,13 @@ msgstr "**Вставити метадані**: вставити метадані
 msgid ""
 "**Merge book records**: Gives you the capability of merging the metadata and"
 " formats of two or more book records. You can choose to either delete or "
-"keep the records that were not clicked first."
-msgstr "**Злити записи книг**: надає вам змогу об’єднувати метадані та формати двох або декількох записів книг. Ви зможете вибрати, чи слід залишати записи, які не було спочатку позначено."
+"keep the records that were not clicked first. Merging and deleting the other"
+" records also merges their :ref:`extra data files <data_files>` into the "
+"first record. Merging while keeping the other records merges only formats "
+"and metadata, and merging only formats merges just the formats, so in these "
+"two cases any extra data files remain only with the other records, and are "
+"lost if those records are deleted."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/gui.rst:92
 msgid ""
@@ -293,17 +314,19 @@ msgid ""
 "This allows you to use the search features to limit the books to be "
 "catalogued. In addition, if you select multiple books using the mouse, only "
 "those books will be added to the catalog. If you generate the catalog in an "
-"e-book format such as EPUB, MOBI or AZW3, the next time you connect your "
-"e-book reader the catalog will be automatically sent to the device. For more"
-" information on how catalogs work, read the :ref:`catalog_tut`."
-msgstr "**Створити каталог книг у вашій бібліотеці calibre**: надає вам змогу створити повний список книг у вашій бібліотеці, включно з усіма метаданими у декількох форматах, зокрема XML, CSV, BiBTeX, EPUB і MOBI. У створеному каталозі будуть міститися усі книги, які показано на панелі бібліотеки. Це надасть вам змогу скористатися можливостями пошуку для обмеження переліку книг, які буде каталогізовано. Крім того, якщо ви позначите декілька пунктів книг за допомогою вказівника миші, до каталогу буде додано лише позначені книги. Якщо ви створите каталог у форматі електронної книги, зокрема EPUB, MOBI або AZW3, під час наступного з’єднання з вашим пристроєм для читання електронних книг каталог буде автоматично надіслано на пристрій. Щоб дізнатися більше про те, як працюють каталоги, ознайомтеся із розділом :ref:`catalog_tut`."
+"e-book format such as EPUB, MOBI or AZW3, and enable both :guilabel:`Add "
+"catalog to library` and :guilabel:`Send catalog to device automatically`, "
+"the catalog will be sent to your e-book reader when it is ready, if the "
+"reader is connected, or the next time you connect it. For more information "
+"on how catalogs work, read the :ref:`catalog_tut`."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:126
-#: ../../../__w/calibre/calibre/manual/gui.rst:953
+#: ../../../__w/calibre/calibre/manual/gui.rst:127
+#: ../../../__w/calibre/calibre/manual/gui.rst:1007
 msgid "View"
 msgstr "Перегляд"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:130
+#: ../../../__w/calibre/calibre/manual/gui.rst:131
 msgid ""
 "|vi| The :guilabel:`View` action displays the book in an e-book viewer "
 "program. calibre has a built-in viewer for many e-book formats. For other "
@@ -314,75 +337,75 @@ msgid ""
 "button."
 msgstr "|vi| За допомогою кнопки :guilabel:`Перегляд` ви можете відкрити книгу у програмі для перегляду електронних книг. У calibre передбачено вбудовану програму для перегляду електронних книг у багатьох форматах. Для інших форматів буде використано типову для таких форматів програму з операційної системи. Ви можете налаштувати формати, які відкриватимуться за допомогою вбудованого засобу перегляду за допомогою пункту :guilabel:`Налаштування -> Інтерфейс -> Поведінка`. Якщо дані книги зберігаються у декількох форматах, ви зможете вибрати формат натисканням кнопки зі стрілочкою, розташованої праворуч від основної кнопки."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:127
+#: ../../../__w/calibre/calibre/manual/gui.rst:128
 msgid "vi"
 msgstr "vi"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:141
-#: ../../../__w/calibre/calibre/manual/gui.rst:929
+#: ../../../__w/calibre/calibre/manual/gui.rst:142
+#: ../../../__w/calibre/calibre/manual/gui.rst:983
 msgid "Send to device"
 msgstr "Надіслати до пристрою"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:145
+#: ../../../__w/calibre/calibre/manual/gui.rst:146
 msgid ""
 "|stdi| The :guilabel:`Send to device` action has eight variations, accessed "
 "by doing a right-click on the button."
 msgstr "|stdi| У дії :guilabel:`Надіслати до пристрою` передбачено вісім варіантів, доступ до яких можна отримати за допомогою клацання кнопкою миші праворуч від відповідної кнопки."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:142
+#: ../../../__w/calibre/calibre/manual/gui.rst:143
 msgid "stdi"
 msgstr "stdi"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:147
+#: ../../../__w/calibre/calibre/manual/gui.rst:148
 msgid ""
 "**Send to main memory**: The selected books are transferred to the main "
 "memory of the e-book reader."
 msgstr "**Надіслати в основну пам’ять**: позначені книги буде перенесено до основної пам’яті пристрою для читання електронних книг."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:148
+#: ../../../__w/calibre/calibre/manual/gui.rst:149
 msgid ""
 "**Send to card (A)**: The selected books are transferred to the storage card"
 " (A) on the e-book reader."
 msgstr "**Надіслати на картку пам'яті А**: позначені книги буде перенесено на картку зберігання даних A на пристрої для читання електронних книг."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:149
+#: ../../../__w/calibre/calibre/manual/gui.rst:150
 msgid ""
 "**Send to card (B)**: The selected books are transferred to the storage card"
 " (B) on the e-book reader."
 msgstr "**Надіслати на картку пам'яті B**: позначені книги буде перенесено на картку зберігання даних B на пристрої для читання електронних книг."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:150
+#: ../../../__w/calibre/calibre/manual/gui.rst:151
 msgid ""
 "**Send specific format to**: The selected books are transferred to the "
 "selected storage location on the device, in the format that you specify."
 msgstr "**Надіслати певний формат на**: позначені книги буде перенесено до вказаного місця на пристрої у вказаному вами форматі."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:151
+#: ../../../__w/calibre/calibre/manual/gui.rst:152
 msgid "**Eject device**: Detaches the device from calibre."
 msgstr "**Від’єднати пристрій**: від’єднує пристрій від calibre."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:152
+#: ../../../__w/calibre/calibre/manual/gui.rst:153
 msgid ""
 "**Set default send to device action**: Allows you to specify which of the "
-"options, 1 through 5 above or 7 below, will be the default action when you "
+"options, 1 through 4 above or 7 below, will be the default action when you "
 "click the main button."
-msgstr "**Встановити типову дію у відповідь на надсилання на пристрій**: надає вам змогу вказати, який з варіантів, від 1 до 5 вище або 7 нижче, буде типово використано, коли ви натиснете основну кнопку."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:153
+#: ../../../__w/calibre/calibre/manual/gui.rst:154
 msgid ""
 "**Send and delete from library**: The selected books are transferred to the "
 "selected storage location on the device and then **deleted** from the "
 "Library."
 msgstr "**Надіслати і вилучити з бібліотеки**: позначені книги буде перенесено у вказане місце на пристрої для читання, а потім **вилучено** з бібліотеки."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:154
+#: ../../../__w/calibre/calibre/manual/gui.rst:155
 msgid ""
 "**Fetch Annotations (experimental)**: Transfers annotations you may have "
 "made on an e-book on your device to the comments metadata of the book in the"
 " calibre library."
 msgstr "**Отримати анотації (експериментальне)**: перенести анотації, які ви могли створити для електронної книги на вашому пристрої, для коментування метаданих книги у бібліотеці calibre."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:156
+#: ../../../__w/calibre/calibre/manual/gui.rst:157
 msgid ""
 "You can control the file name and folder structure of files sent to the "
 "device by setting up a template in "
@@ -390,11 +413,11 @@ msgid ""
 ":ref:`templatelangcalibre`."
 msgstr "Ви можете керувати назвами файлів та структурою тек, які буде надіслано на пристрій налаштовуванням шаблона на сторінці :guilabel:`Налаштування -> Імпорт/Експорт -> Надсилання книг на пристрої`. Див. також :ref:`templatelangcalibre`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:162
+#: ../../../__w/calibre/calibre/manual/gui.rst:163
 msgid "Fetch news"
 msgstr "Отримати новини"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:166
+#: ../../../__w/calibre/calibre/manual/gui.rst:167
 msgid ""
 "|fni| The :guilabel:`Fetch news` action downloads news from various websites"
 " and converts it into an e-book that can be read on your e-book reader. "
@@ -403,24 +426,24 @@ msgid ""
 " also uploaded to the reader automatically."
 msgstr "|fni| За допомогою кнопки :guilabel:`Отримати новини` можна отримувати новини із різноманітних сайтів і перетворювати їх на електронну книгу, яку можна буде читати на пристрої для читання електронних книг. Зазвичай, новостворену книгу буде додано до вашої бібліотеки електронних книг, але якщо на час завершення отримання даних новин з комп’ютером з’єднано пристрій для читання, новини буде автоматично вивантажено на пристрій."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:163
+#: ../../../__w/calibre/calibre/manual/gui.rst:164
 msgid "fni"
 msgstr "fni"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:168
+#: ../../../__w/calibre/calibre/manual/gui.rst:169
 msgid ""
 "The :guilabel:`Fetch news` action uses simple recipes (10-15 lines of code) "
 "for each news site. To learn how to create recipes for your own news "
 "sources, see :ref:`news`."
 msgstr "Засіб :guilabel:`Отримати новини` використовує прості рецепти (10-15 рядків коду) для кожного сайта новин. Щоб дізнатися більше про створення власних рецептів, ознайомтеся із розділом :ref:`news`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:170
+#: ../../../__w/calibre/calibre/manual/gui.rst:171
 msgid ""
 "The :guilabel:`Fetch news` action has three variations, accessed by doing a "
 "right-click on the button."
 msgstr "У дії :guilabel:`Отримати новини` є три варіанти, доступ до яких можна отримати за допомогою клацання кнопкою миші праворуч від відповідної кнопки."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:172
+#: ../../../__w/calibre/calibre/manual/gui.rst:173
 msgid ""
 "**Schedule news download**: Allows you to schedule the download of your "
 "selected news sources from a list of hundreds available.  Scheduling can be "
@@ -429,7 +452,7 @@ msgid ""
 "days between downloads."
 msgstr "**Запланувати отримання новин**: надає вам змогу запланувати отримання даних із визначених вами джерел новин, які можна вибрати з сотень доступних варіантів. Планування може бути виконано окремо для кожного вибраного вами джерела новин. Ви можете вибрати певні дні тижня або інтервал у днях між сеансами отримання новин."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:173
+#: ../../../__w/calibre/calibre/manual/gui.rst:174
 msgid ""
 "**Add a custom news source**: Allows you to create a simple recipe for "
 "downloading news from a custom news site that you wish to access.  Creating "
@@ -438,17 +461,17 @@ msgid ""
 "information, see :ref:`news`."
 msgstr "**Додати власне джерело новин**: надає вам змогу створити простий рецепт для отримання новин із нетипового сайта, до якого ви хочете мати доступ. Для створення рецепта достатньо вказати адресу подачі новин RSS або, якщо хочеться кращого результату, написати код мовою Python. Докладніший опис можна знайти у розділі :ref:`news`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:174
+#: ../../../__w/calibre/calibre/manual/gui.rst:175
 msgid ""
 "**Download all scheduled news sources**: Causes calibre to immediately begin"
 " downloading all news sources that you have scheduled."
 msgstr "**Отримати дані з усіх запланованих джерел новин**: наказує calibre негайно розпочати отримання даних з усіх джерел новин, для яких було заплановано отримання даних."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:180
+#: ../../../__w/calibre/calibre/manual/gui.rst:181
 msgid "Library"
 msgstr "Бібліотека"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:184
+#: ../../../__w/calibre/calibre/manual/gui.rst:185
 msgid ""
 "|lii| The :guilabel:`Library` action allows you to create, switch between, "
 "rename or remove a Library.  calibre allows you to create as many libraries "
@@ -459,42 +482,42 @@ msgid ""
 "categories and base storage location."
 msgstr "|lii| За допомогою кнопки дії :guilabel:`Бібліотека` ви зможете створювати бібліотеки, перемикатися між бібліотеками, перейменовувати і вилучати бібліотеки. calibre надає вам змогу створювати будь-яку бажану кількість бібліотек. Ви, наприклад, можете створити бібліотеку фантастики, бібліотеку художньої літератури, бібліотеку книг іноземними мовами, бібліотеку певного проекту або будь-яку іншу бібліотеку, яка відповідає вашим потребам. Бібліотеки перебувають на вищому організаційному рівні у структурі даних calibre. У кожної бібліотеки є власний набір книг, міток, категорій та власне місце для зберігання даних."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:181
+#: ../../../__w/calibre/calibre/manual/gui.rst:182
 msgid "lii"
 msgstr "lii"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:186
+#: ../../../__w/calibre/calibre/manual/gui.rst:187
 msgid ""
 "**Switch/create library...**: Allows you to; a) connect to a pre-existing "
 "calibre library at another location, b) create an empty library at a new "
 "location or, c) move the current library to a newly specified location."
 msgstr "**Перемкнути/Створити бібліотеку…**: надає вам змогу: а) з’єднатися із попередньо створеною бібліотекою calibre з іншим розташуванням, б) створити порожню бібліотеку у новому місці або в) пересунути поточну бібліотеку у нове місце."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:187
+#: ../../../__w/calibre/calibre/manual/gui.rst:188
 msgid ""
 "**Quick switch**: Allows you to switch between libraries that have been "
 "registered or created within calibre."
 msgstr "**Швидке перемикання**: надає вам змогу перемикатися між бібліотеками, які було зареєстровано або створено у межах calibre."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:188
+#: ../../../__w/calibre/calibre/manual/gui.rst:189
 msgid "**Rename library**: Allows you to rename a Library."
 msgstr "**Перейменувати бібліотеку**: надає вам змогу перейменувати бібліотеку."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:189
+#: ../../../__w/calibre/calibre/manual/gui.rst:190
 msgid "**Pick a random book**: Chooses a random book in the library for you"
 msgstr "**Вибрати випадкову книгу з бібліотеки**: програма вибере для вас випадкову книгу з бібліотеки"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:190
+#: ../../../__w/calibre/calibre/manual/gui.rst:191
 msgid "**Remove library**: Allows you to unregister a library from calibre."
 msgstr "**Вилучити бібліотеку**: надає вам змогу скасувати реєстрацію бібліотеки у calibre."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:191
+#: ../../../__w/calibre/calibre/manual/gui.rst:192
 msgid ""
 "**Export/import all calibre data**: Allows you to either export calibre data"
 " for migration to a new computer or import previously exported data."
 msgstr "**Експортувати/Імпортувати усі дані calibre**: надає вам змогу експортувати дані calibre для перенесення на інший комп'ютер або імпортувати раніше експортовані дані."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:192
+#: ../../../__w/calibre/calibre/manual/gui.rst:193
 msgid ""
 "**<library name>**: Actions 7, 8 etc... give you immediate switch access "
 "between multiple libraries that you have created or attached to. This list "
@@ -502,13 +525,13 @@ msgid ""
 "use the Quick Switch menu."
 msgstr "**<назва бібліотеки>**: дії 7, 8 тощо... нададуть вам змогу негайно перемикатися між декількома створеними вами або з’єднаними вами бібліотеками. У цьому списку міститимуться пункти для 5 найчастіше використовуваними бібліотеками. Для перемикання на інші бібліотеки використовуйте меню «Швидке перемикання»."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:193
+#: ../../../__w/calibre/calibre/manual/gui.rst:194
 msgid ""
 "**Library maintenance**: Allows you to check the current library for data "
 "consistency issues and restore the current library's database from backups."
 msgstr "**Обслуговування бібліотеки**: надає вам змогу наказати програмі виконати пошук проблем із відповідністю даних та відновлення поточної бази даних бібліотеки з резервної копії."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:195
+#: ../../../__w/calibre/calibre/manual/gui.rst:196
 msgid ""
 "Metadata about your e-books, e.g. title, author, and tags, is stored in a "
 "single file in your calibre library folder called metadata.db. If this file "
@@ -519,18 +542,18 @@ msgid ""
 "metadata.db file from the individual OPF files for you."
 msgstr "Метадані щодо ваших книг, зокрема назв книг, авторів та міток, зберігаються у окремому файлів у теці вашої бібліотеки calibre. Цей файл має назву metadata.db. Якщо дані у цьому файлів буде пошкоджено (рідкісне явище), ви втратите ці метадані. На щастя, calibre автоматично створює резервні копії метаданих для окремих книг у теці книги у форматі файла OPF. Якщо ви скористаєтеся пунктом «Відновити базу даних» з меню «Обслуговування бібліотеки», описаного вище, ви зможете наказати calibre повторно зібрати файл metadata.db на основі даних з окремих файлів OPF."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:197
+#: ../../../__w/calibre/calibre/manual/gui.rst:198
 msgid ""
 "You can copy or move books between different libraries (once you have more "
 "than one library setup) by right clicking on the book and selecting the "
 "action :guilabel:`Copy to library`."
 msgstr "Ви можете копіювати або пересувати книги між різними бібліотеками (якщо вами налаштовано декілька бібліотек): просто наведіть вказівник миші на пункт книги у бібліотеці, клацніть правою кнопкою миші і виберіть у контекстному меню пункт :guilabel:`Копіювати до бібліотеки`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:202
+#: ../../../__w/calibre/calibre/manual/gui.rst:203
 msgid "Device"
 msgstr "Пристрій"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:206
+#: ../../../__w/calibre/calibre/manual/gui.rst:207
 msgid ""
 "|dvi| The :guilabel:`Device` action allows you to view the books in the main"
 " memory or storage cards of your device, or to eject the device (detach it "
@@ -542,53 +565,55 @@ msgid ""
 " books from your device to the calibre library."
 msgstr "|dvi| За допомогою кнопки :guilabel:`Пристрій` ви зможете переглянути книги у основній пам’яті та на картках пам’яті вашого пристрою для читання електронних книг або від’єднати пристрій (розірвати його зв’язок із calibre). Відповідну кнопку буде показано на основній панелі інструментів calibre одразу після з’єднання підтримуваного програмою пристрою з комп’ютером. Ви можете натиснути кнопку, щоб переглянути список книг на вашому пристрої. Ви також можете перетягувати пункти з книг з вашої бібліотеки calibre на піктограму і скидати їх, щоб перенести книги на ваш пристрій. І навпаки, ви можете перетягувати книги з пристрою і скидати їх на піктограму бібліотеки на панелі інструментів, щоб перенести книги з вашого пристрою до бібліотеки calibre."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:203
+#: ../../../__w/calibre/calibre/manual/gui.rst:204
 msgid "dvi"
 msgstr "dvi"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:213
-#: ../../../__w/calibre/calibre/manual/gui.rst:949
+#: ../../../__w/calibre/calibre/manual/gui.rst:214
+#: ../../../__w/calibre/calibre/manual/gui.rst:1003
 msgid "Save to disk"
 msgstr "Зберегти на диск"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:217
+#: ../../../__w/calibre/calibre/manual/gui.rst:218
 msgid ""
 "|svdi| The :guilabel:`Save to disk` action has five variations, accessed by "
 "doing a right-click on the button."
 msgstr "|svdi| У дії :guilabel:`Зберегти на диск` передбачено п’ять варіантів, доступ до яких можна отримати натисканням стрілочки, розташованої праворуч від основної кнопки."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:214
+#: ../../../__w/calibre/calibre/manual/gui.rst:215
 msgid "svdi"
 msgstr "svdi"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:221
+#: ../../../__w/calibre/calibre/manual/gui.rst:222
 msgid ""
 "**Save to disk**: Saves the selected books to disk organized in folders. The"
 " folder structure looks like::"
 msgstr "**Зберегти на диск**: зберігає позначені книги на диск з упорядковуванням за теками. Структура тек є такою::"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:227
+#: ../../../__w/calibre/calibre/manual/gui.rst:228
 msgid ""
 "You can control the file name and folder structure of files saved to disk by"
 " setting up a template in :guilabel:`Preferences->Import/export->Saving "
 "books to disk`. Also see :ref:`templatelangcalibre`."
 msgstr "Ви можете керувати назвами файлів та структурою каталогів при збереженні на диск, налаштувавши шаблон на сторінці :guilabel:`Налаштування->Імпортування/Експортування->Запис книг на диск`. Див. також розділ :ref:`templatelangcalibre`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:232
+#: ../../../__w/calibre/calibre/manual/gui.rst:233
 msgid ""
 "**Save to disk in a single folder**: Saves the selected books to disk in a "
 "single folder."
 msgstr "**Зберегти на диск до однієї теки**: зберегти позначені книги на диску в одній теці."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:234
+#: ../../../__w/calibre/calibre/manual/gui.rst:235
 msgid ""
 "For 1. and 2., all available formats, as well as metadata, are stored to "
 "disk for each selected book. Metadata is stored in an OPF file. Saved books "
-"can be re-imported to the library without any loss of information by using "
-"the :ref:`Add books <add_books>` action."
-msgstr "Для першого і другого пунктів на диску буде збережено усі доступні формати, а також метадані книг для кожної позначеної книги. Метадані зберігатимуться у одному файлі OPF. Збережені таким чином книги можна повторно імпортувати до бібліотеки без втрати даних за допомогою кнопки :ref:`Додати книги <add_books>`."
+"can be re-imported to the library by using the :ref:`Add books <add_books>` "
+"action. Note that extra data files, which are saved in the book's "
+":file:`data` sub-folder, are not reattached when re-importing, see :ref:`Add"
+" books <add_books>` for details."
+msgstr "Для першого і другого пунктів на диску буде збережено усі доступні формати, а також метадані книг для кожної позначеної книги. Метадані зберігатимуться у одному файлі OPF. Збережені таким чином книги можна повторно імпортувати до бібліотеки без втрати даних за допомогою кнопки :ref:`Додати книги <add_books>`. Зауважте, що додаткові файли даних, які збережено у підтеці :file:`data` книги, не буде повторно долучено при повторному імпортуванні, див. :ref:`додавання книг <add_books>`, щоб дізнатися більше."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:236
+#: ../../../__w/calibre/calibre/manual/gui.rst:237
 msgid ""
 "**Save only *<your preferred>* format to disk**: Saves the selected books to"
 " disk in the folder structure as shown in (1.) but only in your preferred "
@@ -596,7 +621,7 @@ msgid ""
 ":guilabel:`Preferences->Interface->Behaviour->Preferred output format`"
 msgstr "**Зберегти на диск у форматі *<формат>***: зберегти позначені книги на диск у структуру тек, показану у пункті 1, але лише у вказаному форматі електронної книги. Вказати бажаний формат можна за допомогою пункту :guilabel:`Налаштування -> Інтерфейс -> Поведінка -> Бажаний формат виведення даних`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:238
+#: ../../../__w/calibre/calibre/manual/gui.rst:239
 msgid ""
 "**Save only *<your preferred>* format to disk in a single folder**: Saves "
 "the selected books to disk in a single folder but only in your preferred "
@@ -604,35 +629,44 @@ msgid ""
 ":guilabel:`Preferences->Interface->Behaviour->Preferred output format`"
 msgstr "**Зберегти на диск у форматі *<формат>* до єдиної теки**: зберегти позначені книги на диск до єдиної теки, але лише у бажаному форматі електронної книги. Вказати бажаний формат можна за допомогою пункту :guilabel:`Налаштування -> Інтерфейс -> Поведінка -> Бажаний формат виведення даних`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:240
+#: ../../../__w/calibre/calibre/manual/gui.rst:241
 msgid ""
 "**Save single format to disk...**: Saves the selected books to disk in the "
 "folder structure as shown in (1.) but only in the format you select from the"
 " popup list."
 msgstr "**Зберегти на диск у єдиному форматі…**: зберегти позначені книги на диск із структурою тек, показаною у першому пункті, але лише у одному форматі, який можна вибрати зі спадного списку."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:245
+#: ../../../__w/calibre/calibre/manual/gui.rst:243
+msgid ""
+"For 3., 4. and 5., only the e-book formats saved are limited. The settings "
+"for saving the cover, the OPF metadata file and extra data files in "
+":guilabel:`Preferences->Import/export->Saving books to disk` still apply. "
+"Since :guilabel:`Save data files as well` is enabled by default, any extra "
+"data files of the books are also saved, unless you disable it."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/gui.rst:248
 msgid "Connect/share"
 msgstr "З’єднатись/Роздати"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:249
+#: ../../../__w/calibre/calibre/manual/gui.rst:252
 msgid ""
 "|csi| The :guilabel:`Connect/share` action allows you to manually connect to"
 " a device or folder on your computer. It also allows you to set up your "
 "calibre library for access via a web browser or email."
 msgstr "|csi| За допомогою кнопки :guilabel:`З’єднатись/Роздати` ви можете вручну встановити з’єднання із пристроєм чи текою на вашому комп’ютері. Також можна налаштувати вашу бібліотеку calibre для доступу за допомогою програми для перегляду інтернету або електронної пошти."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:246
+#: ../../../__w/calibre/calibre/manual/gui.rst:249
 msgid "csi"
 msgstr "csi"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:251
+#: ../../../__w/calibre/calibre/manual/gui.rst:254
 msgid ""
 "The :guilabel:`Connect/share` action has four variations, accessed by doing "
 "a right-click on the button."
 msgstr "У дії :guilabel:`З’єднатись/Роздати` є чотири варіанти, доступ до яких можна отримати за допомогою клацання кнопкою миші праворуч від відповідної кнопки."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:253
+#: ../../../__w/calibre/calibre/manual/gui.rst:256
 msgid ""
 "**Connect to folder**: Allows you to connect to any folder on your computer "
 "as though it were a device and use all the facilities calibre has for "
@@ -640,7 +674,7 @@ msgid ""
 "calibre but is available as a USB disk."
 msgstr "**З’єднатися з текою**: надає вам змогу встановити з’єднання із будь-якою текою на вашому комп’ютері так, наче це додатковий пристрій, і скористатися передбаченими для пристроїв можливостями для цієї теки. Корисно, якщо підтримку вашого пристрою засобами calibre не передбачено, але пристрій доступний як диск USB."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:255
+#: ../../../__w/calibre/calibre/manual/gui.rst:258
 msgid ""
 "**Start Content server**: Starts calibre's built-in web server.  When "
 "started, your calibre library will be accessible via a web browser from the "
@@ -649,22 +683,25 @@ msgid ""
 "net`"
 msgstr "**Запустити сервер даних**: запустити вбудований сервер даних calibre. Після запуску доступ до вашої бібліотеки calibre можна буде здійснювати за допомогою програми для перегляду інтернету (якщо ви цього захочете). Спосіб доступу до сервера можна налаштувати за допомогою сторінки :guilabel:`Налаштування -> Спільний доступ-> Обмін мережею`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:257
+#: ../../../__w/calibre/calibre/manual/gui.rst:260
 msgid ""
 "**Setup email based sharing of books**: Allows sharing of books and news "
-"feeds by email.  After setting up email addresses for this option, calibre "
-"will send news updates and book updates to the entered email addresses. You "
-"can configure how calibre sends email by setting preferences at "
+"feeds by email.  After setting up email addresses for this option, you can "
+"send selected books to them, and calibre will automatically send downloaded "
+"news to the addresses that have :guilabel:`Auto send` enabled, if the news "
+"is in one of their formats and matches any :guilabel:`Auto send only tags` "
+"setting. Books are not sent automatically when they are changed. You can "
+"configure how calibre sends email by setting preferences at "
 ":guilabel:`Preferences->Sharing->Sharing books by email`. Once you have set "
 "up one or more email addresses, this menu entry will be replaced by menu "
 "entries to send books to the configured email addresses."
-msgstr "**Налаштувати спільний доступ на основі електронної пошти**: надає змогу поширювати книги і подачі новин за допомогою електронної пошти. Після налаштовування адрес електронної пошти для цієї можливості calibre надсилатиме новини та нові книги на вказані адреси електронної пошти. Налаштувати спосіб надсилання електронної пошти calibre можна за допомогою сторінки :guilabel:`Налаштування -> Спільний доступ -> Обмін книгами електронною поштою`. Після налаштовування одної або декількох адрес цей пункт меню буде замінено пунктами надсилання книг на налаштовані адреси."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:262
+#: ../../../__w/calibre/calibre/manual/gui.rst:265
 msgid "Remove books"
 msgstr "Вилучити книжки"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:266
+#: ../../../__w/calibre/calibre/manual/gui.rst:269
 msgid ""
 "|rbi| The :guilabel:`Remove books` action **deletes books permanently**, so "
 "use it with care. It is *context sensitive*, i.e. it depends on which "
@@ -676,57 +713,62 @@ msgid ""
 "which can be accessed by doing a right-click on the button."
 msgstr "|rbi| Використання пункту дії :guilabel:`Вилучити книги` призводить до **остаточного вилучення книг**, отже ним слід користуватися обачно. Пункт є *залежним від контексту*, тобто залежить від вибраного вами :ref:`каталогу <catalogs>`. Якщо було вибрано :guilabel:`Бібліотеку`, книги буде вилучено з бібліотеки. Якщо було вибрано пристрій для читання електронних книг, книги буде вилучено з пристрою. Щоб вилучити лише дані у певному форматі для вказаної книги, скористайтеся дією :ref:`edit_meta_information`. У пункту дії вилучення книг також є п’ять варіантів, доступ до яких можна отримати натисканням стрілки, розташованої праворуч від основної кнопки."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:263
+#: ../../../__w/calibre/calibre/manual/gui.rst:266
 msgid "rbi"
 msgstr "rbi"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:268
+#: ../../../__w/calibre/calibre/manual/gui.rst:271
 msgid ""
 "**Remove selected books**: Allows you to **permanently** remove all books "
 "that are selected in the book list."
 msgstr "**Вилучити вибрані книжки**: надає вам змогу **остаточно** вилучити усі книги, які позначено у списку книг."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:270
+#: ../../../__w/calibre/calibre/manual/gui.rst:273
 msgid ""
 "**Remove files of a specific format from selected books...**: Allows you to "
 "**permanently** remove e-book files of a specified format from books that "
 "are selected in the book list."
 msgstr "**Вилучити файли визначеного формату із вибраних книг…**: надає вам змогу **остаточно** вилучити файли електронних книг для усіх книг, які позначено у списку книг."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:272
+#: ../../../__w/calibre/calibre/manual/gui.rst:275
 msgid ""
 "**Remove all formats from selected books, except...**: Allows you to "
-"**permanently** remove e-book files of any format except a specified format "
-"from books that are selected in the book list."
-msgstr "**Вилучити всі формати із вибраних книг, крім…**: надає вам змогу **остаточно** вилучити файли електронних книг в усіх форматах, окрім вказаного, для усіх книг, які позначено у списку книг."
+"**permanently** remove e-book files of any format except the specified "
+"formats from books that are selected in the book list. For each selected "
+"book containing at least one of the formats you chose to keep, its other "
+"formats are removed. Books containing none of the chosen formats are left "
+"unchanged, so this never removes all formats from a book. Removed formats "
+"can be restored using :guilabel:`Restore recently deleted` while they are "
+"still in the library trash."
+msgstr "**Вилучити усі формати з позначених книг, окрім...**: Надає змогу **назавжди** вилучити файли електронних книг будь-якого формату (за винятком вказаних) із книг, позначених у списку. Якщо позначена книга містить принаймні один із форматів, які ви вирішили залишити, усі інші її формати будуть вилучені. Книги, що не містять жодного з вибраних форматів, залишаються без змін; таким чином, із жодної книги не будуть вилучені абсолютно всі формати. Вилучені формати можна відновити за допомогою функції :guilabel:`Відновити нещодавно вилучені`, доки вони ще знаходяться в кошику бібліотеки."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:274
+#: ../../../__w/calibre/calibre/manual/gui.rst:277
 msgid ""
 "**Remove all formats from selected books**: Allows you to **permanently** "
 "remove all e-book files from books that are selected in the book list. Only "
 "the metadata will remain."
 msgstr "**Вилучити в формати з вибраних книг**: надає вам змогу **остаточно** вилучити усі файли електронних книг, які позначено у списку книг. У базі даних залишаться лише метадані."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:276
+#: ../../../__w/calibre/calibre/manual/gui.rst:279
 msgid ""
 "**Remove covers from selected books**: Allows you to **permanently** remove "
 "cover image files from books that are selected in the book list."
 msgstr "**Вилучити обкладинки з вибраних книжок**: надає вам змогу **остаточно** вилучити файли зображень обкладинок з книг, які позначено у списку книг."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:278
+#: ../../../__w/calibre/calibre/manual/gui.rst:281
 msgid ""
 "**Remove matching books from device**: Allows you to remove e-book files "
 "from a connected device that match the books that are selected in the book "
 "list."
 msgstr "**Вилучити відповідні книги з пристрою**: надає вам змогу вилучити зі з’єднаного пристрою усі книги, які збігаються із книгами, які позначено у списку книг."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:280
+#: ../../../__w/calibre/calibre/manual/gui.rst:283
 msgid ""
 "**Restore recently deleted**: Allows you to undo the removal of books or "
 "formats."
 msgstr "**Відновити нещодавно вилучені**: надає вам змогу скасувати вилучення книг або форматів."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:283
+#: ../../../__w/calibre/calibre/manual/gui.rst:286
 msgid ""
 "Note that when you use :guilabel:`Remove books` to delete books from your "
 "calibre library, the book record is deleted, but the books are temporarily "
@@ -735,41 +777,41 @@ msgid ""
 ":guilabel:`Restore recently deleted` books."
 msgstr "Зауважте, що коли ви користуєтеся пунктом :guilabel:`Вилучити книги` для вилучення книг з вашої бібліотеки calibre, програма вилучає запис книги, але книги тимчасово зберігаються декілька днів у теці смітника. Ви можете скасувати вилучення клацанням правою кнопкою миші на кнопці :guilabel:`Вилучити книги` із наступним вибором пункту :guilabel:`Відновити нещодавно вилучені`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:288
+#: ../../../__w/calibre/calibre/manual/gui.rst:291
 msgid "Preferences"
 msgstr "Налаштування"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:292
+#: ../../../__w/calibre/calibre/manual/gui.rst:295
 msgid ""
 "|cbi| The :guilabel:`Preferences` action allows you to change the way "
 "various aspects of calibre work. It has four variations, accessed by doing a"
 " right-click on the button."
 msgstr "|cbi| Дія :guilabel:`Налаштування` надає вам змогу змінити різноманітні аспекти роботи calibre. Для неї передбачено чотири варіанти, доступ до яких можна отримати натисканням стрілки, розташованої праворуч від кнопки."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:289
+#: ../../../__w/calibre/calibre/manual/gui.rst:292
 msgid "cbi"
 msgstr "cbi"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:294
+#: ../../../__w/calibre/calibre/manual/gui.rst:297
 msgid ""
 "**Preferences**: Allows you to change the way various aspects of calibre "
 "work. Clicking the button also performs this action."
 msgstr "**Налаштування**: надає вам змогу змінити різноманітні аспекти роботи calibre. Натискання основної кнопки призведе до виконання тієї самої дії."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:295
+#: ../../../__w/calibre/calibre/manual/gui.rst:298
 msgid ""
 "**Run Welcome wizard**: Allows you to start the :guilabel:`Welcome wizard` "
 "which appeared the first time you started calibre."
 msgstr "**Запустити майстер налаштувань**: надає вам змогу запустити засіб початкового налаштовування програми, який ви могли бачити під час першого запуску calibre."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:296
+#: ../../../__w/calibre/calibre/manual/gui.rst:299
 msgid ""
 "**Get plugins to enhance calibre**: Opens a new window that shows plugins "
 "for calibre. These plugins are developed by third parties to extend "
 "calibre's functionality."
 msgstr "**Отримати додатки для покращення calibre**: відкриває вікно, у якому буде показано список додатків до calibre. Ці додатки розроблено сторонніми розробниками для розширення можливостей calibre."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:297
+#: ../../../__w/calibre/calibre/manual/gui.rst:300
 msgid ""
 "**Restart in debug mode**: Allows you to enable a debugging mode that can "
 "assist the calibre developers in solving problems you encounter with the "
@@ -777,29 +819,29 @@ msgid ""
 "developer to enable it."
 msgstr "**Перезавантажити в режимі зневаджування**: надає вам змогу увімкнути режим діагностики, який може допомогти розробникам calibre усунути проблеми, з якими ви зіткнулися під час роботи з програмою. Не варто вмикати цей режим просто так, якщо вас про це не попросив розробник програми."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:302
+#: ../../../__w/calibre/calibre/manual/gui.rst:305
 msgid "Catalogs"
 msgstr "Каталоги"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:306
+#: ../../../__w/calibre/calibre/manual/gui.rst:309
 msgid ""
 "A *catalog* is a collection of books. calibre can manage two types of "
 "different catalogs:"
 msgstr "*Каталог* — це збірка книг. calibre може керувати двома типами різних каталогів:"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:308
+#: ../../../__w/calibre/calibre/manual/gui.rst:311
 msgid ""
 "**Library**: This is a collection of books stored in your calibre library on"
 " your computer."
 msgstr "**Бібліотека**: це збірка книг, що зберігається у бібліотеці calibre на вашому комп’ютері."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:310
+#: ../../../__w/calibre/calibre/manual/gui.rst:313
 msgid ""
 "**Device**:  This is a collection of books stored in your e-book reader. It "
 "will be available when you connect the reader to your computer."
 msgstr "**Пристрій**: це збірка книг, що зберігається на вашому пристрої для читання електронних книг. Цим типом каталогу можна буде скористатися, якщо ви з’єднаєте пристрій для читання електронних книг з вашим комп’ютером."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:312
+#: ../../../__w/calibre/calibre/manual/gui.rst:315
 msgid ""
 "Many operations, such as adding books, deleting, viewing, etc., are context "
 "sensitive. So, for example, if you click the :guilabel:`View` button when "
@@ -808,17 +850,17 @@ msgid ""
 " calibre library will be opened instead."
 msgstr "Багато дій, зокрема додавання, вилучення, перегляд книг, є залежними від контексту. Отже, наприклад, якщо ви натиснете кнопку :guilabel:`Перегляд`, коли вибрано каталог **Пристрій**, calibre відкриє для перегляду файли на пристрої. Якщо ж вибрано каталог **Бібліотека**, програма відкриє файли у вашій бібліотеці calibre."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:317
+#: ../../../__w/calibre/calibre/manual/gui.rst:320
 msgid "Search & sort"
 msgstr "Пошук і упорядковування"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:321
+#: ../../../__w/calibre/calibre/manual/gui.rst:324
 msgid ""
 "The Search & Sort section allows you to perform several powerful actions on "
 "your book collections."
 msgstr "Панель пошуку і упорядковування є дуже потужним засобом роботи з вашими збірками."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:323
+#: ../../../__w/calibre/calibre/manual/gui.rst:326
 msgid ""
 "You can sort them by title, author, date, rating, etc. by clicking on the "
 "column titles. You can also sub-sort, i.e. sort on multiple columns. For "
@@ -827,69 +869,71 @@ msgid ""
 "will be sorted by title."
 msgstr "Ви можете упорядковувати збірки за назвами книг, авторами, датами, оцінками тощо. Достатньо лише натиснути відповідний заголовок стовпчика. Також можливе допоміжне упорядковування, тобто упорядковування за декількома стовпчиками даних. Наприклад, якщо ви натиснете стовпчик назви книги, а потім стовпчик авторів, книги буде спочатку упорядковано за авторами, а потім усі записи, які належать одному автору, буде упорядковано за назвою."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:328
+#: ../../../__w/calibre/calibre/manual/gui.rst:331
 msgid ""
 "You can search for a particular book or set of books using the Search bar. "
 "More on that below."
 msgstr "Ви можете шукати певну книгу або набір книг за допомогою смужки пошуку. Докладніше про це нижче."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:330
+#: ../../../__w/calibre/calibre/manual/gui.rst:333
 msgid ""
 "You can quickly and conveniently edit metadata by selecting the entry you "
 "want changed in the list and pressing the :kbd:`E` key."
 msgstr "Редагувати метадані просто і зручно: достатньо позначити запис, який ви хочете змінити у списку, і натиснути клавішу :kbd:`E`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:332
+#: ../../../__w/calibre/calibre/manual/gui.rst:335
 msgid ""
 "You can perform :ref:`actions` on sets of books. To select multiple books "
 "you can either:"
 msgstr "Ви можете виконувати :ref:`actions` над наборами книг. Щоб позначити декілька книг у списку, ви можете скористатися одним з таких варіантів дій:"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:334
+#: ../../../__w/calibre/calibre/manual/gui.rst:337
 msgid ""
 "Keep the :kbd:`Ctrl` key pressed and click on the books you want selected."
 msgstr "Натиснути і утримувати клавішу :kbd:`Ctrl`, одночасно наводячи вказівник миші на бажані пункти і клацаючи лівою кнопкою миші."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:336
+#: ../../../__w/calibre/calibre/manual/gui.rst:339
 msgid ""
 "Keep the :kbd:`Shift` key pressed and click on the starting and ending book "
 "of a range of books you want selected."
 msgstr "Натиснути і утримувати клавішу :kbd:`Shift`, навести вказівник на початок діапазону книг, які ви хочете позначити, клацнути лівою кнопкою миші, далі, навести вказівник на кінець діапазону і знову клацнути лівою кнопкою миші."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:338
+#: ../../../__w/calibre/calibre/manual/gui.rst:341
 msgid ""
 "You can configure which fields you want displayed by using the "
 ":ref:`configuration` dialog."
 msgstr "Налаштувати поля, які має бути показано у списку, можна за допомогою діалогового вікна :ref:`configuration`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:340
+#: ../../../__w/calibre/calibre/manual/gui.rst:343
 msgid ""
 "To perform complex multiple column based sub-sorting add the :guilabel:`Sort"
 " by` tool to a toolbar via :guilabel:`Preferences->Toolbars & menus`."
 msgstr "Для складного вторинного упорядковування на основі вмісту декількох стовпчиків додайте на панель інструментів кнопку інструмента :guilabel:`Сортувати за` за допомогою сторінки :guilabel:`Налаштування->Панелі інструментів  меню`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:346
+#: ../../../__w/calibre/calibre/manual/gui.rst:349
 msgid "The search interface"
 msgstr "Інтерфейс пошуку"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:347
+#: ../../../__w/calibre/calibre/manual/gui.rst:350
 msgid ""
 "You can search all book metadata by entering search terms in the Search bar."
 " For example::"
 msgstr "Ви можете виконувати пошук за усіма метаданими: достатньо лише ввести критерії пошуку у поле смужки пошуку. Приклад::"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:351
+#: ../../../__w/calibre/calibre/manual/gui.rst:354
 msgid ""
 "This will match all books in your library that have ``Asimov`` and "
-"``Foundation`` in their metadata and are available in the LRF format. Some "
-"more examples::"
-msgstr "У відповідь буде показано усі книги бібліотеки, у метаданих яких є слова ``Asimov`` і ``Foundation`` і які зберігаються у форматі LRF. Ще декілька прикладів::"
+"``Foundation`` in their metadata and are available in the LRF format. The "
+"equals sign makes the format match only the complete format name, without it"
+" ``format:lrf`` would also match formats such as ``ORIGINAL_LRF``. Some more"
+" examples::"
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:360
+#: ../../../__w/calibre/calibre/manual/gui.rst:364
 msgid "*Search kinds*"
 msgstr "*Типи пошуку*"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:362
+#: ../../../__w/calibre/calibre/manual/gui.rst:366
 msgid ""
 "There are four search kinds: `contains`, `equality`, `regular expression` "
 "(see `regular expressions "
@@ -897,11 +941,11 @@ msgid ""
 "variant`. You choose the search kind with a prefix character."
 msgstr "Передбачено чотири типи пошуку: `містить`, `рівність`, `формальний вираз` (див. `формальні вирази <https://en.wikipedia.org/wiki/Regular_expression>`_), та `варіант символів`. Вибрати тип пошуку можна за допомогою символу-префікса."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:364
+#: ../../../__w/calibre/calibre/manual/gui.rst:368
 msgid "*'Contains' searches*"
 msgstr "*Пошуки «містить»*"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:366
+#: ../../../__w/calibre/calibre/manual/gui.rst:370
 msgid ""
 "Searches with no prefix character are `contains` and are by default case "
 "insensitive. An item matches if the search string appears anywhere in the "
@@ -910,74 +954,86 @@ msgid ""
 "Searching`. If the search option `Unaccented characters match accented "
 "characters and punctuation is ignored` is checked then a character will "
 "match all its variants (e.g., `e` matches `é`, `è`, `ê`, and `ë`) and all "
-"punctuation and whitespace are ignored. For example, if the `Unaccented "
-"characters match ...` option is checked then given the two book titles:"
-msgstr "Критерії пошуку без символу-префікса є пошуками «містить». Типово, регістр символів у них не береться до уваги. Відповідність встановлюється, якщо критерій пошуку зустрічається будь-де у вказаних метаданих. Ви можете наказати програмі враховувати регістр символів у пошуках «містить» за допомогою позначення пункту `Пошук із врахуванням регістру` на сторінці :guilabel:`Налаштування / Пошук`. Якщо позначено пункт `Символи без акцентів відповідають символами з &акцентами, а пунктуацію слід ігнорувати`, відповідність встановлюватиметься з усіма варіантами символів (наприклад, `e` вважатиметься відповідним для `é`, `è`, `ê` і `ë`), а усі символи пунктуації і пробіли буде проігноровано. Наприклад, якщо позначено пункт `Символи без акцентів відповідають символами з акцентами, а пунктуацію слід ігнорувати` і вказано такі дві назви книг:"
+"punctuation and whitespace are ignored. Which characters are considered "
+"variants depends on the language used for sorting (see the "
+"``locale_for_sorting`` tweak), for example, in Spanish `n` and `ñ` are "
+"different letters and in Swedish `o` and `ö` are different letters. For "
+"example, if the `Unaccented characters match ...` option is checked then "
+"given the two book titles:"
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:368
-#: ../../../__w/calibre/calibre/manual/gui.rst:418
+#: ../../../__w/calibre/calibre/manual/gui.rst:372
+#: ../../../__w/calibre/calibre/manual/gui.rst:432
 msgid "Big, Bothéred, and Bad"
 msgstr "Big, Bothéred, and Bad"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:369
-#: ../../../__w/calibre/calibre/manual/gui.rst:419
+#: ../../../__w/calibre/calibre/manual/gui.rst:373
+#: ../../../__w/calibre/calibre/manual/gui.rst:433
 msgid "Big Bummer"
 msgstr "Big Bummer"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:371
+#: ../../../__w/calibre/calibre/manual/gui.rst:375
 msgid "then these searches find:"
 msgstr "за цими критеріями пошуку буде знайдено:"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:373
+#: ../../../__w/calibre/calibre/manual/gui.rst:377
 msgid "``title:\"er\"`` matches both ('e' matches both 'é' and 'e')."
 msgstr "``title:\"er\"`` — обидві книги («e» — те саме, що і «é» з «e»)."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:374
+#: ../../../__w/calibre/calibre/manual/gui.rst:378
 msgid "``title:\"g \"`` matches both because spaces are ignored."
 msgstr "``title:\"g \"`` — обидві книги, оскільки пробіли не буде враховано."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:375
+#: ../../../__w/calibre/calibre/manual/gui.rst:379
 msgid "``title:\"g,\"`` matches both because the comma is ignored."
 msgstr "``title:\"g,\"`` — обидві книги, оскільки кому не буде враховано."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:376
+#: ../../../__w/calibre/calibre/manual/gui.rst:380
 msgid ""
 "``title:\"gb\"`` matches both because ', ' is ignored in book 1 and spaces "
 "are ignored in book 2."
 msgstr "``title:\"gb\"`` — обидві книги, оскільки не буде враховано «, » у книзі 1 і пробіли у книзі 2."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:377
+#: ../../../__w/calibre/calibre/manual/gui.rst:381
 msgid "``title:\"g b\"`` matches both because comma and space are ignored."
 msgstr "``title:\"g b\"`` — обидві книги оскільки кому і пробіл не буде враховано."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:378
+#: ../../../__w/calibre/calibre/manual/gui.rst:382
 msgid "``title:\"db\"`` matches #1 because the space in 'and Bad' is ignored."
 msgstr "``title:\"db\"`` — першу книгу, оскільки пробіл у «and Bad» не буде враховано."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:379
+#: ../../../__w/calibre/calibre/manual/gui.rst:383
 msgid ""
 "``title:\",\"`` matches both (it actually matches all books) because commas "
 "are ignored."
 msgstr "``title:\",\"`` — обидві книги (насправді, усі книги), оскільки коми не буде враховано."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:381
+#: ../../../__w/calibre/calibre/manual/gui.rst:385
 msgid ""
 "If the `Unaccented characters match ...` option is not checked then "
 "character variants, punctuation, and spacing are all significant."
 msgstr "Якщо пункт «Символи без акцентів відповідають символами з акцентами, а пунктуацію слід ігнорувати» не буде позначено, буде взято до уваги усі варіанти символів, пунктуацію і пробіли."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:383
+#: ../../../__w/calibre/calibre/manual/gui.rst:387
+msgid ""
+"A search term containing only whitespace, such as ``title:\" \"``, never "
+"matches anything. To find titles containing a space use a regular expression"
+" search such as ``title:\"~[ ]\"``. To find titles without a space use ``not"
+" title:\"~[ ]\"``."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/gui.rst:391
 msgid ""
 "You can set only one of the search options `Case sensitive searching` and "
 "`Unaccented characters match accented characters and punctuation is "
 "ignored`."
 msgstr "Ви можете вибрати лише один варіант пошуку — «Пошук із врахуванням регістру» або «Символи без акцентів відповідають символами з &акцентами, а пунктуацію слід ігнорувати»."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:385
+#: ../../../__w/calibre/calibre/manual/gui.rst:393
 msgid "*'Equality' searches*"
 msgstr "*Пошуки «рівність»*"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:387
+#: ../../../__w/calibre/calibre/manual/gui.rst:395
 msgid ""
 "Equality searches are indicated by prefixing the search string with an "
 "equals sign (=). For example, the query ``tag:\"=science\"`` will match "
@@ -985,7 +1041,7 @@ msgid ""
 "are significant: `é` doesn't match `e`."
 msgstr "Критерії пошуку «рівність» позначають префіксом у формі знаку рівності у рядку пошуку (=). Наприклад, запит ``tag:\"=наукова\"`` відповідає `наукова`, але не `наукова фантастика` або `серйозна наукова`. Варіанти символів також буде взято до уваги: «é» — не те саме, що «e»."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:390
+#: ../../../__w/calibre/calibre/manual/gui.rst:398
 msgid ""
 "Two variants of equality searches are used for hierarchical items (e.g., "
 "A.B.C): hierarchical prefix searches and hierarchical component searches. "
@@ -996,57 +1052,67 @@ msgid ""
 "value:"
 msgstr "Для ієрархічних записів (наприклад, A.B.C) передбачено два варіанти пошуку «рівність»: пошуки за ієрархічним префіксом і пошуки за ієрархічними компонентами. Перший варіант позначається одинарною крапкою після знаку рівності (``=.``) і встановлює відповідність за початковими частинами ієрархічного запису. Другий варіант позначається двома крапками після знаку рівності (``=..``) і встановлює відповідність внутрішній назві у ієрархічному записі. Приклади з використанням мітки ``History.Military.WWII`` як значення:"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:392
+#: ../../../__w/calibre/calibre/manual/gui.rst:400
 msgid "``tags:\"=.History\"`` : True. ``History`` is a prefix of the tag."
 msgstr "``tags:\"=.History\"`` : істина. ``History`` є префіксом мітки."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:393
+#: ../../../__w/calibre/calibre/manual/gui.rst:401
 msgid ""
 "``tags:\"=.History.Military\"`` : True. ``History.Military`` is a prefix of "
 "the tag."
 msgstr "``tags:\"=.History.Military\"`` : істина. ``History.Military`` є префіксом мітки."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:394
+#: ../../../__w/calibre/calibre/manual/gui.rst:402
 msgid ""
 "``tags:\"=.History.Military.WWII\"`` : True. ``History.Military.WWII`` is a "
 "prefix of the tag, albeit an improper one."
 msgstr "``tags:\"=.History.Military.WWII\"`` : істина. ``History.Military.WWII`` є префіксом мітки, хоча і неналежним."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:395
+#: ../../../__w/calibre/calibre/manual/gui.rst:403
 msgid "``tags:\"=.Military\"`` : False. ``Military`` is not a prefix of the tag."
 msgstr "``tags:\"=.Military\"`` : хибність. ``Military`` не є префіксом мітки."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:396
+#: ../../../__w/calibre/calibre/manual/gui.rst:404
 msgid "``tags:\"=.WWII\"`` : False. ``WWII`` is not a prefix of the tag."
 msgstr "``tags:\"=.WWII\"`` : хибність. ``WWII`` не є префіксом мітки."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:397
+#: ../../../__w/calibre/calibre/manual/gui.rst:405
 msgid ""
 "``tags:\"=..History\"`` : True. The hierarchy contains the value "
 "``History``."
 msgstr "``tags:\"=..History\"`` : істина. Ієрархія містить значення ``History``."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:398
+#: ../../../__w/calibre/calibre/manual/gui.rst:406
 msgid ""
 "``tags:\"=..Military\"`` : True. The hierarchy contains the value "
 "``Military``."
 msgstr "``tags:\"=..Military\"`` : істина. Ієрархія містить значення ``Military``."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:399
+#: ../../../__w/calibre/calibre/manual/gui.rst:407
 msgid "``tags:\"=..WWII\"`` : True. The hierarchy contains the value ``WWII``."
 msgstr "``tags:\"=..WWII\"`` : істина. Ієрархія містить значення ``WWII``."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:400
+#: ../../../__w/calibre/calibre/manual/gui.rst:408
 msgid ""
 "``tags:\"=..Military.WWII\"`` : False. The ``..`` search looks for single "
 "values."
 msgstr "``tags:\"=..Military.WWII\"`` : хибність. При пошуку ``..`` програма шукає одинарні значення."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:402
+#: ../../../__w/calibre/calibre/manual/gui.rst:410
+msgid ""
+"If a hierarchical category uses a separator other than the period between "
+"the levels of its items, the searches still start with ``=.`` or ``=..``, "
+"but the levels in the search string are separated by the separator of the "
+"category. For example, if the separator for tags is a slash with a space on "
+"either side, then ``tags:\"=.History / Military\"`` matches the tag "
+"``History / Military / WWII``."
+msgstr "Якщо в ієрархічній категорії для відокремлення рівнів записів використано не крапку, а інший роздільник, пошукові запити все одно починаються з «=.» або «=..», проте рівні в пошуковому рядку відокремлюються саме тим роздільником, який встановлено для цієї категорії. Наприклад, якщо для міток як роздільник використано похилу риску з пробілами з обох боків, то запит `tags:\"=.History / Military\"` відповідатиме мітці `History / Military / WWII`."
+
+#: ../../../__w/calibre/calibre/manual/gui.rst:416
 msgid "*'Regular expression' searches*"
 msgstr "*Пошуки за формальним виразом*"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:404
+#: ../../../__w/calibre/calibre/manual/gui.rst:418
 msgid ""
 "Regular expression searches are indicated by prefixing the search string "
 "with a tilde (~). Any `Python-compatible regular expression "
@@ -1059,86 +1125,86 @@ msgid ""
 "significant: ``~e`` doesn't match ``é``."
 msgstr "Запити щодо пошуку за формальним виразом позначаються додаванням на початку рядку пошуку тильди (~). Можна використовувати будь-які `сумісні з Python формальні вирази <https://docs.python.org/library/re.html>`_. Зауважте, що слід дублювати символи зворотної похилої риски, які використовуються для екранування символів у формальних виразах, оскільки одинарні похилі риски буде вилучено під час обробки запиту. Наприклад, якщо ви хочете знайти символ круглої дужки, вам слід вказати у виразі «\\\\(» або скористайтеся «суперлапками» (див. нижче). Пошук за формальними виразами виконуватиметься так, щоб результати «містили» вказаний вираз, якщо у формальному виразі не визначено прив’язок до кінця або початку слова. Варіанти символів вважаються різними: ``~e`` не є відповідником ``é``."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:406
+#: ../../../__w/calibre/calibre/manual/gui.rst:420
 msgid "*'Character variant' searches*"
 msgstr "*Пошуки за «варіантом символів»*"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:408
+#: ../../../__w/calibre/calibre/manual/gui.rst:422
 msgid ""
 "Character variant searches are indicated by prefixing the search string with"
 " a caret (^). This search is similar to the `contains` search (above) except"
 " that:"
 msgstr "Пошуки за варіантом символів позначаються префіксом каре (^) у рядку пошуку. Цей варіант пошуку подібний до пошуку «містить» (див. вище), окрім таких особливостей:"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:410
+#: ../../../__w/calibre/calibre/manual/gui.rst:424
 msgid "letter case is always ignored."
 msgstr "регістр символів ніколи не братиметься до уваги."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:411
+#: ../../../__w/calibre/calibre/manual/gui.rst:425
 msgid "character variants always match each other."
 msgstr "варіанти символів завжди вважатимуться одним символом."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:412
+#: ../../../__w/calibre/calibre/manual/gui.rst:426
 msgid "punctuation and whitespace are always significant."
 msgstr "пунктуація і пробіли завжди братимуться до уваги."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:414
+#: ../../../__w/calibre/calibre/manual/gui.rst:428
 msgid ""
 "The search options :guilabel:`Unaccented characters match accented "
 "characters and punctuation is ignored` and :guilabel:`Case sensitive "
 "searching` are ignored. They have no effect on this search's behavior."
 msgstr "Пункти коригування пошуків :guilabel:`Символи без акцентів відповідають символами з акцентами, а пунктуацію слід ігнорувати` і :guilabel:`Пошук із врахуванням регістру` буде проігноровано. Вони не впливатимуть на роботу цього варіанта пошуків."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:416
+#: ../../../__w/calibre/calibre/manual/gui.rst:430
 msgid ""
 "The following compares this search to a contains search assuming the "
 ":guilabel:`Unaccented characters match...` option is checked (see above) "
 "given the same two book titles:"
 msgstr "Нижче наведено порівняння цього типу пошуків із пошуком «містить», якщо позначено пункт :guilabel:`Символи без акцентів відповідають символами з акцентами, а пунктуацію слід ігнорувати` (див. вище) і використано ті самі дві назви книг:"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:421
+#: ../../../__w/calibre/calibre/manual/gui.rst:435
 msgid "then these character variant searches find:"
 msgstr "тоді такі пошуки із варіантами символів призведуть до вказаних результатів:"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:423
+#: ../../../__w/calibre/calibre/manual/gui.rst:437
 msgid "``title:\"^er\"`` matches both ('e' matches both 'é' and 'e')"
 msgstr "``title:\"^er\"`` — обидві книги («e» — те саме, що і «é» з «e»)"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:424
+#: ../../../__w/calibre/calibre/manual/gui.rst:438
 msgid "``title:\"^g\"`` matches both"
 msgstr "``title:\"^g\"`` — обидві книги"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:425
+#: ../../../__w/calibre/calibre/manual/gui.rst:439
 msgid "``title:\"^g \"`` matches #2 because the space is significant"
 msgstr "``title:\"^g \"`` — книга 2, оскільки пробіли мають значення"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:426
+#: ../../../__w/calibre/calibre/manual/gui.rst:440
 msgid "``title:\"^g,\"`` matches #1 because the comma is significant"
 msgstr "``title:\"^g,\"`` — книга 1, оскільки кома має значення"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:427
+#: ../../../__w/calibre/calibre/manual/gui.rst:441
 msgid "``title:\"^gb\"`` matches nothing because space and comma are significant"
 msgstr "``title:\"^gb\"`` — нічого, оскільки пробіл і кома мають значення"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:428
+#: ../../../__w/calibre/calibre/manual/gui.rst:442
 msgid "``title:\"^g b\"`` matches #2 because the comma is significant"
 msgstr "``title:\"^g b\"`` — книга 2, оскільки кома має значення"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:429
+#: ../../../__w/calibre/calibre/manual/gui.rst:443
 msgid "``title:\"^db\"`` matches nothing"
 msgstr "``title:\"^db\"`` — нічого"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:430
+#: ../../../__w/calibre/calibre/manual/gui.rst:444
 msgid ""
 "``title:\"^,\"`` matches #1 (instead of all books) because the comma is "
 "significant"
 msgstr "``title:\"^,\"`` — книга (а не усі книги), оскільки кома має значення"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:432
+#: ../../../__w/calibre/calibre/manual/gui.rst:446
 msgid "*Search Expression Syntax*"
 msgstr "*Синтаксис виразу для пошуку*"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:434
+#: ../../../__w/calibre/calibre/manual/gui.rst:448
 msgid ""
 "A `search expression` is a sequence of `search terms` optionally separated "
 "by the operators ``and`` and ``or``. If two search terms occur without a "
@@ -1150,17 +1216,20 @@ msgid ""
 "evaluating a search expression. Examples:"
 msgstr "`Вираз для пошуку` є послідовністю `термінів для пошуку`, які може бути відокремлено операторами ``and`` та ``or``. Якщо два терміни для пошуку вказано без оператора-роздільника, буде використано оператор ``and``. Оператор ``and`` має вищий пріоритет за оператор ``or``; наприклад, вираз ``a or b and c`` є тим самим, що ``a or (b and c)``. Ви можете скористатися дужками для зміни пріоритетності; наприклад, ``(a or b) and c``, щоб ``or`` було використано до ``and``. Ви можете скористатися оператором ``not`` для заперечення (інверсії) результату обчислення виразу для пошуку. Приклади:"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:436
-msgid "``not tag:foo`` finds all books that don't contain the tag ``foo``"
-msgstr "``not tag:щось`` знайде усі книги, у записах яких не міститься мітки ``щось``"
+#: ../../../__w/calibre/calibre/manual/gui.rst:450
+msgid ""
+"``not tag:\"=foo\"`` finds all books that don't have the tag ``foo``. Note "
+"that ``not tag:foo`` would also exclude books with tags containing ``foo``, "
+"such as ``football``"
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:437
+#: ../../../__w/calibre/calibre/manual/gui.rst:451
 msgid ""
 "``not (author:Asimov or author:Weber)`` finds all books not written by "
 "either Asimov or Weber."
 msgstr "``not (author:Азімов or author:Вебер)`` шукає усі книги, які не написано ні Азімовим, ні Вебером."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:439
+#: ../../../__w/calibre/calibre/manual/gui.rst:453
 msgid ""
 "The above examples show examples of `search terms`. A basic `search term` is"
 " a sequence of characters not including spaces, quotes (``\"``), backslashes"
@@ -1173,13 +1242,13 @@ msgid ""
 "and The \"Chain\"`, use::"
 msgstr "Вище наведено приклади `термінів для пошуку`. Базовим `терміном для пошуку` є послідовність символів, у якій немає пробілів, символів лапок (``\"``), символів зворотної похилої риски (``\\``) або дужок (``( )``). Перед ним може бути вказано специфікатор назви стовпчика: після `назви пошуку` стовпчика має бути вказано двокрапку (``:``), наприклад, ``author:Азімов``. Якщо у терміні для пошуку має бути пробіл, увесь термін для пошуку слід взяти у лапки, наприклад, ``title:\"The Ring\"``. Якщо у терміні для пошуку мають бути лапки, їх слід `екранувати` символами зворотної похилої риски. Наприклад, щоб знайти цикл із назвою `The \"Ball\" and The \"Chain\"`, скористайтеся таким виразом::"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:443
+#: ../../../__w/calibre/calibre/manual/gui.rst:457
 msgid ""
 "If you need an actual backslash, something that happens frequently in "
 "`regular expression` searches, use two of them (``\\\\``)."
 msgstr "Якщо вам потрібен сам символ зворотної похилої риски, як це часто трапляється у пошуках із `формальними виразами`, скористайтеся подвоєнням (``\\\\``)."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:445
+#: ../../../__w/calibre/calibre/manual/gui.rst:459
 msgid ""
 "It is sometimes hard to get all the escapes right so the result is what you "
 "want, especially in `regular expression` and `template` searches. In these "
@@ -1187,17 +1256,17 @@ msgid ""
 "quoted characters are used unchanged: no escape processing is done."
 msgstr "Іноді виконати правильне екранування для отримання бажаного результату досить важко, особливо у пошуках із `формальними виразами` і `шаблонами`. У таких випадках скористайтеся  `суперлапками`: ``\"\"\"послідовність символів\"\"\"``. Символи у суперлапках використовуються без змін: їхня обробка не відбуватиметься."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:447
+#: ../../../__w/calibre/calibre/manual/gui.rst:461
 msgid "*More information*"
 msgstr "*Додаткові відомості*"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:449
+#: ../../../__w/calibre/calibre/manual/gui.rst:463
 msgid ""
 "To search for a string that begins with an equals, tilde, or caret; prefix "
 "the string with a backslash."
 msgstr "Щоб виконати пошук рядка, який починається із символу рівності, тильди або каре; додайте до рядка префікс у формі символу зворотної похилої риски."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:451
+#: ../../../__w/calibre/calibre/manual/gui.rst:465
 msgid ""
 "Enclose search strings with quotes (\") if the string contains parenthesis "
 "or spaces. For example, to find books with the tag ``Science Fiction`` you "
@@ -1206,18 +1275,18 @@ msgid ""
 "and the word ``fiction`` in any metadata."
 msgstr "Якщо рядок пошуку містить дужки або пробіли, його слід взяти у лапки (\"). Наприклад, щоб знайти записи з міткою «наукова фантастика», вам слід ввести «tag:\"=science fiction\"». Якщо ви введете критерій пошуку «tag:=science fiction», буде знайдено усі книги з міткою «наукова» і словом «фантастика» у метаданих."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:453
+#: ../../../__w/calibre/calibre/manual/gui.rst:467
 msgid ""
 "You can build advanced search queries easily using the :guilabel:`Advanced "
 "search dialog` accessed by clicking the button |sbi| on the left of the "
 "search box."
 msgstr "Ви можете будувати складні запити щодо пошуку за допомогою :guilabel:`діалогового вікна розширеного пошуку`, доступ до якого можна отримати натисканням кнопки |sbi| ліворуч від поля пошуку."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:584
+#: ../../../__w/calibre/calibre/manual/gui.rst:619
 msgid "sbi"
 msgstr "sbi"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:456
+#: ../../../__w/calibre/calibre/manual/gui.rst:470
 msgid ""
 "Available fields for searching are: ``tag, title, author, publisher, series,"
 " series_index, rating, cover, comments, format, identifiers, date, pubdate, "
@@ -1227,15 +1296,15 @@ msgid ""
 "custom column, hover your mouse over the column header in the library view."
 msgstr "Доступними для пошуку є такі поля: ``tag, title, author, publisher, series, series_index, rating, cover, comments, format, identifiers, date, pubdate, search, size, vl``, а також нетипові стовпчики. Якщо з комп’ютером з’єднано пристрій для читання електронних книг, буде доступним поле ``ondevice``, якщо пошук відбувається на панелі бібліотеки calibre. Для визначення назви поля пошуку для нетипового стовпчика, наведіть вказівник миші на заголовок стовпчика і почекайте, доки програма покаже контекстну панель із назвою."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:458
+#: ../../../__w/calibre/calibre/manual/gui.rst:472
 msgid "*Dates*"
 msgstr "*Дати*"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:460
+#: ../../../__w/calibre/calibre/manual/gui.rst:474
 msgid "The syntax for searching for dates is::"
 msgstr "Синтаксис запиту щодо пошуку за датою::"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:466
+#: ../../../__w/calibre/calibre/manual/gui.rst:480
 msgid ""
 "If the date is ambiguous then the current locale is used for date "
 "comparison. For example, in an mm/dd/yyyy locale 2/1/2009 is interpreted as "
@@ -1251,7 +1320,15 @@ msgid ""
 " only the year. For example::"
 msgstr "Якщо дата є неоднозначною, для порівняння дат використовуватимуться поточні дані локалі. Наприклад, у локалі з датою у форматі mm/dd/yyyy дата 2/1/2009 відповідає 1 лютого 2009 року. У локалі dd/mm/yyyy той самий запис відповідатиме 2 січня 2009 року. Передбачено також декілька спеціальних рядків для дат. Рядок ``today`` відповідає поточній даті, якою б вона не була. Також можна скористатися рядками ``yesterday``, ``thismonth``, ``lastmonth``, ``thisyear`` і ``lastyear`` (або перекладеними еквівалентами відповідною мовою, «вчора» і «цьогомісяця», відповідно). Крім того, можна скористатися рядками``daysago``, ``monthsago`` і ``yearsago`` (і також перекладеними) для вирівнювання за діапазоном у декілька днів, місяців чи років тому. У пошуках з використанням ``thismonth``, ``lastmonth`` і ``monthsago`` виконуватиметься порівняння лише за роком чи місяцем, а у пошуках з використанням ``thisyear``, ``lastyear`` і ``yearsago`` виконуватиметься порівняння лише за роком. Приклад::"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:481
+#: ../../../__w/calibre/calibre/manual/gui.rst:495
+msgid ""
+"An unknown date is stored as a date in the distant past, so ``<`` and ``<=``"
+" comparisons also find books where the date is unknown. To find only books "
+"known to have been published before the year ten years ago, use "
+"``pubdate:true and pubdate:<10yearsago``."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/gui.rst:499
 msgid ""
 "To avoid potential problems with translated strings when using a non-English"
 " version of calibre, the strings ``_today``, ``_yesterday``, ``_thismonth``,"
@@ -1259,34 +1336,41 @@ msgid ""
 "and ``_yearsago`` are always available. They are not translated."
 msgstr "Щоб уникнути потенційних проблем із перекладами рядків, якщо використовується неанглійська версія calibre, рядки ``_today``, ``_yesterday``, ``_thismonth``, ``_daysago```, ``_monthsago`` і ``_yearsago`` доступні у будь-якому перекладі. Вони просто не перекладаються."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:485
+#: ../../../__w/calibre/calibre/manual/gui.rst:503
 msgid "*Searching dates and numeric values with relational comparisons*"
 msgstr "*Пошук дат і числових значень з умовами порівняння*"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:487
+#: ../../../__w/calibre/calibre/manual/gui.rst:505
 msgid ""
 "Dates and numeric fields support the relational operators ``=`` (equals), "
 "``>`` (greater than), ``>=`` (greater than or equal to), ``<`` (less than), "
 "``<=`` (less than or equal to), and ``!=`` (not equal to). Rating fields are"
 " considered to be numeric. For example, the search ``rating:>=3`` will find "
-"all books rated 3 or higher."
-msgstr "У полях дат і числових полях можна використовувати оператори порівняння ``=`` (дорівнює), ``>`` (більше), ``>=`` (більше або дорівнює), ``<`` (менше), ``<=`` (менше або дорівнює) та ``!=`` (не дорівнює). Поля оцінок вважаються числовими. Наприклад, якщо вказано рядок пошуку ``rating:>=3``, буде показано усі книги з оцінкою 3 і більше."
+"all books rated 3 or higher. For rating columns that allow half stars, ``=``"
+" and ``!=`` round the search value to the nearest half star, while the other"
+" operators compare with the exact value. For example, ``#stars:3.4`` finds "
+"books rated 3.5 and ``#stars:>3.4`` finds books rated 3.5 or higher."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:492
+#: ../../../__w/calibre/calibre/manual/gui.rst:512
 msgid ""
-"You can search for books that have a format of a certain size like this:"
-msgstr "Ви можете шукати книги, які мають певний розмір у якомусь із форматів, ось так:"
+"You can search for books by size like this. Note that the size of a book is "
+"the size of its largest format. The suffixes ``K``, ``M`` and ``G`` multiply"
+" the number by 1,024, 1,048,576 and 1,073,741,824 bytes respectively:"
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:494
-msgid "``size:>1.1M`` will find books with a format larger than 1.1MB"
-msgstr "``size:>1.1M`` — буде знайдено книги, файл у певному форматі яких має розмір, що перевищує 1,1 МБ"
-
-#: ../../../__w/calibre/calibre/manual/gui.rst:495
+#: ../../../__w/calibre/calibre/manual/gui.rst:516
 msgid ""
-"``size:<=1K``  will find books with a format smaller than or equal to 1KB"
-msgstr "``size:<=1K`` — буде знайдено книги, які у якомусь форматі мають розмір, який менший або рівний 1 кБ"
+"``size:>1.1M`` will find books whose largest format is larger than 1.1 MiB"
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:497
+#: ../../../__w/calibre/calibre/manual/gui.rst:517
+msgid ""
+"``size:<=1K``  will find books whose largest format is smaller than or equal"
+" to 1 KiB, as well as books with no formats"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/gui.rst:519
 msgid ""
 "You can search for the number of items in multiple-valued fields such as "
 "tags using the character ``#`` then using the same syntax as numeric fields."
@@ -1294,25 +1378,29 @@ msgid ""
 "find all books with exactly 10 tags use ``tags:#=10``."
 msgstr "Можна шукати за кількістю записів у багатозначних полях, зокрема міток. Запити щодо таких пошуків мають починатися з символу ``#``. Далі слід використовувати ті самі синтаксичні конструкції, що і у числових полях. Наприклад, щоб знайти усі книги, у яких понад 4 мітки, скористайтеся запитом ``tags:#>4``. Щоб знайти усі книги, у яких точно 10 міток, введіть запит ``tags:#=10``."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:499
+#: ../../../__w/calibre/calibre/manual/gui.rst:521
 msgid "*Series indices*"
 msgstr "*Номери у циклі*"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:501
+#: ../../../__w/calibre/calibre/manual/gui.rst:523
 msgid ""
 "Series indices are searchable. For the standard series, the search name is "
 "``series_index``. For custom series columns, use the column search name "
 "followed by _index. For example, to search the indices for a custom series "
 "column named ``#my_series``, you would use the search name "
 "``#my_series_index``. Series indices are numbers, so you can use the "
-"relational operators described above."
-msgstr "Можна виконувати пошук за індексом у циклу. Для стандартних серій книг слід використовувати назву «series_index». Для нетипових стовпчиків циклу використовуйте назву стовпчика із додаванням рядка _index. Наприклад, щоб знайти книгу за індексом у нетиповому стовпчику циклу із назвою ``#my_series``, слід скористатися назвою для пошуку ``#my_series_index``. Індекси у циклі є числами, тому для них можна використовувати оператори відношень, які описано вище."
+"relational operators described above. Books that are not in a series still "
+"have a standard series index (usually 1), so for example ``series_index:1`` "
+"also finds books with no series. To find books numbered 1 in a series use "
+"``series:true and series_index:1``. To find books that are not in any series"
+" use ``series:false``."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:506
+#: ../../../__w/calibre/calibre/manual/gui.rst:531
 msgid "*Saved searches*"
 msgstr "*Збережені результати пошуків*"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:508
+#: ../../../__w/calibre/calibre/manual/gui.rst:533
 msgid ""
 "The special field ``search`` is used for :ref:`saved searches "
 "<saved_searches>`. If you save a search with the name \"My spouse's books\" "
@@ -1320,11 +1408,11 @@ msgid ""
 "the saved search. More about saving searches below."
 msgstr "Спеціальне поле ``search`` використовується для :ref:`збережених пошуків <saved_searches>`. Отже, якщо ви зберегли пошук із назвою «Книги моєї дружини», ви можете ввести ``search:\"Книги моєї дружини\"`` у поле для пошуку і скористатися вже отриманими результатами. Докладніше про це у розділі щодо збереження результатів пошуку, наведеному нижче."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:512
+#: ../../../__w/calibre/calibre/manual/gui.rst:537
 msgid "*Virtual libraries*"
 msgstr "*Віртуальні бібліотеки*"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:514
+#: ../../../__w/calibre/calibre/manual/gui.rst:539
 msgid ""
 "The special field ``vl`` is used to search for books in a Virtual library. "
 "For example, ``vl:Read`` will find all the books in the *Read* Virtual "
@@ -1334,59 +1422,73 @@ msgid ""
 "Virtual library name contains spaces then surround it with quotes."
 msgstr "Спеціальне поле ``vl`` використовується для пошуку у віртуальній бібліотеці. Наприклад, за критерієм «vl:Прочитане» буде знайдено усі книги у віртуальній бібліотеці «Прочитане». За критерієм пошуку «vl:Прочитане and vl:\"Наукова фантастика\"» буде знайдено усі книги, які належать одночасно до віртуальних бібліотек «Прочитане» і «Наукова фантастика». Значення після «vl:» має бути назвою віртуальної бібліотеки. Якщо у назві віртуальної бібліотеки є пробіли, слід взяти її у лапки."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:520
+#: ../../../__w/calibre/calibre/manual/gui.rst:545
 msgid "*Whether a field has a value*"
 msgstr "*Чи має поле значення*"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:522
+#: ../../../__w/calibre/calibre/manual/gui.rst:547
 msgid ""
 "You can search for the absence or presence of a value for a field using "
 "\"true\" and \"false\". For example:"
 msgstr "Ви можете шукати книги, які не містять або містять у певному полі значення, за допомогою «true» і «false». Приклад:"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:524
+#: ../../../__w/calibre/calibre/manual/gui.rst:549
 msgid "``cover:false`` finds all books without a cover"
 msgstr "``cover:false`` — знайде усі книги без зображення обкладинки"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:525
+#: ../../../__w/calibre/calibre/manual/gui.rst:550
 msgid "``series:true`` finds all books that are in a series"
 msgstr "``series:true`` — знайде усі книги, які є частинами циклів"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:526
+#: ../../../__w/calibre/calibre/manual/gui.rst:551
 msgid "``series:false`` finds all books that are not in a series"
 msgstr "``series:false`` — знайде усі книги, які не є частинами циклів"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:527
+#: ../../../__w/calibre/calibre/manual/gui.rst:552
 msgid "``comments:false`` finds all books with an empty comment"
 msgstr "``comments:false`` — знайде усі книги, які мають порожній коментар"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:528
+#: ../../../__w/calibre/calibre/manual/gui.rst:553
 msgid "``formats:false`` finds all books with no book files (empty records)"
 msgstr "``formats:false`` — знайде усі книги, які не мають файлів (порожні записи)"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:530
+#: ../../../__w/calibre/calibre/manual/gui.rst:555
 msgid "*Yes/no custom columns*"
 msgstr "*Нетипові стовпчики «Так/Ні»*"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:532
+#: ../../../__w/calibre/calibre/manual/gui.rst:557
 msgid ""
-"Searching Yes/no custom columns for ``false``, ``empty``, or ``blank`` will "
-"find all books with undefined values in the column. Searching for ``true`` "
-"will find all books that do not have undefined values in the column. "
-"Searching for ``yes`` or ``checked`` will find all books with ``Yes`` in the"
-" column. Searching for ``no`` or ``unchecked`` will find all books with "
-"``No`` in the column. Note that the words ``yes``, ``no``, ``blank``, "
-"``empty``, ``checked`` and ``unchecked`` are translated; you can use either "
-"the current language's equivalent word or the English word. The words "
-"``true`` and ``false`` and the special values ``_yes``, ``_no``, and "
-"``_empty`` are not translated."
-msgstr "Дані можна шукати і у нетипових стовпчиках із булевими значеннями («так» або «ні»). Якщо ви шукатимете ``false`` або ``порожньо``, буде знайдено усі книги із невизначеними значеннями у стовпчику. Якщо шукати ``true``, буде знайдено усі книги, у яких значення у стовпчику визначено. Якщо шукати ``так`` або ``позначено``, буде знайдено усі книги із ``Так`` у відповідному стовпчику. Пошук ``ні`` або ``не_позначено`` надасть змогу знайти усі книги з ``Ні`` у стовпчику. Зауважте, що слова ``yes``, ``no``, ``blank``, ``empty``, ``checked`` та ``unchecked`` може бути перекладено. Ви можете скористатися або перекладом цих слів, або англійським еквівалентом. Слова ``true`` і ``false``, а також особливі значення ``_yes``, ``_no`` та ``_empty`` не перекладаються."
+"When Yes/no columns have three values (the default, see "
+":guilabel:`Preferences->Behavior`), searching Yes/no custom columns for "
+"``false``, ``empty``, or ``blank`` will find all books with undefined values"
+" in the column. Searching for ``true`` will find all books that do not have "
+"undefined values in the column. Searching for ``yes`` or ``checked`` will "
+"find all books with ``Yes`` in the column. Searching for ``no`` or "
+"``unchecked`` will find all books with ``No`` in the column."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:537
+#: ../../../__w/calibre/calibre/manual/gui.rst:563
+msgid ""
+"When Yes/no columns have only two values, an undefined value is treated as "
+"``No``. Searching for ``true``, ``yes`` or ``checked`` will find all books "
+"with ``Yes`` in the column. Searching for ``false``, ``no`` or ``unchecked``"
+" will find all books with ``No`` or an undefined value in the column. "
+"Searching for ``empty`` or ``blank`` will find no books."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/gui.rst:568
+msgid ""
+"Note that the words ``yes``, ``no``, ``blank``, ``empty``, ``checked`` and "
+"``unchecked`` are translated; you can use either the current language's "
+"equivalent word or the English word. The words ``true`` and ``false`` and "
+"the special values ``_yes``, ``_no``, and ``_empty`` are not translated."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/gui.rst:570
 msgid "*Identifiers*"
 msgstr "*Ідентифікатори*"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:539
+#: ../../../__w/calibre/calibre/manual/gui.rst:572
 msgid ""
 "Identifiers (e.g., ISBN, DOI, LCCN, etc.) use an extended syntax. An "
 "identifier has the form ``type:value``, as in ``isbn:123456789``. The "
@@ -1395,60 +1497,66 @@ msgid ""
 "the :ref:`search kinds <search_kinds>`. Examples:"
 msgstr "Для ідентифікаторів (наприклад ISBN, DOI, LCCN тощо) також використовують розширений синтаксис. По-перше, зауважте, що ідентифікатор має форму ``тип:значення``, наприклад ``isbn:123456789``. Розширений синтаксис надає вам змогу вказати незалежно тип і значення, які ви шукаєте. Як для типу, так і для значення у запиті можна використовувати будь-які :ref:`типи пошуку <search_kinds>`. Приклади:"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:541
+#: ../../../__w/calibre/calibre/manual/gui.rst:574
 msgid "``identifiers:true`` will find books with any identifier."
 msgstr "``identifiers:true`` — знайти крити з будь-яким ідентифікатором."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:542
+#: ../../../__w/calibre/calibre/manual/gui.rst:575
 msgid "``identifiers:false`` will find books with no identifier."
 msgstr "``identifiers:false`` — знайти книги без ідентифікатора."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:543
+#: ../../../__w/calibre/calibre/manual/gui.rst:576
 msgid ""
 "``identifiers:123`` will search for books with any type having a value "
 "containing `123`."
 msgstr "``identifiers:123`` — знайти книги з ідентифікатором будь-якого типу, який має значення, що містить рядок «123»."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:544
+#: ../../../__w/calibre/calibre/manual/gui.rst:577
 msgid ""
 "``identifiers:=123456789`` will search for books with any type having a "
 "value equal to `123456789`."
 msgstr "``identifiers:=123456789`` — знайти книги з ідентифікатором будь-якого типу рівним «123456789»."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:545
+#: ../../../__w/calibre/calibre/manual/gui.rst:578
 msgid ""
 "``identifiers:=isbn:`` and ``identifiers:isbn:true`` will find books with a "
 "type equal to ISBN having any value"
 msgstr "``identifiers:=isbn:`` і ``identifiers:isbn:true`` — знайти книги, у яких тип ISBN має будь-яке значення."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:546
+#: ../../../__w/calibre/calibre/manual/gui.rst:579
 msgid ""
 "``identifiers:=isbn:false`` will find books with no type equal to ISBN."
 msgstr "``identifiers:=isbn:false`` — знайти усіх книги без типу рівного ISBN."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:547
+#: ../../../__w/calibre/calibre/manual/gui.rst:580
+msgid ""
+"``identifiers:~^is:true`` will find books with a type starting with `is`, "
+"``identifiers:~^is:false`` will find books with no such type."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/gui.rst:581
 msgid ""
 "``identifiers:=isbn:123`` will find books with a type equal to ISBN having a"
 " value containing `123`."
 msgstr "``identifiers:=isbn:123`` — знайти книги, у яких тип ISBN має значення, що містить рядок «123»."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:548
+#: ../../../__w/calibre/calibre/manual/gui.rst:582
 msgid ""
 "``identifiers:=isbn:=123456789`` will find books with a type equal to ISBN "
 "having a value equal to `123456789`."
 msgstr "``identifiers:=isbn:=123456789`` — знайти книги, у яких тип ISBN має значення рівне «123456789»."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:549
+#: ../../../__w/calibre/calibre/manual/gui.rst:583
 msgid ""
 "``identifiers:i:1`` will find books with a type containing an `i` having a "
 "value containing a `1`."
 msgstr "``identifiers:i:1`` — знайти книги, у яких тип, назва якого містить літеру «i», має значення, яке містить символ «1»."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:551
+#: ../../../__w/calibre/calibre/manual/gui.rst:585
 msgid "*Categories visible in the Tag browser*"
 msgstr "*Категорії, які є видимими на панелі навігації мітками*"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:553
+#: ../../../__w/calibre/calibre/manual/gui.rst:587
 msgid ""
 "The search ``in_tag_browser:true`` finds all books that are in categories "
 "(tags, authors, etc.) currently shown in the :guilabel:`Tag browser`. This "
@@ -1463,18 +1571,18 @@ msgid ""
 ":guilabel:`Show only books that have visible categories` entry."
 msgstr "Пошук ``in_tag_browser:true`` призведе до виявлення усіх книг, які належать до категорій (міток, авторів тощо), які показано на панелі :guilabel:`Навігатор мітками`. Це корисно, якщо вами налаштовано дві речі: :guilabel:`Налаштування->Вигляд та поведінка->Навігатор мітками->Приховати порожні категорі` та :guilabel:`Пошука показує усі відповідні записи`. Якщо налаштовано дві ці речі натискання пункту :guilabel:`Знайти` на панелі :guilabel:`Навігатор мітками` покаже лише категорії, що містять записи, що відповідають пошуку :guilabel:`Знайти`. Далі, пошук ``in_tag_browser:true`` додатково знайде книги у цих категоріях / записах. Ви можете без проблем запускати цей пошук натисканням комбінації клавіш :kbd:`Ctrl+Alt+Shift+F` або кнопки налаштовування на панелі :guilabel:`Навігатор мітками` і вибором пункту :guilabel:`Показати лише книги, які належать до видимих категорій`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:565
+#: ../../../__w/calibre/calibre/manual/gui.rst:599
 msgid "*Search using templates*"
 msgstr "*Пошук за допомогою шаблонів*"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:567
+#: ../../../__w/calibre/calibre/manual/gui.rst:601
 msgid ""
 "You can search using a template in :ref:`templatelangcalibre` instead of a "
 "metadata field. To do so you enter a template, a search type, and the value "
 "to search for. The syntax is::"
 msgstr "Ви можете шукати за допомогою шаблона у :ref:`templatelangcalibre`, замість поля метаданих. Для цього слід вказати шаблон, тип пошуку та значення, яке слід знайти. Синтаксис::"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:571
+#: ../../../__w/calibre/calibre/manual/gui.rst:605
 msgid ""
 "The ``template`` is any valid calibre template language template. The "
 "``search type`` must be one of ``t`` (text search), ``d`` (date search), "
@@ -1484,38 +1592,49 @@ msgid ""
 "search string if there are spaces anywhere in it."
 msgstr "``Шаблоном`` є будь-який коректний шаблон мови шаблонів calibre. ``Типом пошуку`` має бути ``t`` (текстовий пошук), ``d`` (пошук за датою), ``n`` (числовий пошук) або ``b`` (пошук «встановлено/не встановлено» (булевий)). ``Значенням`` може бути будь-що. Для створення різних :ref:`типів пошуку <search_kinds>' можна використовувати спеціальні оператори, які описано вище. Якщо у рядку пошуку містяться пробіли, його слід взяти у лапки."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:573
+#: ../../../__w/calibre/calibre/manual/gui.rst:607
 msgid "Examples:"
 msgstr "Приклади:"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:575
+#: ../../../__w/calibre/calibre/manual/gui.rst:609
 msgid ""
 "``template:\"program: connected_device_name('main')#@#:t:kindle\"`` -- is "
 "true when the ``kindle`` device is connected."
 msgstr "``template:\"program: connected_device_name('main')#@#:t:kindle\"`` приймає значення «true», якщо з комп'ютером з'єднано пристрій ``kindle``"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:576
+#: ../../../__w/calibre/calibre/manual/gui.rst:610
 msgid ""
 "``template:\"program: select(formats_sizes(), 'EPUB')#@#:n:>1000000\"`` -- "
-"finds books with EPUB files larger than 1 MB."
-msgstr "``template:\"program: select(formats_sizes(), 'EPUB')#@#:n:>1000000\"`` — знайти книги у файлах EPUB, розмір яких перевищує 1 МБ."
+"finds books with EPUB files larger than 1,000,000 bytes."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:577
+#: ../../../__w/calibre/calibre/manual/gui.rst:611
 msgid ""
 "``template:\"program: select(formats_modtimes('iso'), "
 "'EPUB')#@#:d:>10daysago\"`` -- finds books with EPUB files newer than 10 "
 "days ago."
 msgstr "``template:\"program: select(formats_modtimes('iso'), 'EPUB')#@#:d:>10daysago\"`` — знайти книги у файлах EPUB, часова позначка яких є не старішою за 10 днів від поточної дати"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:578
+#: ../../../__w/calibre/calibre/manual/gui.rst:612
 msgid ""
 "``template:\"\"\"program: book_count('tags:^\"' & $series & '\"', 0) != "
-"0#@#:n:1\"\"\"`` -- finds all books containing the series name in the tags. "
-"This example uses super-quoting because the template uses both single quotes"
-" (``'``) and double quotes (``\"``) when constructing the search expression."
-msgstr "``template:\"\"\"program: book_count('tags:^\"' & $series & '\"', 0) != 0#@#:n:1\"\"\"`` — знайти усі книги, що містять назву циклу у мітках. У цьому прикладі використано суперлапки, оскільки у шаблоні використано одразу одинарні лапки (``'``) і подвійні лапки (``\"``) при побудові виразу для пошуку."
+"0#@#:n:1\"\"\"`` -- finds all books whose series name is contained in a tag "
+"of any book in the library. Note that :ref:`ff_book_count` searches the "
+"whole library, so a book can match even if only another book has a tag "
+"containing its series name. This example uses super-quoting because the "
+"template uses both single quotes (``'``) and double quotes (``\"``) when "
+"constructing the search expression."
+msgstr "``template:\"\"\"program: book_count('tags:^\"' & $series & '\"', 0) != 0#@#:n:1\"\"\"`` — знайти усі книги, назва циклу яких міститься в мітці будь-якої книги в бібліотеці. Зауважте, що :ref:`ff_book_count` здійснює пошук по всій бібліотеці; отже, книга може відповідати критеріям пошуку, навіть якщо назва її циклу міститься у мітці лише якоїсь іншої книги. У цьому прикладі використано суперлапки, оскільки у шаблоні використано одразу одинарні лапки (``'``) і подвійні лапки (``\"``) при побудові виразу для пошуку."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:580
+#: ../../../__w/calibre/calibre/manual/gui.rst:613
+msgid ""
+"``template:\"program: for tag in $tags: if tag == $series then return '1' fi"
+" rof; '0'#@#:n:1\"`` -- finds all books that have their own series name as "
+"one of their tags. The comparison is exact, so it works even if the series "
+"name contains a comma."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/gui.rst:615
 msgid ""
 "You can build template search queries easily using the :guilabel:`Advanced "
 "search dialog` accessed by clicking the button |sbi|. You can test templates"
@@ -1525,40 +1644,54 @@ msgid ""
 ":guilabel:`Preferences->Shortcuts`."
 msgstr "Будувати шаблони пошуку можна за допомогою :guilabel:`Діалогового вікна розширеного пошуку`, відкрити яке можна за допомогою натискання кнопки |sbi|. Перевірити шаблон на певних книгах можна за допомогою :guilabel:`Засобу тестування шаблонів`calibre. Відповідний пункт можна додати на панель інструментів або до меню за допомогою сторінки :guilabel:`Налаштування->Панелі і меню`. Також можна пов'язати із цією дією клавіатурне скорочення за допомогою сторінки :guilabel:`Налаштування->Скорочення`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:582
+#: ../../../__w/calibre/calibre/manual/gui.rst:617
 msgid "*Advanced search dialog*"
 msgstr "*Вікно складного пошуку*"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:590
+#: ../../../__w/calibre/calibre/manual/gui.rst:625
 msgid ":guilabel:`Advanced search dialog`"
 msgstr ":guilabel:`Діалогове вікно розширеного пошуку`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:595
+#: ../../../__w/calibre/calibre/manual/gui.rst:630
 msgid "Saving searches"
 msgstr "Збереження результатів пошуку"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:597
+#: ../../../__w/calibre/calibre/manual/gui.rst:632
 msgid ""
 "calibre allows you to save a frequently used search under a special name and"
-" then reuse that search with a single click. To do this, create your search "
-"either by typing it in the Search bar or using the Tag browser. Then type "
-"the name you would like to give to the search in the Saved Searches box next"
-" to the Search bar. Click the plus icon next to the saved searches box to "
-"save the search."
-msgstr "calibre надає вам змогу зберігати часто використовувати пошуки під спеціальними назвами, а потім використовувати їх за допомогою одного клацання кнопкою миші. Створити свій пошук можна введенням критерію пошуку на панелі пошуку або вибором відповідного пункту на панелі перегляду міток. Далі, вам слід ввести назву, яку ви хочете дати пошуку, у поле збережених пошуків, розташоване поряд із смужкою пошуку. Потім слід натиснути кнопку з піктограмою «плюс», розташовану поряд із полем для назви збереженого пошуку, щоб зберегти пошук із вказаною назвою."
+" then reuse that search with a single click. To do this:"
+msgstr "calibre надає змогу зберігти часто використовуваний пошуковий запит під спеціальною назвою, а потім знову скористатися ним одним клацанням миші. Для цього зробіть так:"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:599
+#: ../../../__w/calibre/calibre/manual/gui.rst:634
+msgid ""
+"Run the search you want to save, either by typing it in the Search bar or "
+"using the Tag browser."
+msgstr "Виконайте пошук, який хочете зберегти — ввівши запит у рядок пошуку або скориставшись навігатором мітками."
+
+#: ../../../__w/calibre/calibre/manual/gui.rst:635
+msgid ""
+"Click the :guilabel:`Saved searches` button next to the Search bar and "
+"choose :guilabel:`Add Saved search`."
+msgstr "Натисніть кнопку :guilabel:`Збережені пошуки` поруч із рядком пошуку та виберіть :guilabel:`Додати збережений пошук`."
+
+#: ../../../__w/calibre/calibre/manual/gui.rst:636
+msgid ""
+"Enter a name for the search, check the search expression and click "
+":guilabel:`OK`."
+msgstr "Введіть назву для пошуку, перевірте пошуковий вираз і натисніть :guilabel:`Гаразд`."
+
+#: ../../../__w/calibre/calibre/manual/gui.rst:638
 msgid ""
 "Now you can access your saved search in the Tag browser under "
 ":guilabel:`Saved searches`. A single click will allow you to reuse any "
 "arbitrarily complex search easily, without needing to re-create it."
 msgstr "Після цього, доступ до збереженого пошуку можна буде здійснювати за допомогою панелі перегляду міток, а саме розділу :guilabel:`Збережені пошуки`. Будь-яким, як завгодно складним пошуком, можна буде скористатися дуже просто: нічого не треба буде створювати, достатньо буде один раз клацнути кнопкою миші."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:602
+#: ../../../__w/calibre/calibre/manual/gui.rst:641
 msgid "Searching the full text of all books"
 msgstr "Повнотекстовий пошук в усіх книгах"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:607
+#: ../../../__w/calibre/calibre/manual/gui.rst:646
 msgid ""
 "|ftsb| calibre can *optionally* index the full text of books in the library "
 "to allow for instant searching of words inside any book. To use this "
@@ -1566,11 +1699,11 @@ msgid ""
 " bar."
 msgstr "|ftsb| calibre може, *якщо ви захочете*, індексувати текст усіх книг у бібліотеці для уможливлення миттєвого пошуку слів у будь-якій книзі. Щоб увімкнути цю функціональну можливість, натисніть кнопку :guilabel:`FT` на лівому краю панелі пошуку."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:604
+#: ../../../__w/calibre/calibre/manual/gui.rst:643
 msgid "ftsb"
 msgstr "ftsb"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:611
+#: ../../../__w/calibre/calibre/manual/gui.rst:650
 msgid ""
 "Then, enable indexing for the current library. Once indexing is complete you"
 " can search all the text in the full library. When you add new books to the "
@@ -1578,23 +1711,24 @@ msgid ""
 "allows you to quickly find all books that contain a word or combination of "
 "words. You can even search for words that occur near other words, as shown "
 "in the examples in the search popup window. Note that this search tool will "
-"find only one occurrence of the search query in a particular book, not list "
-"every occurrence, for that it is best to search inside the book using the "
-"calibre :guilabel:`E-book viewer`."
-msgstr "Далі, увімкніть індексування для поточної бібліотеки. Щойно індексування буде завершено, ви зможете виконувати повнотекстовий пошук в усій бібліотеці. Після додавання до бібліотеки книг програма буде автоматично індексувати їхній вміст у фоновому режимі. За допомогою цього режиму пошуку ви зможете швидко знайти книгу, яка містить певне слово або певну комбінацію слів. Ви навіть зможете шукати слова, які розташовано поруч із іншими словами, як це показано у прикладах у контекстному вікні пошуку. Зауважте, що цей інструмент пошуку знайде лише одне входження пошукового критерію у певній книзі, а не покаже список усіх входжень. Щоб знайти щось у певній книзі, варто скористатися пошуком у :guilabel:`Засобі перегляду книг` calibre."
+"find only one occurrence of the search query in each format of a particular "
+"book, not list every occurrence, for that it is best to search inside the "
+"book using the calibre :guilabel:`E-book viewer`. Identical matches from "
+"different formats of a book are shown only once."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:620
+#: ../../../__w/calibre/calibre/manual/gui.rst:660
 msgid ""
 "You can re-index an individual book by right clicking on the :guilabel:`Book"
 " details panel` in calibre and choosing :guilabel:`Re-index this book for "
 "full text searching`."
 msgstr "Ви можете наказати програмі виконати повторне індексування окремої книги, клацнувши правою кнопкою на :guilabel:`панелі подробиць щодо книги` у вікні calibre і вибравши :guilabel:`Повторно індексувати цю книгу для повнотекстового пошуку`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:625
+#: ../../../__w/calibre/calibre/manual/gui.rst:665
 msgid "Virtual libraries"
 msgstr "Віртуальні бібліотеки"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:627
+#: ../../../__w/calibre/calibre/manual/gui.rst:667
 msgid ""
 "A :guilabel:`Virtual library` is a way to pretend that your calibre library "
 "has only a few books instead of its full collection. This is an excellent "
@@ -1603,11 +1737,11 @@ msgid ""
 ":ref:`virtual_libraries`."
 msgstr ":guilabel:`Віртуальна бібліотека` — це спосіб «обманути» calibre, повідомивши програмі, що у вашій бібліотеці усього декілька книг, а не уся збірка. Це чудовий спосіб поділити вашу велику збірку книжок на менші, зручніші для роботи фрагменти. Щоб дізнатися більше про те, як створювати віртуальні бібліотеки, і як ними користуватися, ознайомтеся із відповідними настановами: :ref:`virtual_libraries`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:634
+#: ../../../__w/calibre/calibre/manual/gui.rst:674
 msgid "Temporarily marking books"
 msgstr "Тимчасове позначення книг"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:636
+#: ../../../__w/calibre/calibre/manual/gui.rst:676
 msgid ""
 "You can temporarily mark arbitrary sets of books. Marked books will have a "
 "pin on them and can be found with the search ``marked:true``. To mark a book"
@@ -1615,7 +1749,7 @@ msgid ""
 "add the :guilabel:`Mark books` button to the main toolbar."
 msgstr "Ви можете тимчасово позначати довільні набори книг. Для позначених книг буде показано шпильку. Знайти їх можна буде за критерієм ``marked:true``. Щоб позначити книгу, натисніть комбінацію клавіш :kbd:`Ctrl+M` або скористайтеся сторінкою :guilabel:`Налаштування->Панелі інструментів і меню` і додайте кнопку :guilabel:`Позначити книги` на головну панель інструментів."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:638
+#: ../../../__w/calibre/calibre/manual/gui.rst:678
 msgid ""
 "You can mark books with a specific text label by right clicking the "
 ":guilabel:`Mark books` button and choosing :guilabel:`Mark books with text "
@@ -1623,11 +1757,11 @@ msgid ""
 "``marked:\"=the-text-you-entered\"``."
 msgstr "Ви можете позначити книги певною текстовою міткою: клацніть правою кнопкою миші на кнопці :guilabel:`Позначити книги` і виберіть варіант :guilabel:`Позначити книги текстовою міткою`. Знайти книги, які позначено текстовою міткою, можна за допомогою критерію ``marked:\"=введений-вами-текст\"``."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:643
+#: ../../../__w/calibre/calibre/manual/gui.rst:683
 msgid "Guessing metadata from file names"
 msgstr "Визначення метаданих з назв файлів"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:645
+#: ../../../__w/calibre/calibre/manual/gui.rst:685
 msgid ""
 "Normally, calibre reads metadata from inside the book file. However, it can "
 "be configured to read metadata from the file name instead, via "
@@ -1635,7 +1769,7 @@ msgid ""
 " contents`."
 msgstr "Зазвичай, calibre читає метадані з самого файла книги. Втім, програму можна налаштувати так, щоб вона читала метадані з назви файла. Для цього скористайтеся пунктом :guilabel:`Налаштування -> Імпортування/Експортування -> Додавання книг -> Читати метадані з даних файлів`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:649
+#: ../../../__w/calibre/calibre/manual/gui.rst:689
 msgid ""
 "You can also control how metadata is read from the filename using regular "
 "expressions (see :doc:`regexp`). In the :guilabel:`Adding books` section of "
@@ -1644,84 +1778,94 @@ msgid ""
 "add to the library. The default regular expression is::"
 msgstr "Ви також можете керувати тим, як метадані читатимуться з назви файла, за допомогою формальних виразів (див. розділ :doc:`regexp`). У розділі :guilabel:`Додавання книг` діалогового вікна налаштовування програми ви можете вказати формальний вираз, яким користуватиметься calibre для виявлення і обробки метаданих у назвах файлів електронних книг, які ви додаєте до бібліотеки. Типовим формальним виразом є такий::"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:657
+#: ../../../__w/calibre/calibre/manual/gui.rst:697
 msgid ""
-"that is, it assumes that all characters up to the first ``-`` are the title "
-"of the book and subsequent characters are the author of the book. For "
-"example, the filename::"
-msgstr "тобто, програма припускає, що усі символи до першого символу ``-`` є назвою книги, а усі наступні символи — ім’я її автора. Наприклад, якщо файл має таку назву::"
+"that is, the last `` - `` (space, hyphen, space) separates the title of the "
+"book from the author of the book. A hyphen inside a word remains part of the"
+" title. For example, the filename::"
+msgstr "тобто останній « - » (пробіл, дефіс, пробіл) відокремлює назву книги від її запису автора. Дефіс усередині слова залишається частиною назви. Наприклад, назву файла::"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:663
+#: ../../../__w/calibre/calibre/manual/gui.rst:703
 msgid ""
 "will be interpreted to have the title: Foundation and Earth and author: "
-"Isaac Asimov"
-msgstr "програма вважатиме, що книга називається «Foundation and Earth», а її автором є Isaac Asimov"
+"Isaac Asimov. And the filename::"
+msgstr "буде оброблено як запис назви «Foundation and Earth» та автора: Isaac Asimov. А назву файла:"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:666
+#: ../../../__w/calibre/calibre/manual/gui.rst:708
 msgid ""
-"If the filename does not contain the hyphen, the above regular expression "
-"will fail."
-msgstr "Якщо у назві файла не міститься дефіса, вказаний вище формальний вираз не спрацює."
+"will be interpreted to have the title: Preface - Part One and author: Ada "
+"Writer"
+msgstr "буде оброблено як назву «Preface - Part One» та автора — Ada Writer"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:672
+#: ../../../__w/calibre/calibre/manual/gui.rst:711
+msgid ""
+"If the filename does not contain a hyphen surrounded by spaces, the above "
+"regular expression will fail. For example, ``Title-Author.txt`` does not "
+"match it."
+msgstr "Якщо назва файла не містить дефіса, оточеного пробілами, наведений вище формальний вираз не спрацює. Наприклад, «Заголовок-Автор.txt» йому не відповідає."
+
+#: ../../../__w/calibre/calibre/manual/gui.rst:719
 msgid "Book details"
 msgstr "Подробиці щодо книги"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:676
+#: ../../../__w/calibre/calibre/manual/gui.rst:723
 msgid ""
 "The Book details display shows the cover and all the metadata for the "
 "currently selected book. It can be hidden via the :guilabel:`Layout` button "
 "in the lower right corner of the main calibre window. The author names shown"
-" in the Book details panel are click-able, they will by default take you to "
-"the Wikipedia page for the author.  This can be customized by right clicking"
-" on the author name and selecting Manage this author."
-msgstr "На панелі подробиць щодо книги буде показано зображення обкладинки та усі метадані поточної позначеної книги. Панель можна приховати натисканням кнопки, розташованої у нижньому правому куті основного вікна calibre. Пункт імен авторів, який показано на панелі подробиць щодо книги, можна натискати. У відповідь буде типово відкрито сторінку Вікіпедії, присвячену авторові. Дію у відповідь на натискання можна змінити. Для цього достатньо навести вказівник на пункт автора, клацнути правою кнопкою миші і вибрати у контекстному меню пункт «Керувати»."
+" in the Book details panel are click-able, they will by default search for "
+"the author on Goodreads. This can be changed with the :guilabel:`Clicking on"
+" author names should` setting in :guilabel:`Preferences->Interface->Look & "
+"feel->Book details`. You can also set a link for an individual author by "
+"right clicking on the author name and selecting Manage this author, this "
+"link is shown as a separate icon next to the author name."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:683
+#: ../../../__w/calibre/calibre/manual/gui.rst:733
 msgid ""
 "Similarly, if you download metadata for the book, the Book details panel "
 "will automatically show you links pointing to the web pages for the book on "
 "Amazon, WorldCat, etc. from where the metadata was downloaded."
 msgstr "Так само, якщо ви отримували метадані щодо книги, на панелі подробиць щодо книги буде автоматично показано посилання на сторінку книги у системах Amazon, WorldCat тощо, звідки було отримано метадані."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:687
+#: ../../../__w/calibre/calibre/manual/gui.rst:737
 msgid ""
 "You can right click on individual e-book formats in the Book details panel "
 "to delete them, compare them to their original versions, save them to disk, "
 "open them with an external program, etc."
 msgstr "Ви можете навести вказівник на запис окремого формату електронної книги на панелі подробиць щодо книги, клацнути правою кнопкою миші і вибрати у контекстному меню пункт вилучення, порівняння з початковими версіями, збереження на диск, відкриття у зовнішніх програмах тощо."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:691
+#: ../../../__w/calibre/calibre/manual/gui.rst:741
 msgid ""
 "You can change the cover of the book by simply drag and dropping an image "
 "onto the Book details panel. If you wish to edit the cover image in an "
 "external program, simply right click on it and choose :guilabel:`Open with`."
 msgstr "Ви можете змінити зображення обкладинки книги простим перетягуванням нового зображення і скиданням його на зображення, показане на панелі подробиць щодо книги. Якщо вам потрібно виконати редагування зображення обкладинки у зовнішній програмі, просто наведіть на нього вказівник миші, клацніть правою кнопкою миші і виберіть у контекстному меню пункт :guilabel:`Відкрити за допомогою`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:695
+#: ../../../__w/calibre/calibre/manual/gui.rst:745
 msgid ""
 "You can also add e-book files to the current book by drag and dropping the "
 "files onto the Book details panel."
 msgstr "Ви також можете додати файли електронних книг до поточного запису книги простим перетягуванням їх на панель подробиць щодо книги з наступним скиданням."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:698
+#: ../../../__w/calibre/calibre/manual/gui.rst:748
 msgid ""
 "Double clicking the Book details panel will open it up in a separate popup "
 "window."
 msgstr "Подвійне клацання на панелі подробиць щодо книги відкриє окреме контекстне вікно подробиць."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:701
+#: ../../../__w/calibre/calibre/manual/gui.rst:751
 msgid ""
 "Finally, you can customize exactly what information is displayed in the Book"
 " details panel via :guilabel:`Preferences->Interface->Look & feel->Book "
 "details`."
 msgstr "Нарешті, ви можете налаштувати вміст панелі подробиць щодо книги за допомогою сторінки :guilabel:`Налаштування -> Інтерфейс -> Зовнішній вигляд -> Подробиці щодо книги`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:711
+#: ../../../__w/calibre/calibre/manual/gui.rst:761
 msgid "Tag browser"
 msgstr "Переглядач міток"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:715
+#: ../../../__w/calibre/calibre/manual/gui.rst:765
 msgid ""
 "The Tag browser allows you to easily browse your collection by "
 "Author/Tags/Series/etc. If you click on any item in the Tag browser, for "
@@ -1731,7 +1875,7 @@ msgid ""
 " series."
 msgstr "За допомогою панелі перегляду міток ви можете без проблем здійснювати навігацію вашої збірки за автором, мітками, циклами тощо. Якщо ви натиснете будь-який з пунктів на панелі перегляду міток, наприклад ім’я автора «Isaac Asimov», у списку книг праворуч буде показано лише книги цього автора. Також можна натискати пункти назв категорій. Наприклад, якщо ви натиснете пункт категорії «Цикл», у списку залишаться лише книги, які належать до циклів."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:717
+#: ../../../__w/calibre/calibre/manual/gui.rst:767
 msgid ""
 "The first click on an item will restrict the list of books to those that "
 "contain or match the item. Continuing the above example, clicking on Isaac "
@@ -1742,14 +1886,19 @@ msgid ""
 "those not by Isaac Asimov. A third click will remove the restriction, "
 "showing all books. If you hold down the :kbd:`Ctrl` or :kbd:`Shift` keys and"
 " click on multiple items, then restrictions based on multiple items are "
-"created. For example you could hold :kbd:`Ctrl` and click on the tags "
-"History and Europe for finding books on European history. The Tag browser "
-"works by constructing search expressions that are automatically entered into"
-" the Search bar. Looking at what the Tag browser generates is a good way to "
-"learn how to construct basic search expressions."
-msgstr "Перше клацання на пункті залишить у списку книг лише ті, які містять пункт або відповідають пунктові. Продовжуючи попередній приклад, натискання пункту «Isaac Asimov» призведе до показу книг, автором яких є Айзек Азімов. Повторне натискання пункту змінить список залежно від того, чи є у пункту дочірні записи (див. підкатегорії та ієрархічні записи нижче). У нашому прикладі з Айзеком Азімовим, повторне натискання пункту «Isaac Asimov» залишить у списку лише книги, автором яких не є Айзек Азімов. Після третього натискання пункту обмеження буде знято, і програма покаже у списку усі книги. Якщо ви натиснете і утримуватимете натиснутою клавішу :kbd:`Ctrl` або :kbd:`Shift`, а потім натиснете декілька пунктів, буде створено обмеження на основі позначених таким чином пунктів. Наприклад, ви можете натиснути :kbd:`Ctrl`, а потім натиснути пункти «Історія» і «Європа», щоб знайти усі книги з історії Європи. Панеллю перегляду міток можна скористатися для побудови форматних виразів, які автоматично вводитимуться до рядка пошуку. Спостереження за виразами у рядку пошуку може допомогти вам вивчити мову побудови базових виразів для пошуку у збірці."
+"created. Whether books must match all or just any of the items depends on "
+"the setting :guilabel:`Configure->Search type when selecting multiple "
+"items`, which defaults to :guilabel:`Match any of the items`. For example, "
+"to find books tagged with both History and Europe, choose :guilabel:`Match "
+"all of the items`, then hold :kbd:`Ctrl` and click on the tags History and "
+"Europe. With the default setting, you would also see books that have only "
+"one of those tags. The Tag browser works by constructing search expressions "
+"that are automatically entered into the Search bar. Looking at what the Tag "
+"browser generates is a good way to learn how to construct basic search "
+"expressions."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:719
+#: ../../../__w/calibre/calibre/manual/gui.rst:769
 msgid ""
 "Items in the Tag browser have their icons partially colored. The amount of "
 "color depends on the average rating of the books in that category. So for "
@@ -1758,7 +1907,7 @@ msgid ""
 "your mouse over the icon to see the average rating."
 msgstr "Програма розфарбовує піктограми пунктів на панелі перегляду міток. Рівень розфарбовування залежить від середньої оцінки книг у відповідній категорії. Отже, наприклад, якщо книги Айзека Азімова мають середню оцінку у чотири зірки, піктограму пункту «Isaac Asimov» на панелі перегляду міток буде розфарбовано на 4/5. Ви можете навести вказівник на піктограму пункту і затримати його там, щоб побачити середню оцінку."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:721
+#: ../../../__w/calibre/calibre/manual/gui.rst:771
 msgid ""
 "The outer-level items in the :guilabel:`Tag browser`, such as Authors and "
 "Series, are called categories. You can create your own categories, called "
@@ -1777,62 +1926,68 @@ msgid ""
 "Favorites example above."
 msgstr "Пункти зовнішнього рівня на панелі перегляду міток, зокрема пункти «Автори» та «Цикл», називаються категоріями. Ви можете створювати власні категорії, які називаються категоріями користувача, для упорядковування записів. Наприклад, ви можете скористатися редактором категорій користувача (натисніть кнопку :guilabel:`Налаштувати` у нижній лівій частині панелі :guilabel:`Навігація мітками` і виберіть :guilabel:`Керування записами авторів, мітками тощо -> Категорії користувача`) для створення категорії «Улюблені автори», а потім заповнити цю категорію пунктами ваших улюблених книг. У категорій користувача можуть бути підкатегорії. Наприклад, категорія користувача «Улюблені.Автори» є підкатегорією категорії «Улюблені». Також може бути створено підкатегорію «Улюблені.Цикли», таким чином утворивши дві підкатегорії у категорії «Улюблені». Підкатегорії можна створити клацанням правою кнопкою миші на пункті категорії користувача з наступним вибором у контекстному меню пункту :guilabel::`Додати підкатегорію до…` і введенням назви підкатегорії. Також можна скористатися редактором категорій користувача, вводячи назви підкатегорій у форматі, який ми використали у наведеному вище прикладі для категорії «Улюблені»."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:723
+#: ../../../__w/calibre/calibre/manual/gui.rst:773
 msgid ""
 "You can search User categories in the same way as built-in categories, by "
 "clicking on them. There are four different searches cycled through by "
 "clicking:"
 msgstr "Ви можете шукати за визначеними вами категоріями у той самий спосіб, що і за вбудованими категоріями. Достатньо просто натиснути у списку відповідний пункт. Передбачено чотири різних варіанти пошуку, якими можна циклічно переходити клацанням:"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:724
+#: ../../../__w/calibre/calibre/manual/gui.rst:774
 msgid ""
 "\"everything matching an item in the category\" indicated by a single green "
 "plus sign."
 msgstr "«усе, що відповідає пункту у категорії», позначається одним зеленим значком «плюс»."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:725
+#: ../../../__w/calibre/calibre/manual/gui.rst:775
 msgid ""
 "\"everything matching an item in the category or its sub-categories\" "
 "indicated by two green plus signs."
 msgstr "«усе, що відповідає пункту у категорії і усіх її підкатегоріях», позначається двома зеленими значками «плюс»."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:726
+#: ../../../__w/calibre/calibre/manual/gui.rst:776
 msgid ""
 "\"everything not matching an item in the category\" shown by a single red "
 "minus sign."
 msgstr "«усе, що не відповідає пункту у категорії», позначається одним червоним значком «мінус»."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:727
+#: ../../../__w/calibre/calibre/manual/gui.rst:777
 msgid ""
 "\"everything not matching an item in the category or its sub-categories\" "
 "shown by two red minus signs."
 msgstr "«усе, що не відповідає пункту у категорії і усіх її підкатегоріях», позначається двома червоними значками «мінус»."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:729
+#: ../../../__w/calibre/calibre/manual/gui.rst:779
 msgid ""
 "It is also possible to create hierarchies inside some of the text categories"
 " such as tags, series, and custom columns. These hierarchies show with the "
 "small triangle, permitting the sub-items to be hidden. To use hierarchies of"
 " items in a category, you must first go to "
-":guilabel:`Preferences->Interface->Look & feel` and enter the category "
-"name(s) into the \"Categories with hierarchical items\" field. Once this is "
-"done, items in that category that contain periods will be shown using the "
-"small triangle. For example, assume you create a custom column called "
-"\"Genre\" and indicate that it contains hierarchical items. Once done, items"
-" such as Mystery.Thriller and Mystery.English will display as Mystery with "
-"the small triangle next to it. Clicking on the triangle will show Thriller "
-"and English as sub-items. See :ref:`Managing subgroups of books, for example"
-" \"genre\" <subgroups-tutorial>` for more information."
-msgstr "Також можна створювати ієрархії у деяких з текстових категорій, зокрема у категоріях міток, циклів та нетипових стовпчиків. До пунктів таких ієрархій додаватиметься невеличке зображення трикутничка, яке можна буде натиснути для згортання або розгортання списку пунктів у категорії. Щоб скористатися ієрархіями пунктів у категоріях, вам слід спочатку відкрити сторінку :guilabel:`Налаштування -> Інтерфейс -> Зовнішній вигляд` і ввести назви категорій до списку «Категорії з ієрархічними пунктами». Після цього, пункти у відповідній категорії, у назвах яких міститимуться крапки, буде показано із зображенням невеличкого трикутничка. Наприклад, припустімо, що ви створили нетиповий стовпчик із назвою «Жанр» і вказали, що у ньому міститимуться ієрархічні пункти. Після цього пункти «Загадки.Трилер» і «Загадки.Англійська» буде показано у форматі списку підпунктів пункту «Загадки» із невеличким зображенням трикутничка. Натискання трикутничка призведе до показу підпунктів «Трилер» і «Англійська». Щоб дізнатися більше ознайомтеся з розділом :ref:`Керування підгрупами книг на прикладі підгрупи «жанр» <subgroups-tutorial>`."
+":guilabel:`Preferences->Interface->Look & feel->Tag browser->Hierarchy and "
+"searching`, check each category you want to display as a hierarchy, and "
+"apply the changes. Once this is done, items in that category that contain "
+"periods will be shown using the small triangle. Note that hierarchies are "
+"only displayed when the Tag browser is set to sort items by name, which you "
+"can change via the :guilabel:`Configure` button at the bottom of the Tag "
+"browser. Other sort orders display the items as a flat list. You can choose "
+"a separator other than the period for each hierarchical category, for "
+"example ``/``, if the names of the items contain periods. For example, "
+"assume you create a custom column called \"Genre\" and indicate that it "
+"contains hierarchical items. Once done, items such as Mystery.Thriller and "
+"Mystery.English will display as Mystery with the small triangle next to it. "
+"Clicking on the triangle will show Thriller and English as sub-items. See "
+":ref:`Managing subgroups of books, for example \"genre\" <subgroups-"
+"tutorial>` for more information."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:731
+#: ../../../__w/calibre/calibre/manual/gui.rst:781
 msgid ""
 "Hierarchical items (items with children) use the same four 'click-on' "
 "searches as User categories. Items that do not have children use two of the "
 "searches: \"everything matching\" and \"everything not matching\"."
 msgstr "Для ієрархічних пунктів (пунктів з дочірніми елементами) використовуються такі самі чотири режими пошуку, що і для визначених вами категорій. Для пунктів, у яких немає дочірніх пунктів, використовується два режими пошуку: «усе, що відповідає» і «усе, що не відповідає»."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:733
+#: ../../../__w/calibre/calibre/manual/gui.rst:783
 msgid ""
 "You can drag and drop items in the Tag browser onto User categories to add "
 "them to that category. If the source is a User category, holding the "
@@ -1844,7 +1999,7 @@ msgid ""
 "History will add the tag History to the book's tags."
 msgstr "Для додавання пунктів до категорій достатньо перетягнути відповідний пункт на категорію користувача на панелі перегляду міток. Якщо джерелом є категорія користувача, утримування натиснутою клавіші :kbd:`Shift` під час перетягування призведе до пересування пункту до нової категорії. Ви також можете перетягувати і скидати пункти книг зі списку книг на пункти на панелі перегляду міток. Скидання пункту книги на пункт категорії означатиме, що книгу буде автоматично приписано до відповідної категорії. Наприклад, перетягування книги на пункт «Isaac Asimov» встановить для властивості автора книги значення «Isaac Asimov». Скидання пункту книги на мітку «Історія», додасть до міток книги мітку «Історія»."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:735
+#: ../../../__w/calibre/calibre/manual/gui.rst:785
 msgid ""
 "You can easily find any item in the Tag browser by clicking the search "
 "button at the lower-right corner. In addition, you can right click on any "
@@ -1854,7 +2009,7 @@ msgid ""
 "rename authors and control how their names are sorted."
 msgstr "Знайти щось на панелі перегляду міток дуже просто: натисніть кнопку пошуку у правому нижньому куті панелі. Крім того, ви можете навести вказівник миші на будь-який з пунктів у списку, клацнути правою кнопкою миші і отримати доступ до декількох типових дій. Прикладами таких дій є приховування пункту, перейменування пункту або відкриття діалогового вікна «Керування x», за допомогою якого ви зможете керувати пунктами відповідного типу. Наприклад, за допомогою діалогового вікна «Керування пунктами «Автори»» можна перейменовувати записи авторів та керувати упорядковуванням імен авторів у списку."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:737
+#: ../../../__w/calibre/calibre/manual/gui.rst:787
 msgid ""
 "You can control how items are sorted in the Tag browser via the "
 ":guilabel:`Configure` button at the lower-left of the Tag browser. You can "
@@ -1863,7 +2018,7 @@ msgid ""
 " Isaac Asimov is the number of books in your library by Isaac Asimov)."
 msgstr "Керувати способом упорядковування записів у списку панелі перегляду міток можна за допомогою кнопки :guilabel:`Налаштувати`, розташованої у нижній лівій частині панелі навігації мітками. Ви можете вибрати упорядкування за назвою, середньою оцінкою або популярністю (популярність — це кількість книг із відповідною міткою у вашій бібліотеці; наприклад, популярністю мітки «Isaac Asimov» є кількість книг у вашій бібліотеці, автором яких є Айзек Азімов)."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:739
+#: ../../../__w/calibre/calibre/manual/gui.rst:789
 msgid ""
 "You can use your own icons for categories and values in categories. To "
 "change the icon for a category, right-click on the category (the outer-level"
@@ -1872,27 +2027,27 @@ msgid ""
 "its default choose `Restore (category name) default icon`."
 msgstr "Ви можете використовувати власні піктограми для категорій і значень у категоріях. Щоб змінити піктограму для категорії, клацніть правою кнопкою миші на категорії (елемент зовнішнього рівня) і виберіть `Змінити піктограму категорії (назва категорії)`. Буде відкрито діалогове вікно, у якому ви зможете вибрати зображення, яке буде використано як піктограму. Щоб відновити типову піктограму, виберіть пункт `Відновити типову піктограму (назва категорії)`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:742
+#: ../../../__w/calibre/calibre/manual/gui.rst:792
 msgid ""
 "To choose icons for values in categories, right-click on a value then choose"
 " `Manage icon for (value name)`. You will see a list of choices:"
 msgstr "Щоб вибрати піктограми для значень у категоріях, клацніть правою кнопкою миші на пункті значення, потім виберіть пункт контекстного меню `Керувати піктограмою (назва значення)`. Ви побачите список варіантів:"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:744
+#: ../../../__w/calibre/calibre/manual/gui.rst:794
 msgid ""
 "`Choose an icon for this value but not its children`. A dialog will open "
 "where you choose an icon for the value. Children of that value will not "
 "inherit that icon."
 msgstr "`Вибрати піктограму для цього значення, але не його дочірніх записів`. Програма відкриє вікно, у якому ви зможете вибрати піктограму для значення. Дочірні записи цього значення не успадкують цю піктограму."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:745
+#: ../../../__w/calibre/calibre/manual/gui.rst:795
 msgid ""
 "`Choose an icon for this value and its children`. A dialog will open where "
 "you choose an icon for the value. Any children that don't have their own "
 "specified icon will inherit this icon."
 msgstr "`Вибрати піктограму для цього значення і його дочірніх записів`. Програма відкриє вікно, у якому ви зможете вибрати піктограму для значення. Усі дочірні записи, які не мають власної вказаної піктограми, успадкують цю піктограму."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:746
+#: ../../../__w/calibre/calibre/manual/gui.rst:796
 msgid ""
 "`Use the existing icon for this value but not its children`. This option is "
 "offered if the value already has an icon that is inherited by the value's "
@@ -1900,7 +2055,7 @@ msgid ""
 "children."
 msgstr "`Скористатися наявною піктограмою для цього значення, але не для його дочірніх записів`. Цей пункт буде запропоновано, якщо значення вже має піктограму, успадковану дочірнім записом значення. Якщо вибрати його, піктограму буде застосовано до значення, але не до його дочірніх записів."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:747
+#: ../../../__w/calibre/calibre/manual/gui.rst:797
 msgid ""
 "`Use the existing icon for this value and its children`. This option is "
 "offered if the value already has an icon that is not inherited by the "
@@ -1908,50 +2063,50 @@ msgid ""
 " children."
 msgstr "`Скористатися наявною піктограмою для цього значення і для його дочірніх записів`. Цей пункт буде запропоновано, якщо значення вже має піктограму, не успадковану дочірнім записом значення. Якщо вибрати його, піктограму буде застосовано до значення і до його дочірніх записів."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:748
+#: ../../../__w/calibre/calibre/manual/gui.rst:798
 msgid ""
 "`Use the default icon for this value`. This option is offered if the item "
 "has an icon. It removes the icon from the value and any children inheriting "
 "the icon. The default icon is what is specified below."
 msgstr "`Використати типову піктограму для цього значення`. Цей пункт буде запропоновано, якщо у запису є піктограма. Його вибір призведе до вилучення піктограми для значення і усіх дочірніх записів, що успадковували піктограму. Типовою є піктограма, яку вказано нижче."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:749
+#: ../../../__w/calibre/calibre/manual/gui.rst:799
 msgid ""
 "`Reset all value icons to the default icon`. This option removes all item "
 "value icons for the category. It does not remove a template if one exists. "
 "There is no undo."
 msgstr "«Скинути усі піктограми значень до типової». Використання цього пункту призведе до вилучення усіх піктограм значень для категорії. Шаблон, якщо він існує, вилучено не буде. Скасувати дію неможливо."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:750
+#: ../../../__w/calibre/calibre/manual/gui.rst:800
 msgid ""
 "`Use/edit a template to choose the default value icon`. This option permits "
 "you to provide a calibre template that returns the name of an icon file to "
 "be used as a default icon. The template can use the following variables:"
 msgstr "`Використати/Змінити шаблон для вибору піктограми типового значення`. За допомогою цього пункту ви можете вказати шаблон calibre, який повертає файл піктограми, яку буде використано як типову. Шаблон може використовувати такі змінні:"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:752
+#: ../../../__w/calibre/calibre/manual/gui.rst:802
 msgid ""
 "``category``: the lookup name of the category, for example ``authors``, "
 "``series``, ``#mycolumn``."
 msgstr "``category``: назва категорії, наприклад ``authors``, ``series``, ``#mycolumn``."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:753
+#: ../../../__w/calibre/calibre/manual/gui.rst:803
 msgid "``value``: the value of the item within the category."
 msgstr "``value``: значення запису у категорії."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:754
+#: ../../../__w/calibre/calibre/manual/gui.rst:804
 msgid ""
 "``count``: the number of books with this value. If the value is part of a "
 "hierarchy then the count includes the children."
 msgstr "``count``: кількість книг з цим значенням. Якщо значення є частиною ієрархії, до обліку буде включено усі дочірні записи."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:755
+#: ../../../__w/calibre/calibre/manual/gui.rst:805
 msgid ""
 "``avg_rating``: the average rating for books with this value. If the value "
 "is part of a hierarchy then the average includes the children."
 msgstr "``avg_rating``: середня оцінка книг із цим значенням. Якщо значення є частиною ієрархії, до усереднення буде включено усі дочірні записи."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:757
+#: ../../../__w/calibre/calibre/manual/gui.rst:807
 msgid ""
 "Book metadata such as title is not available. Template database functions "
 "such as :ref:`ff_book_count` and :ref:`ff_book_values` will work, but the "
@@ -1962,7 +2117,7 @@ msgid ""
 ":ref:`ff_virtual_libraries`."
 msgstr "Метаданими книги, зокрема заголовком, не можна буде скористатися. Шаблонні функції бази даних, зокрема :ref:`ff_book_count` і :ref:`ff_book_values`, працюватимуть, але, можливо, із неприйнятною швидкодією. Наведені нижче шаблонні функції працюватимуть у графічному інтерфейсі, але не працюватимуть у сервері даних: :ref:`ff_connected_device_name`, :ref:`ff_connected_device_uuid`, :ref:`ff_current_virtual_library_name`, :ref:`ff_is_marked` і :ref:`ff_virtual_libraries`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:759
+#: ../../../__w/calibre/calibre/manual/gui.rst:809
 msgid ""
 "In the GUI, Python templates have full access to the calibre database. In "
 "the content server, Python templates have access to new API (see `API "
@@ -1970,51 +2125,53 @@ msgid ""
 "ebook.com/db_api.html>`_) but not the old API (LibraryDatabase)."
 msgstr "У графічному інтерфейсі шаблони Python мають повний доступ до бази даних calibre. У сервері даних шаблони Python мають доступ до нового програмного інтерфейсу (див. `документацію до програмного інтерфейсу бази даних <https://manual.calibre-ebook.com/db_api.html>`_), але не до старого програмного інтерфейсу (LibraryDatabase)."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:761
+#: ../../../__w/calibre/calibre/manual/gui.rst:811
 msgid ""
 "For example, this template specifies that any value in the clicked-on "
 "category beginning with `History` will have an icon named ``flower.png``::"
 msgstr "Наприклад, цей шаблон визначає, що будь-яке значення у категорії, на якій було здійснено клацання, що починається з `History`, матиме піктограму із назвою ``flower.png``::"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:766
+#: ../../../__w/calibre/calibre/manual/gui.rst:816
 msgid ""
 "If a template returns the empty string (``''``) then the category icon will "
-"be used. If the template returns a file name that doesn't exist then no icon"
-" is displayed."
-msgstr "Якщо шаблон повертає порожній рядок (``''``), буде використано піктограму категорії. Якщо шаблон повертає назву файла, якого не існує, ніякої піктограми показано не буде."
+"be used. The category icon is also used if the template returns the name of "
+"a file that doesn't exist or that cannot be loaded as an image. If an "
+"expected icon is missing, check the file name returned by the template and "
+"the image in the :file:`tb_icons/template_icons` folder."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:769
+#: ../../../__w/calibre/calibre/manual/gui.rst:821
 msgid ""
 "`Use the category icon as the default`. This option specifies that the icon "
 "used for the category should be used for any value that doesn't otherwise "
 "have an icon. Selecting this option removes any template icon specification."
 msgstr "`Використати піктограму категорії як типову`. Цей пункт визначає, що піктограму, яку використано для категорії, має бути використано для будь-якого значення, яке не має іншої піктограми. Вибір цього пункту призведе до вилучення будь-яких специфікацій шаблону піктограми."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:772
+#: ../../../__w/calibre/calibre/manual/gui.rst:824
 msgid "The icon is chosen using the following hierarchy:"
 msgstr "Піктограму буде вибрано на основі такого порядку вибору:"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:774
+#: ../../../__w/calibre/calibre/manual/gui.rst:826
 msgid "The icon specified for the value, if it exists."
 msgstr "Піктограма, яку визначено для значення, якщо така існує."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:775
+#: ../../../__w/calibre/calibre/manual/gui.rst:827
 msgid ""
 "The icon specified for a parent node found by walking up the tree, if one "
 "exists."
 msgstr "Піктограма, яку визначено для батьківського вузла при обході ієрархії, якщо така існує."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:776
+#: ../../../__w/calibre/calibre/manual/gui.rst:828
 msgid ""
 "The icon from a template, if a template exists and it returns a non-empty "
 "string."
 msgstr "Піктограма з шаблону, якщо існує шаблон і він повертає непорожній рядок."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:777
+#: ../../../__w/calibre/calibre/manual/gui.rst:829
 msgid "The default category icon, which always exists."
 msgstr "Типова піктограма категорії, яка існує завжди."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:779
+#: ../../../__w/calibre/calibre/manual/gui.rst:831
 msgid ""
 "Icons are per-user, not per-library, stored in the calibre configuration "
 "folder. Icons for item values are stored in the :file:`tb_icons` subfolder. "
@@ -2022,11 +2179,11 @@ msgid ""
 ":file:`tb_icons`."
 msgstr "Піктограми зберігаються у теці налаштувань calibre для окремих користувачів, але не бібліотек. Піктограми для значень записів зберігаютья у підтеці :file:`tb_icons`. Піктограми, які використано у шаблонах, зберігаються у підтеці :file:`template_icons` теки :file:`tb_icons`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:787
+#: ../../../__w/calibre/calibre/manual/gui.rst:839
 msgid "Cover grid"
 msgstr "Таблиця обкладинок"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:792
+#: ../../../__w/calibre/calibre/manual/gui.rst:844
 msgid ""
 "You can have calibre display a grid of book covers instead of a list of "
 "books, if you prefer to browse your collection by covers instead. The "
@@ -2038,11 +2195,11 @@ msgid ""
 "title or authors or rating or a custom column of your own devising."
 msgstr "Ви можете наказати calibre показати таблицю обкладинок книг замість списку книг, якщо надаєте перевагу перегляду обкладинок книг вашої збірки. Режим :guilabel:`Таблиця обкладинок` можна задіяти натисканням кнопки :guilabel:`Компонування` у нижньому правому куті основного вікна calibre. Налаштувати розміри зображень обкладинок та тло таблиці можна за допомогою сторінки :guilabel:`Налаштування -> Інтерфейс -> Зовнішній вигляд -> Таблиця обкладинок`. Ви можете навіть налаштувати усе так, щоб під обкладинкою було показано вміст певного поля, зокрема назви книги, імен авторів, оцінки або типового поля."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:803
+#: ../../../__w/calibre/calibre/manual/gui.rst:855
 msgid "Bookshelf view"
 msgstr "Перегляд полиці"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:808
+#: ../../../__w/calibre/calibre/manual/gui.rst:860
 msgid ""
 "You can have calibre display your book collection in shelves, optionally "
 "grouped by authors/date/rating etc. The :guilabel:`Bookshelf view` is "
@@ -2052,11 +2209,11 @@ msgid ""
 "via :guilabel:`Preferences->Interface->Look & feel->Bookshelf`."
 msgstr "Ви можете наказати calibre показувати вашу збірку книг за полицями з необов'язковим групуванням за автором, датою, оцінкою тощо. Активувати :guilabel:`Перегляд книжкових полиць` можна натисканням кнопки :guilabel:`Компонування` у нижньому правому куті основного вікна calibre. Ви можете налаштувати будь-які параметри перегляду ві тла до тексту на корінцях книг за допомогою пункту :guilabel:`Налаштування->Інтерфейс->Вигляд і поведінка->Книжкова полиця`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:817
+#: ../../../__w/calibre/calibre/manual/gui.rst:869
 msgid "Cover browser"
 msgstr "Переглядач обкладинок"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:822
+#: ../../../__w/calibre/calibre/manual/gui.rst:874
 msgid ""
 "In addition to the :guilabel:`Cover grid` described above, you can also have"
 " calibre display covers in a single row. This is activated via the "
@@ -2066,11 +2223,11 @@ msgid ""
 "browser` display itself in a separate popup window."
 msgstr "Окрім таблиці обкладинок, описаної вище, ви можете наказати calibre показати зображення обкладинок у один рядок. Задіяти такий показ можна за допомогою кнопки :guilabel:`Компонування`, розташованої у правому нижньому куті основного вікна програми. За допомогою сторінки :guilabel:`Налаштування -> Інтерфейс -> Зовнішній вигляд` ви можете змінити кількість показаних обкладинок або наказати переглядачеві обкладинок показувати дані у окремому контекстному вікні."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:829
+#: ../../../__w/calibre/calibre/manual/gui.rst:881
 msgid "Adding notes for authors, series, etc."
 msgstr "Додавання нотаток щодо авторів, циклів тощо"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:834
+#: ../../../__w/calibre/calibre/manual/gui.rst:886
 msgid ""
 "You can add notes for an author/series/tag/publisher/etc. to your calibre "
 "library. To do so right click on the author name in the :guilabel:`Tag "
@@ -2078,7 +2235,7 @@ msgid ""
 "choose :guilabel:`Create note` or :guilabel:`Edit note`."
 msgstr "ви можете додавати нотатки для записів авторів, циклів, міток, видавців тощо у вашій бібліотеці calibre. Щоб зробити це належним чином, клацніть правою кнопкою миші на імені автора на панелі :guilabel:`Навігація мітками` ліворуч або на панелі :guilabel:`Подробиці щодо книги` праворуч і виберіть пункт :guilabel:`Створити нотатку` або :guilabel:`Редагувати нотатку`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:839
+#: ../../../__w/calibre/calibre/manual/gui.rst:891
 msgid ""
 "A simple popup window will allow you to enter your notes using basic "
 "formatting and supporting links and images. Once a note for an author is "
@@ -2086,18 +2243,18 @@ msgid ""
 "clicking the little pencil icon next to the author name."
 msgstr "Просте контекстне вікно, за допомогою якого ви зможете вводити свої нотатки з використанням базового форматування та підтримкою посилань та зображень. Щойно буде створено нотатку щодо автора, її можна буде без проблем переглянути на панелі :guilabel:`Подробиці щодо книги` після клацання на маленькій піктограмі олівця поряд із іменем автора."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:844
+#: ../../../__w/calibre/calibre/manual/gui.rst:896
 msgid ""
 "You can search through all the notes in your library using the "
 ":guilabel:`Browse notes` tool by pressing :kbd:`Ctrl+Shift+N` or adding it "
 "to the toolbar via :guilabel:`Preferences->Toolbars & menus`."
 msgstr "Ви можете здійснювати пошук в усіх нотатках у вашій бібліотеці за допомогою інструмента :guilabel:`Навігація нотатками`: натисніть комбінацію клавіш :kbd:`Ctrl+Shift+N` або додайте відповідну кнопку на панель інструментів за допомогою сторінки :guilabel:`Налаштування->Панелі і меню`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:854
+#: ../../../__w/calibre/calibre/manual/gui.rst:906
 msgid "Quickview"
 msgstr "Швидкий перегляд"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:856
+#: ../../../__w/calibre/calibre/manual/gui.rst:908
 msgid ""
 "Sometimes you want to select a book and quickly get a list of books with the"
 " same value in some category (authors, tags, publisher, series, etc.) as the"
@@ -2112,53 +2269,53 @@ msgid ""
 "the left, and all the books by the selected author on the right."
 msgstr "Іноді виникає потреба у швидкому отриманні списку книг із тим самим значенням у тій самій категорії (автори, мітки, видавець, цикл тощо), що і поточна книга, але без зміни поточного режиму перегляду бібліотеки. Зробити це можна за допомогою швидкого перегляду. Засіб швидкого перегляду відкриває друге вікно програми або панель у списку книг, де показує список книг, які відповідають певним характеристикам. Нехай, наприклад, ви хочете переглянути список усіх книг, авторами яких є один або декілька авторів позначеної книги. Клацніть на комірці потрібного вам автора і натисніть клавішу Q або піктограму :guilabel:`Швидкий перегляд` у розділі :guilabel:`Компонування` вікна calibre. У відповідь буде відкрито вікно або панель із усіма авторами книги ліворуч і усіма книгами позначеного автора праворуч."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:858
+#: ../../../__w/calibre/calibre/manual/gui.rst:910
 msgid "Some example Quickview usages: quickly seeing what other books:"
 msgstr "Декілька прикладів використання швидкого перегляду. Швидко знайти інші книги, які"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:859
+#: ../../../__w/calibre/calibre/manual/gui.rst:911
 msgid "have some tag(s) applied to the currently selected book,"
 msgstr "мають певні мітки, які застосовуються до поточної позначеної книги,"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:860
+#: ../../../__w/calibre/calibre/manual/gui.rst:912
 msgid "are in the same series as the current book"
 msgstr "належать до тієї самого циклу, що і поточна позначена книга,"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:861
+#: ../../../__w/calibre/calibre/manual/gui.rst:913
 msgid "have the same values in a custom column as the current book"
 msgstr "мають ті самі значення у нетиповому стовпчику, що і поточна книга,"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:862
+#: ../../../__w/calibre/calibre/manual/gui.rst:914
 msgid "are written by one of the same authors of the current book"
 msgstr "написано одним із авторів поточної книги,"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:863
+#: ../../../__w/calibre/calibre/manual/gui.rst:915
 msgid "share values in a custom column"
 msgstr "мають спільні значення у нетиповому стовпчику"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:865
+#: ../../../__w/calibre/calibre/manual/gui.rst:917
 msgid "There are two choices for where the Quickview information appears:"
 msgstr "Існує два варіанти показу даних швидкого перегляду:"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:867
+#: ../../../__w/calibre/calibre/manual/gui.rst:919
 msgid ""
 "It can open \"undocked\": on top of the calibre window and will stay open "
 "until you explicitly close it."
 msgstr "Може бути відкрито «окрема» вікно, вікно над вікном calibre, яке лишатиметься відкритим, доки ви явним чином його не закриєте."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:868
+#: ../../../__w/calibre/calibre/manual/gui.rst:920
 msgid ""
 "It can open \"docked\": as a panel in the book list section of the calibre "
 "main window."
 msgstr "Може бути відкрито панель у розділі списку книг головного вікна calibre."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:870
+#: ../../../__w/calibre/calibre/manual/gui.rst:922
 msgid ""
 "You can move the window from docked to undocked as desired using the "
 "\"Dock/Undock\" button."
 msgstr "Ви можете перемикати режим роботи засобу за допомого кнопки «Пришвартувати/Відшвартувати»."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:872
+#: ../../../__w/calibre/calibre/manual/gui.rst:924
 msgid ""
 "The Quickview panel can be left open permanently, in which case it follows "
 "movements on the book list. For example, if you click in the calibre library"
@@ -2171,21 +2328,29 @@ msgid ""
 "panel to see the books with that different value."
 msgstr "Панель швидкого перегляду можна не закривати, вона автоматично стежитиме за змінами у списку книг. Наприклад, якщо на панелі бібліотеки calibre ви натиснете стовпчик категорії (мітки, циклу, видавця, автора тощо) певної книги, вміст вікна швидкого перегляду буде автоматично змінено так, щоб на панелі ліворуч було показано записи у відповідній категорії для поточної книги (наприклад мітки цієї книги). У списку буде позначено перший пункт, а на правій панелі вікна швидкого перегляду буде показано список усіх книг у вашій бібліотеці, де використовується це значення. Якщо ви натиснете якийсь інший пункт на лівій панелі вікна швидкого перегляду, список на правій панелі буде змінено відповідним чином."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:874
+#: ../../../__w/calibre/calibre/manual/gui.rst:926
+msgid ""
+"Press :kbd:`Shift+S` to search the main book list for the item selected in "
+"the left-hand panel of the Quickview window. If the current Virtual library "
+"or additional restriction hides any of the matching books, they are cleared "
+"so that all matching books are shown."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/gui.rst:928
 msgid ""
 "Double-click on a book in the Quickview window to select that book in the "
 "library view. This will also change the items display in the QuickView "
 "window (the left-hand panel) to show the items in the newly-selected book."
 msgstr "Подвійне клацання на пункті книги у вікні швидкого перегляду призведе до позначення пункту книги на панелі перегляду бібліотеки. Також це призведе до зміни показу пунктів у вікні швидкого перегляду (на лівій панелі) так, щоб у вікні було показано дані для щойно позначеної книги."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:876
+#: ../../../__w/calibre/calibre/manual/gui.rst:930
 msgid ""
 ":kbd:`Shift-` or :kbd:`Ctrl-` double-click on a book in the Quickview window"
 " to open the edit metadata dialog on that book in the calibre window. The "
 "edited book will be Quickview'ed when you close the edit metadata dialog."
 msgstr "Подвійне клацання на пункті книги у вікні швидкого перегляду з одночасним натисканням клавіші :kbd:`Shift` (або :kbd:`Ctrl`) призведе до відкриття діалогового вікна редагування метаданих відповідної книги у calibre. Для редагованої книги буде відкрито панель швидкого перегляду, коли ви закриєте діалогове вікно редагування метаданих."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:878
+#: ../../../__w/calibre/calibre/manual/gui.rst:932
 msgid ""
 "You can see if a column can be Quickview'ed by hovering your mouse over the "
 "column heading and looking at the tooltip for that heading. You can also "
@@ -2194,47 +2359,47 @@ msgid ""
 " equivalent to pressing 'Q' in the current cell."
 msgstr "Дізнатися про те, чи можна використовувати стовпчик для швидкого перегляду, можна навівши вказівник миші на заголовок стовпчика. Дані буде показано на панелі контекстної підказки. Також можна пошукати пункт «Швидкий перегляд» у контекстному меню заголовка стовпчика. Вибір цього пункту еквівалентний до натискання клавіші «Q» після позначення відповідної комірки."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:880
+#: ../../../__w/calibre/calibre/manual/gui.rst:934
 msgid "Options (in :guilabel:`Preferences->Look & feel->Quickview`):"
 msgstr "Параметри (на сторінці :guilabel:`Налаштування->Вигляд і поведінка->Швидкий перегляд`):"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:882
+#: ../../../__w/calibre/calibre/manual/gui.rst:936
 msgid ""
 "Respect (or not) the current Virtual library. If checked then Quickview "
 "shows only books in the current Virtual library. Default: respect Virtual "
 "libraries"
 msgstr "Брати (чи не брати) до уваги поточну віртуальну бібліотеку. Якщо позначено, на панелі швидкого перегляду буде показано лише книги із поточної віртуальної бібліотеки. Типове значення: брати до уваги віртуальні бібліотеки"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:883
+#: ../../../__w/calibre/calibre/manual/gui.rst:937
 msgid ""
 "Change the Quickview window contents when the column is changed on the book "
 "list using the cursor keys. Default: don't follow changes made with cursor "
 "keys"
 msgstr "Змінювати вміст вікна швидкого перегляду, якщо у списку книг за допомогою клавіш зі стрілками змінено стовпчик. Типове значення: не змінювати вміст у відповідь на натискання клавіш зі стрілками"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:884
+#: ../../../__w/calibre/calibre/manual/gui.rst:938
 msgid ""
 "Change the column being \"quickview'ed\" when a cell in the Quickview window"
 " is double-clicked. Otherwise the book is changed but the column being "
 "examined is not. Default: change the column"
 msgstr "Змінювати стовпчик швидкого перегляду у відповідь на подвійне клацання на комірці у вікні швидкого перегляду. Якщо параметр не задіяно, книга змінюватиметься, але стовпчик лишатиметься тим самим. Типове значення: змінювати стовпчик"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:885
+#: ../../../__w/calibre/calibre/manual/gui.rst:939
 msgid ""
 "Change the column being \"quickview'ed\" to the current column when the "
 "return key is pressed in the Quickview panel. Otherwise the book is changed "
 "but the column being examined is not. Default: change the column"
 msgstr "Змінювати стовпчик швидкого перегляду на поточний стовпчик, якщо на панелі швидкого перегляду натиснуто клавішу Enter. Якщо параметр не задіяно, книга змінюватиметься, але стовпчик лишатиметься тим самим. Типове значення: змінювати стовпчик"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:886
+#: ../../../__w/calibre/calibre/manual/gui.rst:940
 msgid "Choose which columns are shown in the Quickview window/panel."
 msgstr "Вибрати, які стовпчики буде показано у вікні або на панелі швидкого перегляду."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:895
+#: ../../../__w/calibre/calibre/manual/gui.rst:949
 msgid "Jobs"
 msgstr "Завдання"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:899
+#: ../../../__w/calibre/calibre/manual/gui.rst:953
 msgid ""
 "The Jobs panel shows the number of currently running jobs. Jobs are tasks "
 "that run in a separate process. They include converting e-books and talking "
@@ -2244,11 +2409,11 @@ msgid ""
 "have completed successfully."
 msgstr "На панелі завдань буде показано дані щодо кількості поточних запущених завдань. Завдання — це задачі, які програма виконує у межах окремого процесу. До завдань належать перетворення книг та обмін даними з вашим пристроєм для читання електронних книг. Для отримання доступу до списку завдань достатньо клацнути лівою кнопкою миші на панелі завдань. Щойно виконання завдання буде завершено, ви зможете переглянути докладний звіт щодо виконання у відповідь на подвійне клацання лівою кнопкою миші на пункті у списку завдань. Це корисно для діагностики проблем у виконанні завдань."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:906
+#: ../../../__w/calibre/calibre/manual/gui.rst:960
 msgid "Keyboard shortcuts"
 msgstr "Клавіатурні скорочення"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:908
+#: ../../../__w/calibre/calibre/manual/gui.rst:962
 msgid ""
 "calibre has several keyboard shortcuts to save you time and mouse movement. "
 "These shortcuts are active in the book list view (when you're not editing "
@@ -2258,494 +2423,495 @@ msgid ""
 ":guilabel:`Preferences`."
 msgstr "У calibre передбачено декілька клавіатурних скорочень, які допоможуть вам пришвидшити роботу з програмою у уникнути рухів рукою у напрямку миші. Ці клавіатурні скорочення діють на панелі списку книг (якщо ви не редагуєте властивості певної книги). Більшість з них стосуються позначеного запису книги. У засобі перегляду книг calibre передбачено :ref:`власний набір клавіатурних скорочень <viewer_shortcuts>`, який можна налаштувати натиснувши кнопку :guilabel:`Налаштування` у вікні засобу перегляду електронних книг."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:912
+#: ../../../__w/calibre/calibre/manual/gui.rst:966
 msgid ""
 "Note: The calibre keyboard shortcuts do not require a modifier key (Command,"
 " Option, Control, etc.), unless specifically noted. You only need to press "
 "the letter key, e.g. E to edit."
 msgstr "Зауваження: у клавіатурних скороченнях calibre не використовуються клавіші-модифікатори (Command, Option, Control тощо), якщо це не вказано додатково. Вам достатньо натиснути клавішу із літерою, наприклад «E» для редагування."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:914
+#: ../../../__w/calibre/calibre/manual/gui.rst:968
 msgid "Keyboard shortcuts for the main calibre program"
 msgstr "Клавіатурні скорочення основної програми calibre"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:918
+#: ../../../__w/calibre/calibre/manual/gui.rst:972
 msgid "Keyboard shortcut"
 msgstr "Клавіатурні скорочення"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:919
+#: ../../../__w/calibre/calibre/manual/gui.rst:973
 msgid "Action"
 msgstr "Дія"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:920
+#: ../../../__w/calibre/calibre/manual/gui.rst:974
 msgid ":kbd:`F2 (Enter for macOS)`"
 msgstr ":kbd:`F2 (Enter у macOS)`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:921
+#: ../../../__w/calibre/calibre/manual/gui.rst:975
 msgid "Edit the metadata of the currently selected field in the book list."
 msgstr "Редагувати метадані поточного позначеного поля у списку книг."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:922
+#: ../../../__w/calibre/calibre/manual/gui.rst:976
 msgid ":kbd:`A`"
 msgstr ":kbd:`A`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:924
+#: ../../../__w/calibre/calibre/manual/gui.rst:978
 msgid ":kbd:`Shift+A`"
 msgstr ":kbd:`Shift+A`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:925
+#: ../../../__w/calibre/calibre/manual/gui.rst:979
 msgid "Add formats to the selected books"
 msgstr "Додати формати позначених книг"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:926
+#: ../../../__w/calibre/calibre/manual/gui.rst:980
 msgid ":kbd:`C`"
 msgstr ":kbd:`C`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:927
+#: ../../../__w/calibre/calibre/manual/gui.rst:981
 msgid "Convert selected books"
 msgstr "Перетворити позначені книги"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:928
+#: ../../../__w/calibre/calibre/manual/gui.rst:982
 msgid ":kbd:`D`"
 msgstr ":kbd:`D`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:930
+#: ../../../__w/calibre/calibre/manual/gui.rst:984
 msgid ":kbd:`Del`"
 msgstr ":kbd:`Del`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:931
+#: ../../../__w/calibre/calibre/manual/gui.rst:985
 msgid "Remove selected books"
 msgstr "Вилучити вибрані книжки"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:932
+#: ../../../__w/calibre/calibre/manual/gui.rst:986
 msgid ":kbd:`E`"
 msgstr ":kbd:`E`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:933
+#: ../../../__w/calibre/calibre/manual/gui.rst:987
 msgid "Edit metadata of selected books"
 msgstr "Редагувати метадані позначених книг"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:934
+#: ../../../__w/calibre/calibre/manual/gui.rst:988
 msgid ":kbd:`G`"
 msgstr ":kbd:`G`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:935
+#: ../../../__w/calibre/calibre/manual/gui.rst:989
 msgid "Get books"
 msgstr "Отримати книги"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:936
+#: ../../../__w/calibre/calibre/manual/gui.rst:990
 msgid ":kbd:`I`"
 msgstr ":kbd:`I`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:937
+#: ../../../__w/calibre/calibre/manual/gui.rst:991
 msgid "Show Book details"
 msgstr "Показати подробиці щодо книги"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:938
+#: ../../../__w/calibre/calibre/manual/gui.rst:992
 msgid ":kbd:`K`"
 msgstr ":kbd:`K`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:939
+#: ../../../__w/calibre/calibre/manual/gui.rst:993
 msgid "Edit Table of Contents"
 msgstr "Редагування змісту"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:940
+#: ../../../__w/calibre/calibre/manual/gui.rst:994
 msgid ":kbd:`M`"
 msgstr ":kbd:`M`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:941
+#: ../../../__w/calibre/calibre/manual/gui.rst:995
 msgid "Merge selected records"
 msgstr "Об’єднати позначені записи"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:942
+#: ../../../__w/calibre/calibre/manual/gui.rst:996
 msgid ":kbd:`Alt+M`"
 msgstr ":kbd:`Alt+M`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:943
+#: ../../../__w/calibre/calibre/manual/gui.rst:997
 msgid "Merge selected records, keeping originals"
 msgstr "Об’єднати позначені записи із збереженням оригіналів"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:944
+#: ../../../__w/calibre/calibre/manual/gui.rst:998
 msgid ":kbd:`O`"
 msgstr ":kbd:`O`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:945
+#: ../../../__w/calibre/calibre/manual/gui.rst:999
 msgid "Open containing folder"
 msgstr "Відкрити теку, яка містить дані"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:946
+#: ../../../__w/calibre/calibre/manual/gui.rst:1000
 msgid ":kbd:`P`"
 msgstr ":kbd:`P`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:947
+#: ../../../__w/calibre/calibre/manual/gui.rst:1001
 msgid "Polish books"
 msgstr "Покращення книг"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:948
+#: ../../../__w/calibre/calibre/manual/gui.rst:1002
 msgid ":kbd:`S`"
 msgstr ":kbd:`S`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:950
+#: ../../../__w/calibre/calibre/manual/gui.rst:1004
 msgid ":kbd:`T`"
 msgstr ":kbd:`T`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:951
+#: ../../../__w/calibre/calibre/manual/gui.rst:1005
 msgid "Edit book"
 msgstr "Редагувати книгу"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:952
+#: ../../../__w/calibre/calibre/manual/gui.rst:1006
 msgid ":kbd:`V`"
 msgstr ":kbd:`V`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:954
+#: ../../../__w/calibre/calibre/manual/gui.rst:1008
 msgid ":kbd:`Shift+V`"
 msgstr ":kbd:`Shift+V`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:955
+#: ../../../__w/calibre/calibre/manual/gui.rst:1009
 msgid "View last read book"
 msgstr "Переглянути останню прочитану книгу"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:956
+#: ../../../__w/calibre/calibre/manual/gui.rst:1010
 msgid ":kbd:`Ctrl+Alt+A`"
 msgstr ":kbd:`Ctrl+Alt+A`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:957
+#: ../../../__w/calibre/calibre/manual/gui.rst:1011
 msgid "Ask AI about the currently selected books"
 msgstr "Надіслати запит до ШІ щодо поточних позначених книг"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:958
+#: ../../../__w/calibre/calibre/manual/gui.rst:1012
 msgid ":kbd:`Alt+V/Cmd+V for macOS`"
 msgstr ":kbd:`Alt+V/Cmd+V у macOS`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:959
+#: ../../../__w/calibre/calibre/manual/gui.rst:1013
 msgid "View specific format"
 msgstr "Переглянути в вибраному форматі"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:960
+#: ../../../__w/calibre/calibre/manual/gui.rst:1014
 msgid ":kbd:`Alt+Shift+J`"
 msgstr ":kbd:`Alt+Shift+J`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:961
+#: ../../../__w/calibre/calibre/manual/gui.rst:1015
 msgid "Toggle jobs list"
 msgstr "Увімкнути або вимкнути показ списку завдань"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:962
+#: ../../../__w/calibre/calibre/manual/gui.rst:1016
 msgid ":kbd:`Alt+Shift+B`"
 msgstr ":kbd:`Alt+Shift+B`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:963
+#: ../../../__w/calibre/calibre/manual/gui.rst:1017
 msgid "Toggle Cover browser"
 msgstr "Увімкнути або вимкнути показ панелі навігації обкладинками"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:964
+#: ../../../__w/calibre/calibre/manual/gui.rst:1018
 msgid ":kbd:`Alt+Shift+D`"
 msgstr ":kbd:`Alt+Shift+D`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:965
+#: ../../../__w/calibre/calibre/manual/gui.rst:1019
 msgid "Toggle Book details panel"
 msgstr "Увімкнути або вимкнути показ панелі параметрів книги"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:966
+#: ../../../__w/calibre/calibre/manual/gui.rst:1020
 msgid ":kbd:`Alt+Shift+T`"
 msgstr ":kbd:`Alt+Shift+T`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:967
+#: ../../../__w/calibre/calibre/manual/gui.rst:1021
 msgid "Toggle Tag browser"
 msgstr "Увімкнути або вимкнути показ панелі навігації мітками"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:968
+#: ../../../__w/calibre/calibre/manual/gui.rst:1022
 msgid ":kbd:`Alt+Shift+G`"
 msgstr ":kbd:`Alt+Shift+G`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:969
+#: ../../../__w/calibre/calibre/manual/gui.rst:1023
 msgid "Toggle Cover grid"
 msgstr "Увімкнути або вимкнути показ таблиці обкладинок"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:970
+#: ../../../__w/calibre/calibre/manual/gui.rst:1024
 msgid ":kbd:`Alt+Shift+H`"
 msgstr ":kbd:`Alt+Shift+H`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:971
+#: ../../../__w/calibre/calibre/manual/gui.rst:1025
 msgid "Toggle Bookshelf"
 msgstr "Вмикання і вимикання режиму полиць"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:972
+#: ../../../__w/calibre/calibre/manual/gui.rst:1026
 msgid ":kbd:`Alt+A`"
 msgstr ":kbd:`Alt+A`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:973
+#: ../../../__w/calibre/calibre/manual/gui.rst:1027
 msgid "Show books by the same author as the current book"
 msgstr "Показати книги, автором яких є автор поточної книги"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:974
+#: ../../../__w/calibre/calibre/manual/gui.rst:1028
 msgid ":kbd:`Alt+T`"
 msgstr ":kbd:`Alt+T`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:975
+#: ../../../__w/calibre/calibre/manual/gui.rst:1029
 msgid "Show books with the same tags as current book"
 msgstr "Показати книги із тими самими мітками, що і поточна книга"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:976
+#: ../../../__w/calibre/calibre/manual/gui.rst:1030
 msgid ":kbd:`Alt+P`"
 msgstr ":kbd:`Alt+P`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:977
+#: ../../../__w/calibre/calibre/manual/gui.rst:1031
 msgid "Show books by the same publisher as current book"
 msgstr "Показати книги того самого видавця, що і поточна книга"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:978
+#: ../../../__w/calibre/calibre/manual/gui.rst:1032
 msgid ":kbd:`Alt+Shift+S`"
 msgstr ":kbd:`Alt+Shift+S`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:979
+#: ../../../__w/calibre/calibre/manual/gui.rst:1033
 msgid "Show books in the same series as current book"
 msgstr "Показати книги з того самого циклу, що і поточна книга"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:980
+#: ../../../__w/calibre/calibre/manual/gui.rst:1034
 msgid ":kbd:`/, Ctrl+F`"
 msgstr ":kbd:`/, Ctrl+F`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:981
+#: ../../../__w/calibre/calibre/manual/gui.rst:1035
 msgid "Focus the Search bar"
 msgstr "Перевести фокус на панель пошуку"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:982
+#: ../../../__w/calibre/calibre/manual/gui.rst:1036
 msgid ":kbd:`Shift+Ctrl+F`"
 msgstr ":kbd:`Shift+Ctrl+F`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:983
+#: ../../../__w/calibre/calibre/manual/gui.rst:1037
 msgid "Open the Advanced search dialog"
 msgstr "Відкрити діалогове вікно складного пошуку"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:984
+#: ../../../__w/calibre/calibre/manual/gui.rst:1038
 msgid ":kbd:`Shift+Alt+F`"
 msgstr ":kbd:`Shift+Alt+F`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:985
+#: ../../../__w/calibre/calibre/manual/gui.rst:1039
 msgid "Toggle the Search bar"
 msgstr "Увімкнути або вимкнути панель пошуку"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:986
+#: ../../../__w/calibre/calibre/manual/gui.rst:1040
 msgid ":kbd:`Esc`"
 msgstr ":kbd:`Esc`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:987
+#: ../../../__w/calibre/calibre/manual/gui.rst:1041
 msgid "Clear the current search"
 msgstr "Спорожнити поточний пошук"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:988
+#: ../../../__w/calibre/calibre/manual/gui.rst:1042
 msgid ":kbd:`Shift+Esc`"
 msgstr ":kbd:`Shift+Esc`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:989
+#: ../../../__w/calibre/calibre/manual/gui.rst:1043
 msgid "Focus the book list"
 msgstr "Фокусувати список книг"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:990
+#: ../../../__w/calibre/calibre/manual/gui.rst:1044
 msgid ":kbd:`Ctrl+Esc`"
 msgstr ":kbd:`Ctrl+Esc`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:991
+#: ../../../__w/calibre/calibre/manual/gui.rst:1045
 msgid "Clear the Virtual library"
 msgstr "Спорожнити віртуальну бібліотеку"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:992
+#: ../../../__w/calibre/calibre/manual/gui.rst:1046
 msgid ":kbd:`Alt+Esc`"
 msgstr ":kbd:`Alt+Esc`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:993
+#: ../../../__w/calibre/calibre/manual/gui.rst:1047
 msgid "Clear the additional restriction"
 msgstr "Вилучити додаткове обмеження"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:994
+#: ../../../__w/calibre/calibre/manual/gui.rst:1048
 msgid ":kbd:`Ctrl+*`"
 msgstr ":kbd:`Ctrl+*`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:995
+#: ../../../__w/calibre/calibre/manual/gui.rst:1049
 msgid "Create a temporary Virtual library based on the current search"
 msgstr "Створити тимчасову віртуальну бібліотеку на основі поточних результатів пошуку"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:996
+#: ../../../__w/calibre/calibre/manual/gui.rst:1050
 msgid ":kbd:`Ctrl+Tab`"
 msgstr ":kbd:`Ctrl+Tab`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:997
+#: ../../../__w/calibre/calibre/manual/gui.rst:1051
 msgid "Select the next Virtual library tab"
 msgstr "Вибрати вкладку наступної віртуальної бібліотеки"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:998
+#: ../../../__w/calibre/calibre/manual/gui.rst:1052
 msgid ":kbd:`Ctrl+Shift+Tab`"
 msgstr ":kbd:`Ctrl+Shift+Tab`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:999
+#: ../../../__w/calibre/calibre/manual/gui.rst:1053
 msgid "Select the previous Virtual library tab"
 msgstr "Вибрати вкладку попередньої віртуальної бібліотеки"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1000
+#: ../../../__w/calibre/calibre/manual/gui.rst:1054
 msgid ":kbd:`N or F3`"
 msgstr ":kbd:`N або F3`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1001
+#: ../../../__w/calibre/calibre/manual/gui.rst:1055
 msgid ""
 "Find the next book that matches the current search (only works if search "
 "highlighting is turned on in search preferences)"
 msgstr "Знайти наступну книгу, яка відповідає поточним критеріям пошуку (працюватиме, лише якщо у параметрах пошуку увімкнено підсвічування результатів)"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1002
+#: ../../../__w/calibre/calibre/manual/gui.rst:1056
 msgid ":kbd:`Shift+N or Shift+F3`"
 msgstr ":kbd:`Shift+N або Shift+F3`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1003
+#: ../../../__w/calibre/calibre/manual/gui.rst:1057
 msgid ""
 "Find the previous book that matches the current search (only works if search"
 " highlighting is turned on in search preferences)"
 msgstr "Знайти попередню книгу, яка відповідає поточним критеріям пошуку (працюватиме, лише якщо у параметрах пошуку увімкнено підсвічування результатів)"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1004
+#: ../../../__w/calibre/calibre/manual/gui.rst:1058
 msgid ":kbd:`Ctrl+D`"
 msgstr ":kbd:`Ctrl+D`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1005
+#: ../../../__w/calibre/calibre/manual/gui.rst:1059
 msgid "Download metadata and covers"
 msgstr "Отримати метадані та зображення обкладинок"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1006
+#: ../../../__w/calibre/calibre/manual/gui.rst:1060
 msgid ":kbd:`Ctrl+R`"
 msgstr ":kbd:`Ctrl+R`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1007
+#: ../../../__w/calibre/calibre/manual/gui.rst:1061
 msgid "Restart calibre"
 msgstr "Перезапустити Сalibre"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1008
+#: ../../../__w/calibre/calibre/manual/gui.rst:1062
 msgid ":kbd:`Ctrl+Shift+R`"
 msgstr ":kbd:`Ctrl+Shift+R`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1009
+#: ../../../__w/calibre/calibre/manual/gui.rst:1063
 msgid "Restart calibre in debug mode"
 msgstr "Перезапустити calibre у діагностичному режимі"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1010
+#: ../../../__w/calibre/calibre/manual/gui.rst:1064
 msgid ":kbd:`Shift+Ctrl+E`"
 msgstr ":kbd:`Shift+Ctrl+E`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1011
+#: ../../../__w/calibre/calibre/manual/gui.rst:1065
 msgid "Add empty books to calibre"
 msgstr "Додати порожні книги до збірки calibre"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1012
+#: ../../../__w/calibre/calibre/manual/gui.rst:1066
 msgid ":kbd:`Ctrl+M`"
 msgstr ":kbd:`Ctrl+M`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1013
+#: ../../../__w/calibre/calibre/manual/gui.rst:1067
 msgid "Toggle mark/unmarked status on selected books"
 msgstr "Перемкнути стан позначено/не позначено для позначених книг"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1014
+#: ../../../__w/calibre/calibre/manual/gui.rst:1068
 msgid ":kbd:`Ctrl+/` or :kbd:`Ctrl+Alt+F`"
 msgstr ":kbd:`Ctrl+/` або :kbd:`Ctrl+Alt+F`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1015
+#: ../../../__w/calibre/calibre/manual/gui.rst:1069
 msgid "Open the popup to search the full text of all books in the library"
 msgstr "Відкрити контексту панель пошуку для повнотекстового пошуку в усіх книгах бібліотеки"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1016
+#: ../../../__w/calibre/calibre/manual/gui.rst:1070
 msgid ":kbd:`Q`"
 msgstr ":kbd:`Q`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1017
+#: ../../../__w/calibre/calibre/manual/gui.rst:1071
 msgid ""
 "Open the Quick View popup for viewing books in related series/tags/etc."
 msgstr "Відкрити контекстну панель швидкого перегляду для перегляду книг у пов’язаних циклах, мітках тощо."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1018
+#: ../../../__w/calibre/calibre/manual/gui.rst:1072
 msgid ":kbd:`Shift+Q`"
 msgstr ":kbd:`Shift+Q`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1019
+#: ../../../__w/calibre/calibre/manual/gui.rst:1073
 msgid "Focus the opened Quick View panel"
 msgstr "Перевести фокус на відкриту панель швидкого перегляду"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1020
+#: ../../../__w/calibre/calibre/manual/gui.rst:1074
 msgid ":kbd:`Shift+S`"
 msgstr ":kbd:`Shift+S`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1021
-msgid "Perform a search in the Quick View panel"
-msgstr "Виконати пошук на панелі швидкого перегляду"
+#: ../../../__w/calibre/calibre/manual/gui.rst:1075
+msgid ""
+"Search the main book list for the item selected in the Quick View panel"
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1022
+#: ../../../__w/calibre/calibre/manual/gui.rst:1076
 msgid ":kbd:`F5`"
 msgstr ":kbd:`F5`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1023
+#: ../../../__w/calibre/calibre/manual/gui.rst:1077
 msgid "Re-apply the current sort"
 msgstr "Повторно застосувати поточний порядок"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1024
+#: ../../../__w/calibre/calibre/manual/gui.rst:1078
 msgid ":kbd:`Ctrl+Q`"
 msgstr ":kbd:`Ctrl+Q`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1025
+#: ../../../__w/calibre/calibre/manual/gui.rst:1079
 msgid "Quit calibre"
 msgstr "Вийти з calibre"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1026
+#: ../../../__w/calibre/calibre/manual/gui.rst:1080
 msgid ":kbd:`X`"
 msgstr ":kbd:`X`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1027
+#: ../../../__w/calibre/calibre/manual/gui.rst:1081
 msgid "Toggle auto scroll of the book list"
 msgstr "Увімкнути або вимкнути автоматичне гортання у списку книг"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1028
+#: ../../../__w/calibre/calibre/manual/gui.rst:1082
 msgid ":kbd:`Ctrl+Alt+Shift+F`"
 msgstr ":kbd:`Ctrl+Alt+Shift+F`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1029
+#: ../../../__w/calibre/calibre/manual/gui.rst:1083
 msgid ""
 "Restrict the displayed books to only those books that are in a category "
 "currently displayed in the :guilabel:`Tag browser`"
 msgstr "Обмежити показані книги тими, які належать до категорії, яку показано на панелі :guilabel:`Навігатор мітками`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1031
+#: ../../../__w/calibre/calibre/manual/gui.rst:1085
 msgid ":kbd:`B`"
 msgstr ":kbd:`B`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1032
+#: ../../../__w/calibre/calibre/manual/gui.rst:1086
 msgid ""
 "Browse annotations (highlights and bookmarks) made in the calibre E-book "
 "viewer for all books in the library"
 msgstr "Навігація анотаціями (підсвічуваннями і закладками), які створено у переглядачі електронних книг calibre для усіх книг у бібліотеці"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1033
+#: ../../../__w/calibre/calibre/manual/gui.rst:1087
 msgid ":kbd:`Ctrl+Shift+N`"
 msgstr ":kbd:`Ctrl+Shift+N`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1034
+#: ../../../__w/calibre/calibre/manual/gui.rst:1088
 msgid "Browse notes associated with authors/series/tags/etc."
 msgstr "Навігація нотатками, які пов'язано із записами авторів, циклів, міток тощо"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1035
+#: ../../../__w/calibre/calibre/manual/gui.rst:1089
 msgid ":kbd:`Alt+Shift+L`"
 msgstr ":kbd:`Alt+Shift+L`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1036
+#: ../../../__w/calibre/calibre/manual/gui.rst:1090
 msgid "Toggle the layout between wide and narrow views"
 msgstr "Перемкнути програму між широким і вузьким режимами"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1037
+#: ../../../__w/calibre/calibre/manual/gui.rst:1091
 msgid ":kbd:`Ctrl+Alt+P`"
 msgstr ":kbd:`Ctrl+Alt+P`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1038
+#: ../../../__w/calibre/calibre/manual/gui.rst:1092
 msgid "Switch to previous library, if any"
 msgstr "Перемкнутися на попередню бібліотеку, якщо така існує"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1039
+#: ../../../__w/calibre/calibre/manual/gui.rst:1093
 msgid ":kbd:`Ctrl+Alt+Shift+P`"
 msgstr ":kbd:`Ctrl+Alt+Shift+P`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1040
+#: ../../../__w/calibre/calibre/manual/gui.rst:1094
 msgid "Switch to previous virtual library, if any"
 msgstr "Перемкнутися на попередню віртуальну бібліотеку, якщо така існує"

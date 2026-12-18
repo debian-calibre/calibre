@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "WEB2DISK" "1" "ديسمبر 04, 2026" "9.20.0" "calibre"
+.TH "WEB2DISK" "1" "ديسمبر 18, 2026" "9.21.0" "calibre"
 .SH NAME
 web2disk \- web2disk
 .INDENT 0.0
@@ -67,7 +67,7 @@ Where URL is for example: \%<https://\:google\:.com>
 .INDENT 0.0
 .TP
 .B \-\-filter\-regexp
-سيتم تجاهل أي رابط يطابق هذا التعبير النمطي. يمكن تحديد هذا الخيار عدة مرات، وفي هذه الحالة، طالما أن أي تعبير نمطي يطابق رابطًا، فسيتم تجاهله. افتراضيًا، لا يتم تجاهل أي روابط. إذا تم تحديد كل من تعبير التصفية النمطي وتعبير المطابقة النمطي، فسيتم تطبيق تعبير التصفية النمطي أولاً.
+Any link that matches this regular expression will be ignored. This option can be specified multiple times, in which case as long as any regexp matches a link, it will be ignored. By default, no links are ignored. If both filter regexp and match regexp are specified, then filter regexp is applied first. Relative links are resolved to full URLs before matching, the regexp can match anywhere in the URL and matching is case insensitive. The starting URL is always downloaded.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -77,12 +77,12 @@ Where URL is for example: \%<https://\:google\:.com>
 .INDENT 0.0
 .TP
 .B \-\-match\-regexp
-سيتم اتباع الروابط التي تطابق هذا التعبير النمطي فقط. يمكن تحديد هذا الخيار عدة مرات، وفي هذه الحالة، طالما أن الرابط يطابق أي تعبير نمطي واحد، فسيتم اتباعه. افتراضيًا، يتم اتباع جميع الروابط.
+Only links that match this regular expression will be followed. This option can be specified multiple times, in which case as long as a link matches any one regexp, it will be followed. By default all links are followed. Relative links are resolved to full URLs before matching, the regexp can match anywhere in the URL and matching is case insensitive. The starting URL is always downloaded.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-files, \-n
-الحد الأقصى لعدد الملفات التي يمكن تنزيلها. ينطبق هذا فقط على الملفات من علامات <a href>. الافتراضي هو 9223372036854775807
+The maximum number of files to download. This only applies to files from <a href> tags, the starting URL is not counted. Default is 9223372036854775807
 .UNINDENT
 .INDENT 0.0
 .TP

@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-20 07:54+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:35+0000\n"
 "Last-Translator: Andrei Stepanov, 2026\n"
 "Language-Team: Russian (http://app.transifex.com/calibre/calibre/language/ru/)\n"
@@ -65,8 +65,9 @@ msgstr "Префикс `//` означает *поиск на любом уро�
 #: ../../../__w/calibre/calibre/manual/xpath.rst:33
 msgid ""
 "If you want to search for tags at a particular level in the document, change"
-" the prefix::"
-msgstr "Если вы хотите искать теги на определённом уровне в документе, измените префикс::"
+" the prefix. For example, to select ``<p>`` tags that are children of "
+"``<div>`` tags that are children of the ``<body>`` tag::"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:39
 msgid ""
@@ -91,32 +92,47 @@ msgstr "Теперь предположим, что вы хотите выбра
 msgid ""
 "There are several new features in this XPath expression. The first is the "
 "use of the wildcard ``*``. It means *match any tag*. Now look at the test "
-"expression ``name()='h1' or name()='h2'``. :term:`name()` is an example of a"
-" *built-in function*. It simply evaluates to the name of the tag. So by "
-"using it, we can select tags whose names are either `h1` or `h2`. Note that "
-"the :term:`name()` function ignores namespaces so that there is no need for "
-"the ``h:`` prefix. XPath has several useful built-in functions. A few more "
-"will be introduced in this tutorial."
-msgstr "В этом выражении XPath имеется несколько новых функций. Во-первых, это использование подстановочного символа ``*``. Это означает *соответствие любому тегу*. Теперь посмотрим на тестовое выражение ``name()='h1' or name()='h2'``. :term:`name()` — пример *встроенной функции*. Она просто вычисляет имя тега. Таким образом, с её помощью мы можем выбрать теги, имена которых либо `h1`, либо `h2`. Обратите внимание, что функция :term:`name ()` игнорирует пространства имён, поэтому нет необходимости в префиксе ``h:``. XPath имеет несколько полезных встроенных функций. Некоторые из них будут показаны в этом учебнике."
+"expression ``self::h:h1 or self::h:h2``. ``self::h:h1`` is true when the tag"
+" being tested is itself an ``<h1>`` tag, so the predicate selects tags that "
+"are either `h1` or `h2`. Note that the ``h:`` prefix is needed here, just as"
+" in the earlier examples."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:62
+#: ../../../__w/calibre/calibre/manual/xpath.rst:59
+msgid ""
+"You might be tempted to use the built-in function :term:`name()` for this "
+"instead, as in ``name()='h1'``. However, :term:`name()` evaluates to the "
+"name of the tag *as written in the document*, which can include a namespace "
+"prefix, such as ``x:h1``, so such tests can miss tags. XPath has several "
+"useful built-in functions. A few more will be introduced in this tutorial."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/xpath.rst:66
 msgid "Selecting by attributes"
 msgstr "Выбор по атрибутам"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:64
+#: ../../../__w/calibre/calibre/manual/xpath.rst:68
 msgid ""
-"To select tags based on their attributes, the use of predicates is "
-"required::"
-msgstr "Чтобы выбрать теги на основе их атрибутов, необходимо использовать предикаты::"
+"To select tags based on their attributes, the use of predicates is required."
+" To select all tags that have a ``style`` attribute::"
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:70
+#: ../../../__w/calibre/calibre/manual/xpath.rst:73
+msgid "To select all tags that have ``class=\"chapter\"``::"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/xpath.rst:77
+msgid "To select all ``<h1>`` tags that have ``class=\"bookTitle\"``::"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/xpath.rst:81
 msgid ""
 "Here, the ``@`` operator refers to the attributes of the tag. You can use "
-"some of the `XPath built-in functions`_ to perform more sophisticated "
-"matching on attribute values."
-msgstr "Здесь оператор ``@`` ссылается на атрибуты тега. Вы можете использовать некоторые из `XPath built-in functions`_ (встроенных функций XPath) для выполнения более сложных сопоставлений значений атрибутов."
+"some of the :ref:`XPath built-in functions <xpath-built-in-functions>` to "
+"perform more sophisticated matching on attribute values."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:75
+#: ../../../__w/calibre/calibre/manual/xpath.rst:86
 msgid ""
 "When XPath expressions are used for conversion options such as chapter "
 "detection or the start reading at position, they are evaluated against the "
@@ -128,52 +144,55 @@ msgid ""
 "conversion."
 msgstr "Когда выражения XPath используются для параметров преобразования, таких как определение глав или позиция начала чтения, они вычисляются по *входному* документу, прежде чем Calibre «сплющивает» CSS. Сплющивание CSS переписывает имена классов, поэтому имена классов, которые вы видите в преобразованном выводе (вроде ``calibre1``), на момент выполнения вашего выражения ещё не существуют. Копируйте имена классов из входного документа, а не из преобразованной книги. Если сомневаетесь, вместо этого сопоставляйте по именам тегов и текстовому содержимому, так как преобразование их не изменяет."
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:86
+#: ../../../__w/calibre/calibre/manual/xpath.rst:97
 msgid "Selecting by tag content"
 msgstr "Выбор по содержимому тега"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:88
+#: ../../../__w/calibre/calibre/manual/xpath.rst:99
 msgid ""
 "Using XPath, you can even select tags based on the text they contain. The "
 "best way to do this is to use the power of *regular expressions* via the "
-"built-in function :term:`re:test()`::"
-msgstr "Используя XPath, вы можете выбирать теги даже на основе содержащегося в них текста. Лучший способ сделать это — призвать силу *регулярных выражений* с помощью встроенной функции :term:`re:test ()`::"
+"built-in function :term:`re:test()`. For example, to select ``<h2>`` tags "
+"that contain the words chapter or section::"
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:94
+#: ../../../__w/calibre/calibre/manual/xpath.rst:105
 msgid ""
 "Here the ``.`` operator refers to the contents of the tag, just as the ``@``"
 " operator referred to its attributes."
 msgstr "Здесь оператор ``.`` ссылается на содержимое тега, так же как оператор ``@`` ссылается на его атрибуты."
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:100
+#: ../../../__w/calibre/calibre/manual/xpath.rst:111
 msgid "Sample e-book"
 msgstr "Образец электронной книги"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:106
+#: ../../../__w/calibre/calibre/manual/xpath.rst:119
 msgid "XPath built-in functions"
 msgstr "Встроенные функции XPath"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:109
+#: ../../../__w/calibre/calibre/manual/xpath.rst:122
 msgid "name()"
 msgstr "name()"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:111
-msgid "The name of the current tag."
-msgstr "Имя текущего тега."
+#: ../../../__w/calibre/calibre/manual/xpath.rst:124
+msgid ""
+"The name of the current tag, as written in the document. Note that this can "
+"include a namespace prefix, for example: ``x:h1``."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:112
+#: ../../../__w/calibre/calibre/manual/xpath.rst:126
 msgid "contains()"
 msgstr "contains()"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:114
+#: ../../../__w/calibre/calibre/manual/xpath.rst:128
 msgid "``contains(s1, s2)`` returns `true` if s1 contains s2."
 msgstr "``contains(s1, s2)`` возвращает `true`, если s1 содержит s2."
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:115
+#: ../../../__w/calibre/calibre/manual/xpath.rst:129
 msgid "re:test()"
 msgstr "re:test()"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:117
+#: ../../../__w/calibre/calibre/manual/xpath.rst:131
 msgid ""
 "``re:test(src, pattern, flags)`` returns `true` if the string `src` matches "
 "the regular expression `pattern`. A particularly useful flag is ``i``, it "

@@ -11,11 +11,12 @@ import re
 import runpy
 import shutil
 import stat
+import struct
 import subprocess
 import sys
 import zipfile
 
-from bypy.constants import CL, LINK, MT, PREFIX, RC, SIGNTOOL, SW, build_dir, python_major_minor_version, worker_env
+from bypy.constants import CL, LINK, MT, PREFIX, RC, SIGNTOOL, SW, build_dir, is_arm64, python_major_minor_version, worker_env
 from bypy.constants import SRC as CALIBRE_DIR
 from bypy.freeze import cleanup_site_packages, extract_extension_modules, freeze_python, path_to_freeze_dir
 from bypy.utils import mkdtemp, py_compile, run, walk
@@ -29,7 +30,7 @@ QT_DLLS, QT_PLUGINS, PYQT_MODULES = iv['QT_DLLS'], iv['QT_PLUGINS'], iv['PYQT_MO
 
 APPNAME, VERSION = calibre_constants['appname'], calibre_constants['version']
 WINVER = VERSION + '.0'
-machine = 'X64'
+machine = 'ARM64' if is_arm64 else 'X64'
 j, d, a, b = os.path.join, os.path.dirname, os.path.abspath, os.path.basename
 create_installer = runpy.run_path(
     j(d(a(__file__)), 'wix.py'), {'calibre_constants': calibre_constants}
@@ -165,7 +166,10 @@ def freeze(env, ext_dir, incdir):
     copybin(os.path.join(env.python_base, 'python%s.dll' % env.py_ver.replace('.', '')))
     copybin(os.path.join(env.python_base, 'python%s.dll' % env.py_ver[0]))
     for x in glob.glob(os.path.join(env.python_base, 'DLLs', '*.dll')):  # dlls needed by python
-        copybin(x)
+        # The ARM64 python build ships an x64 vcruntime140_1.dll which cannot
+        # be loaded by native ARM64 processes
+        if is_native_dll(x):
+            copybin(x)
     for f in walk(os.path.join(env.python_base, 'Lib')):
         q = f.lower()
         if q.endswith('.dll') and 'scintilla' not in q and 'pyqtbuild' not in q:
@@ -498,9 +502,23 @@ def build_launchers(env, incdir, debug=False):
             run(*cmd)
 
 
+def pe_machine(path):
+    with open(path, 'rb') as f:
+        f.seek(0x3c)
+        pe_offset = struct.unpack('<I', f.read(4))[0]
+        f.seek(pe_offset)
+        if f.read(4) != b'PE\0\0':
+            raise ValueError(f'{path} is not a PE file')
+        return struct.unpack('<H', f.read(2))[0]
+
+
+def is_native_dll(path):
+    return pe_machine(path) == (0xaa64 if is_arm64 else 0x8664)
+
+
 def copy_crt_and_d3d(env):
     printf('Copying CRT and D3D...')
-    plat = 'x64'
+    plat = 'arm64' if is_arm64 else 'x64'
     for key, val in worker_env.items():
         if 'COMNTOOLS' in key.upper():
             redist_dir = os.path.dirname(os.path.dirname(val.rstrip(os.sep)))
@@ -519,9 +537,17 @@ def copy_crt_and_d3d(env):
         worker_env['WINDOWSSDKDIR'], 'Redist', 'D3D', plat)
     if not os.path.exists(d3d_path):
         raise SystemExit('Windows 10 D3D redistributable not found at: %r' % d3d_path)
-    mesa_path = os.path.join(os.environ['MESA'], '64', 'opengl32sw.dll')
-    if not os.path.exists(mesa_path):
-        raise SystemExit('Mesa DLLs (opengl32sw.dll) not found at: %r' % mesa_path)
+    if is_arm64:
+        # Qt does not provide a prebuilt software OpenGL renderer for ARM64, so
+        # it is optional
+        mesa_path = os.path.join(os.environ['MESA'], 'arm64', 'opengl32sw.dll')
+        if not os.path.exists(mesa_path):
+            printf('Mesa DLLs (opengl32sw.dll) not found at: %r, software OpenGL will not be available' % mesa_path)
+            mesa_path = ''
+    else:
+        mesa_path = os.path.join(os.environ['MESA'], '64', 'opengl32sw.dll')
+        if not os.path.exists(mesa_path):
+            raise SystemExit('Mesa DLLs (opengl32sw.dll) not found at: %r' % mesa_path)
 
     def copy_dll(dll):
         shutil.copy2(dll, env.dll_dir)
@@ -531,7 +557,8 @@ def copy_crt_and_d3d(env):
     for dll in glob.glob(os.path.join(d3d_path, '*.dll')):
         if os.path.basename(dll).lower().startswith('d3dcompiler_'):
             copy_dll(dll)
-    copy_dll(mesa_path)
+    if mesa_path:
+        copy_dll(mesa_path)
     for dll in glob.glob(os.path.join(sdk_path, '*.dll')):
         copy_dll(dll)
     for dll in glob.glob(os.path.join(vc_path, '*.dll')):
@@ -540,7 +567,14 @@ def copy_crt_and_d3d(env):
             # Those two DLLs are not required vccorlib is for the CORE CLR
             # I think concrt is the concurrency runtime for C++ which I believe
             # nothing in calibre currently uses
-            copy_dll(dll)
+            if is_native_dll(dll):
+                copy_dll(dll)
+            else:
+                # vcruntime140_1.dll is x64 only, it cannot be loaded by native
+                # ARM64 processes. Also remove any copy placed by earlier steps.
+                printf(f'Skipping non-native CRT DLL: {bname}')
+                with contextlib.suppress(FileNotFoundError):
+                    os.remove(os.path.join(env.dll_dir, bname))
 
 
 def sign_all_pe_files(env):
@@ -566,8 +600,9 @@ def main():
     if not args.skip_tests:
         run_tests(os.path.join(env.base, 'calibre-debug.exe'), env.base)
     create_installer(env, args.compression_level)
-    build_portable(env)
-    build_portable_installer(env)
+    if not is_arm64:
+        build_portable(env)
+        build_portable_installer(env)
     if args.sign_installers:
         print(f'Signed {len(signatures)} files')
 

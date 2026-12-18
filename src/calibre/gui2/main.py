@@ -84,7 +84,10 @@ various URL based actions is in the User Manual.
         default=[],
         action='append',
         dest='add_and_delete',
-        help=_('Add the book at the specified path to the library and then delete it. Works only for files inside the temporary folder of the system.'),
+        help=_(
+            'Add the book at the specified path to the library and then delete it. The file is deleted even if adding it fails or is canceled.'
+            ' Works only for files inside the temporary folder of the system.'
+        ),
     )
     setup_gui_option_parser(parser)
     return parser
@@ -576,10 +579,6 @@ def run_gui_(opts: Values, args: list[str], app: Application, gui_debug: str | N
 
 
 singleinstance_name = 'GUI'
-
-
-class FailedToCommunicate(Exception):
-    pass
 
 
 def send_message(msg: str | bytes) -> bool:

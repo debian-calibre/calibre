@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-08 02:41+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:36+0000\n"
 "Last-Translator: Patrik Špaňo <pa4k.xyon@gmail.com>, 2019,2026\n"
 "Language-Team: Slovak (http://app.transifex.com/calibre/calibre/language/sk/)\n"
@@ -86,105 +86,126 @@ msgid ""
 "matched by that search. First, type in the search you want to use in the "
 "Search bar or build a search using the :guilabel:`Tag browser`. When you are"
 " happy with the returned results, click the :guilabel:`Virtual library` "
-"button, choose :guilabel:`Create library` and enter a name for the new "
-"Virtual library. The Virtual library will then be created based on the "
-"search you just typed in. Searches are very powerful, for examples of the "
+"button, choose :guilabel:`Create Virtual library` and enter a name for the "
+"new Virtual library. Check the :guilabel:`Search expression` before saving. "
+"It combines the currently selected Virtual library, any additional "
+"restriction and the contents of the Search bar with ``and``. If you want the"
+" Virtual library to be based only on the search you typed, edit the "
+"expression accordingly. Searches are very powerful, for examples of the "
 "kinds of things you can do with them, see :ref:`search_interface`."
-msgstr "Virtuálne knižnice sú založené na *vyhľadávaniach*. Ako základ virtuálnej knižnice môžete použiť ľubovoľné vyhľadávanie. Virtuálna knižnica bude obsahovať iba knihy, ktoré tomuto vyhľadávaniu zodpovedajú. Najprv zadajte vyhľadávanie, ktoré chcete použiť, do vyhľadávacieho panela alebo vytvorte vyhľadávanie pomocou :guilabel:`Prehliadača značiek`. Keď ste s vrátenými výsledkami spokojní, kliknite na tlačidlo :guilabel:`Virtuálna knižnica`, vyberte :guilabel:`Vytvoriť knižnicu` a zadajte názov novej virtuálnej knižnice. Virtuálna knižnica sa potom vytvorí na základe vyhľadávania, ktoré ste práve zadali. Vyhľadávania sú veľmi výkonné; príklady toho, čo s nimi môžete robiť, nájdete v :ref:`search_interface`."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:58
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:60
 msgid "Examples of useful Virtual libraries"
 msgstr "Príklady užitočných virtuálnych knižníc"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:60
-msgid "Books added to calibre in the last day::"
-msgstr "Knihy pridané do calibre za posledný deň::"
-
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:61
-msgid "date:>1daysago"
-msgstr "date:>1daysago"
-
 #: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:62
-msgid "Books added to calibre in the last month::"
-msgstr "Knihy pridané do calibre za posledný mesiac::"
+msgid "Books added to calibre today::"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:63
+msgid "date:today"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:64
+msgid "Books added to calibre in the last 30 days, including today::"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:65
 msgid "date:>30daysago"
 msgstr "date:>30daysago"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:64
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:66
+msgid "Books added to calibre in the previous calendar month::"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:67
+msgid "date:lastmonth"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:68
 msgid "Books with a rating of 5 stars::"
 msgstr "Knihy s hodnotením 5 hviezdičiek::"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:65
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:69
 msgid "rating:5"
 msgstr "rating:5"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:66
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:70
 msgid "Books with a rating of at least 4 stars::"
 msgstr "Knihy s hodnotením aspoň 4 hviezdičky::"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:67
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:71
 msgid "rating:>=4"
 msgstr "rating:>=4"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:68
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:72
 msgid "Books with no rating::"
 msgstr "Knihy bez hodnotenia::"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:69
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:73
 msgid "rating:false"
 msgstr "rating:false"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:70
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:74
 msgid "Periodicals downloaded by the Fetch News function in calibre::"
 msgstr "Periodiká stiahnuté funkciou Fetch News (Načítať správy) v calibre::"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:71
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:75
 msgid "tags:=News and author:=calibre"
 msgstr "tags:=News and author:=calibre"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:72
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:77
+msgid ""
+"``News`` is the tag assigned when the news is downloaded with the English "
+"user interface. With other interface languages, the tag is translated, so "
+"substitute the tag actually shown in your library. If you downloaded news "
+"using different interface languages, combine the tags with ``or`` inside "
+"parentheses, for example: ``(tags:=News or tags:=Nyheter) and "
+"author:=calibre``"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:82
 msgid "Books with no tags::"
 msgstr "Knihy bez značiek::"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:73
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:83
 msgid "tags:false"
 msgstr "tags:false"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:74
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:84
 msgid "Books with no covers::"
 msgstr "Knihy bez obálok::"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:75
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:85
 msgid "cover:false"
 msgstr "cover:false"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:78
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:88
 msgid "Working with Virtual libraries"
 msgstr "Práca s virtuálnymi knižnicami"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:80
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:90
 msgid ""
 "You can edit a previously created Virtual library or remove it, by clicking "
 "the :guilabel:`Virtual library` and choosing the appropriate action."
 msgstr "Predtým vytvorenú virtuálnu knižnicu môžete upraviť alebo odstrániť tak, že kliknete na :guilabel:`Virtuálna knižnica` a vyberiete príslušnú akciu."
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:83
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:93
 msgid ""
 "You can tell calibre that you always want to apply a particular Virtual "
 "library when the current library is opened, by going to "
 ":guilabel:`Preferences->Interface->Behavior`."
 msgstr "Môžete calibre povedať, že pri otvorení aktuálnej knižnice chcete vždy použiť konkrétnu virtuálnu knižnicu, a to prechodom na :guilabel:`Nastavenia->Rozhranie->Správanie`."
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:87
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:97
 msgid ""
 "You can quickly use the current search as a temporary Virtual library by "
 "clicking the :guilabel:`Virtual library` button and choosing the "
 ":guilabel:`*current search` entry."
 msgstr "Aktuálne vyhľadávanie môžete rýchlo použiť ako dočasnú virtuálnu knižnicu tak, že kliknete na tlačidlo :guilabel:`Virtuálna knižnica` a vyberiete položku :guilabel:`*aktuálne vyhľadávanie`."
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:91
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:101
 msgid ""
 "You can display all available Virtual libraries as tabs above the book list."
 " This is particularly handy if you like switching between Virtual libraries "
@@ -194,11 +215,11 @@ msgid ""
 "restored by right-clicking on the tab bar."
 msgstr "Všetky dostupné virtuálne knižnice môžete zobraziť ako karty nad zoznamom kníh. To je obzvlášť praktické, ak radi často prepínate medzi virtuálnymi knižnicami. Kliknite na tlačidlo :guilabel:`Virtuálna knižnica` a vyberte :guilabel:`Zobraziť virtuálne knižnice ako karty`. Karty môžete preusporiadať presunutím a zavrieť tie, ktoré nechcete vidieť. Zatvorené karty možno obnoviť kliknutím pravým tlačidlom na lištu kariet."
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:99
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:109
 msgid "Using Virtual libraries in searches"
 msgstr "Používanie virtuálnych knižníc vo vyhľadávaní"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:101
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:111
 msgid ""
 "You can search for books that are in a Virtual library using the ``vl:`` "
 "prefix. For example, ``vl:Read`` will find all the books in the *Read* "
@@ -207,13 +228,13 @@ msgid ""
 "libraries."
 msgstr "Knihy, ktoré sa nachádzajú vo virtuálnej knižnici, môžete vyhľadať pomocou predpony ``vl:``. Napríklad ``vl:Read`` nájde všetky knihy vo virtuálnej knižnici *Read*. Vyhľadávanie ``vl:Read and vl:\"Science Fiction\"`` nájde všetky knihy, ktoré sa nachádzajú vo virtuálnych knižniciach *Read* aj *Science Fiction*."
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:106
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:116
 msgid ""
 "The value following ``vl:`` must be the name of a Virtual library. If the "
 "Virtual library name contains spaces then surround it with quotes."
 msgstr "Hodnota za ``vl:`` musí byť názov virtuálnej knižnice. Ak názov virtuálnej knižnice obsahuje medzery, uzavrite ho do úvodzoviek."
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:109
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:119
 msgid ""
 "One use for a Virtual library search is in the Content server. In "
 ":guilabel:`Preferences->Sharing over the net->Require username and password`"
@@ -223,11 +244,11 @@ msgid ""
 "Virtual library."
 msgstr "Jedno využitie vyhľadávania vo virtuálnej knižnici je v serveri obsahu. V :guilabel:`Nastavenia->Zdieľanie cez sieť->Vyžadovať používateľské meno a heslo` môžete obmedziť knižnice calibre viditeľné pre používateľa. Pre každú viditeľnú knižnicu môžete určiť vyhľadávací výraz, ktorý ďalej obmedzí, ktoré knihy sa zobrazia. Použite ``vl:\"Názov virtuálnej knižnice\"`` na obmedzenie kníh na tie, ktoré sa nachádzajú vo virtuálnej knižnici."
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:116
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:126
 msgid "Using additional restrictions"
 msgstr "Používanie dodatočných obmedzení"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:118
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:128
 msgid ""
 "You can further restrict the books shown in a Virtual library by using "
 ":guilabel:`Additional restrictions`. An additional restriction is a saved "
@@ -239,3 +260,15 @@ msgid ""
 ":guilabel:`Additional restriction` option to show only unread Historical "
 "Fiction books. To learn about saved searches, see :ref:`saved_searches`."
 msgstr "Knihy zobrazené vo virtuálnej knižnici môžete ďalej obmedziť pomocou :guilabel:`Dodatočných obmedzení`. Dodatočné obmedzenie je uložené vyhľadávanie, ktoré ste predtým vytvorili a ktoré možno použiť na aktuálnu virtuálnu knižnicu na ďalšie obmedzenie kníh zobrazených vo virtuálnej knižnici. Predpokladajme napríklad, že máte virtuálnu knižnicu pre knihy s označením :guilabel:`Historická fikcia` a uložené vyhľadávanie, ktoré zobrazuje neprečítané knihy; môžete kliknúť na tlačidlo :guilabel:`Virtuálna knižnica` a vybrať možnosť :guilabel:`Dodatočné obmedzenie`, aby sa zobrazili iba neprečítané knihy historickej fikcie. Ak sa chcete dozvedieť o uložených vyhľadávaniach, pozrite si :ref:`saved_searches`."
+
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:138
+msgid ""
+"You can also use a search without saving it first. Type the search into the "
+"Search bar, then click the :guilabel:`Virtual library` button and choose "
+":guilabel:`Additional restriction->*current search`. Note that this is "
+"different from the :guilabel:`*current search` entry directly in the "
+":guilabel:`Virtual library` menu, which replaces the current Virtual library"
+" with a temporary one. To remove just the additional restriction, while "
+"keeping the current Virtual library, choose :guilabel:`Additional "
+"restriction-><None>`."
+msgstr ""

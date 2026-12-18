@@ -56,7 +56,10 @@ class MOBIOutput(OutputFormatPlugin):
             name='prefer_author_sort',
             recommended_value=False,
             level=OptionRecommendation.LOW,
-            help=_('When present, use author sort field as author.'),
+            help=_(
+                'When present, generate a sort name from the name of each author, such as Doe, Jane'
+                ' for Jane Doe, and use it as the author. The value of the author sort field is not used.'
+            ),
         ),
         OptionRecommendation(
             name='no_inline_toc',
@@ -87,9 +90,9 @@ class MOBIOutput(OutputFormatPlugin):
             name='mobi_ignore_margins',
             recommended_value=False,
             help=_(
-                'Ignore margins in the input document. If False, then '
-                'the MOBI output plugin will try to convert margins specified'
-                ' in the input document, otherwise it will ignore them.'
+                'Prevent left margins in the input document from being converted to '
+                'blockquote indentation in the MOBI 6 output. Vertical spacing is still '
+                'preserved. This option has no effect on the KF8 part of the book.'
             ),
         ),
         OptionRecommendation(
@@ -121,7 +124,9 @@ class MOBIOutput(OutputFormatPlugin):
                 'as some older MOBI viewers have problems with other image '
                 'formats. This option tells calibre not to do this. '
                 'Useful if your document contains lots of GIF/PNG images that '
-                'become very large when converted to JPEG.'
+                'become very large when converted to JPEG. Note that PNG images '
+                'are still converted to GIF for Kindle compatibility, which can '
+                'reduce the number of colors in them to 256 or fewer.'
             ),
         ),
         OptionRecommendation(
@@ -319,7 +324,10 @@ class AZW3Output(OutputFormatPlugin):
             name='prefer_author_sort',
             recommended_value=False,
             level=OptionRecommendation.LOW,
-            help=_('When present, use author sort field as author.'),
+            help=_(
+                'When present, generate a sort name from the name of each author, such as Doe, Jane'
+                ' for Jane Doe, and use it as the author. The value of the author sort field is not used.'
+            ),
         ),
         OptionRecommendation(
             name='no_inline_toc',

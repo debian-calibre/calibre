@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBREDB" "1" "12月 04, 2026" "9.20.0" "calibre"
+.TH "CALIBREDB" "1" "12月 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibredb \- calibredb
 .INDENT 0.0
@@ -171,7 +171,7 @@ calibreデータベースに存在する本のリスト
 .INDENT 0.0
 .TP
 .B \-\-fields, \-f
-データベース中の本の一覧を表示するときに表示するフィールド。フィールドをカンマ区切りで指定します。 指定可能なフィールド: author_sort, authors, comments, cover, formats, identifiers, isbn, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, template, timestamp, title, uuid デフォルト: title,authors  特殊フィールド名 \fB\(dq\fPall\fB\(dq\fP を指定するとすべてのフィールドを選択します。上記のビルトインフィールドの他、カスタムフィールドも *field_name として指定可能です。たとえば、カスタムフィールド #rating を表示させたいときには *rating と指定してください。
+データベース中の本の一覧を表示するときに表示するフィールド。フィールドをカンマ区切りで指定します。 指定可能なフィールド: author_sort, authors, comments, cover, formats, identifiers, isbn, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, template, timestamp, title, title_sort, uuid デフォルト: title,authors  特殊フィールド名 \fB\(dq\fPall\fB\(dq\fP を指定するとすべてのフィールドを選択します。上記のビルトインフィールドの他、カスタムフィールドも *field_name として指定可能です。たとえば、カスタムフィールド #rating を表示させたいときには *rating と指定してください。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -191,7 +191,7 @@ JSON形式で出力します。JSONはコンピュータでの処理により適
 .INDENT 0.0
 .TP
 .B \-\-prefix
-すべてのファイルパスのプレフィックス。デフォルトはライブラリフォルダへの絶対パス。
+すべてのファイルパスのプレフィックス。ライブラリフォルダへのパスを置き換えます。デフォルトはライブラリフォルダへの絶対パス。calibre サーバーに接続している場合は無視されます。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -206,17 +206,17 @@ JSON形式で出力します。JSONはコンピュータでの処理により適
 .INDENT 0.0
 .TP
 .B \-\-sort\-by
-結果を並べ替えるフィールド。複数のフィールドを指定する場合は、カンマで区切ります。 利用可能なフィールド: author_sort, authors, comments, cover, formats, identifiers, isbn, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, template, timestamp, title, uuid デフォルト: id。上記の組み込みフィールドに加えて、カスタムフィールドも *field_name として使用できます。たとえば、カスタムフィールド #rating の場合は、*rating という名前を使用します。
+結果を並べ替えるフィールド。複数のフィールドを指定する場合は、カンマで区切ります。 利用可能なフィールド: author_sort, authors, comments, cover, formats, identifiers, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, timestamp, title, title_sort, uuid デフォルト: id。上記の組み込みフィールドに加えて、カスタムフィールドも *field_name として使用できます。たとえば、カスタムフィールド #rating の場合は、*rating という名前を使用します。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-template
-フィールドリストに \fB\(dq\fPtemplate\fB\(dq\fP が含まれている場合に実行されるテンプレート。calibreサーバーへの接続中はテンプレートは無視されることに注意してください。デフォルト: なし
+フィールドリストに \fB\(dq\fPtemplate\fB\(dq\fP または \fB\(dq\fPall\fB\(dq\fP が含まれている場合に実行されるテンプレート。このオプションにはローカルライブラリのパスが必要です。calibreサーバーに接続しているときに使用すると、コマンドはエラーで終了します。デフォルト: なし
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-template_file, \-t
-フィールドリストに \fB\(dq\fPtemplate\fB\(dq\fP が含まれている場合に実行するテンプレートを含むファイルへのパス。デフォルト：なし
+フィールドリストに \fB\(dq\fPtemplate\fB\(dq\fP または \fB\(dq\fPall\fB\(dq\fP が含まれている場合に実行するテンプレートを含むファイルへのパス。このオプションにはローカルライブラリのパスが必要です。calibreサーバーに接続しているときに使用すると、コマンドはエラーで終了します。デフォルト：なし
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -234,7 +234,9 @@ calibredb add [options] file1 file2 file3 ...
 .UNINDENT
 .sp
 指定したファイルを本としてデータベースに追加します。フォルダを指定することもできます。
-以下のフォルダ関連のオプションを参照してください。
+以下のフォルダ関連のオプションを参照してください。なお、\fB\-\-title\fP、\fB\-\-authors\fP、\fB\-\-tags\fP、\fB\-\-languages\fP など
+書誌を設定するオプションは、フォルダから追加した本には無視されます。
+書誌を設定するには、代わりに個々のファイルを指定してください。
 .sp
 スペースを含む引数を calibredb に渡す場合には、クォーテーションマークでくくってください。例: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -245,7 +247,7 @@ calibredb add [options] file1 file2 file3 ...
 .INDENT 0.0
 .TP
 .B \-\-automerge, \-m
-似たようなタイトルと著者の本が見つかった場合は、受信した形式（ファイル）を既存の本のレコードに自動的にマージします。 \fB\(aq\fPignore\fB\(aq\fPの値は、重複する形式が破棄されることを意味します。 \fB\(aq\fPoverwrite\fB\(aq\fPの値は、ライブラリ内の重複する形式が新しく追加されたファイルで上書きされることを意味します。 \fB\(aq\fPnew_record\fB\(aq\fPの値は、重複する形式が新しいブックレコードに配置されることを意味します。
+似たようなタイトルと著者の本が見つかった場合は、受信した形式（ファイル）を既存の本のレコードに自動的にマージします。 \fB\(aq\fPignore\fB\(aq\fPの値は、重複する形式が破棄されることを意味します。 \fB\(aq\fPoverwrite\fB\(aq\fPの値は、ライブラリ内の重複する形式が新しく追加されたファイルで上書きされることを意味します。 \fB\(aq\fPnew_record\fB\(aq\fPの値は、追加する形式のいずれかが一致する本のレコードにすでに存在する場合、追加するすべての形式を含む新しい本のレコードが作成されることを意味します。まだ存在しない形式は、既存の本のレコードにも追加されます。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -260,7 +262,7 @@ calibredb add [options] file1 file2 file3 ...
 .INDENT 0.0
 .TP
 .B \-\-empty, \-e
-空の本を追加する（形式が1つも無い本）
+空の本 (形式が1つもない本) を追加します。同じタイトルと著者の本がすでに存在する場合でも、常に新しい本のレコードが作成されます。\fB\-\-duplicates\fP と \fB\-\-automerge\fP オプションは、\fB\-\-empty\fP と併用しても効果がありません。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -280,12 +282,12 @@ calibredb add [options] file1 file2 file3 ...
 .INDENT 0.0
 .TP
 .B \-\-series, \-s
-追加する本のシリーズを設定
+追加する本のシリーズを設定します。\fB\-\-series\-index\fP を省略すると、シリーズ番号はデフォルトの 1 になり、ファイル内のシリーズ番号は置き換えられます。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-series\-index, \-S
-追加する本のシリーズ番号を設定
+追加する本のシリーズ番号を設定します。ファイルにすでにシリーズ名が含まれている場合でも、このオプションは \fB\-\-series\fP も指定した場合にのみ有効です。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -404,13 +406,13 @@ calibredb set_metadata [options] book_id [/path/to/metadata.opf]
 .sp
 calibreデータベースに保存されている、指定された本の書誌データを、OPFファイルmetadata.opfの内容で設定します。book_idは、searchコマンドで取得した本のIDです。
 show_metadataコマンドに\-\-as\-opfオプションを使用すると、OPFフォーマットの概要を簡単に確認できます。
-\-\-fieldオプションを使用すると、個々のフィールドのメタデータを設定することもできます。\-\-fieldオプションを使用する場合は、OPFファイルを指定する必要はありません。
+\fB\-\-field\(ga\(gaオプションを使用すると、個々のフィールドのメタデータを設定することもできます。\fP\-\-field\(ga\(gaオプションを使用する場合は、OPFファイルを指定する必要はありません。両方を指定した場合は、先に OPF ファイルの書誌が適用され、その後、指定したフィールドで上書きされます。
 .sp
 スペースを含む引数を calibredb に渡す場合には、クォーテーションマークでくくってください。例: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-field, \-f
-フィールドに設定する値。field_name:value の形式で指定してください。例: \fB\-\-field\fP tags:tag1,tag2。使用可能なフィールド名のリストを得るには \fB\-\-list\-fields\fP を使用してください。複数のフィールドの値を設定するためには、このオプションを複数指定してください。注意: 言語を指定する場合は ISO639言語コードを使用してください(英語は en、フランス語は fr 等)。識別子は以下の書式で指定してください \fB\-\-field\fP identifiers:isbn:XXXX,doi:YYYYY。Boolean型(yes/no)のフィールドは、true, false またはyes, no で指定してください。
+フィールドに設定する値。field_name:value の形式で指定してください。例: \fB\-\-field\fP tags:tag1,tag2。使用可能なフィールド名のリストを得るには \fB\-\-list\-fields\fP を使用してください。複数のフィールドの値を設定するためには、このオプションを複数指定してください。注意: 言語を指定する場合は ISO639言語コードを使用してください(英語は en または eng、フランス語は fr または fra 等)。識別子は以下の書式で指定してください \fB\-\-field\fP identifiers:isbn:XXXX,doi:YYYYY。Boolean型(yes/no)のフィールドは、true, false またはyes, no で指定してください。評価のフィールドには、0 から 5 までの星の数を使用してください。これは set_custom コマンドとは異なるので注意してください。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -430,6 +432,7 @@ calibredb export [options] ids
 ids（カンマ区切りのリスト）で指定された本をファイルシステムにエクスポートします。
 エクスポート操作では、本のすべてのフォーマット、表紙、メタデータ（OPFファイル）が保存されます。本に関連付けられた追加データファイルもすべて保存されます。
 ID番号は、検索コマンドで取得できます。
+なお、英語以外の文字が ASCII に変換されるなどの理由で、ファイル名のテンプレートから異なる本に同じパスが生成されると、後の本のファイルが前の本のファイルを上書きします。これを避けるには、テンプレートに {id} を含めてください。
 .sp
 スペースを含む引数を calibredb に渡す場合には、クォーテーションマークでくくってください。例: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -465,7 +468,7 @@ IDのリストを無視してデータベースからすべての本をエクス
 .INDENT 0.0
 .TP
 .B \-\-formats
-各本を保存する時のカンマ区切りの形式のリスト。デフォルトではすべての存在する形式が保存されます。
+各本を保存する時のカンマ区切りの形式のリスト。デフォルトではすべての存在する形式が保存されます。本にない形式はスキップされ、変換は行われません。指定した形式が本にひとつもない場合でも、本の表紙、書誌、追加のファイルは保存されます。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -480,7 +483,7 @@ IDのリストを無視してデータベースからすべての本をエクス
 .INDENT 0.0
 .TP
 .B \-\-single\-dir
-すべての書籍を1つのフォルダにエクスポート
+すべての本を1つのフォルダにエクスポート。本に関連付けられたデータファイルは、本のファイルと同じ名前のサブフォルダに保存されます。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -561,37 +564,37 @@ path/to/destination の拡張子で指定される形式でカタログをエク
 .INDENT 0.0
 .TP
 .B \-\-exclusion\-rules
-生成したカタログから除外する本を指定するルール。 除外ルールはだいたい次のいずれかのようになります。 (\fB\(aq\fP<rule name>\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fP<comma\-separated list of tags>\fB\(aq\fP) または (\fB\(aq\fP<rule name>\fB\(aq\fP,\fB\(aq\fP<custom column>\fB\(aq\fP,\fB\(aq\fP<pattern>\fB\(aq\fP). 使用例: ((\fB\(aq\fPArchived books\fB\(aq\fP,\fB\(aq\fP#status\fB\(aq\fP,\fB\(aq\fPArchived\fB\(aq\fP),) 上記例では、カスタム列 \fB\(aq\fPstatus\fB\(aq\fP の値が \fB\(aq\fPArchived\fB\(aq\fP の本を除外します。 ルールが複数指定されている場合には、すべて適用されます。 デフォルト: \fB\(dq\fP((\fB\(aq\fPCatalogs\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fPCatalog\fB\(aq\fP),)\fB\(dq\fP 適用: AZW3, EPUB, MOBI出力形式
+生成したカタログから除外する本を指定するルール。 除外ルールはだいたい次のいずれかのようになります。 (\fB\(aq\fP<rule name>\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fP<comma\-separated list of tags>\fB\(aq\fP) または (\fB\(aq\fP<rule name>\fB\(aq\fP,\fB\(aq\fP<custom column>\fB\(aq\fP,\fB\(aq\fP<pattern>\fB\(aq\fP). 使用例: ((\fB\(aq\fPArchived books\fB\(aq\fP,\fB\(aq\fP#status\fB\(aq\fP,\fB\(aq\fP^Archived$\fB\(aq\fP),) 上記例では、カスタム列 \fB\(aq\fPstatus\fB\(aq\fP の値が \fB\(aq\fPArchived\fB\(aq\fP の本を除外します。 カスタム列の場合、パターンは大文字・小文字を区別しない正規表現で、値の一部にも一致します。 そのため、パターン \fB\(aq\fPArchived\fB\(aq\fP は \fB\(aq\fPNot archived\fB\(aq\fP にも一致します。 ルールが複数指定されている場合には、すべて適用されます。 デフォルト: \fB\(dq\fP((\fB\(aq\fPCatalogs\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fPCatalog\fB\(aq\fP),)\fB\(dq\fP 適用: AZW3, EPUB, MOBI出力形式
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-authors
-カタログに \fB\(aq\fPAuthors\fB\(aq\fP セクションを含める。 デフォルト: \fB\(aq\fPFalse\fB\(aq\fP 適用: AZW3, EPUB, MOBI出力形式
+カタログに \fB\(aq\fPAuthors\fB\(aq\fP セクションを含める。 セクションのスイッチを1つも指定しない場合は、すべてのセクションが含まれます。一部のセクションだけを含めるには、含めたいセクションのスイッチを指定してください。 デフォルト: \fB\(aq\fPFalse\fB\(aq\fP 適用: AZW3, EPUB, MOBI出力形式
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-descriptions
-カタログに \fB\(aq\fPDescription\fB\(aq\fP セクションを含める。 デフォルト: \fB\(aq\fPFalse\fB\(aq\fP 適用: AZW3, EPUB, MOBI出力形式
+カタログに \fB\(aq\fPDescription\fB\(aq\fP セクションを含める。 セクションのスイッチを1つも指定しない場合は、すべてのセクションが含まれます。一部のセクションだけを含めるには、含めたいセクションのスイッチを指定してください。 デフォルト: \fB\(aq\fPFalse\fB\(aq\fP 適用: AZW3, EPUB, MOBI出力形式
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-genres
-カタログに \fB\(aq\fPGenres\fB\(aq\fP セクションを含める。 デフォルト: \fB\(aq\fPFalse\fB\(aq\fP 適用: AZW3, EPUB, MOBI出力形式
+カタログに \fB\(aq\fPGenres\fB\(aq\fP セクションを含める。 セクションのスイッチを1つも指定しない場合は、すべてのセクションが含まれます。一部のセクションだけを含めるには、含めたいセクションのスイッチを指定してください。 デフォルト: \fB\(aq\fPFalse\fB\(aq\fP 適用: AZW3, EPUB, MOBI出力形式
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-recently\-added
-カタログに \fB\(aq\fPRecently Added\fB\(aq\fP セクションを含める。 デフォルト: \fB\(aq\fPFalse\fB\(aq\fP 適用: AZW3, EPUB, MOBI出力形式
+カタログに \fB\(aq\fPRecently Added\fB\(aq\fP セクションを含める。 セクションのスイッチを1つも指定しない場合は、すべてのセクションが含まれます。一部のセクションだけを含めるには、含めたいセクションのスイッチを指定してください。 デフォルト: \fB\(aq\fPFalse\fB\(aq\fP 適用: AZW3, EPUB, MOBI出力形式
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-series
-カタログにシリーズセクションを含める。 デフォルト: \fB\(aq\fPFalse\fB\(aq\fP 適用: AZW3, EPUB, MOBI出力形式
+カタログにシリーズセクションを含める。 セクションのスイッチを1つも指定しない場合は、すべてのセクションが含まれます。一部のセクションだけを含めるには、含めたいセクションのスイッチを指定してください。 デフォルト: \fB\(aq\fPFalse\fB\(aq\fP 適用: AZW3, EPUB, MOBI出力形式
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-titles
-カタログに \fB\(aq\fPTitles\fB\(aq\fP セクションを含める。 デフォルト: \fB\(aq\fPFalse\fB\(aq\fP 適用: AZW3, EPUB, MOBI出力形式
+カタログに \fB\(aq\fPTitles\fB\(aq\fP セクションを含める。 セクションのスイッチを1つも指定しない場合は、すべてのセクションが含まれます。一部のセクションだけを含めるには、含めたいセクションのスイッチを指定してください。 デフォルト: \fB\(aq\fPFalse\fB\(aq\fP 適用: AZW3, EPUB, MOBI出力形式
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -626,12 +629,12 @@ GUIカタログビルダーで作成された名前付きプリセットを使�
 .INDENT 0.0
 .TP
 .B \-\-thumb\-width
-カタログ中の本の表紙のサイズのヒント (インチ指定) 範囲: 1.0 \- 2.0 デフォルト: \fB\(aq\fP1.0\fB\(aq\fP 適用: AZW3, EPUB, MOBI出力形式
+カタログ中の本の表紙のサイズのヒント (インチ指定) 範囲: 1.0 \- 3.0 デフォルト: \fB\(aq\fP1.0\fB\(aq\fP 適用: AZW3, EPUB, MOBI出力形式
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-use\-existing\-cover
-カタログ生成時に既存の表紙を上書き。 デフォルト: \fB\(aq\fPFalse\fB\(aq\fP 適用: AZW3, EPUB, MOBI出力形式
+ライブラリ内の一致するカタログの表紙を再利用します。既存の表紙が見つからない場合は、新しい表紙を生成します。 デフォルト: \fB\(aq\fPFalse\fB\(aq\fP 適用: AZW3, EPUB, MOBI出力形式
 .UNINDENT
 .SH SAVED_SEARCHES
 .INDENT 0.0
@@ -644,19 +647,44 @@ calibredb saved_searches [options] [list|add|remove]
 .UNINDENT
 .sp
 このデータベースに保存されている保存済み検索を管理します。
-すでに存在する名前でクエリを追加しようとすると、置き換えられます。
+.INDENT 0.0
+.INDENT 3.5
 .sp
-一覧表示 (既定のアクション) の構文:
+.EX
+calibredb saved_searches list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBsaved_searches\fP list
+保存済み検索を一覧表示します。これが既定のアクションです。
+.INDENT 0.0
+.INDENT 3.5
 .sp
-追加の構文:
+.EX
+calibredb saved_searches add search_name search_expression
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBsaved_searches\fP add search_name search_expression
+指定した式で保存済み検索を追加します。同じ名前の保存済み検索がすでに存在する場合は、置き換えられます。検索式に空白が含まれる場合は引用符で囲みます。例:
+.INDENT 0.0
+.INDENT 3.5
 .sp
-削除の構文:
+.EX
+calibredb saved_searches add pick \(aqtitle:Amber or title:Blue\(aq
+.EE
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBsaved_searches\fP remove search_name
+.EX
+calibredb saved_searches remove search_name
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+保存済み検索を削除します。
 .sp
 スペースを含む引数を calibredb に渡す場合には、クォーテーションマークでくくってください。例: \(dq/some path/with spaces\(dq
 .SH ADD_CUSTOM_COLUMN
@@ -669,20 +697,21 @@ calibredb add_custom_column [options] label name datatype
 .UNINDENT
 .UNINDENT
 .sp
-カスタム列を作成。labelはマシン・フレンドリな列の名前。スペースやコロンを含めません。
-nameは人間に読みやすい列の名前。
+カスタム列を作成。labelはマシン・フレンドリな列の名前。英字で始め、英小文字、数字、アンダースコアだけを含める必要があります。
+末尾を _index にすることはできません。
+nameは人間に読みやすい列の名前で、スペースを含めることができます。
 datatypeは以下のいずれか: bool, comments, composite, datetime, enumeration, float, int, rating, series, text
 .sp
 スペースを含む引数を calibredb に渡す場合には、クォーテーションマークでくくってください。例: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-display
-列のデータがどのように解釈されるかをカスタマイズする辞書を指定するオプションです。JSON文字列で指定します。列挙型の列の場合、以下を使用してください:option:\fI\-\-display\fP\fB\(dq\fP{\e \fB\(dq\fPenum_values\e \fB\(dq\fP:[\e \fB\(dq\fPval1\e \fB\(dq\fP, \e \fB\(dq\fPval2\e \fB\(dq\fP]}\fB\(dq\fP 。 値の表示方法には、様々なオプションがあります。列の型ごとのオプションは以下の通りです。 合成型: composite_template, composite_sort, make_category,contains_html, use_decorations 日付: date_format 列挙型: enum_values, enum_colors, use_decorations 整数、浮動小数点数: number_format テキスト: is_names, use_decorations  型とオプションの正しい組み合わせを知るには、GUIから適切な型のカスタム列を作成して、出力されるバックアップのOPFファイルを見てみるのが一番よい方法です(列を追加して以降にOPFが再生成されていることを確認してください)。OPFの新しい列に \fB\(dq\fPdisplay\fB\(dq\fP というJSONが見つかるでしょう。
+列のデータがどのように解釈されるかをカスタマイズする辞書を指定するオプションです。JSON文字列で指定します。列挙型の列の場合、以下を使用してください\(ga\(ga\-\-display=\(dq{\(dqenum_values\(dq:[\(dqval1\(dq, \(dqval2\(dq]}\(dq\(ga\(ga 。 値の表示方法には、様々なオプションがあります。列の型ごとのオプションは以下の通りです。 合成型: composite_template, composite_sort, make_category,contains_html, use_decorations 日付: date_format 列挙型: enum_values, enum_colors, use_decorations 整数、浮動小数点数: number_format テキスト: is_names, use_decorations  型とオプションの正しい組み合わせを知るには、GUIから適切な型のカスタム列を作成して、出力されるバックアップのOPFファイルを見てみるのが一番よい方法です(列を追加して以降にOPFが再生成されていることを確認してください)。OPFの新しい列に \fB\(dq\fPdisplay\fB\(dq\fP というJSONが見つかるでしょう。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-is\-multiple
-この列はタグ状のデータ（例: 複数のカンマ区切りの値）を保持します。datatypeがtextの時のみ有効です。
+この列はタグ状のデータ（例: 複数のカンマ区切りの値）を保持します。datatypeがtextまたはcompositeの時のみ有効です。\fB\-\-display\fP で is_names を設定したテキスト列では、著者と同じように、値は代わりに & で区切られます。
 .UNINDENT
 .SH CUSTOM_COLUMNS
 .INDENT 0.0
@@ -733,7 +762,7 @@ calibredb set_custom [options] column id value
 .sp
 idで指定された本のカスタム列の値を設定します。
 search コマンドでIDのリストが取得できます。
-custom_columns コマンドでカスタム列の名前のリストが取得できます。
+custom_columns コマンドでカスタム列の名前のリストが取得できます。なお、評価の列では、値は星半分を単位とする 0 から 10 までの数値です。星3つの評価を設定するには 6 を使用します。これは、0 から 5 までの星の数を使用する set_metadata コマンドとは異なります。複数の値を格納する列では、値をカンマで区切ります。著者のように名前を格納する列では & で区切ります。シリーズの列では、シリーズ名の後に角括弧でシリーズ番号を指定できます。例: \(dqSeries name [5]\(dq。指定しない場合、番号はシリーズの番号付けの設定を使って計算されるため、同じシリーズをもう一度設定すると番号が変わることがあります。
 .sp
 スペースを含む引数を calibredb に渡す場合には、クォーテーションマークでくくってください。例: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -754,7 +783,7 @@ calibredb restore_database [options]
 calibreライブラリの各フォルダにあるOPFファイルに保存されているメタデータから、このデータベースを復元します。これは、metadata.dbファイルが破損してしまった場合に役立ちます。
 .sp
 警告: このコマンドを実行すると、データベースが完全に再生成されます。
-保存済みの検索、ユーザーカテゴリ、プラグボード、本ごとの変換設定、およびカスタムレシピがすべて失われます。復元されたメタデータの正確さは、OPFファイルに含まれる情報に依存します。
+本ごとの変換設定とカスタムレシピはすべて失われます。保存済みの検索、ユーザーカテゴリ、プラグボードなどのライブラリの設定は、ライブラリフォルダの metadata_db_prefs_backup.json ファイルから復元されます。このファイルは calibre の終了時に更新されます。このバックアップが書き込まれた後の変更は失われます。使用できるバックアップがない場合は、これらの設定がすべて失われます。復元されたメタデータの正確さは、OPFファイルに含まれる情報に依存します。
 .sp
 復元が成功した場合は終了ステータスが0、完全に失敗した場合は1、
 データベースは復元されたものの、一部の本やその他のデータを復元できなかった場合は2となります。
@@ -777,6 +806,8 @@ calibredb check_library [options]
 .sp
 ライブラリのあるファイルシステムをチェックします。レポート：invalid_titles, extra_titles, invalid_authors, extra_authors, missing_formats, extra_formats, extra_files, missing_covers, extra_covers, malformed_formats, malformed_paths, failed_folders
 .sp
+チェックの前に、ライブラリとノートのデータベースが最適化 (VACUUM) されます。大きなライブラリでは時間がかかることがあります。
+.sp
 スペースを含む引数を calibredb に渡す場合には、クォーテーションマークでくくってください。例: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
@@ -786,12 +817,12 @@ CSVで出力
 .INDENT 0.0
 .TP
 .B \-\-ignore_extensions, \-e
-無視する拡張子(カンマ区切りのリスト) デフォルト: all
+無視する拡張子(カンマ区切りのリスト) デフォルトでは、追加で無視する拡張子はありません
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-ignore_names, \-n
-無視する名前のカンマ区切りのリスト デフォルト: all
+無視する名前のカンマ区切りのリスト デフォルトでは、追加で無視するファイル名はありません
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -813,13 +844,13 @@ calibredb list_categories [options]
 .UNINDENT
 .UNINDENT
 .sp
-データベース中のカテゴリ情報のレポートを作成します。情報はタグブラウザに表示されるものと同等です。
+データベース中のカテゴリ情報のレポートを作成します。情報はタグブラウザに表示されるものと同等ですが、ユーザーカテゴリと保存済み検索は含まれません。保存済み検索の一覧を表示するには、saved_searches コマンドを使用してください。
 .sp
 スペースを含む引数を calibredb に渡す場合には、クォーテーションマークでくくってください。例: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-categories, \-r
-カンマ区切りのカテゴリのルックアップ名のリスト。デフォルト: all
+カンマ区切りのカテゴリのルックアップ名のリスト。ユーザーカテゴリと保存済み検索には対応していません。デフォルト: 対応しているすべてのカテゴリ
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -852,11 +883,14 @@ calibredb backup_metadata [options]
 .UNINDENT
 .sp
 データベースに格納されている書誌を、本フォルダにある個別の OPF ファイルに
-バックアップします。通常は自動的に行われますが、\-\-all オプションをつけてコマンドを
+バックアップします。通常は自動的に行われますが、\fB\-\-all\fP オプションをつけてコマンドを
 実行すれば、OPF ファイルを強制的に再生成することができます。
 .sp
 ただし普通はこれを行う必要はありません。OPF ファイルは書誌が変更されるたびに
 自動的にバックアップされるからです。
+.sp
+いずれかの本の OPF ファイルを書き込めなかった場合も、残りの本は処理され、
+コマンドは 0 以外の終了ステータスで終了します。
 .sp
 スペースを含む引数を calibredb に渡す場合には、クォーテーションマークでくくってください。例: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -900,14 +934,18 @@ calibreデータベースの書誌で更新します。
 異なることに留意ください。
 book_id に特別な値 \(aqall\(aq を指定すると、すべての本が更新されます。
 また、スペース区切りで複数のidを指定すること、ハイフン区切りで
-範囲を指定することができます。
-例: calibredb \fBembed_metadata\fP 1 2 10\-15 23
+範囲を指定することができます。範囲を指定した場合、範囲の最後の数字は含まれません。
+例: calibredb \fBembed_metadata\fP 1 2 10\-15 23 は、id 1、2、10〜14、23 を処理します。
+id 15 も含めるには 10\-16 を使います。
+.sp
+\(dqProcessed\(dq のメッセージは、calibre がその本のどの形式にも書誌を書き込めない場合など、
+ファイルをひとつも更新できなかったときも含めて、すべての本について表示されます。
 .sp
 スペースを含む引数を calibredb に渡す場合には、クォーテーションマークでくくってください。例: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-only\-formats, \-f
-指定した形式のファイルのみ書誌を更新します。複数の形式を指定する場合は、オプションを複数回指定してください。デフォルトでは、すべての形式が更新されます。
+指定した形式のファイルのみ書誌を更新します。複数の形式を指定する場合は、オプションを複数回指定してください。デフォルトでは、すべての形式が更新されます。更新されるのは calibre に書誌ライターがある形式だけで、他の形式は何も表示されずにそのまま残ることに注意してください。
 .UNINDENT
 .SH SEARCH
 .INDENT 0.0
@@ -919,7 +957,15 @@ calibredb search [options] search expression
 .UNINDENT
 .UNINDENT
 .sp
-検索条件を指定してライブラリを検索し、結果を本のIDのカンマ区切りリストで返します。出力された結果は、本のIDを引数にとる他のコマンドの入力として使用するのに便利です。以下のようにcalibreの強力な検索用言語が使用できます。例: calibredb \fBsearch\fP author:asimov \(aqtitle:\(dqi robot\(dq\(aq
+検索条件を指定してライブラリを検索し、結果を本のIDのカンマ区切りリストで返します。出力された結果は、本のIDを引数にとる他のコマンドの入力として使用するのに便利です。以下のようにcalibreの強力な検索用言語が使用できます。例:
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb search author:asimov \(aqtitle:\(dqi robot\(dq\(aq
+.EE
+.UNINDENT
+.UNINDENT
 .sp
 スペースを含む引数を calibredb に渡す場合には、クォーテーションマークでくくってください。例: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -939,25 +985,51 @@ calibredb fts_index [options] enable/disable/status/reindex
 .sp
 全文検索用インデックス生成処理の設定
 .INDENT 0.0
-.TP
-.B enable
-このライブラリーの FTS インデックスを有効にする
-.TP
-.B disable
-このライブラリーの FTS インデックスを無効にする
-.TP
-.B status
-現在のインデックス化状態を表示
-.TP
-.B reindex
-特定のブックまたはライブラリー全体の再インデックス化を行えます。特定ブックの再インデックス化の場合はブックのidを reindex コマンドの後ろに引数として付けてください。ブックid が指定されない場合はライブラリー全体が再インデックス化されます。
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index enable
+.EE
 .UNINDENT
+.UNINDENT
+.sp
+このライブラリの FTS インデックスを有効にします。
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index disable
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+このライブラリの FTS インデックスを無効にします。
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index status
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+現在のインデックス化の状態を表示します。
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index reindex [book_id ...]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+特定の本、またはライブラリ全体を再インデックス化します。特定の本を再インデックス化するには、reindex コマンドの後ろに本のIDを引数として指定します。本のIDを指定しない場合は、ライブラリ全体が再インデックス化されます。
 .sp
 スペースを含む引数を calibredb に渡す場合には、クォーテーションマークでくくってください。例: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-indexing\-speed
-インデックス化の速度。高速なインデックス化には fast を選択し、コンピュータのリソースを最大限に活用します。低リソースでのインデックス作成には slow を選択します。なお、速度は実行ごとに slow にリセットされます。
+インデックス化の速度。高速なインデックス化には fast を選択し、コンピュータのリソースを最大限に活用します。低リソースでのインデックス作成には slow を選択します。なお、速度は実行ごとに slow にリセットされます。このオプションは、\fB\-\-wait\-for\-completion\fP と併用した場合にのみ効果があります。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -974,7 +1046,15 @@ calibredb fts_search [options] search expression
 .UNINDENT
 .UNINDENT
 .sp
-ライブラリ全体またはその一部に対して全文検索を実行します。
+ライブラリ全体またはその一部に対して全文検索を実行します。ライブラリで全文検索が有効になっていない場合は、先に次のコマンドで有効にしてください:
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index enable \-\-wait\-for\-completion
+.EE
+.UNINDENT
+.UNINDENT
 .sp
 スペースを含む引数を calibredb に渡す場合には、クォーテーションマークでくくってください。例: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -985,7 +1065,7 @@ calibredb fts_search [options] search expression
 .INDENT 0.0
 .TP
 .B \-\-include\-snippets
-一致させる箇所回りの文字列のスニペットを含めてください。ただし、これにより検索速度が大幅に低下することに注意してください。
+一致した本の形式ごとに、一致箇所の前後のテキストの短いスニペットを含めます。スニペットには、その形式に含まれる一致した単語がすべて表示されるとは限りません。なお、これにより検索速度が大幅に低下します。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1023,27 +1103,64 @@ calibredb notes [options] [list|search|show|set|remove]
 .UNINDENT
 .sp
 著者、シリーズ、タグ、発行者などの項目に付けられたノートを管理します。FIELD はフィールドのルックアップ名で、例えば authors、series、tags、publisher、#mycolumn などです。ITEM は項目の名前で、例えば著者の名前です。項目は大文字と小文字を区別せずに照合されます。
+.INDENT 0.0
+.INDENT 3.5
 .sp
-ノートがある項目を一覧表示します。指定したフィールドの項目だけに絞ることもできます。これが既定のアクションです:
+.EX
+calibredb notes list [FIELD]
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBnotes\fP list [FIELD]
+ノートがある項目を一覧表示します。指定したフィールドの項目だけに絞ることもできます。これが既定のアクションです。
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibre の「ノートをブラウズ」ツールと同じ SQLite 全文検索の構文を使用して、ノートのテキストを検索します。一致したそれぞれについて、フィールド、項目名、抜粋を表示します。特定のフィールドのノートだけを検索するには \-\-field を使用します:
+.EX
+calibredb notes search \(dqsearch expression\(dq
+.EE
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP search \(dqsearch expression\(dq
-calibredb \fBnotes\fP search \-\-field authors \(dqsearch expression\(dq
+.EX
+calibredb notes search \-\-field authors \(dqsearch expression\(dq
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-項目のノートを Markdown 形式のテキストで表示します。\-\-as\-html を指定すると、画像を埋め込んだ HTML 文書として表示し、そのまま set で使用できます:
+calibre の「ノートをブラウズ」ツールと同じ SQLite 全文検索の構文を使用して、ノートのテキストを検索します。一致したそれぞれについて、フィールド、項目名、抜粋を表示します。特定のフィールドのノートだけを検索するには \fB\-\-field\fP を使用します。
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP show FIELD ITEM
+.EX
+calibredb notes show FIELD ITEM
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-項目のノートを HTML ファイルの内容で置き換えます。標準入力から HTML を読み込むには \- を使用します。base64 でエンコードされた data: URL として埋め込まれた画像は、ローカルとリモートのどちらのライブラリでもノートに追加されます。ローカルライブラリを使用してファイルから読み込む場合は、ファイルからの相対パスで参照されている画像も追加されます:
+項目のノートを Markdown 形式のテキストで表示します。\fB\-\-as\-html\fP を指定すると、画像を埋め込んだ HTML 文書として表示し、そのまま set で使用できます。
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP set FIELD ITEM FILE
+.EX
+calibredb notes set FIELD ITEM FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-項目のノートを削除します:
+項目のノートを HTML ファイルの内容で置き換えます。標準入力から HTML を読み込むには \- を使用します。base64 でエンコードされた data: URL として埋め込まれた画像は、ローカルとリモートのどちらのライブラリでもノートに追加されます。ローカルライブラリを使用してファイルから読み込む場合は、そのファイルがあるフォルダまたはそのサブフォルダにあり、ファイルからの相対パスで参照されている画像も追加されます。そのフォルダの外にある画像は追加されません。含めるには、data: URL として埋め込むか、そのフォルダに移動してください。
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP remove FIELD ITEM
+.EX
+calibredb notes remove FIELD ITEM
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+項目のノートを削除します。
 .sp
 スペースを含む引数を calibredb に渡す場合には、クォーテーションマークでくくってください。例: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -1066,22 +1183,44 @@ calibredb items [options] (rename|remove) FIELD ITEM ...
 .UNINDENT
 .UNINDENT
 .sp
-すべての本に含まれる著者名、タグ、シリーズ、発行者などの項目を、名前変更または削除します。これは、calibreインタフェースにおける「著者名、タグなどの管理」操作と同様の機能です。FIELDには、対象となるフィールドの識別名（例: authors、tags、series、publisher、または #mycolumn）を指定します。項目の照合は、大文字と小文字を区別せずに行われます。
+Rename or remove \fBitems\fP such as authors, tags, series and publishers in all
+books, the same as the Manage authors, tags, etc. actions in the calibre
+interface. FIELD is the lookup name of the field, for example: authors, tags,
+series, publisher or #mycolumn. Items are matched case insensitively.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-項目名を変更します。変更後の名前（NEW_NAME）がすでに存在する場合、その2つの項目は統合されます。複数の値を持つフィールドの場合、NEW_NAMEに複数の値を指定することも可能です。その際は、各フィールドで定められた区切り文字（タグの場合はカンマなど）で値を区切ります。指定した項目は、それらのすべての値に置き換えられます。
+.EX
+calibredb items rename FIELD ITEM NEW_NAME
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBitems\fP rename FIELD ITEM NEW_NAME
+Rename an item. If an item named NEW_NAME already exists, the two \fBitems\fP are
+merged. For fields that contain multiple values, NEW_NAME can contain more
+than one value, separated by the separator for the field, for example a comma
+for tags. The item is then replaced by all the values. When renaming a series
+to the name of an existing series, the books being moved into the existing
+series may get new series numbers, depending on the series_index_auto_increment
+tweak. By default, they are numbered after the highest existing number in the
+series. When renaming an author, the author sort of the affected books is
+recalculated, replacing any custom author sort values.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-すべての本から1つ以上の項目を削除します。著者名
-は削除できません。
+.EX
+calibredb items remove FIELD ITEM [ITEM ...]
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBitems\fP remove FIELD ITEM [ITEM ...]
+Remove one or more \fBitems\fP from all books. Authors cannot be removed.
 .sp
 スペースを含む引数を calibredb に渡す場合には、クォーテーションマークでくくってください。例: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-search, \-s
-指定した検索式に一致する本のみを変更します。例: tags:\fB\(dq\fP=Fiction\fB\(dq\fP
+指定した検索式に一致する本のみを変更します。例: tags:\fB\(dq\fP=Fiction\fB\(dq\fP。なお、項目の表記はライブラリ全体で1つだけです。そのため、新しい名前と既存の項目の違いが大文字・小文字だけの場合は、その項目を持つすべての本で大文字・小文字が変更され、それらの本も変更された本の数に含まれます。
 .UNINDENT
 .SH VIRTUAL_LIBRARIES
 .INDENT 0.0
@@ -1094,28 +1233,52 @@ calibredb virtual_libraries [options] [list|add|rename|remove]
 .UNINDENT
 .sp
 このライブラリの仮想ライブラリを管理します。仮想ライブラリとは、ライブラリにそれに一致する本だけが含まれているかのように動作する検索です。仮想ライブラリ内の本を一覧表示または検索するには、calibredb search \(aqvl:\(dqname\(dq\(aq を使用します。
+.INDENT 0.0
+.INDENT 3.5
 .sp
-仮想ライブラリを、その検索と本の数とともに一覧表示します。これが既定のアクションです:
+.EX
+calibredb virtual_libraries list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBvirtual_libraries\fP list
+仮想ライブラリを、その検索と本の数とともに一覧表示します。これが既定のアクションです。
+.INDENT 0.0
+.INDENT 3.5
 .sp
-検索から仮想ライブラリを作成します:
+.EX
+calibredb virtual_libraries add name search_expression
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBvirtual_libraries\fP add name search_expression
+検索から仮想ライブラリを作成します。
+.INDENT 0.0
+.INDENT 3.5
 .sp
-仮想ライブラリの名前を変更します:
+.EX
+calibredb virtual_libraries rename name new_name
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBvirtual_libraries\fP rename name new_name
+仮想ライブラリの名前を変更します。vl: でこの仮想ライブラリを参照している他の仮想ライブラリの検索では、古い名前が使われたままになります。add アクションで \fB\-\-replace\fP オプションを使用して更新してください。
+.INDENT 0.0
+.INDENT 3.5
 .sp
-仮想ライブラリを削除します。その中の本は変更されません:
+.EX
+calibredb virtual_libraries remove name ...
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBvirtual_libraries\fP remove name ...
+仮想ライブラリを削除します。その中の本は変更されません。
 .sp
 スペースを含む引数を calibredb に渡す場合には、クォーテーションマークでくくってください。例: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-for\-machine
-機械での解析に適した JSON 形式で出力を生成する
+機械での解析に適した JSON 形式で出力を生成します。list アクションにのみ影響し、他のアクションでは JSON は出力されません。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1133,30 +1296,60 @@ calibredb annotations [options] [list|search|export|import|remove]
 .UNINDENT
 .sp
 本の注釈 (calibre 電子書籍ビューアで作成された、または他のアプリケーションから同期されたハイライトとブックマーク) を管理します。
+.INDENT 0.0
+.INDENT 3.5
 .sp
-注釈をIDとともに一覧表示します。これが既定のアクションです:
+.EX
+calibredb annotations list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP list
+注釈をIDとともに一覧表示します。これが既定のアクションです。
+.INDENT 0.0
+.INDENT 3.5
 .sp
-「注釈を見る」ツールと同じ SQLite 全文検索の構文を使用して、ハイライトされたテキスト、注釈のノート、ブックマークのタイトルを検索します。結果は関連度順に並べられ、注釈のID、本のタイトル、一致した抜粋が含まれます。本を絞り込むには \-\-search、注釈の種類を絞り込むには \-\-type、ユーザーを絞り込むには \-\-user\-type と \-\-annotation\-user、語形どおりに一致させるには \-\-no\-stemming を使用します。\-\-format json を指定すると、注釈データと抜粋を含む結果を JSON 配列で出力します:
+.EX
+calibredb annotations search \(dqsearch expression\(dq
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP search \(dqsearch expression\(dq
+「注釈を見る」ツールと同じ SQLite 全文検索の構文を使用して、ハイライトされたテキスト、注釈のノート、ブックマークのタイトルを検索します。結果は関連度順に並べられ、注釈のID、本のタイトル、一致した抜粋が含まれます。本を絞り込むには \fB\-\-search\fP、注釈の種類を絞り込むには \fB\-\-type\fP、ユーザーを絞り込むには \fB\-\-user\-type\fP と \fB\-\-annotation\-user\fP、語形どおりに一致させるには \fB\-\-no\-stemming\fP を使用します。\fB\-\-format\fP json を指定すると、注釈データと抜粋を含む結果を JSON 配列で出力します。
+.INDENT 0.0
+.INDENT 3.5
 .sp
-注釈を本ごとにまとめて、プレーンテキスト、Markdown、JSON のいずれかでエクスポートします。JSON は「注釈を見る」ツールのエクスポートボタンで作成されるものと同じ calibre の注釈コレクションです:
+.EX
+calibredb annotations export
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP export
+注釈を、本ごとにまとめたプレーンテキストまたは Markdown、あるいは JSON でエクスポートします。JSON は「注釈を見る」ツールのエクスポートボタンで作成されるものと同じ calibre の注釈コレクションです。JSON では、1冊の本の注釈が連続しているとは限らないため、book_id を使ってまとめてください。
+.INDENT 0.0
+.INDENT 3.5
 .sp
-このコマンドまたは「注釈を見る」ツールで JSON としてエクスポートされた calibre の注釈コレクションをインポートします。コレクションには1冊の本の注釈だけが含まれている必要があります。BOOK_ID はインポート先の本のIDで、ファイルに保存されているIDではありません。FORMAT 形式の注釈だけがインポートされ、他の形式の注釈はスキップされます。FORMAT はインポート先の本に存在している必要があります。位置が一致するように、同じ版の本を使用してください:
+.EX
+calibredb annotations import BOOK_ID FORMAT FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP import BOOK_ID FORMAT FILE
+このコマンドまたは「注釈を見る」ツールで JSON としてエクスポートされた calibre の注釈コレクションをインポートします。コレクションには、スキップされる形式の注釈も含めて、1冊の本の注釈だけが含まれている必要があります。BOOK_ID はインポート先の本のIDで、ファイルに保存されているIDではありません。FORMAT 形式の注釈だけがインポートされ、他の形式の注釈はスキップされます。FORMAT はインポート先の本に存在している必要があります。位置が一致するように、同じ版の本を使用してください。
 .sp
 FILE に \- を指定すると標準入力から読み込みます。インポートの前にコレクション全体が検証されます。注釈はビューアと同じ規則で既存の注釈と統合されます。ハイライトは UUID で、ブックマークはタイトルで照合され、タイムスタンプが新しいほうが優先されます。繰り返しインポートしても重複は作成されません。関係のない注釈と読書位置は保持されます。
 .sp
-既定では、注釈は calibre 電子書籍ビューアの注釈としてインポートされます。代わりにコンテンツサーバーのユーザーの注釈としてインポートするには、\-\-user\-type web \-\-annotation\-user USER を使用します。エクスポートされたコレクションには注釈が属するユーザーが記録されており、複数のユーザーの注釈を含むコレクションは拒否されます。1人のユーザーの注釈をエクスポートするには、エクスポート時に \-\-user\-type と \-\-annotation\-user オプションを使用してください。
+既定では、注釈は calibre 電子書籍ビューアの注釈としてインポートされます。代わりにコンテンツサーバーのユーザーの注釈としてインポートするには、\fB\-\-user\-type\fP web \fB\-\-annotation\-user\fP USER を使用します。エクスポートされたコレクションには注釈が属するユーザーが記録されており、コレクション内の FORMAT 形式の注釈が複数のユーザーに属する場合、コレクションは拒否されます。他の形式の注釈のユーザーは無視されます。1人のユーザーの注釈をエクスポートするには、エクスポート時に \fB\-\-user\-type\fP と \fB\-\-annotation\-user\fP オプションを使用してください。
+.INDENT 0.0
+.INDENT 3.5
 .sp
-指定したID (list で表示されるもの) の注釈を完全に削除します:
+.EX
+calibredb annotations remove ID ...
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP remove ID ...
+指定したID (list で表示されるもの) の注釈を完全に削除します。
 .sp
 スペースを含む引数を calibredb に渡す場合には、クォーテーションマークでくくってください。例: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -1202,22 +1395,46 @@ calibredb trash [options] (list|restore|delete|empty) [ids]
 削除されてゴミ箱に入れられた本と形式を管理します。
 ゴミ箱のエントリは、数日後に自動的に完全に削除されます。
 ids は remove コマンドと同様に、本のIDをカンマ区切りで指定したものです。例: 23,34,57\-85 (範囲で指定した場合、範囲の終端は含まれません)。
+.INDENT 0.0
+.INDENT 3.5
 .sp
-削除された本と形式を、削除日時 (ローカル時刻) とともに、最近削除されたものから順に一覧表示します。すでに存在しない本の削除された形式は復元不可として表示され、削除することしかできません。\-\-for\-machine を指定すると、日時は UTC になります:
+.EX
+calibredb trash list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBtrash\fP list
+削除された本と形式を、削除日時 (ローカル時刻) とともに、最近削除されたものから順に一覧表示します。すでに存在しない本の削除された形式は復元不可として表示され、削除することしかできません。\fB\-\-for\-machine\fP を指定すると、日時は UTC になります。
+.INDENT 0.0
+.INDENT 3.5
 .sp
-削除された本を復元します。\-\-formats を指定すると、本の削除された形式を復元します:
+.EX
+calibredb trash restore ids
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBtrash\fP restore ids
+削除された本を復元します。\fB\-\-formats\fP を指定すると、本の削除された形式をすべて復元します。復元する形式と同じ名前の形式が本にすでにある場合、既存のファイルは確認なしで置き換えられ、ゴミ箱にも入りません。
+.INDENT 0.0
+.INDENT 3.5
 .sp
-ゴミ箱からエントリを完全に削除します:
+.EX
+calibredb trash delete ids
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBtrash\fP delete ids
+ゴミ箱からエントリを完全に削除します。
+.INDENT 0.0
+.INDENT 3.5
 .sp
-ゴミ箱の中身をすべて完全に削除します:
+.EX
+calibredb trash empty
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBtrash\fP empty
+ゴミ箱の中身をすべて完全に削除します。
 .sp
 スペースを含む引数を calibredb に渡す場合には、クォーテーションマークでくくってください。例: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -1241,31 +1458,63 @@ calibredb data_files [options] (list|add|get|rename|remove) BOOK_ID ...
 .UNINDENT
 .sp
 ローカルまたはリモートのライブラリで、本に関連付けられた追加のデータファイルを管理します。
-名前は本のデータディレクトリからの相対パスです。サブディレクトリには / を使用します (も使用できます)。名前に を含むファイルは一覧には表示されますが、それ以外の操作はできません。
+名前は本のデータディレクトリからの相対パスです。サブディレクトリの区切りには、スラッシュ (/) またはバックスラッシュを使用します。名前にバックスラッシュそのものを含むファイルは一覧には表示されますが、それ以外の操作はできません。
 電子書籍の形式、表紙、metadata.opf にはこのコマンドではアクセスできません。
 リモートライブラリでは、他の管理コマンドと同様に書き込み権限のあるアカウントが必要です。また、ライブラリごとの検索制限があるアカウントはサポートされていません。
+リモートライブラリでは各ファイルが1回のリクエストで転送されるため、非常に大きなファイルにはクライアントとサーバーの両方に十分なメモリが必要です。また、アップロードはサーバーの最大リクエストサイズによって制限されます。
+.INDENT 0.0
+.INDENT 3.5
 .sp
-ファイル名、サイズ (バイト)、更新日時 (Unix エポックからの秒数) を一覧表示します。JSON で出力するには \-\-for\-machine を使用します:
+.EX
+calibredb data_files list BOOK_ID
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBdata_files\fP list BOOK_ID
+ファイル名、サイズ (バイト)、更新日時 (Unix エポックからの秒数) を一覧表示します。JSON で出力するには \fB\-\-for\-machine\fP を使用します。
+.INDENT 0.0
+.INDENT 3.5
 .sp
-ファイルをそのベース名で追加します。名前やサブディレクトリを指定するには \-\-name を使用します。\-\-replace を指定しない限り、既存のファイルは置き換えられません。これは add_format \-\-as\-extra\-data\-file でも行えます:
+.EX
+calibredb data_files add BOOK_ID FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBdata_files\fP add BOOK_ID FILE
+ファイルをそのベース名で追加します。名前やサブディレクトリを指定するには \fB\-\-name\fP を使用します。\fB\-\-replace\fP を指定しない限り、既存のファイルは置き換えられません。
 .sp
-データファイルを1つ、ローカルマシンの \-\-output に保存します。\-\-replace を指定しない限り、既存の出力ファイルは置き換えられません:
+add_format を使ってファイルをベース名で追加し、既存のファイルを残すには、次のようにします: calibredb add_format \fB\-\-as\-extra\-data\-file\fP \fB\-\-dont\-replace\fP BOOK_ID FILE
+\fB\-\-dont\-replace\fP を省略すると、add_format は既存のファイルを上書きできます。
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBdata_files\fP get BOOK_ID NAME \-\-output FILE
+.EX
+calibredb data_files get BOOK_ID NAME \-\-output FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-ファイルの名前を変更します。\-\-replace を指定しない限り、既存の変更先は置き換えられません:
+データファイルを1つ、ローカルマシンの \fB\-\-output\fP に保存します。\fB\-\-replace\fP を指定しない限り、既存の出力ファイルは置き換えられません。
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBdata_files\fP rename BOOK_ID NAME NEW_NAME
+.EX
+calibredb data_files rename BOOK_ID NAME NEW_NAME
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-ファイルをオペレーティングシステムのゴミ箱に移動します。\-\-permanent を指定すると、代わりに完全に削除します。リモートライブラリの場合、これはサーバー上で行われます:
+ファイルの名前を変更します。\fB\-\-replace\fP を指定しない限り、既存の変更先は置き換えられません。名前の変更によって空になったディレクトリは削除されます。
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBdata_files\fP remove BOOK_ID NAME
+.EX
+calibredb data_files remove BOOK_ID NAME
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-rename と remove によって空になったディレクトリは削除されます。リモートライブラリでは各ファイルが1回のリクエストで転送されるため、非常に大きなファイルにはクライアントとサーバーの両方に十分なメモリが必要です。また、アップロードはサーバーの最大リクエストサイズによって制限されます。
+ファイルをオペレーティングシステムのゴミ箱に移動します。\fB\-\-permanent\fP を指定すると、代わりに完全に削除します。リモートライブラリの場合、これはサーバー上で行われます。削除によって空になったディレクトリは削除されます。
 .sp
 スペースを含む引数を calibredb に渡す場合には、クォーテーションマークでくくってください。例: \(dq/some path/with spaces\(dq
 .INDENT 0.0

@@ -49,6 +49,8 @@ Metadata plugins
    :members:
    :member-order: bysource
 
+.. autofunction:: calibre.ebooks.metadata.null_remover
+
 
 Catalog plugins
 ----------------
@@ -114,6 +116,8 @@ from its bases, documented below. A typical basic USBMS based driver looks like 
 
 .. code-block:: python
 
+    import os
+
     from calibre.devices.usbms.driver import USBMS
 
     class PDNOVEL(USBMS):
@@ -133,7 +137,7 @@ from its bases, documented below. A typical basic USBMS based driver looks like 
         EBOOK_DIR_MAIN = 'eBooks'
         SUPPORTS_SUB_DIRS = False
 
-        def upload_cover(self, path, filename, metadata):
+        def upload_cover(self, path, filename, metadata, filepath):
             coverdata = getattr(metadata, 'thumbnail', None)
             if coverdata and coverdata[2]:
                 with open('%s.jpg' % os.path.join(path, filename), 'wb') as coverfile:

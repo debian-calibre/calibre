@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "WEB2DISK" "1" "12월 04, 2026" "9.20.0" "calibre"
+.TH "WEB2DISK" "1" "12월 18, 2026" "9.21.0" "calibre"
 .SH NAME
 web2disk \- web2disk
 .INDENT 0.0
@@ -42,11 +42,7 @@ web2disk URL
 .sp
 여기서 URL의 예시는 다음과 같습니다: \%<https://\:google\:.com>
 .sp
-:command:
-.nf
-\(ga
-.fi
-web2disk\(ga에 공백이 포함된 인수를 전달할 때는 항상 인수를 따옴표로 묶으십시오. 예: \(dq/some path/with spaces\(dq
+web2disk에 공백이 포함된 인수를 전달할 때는 항상 인수를 따옴표로 묶으십시오. 예: \(dq/some path/with spaces\(dq
 .SH [옵션]
 .INDENT 0.0
 .TP
@@ -71,7 +67,7 @@ CSS 스타일시트를 다운로드하지 않음.
 .INDENT 0.0
 .TP
 .B \-\-filter\-regexp
-이 정규식과 일치하는 링크는 모두 무시합니다. 이 옵션은 여러 번 지정할 수 있으며, 링크가 정규식 중 어느 하나와라도 일치하면 무시됩니다. 기본적으로는 무시되는 링크가 없습니다. filter 정규식과 match 정규식이 모두 지정되면 filter 정규식이 먼저 적용됩니다.
+Any link that matches this regular expression will be ignored. This option can be specified multiple times, in which case as long as any regexp matches a link, it will be ignored. By default, no links are ignored. If both filter regexp and match regexp are specified, then filter regexp is applied first. Relative links are resolved to full URLs before matching, the regexp can match anywhere in the URL and matching is case insensitive. The starting URL is always downloaded.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -81,12 +77,12 @@ CSS 스타일시트를 다운로드하지 않음.
 .INDENT 0.0
 .TP
 .B \-\-match\-regexp
-이 정규식과 일치하는 링크만 따라갑니다. 이 옵션은 여러 번 지정할 수 있으며, 링크가 지정한 정규식 중 하나와라도 일치하면 따라갑니다. 기본적으로는 모든 링크를 따라갑니다.
+Only links that match this regular expression will be followed. This option can be specified multiple times, in which case as long as a link matches any one regexp, it will be followed. By default all links are followed. Relative links are resolved to full URLs before matching, the regexp can match anywhere in the URL and matching is case insensitive. The starting URL is always downloaded.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-files, \-n
-다운로드할 파일의 최대 개수입니다. <a href> 태그에 있는 파일에만 적용합니다. 기본값은 9223372036854775807 임
+The maximum number of files to download. This only applies to files from <a href> tags, the starting URL is not counted. Default is 9223372036854775807
 .UNINDENT
 .INDENT 0.0
 .TP

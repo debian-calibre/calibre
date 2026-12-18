@@ -111,7 +111,7 @@ def update_library_data(data):
     for key in (
         'search_result sortable_fields field_metadata metadata virtual_libraries book_display_fields'
         ' bools_are_tristate book_details_vertical_categories fts_enabled fields_that_support_notes'
-        ' categories_using_hierarchy'
+        ' categories_using_hierarchy hierarchy_separators'
     ).split(' '):
         library_data[key] = data[key]
     library_data.available_browse_fields = data.browse_fields or []
@@ -271,6 +271,26 @@ def on_data_loaded(end_type, xhr, ev):
         bad_load()
 
 
+def url_page_query():
+    # The page of the book list in the URL, if it is shown, so that it is
+    # loaded directly rather than after the first page
+    q = parse_url_params()
+    ans = {}
+    if q.panel is not 'book_list':
+        return ans
+    for key, minimum, maximum in [['offset', 0, None], ['num', 10, 200]]:
+        if q[key]:
+            try:
+                val = int(q[key])
+            except ValueError:
+                continue
+            val = max(minimum, val)
+            if maximum is not None:
+                val = min(maximum, val)
+            ans[key] = str(val)
+    return ans
+
+
 def fetch_init_data():
     if load_status.current_fetch:
         load_status.current_fetch.abort()
@@ -280,7 +300,7 @@ def fetch_init_data():
     load_status.error_html = None
     load_status.http_error_code = 0
     load_status.current_query = query
-    load_status.current_fetch = ajax('interface-data/books-init', on_data_loaded, query=query)
+    load_status.current_fetch = ajax('interface-data/books-init', on_data_loaded, query=Object.assign({}, query, url_page_query()))
     load_status.current_fetch.send()
 
 
@@ -338,10 +358,33 @@ def cover_version(book_id, library_id):
     return ''
 
 
+THUMBNAIL_SIZE_STEP = 32
+
+
+def thumbnail_size(width, height):
+    # The size in device pixels, rounded up so that small differences in the
+    # available space, such as from a scrollbar appearing, do not cause
+    # thumbnails to be generated, sent and cached again. Images are scaled
+    # down by the browser to the space available for them.
+    dpr = window.devicePixelRatio or 1
+
+    def rounded(x):
+        return Math.ceil(x / THUMBNAIL_SIZE_STEP) * THUMBNAIL_SIZE_STEP
+
+    if width <= 0 or height <= 0:
+        return [rounded(width * dpr), rounded(height * dpr)]
+    w = rounded(width * dpr)
+    # Derive the height from the rounded width, so that both change together.
+    # Round the aspect ratio as the available space is in whole pixels.
+    ratio = Math.round(100 * height / width) / 100
+    return [w, rounded(w * ratio)]
+
+
 def thumbnail_url(book_id, width, height, library_id=None, fill=False):
     # fill requests a thumbnail that covers the box rather than fitting inside
     # it, use it for images displayed with object-fit: cover
-    query = f'sz={Math.ceil(width * window.devicePixelRatio)}x{Math.ceil(height * window.devicePixelRatio)}'
+    width, height = thumbnail_size(width, height)
+    query = f'sz={width}x{height}'
     if fill:
         query += '&fill=1'
     prefix = f'get/thumb/{book_id}'
@@ -490,7 +533,7 @@ class ThumbnailCache:
         item = self.cache.get(url)
         if not item:
             img = new Image()
-            item = {'img': img, 'load_type': None, 'callbacks': [callback]}
+            item = {'img': img, 'url': url, 'load_type': None, 'callbacks': [callback]}
             img.onerror = self.load_finished.bind(None, item, 'error')
             img.onload = self.load_finished.bind(None, item, 'load')
             img.onabort = self.load_finished.bind(None, item, 'abort')
@@ -507,9 +550,14 @@ class ThumbnailCache:
 
     def load_finished(self, item, load_type):
         item.load_type = load_type
+        if load_type is not 'load' and self.cache.peek(item.url) is item:
+            # Do not reuse an image that failed to load, so that the next
+            # request retries it and callers get to show a missing cover
+            self.cache.pop(item.url)
         img = item.img
         img.onload = img.onerror = img.onabort = None
-        for callback in item.callbacks:
+        callbacks, item.callbacks = item.callbacks, []
+        for callback in callbacks:
             callback(img, load_type)
 
 thumbnail_cache = ThumbnailCache()

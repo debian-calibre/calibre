@@ -142,17 +142,24 @@ def escape_funcs() -> tuple[Callable[[str], str], Callable[[str], str]]:
     return escape, unescape
 
 
+# Matches text ending inside a quoted attribute value of an HTML/XML tag
+attr_value_pat = re.compile(r'<[^<>]*?\s[^\s<>=]+\s*=\s*(["\'])(?:(?!\1)[^<>])*$')
+
+
 class TabStop(str):
     num: int
     start: int
     is_toplevel: bool
     is_mirror: bool
     takes_selection: bool
+    # The quote character delimiting the HTML attribute value this tab stop is
+    # in, or the empty string if it is not inside a quoted attribute value
+    attr_quote: str
     # Note that for tab stops nested in the default text of another tab stop,
     # __new__() sets this to the TabStop class rather than the parent instance
     parent: TabStop | type[TabStop] | None
 
-    def __new__(self, raw: str, start_offset: int, tab_stops: list[TabStop], is_toplevel: bool = True) -> Self:  # ruff: ignore[bad-staticmethod-argument]
+    def __new__(self, raw: str, start_offset: int, tab_stops: list[TabStop], is_toplevel: bool = True) -> Self:  # ruff: ignore[bad-staticmethod-parameter]
         if raw.endswith('}'):
             unescape = escape_funcs()[1]
             num, default = raw[2:-1].partition(':')[0::2]
@@ -175,6 +182,7 @@ class TabStop(str):
         self.start = start_offset
         self.is_toplevel = is_toplevel
         self.is_mirror = False
+        self.attr_quote = ''
         self.parent = None
         tab_stops.append(self)
         return self
@@ -202,6 +210,8 @@ def parse_template(
         is_tab_stop = part.startswith('$')
         if is_tab_stop:
             ts = TabStop(part, pos, tab_stops, is_toplevel=is_toplevel)
+            if m := attr_value_pat.search(''.join(parts)):
+                ts.attr_quote = m.group(1)
             parts.append(ts)
         else:
             parts.append(unescape(part))
@@ -229,11 +239,15 @@ def snippets(refresh: bool = False) -> list[tuple[SnipKey, Snippet]]:
     global _snippets
     if _snippets is None or refresh:
         all_snippets = copy.deepcopy(builtin_snippets)
+        user_keys: set[SnipKey] = set()
         for snip in user_snippets.get('snippets', []):
             if snip['trigger'] and isinstance(snip['trigger'], str):
                 key = snip_key(snip['trigger'], *snip['syntaxes'])
                 all_snippets[key] = {'template': snip['template'], 'description': snip['description']}
-        _snippets = sorted(all_snippets.items(), key=(lambda key_snip: string_length(key_snip[0].trigger)), reverse=True)
+                user_keys.add(key)
+        # Longer triggers are matched first, and for the same trigger, user
+        # snippets override builtin ones regardless of the file types they apply to
+        _snippets = sorted(all_snippets.items(), key=(lambda key_snip: (string_length(key_snip[0].trigger), key_snip[0] in user_keys)), reverse=True)
     return _snippets
 
 
@@ -249,6 +263,7 @@ class EditorTabStop:
         self.is_deleted = False
         self.is_toplevel = tab_stop.is_toplevel
         self.takes_selection = tab_stop.takes_selection
+        self.attr_quote = tab_stop.attr_quote
         self.left = left + tab_stop.start
         l = string_length(tab_stop)
         self.right = self.left + l
@@ -275,10 +290,17 @@ class EditorTabStop:
     def apply_selected_text(self, text: str) -> None:
         if self.takes_selection and not self.is_deleted:
             with self:
-                self.text = text
+                self.text = self.escape_for_context(text)
             for m in self.mirrors:
                 with m:
-                    m.text = text
+                    m.text = m.escape_for_context(text)
+
+    def escape_for_context(self, text: str) -> str:
+        # Escape the quote character delimiting the attribute value this tab
+        # stop is in, so that the selected text cannot break the markup
+        if self.attr_quote:
+            text = text.replace(self.attr_quote, '&quot;' if self.attr_quote == '"' else '&#39;')
+        return text
 
     @property
     def text(self) -> str:
@@ -340,7 +362,7 @@ class Template(list):
     has_tab_stops: bool
     active_tab_stop: EditorTabStop | None
 
-    def __new__(self, tab_stops: Iterable[EditorTabStop]) -> Self:  # ruff: ignore[bad-staticmethod-argument]
+    def __new__(self, tab_stops: Iterable[EditorTabStop]) -> Self:  # ruff: ignore[bad-staticmethod-parameter]
         self = list.__new__(self)
         self.left_most_ts = self.right_most_ts = None
         self.extend(tab_stops)

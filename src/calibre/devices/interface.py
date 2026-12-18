@@ -300,10 +300,13 @@ class DevicePlugin(Plugin):
         """
         :param key: The key to unlock the device
         :param log_packets: If true the packet stream to/from the device is logged
-        :param report_progress: Function that is called with a % progress
-                                (number between 0 and 100) for various tasks.
-                                If it is called with -1 that means that the
-                                task does not have any progress information
+        :param report_progress: Function that is called as
+                                ``report_progress(fraction, message)`` to report
+                                progress for various tasks. ``fraction`` is a
+                                number between 0.0 and 1.0, for example, 0.5 for
+                                50% and 1.0 for completion, and ``message`` is a
+                                status message. Use 0 if the task does not have
+                                any progress information.
         :param detected_device: Device information from the device scanner
 
         """
@@ -385,10 +388,13 @@ class DevicePlugin(Plugin):
         """
         Set a function to report progress information.
 
-        :param report_progress: Function that is called with a % progress
-                                (number between 0 and 100) for various tasks.
-                                If it is called with -1 that means that the
-                                task does not have any progress information
+        :param report_progress: Function that is called as
+                                ``report_progress(fraction, message)`` to report
+                                progress for various tasks. ``fraction`` is a
+                                number between 0.0 and 1.0, for example, 0.5 for
+                                50% and 1.0 for completion, and ``message`` is a
+                                status message. Use 0 if the task does not have
+                                any progress information.
 
         """
         raise NotImplementedError()
@@ -449,7 +455,10 @@ class DevicePlugin(Plugin):
           3. Card B
 
         :return: A 3 element list with free space in bytes of (1, 2, 3). If a
-                 particular device doesn't have any of these locations it should return -1.
+                 particular device doesn't have any of these locations it should
+                 return -1 or 0 for it. The builtin USBMS and MTP drivers return
+                 0. Use :meth:`card_prefix` to tell a missing card (whose prefix
+                 is None) from a full one.
 
         """
         raise NotImplementedError()
@@ -486,15 +495,17 @@ class DevicePlugin(Plugin):
         :param files: A list of paths
         :param names: A list of file names that the books should have
                       once uploaded to the device. len(names) == len(files)
-        :param metadata: If not None, it is a list of :class:`Metadata` objects.
-                         The idea is to use the metadata to determine where on the device to
+        :param metadata: A list of :class:`Metadata` objects, calibre always
+                         passes it. The idea is to use the metadata to determine where on the device to
                          put the book. len(metadata) == len(files). Apart from the regular
                          cover (path to cover), there may also be a thumbnail attribute, which should
                          be used in preference. The thumbnail attribute is of the form
                          (width, height, cover_data as jpeg).
 
-        :return: A list of 3-element tuples. The list is meant to be passed
-                 to :meth:`add_books_to_metadata`.
+        :return: A list of driver specific locations, one per uploaded file, in
+                 the same order as ``files``. The list is meant to be passed
+                 to :meth:`add_books_to_metadata`. For example, the USBMS
+                 driver returns ``(path, on_card)`` pairs.
         '''
         raise NotImplementedError()
 
@@ -504,13 +515,13 @@ class DevicePlugin(Plugin):
         Add locations to the booklists. This function must not communicate with
         the device.
 
-        :param locations: Result of a call to L{upload_books}
+        :param locations: Result of a call to :meth:`upload_books`
         :param metadata: List of :class:`Metadata` objects, same as for
                          :meth:`upload_books`.
-        :param booklists: A tuple containing the result of calls to
-                          (:meth:`books(oncard=None)`,
-                          :meth:`books(oncard='carda')`,
-                          :meth`books(oncard='cardb')`).
+        :param booklists: A tuple containing the results of calls to
+                          :meth:`books` for main memory (``oncard=None``),
+                          card A (``oncard='carda'``) and card B
+                          (``oncard='cardb'``), in that order.
 
         """
         raise NotImplementedError()
@@ -528,10 +539,10 @@ class DevicePlugin(Plugin):
         with the device.
 
         :param paths: paths to books on the device.
-        :param booklists: A tuple containing the result of calls to
-                          (:meth:`books(oncard=None)`,
-                          :meth:`books(oncard='carda')`,
-                          :meth`books(oncard='cardb')`).
+        :param booklists: A tuple containing the results of calls to
+                          :meth:`books` for main memory (``oncard=None``),
+                          card A (``oncard='carda'``) and card B
+                          (``oncard='cardb'``), in that order.
 
         """
         raise NotImplementedError()
@@ -540,10 +551,12 @@ class DevicePlugin(Plugin):
         """
         Update metadata on device.
 
-        :param booklists: A tuple containing the result of calls to
-                          (:meth:`books(oncard=None)`,
-                          :meth:`books(oncard='carda')`,
-                          :meth`books(oncard='cardb')`).
+        :param booklists: A tuple containing the results of calls to
+                          :meth:`books` for main memory (``oncard=None``),
+                          card A (``oncard='carda'``) and card B
+                          (``oncard='cardb'``), in that order.
+                          During a partial sync, an entry can be None if that
+                          location is not being updated.
 
         """
         raise NotImplementedError()

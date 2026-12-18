@@ -42,7 +42,7 @@ the folder in which you created :file:`__init__.py`::
 You can download the Hello World plugin from
 :download_file:`helloworld_plugin.zip`.
 
-Every time you use calibre to convert a book, the plugin's :meth:`run` method will be called and the
+Every time you use calibre to convert a book, the plugin's :meth:`~calibre.customize.FileTypePlugin.run` method will be called and the
 converted book will have its publisher set to "Hello World". This is a trivial plugin, let's move on to
 a more complex example that actually adds a component to the user interface.
 
@@ -63,7 +63,8 @@ The first thing to note is that this ZIP file has a lot more files in it, explai
 
     **plugin-import-name-interface_demo.txt**
         An empty text file used to enable the multi-file plugin magic. This file must be present in all plugins that use
-        more than one .py file. It should be empty and its filename must be of the form: ``plugin-import-name-**some_name**.txt``.
+        more than one .py file. It should be empty and its filename must be of the form: ``plugin-import-name-some_name.txt``,
+        where ``some_name`` is the Python import name of your plugin.
         The presence of this file allows you to import code from the .py files present inside the ZIP file, using a statement like::
 
             from calibre_plugins.some_name.some_module import some_object
@@ -106,7 +107,7 @@ First, the obligatory ``__init__.py`` to define the plugin metadata:
 .. literalinclude:: plugin_examples/interface_demo/__init__.py
     :lines: 8-
 
-The only noteworthy feature is the field :attr:`actual_plugin`. Since calibre has both command line and GUI interfaces,
+The only noteworthy feature is the field :attr:`~calibre.customize.InterfaceActionBase.actual_plugin`. Since calibre has both command line and GUI interfaces,
 GUI plugins like this one should not load any GUI libraries in __init__.py. The actual_plugin field does this for you,
 by telling calibre that the actual plugin is to be found in another file inside your ZIP archive, which will only be loaded
 in a GUI context.
@@ -220,7 +221,8 @@ main.py
 ^^^^^^^^^
 
 Here we will see the definition of a single tool that will multiply all font
-sizes in the book by a number provided by the user. This tool demonstrates
+sizes specified in absolute units, such as ``px`` or ``pt``, in the book by a
+number provided by the user. This tool demonstrates
 various important concepts that you will need in developing your own plugins,
 so you should read the (heavily commented) source code carefully.
 
@@ -229,7 +231,13 @@ so you should read the (heavily commented) source code carefully.
 
 Let's break down ``main.py``. We see that it defines a single tool, named
 *Magnify fonts*. This tool will ask the user for a number and multiply all font
-sizes in the book by that number.
+sizes in the book by that number. Note that it only changes the declared values
+of font sizes specified in absolute units. Relative sizes, such as ``150%`` or
+``1.2em``, are left alone, since they are relative to the font size of the
+parent element, which may itself have been magnified, so multiplying them as
+well would compound the factor for nested elements. This means that a book that
+uses only relative font sizes is left unchanged, a real tool would need to
+handle that case as well.
 
 The first important thing is the tool name which you must set to some
 relatively unique string as it will be used as the key for this tool.
@@ -286,9 +294,15 @@ typical User Interface plugin you would call it at the top of ``ui.py`` but not
 
 You can test the translations of your plugins by changing the user interface
 language in calibre under :guilabel:`Preferences->Interface->Look & feel` or by running calibre
-with the ``CALIBRE_OVERRIDE_LANG`` environment variable set. For example::
+with the ``CALIBRE_OVERRIDE_LANG`` environment variable set. For example, on
+Linux and macOS, with calibre closed, run::
 
-    CALIBRE_OVERRIDE_LANG=de
+    CALIBRE_OVERRIDE_LANG=de calibre
+
+On Windows, run the following in a command prompt::
+
+    set CALIBRE_OVERRIDE_LANG=de
+    calibre
 
 Replace ``de`` with the language code of the language you want to test.
 

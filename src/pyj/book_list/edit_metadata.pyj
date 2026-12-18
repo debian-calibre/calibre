@@ -16,8 +16,8 @@ from book_list.comments_editor import (
 )
 from book_list.globals import get_current_query, book_whose_metadata_is_being_edited
 from book_list.library_data import (
-    book_metadata, cover_url, current_library_id, field_names_for, library_data,
-    loaded_book_ids, on_library_data_loaded, set_book_metadata
+    book_metadata, cover_url, current_library_id, field_names_for, force_refresh_on_next_load,
+    library_data, loaded_book_ids, on_library_data_loaded, set_book_metadata
 )
 from book_list.router import back, push_state, show_note
 from book_list.theme import get_color
@@ -516,9 +516,21 @@ def query_startswith(haystack, needle):
     return haystack.toLowerCase().startsWith(needle)
 
 
-def query_startswith_hierarchical(haystack, needle):
+def query_startswith_hierarchical(sep, haystack, needle):
+    # Match the needle at the start of any level of a hierarchical item, whose
+    # levels are separated by sep
     haystack = haystack.toLowerCase()
-    return haystack.startsWith(needle) or haystack.indexOf('.' + needle) is not -1
+    return haystack.startsWith(needle) or haystack.indexOf(sep + needle) is not -1
+
+
+def hierarchy_separator(field):
+    # The separator between levels of the items of field, or None if the field
+    # is not hierarchical
+    cuh = library_data.categories_using_hierarchy
+    if not cuh or cuh.indexOf(field) is -1:
+        return None
+    seps = library_data.hierarchy_separators
+    return (seps and seps[field]) or '.'
 
 
 def update_removals(container_id):
@@ -580,8 +592,9 @@ def update_completions(container_id, ok, field, names):
             q = query_contains
         else:
             q = query_startswith
-            if library_data.categories_using_hierarchy and library_data.categories_using_hierarchy.indexOf(field) is not -1:
-                q = query_startswith_hierarchical
+            sep = hierarchy_separator(field)
+            if sep:
+                q = query_startswith_hierarchical.bind(None, sep.toLowerCase())
         matching_names = [x for x in universe if q(x, needle) and x is not prefix]
     else:
         matching_names = []
@@ -1404,6 +1417,8 @@ def changes_submitted(container_id, book_id, library_id, end_type, xhr, ev):
     else:
         for bid in dirtied:
             set_book_metadata(bid, dirtied[bid], library_id)
+        # The changes can move books to another page of the book list or out of it
+        force_refresh_on_next_load()
     if not panel_is_shown(container_id):
         return  # the editor was closed, or hidden by the reader, while saving
     # Do not reset has_changes before this, as it could belong to an editor

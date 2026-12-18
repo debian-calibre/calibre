@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-24 05:21+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:37+0000\n"
 "Last-Translator: Michal Várady <miko.vaji@gmail.com>, 2026\n"
 "Language-Team: Czech (http://app.transifex.com/calibre/calibre/language/cs/)\n"
@@ -32,10 +32,11 @@ msgstr "Obsah"
 msgid ""
 "E-books come in all shapes and sizes and more often than not, their metadata"
 " (things like title/author/series/publisher) is incomplete or incorrect. The"
-" simplest way to change metadata in calibre is to simply double click on an "
-"entry and type in the correct replacement. For more sophisticated, \"power "
-"editing\" use the edit metadata tools discussed below."
-msgstr "E-knihy mívají nejrůznější podobu a jejich metadata, jako je název, autor, série nebo vydavatel, jsou často neúplná nebo nesprávná. Nejjednodušší způsob, jak metadata v calibre změnit, je dvojitě kliknout na položku a zadat správnou náhradu. Pro pokročilejší „výkonné úpravy“ použijte nástroje pro úpravu metadat probrané níže."
+" simplest way to change metadata in calibre is to select the cell in the "
+"book list and press :kbd:`F2` (:kbd:`Enter` on macOS), then type in the "
+"correct replacement. For more sophisticated, \"power editing\" use the edit "
+"metadata tools discussed below."
+msgstr "E-knihy mohou mít nejrůznější podobu a jejich metadata, například název, autor, série nebo vydavatel, jsou často neúplná nebo nesprávná. Nejjednodušší úprava v calibre je vybrat buňku v seznamu knih, stisknout :kbd:`F2` (v systému macOS :kbd:`Enter`) a zadat správnou hodnotu. Pro pokročilejší úpravy použijte nástroje popsané níže."
 
 #: ../../../__w/calibre/calibre/manual/metadata.rst:15
 msgid "Editing the metadata of one book at a time"
@@ -72,10 +73,11 @@ msgstr "Můžete kliknout na tlačítko vedle štítků pro použití :guilabel:
 
 #: ../../../__w/calibre/calibre/manual/metadata.rst:22
 msgid ""
-"The \"Ids\" box can be used to enter an ISBN (and many other types of id), "
-"it will have a red background if you enter an invalid ISBN. It will be green"
-" for valid ISBNs."
-msgstr "Pole \"Identifikátory\" může být použito pro zadání ISBN (a mnoho jiných typů identifikátorů), bude mít červené pozadí, pokud zadáte neplatné ISBN. Pro platná ISBN bude zelené."
+"The :guilabel:`Ids` box can be used to enter an ISBN (and many other types "
+"of id), with the ``isbn:`` prefix, for example: ``isbn:9780306406157``. A "
+"status icon and tooltip indicate whether the ISBN is valid or invalid, and "
+"the border of the box changes color accordingly."
+msgstr "Do pole :guilabel:`Identifikátory` můžete zadat ISBN (nebo mnoho jiných typů identifikátorů). ISBN zadejte s předponou ``isbn:``, například ``isbn:9780306406157``. Stavová ikona a místní nápověda ukazují, zda je ISBN platné. Podle platnosti se mění také barva ohraničení pole."
 
 #: ../../../__w/calibre/calibre/manual/metadata.rst:23
 msgid ""
@@ -99,12 +101,14 @@ msgstr "Nejhezčí funkce dialogového okna úpravy metadat je jeho schopnost au
 #: ../../../__w/calibre/calibre/manual/metadata.rst:30
 msgid ""
 "To use the download, fill in the title and author fields and click the "
-":guilabel:`Fetch metadata` button. calibre will present you with a list of "
-"books that most closely match the title and author. If you fill in the ISBN "
-"field first, it will be used in preference to the title and author. If no "
-"matches are found, try making your search a little less specific by "
-"including only some key words in the title and only the author last name."
-msgstr "Pro použití stahování vyplňte pole název a autor a klikněte na tlačítko :guilabel:`Stáhnout metadata`. calibre vám nabídne seznam knih, které nejvíce odpovídají názvu a autorovi. Pokud vyplníte nejdříve pole ISBN, bude použito přednostně před názvem a autorem. Pokud nejsou nalezeny žádné shody, zkuste učinit hledání trochu méně konkrétní zahrnutím pouze některých klíčových slov v názvu a použitím pouze příjmení autora."
+":guilabel:`Download metadata` button. calibre will present you with a list "
+"of books that most closely match the title and author. If you know the ISBN,"
+" enter it in the :guilabel:`Ids` box with the ``isbn:`` prefix, for example "
+"``isbn:9780306406157``, it will be used in preference to the title and "
+"author. If no matches are found, try making your search a little less "
+"specific by including only some key words in the title and only the author "
+"last name."
+msgstr "Vyplňte pole názvu a autora a klikněte na tlačítko :guilabel:`Stáhnout metadata`. Calibre nabídne seznam knih, které nejlépe odpovídají názvu a autorovi. Pokud znáte ISBN, zadejte ho do pole :guilabel:`Identifikátory` s předponou ``isbn:``, například ``isbn:9780306406157``. ISBN dostane přednost před názvem a autorem. Pokud se nic nenajde, zkuste méně přesný dotaz: v názvu ponechte jen některá klíčová slova a ze jména autora jen příjmení."
 
 #: ../../../__w/calibre/calibre/manual/metadata.rst:33
 msgid "Managing book formats"
@@ -128,12 +132,15 @@ msgstr "Vše o obálkách"
 
 #: ../../../__w/calibre/calibre/manual/metadata.rst:40
 msgid ""
-"You can ask calibre to download book covers for you, provided the book has a"
-" known ISBN. Alternatively you can specify a file on your computer to use as"
-" the cover. calibre can even generate a default cover with basic metadata on"
-" it for you. You can drag and drop images onto the cover to change it and "
-"also right click to copy/paste cover images."
-msgstr "Můžete požádat calibre, aby pro vás stáhlo obálky knih, za předpokladu, že kniha má známé ISBN. Případně můžete zadat soubor ve svém počítači, který chcete použít jako obálku. calibre pro vás může dokonce vygenerovat výchozí obálku se základními metadaty. Můžete přetahovat obrázky na obálku, abyste ji změnili, a také kliknutím pravým tlačítkem myši kopírovat a vložit obrázky obálky."
+"You can ask calibre to download book covers for you, by clicking the "
+":guilabel:`Download cover` button to search the enabled cover sources. You "
+"can search by title and author even if the book has no ISBN. An ISBN can "
+"help sources that support it find the right edition. Alternatively you can "
+"specify a file on your computer to use as the cover. calibre can even "
+"generate a default cover with basic metadata on it for you. You can drag and"
+" drop images onto the cover to change it and also right click to copy/paste "
+"cover images."
+msgstr "Kliknutím na tlačítko :guilabel:`Stáhnout obálku z internetu` prohledáte povolené zdroje obálek. Podle názvu a autora můžete hledat i u knihy bez ISBN. Zdroje, které ISBN podporují, podle něj mohou najít správné vydání. Jako obálku můžete také vybrat soubor v počítači. Calibre umí vytvořit i výchozí obálku se základními metadaty. Obálku změníte také přetažením obrázku na obálku. Kliknutím pravým tlačítkem otevřete nabídku pro kopírování nebo vložení obrázku obálky."
 
 #: ../../../__w/calibre/calibre/manual/metadata.rst:42
 msgid ""
@@ -220,10 +227,18 @@ msgid "`Upper case` -- change all the characters in the field to upper case"
 msgstr "`Velká písmena` -- změnit všechny znaky v poli na velká písmena"
 
 #: ../../../__w/calibre/calibre/manual/metadata.rst:67
-msgid "`Title case` -- capitalize each word in the result."
-msgstr "`Všechna první velká` -- převést každé slovo ve výsledku na velká počáteční písmena"
+msgid ""
+"`Title case` -- apply title capitalization rules to the result. Short words "
+"such as `of` and `the` stay lower case inside a title."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:69
+#: ../../../__w/calibre/calibre/manual/metadata.rst:68
+msgid ""
+"`Capitalize` -- change the first character in the field to upper case and "
+"the rest to lower case"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/metadata.rst:70
 msgid ""
 "The `Your test` box is provided for you to enter text to check that "
 "search/replace is doing what you want. In the majority of cases the book "
@@ -232,7 +247,7 @@ msgid ""
 "test`."
 msgstr "Pole `Váš test` je vám k dispozici pro zadání textu, abyste si ověřili, že hledání a nahrazení dělá to, co chcete. Ve většině případů budou stačit testovací pole knih, ale je možné, že existuje případ, který chcete zkontrolovat, a který není zobrazen v těchto polích. Zadejte tento případ do `Váš test`."
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:71
+#: ../../../__w/calibre/calibre/manual/metadata.rst:72
 msgid ""
 "Regular expression mode has some differences from character mode, beyond (of"
 " course) using regular expressions. The first is that functions are applied "
@@ -241,18 +256,19 @@ msgid ""
 "the entire field."
 msgstr "Režim regulární výraz má některé rozdíly od znakového režimu, kromě (samozřejmě) používání regulárních výrazů. První je, že funkce jsou použity na části řetězce odpovídající hledanému řetězci, nikoliv na celá pole. Druhý je, že se funkce použijí na řetězec nahrazení, nikoliv na celé pole."
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:73
+#: ../../../__w/calibre/calibre/manual/metadata.rst:74
 msgid ""
 "The third and most important is that the replace string can make reference "
-"to parts of the search string by using backreferences. A backreference is "
-"``\\\\n`` where n is an integer that refers to the n'th parenthesized group "
-"in the search expression. For example, given the same example as above, `a "
-"bad cat`, a search expression `a (...) (...)`, and a replace expression `a "
-"\\\\2 \\\\1`, the result will be `a cat bad`. Please see the "
-":ref:`regexptutorial` for more information on backreferences."
-msgstr "Třetí a nejdůležitější je, že řetězec nahrazení může odkazovat na části hledaného řetězce pomocí zpětných odkazů. Zpětný odkaz je ``\\\\n``, kde n je celé číslo, které odkazuje na ntou skupinu v závorkách ve vyhledávacím výrazu. Například, se stejným příkladem jako výše, `o zlobivé kočičce`, vyhledávací výraz `o (...) (...)` a výraz nahrazení `o \\\\2 \\\\1`, bude výsledek `o kočičce zlobivé`. Pro více informací o zpětných odkazech se podívejte na :ref:`regexptutorial`."
+"to parts of the search string by using backreferences. A backreference is a "
+"backslash followed by an integer n, which refers to the n'th parenthesized "
+"group in the search expression, for example, ``\\1`` refers to the first "
+"group. For example, given the same example as above, `a bad cat`, a search "
+"expression ``a (...) (...)``, and a replace expression ``a \\2 \\1``, the "
+"result will be `a cat bad`. Please see the :ref:`regexptutorial` for more "
+"information on backreferences."
+msgstr "Třetí a nejdůležitější vlastnost je, že nahrazovací řetězec může pomocí zpětných odkazů odkazovat na části nalezeného textu. Zpětný odkaz tvoří zpětné lomítko a celé číslo n, které označuje n-tou skupinu v závorkách ve vyhledávacím výrazu. Například ``\\1`` odkazuje na první skupinu. Pokud v předchozí ukázce s textem `a bad cat` použijete vyhledávací výraz ``a (...) (...)`` a nahrazovací výraz ``a \\2 \\1``, výsledkem bude `a cat bad`. Více o zpětných odkazech najdete v :ref:`regexptutorial`."
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:75
+#: ../../../__w/calibre/calibre/manual/metadata.rst:76
 msgid ""
 "One useful pattern: assume you want to change the case of an entire field. "
 "The easiest way to do this is to use character mode, but let's further "
@@ -261,18 +277,32 @@ msgid ""
 " change function should be selected."
 msgstr "Jeden užitečný vzor: předpokládejme, že chcete změnit velikost písmen celého pole. Nejjednodušší způsob je použít režim znaků, ale dále předpokládejme, že chcete použít režim regulárního výrazu. Vyhledávací výraz by měl být `(^.*$)`, nahrazovací výraz by měl být `\\\\1` a měla by být vybrána požadovaná funkce změny velikosti písmen."
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:77
+#: ../../../__w/calibre/calibre/manual/metadata.rst:78
 msgid ""
 "Finally, in regular expression mode you can copy values from one field to "
 "another. Simply make the source and destination field different. The copy "
 "can replace the destination field, prepend to the field (add to the front), "
-"or append to the field (add at the end). The 'use comma' checkbox tells "
+"or append to the field (add at the end). The :guilabel:`Split result` "
+"checkbox has different effects depending on the destination field. If the "
+"destination is a multiple value field (e.g., tags), checking it splits each "
+"result into multiple values at the separator of the destination field (a "
+"comma for tags, an ampersand for authors), while unchecking it keeps each "
+"result as a single value, removing any commas in it. For example, copying "
+"the title `History, Fiction` into tags gives the two tags `History` and "
+"`Fiction` when it is checked and the single tag `History Fiction` when it is"
+" unchecked. If the destination is a single value field, the checkbox tells "
 "calibre to (or not to) add a comma between the text and the destination "
-"field in prepend and append modes. If the destination is multiple (e.g., "
-"tags), then you cannot uncheck this box."
-msgstr "A konečně, v režimu regulárního výrazu můžete kopírovat hodnoty z jednoho pole do druhého. Stačí, aby se zdrojové a cílová pole lišilo. Kopie může nahradit cílové pole, předřadit se poli (přidat na začátek) nebo se připojit k poli (přidat na konec). Zaškrtávací políčko 'použít čárku' říká calibre, aby přidalo (nebo nepřidalo) čárku mezi text a cílové pole v režimech předřazení a připojení. Pokud je cíl vícenásobný (např. štítky), pak nemůžete zrušit zaškrtnutí tohoto políčka."
+"field in prepend and append modes."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:79
+#: ../../../__w/calibre/calibre/manual/metadata.rst:80
+msgid ""
+"If the destination is the built-in rating field, the result must be empty or"
+" an even number between 0 and 10, since each star is two units. Use 2, 4, 6,"
+" 8 or 10 for one to five stars and 0 or an empty value to clear the rating."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/metadata.rst:82
 msgid ""
 "Search and replace is done after all the other metadata changes in the other"
 " tabs are applied. This can lead to some confusion, because the test boxes "
@@ -281,22 +311,22 @@ msgid ""
 "going to happen, do not mix search/replace with other changes."
 msgstr "Hledat a nahradit je provedeno po použití všech ostatních změn metadat na ostatních kartách. To může vést k určitému zmatku, protože testovací pole zobrazí informace před ostatními změnami, ale operace bude použita po ostatních změn. Pokud máte jakékoliv pochybnosti o tom, co se stane, nemíchejte hledání a nahrazení s ostatními změnami."
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:82
+#: ../../../__w/calibre/calibre/manual/metadata.rst:85
 msgid "Bulk downloading of metadata"
 msgstr "Hromadné stahování metadat"
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:84
+#: ../../../__w/calibre/calibre/manual/metadata.rst:87
 msgid ""
 "If you want to download the metadata for multiple books at once, right-click"
 " the :guilabel:`Edit metadata` button and select :guilabel:`Download "
 "metadata`. You can choose to download only metadata, only covers, or both."
 msgstr "Pokud chcete stáhnout metadata pro více knih najednou, klikněte pravým tlačítkem myši na tlačítko :guilabel:`Upravit metadata` a vyberte :guilabel:`Stáhnout metadata`. Můžete si zvolit stáhnout pouze metadata, pouze obálky nebo obojí."
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:90
+#: ../../../__w/calibre/calibre/manual/metadata.rst:93
 msgid "Adding extra data files to a book"
 msgstr "Přidání dodatečných datových souborů ke knize"
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:92
+#: ../../../__w/calibre/calibre/manual/metadata.rst:95
 msgid ""
 "calibre can store any number of extra data files associated with a book. "
 "These can be alternate covers, supplementary material, etc. They cannot be "

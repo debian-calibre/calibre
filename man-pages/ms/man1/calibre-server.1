@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SERVER" "1" "Disember 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SERVER" "1" "Disember 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-server \- calibre-server
 .INDENT 0.0
@@ -100,7 +100,7 @@ Run process in background as a daemon (Linux only).
 .INDENT 0.0
 .TP
 .B \-\-displayed\-fields
-Restrict displayed user\-defined fields.     Comma separated list of user\-defined metadata fields that will be displayed by the Content server in the /opds and /mobile views. If you specify this option, any fields not in this list will not be displayed. For example: my_rating,my_tags
+Restrict displayed user\-defined fields.     Comma separated list of user\-defined metadata fields that will be displayed by the Content server in the /opds and /mobile views. If you specify this option, any fields not in this list will not be displayed. For example: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -115,7 +115,7 @@ Pengesahihan berasaskan kata laluan untuk mencapai pelayan.         Normally, th
 .INDENT 0.0
 .TP
 .B \-\-enable\-fallback\-to\-detected\-interface, \-\-disable\-fallback\-to\-detected\-interface
-Jatuh\-balik ke antaramuka auto\-dikesan.     Jika atas beberapa sebab pelayan tidak dapat mengikat ke antaramuka yang dinyatakan dalam pilihan listen_on, maka ia akan cuba mengesan satu antaramuka yang bersamnung ke dunia luar yang mengikatnya. Secara lalai, pilihan ini dibenarkan.
+Jatuh\-balik ke antaramuka auto\-dikesan.     If for some reason the server is unable to bind to the interface specified in the listen_on option, then it will try to detect an interface that connects to the outside world and bind to that. Note that this can expose the server on interfaces you did not intend, for example, when you set listen_on to 127.0.0.1 to restrict access to the local machine. Has no effect when listen_on is not set. Secara lalai, pilihan ini dilumpuhkan.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -145,7 +145,7 @@ tunjuk mesej bantuan ini dan keluar
 .INDENT 0.0
 .TP
 .B \-\-ignored\-fields
-Medan data meta ditakrif\-pengguna yang diabaikan.   Comma separated list of user\-defined metadata fields that will not be displayed by the Content server in the /opds and /mobile views. For example: my_rating,my_tags
+Medan data meta ditakrif\-pengguna yang diabaikan.   Comma separated list of user\-defined metadata fields that will not be displayed by the Content server in the /opds and /mobile views. For example: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -185,12 +185,12 @@ Saiz fail log maks. (dalam MB).     Saiz maksimum fail log, dijana oleh pelayan.
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-items
-Jumlah maksimum buku dalam suapan OPDS.     Bilangan maksimum buku yang mana pelayan akan kembalikan dalam satu suapan permerolehan OPDS.
+Jumlah maksimum buku dalam suapan OPDS.     The maximum number of books that the server will return in a single OPDS acquisition feed. This also limits the number of entries, such as authors, tags or first letter groups, in a single page of category feeds.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-ungrouped\-items
-Jumlah maksimum item tidak dikelompok dalam suapan OPDS.    Kelompok item dalam kategori seperti pengarang/tag mengikut huruf pertama yang mana lebih dari bilangan item ini. Tetapkan pada sifar untuk lumpuhkan.
+Jumlah maksimum item tidak dikelompok dalam suapan OPDS.    Group items in categories such as author/tags by first letter when there are more than this number of items. Set to zero to disable grouping.
 .UNINDENT
 .INDENT 0.0
 .TP

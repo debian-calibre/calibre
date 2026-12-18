@@ -2,15 +2,18 @@
 # License: GPLv3 Copyright: 2015, Kovid Goyal <kovid at kovidgoyal.net>
 
 import json
+import os
 from functools import partial
 from importlib import import_module
 from threading import Lock
 from typing import TYPE_CHECKING, Literal, Protocol, overload
 
+from calibre.constants import cache_dir
 from calibre.srv.auth import AuthController
 from calibre.srv.errors import HTTPForbidden
 from calibre.srv.library_broker import LibraryBroker, path_for_db
 from calibre.srv.routes import Router
+from calibre.srv.thumbnail_cache import ThumbnailDiskCache, log_to_stderr
 from calibre.srv.users import UserManager
 from calibre.utils.date import utcnow
 from calibre.utils.search_query_parser import ParseException
@@ -57,6 +60,16 @@ class Context:
         self.ignored_fields = frozenset(filter(None, (x.strip() for x in (opts.ignored_fields or '').split(','))))
         self.displayed_fields = frozenset(filter(None, (x.strip() for x in (opts.displayed_fields or '').split(','))))
         self._notify_changes = notify_changes
+        # Tests that need it set their own location, so as not to use the cache of the user
+        self.thumbnail_cache: ThumbnailDiskCache | None = None
+        if not testing:
+            self.thumbnail_cache = ThumbnailDiskCache(os.path.join(cache_dir(), 'srv-thumbnails'), log=self.log_error)
+
+    def log_error(self, *args: object) -> None:
+        if self.log is None:
+            log_to_stderr(*args)
+        else:
+            self.log.error(*args)
 
     def notify_changes(self, library_path: str, change_event: ChangeEvent) -> None:
         if self._notify_changes is not None:
@@ -195,9 +208,34 @@ class Context:
                 ans.append(library_id)
         return ans
 
+    def user_virtual_library(self, request_data: RequestData, db: Cache, vl: str | None) -> tuple[str, str] | None:
+        """
+        Return the (base virtual library, search expression) pair for a
+        virtual library defined by the current user, or None if vl is not
+        such a virtual library. User defined virtual libraries take precedence
+        over virtual libraries defined in the library.
+        """
+        if not vl or not request_data.username:
+            return None
+        return self.user_manager.user_virtual_library(request_data.username, db.server_library_id, vl)
+
     def get_effective_book_ids(self, db: Cache, request_data: RequestData, vl: str | None, report_parse_errors: bool = False) -> frozenset[int]:
         try:
-            return db.books_in_virtual_library(vl, self.restriction_for(request_data, db))
+            restriction = self.restriction_for(request_data, db)
+            uvl = self.user_virtual_library(request_data, db, vl)
+            if uvl is None:
+                return db.books_in_virtual_library(vl, restriction)
+            base_vl, search = uvl
+            # The base virtual library always refers to a virtual library
+            # defined in the library. If it no longer exists, match no books
+            # rather than all books.
+            if base_vl and base_vl not in db.pref('virtual_libraries', {}):
+                return frozenset()
+            ans = db.books_in_virtual_library(base_vl, restriction)
+            if search:
+                # Search expressions from users are untrusted so templates are not allowed
+                ans = ans & db.search(search, allow_templates=False)
+            return ans
         except ParseException:
             if report_parse_errors:
                 raise
@@ -213,7 +251,8 @@ class Context:
         report_parse_errors: bool = False,
     ) -> OrderedDict[str, list[Tag]]:
         restrict_to_ids = self.get_effective_book_ids(db, request_data, vl, report_parse_errors=report_parse_errors)
-        key = restrict_to_ids, sort, first_letter_sort
+        # The sort order of hierarchical categories depends on their separators
+        key = restrict_to_ids, sort, first_letter_sort, tuple(sorted(db.hierarchy_separators().items()))
         with self.lock:
             cache = self.library_broker.category_caches[db.server_library_id]
             old = cache.pop(key, None)
@@ -299,7 +338,7 @@ class Handler:
         ctx = Context(libraries, opts, testing=testing, notify_changes=notify_changes)
         self.auth_controller: AuthController | None = None
         if opts.auth:
-            has_ssl = opts.ssl_certfile is not None and opts.ssl_keyfile is not None
+            has_ssl = bool(opts.ssl_certfile and opts.ssl_keyfile)
             prefer_basic_auth = {'auto': has_ssl, 'basic': True}.get(opts.auth_mode, False)
             self.auth_controller = AuthController(
                 user_credentials=ctx.user_manager,

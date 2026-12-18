@@ -9,7 +9,9 @@ For usage information run the script.
 
 import os
 import sys
+import tempfile
 import time
+from contextlib import suppress
 from optparse import OptionParser
 from typing import TYPE_CHECKING
 
@@ -19,6 +21,7 @@ from calibre.devices.errors import ArgumentError, DeviceError, DeviceLocked
 from calibre.devices.scanner import DeviceScanner
 from calibre.devices.usbms.cli import CLI
 from calibre.utils.config import device_prefs
+from calibre.utils.filenames import atomic_rename
 from polyglot.io import PolyglotStringIO
 
 if TYPE_CHECKING:
@@ -26,6 +29,7 @@ if TYPE_CHECKING:
     from calibre.devices.usbms.cli import File
 
 MINIMUM_COL_WIDTH = 12  # : Minimum width of columns in ls output
+PATH_HELP = 'Use / for main storage, carda:/ for the first storage card or cardb:/ for the second storage card, if present.'
 
 
 class FileFormatter:
@@ -59,21 +63,6 @@ class FileFormatter:
         if self.is_dir:
             name += '/'
         return name
-
-    @property
-    def name_in_color(self) -> str:
-        """The name in ANSI text. Directories are blue, ebooks are green"""
-        cname = self.name
-        blue, green, normal = '', '', ''
-        if self.term:
-            blue, green, normal = self.term.BLUE, self.term.GREEN, self.term.NORMAL
-        if self.is_dir:
-            cname = blue + self.name + normal
-        else:
-            ext = self.name[self.name.rfind('.') :]
-            if ext in ('.pdf', '.rtf', '.lrf', '.lrx', '.txt'):
-                cname = green + self.name + normal
-        return cname
 
     @property
     def human_readable_size(self) -> str:
@@ -116,7 +105,7 @@ def ls(dev: CLI, path: str, recurse: bool = False, human_readable_size: bool = F
             c = 0
             for item in row:
                 rowwidths[c] = max(rowwidths[c], len(item))
-                c += 1  # ruff: ignore[enumerate-for-loop]
+                c += 1  # ruff: ignore[manual-loop-counter]
         return rowwidths
 
     output = PolyglotStringIO()
@@ -278,14 +267,14 @@ def main() -> int:
             for book in dev.books(oncard='cardb'):
                 print(book)
         elif command == 'mkdir':
-            parser = OptionParser(usage='usage: %prog mkdir [options] path\nCreate a folder on the device\n\npath must begin with / or card:/')
+            parser = OptionParser(usage='usage: %prog mkdir [options] path\nCreate a folder on the device\n\n' + PATH_HELP)
             if len(args) != 1:
                 parser.print_help()
                 sys.exit(1)
             assert isinstance(dev, CLI), 'This device does not support the mkdir command'
             dev.mkdir(args[0])
         elif command == 'ls':
-            parser = OptionParser(usage='usage: %prog ls [options] path\nList files on the device\n\npath must begin with / or card:/')
+            parser = OptionParser(usage='usage: %prog ls [options] path\nList files on the device\n\n' + PATH_HELP)
             parser.add_option(
                 '-l',
                 help='In addition to the name of each file, print the file type, permissions, and  timestamp  (the  modification time, in the local timezone). Times are local.',  # ruff: ignore[line-too-long]
@@ -325,7 +314,8 @@ def main() -> int:
                 'usage: %prog cp [options] source destination\nCopy files to/from the device\n\n'
                 'One of source or destination must be a path on the device. \n\nDevice paths have the form\n'
                 'dev:mountpoint/my/path\n'
-                'where mountpoint is one of / or carda: or cardb:/\n\n'
+                'where mountpoint is one of / or carda:/ or cardb:/\n'
+                'For example: dev:/book.epub, dev:carda:/book.epub or dev:cardb:/book.epub\n\n'
                 'source must point to a file for which you have read permissions\n'
                 'destination must point to a file or folder for which you have write permissions'
             )
@@ -348,18 +338,32 @@ def main() -> int:
                 path = path.removesuffix('/')
                 if os.path.isdir(outfile):
                     outfile = os.path.join(outfile, path[path.rfind('/') + 1 :])
+                if not options.force and os.path.lexists(outfile):
+                    print(f'File already exists: {outfile}. Use --force to overwrite it.', file=sys.stderr)
+                    return 1
+                # Download to a temporary file and only move it into place once
+                # the transfer succeeds so that a failed transfer does not
+                # damage an existing file.
                 try:
-                    outfile = open(outfile, 'wb')  # ruff: ignore[open-file-with-context-handler]
+                    tf = tempfile.NamedTemporaryFile(  # ruff: ignore[open-file-without-context-manager]
+                        dir=os.path.dirname(os.path.abspath(outfile)), prefix='.ebook-device-', suffix='.tmp', delete=False
+                    )
                 except OSError as e:
                     print(e, file=sys.stderr)
                     parser.print_help()
                     return 1
-                dev.get_file(path, outfile)
-                fsync(outfile)
-                outfile.close()
+                try:
+                    with tf:
+                        dev.get_file(path, tf)
+                        fsync(tf)
+                    atomic_rename(tf.name, outfile)
+                except BaseException:
+                    with suppress(OSError):
+                        os.remove(tf.name)
+                    raise
             elif args[1].startswith('dev:'):
                 try:
-                    infile = open(args[0], 'rb')  # ruff: ignore[open-file-with-context-handler]
+                    infile = open(args[0], 'rb')  # ruff: ignore[open-file-without-context-manager]
                 except OSError as e:
                     print(e, file=sys.stderr)
                     parser.print_help()
@@ -372,9 +376,7 @@ def main() -> int:
                 return 1
         elif command == 'cat':
             outfile = sys.stdout
-            parser = OptionParser(
-                usage='usage: %prog cat path\nShow file on the device\n\npath should point to a file on the device and must begin with /,a:/ or b:/'
-            )
+            parser = OptionParser(usage='usage: %prog cat path\nShow file on the device\n\npath should point to a file on the device.\n' + PATH_HELP)
             options, args = parser.parse_args(args)
             if len(args) != 1:
                 parser.print_help()
@@ -387,8 +389,9 @@ def main() -> int:
             dev.get_file(path, outfile)
         elif command == 'rm':
             parser = OptionParser(
-                usage='usage: %prog rm path\nDelete files from the device\n\npath should point to a file or empty folder on the device '
-                + 'and must begin with / or card:/\n\n'
+                usage='usage: %prog rm path\nDelete files from the device\n\npath should point to a file or empty folder on the device.\n'
+                + PATH_HELP
+                + '\n\n'
                 + 'rm will DELETE the file. Be very CAREFUL'
             )
             options, args = parser.parse_args(args)
@@ -399,8 +402,11 @@ def main() -> int:
             dev.rm(args[0])
         elif command == 'touch':
             parser = OptionParser(
-                usage='usage: %prog touch path\nCreate an empty file on the device\n\npath should point to a file on the device and must begin with /,a:/ or b:/\n\n'  # ruff: ignore[line-too-long]
-                + "Unfortunately, I can't figure out how to update file times on the device, so if path already exists, touch does nothing"
+                usage='usage: %prog touch path\nCreate an empty file on the device\n\npath should point to a file on the device.\n'
+                + PATH_HELP
+                + '\n\n'
+                + 'On USB mass storage devices, touch creates an empty file if it does not exist. '
+                + 'For an existing regular file, it updates the access and modification times without changing the contents.'
             )
             options, args = parser.parse_args(args)
             if len(args) != 1:

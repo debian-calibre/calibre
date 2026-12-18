@@ -15,7 +15,7 @@ from calibre.ebooks.oeb.polish.container import get_container
 from calibre.ebooks.oeb.polish.cover import clean_opf, find_cover_image, find_cover_page, mark_as_cover, mark_as_titlepage
 from calibre.ebooks.oeb.polish.create import create_book
 from calibre.ebooks.oeb.polish.tests.base import BaseTest
-from calibre.ebooks.oeb.polish.toc import TOC, commit_nav_toc, get_landmarks, get_toc
+from calibre.ebooks.oeb.polish.toc import TOC, commit_nav_toc, find_existing_nav_toc, get_landmarks, get_toc
 from calibre.ebooks.oeb.polish.toc import from_xpaths as toc_from_xpaths
 from calibre.ebooks.oeb.polish.upgrade import upgrade_book
 from calibre.ebooks.oeb.polish.utils import guess_type
@@ -419,6 +419,74 @@ class Structure(BaseTest):
         mark_as_titlepage(c, 'missing.html')
         self.assertEqual(['nav.html', 'a.html'], [name for name, is_linear in c.spine_names])
 
+    def test_ncx_page_list_labels(self) -> None:
+        # calibre writes the value attribute as a counter for each page type, so only the label has the page name
+        def target(value: str, label: str, frag: str, typ: str = 'normal') -> str:
+            text = f'<navLabel><text>{label}</text></navLabel><navLabel xml:lang="fr"><text>x</text></navLabel>' if label else ''
+            return f'<pageTarget value="{value}" type="{typ}">{text}<content src="a.html#{frag}"/></pageTarget>'
+
+        ncx = (
+            '<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><head/><docTitle><text>x</text></docTitle>'
+            '<navMap><navPoint id="1" playOrder="1"><navLabel><text>A</text></navLabel><content src="a.html"/></navPoint></navMap>'
+            f'<pageList>{target("1", "iii", "p1", "front")}{target("1", "5", "p2")}{target("2", "", "p3")}</pageList></ncx>'
+        )
+        body = '<html xmlns="http://www.w3.org/1999/xhtml"><body><p id="p1">1</p><p id="p2">2</p><p id="p3">3</p></body></html>'
+        c = self.create_epub([cmi('a.html', body), cmi('toc.ncx', ncx)], ver=2)
+        # An entry without a label keeps its value
+        self.assertEqual(['iii', '5', '2'], [x['pagenum'] for x in get_toc(c).page_list])
+        upgrade_book(c, lambda *a: None)
+        self.assertEqual(['iii', '5', '2'], [x['pagenum'] for x in get_toc(c).page_list])
+
+    def test_ncx_nav_lists_are_kept_on_upgrade(self) -> None:
+        def target(label: str, src: str) -> str:
+            return f'<navTarget><navLabel><text>{label}</text></navLabel><content src="{src}"/></navTarget>'
+
+        ncx = (
+            '<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><head/><docTitle><text>x</text></docTitle>'
+            '<navMap><navPoint id="1" playOrder="1"><navLabel><text>A</text></navLabel><content src="a.html"/></navPoint></navMap>'
+            f'<navList class="loi"><navLabel><text>List of illustrations</text></navLabel>{target("Figure 1", "a.html#f1")}'
+            f'{target("Figure 2", "a.html#f2")}{target("Missing", "missing.html")}</navList>'
+            f'<navList><navLabel><text>Empty</text></navLabel>{target("Missing", "missing.html")}</navList></ncx>'
+        )
+        body = '<html xmlns="http://www.w3.org/1999/xhtml"><body><p id="f1">1</p><p id="f2">2</p></body></html>'
+        c = self.create_epub([cmi('a.html', body), cmi('toc.ncx', ncx)], ver=2)
+        upgrade_book(c, lambda *a: None)
+        root = c.parsed(find_existing_nav_toc(c))
+        navs = root.xpath('//*[local-name()="nav" and not(@epub:type="toc") and not(@epub:type="landmarks")]', namespaces={'epub': EPUB_NS})
+        # The list with no valid destinations is dropped
+        self.assertEqual(1, len(navs))
+        nav = navs[0]
+        self.assertEqual('loi', nav.get(f'{{{EPUB_NS}}}type'))
+        self.assertEqual(['List of illustrations'], nav.xpath('./*[local-name()="h1"]/text()'))
+        self.assertEqual([('Figure 1', 'a.html#f1'), ('Figure 2', 'a.html#f2')], [(a.text, a.get('href')) for a in nav.xpath('.//*[local-name()="a"]')])
+
+    def test_upgrade_without_guide_has_no_empty_landmarks(self) -> None:
+        body = '<html xmlns="http://www.w3.org/1999/xhtml"><body><p id="start">1</p></body></html>'
+        ncx = (
+            '<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><head/><docTitle><text>x</text></docTitle>'
+            '<navMap><navPoint id="1" playOrder="1"><navLabel><text>A</text></navLabel><content src="a.html"/></navPoint></navMap></ncx>'
+        )
+        c = self.create_epub([cmi('a.html', body), cmi('toc.ncx', ncx)], ver=2)
+        upgrade_book(c, lambda *a: None)
+        root = c.parsed(find_existing_nav_toc(c))
+        types = [n.get(f'{{{EPUB_NS}}}type') for n in root.xpath('//*[local-name()="nav"]')]
+        self.assertEqual(['toc'], types)
+        self.assertFalse(root.xpath('//*[local-name()="ol" and not(*)]'))
+
+    def test_set_spine(self) -> None:
+        c = self.create_epub([cmi('a.html'), cmi('b.html')])
+        orig = list(c.spine_names)
+        self.assertEqual(['a.html', 'b.html'], [name for name, linear in orig])
+        # Passing in the spine_names iterator must not clear the spine
+        c.set_spine(c.spine_names)
+        self.assertEqual(orig, list(c.spine_names))
+        c.set_spine([('b.html', True), ('a.html', True)])
+        self.assertEqual([('b.html', True), ('a.html', True)], list(c.spine_names))
+        # An invalid name leaves the spine unchanged
+        with self.assertRaises(KeyError):
+            c.set_spine([('a.html', True), ('missing.html', True)])
+        self.assertEqual([('b.html', True), ('a.html', True)], list(c.spine_names))
+
     def test_landmarks_detection(self) -> None:
         c = self.create_epub([cmi('xxx.html'), cmi('a.html')], guide=[('xxx.html#moo', 'x', 'XXX'), ('a.html', '', 'YYY')], ver=2)
         self.assertEqual(2, c.opf_version_parsed.major)
@@ -528,6 +596,76 @@ class Structure(BaseTest):
         self.assertEqual('a.html', find_cover_page(c))
         self.assertEqual('a.html', next(c.spine_names)[0])
 
+    def test_download_external_stylesheet_resources(self) -> None:
+        from pathlib import Path
+
+        from calibre.ebooks.oeb.polish.main import download_resources
+        from calibre.utils.img import create_canvas, image_to_data
+
+        ext = Path(self.tdir) / 'external'
+        ext.mkdir()
+        (ext / 'tile.png').write_bytes(image_to_data(create_canvas(4, 4, '#ff0000'), fmt='PNG'))
+        (ext / 'sub').mkdir()
+        (ext / 'sub' / 'tile2.png').write_bytes(image_to_data(create_canvas(4, 4, '#00ff00'), fmt='PNG'))
+        (ext / 'sub' / 'more.css').write_text('div { background-image: url(tile2.png) }')
+        (ext / 'theme.css').write_text('@import url("sub/more.css");\np { background-image: url("tile.png") }')
+        css_url = (ext / 'theme.css').as_uri()
+        html = (
+            '<html xmlns="http://www.w3.org/1999/xhtml"><head><title>t</title>'
+            f'<link rel="stylesheet" type="text/css" href="{css_url}"/></head><body><p>x</p></body></html>'
+        )
+        c = self.create_epub([cmi('a.html', html)])
+        reports: list[str] = []
+        self.assertTrue(download_resources(c, reports.append))
+        self.assertIn('Successfully downloaded all resources', reports)
+        self.assertEqual(sum(1 for mt in c.mime_map.values() if mt == 'text/css'), 2)
+        self.assertEqual(sum(1 for mt in c.mime_map.values() if mt == 'image/png'), 2)
+        # Every link in the book now points to a file inside the book
+        for name in c.mime_map:
+            for link in c.iterlinks(name, get_line_numbers=False):
+                if link and name != c.opf_name:
+                    target = c.href_to_name(link, name)
+                    self.assertTrue(target and c.exists(target), f'{link} in {name}')
+
+    def test_ebook_meta_get_cover_is_read_only(self) -> None:
+        from unittest.mock import patch
+
+        from calibre.ebooks.metadata.cli import main as ebook_meta
+        from calibre.utils.img import create_canvas, image_to_data
+
+        html = '<html xmlns="http://www.w3.org/1999/xhtml"><head><title>t</title></head><body><p>x</p></body></html>'
+        cover_data = image_to_data(create_canvas(20, 30, '#ff0000'), fmt='JPEG')
+        raw = create_epub([cmi('c.jpg', cover_data), cmi('a.html', html)], meta_cover='c.jpg', ver=2).getvalue()
+        ep = os.path.join(self.tdir, 'get-cover.epub')
+        with open(ep, 'wb') as f:
+            f.write(raw)
+        cover = os.path.join(self.tdir, 'get-cover.jpg')
+        with patch('calibre.ebooks.metadata.cli.prints'):
+            ebook_meta(['ebook-meta', ep, '--get-cover', cover, '--disallow-rendered-cover'])
+        with open(cover, 'rb') as f:
+            self.assertEqual(f.read(), cover_data)
+        with open(ep, 'rb') as f:
+            self.assertEqual(f.read(), raw)
+
+    def test_ebook_meta_disallow_rendered_cover_when_setting(self) -> None:
+        from unittest.mock import patch
+
+        from calibre.ebooks.metadata.cli import main as ebook_meta
+        from calibre.ebooks.metadata.meta import get_metadata
+        from calibre.utils.img import create_canvas, image_to_data
+
+        html = '<html xmlns="http://www.w3.org/1999/xhtml"><head><title>t</title></head><body><img src="c.jpg" alt="x"/></body></html>'
+        img = image_to_data(create_canvas(20, 30, '#0000ff'), fmt='JPEG')
+        ep = os.path.join(self.tdir, 'no-cover.epub')
+        with open(ep, 'wb') as f:
+            f.write(create_epub([cmi('c.jpg', img), cmi('a.html', html)], ver=2).getvalue())
+        cover = os.path.join(self.tdir, 'no-cover.jpg')
+        with patch('calibre.ebooks.metadata.cli.prints'):
+            ebook_meta(['ebook-meta', ep, '--disallow-rendered-cover', '--get-cover', cover, '--title', 'New title'])
+        self.assertFalse(os.path.exists(cover))
+        with open(ep, 'rb') as f:
+            self.assertEqual(get_metadata(f, 'epub').title, 'New title')
+
     def test_cover_page_metadata(self) -> None:
         from calibre.ebooks.oeb.polish.check.accessibility import MissingAltText, MissingLanguage, check_accessibility
         from calibre.ebooks.oeb.polish.cover import set_cover
@@ -620,6 +758,8 @@ class Structure(BaseTest):
                 '<p>Here is some <b>bold, </b><i>italic, </i><u>underline, </u> text.': '<body>'
                 '<p><span id="1">Here is some <b>bold, </b><i>italic, </i><u>underline, </u> text.</span></p>',
                 '<p>A sentence wrapped\nonto multiple lines.': '<body><p><span id="1">A sentence wrapped\nonto multiple lines.</span></p>',
+                '<p data-calibre-tts="__skip__">Not <em>voiced</em> at all.<p>Read this.': '<body><p data-calibre-tts="__skip__">'
+                'Not <em>voiced</em> at all.</p><p><span id="1">Read this.</span></p>',
             }.items()
         ):
             root = parse(text, namespace_elements=True)
@@ -776,7 +916,61 @@ class Structure(BaseTest):
         self.assertEqual(c.raw_data('a.css'), 'a{color:red;}')
         self.assertEqual(css_errors(), [])
 
-    def test_invalid_id_fix(self) -> None:
+    def test_toc_from_links(self) -> None:
+        from calibre.ebooks.oeb.polish.toc import from_links
+
+        links = ''.join(f'<a href="#missing{i}">m{i}</a>' for i in range(4))
+        body = f'<p>{links}<a href="#real">r</a></p><h2 id="real">x</h2>'
+        page = f'<html xmlns="http://www.w3.org/1999/xhtml"><head><title>t</title></head><body>{body}</body></html>'
+        c = self.create_epub([cmi('a.xhtml', page)], spine=['a.xhtml'])
+        self.assertEqual([(x.title, x.frag) for x in from_links(c)], [('r', 'real')])
+
+        def toc_for(body: str) -> list[tuple[str | None, str | None]]:
+            page = f'<html xmlns="http://www.w3.org/1999/xhtml"><head><title>t</title></head><body>{body}</body></html>'
+            c = self.create_epub([cmi('a.xhtml', page)], spine=['a.xhtml'])
+            return [(x.title, x.frag) for x in from_links(c)]
+
+        # Rejected links must not prevent later valid links from being used
+        self.assertEqual(
+            toc_for('<p><a href="#missing">Intro</a> <a href="#intro">Intro</a> <a href="#end">End</a></p><h1 id="intro">x</h1><h1 id="end">y</h1>'),
+            [('Intro', 'intro'), ('End', 'end')],
+        )
+        self.assertEqual(
+            toc_for('<p><a href="#one">Read</a> <a href="#two">Read</a> <a href="#two">Two</a></p><h1 id="one">x</h1><h1 id="two">y</h1>'),
+            [('Read', 'one'), ('Two', 'two')],
+        )
+
+    def test_toc_from_files(self) -> None:
+        from calibre.ebooks.oeb.polish.toc import from_files
+
+        bodies = (
+            '<!-- note --><h1>Opening chapter</h1><p>First line</p>',
+            '<style>p{color:red}</style><h1>Second</h1>',
+            '<div><h1>Third</h1><p>one</p><p>two</p></div>',
+            '<div>Fourth <b>one</b></div>',
+            '<div><!-- note --><script>x()</script></div>',
+        )
+        names = [f'{i}.xhtml' for i in range(len(bodies))]
+        c = self.create_epub(
+            [cmi(n, f'<html xmlns="http://www.w3.org/1999/xhtml"><head><title>t</title></head><body>{b}</body></html>') for n, b in zip(names, bodies)],
+            spine=names,
+        )
+        self.assertEqual([x.title for x in from_files(c)], ['Opening chapter', 'Second', 'Third', 'Fourth one', '4.xhtml'])
+
+    def test_check_link_fragments(self) -> None:
+        from calibre.ebooks.oeb.polish.check.links import BadDestinationFragment, check_link_destinations
+
+        page = (
+            '<html xmlns="http://www.w3.org/1999/xhtml"><head><title>t</title><meta name="description" content="d"/></head><body>'
+            '<h1 id="chapter-one">x</h1><a name="old">y</a>'
+            '<a href="#chapter%2Done">1</a><a href="#chapter-one">2</a><a href="#old">3</a><a href="#description">4</a><a href="#missing">5</a>'
+            '</body></html>'
+        )
+        c = self.create_epub([cmi('a.xhtml', page)], spine=['a.xhtml'])
+        errors = check_link_destinations(c)
+        self.assertTrue(all(isinstance(e, BadDestinationFragment) for e in errors))
+        self.assertEqual(sorted(e.bad_href for e in errors), ['#description', '#missing'])
+
         from kgcss import rename_ids
 
         from calibre.ebooks.oeb.polish.check.main import fix_errors
@@ -885,6 +1079,17 @@ class Structure(BaseTest):
         classes = result_data['classes']
         assert isinstance(classes, list)
         self.assertEqual({e.cls: e.num_of_matches for e in classes if isinstance(e, ClassEntry)}, {'A': 1, 'b': 2})
+
+        # Classes on preceding siblings used by sibling combinators are counted
+        html = (
+            '<html xmlns="http://www.w3.org/1999/xhtml"><head><style>.lead + p { x: y }</style></head>'
+            '<body><p class="other">a</p><p class="lead">b</p><p>c</p></body></html>'
+        )
+        c = self.create_epub([cmi('a.html', html)])
+        css_data(c, parse_lang_code('en'), result_data)
+        classes = result_data['classes']
+        assert isinstance(classes, list)
+        self.assertEqual({e.cls: e.num_of_matches for e in classes if isinstance(e, ClassEntry)}, {'lead': 1, 'other': 0})
 
     def test_batch_fixes(self) -> None:
         "Test that fixing errors in batches gives the same result as fixing them one by one"
@@ -1004,6 +1209,38 @@ class Structure(BaseTest):
         self.assertEqual(len(items), 1)
         self.assertNotEqual(items[0].get('id'), 'c+.html')
         self.assertEqual(items[0].get('media-type'), 'application/xhtml+xml')
+
+    def test_manifest_fallbacks(self) -> None:
+        "Manifest fallbacks of used resources are used and removing them keeps the fallback chain"
+        from calibre.ebooks.oeb.polish.check.links import DanglingFallback, UnreferencedResource, check_links
+
+        html = '<html xmlns="http://www.w3.org/1999/xhtml"><head><title>t</title></head><body><img src="p.webp" alt="i"/></body></html>'
+        c = self.create_epub([cmi('a.xhtml', html), cmi('p.webp'), cmi('f.gif'), cmi('f.png'), cmi('unused.png')])
+
+        def item(name: str) -> _Element:
+            return c.opf_xpath(f'//opf:manifest/opf:item[@id="{name}"]')[0]
+
+        item('p.webp').set('fallback', 'f.gif')
+        item('f.gif').set('fallback', 'f.png')
+        item('f.png').set('fallback', 'p.webp')  # a cycle
+        c.dirty(c.opf_name)
+
+        def errors(cls: type) -> list[str]:
+            return sorted(e.name for e in check_links(c) if isinstance(e, cls))
+
+        self.assertEqual(errors(UnreferencedResource), ['unused.png'])
+        self.assertEqual(errors(DanglingFallback), [])
+        c.remove_item('f.gif')
+        self.assertEqual(item('p.webp').get('fallback'), 'f.png')
+        self.assertEqual(errors(UnreferencedResource), ['unused.png'])
+        item('p.webp').set('fallback', 'missing')
+        self.assertEqual(errors(UnreferencedResource), ['f.png', 'unused.png'])
+        self.assertEqual(errors(DanglingFallback), [c.opf_name])
+        e = next(e for e in check_links(c) if isinstance(e, DanglingFallback))
+        self.assertTrue(e(c))
+        self.assertIsNone(item('p.webp').get('fallback'))
+        c.remove_item('p.webp')
+        self.assertIsNone(item('f.png').get('fallback'))
 
     def test_links_in_svg(self) -> None:
         "Links in SVG images are found, checked and replaced"
@@ -1495,6 +1732,12 @@ class Structure(BaseTest):
         self.assertIn('a.html', c.dirtied)
         self.assertNotIn('b.html', c.dirtied)
 
+        h = '<html xmlns="http://www.w3.org/1999/xhtml"><head/><body><img src="i.png" alt="" aria-hidden="true" role="presentation"/></body></html>'
+        c = self.create_epub([('h.html', h, None), ('i.png', b'', None)], spine=('h.html',))
+        set_alt_text(c, {('h.html', 0): 'A map'})
+        img = c.parsed('h.html').xpath('//*[local-name()="img"]')[0]
+        self.assertEqual(dict(img.attrib), {'src': 'i.png', 'alt': 'A map'})
+
     def test_accessibility_tool_svg_alt_text(self) -> None:
         from calibre.ebooks.oeb.polish.accessibility import image_uses, set_alt_text
         from calibre.ebooks.oeb.polish.check.accessibility import images_without_alt
@@ -1573,6 +1816,10 @@ class Structure(BaseTest):
         self.assertEqual(ids_without_alt(), [])
         self.assertEqual([u.alt for u in image_uses(c)], ['', '', 'New', 'Cover', 'Shape', 'Dot', 'Referenced'])
 
+        # A title other elements refer to is not changed, a new title is added instead
+        set_alt_text(c, {('a.html', 6): 'Changed'})
+        self.assertEqual([(t.get('id'), t.text) for t in svg_elem('s6')], [(None, 'Changed'), ('t6', 'Referenced'), (None, 'Other')])
+        self.assertEqual(image_uses(c)[-1].alt, 'Changed')
         # Removing a description keeps titles other elements may refer to
         set_alt_text(c, {('a.html', 6): None, ('a.html', 2): None})
         s6 = svg_elem('s6')

@@ -6,6 +6,7 @@ import textwrap
 from contextlib import suppress
 from functools import lru_cache
 from typing import TYPE_CHECKING, Protocol, TypedDict
+from urllib.parse import quote
 
 from qt.core import (
     QAbstractItemView,
@@ -85,7 +86,7 @@ def special_processor(func: SpecialProcessor) -> SpecialProcessor:
 
 @special_processor
 def google_dictionary(word: str) -> str:
-    ans = f'https://www.google.com/search?q=define:{word}'
+    ans = f'https://www.google.com/search?q=define:{quote(word, safe="")}'
     lang = lookup_lang()
     if lang:
         ans += f'#dobc={lang}'
@@ -141,7 +142,7 @@ class SourceEditor(Dialog):
         l.addRow(_('&URL:'), u)
         if self.initial_url:
             u.setText(self.initial_url)
-        la = QLabel(_('The URL template must starts with https:// and have {word} in it which will be replaced by the actual query'))
+        la = QLabel(_('The URL template must start with https:// or http:// and have {word} in it which will be replaced by the actual query'))
         la.setWordWrap(True)
         l.addRow(la)
         l.addRow(self.bb)
@@ -173,7 +174,7 @@ class SourceEditor(Dialog):
             error_dialog(self, _('No name'), _('You must specify a URL'), show=True)
             return
         if not self.url.startswith('http://') and not self.url.startswith('https://'):
-            error_dialog(self, _('Invalid URL'), _('The URL must start with https://'), show=True)
+            error_dialog(self, _('Invalid URL'), _('The URL must start with https:// or http://'), show=True)
             return
         if '{word}' not in self.url:
             error_dialog(self, _('Invalid URL'), _('The URL must contain the placeholder {word}'), show=True)
@@ -441,8 +442,9 @@ class Lookup(QTabWidget):
         a.setToolTip(
             textwrap.fill(
                 _(
-                    'Automatically update the displayed result when selected text in the book changes. With this disabled'
-                    ' the lookup is changed only when clicking the Refresh button.'
+                    'Automatically update the displayed result when selected text in the book changes. With this disabled,'
+                    ' selecting text alone does not change the lookup, but clicking the Refresh button, reopening the'
+                    ' Lookup panel or changing the source will look up the currently selected text.'
                 )
             )
         )
@@ -584,7 +586,7 @@ class Lookup(QTabWidget):
             sp = self.special_processor
             if sp is None:
                 assert self.current_source is not None
-                url = self.current_source.format(word=query)
+                url = self.current_source.format(word=quote(query, safe=''))
             else:
                 url = sp(query)
 

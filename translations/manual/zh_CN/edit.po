@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-12 02:31+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2016-02-29 11:58+0000\n"
 "Last-Translator: RERBIN MA, 2025-2026\n"
 "Language-Team: Chinese (China) (http://app.transifex.com/calibre/calibre/language/zh_CN/)\n"
@@ -512,10 +512,20 @@ msgid ""
 msgstr "发现的任何问题都会报告在一个漂亮且易于使用的列表中。 单击列表中的任何条目会显示有关该错误的一些帮助，并为您提供自动修复该错误的选项，如果该错误可以自动修复。 您还可以双击错误以在编辑器中打开错误位置，以便您可以自行修复。"
 
 #: ../../../__w/calibre/calibre/manual/edit.rst:339
+msgid ""
+"If there is a type of problem you do not care about, click the "
+":guilabel:`Skip problems of this type` link in the help for that error. All "
+"problems of that type will no longer be reported. When some types of "
+"problems are being skipped, an entry at the bottom of the list says so. "
+"Click it to see the list of skipped problem types and un-skip any of them. "
+"Errors that prevent the book from being parsed cannot be skipped."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:346
 msgid "Some of the checks performed are:"
 msgstr "执行的一些检查包括："
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:341
+#: ../../../__w/calibre/calibre/manual/edit.rst:348
 msgid ""
 "Malformed HTML markup. Any HTML markup that does not parse as well-formed "
 "XML is reported. Correcting it will ensure that your markup works as "
@@ -526,7 +536,7 @@ msgid ""
 "which is highly fault tolerant and then converting to well formed XML."
 msgstr "HTML 标记格式错误。 任何不能解析为格式良好的 XML 的 HTML 标记都会被报告。 纠正它将确保您的标记在所有上下文中都能按预期工作。 calibre 还可以自动修复这些错误，但自动修复有时会产生意想不到的效果，因此请谨慎使用。 与往常一样，在自动修复之前会创建一个检查点，以便您可以轻松恢复所有更改。 自动修复的工作原理是使用 HTML5 算法解析标记，该算法具有高度容错性，然后转换为格式良好的 XML。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:350
+#: ../../../__w/calibre/calibre/manual/edit.rst:357
 msgid ""
 "Malformed or unknown CSS styles. Any CSS that is not valid or that has "
 "properties not defined in the CSS 2.1 standard (plus a few from CSS 3) are "
@@ -534,36 +544,52 @@ msgid ""
 "<style> tags in HTML files."
 msgstr "CSS 样式格式错误或未知。 任何无效的 CSS 或具有 CSS 2.1 标准（以及 CSS 3 中的一些）中未定义的属性的 CSS 都会被报告。 所有样式表、内联样式属性和 HTML 文件中的<style> 标签均检查 CSS。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:355
+#: ../../../__w/calibre/calibre/manual/edit.rst:362
 msgid ""
 "Broken links. Links that point to files inside the book that are missing are"
 " reported."
 msgstr "损坏的链接。 报告指向书中丢失的文件的链接。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:358
+#: ../../../__w/calibre/calibre/manual/edit.rst:365
 msgid ""
 "Unreferenced files. Files in the book that are not referenced by any other "
 "file or are not in the spine are reported."
 msgstr "未引用的文件。 报告书中未被任何其他文件引用或不在 书脊中的文件。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:361
+#: ../../../__w/calibre/calibre/manual/edit.rst:368
 msgid ""
 "Various common problems in OPF files such as duplicate spine or manifest "
 "items, broken idrefs or meta cover tags, missing required sections and so "
 "on."
 msgstr "OPF 文件中的各种常见问题，例如重复的 书脊或清单项、损坏的 idref 或元覆盖标签、缺少必需的部分等。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:365
+#: ../../../__w/calibre/calibre/manual/edit.rst:372
 msgid ""
 "Various compatibility checks for known problems that can cause the book to "
 "malfunction on reader devices."
 msgstr "针对可能导致图书在阅读器设备上出现故障的已知问题进行各种兼容性检查。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:369
+#: ../../../__w/calibre/calibre/manual/edit.rst:375
+msgid ""
+"Accessibility problems, based on the `EPUB Accessibility "
+"<https://www.w3.org/TR/epub-a11y-11/>`_ specification. Images, including SVG"
+" images, without alternative text, HTML files that do not specify their "
+"language and headings that skip levels are reported. For EPUB 3 books, "
+"missing accessibility metadata and elements whose ``epub:type`` has a "
+"corresponding ARIA role, such as ``doc-noteref`` for ``noteref``, but that "
+"do not have a ``role`` attribute, are also reported. Screen readers rely on "
+"the ``role`` attribute, not ``epub:type``. The language of the HTML files "
+"can be set automatically to the language of the book and the missing roles "
+"can be added automatically. These checks are only run if you turn on the "
+":guilabel:`Check for accessibility problems` option below the list of "
+"problems."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:390
 msgid "Adding a cover"
 msgstr "正在添加封面"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:371
+#: ../../../__w/calibre/calibre/manual/edit.rst:392
 msgid ""
 "You can easily add a cover to the book via :guilabel:`Tools->Add cover`. "
 "This allows you to either choose an existing image in the book as the cover "
@@ -574,11 +600,11 @@ msgid ""
 "the OPF."
 msgstr "您可以通过“工具->添加封面”轻松为书籍添加封面。 这允许您选择书中的现有图像作为封面，或将新图像导入书中并将其设为封面。 编辑 EPUB 文件时，会自动生成封面的 HTML 包装器。 如果在书中找到现有封面，则将其替换。 该工具还会自动将封面文件正确标记为 OPF 中的封面。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:380
+#: ../../../__w/calibre/calibre/manual/edit.rst:401
 msgid "Embedding referenced fonts"
 msgstr "嵌入使用到的字体"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:382
+#: ../../../__w/calibre/calibre/manual/edit.rst:403
 msgid ""
 "Accessed via :guilabel:`Tools->Embed reference fonts`, this tool finds all "
 "fonts referenced in the book and if they are not already embedded, searches "
@@ -587,11 +613,11 @@ msgid ""
 "licensed fonts, before doing this."
 msgstr "通过“工具->嵌入参考字体”访问，该工具会查找书中引用的所有字体，如果尚未嵌入，则会在您的计算机中搜索它们，如果找到，并将其嵌入到书中。 在执行此操作之前，请确保您拥有嵌入商业许可字体所需的版权。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:389
+#: ../../../__w/calibre/calibre/manual/edit.rst:410
 msgid "Subsetting embedded fonts"
 msgstr "子集化嵌入字体"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:391
+#: ../../../__w/calibre/calibre/manual/edit.rst:412
 msgid ""
 "Accessed via :guilabel:`Tools->Subset embedded fonts`, this tool reduces all"
 " the fonts in the book to only contain glyphs for the text actually present "
@@ -601,11 +627,11 @@ msgid ""
 "work for the new text. So do this only as the last step in your workflow."
 msgstr "通过“工具->子集嵌入字体”访问，该工具将书中的所有字体减少到仅包含书中实际存在的文本的字形。 这通常会将字体文件的大小减少约 50%。 但是，请注意，一旦字体成为子集，如果您添加的新文本的字符以前不存在于子集字体中，则该字体将不适用于新文本。 因此，仅将此作为工作流程的最后一步。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:399
+#: ../../../__w/calibre/calibre/manual/edit.rst:420
 msgid "Smartening punctuation"
 msgstr "规范标点"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:401
+#: ../../../__w/calibre/calibre/manual/edit.rst:422
 msgid ""
 "Convert plain text dashes, ellipsis, quotes, multiple hyphens, etc. into "
 "their typographically correct equivalents. Note that the algorithm can "
@@ -614,40 +640,40 @@ msgid ""
 "punctuation`."
 msgstr "将纯文本破折号、省略号、引号、多个连字符等转换为印刷正确的等效内容。 请注意，该算法有时会生成不正确的结果，尤其是在缩写开头涉及单引号时。 通过“工具->智能标点符号”访问。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:408
+#: ../../../__w/calibre/calibre/manual/edit.rst:429
 msgid "Transforming CSS properties"
 msgstr "转换 CSS 属性"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:410
+#: ../../../__w/calibre/calibre/manual/edit.rst:431
 msgid ""
 "Create rules to transform the styling of the book. For example, create a "
 "rule to convert all red text to green or to double the font size of all text"
 " in the book or make text of a certain font family italic, etc."
 msgstr "创建规则来改变书籍的样式。 例如，创建一条规则将所有红色文本转换为绿色，或者将书中所有文本的字体大小加倍，或者将特定字体系列的文本设置为斜体等。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:414
+#: ../../../__w/calibre/calibre/manual/edit.rst:435
 msgid ""
 "Creating the rules is simple, the rules follow a natural language format, "
 "that looks like:"
 msgstr "创建规则很简单，规则遵循自然语言格式，如下所示："
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:417
+#: ../../../__w/calibre/calibre/manual/edit.rst:438
 msgid "If the property *color* is *red* *change* it to *green*"
 msgstr "如果属性*颜色*是*红色*，将其*更改*为*绿色*"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:418
+#: ../../../__w/calibre/calibre/manual/edit.rst:439
 msgid "If the property *font-size* is *any value* *multiply* the value by *2*"
 msgstr "如果属性 *font-size* 是 *任何值* *将该值乘以 *2*"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:420
+#: ../../../__w/calibre/calibre/manual/edit.rst:441
 msgid "Accessed via :guilabel:`Tools->Transform styles`."
 msgstr "通过“工具->变换样式”访问。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:423
+#: ../../../__w/calibre/calibre/manual/edit.rst:444
 msgid "Removing unused CSS rules"
 msgstr "移除无用的 CSS 规则"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:425
+#: ../../../__w/calibre/calibre/manual/edit.rst:446
 msgid ""
 "Remove all unused CSS rules from stylesheets and <style> tags. Some books "
 "created from production templates can have a large number of extra CSS rules"
@@ -656,11 +682,11 @@ msgid ""
 " unused CSS`."
 msgstr "从样式表和 <style> 标签中删除所有未使用的 CSS 规则。 一些从生产模板创建的书籍可能具有大量与任何实际内容不匹配的额外 CSS 规则。 这些额外的规则可能会减慢需要处理所有规则的读者的速度。 通过“工具->删除未使用的 CSS”访问。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:432
+#: ../../../__w/calibre/calibre/manual/edit.rst:453
 msgid "Fixing HTML"
 msgstr "正在修正HTML"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:434
+#: ../../../__w/calibre/calibre/manual/edit.rst:455
 msgid ""
 "This tool simply converts HTML that cannot be parsed as XML into well-formed"
 " XML. It is very common in e-books to have non-well-formed XML, so this tool"
@@ -672,11 +698,11 @@ msgid ""
 " the HTML. Accessed via :guilabel:`Tools->Fix HTML`."
 msgstr "该工具只是将无法解析为 XML 的 HTML 转换为格式良好的 XML。 在电子书中，格式不正确的 XML 很常见，因此该工具只是自动执行修复此类 HTML 的过程。 该工具的工作原理是使用 HTML5 算法（所有现代浏览器中使用的算法）解析 HTML，然后将结果转换为 XML。 请注意，自动修复有时会产生违反直觉的结果。 如果您愿意，可以使用上面讨论的 Check Book 工具来查找并手动更正 HTML 中的问题。 通过“工具->修复 HTML”访问。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:444
+#: ../../../__w/calibre/calibre/manual/edit.rst:465
 msgid "Beautifying files"
 msgstr "美化文件"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:446
+#: ../../../__w/calibre/calibre/manual/edit.rst:467
 msgid ""
 "This tool is used to auto-format all HTML and CSS files so that they \"look "
 "pretty\". The code is auto-indented so that it lines up nicely, blank lines "
@@ -686,7 +712,7 @@ msgid ""
 "then run beautify.  Accessed via :guilabel:`Tools->Beautify all files`."
 msgstr "该工具用于自动格式化所有 HTML 和 CSS 文件，使它们“看起来很漂亮”。 代码会自动缩进，以便很好地排列，在适当的位置插入空行等等。 请注意，美化还会自动修复损坏的 HTML/CSS。 因此，如果您不想执行任何自动修复，请先使用检查簿工具修复所有问题，然后再运行美化。 通过“工具->美化所有文件”访问。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:454
+#: ../../../__w/calibre/calibre/manual/edit.rst:475
 msgid ""
 "In HTML any text can have significant whitespace, via the CSS white-space "
 "directive. Therefore, beautification could potentially change the rendering "
@@ -700,11 +726,11 @@ msgid ""
 "Tidy <https://infohound.net/tidy/>`_."
 msgstr "在 HTML 中，通过 CSS 空白指令，任何文本都可以具有显着的空白。 因此，美化可能会改变 HTML 的呈现。 为了尽可能避免这种情况，美化算法仅美化包含其他块级标签的块级标签。 因此，例如，<p> 标记内的文本不会更改其空格。 但是只包含其他<p>和 <div> 标签的<body>标签将会被美化。 这有时意味着特定文件不会受到美化的影响，因为它没有合适的块级标签。 在这种情况下，您可以尝试不同的美化工具，这些工具不太仔细，例如：`HTML Tidy <https://infohound.net/tidy/>`_。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:467
+#: ../../../__w/calibre/calibre/manual/edit.rst:488
 msgid "Inserting an inline Table of Contents"
 msgstr "插入内联目录"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:469
+#: ../../../__w/calibre/calibre/manual/edit.rst:490
 msgid ""
 "Normally in e-books, the Table of Contents is separate from the main text "
 "and is typically accessed via a special Table of Contents button/menu in the"
@@ -713,7 +739,7 @@ msgid ""
 "generated based on the currently defined Table of Contents."
 msgstr "通常在电子书中，目录与正文是分开的，并且通常通过电子书阅读设备中的特殊目录按钮/菜单来访问。 您还可以让 calibre 自动生成*内联*目录，该目录成为书籍文本的一部分。 它是根据当前定义的目录生成的。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:475
+#: ../../../__w/calibre/calibre/manual/edit.rst:496
 msgid ""
 "If you use this tool multiple times, each invocation will cause the "
 "previously created inline Table of Contents to be replaced. The tool can be "
@@ -721,11 +747,11 @@ msgid ""
 "Contents`."
 msgstr "如果多次使用此工具，每次调用都会导致先前创建的内联目录被替换。 可以通过“工具->目录->插入内联目录”访问该工具。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:480
+#: ../../../__w/calibre/calibre/manual/edit.rst:501
 msgid "Setting Semantics"
 msgstr "正在设置语义"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:482
+#: ../../../__w/calibre/calibre/manual/edit.rst:503
 msgid ""
 "This tool is used to set *semantics* in EPUB files. Semantics are simply, "
 "links in the OPF file that identify certain locations in the book as having "
@@ -736,11 +762,79 @@ msgid ""
 "semantics`."
 msgstr "该工具用于设置 EPUB 文件中的*语义*。 语义很简单，就是 OPF 文件中的链接，用于将书中的某些位置标识为具有特殊含义。 您可以使用它们来识别前言、奉献、封面、目录等。只需选择要指定的语义信息类型，然后选择链接应指向的书中位置。 可以通过“工具->设置语义”访问该工具。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:490
+#: ../../../__w/calibre/calibre/manual/edit.rst:511
+msgid "Making the book accessible"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:513
+msgid ""
+"This tool helps make the book accessible to readers with disabilities, such "
+"as people using screen readers. It can be accessed via "
+":guilabel:`Tools->Accessibility` and has three tabs:"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:517
+msgid ":guilabel:`Language`"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:518
+msgid ""
+"Set the languages of the book. Screen readers and text-to-speech engines use"
+" the language to pronounce the text correctly. You can also set the language"
+" of the HTML files in the book to the main language of the book, either only"
+" for the files that do not specify a language or for all files."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:523
+msgid ":guilabel:`Image descriptions`"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:524
+msgid ""
+"Images should have a description, called *alternative text*, for readers who"
+" cannot see them. This lists every image in the book, in reading order, "
+"including SVG images inside the HTML files, along with its current "
+"description, so you can add or change descriptions for all of them in one "
+"place. The description of an SVG image is stored in its ``<title>`` element,"
+" or its ``aria-label`` attribute if it already has one. Selecting an image "
+"shows a larger preview along with the text near the image in the book, to "
+"help you describe it. Images that are purely decorative, such as ornaments "
+"and scene separators, should be marked as :guilabel:`Decorative` so that "
+"screen readers skip them. If the same image is used in several places, you "
+"can use the :guilabel:`Use for all uses of this image` button to copy its "
+"description to all of them."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:537
+msgid ":guilabel:`Accessibility metadata`"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:538
+msgid ""
+"EPUB 3 books can describe how accessible they are with accessibility "
+"metadata, as required by the `EPUB Accessibility "
+"<https://www.w3.org/TR/epub-a11y-11/>`_ specification. Reading systems and "
+"online stores show this information to readers. Here you can set a short "
+"summary of the accessibility of the book, the ways the content is presented "
+"(text, images, audio, etc.), which of these are enough to understand all of "
+"the content, accessibility features such as alternative text for images or a"
+" page list, whether the book contains hazards such as flashing content, and "
+"the accessibility standard the book conforms to. Only claim what is actually"
+" true of the book."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:549
+msgid ""
+"Only the things you actually change are written to the book, and all the "
+"changes can be undone together with the :guilabel:`Revert to` checkpoint "
+"that is created."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:554
 msgid "Filtering style information"
 msgstr "过滤样式信息"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:492
+#: ../../../__w/calibre/calibre/manual/edit.rst:556
 msgid ""
 "This tool can be used to easily remove specified CSS style properties from "
 "the entire book. You can tell it what properties you want removed, for "
@@ -751,22 +845,22 @@ msgid ""
 "tool can be accessed via :guilabel:`Tools->Filter style information`."
 msgstr "该工具可用于轻松地从整本书中删除指定的 CSS 样式属性。 你可以告诉它你想要删除哪些属性，例如“颜色、背景颜色、行高”，它会从它们出现的任何地方删除它们——样式表、“<style>”标签和内联“ style`` 属性。 删除样式信息后，将显示所有所做更改的摘要，以便您可以准确地看到更改的内容。 可以通过“工具->过滤样式信息”访问该工具。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:502
+#: ../../../__w/calibre/calibre/manual/edit.rst:566
 msgid "Upgrading the book's internals"
 msgstr "升级本书的内部结构"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:504
+#: ../../../__w/calibre/calibre/manual/edit.rst:568
 msgid ""
 "This tool can be used to upgrade the book's internals, if possible. For "
 "instance it will upgrade EPUB 2 books to EPUB 3 books. The tool can be "
 "accessed via :guilabel:`Upgrade book internals`."
 msgstr "如果可能的话，该工具可用于升级本书的内部结构。 例如，它将 EPUB 2 图书升级为 EPUB 3 图书。 该工具可以通过“升级图书内部结构”来访问。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:511
+#: ../../../__w/calibre/calibre/manual/edit.rst:575
 msgid "Checkpoints"
 msgstr "还原点"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:513
+#: ../../../__w/calibre/calibre/manual/edit.rst:577
 msgid ""
 ":guilabel:`Checkpoints` are a way to mark the current state of the book as "
 "\"special\". You can then go on to do whatever changes you want to the book "
@@ -775,13 +869,13 @@ msgid ""
 "automated tools described in the previous section."
 msgstr "“检查点”是一种将书籍当前状态标记为“特殊”的方法。 然后，您可以继续对本书进行任何您想要的更改，如果您不喜欢结果，请返回到检查点状态。 每次运行上一节中描述的任何自动化工具时，都会自动创建检查点。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:519
+#: ../../../__w/calibre/calibre/manual/edit.rst:583
 msgid ""
 "You can create a checkpoint via :guilabel:`Edit->Create checkpoint`. And go "
 "back to a previous checkpoint with :guilabel:`Edit->Revert to ...`"
 msgstr "您可以通过“编辑->创建检查点”创建检查点。 并使用“编辑->恢复到...”返回到上一个检查点"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:522
+#: ../../../__w/calibre/calibre/manual/edit.rst:586
 msgid ""
 "The check pointing functionality is in addition to the normal Undo/redo "
 "mechanism when editing individual files. Checkpoints are needed for when "
@@ -789,7 +883,7 @@ msgid ""
 "able to revert a large group of related changes as a whole."
 msgstr "检查点功能是编辑单个文件时正常撤消/重做机制之外的功能。 当更改分布在书中的多个文件中或当您希望能够整体恢复一大组相关更改时，需要检查点。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:527
+#: ../../../__w/calibre/calibre/manual/edit.rst:591
 msgid ""
 "You can see a list of available checkpoints via "
 ":guilabel:`View->Checkpoints`. You can compare the current state of the book"
@@ -799,15 +893,27 @@ msgid ""
 "undoing all changes since that checkpoint was created."
 msgstr "您可以通过“视图->检查点”查看可用检查点的列表。 您可以使用“diff”工具将书籍的当前状态与指定的检查点进行比较 - 通过选择感兴趣的检查点并单击“比较”按钮。 “恢复到”按钮将书籍恢复到选定的检查点，撤消自创建该检查点以来的所有更改。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:535
+#: ../../../__w/calibre/calibre/manual/edit.rst:598
+msgid ""
+"Note that checkpoints are temporary. They are not saved with the book, so "
+"when you close the book and open it again, you start with a new, empty list "
+"of checkpoints. The editor keeps at most 100 states in the list, including "
+"the current state, older checkpoints, whether created by you or "
+"automatically, are discarded once this limit is reached. Also, if you revert"
+" to a checkpoint and then create a new checkpoint, all checkpoints that came"
+" after the one you reverted to are discarded. To keep a version of the book "
+"for later use, save a copy of it with :guilabel:`File->Save a copy`."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:608
 msgid "The Live preview panel"
 msgstr "实时预览面板"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:537
+#: ../../../__w/calibre/calibre/manual/edit.rst:610
 msgid "The Live preview panel showing a rendering of the current file"
 msgstr "显示当前文件渲染的实时预览面板"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:541
+#: ../../../__w/calibre/calibre/manual/edit.rst:614
 msgid ""
 "The live preview panel shows you the changes you are making live (with a "
 "second or two of delay). As you edit HTML or CSS files, the preview panel is"
@@ -819,7 +925,7 @@ msgid ""
 " will be opened in the edit and the preview panel, automatically."
 msgstr "“实时预览”面板可以实时显示您所做的更改（会有 1 到 2 秒的延迟）。当您编辑 HTML 或 CSS 文件时，预览面板会自动更新以反映这些改动。当您在编辑器中移动光标时，预览面板会跟踪光标位置，并为您跳转到书中对应的位置。反之，在预览面板中点击某个位置，编辑器中的光标也会自动定位到您点击的元素上。如果您点击了一个指向书中其他文件的链接，该文件会自动在编辑器和预览面板中同步打开。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:550
+#: ../../../__w/calibre/calibre/manual/edit.rst:623
 msgid ""
 "You can turn off the automatic syncing of position and live preview of "
 "changes -- by buttons under the preview panel. The live update of the "
@@ -828,7 +934,7 @@ msgid ""
 "render."
 msgstr "您可以通过预览面板下的按钮关闭位置自动同步和更改的实时预览。 预览面板的实时更新仅在您未在编辑器中主动输入时发生，以免在等待预览渲染时分散您的注意力或减慢您的速度。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:555
+#: ../../../__w/calibre/calibre/manual/edit.rst:628
 msgid ""
 "The preview panel shows you how the text will look when viewed. However, the"
 " preview panel is not a substitute for actually testing your book on an "
@@ -840,18 +946,18 @@ msgid ""
 "reader device or software emulator."
 msgstr "预览面板向您显示文本在查看时的外观。 但是，预览面板并不能替代在实际阅读器设备上实际测试您的图书。 它比实际读者的能力更强，也更弱。 它比大多数阅读器设备更好地容忍错误和草率标记。 它还不会显示页边距、分页符和使用字体名称别名的嵌入字体。 在阅读本书时使用预览面板，但完成后，请在实际的阅读器设备或软件模拟器中查看它。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:564
+#: ../../../__w/calibre/calibre/manual/edit.rst:637
 msgid ""
 "The preview panel does not support embedded fonts if the name of the font "
 "inside the font file does not match the name in the CSS @font-face rule. You"
 " can use the Check Book tool to quickly find and fix any such problem fonts."
 msgstr "如果字体文件中的字体名称与 CSS @font-face 规则中的名称不匹配，则预览面板不支持嵌入字体。 您可以使用检查簿工具快速查找并修复任何此类问题字体。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:570
+#: ../../../__w/calibre/calibre/manual/edit.rst:643
 msgid "Splitting HTML files"
 msgstr "分割HTML文件"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:574
+#: ../../../__w/calibre/calibre/manual/edit.rst:647
 msgid ""
 "One, perhaps non-obvious, use of the preview panel is to split long HTML "
 "files. While viewing the file you want to split, click the :guilabel:`Split "
@@ -862,18 +968,18 @@ msgid ""
 "be performed."
 msgstr "预览面板的一种用途是分割长 HTML 文件，也许不是显而易见的。 查看要拆分的文件时，单击预览面板 |spmb| 下的“拆分模式”按钮。 然后只需将鼠标移动到要分割文件的位置并单击即可。 当您移动鼠标时，一条粗绿线将准确显示分割发生的位置。 找到所需位置后，只需单击即可执行分割。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:572
+#: ../../../__w/calibre/calibre/manual/edit.rst:645
 msgid "spmb"
 msgstr "预览面板"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:581
+#: ../../../__w/calibre/calibre/manual/edit.rst:654
 msgid ""
 "Splitting the file will automatically update all links and references that "
 "pointed into the bottom half of the file and will open the newly split file "
 "in an editor."
 msgstr "拆分文件将自动更新指向文件下半部分的所有链接和引用，并将在编辑器中打开新拆分的文件。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:585
+#: ../../../__w/calibre/calibre/manual/edit.rst:658
 msgid ""
 "You can also split a single HTML file at multiple locations automatically, "
 "by right clicking inside the file in the editor and choosing "
@@ -882,15 +988,15 @@ msgid ""
 "on."
 msgstr "您还可以通过在编辑器中右键单击文件内部并选择“在多个位置拆分”来自动在多个位置拆分单个 HTML 文件。 这将允许您轻松地在所有标题标签或具有特定类别的所有标签等处拆分大文件。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:595
+#: ../../../__w/calibre/calibre/manual/edit.rst:668
 msgid "The Live CSS panel"
 msgstr "实时 CSS 面板"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:597
+#: ../../../__w/calibre/calibre/manual/edit.rst:670
 msgid "The Live CSS panel showing the styles for the current element"
 msgstr "显示当前元素样式的实时 CSS 面板"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:602
+#: ../../../__w/calibre/calibre/manual/edit.rst:675
 msgid ""
 "The :guilabel:`Live CSS` panel shows you all the style rules that apply to "
 "the tag you are currently editing. The name of tag, along with its line "
@@ -898,7 +1004,7 @@ msgid ""
 "rules."
 msgstr "“实时CSS”面板向您显示适用于您当前正在编辑的标签的所有样式规则。 显示标签的名称及其在编辑器中的行号，后面是匹配样式规则的列表。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:606
+#: ../../../__w/calibre/calibre/manual/edit.rst:679
 msgid ""
 "It is a great way to quickly see which style rules apply to any tag. The "
 "view also has clickable links (in blue), which take you directly to the "
@@ -907,30 +1013,30 @@ msgid ""
 "rules that are inherited from parent tags are shown."
 msgstr "这是快速查看哪些样式规则适用于任何 标签的好方法。 该视图还有可单击的链接（蓝色），如果您希望对样式规则进行任何更改，可以直接转到定义样式的位置。 显示直接应用于标记的样式规则以及从父标记继承的规则。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:612
+#: ../../../__w/calibre/calibre/manual/edit.rst:685
 msgid ""
 "The panel also shows you what the finally calculated styles for the tag are."
 " Properties in the list that are superseded by higher priority rules are "
 "shown with a line through them."
 msgstr "该面板还向您显示最终计算出的标签样式。 列表中被更高优先级规则取代的属性用一条线显示。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:616
+#: ../../../__w/calibre/calibre/manual/edit.rst:689
 msgid "You can enable the Live CSS panel via :guilabel:`View->Live CSS`."
 msgstr "您可以通过“视图->实时CSS”启用实时CSS 面板。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:623
+#: ../../../__w/calibre/calibre/manual/edit.rst:696
 msgid "Miscellaneous tools"
 msgstr "杂项工具"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:625
+#: ../../../__w/calibre/calibre/manual/edit.rst:698
 msgid "There are a few more tools that can be useful while you edit the book."
 msgstr "在您编辑本书时，还有一些有用的工具。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:628
+#: ../../../__w/calibre/calibre/manual/edit.rst:701
 msgid "The Table of Contents view"
 msgstr "目录视图"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:630
+#: ../../../__w/calibre/calibre/manual/edit.rst:703
 msgid ""
 "The Table of Contents view shows you the current table of contents in the "
 "book. Double clicking on any entry opens the place that entry points to in "
@@ -939,19 +1045,19 @@ msgid ""
 ":guilabel:`View->Table of Contents`."
 msgstr "目录视图显示书中当前的目录。 双击任何条目会在编辑器中打开该条目所指向的位置。 您可以右键单击以编辑目录、刷新视图或展开/折叠所有项目。 通过“视图->目录”访问此视图。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:637
+#: ../../../__w/calibre/calibre/manual/edit.rst:710
 msgid "Checking the spelling of words in the book"
 msgstr "检查图书中单词的拼写"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:639
+#: ../../../__w/calibre/calibre/manual/edit.rst:712
 msgid "You can run a spelling checker via :guilabel:`Tools->Check spelling`."
 msgstr "您可以通过“工具->检查拼写”运行拼写检查器。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:641
+#: ../../../__w/calibre/calibre/manual/edit.rst:714
 msgid "The Check spelling tool"
 msgstr "检查拼写工具"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:646
+#: ../../../__w/calibre/calibre/manual/edit.rst:719
 msgid ""
 "Words are shown with the number of times they occur in the book and the "
 "language the word belongs to. Language information is taken from the books "
@@ -962,14 +1068,14 @@ msgid ""
 "English::"
 msgstr "单词会显示它们在书中出现的次数以及该单词所属的语言。 语言信息取自书籍元数据和 HTML 文件中的“lang”属性。 这使得拼写检查器即使在包含多种语言文本的书籍上也能正常工作。 例如，在以下 HTML 摘录中，将使用美式英语检查单词 color，使用英式英语检查单词 color："
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:656
+#: ../../../__w/calibre/calibre/manual/edit.rst:729
 msgid ""
 "You can double click a word to highlight the next occurrence of that word in"
 " the editor. This is useful if you wish to manually edit the word, or see "
 "what context it is in."
 msgstr "您可以双击某个单词以突出显示该单词在编辑器中下一次出现的位置。 如果您希望手动编辑单词或查看它所处的上下文，这非常有用。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:660
+#: ../../../__w/calibre/calibre/manual/edit.rst:733
 msgid ""
 "To change a word, simply double click one of the suggested alternative "
 "spellings on the right, or type in your own corrected spelling and click the"
@@ -979,7 +1085,7 @@ msgid ""
 "menu."
 msgstr "要更改单词，只需双击右侧建议的替代拼写之一，或者输入您自己更正的拼写，然后单击“将所选单词更改为”按钮。 这将替换书中出现的所有单词。 您还可以右键单击主单词列表中的单词，从右键菜单中方便地更改单词。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:666
+#: ../../../__w/calibre/calibre/manual/edit.rst:739
 msgid ""
 "You can have the spelling checker ignore a word for the current session by "
 "clicking the :guilabel:`Ignore` button. You can also add a word to the user "
@@ -988,7 +1094,7 @@ msgid ""
 "dictionary you want the word added to."
 msgstr "您可以通过单击“忽略”按钮让拼写检查器忽略当前会话的单词。 您还可以通过单击“添加到词典”按钮将单词添加到用户词典中。 拼写检查器支持多个用户词典，因此您可以选择要将单词添加到的词典。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:672
+#: ../../../__w/calibre/calibre/manual/edit.rst:745
 msgid ""
 "You can also have the spelling checker display all the words in your book, "
 "not just the incorrectly spelled ones. This is useful to see what words are "
@@ -996,7 +1102,7 @@ msgid ""
 "individual words."
 msgstr "您还可以让拼写检查器显示书中的所有单词，而不仅仅是拼写错误的单词。 这对于查看书中最常见的单词以及对单个单词进行简单搜索和替换非常有用。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:677
+#: ../../../__w/calibre/calibre/manual/edit.rst:750
 msgid ""
 "If you make any changes to the book by editing files while the spell check "
 "tool is open, you should click the :guilabel:`Refresh` button in the Spell "
@@ -1004,18 +1110,18 @@ msgid ""
 "you could lose the changes you have made in the editor."
 msgstr "如果您在拼写检查工具打开时通过编辑文件对图书进行任何更改，则应单击拼写检查工具中的“刷新”按钮。 如果您不这样做并继续使用拼写检查工具，您可能会丢失在编辑器中所做的更改。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:683
+#: ../../../__w/calibre/calibre/manual/edit.rst:756
 msgid ""
 "To exclude an individual file from being spell checked when running the "
 "spell check tool, you can use the :guilabel:`Exclude files` button or add "
 "the following comment just under the opening tag in the file::"
 msgstr "要在运行拼写检查工具时排除单个文件进行拼写检查，您可以使用“排除文件”按钮或在文件的开始 标记下方添加以下注释："
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:691
+#: ../../../__w/calibre/calibre/manual/edit.rst:764
 msgid "Adding new dictionaries"
 msgstr "正在添加新的字典"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:693
+#: ../../../__w/calibre/calibre/manual/edit.rst:766
 msgid ""
 "The spelling checker comes with builtin dictionaries for the English and "
 "Spanish languages. You can install your own dictionaries via "
@@ -1025,11 +1131,88 @@ msgid ""
 "Extensions repository <https://extensions.libreoffice.org/?Tags%5B%5D=50>`_."
 msgstr "拼写检查器附带英语和西班牙语的内置词典。 您可以通过“首选项->编辑器->管理拼写词典”安装自己的词典。 拼写检查器可以使用 LibreOffice 程序中的词典（.oxt 格式）。 您可以从“LibreOffice 扩展存储库 <https://extensions.libreoffice.org/?Tags%5B%5D=50>”下载这些词典。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:702
+#: ../../../__w/calibre/calibre/manual/edit.rst:775
+msgid "Checking the grammar of the book"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:777
+msgid ""
+"As you edit HTML files, grammar, style and typography issues are underlined "
+"in the code view. Right click on an underlined issue to replace its text "
+"with one of the suggested corrections, ignore the issue for the current "
+"session, stop checking for that kind of issue altogether, or see an "
+"explanation of it. Hovering the mouse over an issue shows a description of "
+"it, and pressing :kbd:`Shift+F8` jumps to the next issue in the current "
+"file. Corrections are made only to the text, so formatting such as bold and "
+"italics is preserved. You can turn off the underlining in "
+":guilabel:`Preferences->Editor settings`."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:786
+msgid ""
+"You can see all the issues in the book with :guilabel:`Tools->Check grammar`"
+" (:kbd:`Shift+F7`). Select an issue to see an explanation of it and the "
+"suggested replacements, then click :guilabel:`Change` to correct it, or "
+":guilabel:`Show in editor` to edit the text yourself. The list of issues can"
+" be filtered by text and by the type of issue. Issues can be ignored for the"
+" current session, and rules that find issues you are not interested in can "
+"be disabled, and enabled again with the :guilabel:`Manage disabled rules` "
+"button. The :guilabel:`Picky` option also checks for stylistic issues that "
+"are not errors, such as wordiness."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:796
+msgid ""
+"Grammar checking works for many languages. As with spell checking, the "
+"language of the text comes from the book's metadata and ``lang`` attributes "
+"in the HTML files, so books with text in multiple languages are checked "
+"correctly. The data needed to check a language is downloaded the first time "
+"it is needed, either by right clicking in the editor and choosing to "
+"download it, or with the :guilabel:`Check grammar` tool."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:803
+msgid ""
+"For English, there is also a :guilabel:`Deep check` option, which checks "
+"every sentence with a neural network as well. This finds errors that the "
+"rules miss, but is slower and needs the neural network to be downloaded. "
+"Very long sentences are not checked by the neural network. Once downloaded, "
+"the neural network is also used to put the best suggestions for corrections "
+"first."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:810
+msgid "Suggestions for rewriting sentences"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:812
+msgid ""
+"For English text, a neural network can suggest rewrites of sentences, to fix"
+" grammar, make them more fluent or clearer, simpler or more formal, or to "
+"paraphrase them. Right click on a sentence and choose :guilabel:`Suggest "
+"rewrites for the sentence` (:kbd:`Ctrl+Shift+F8`) to see suggestions for it,"
+" or open the :guilabel:`View->Rewrite suggestions` panel to see suggestions "
+"for the sentence the cursor is in as you move around the text. The changes "
+"each suggestion makes are highlighted, click :guilabel:`Apply` to rewrite "
+"the sentence, preserving its formatting. You can choose which kinds of "
+"suggestions to show. Suggestions are also available in the :guilabel:`Check "
+"grammar` tool, for the sentence containing the selected issue."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:823
+msgid ""
+"The neural network is downloaded the first time it is needed, it is large, "
+"about a gigabyte. Generating suggestions is faster on a GPU. By default the "
+"GPU is used if it is supported and faster than the CPU, in which case "
+"versions of the neural network for both are downloaded, you can change this "
+"in :guilabel:`Preferences->Editor settings`."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:831
 msgid "Inserting special characters"
 msgstr "插入特殊字符"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:704
+#: ../../../__w/calibre/calibre/manual/edit.rst:833
 msgid ""
 "You can insert characters that are difficult to type by using the "
 ":guilabel:`Edit->Insert special character` tool. This shows you all Unicode "
@@ -1040,7 +1223,7 @@ msgid ""
 "Search and replace tool."
 msgstr "您可以使用“编辑->插入特殊字符”工具插入难以键入的字符。 这会显示所有 Unicode 字符，只需单击您要输入的字符即可。 如果在单击时按住“Ctrl”，窗口将在插入所选字符后自行关闭。 该工具可用于将特殊字符插入到主文本或用户界面的任何其他区域，例如搜索和替换工具。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:712
+#: ../../../__w/calibre/calibre/manual/edit.rst:841
 msgid ""
 "Because there are a lot of characters, you can define your own "
 ":guilabel:`Favorite` characters, that will be shown first. Simply right "
@@ -1051,7 +1234,7 @@ msgid ""
 "favorites around."
 msgstr "因为角色很多，您可以定义自己的“最喜欢的”角色，这些角色将首先显示。 只需右键单击一个角色即可将其标记为收藏夹。 您还可以右键单击收藏夹中的角色将其从收藏夹中删除。 最后，您可以通过单击“重新排列收藏夹”按钮，然后拖放收藏夹中的字符来重新排列收藏夹中的字符顺序。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:719
+#: ../../../__w/calibre/calibre/manual/edit.rst:848
 msgid ""
 "You can also directly type in special characters using the keyboard. To do "
 "this, you type the Unicode code for the character (in hexadecimal) and then "
@@ -1059,10 +1242,14 @@ msgid ""
 " the corresponding character. For example, to type ÿ you would type ff and "
 "then :kbd:`Alt+X`. To type a non-breaking space you would use a0 and then "
 ":kbd:`Alt+X`, to type the horizontal ellipsis you would use 2026 and "
-":kbd:`Alt+X` and so on."
-msgstr "您也可以使用键盘直接输入特殊字符。 为此，请键入该字符的 Unicode 代码（十六进制），然后按“Alt+X”键，这会将之前键入的代码转换为相应的字符。 例如，要输入 ÿ，您可以输入 ff，然后输入“Alt+X”。 要输入不间断空格，您可以使用 a0，然后使用“Alt+X”，要输入水平省略号，您可以使用 2026 和“Alt+X”，依此类推。"
+":kbd:`Alt+X` and so on. Note that if the character before the code is itself"
+" a hexadecimal digit (0-9 or a letter from A to F), it may be treated as "
+"part of the code. In that case, select just the code before pressing "
+":kbd:`Alt+X`. For example, to insert a non-breaking space after the number "
+"1, type 1a0, select just the a0 and then press :kbd:`Alt+X`."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:727
+#: ../../../__w/calibre/calibre/manual/edit.rst:860
 msgid ""
 "Finally, you can type in special characters by using HTML named entities. "
 "For example, typing &nbsp; will be replaced by a non breaking space when you"
@@ -1070,11 +1257,11 @@ msgid ""
 "colon."
 msgstr "最后，您可以使用 HTML 命名实体输入特殊字符。 例如，输入 空格; 当您键入分号时，将被不间断空格替换。 仅当键入分号时才会进行替换。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:732
+#: ../../../__w/calibre/calibre/manual/edit.rst:865
 msgid "The code inspector view"
 msgstr "代码检查器视图"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:734
+#: ../../../__w/calibre/calibre/manual/edit.rst:867
 msgid ""
 "This view shows you the HTML coding and CSS that applies to the current "
 "element of interest. You open it by right clicking a location in the preview"
@@ -1086,11 +1273,11 @@ msgid ""
 "ability to live edit inside the Inspector is under development."
 msgstr "此视图向您显示适用于当前感兴趣元素的 HTML 编码和 CSS。 您可以通过右键单击预览面板中的某个位置并选择“检查”来打开它。 它允许您查看该元素的 HTML 编码，更重要的是，查看适用于该元素的 CSS 样式。 您甚至可以动态编辑样式并立即查看更改的效果。 请注意，编辑样式实际上并不会更改书籍内容，它仅允许快速实验。 Inspector 内的实时编辑功能正在开发中。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:744
+#: ../../../__w/calibre/calibre/manual/edit.rst:877
 msgid "Checking external links"
 msgstr "正在检查外部链接"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:746
+#: ../../../__w/calibre/calibre/manual/edit.rst:879
 msgid ""
 "You can use this tool to check all links in your book that point to external"
 " websites. The tool will try to visit every externally linked website, and "
@@ -1098,11 +1285,11 @@ msgid ""
 "for you to fix."
 msgstr "您可以使用此工具检查书中指向外部网站的所有链接。 该工具将尝试访问每个外部链接的网站，如果访问失败，它将以方便的格式报告所有损坏的链接，以便您修复。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:753
+#: ../../../__w/calibre/calibre/manual/edit.rst:886
 msgid "Downloading external resources"
 msgstr "正在下载外部资源"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:755
+#: ../../../__w/calibre/calibre/manual/edit.rst:888
 msgid ""
 "You can use this tool to automatically download any images/stylesheets/etc. "
 "in the book that are not bundled with the book (i.e. they have URLs pointing"
@@ -1111,11 +1298,11 @@ msgid ""
 " to them to use the downloaded files."
 msgstr "您可以使用此工具自动下载任何图像/样式表/等。 书中未与本书捆绑在一起的内容（即它们的 URL 指向互联网上的某个位置）。 该工具将找到所有此类资源并自动下载它们，将它们添加到书中并替换对它们的所有引用以使用下载的文件。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:763
+#: ../../../__w/calibre/calibre/manual/edit.rst:896
 msgid "Arranging files into folders by type"
 msgstr "按类型将文件整理到文件夹中"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:765
+#: ../../../__w/calibre/calibre/manual/edit.rst:898
 msgid ""
 "Often when editing EPUB files that you get from somewhere, you will find "
 "that the files inside the EPUB are arranged haphazardly, in different sub-"
@@ -1125,11 +1312,11 @@ msgid ""
 " the EPUB, it does not change how they are displayed in the File browser."
 msgstr "通常，当编辑从某处获取的 EPUB 文件时，您会发现 EPUB 内的文件随意排列在不同的子文件夹中。 该工具允许您根据文件的类型自动将所有文件移动到子文件夹中。 通过“工具->排列到文件夹”访问它。 请注意，此工具仅更改文件在 EPUB 内的排列方式，不会更改文件在文件浏览器中的显示方式。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:773
+#: ../../../__w/calibre/calibre/manual/edit.rst:906
 msgid "Importing files in other e-book formats as EPUB"
 msgstr "将其他电子书格式的文件导入为 EPUB"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:775
+#: ../../../__w/calibre/calibre/manual/edit.rst:908
 msgid ""
 "The editor includes the ability to import files in some other e-book formats"
 " directly as a new EPUB, without going through a full conversion. This is "
@@ -1138,11 +1325,11 @@ msgid ""
 " as a new book`."
 msgstr "该编辑器能够将其他一些电子书格式的文件直接导入为新的 EPUB，而无需进行完全转换。 这对于直接从您自己手工编辑的 HTML 文件创建 EPUB 文件特别有用。 您可以通过“文件->导入 HTML 或 DOCX 文件作为新书”来完成此操作。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:788
+#: ../../../__w/calibre/calibre/manual/edit.rst:921
 msgid "The Reports tool"
 msgstr "报表工具"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:790
+#: ../../../__w/calibre/calibre/manual/edit.rst:923
 msgid ""
 "The editor includes a nice *Reports* tool (via :guilabel:`Tools->Reports`) "
 "that shows summaries of the files, images, links, words, characters and "
@@ -1154,35 +1341,35 @@ msgid ""
 "where the link points."
 msgstr "该编辑器包括一个很好的*报告*工具（通过“工具->报告”），显示书中使用的文件、图像、链接、单词、字符和样式的摘要。 报告中的每一行都是热链接的。 双击一行可跳转到书中使用或定义该项目的位置（视情况而定）。 例如，在“链接”视图中，您可以双击“源”列中的条目以跳转到定义链接的位置，双击“目标”列中的条目以跳转到链接指向的位置。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:798
+#: ../../../__w/calibre/calibre/manual/edit.rst:931
 msgid "The Reports tool with information and statistics about the book"
 msgstr "包含有关本书的信息和统计数据的报告工具"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:805
+#: ../../../__w/calibre/calibre/manual/edit.rst:938
 msgid "Special features in the code editor"
 msgstr "代码编辑器中的特殊功能"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:807
+#: ../../../__w/calibre/calibre/manual/edit.rst:940
 msgid ""
 "The calibre HTML editor is very powerful. It has many features that make "
 "editing of HTML (and CSS) easier."
 msgstr "calibre HTML 编辑器非常强大。 它具有许多使 HTML（和 CSS）编辑变得更容易的功能。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:811
+#: ../../../__w/calibre/calibre/manual/edit.rst:944
 msgid "Syntax highlighting"
 msgstr "语法高亮"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:813
+#: ../../../__w/calibre/calibre/manual/edit.rst:946
 msgid ""
 "The HTML editor has very sophisticated syntax highlighting. Features "
 "include:"
 msgstr "HTML 编辑器具有非常复杂的语法突出显示。 特点包括："
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:815
+#: ../../../__w/calibre/calibre/manual/edit.rst:948
 msgid "The text inside bold, italic and heading tags is made bold/italic"
 msgstr "粗体、斜体和标题标签内的文本变为粗体/斜体"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:816
+#: ../../../__w/calibre/calibre/manual/edit.rst:949
 msgid ""
 "As you move your cursor through the HTML, the matching HTML tags are "
 "highlighted, and you can jump to the opening or closing tag with the "
@@ -1190,45 +1377,45 @@ msgid ""
 "select the contents of a tag with :kbd:`Ctrl+Alt+T` or :kbd:`Ctrl+Shift+T`."
 msgstr "当您在 HTML 中移动光标时，匹配的 HTML 标记会突出显示，您可以使用键盘快捷键“Ctrl+{”和“Ctrl+}”跳转到开始或结束标记。 同样，您可以使用“Ctrl+Alt+T”或“Ctrl+Shift+T”选择 标签的内容。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:821
+#: ../../../__w/calibre/calibre/manual/edit.rst:954
 msgid "Invalid HTML is highlighted with a red underline"
 msgstr "已用紅線間底無效的HTML"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:822
+#: ../../../__w/calibre/calibre/manual/edit.rst:955
 msgid ""
 "Spelling errors in the text inside HTML tags and attributes such as title "
 "are highlighted. The spell checking is language aware, based on the value of"
 " the ``lang`` attribute of the current tag and the overall book language."
 msgstr "HTML 标签内的文本和标题等属性中的拼写错误会突出显示。 拼写检查是语言感知的，基于当前标签的“lang”属性值和整体书籍语言。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:825
+#: ../../../__w/calibre/calibre/manual/edit.rst:958
 msgid "CSS embedded inside ``<style>`` tags is highlighted"
 msgstr "嵌入在``<style>``标签内的CSS被突出显示"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:826
+#: ../../../__w/calibre/calibre/manual/edit.rst:959
 msgid ""
 "Special characters that can be hard to distinguish such as non-breaking "
 "spaces, different types of hyphens, etc. are highlighted."
 msgstr "难以区分的特殊字符会突出显示，例如不间断空格、不同类型的连字符等。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:828
+#: ../../../__w/calibre/calibre/manual/edit.rst:961
 msgid ""
 "Links to other files in ``<a>`` tags, ``<img>`` and ``<link>`` tags all have"
 " the filenames highlighted. If the filename they point to does not exist, "
 "the filename is marked with a red underline."
 msgstr "``<a>`` 标签、``<img>`` 和``<link>`` 标签中其他文件的链接都突出显示文件名。 如果它们指向的文件名不存在，则该文件名会标有红色下划线。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:833
+#: ../../../__w/calibre/calibre/manual/edit.rst:966
 msgid "Context sensitive help"
 msgstr "上下文帮助"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:835
+#: ../../../__w/calibre/calibre/manual/edit.rst:968
 msgid ""
 "You can right click on an HTML tag name or a CSS property name to get help "
 "for that tag or property."
 msgstr "您可以右键单击 HTML  标记名称或 CSS 属性名称来获取该标记或属性的帮助。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:837
+#: ../../../__w/calibre/calibre/manual/edit.rst:970
 msgid ""
 "You can also hold down the :kbd:`Ctrl` key and click on any filename inside "
 "a link tag to open that file in the editor automatically. Similarly, "
@@ -1236,18 +1423,18 @@ msgid ""
 " matches the tag and class."
 msgstr "您还可以按住“Ctrl”键并单击链接标记内的任何文件名，以在编辑器中自动打开该文件。 同样，“Ctrl”单击类名将带您到达与 标签和类匹配的第一个样式规则。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:841
+#: ../../../__w/calibre/calibre/manual/edit.rst:974
 msgid ""
 "Right clicking a class name in an HTML file will allow you to rename the "
 "class, changing all occurrences of the class throughout the book and all its"
 " stylesheets."
 msgstr "右键单击 HTML 文件中的类名将允许您重命名该类，从而更改该类在本书及其所有样式表中出现的所有位置。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:848
+#: ../../../__w/calibre/calibre/manual/edit.rst:981
 msgid "Auto-complete"
 msgstr "自动完成"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:850
+#: ../../../__w/calibre/calibre/manual/edit.rst:983
 msgid ""
 "When editing an e-book, one of the most tedious tasks is creating links to "
 "other files inside the book, or to CSS stylesheets, or images. You have to "
@@ -1255,7 +1442,7 @@ msgid ""
 "has auto-complete to make that easier."
 msgstr "编辑电子书时，最繁琐的任务之一是创建指向书中其他文件、CSS 样式表或图像的链接。 您必须找出正确的文件名和文件的相对路径。 编辑器具有自动完成功能，使操作变得更容易。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:855
+#: ../../../__w/calibre/calibre/manual/edit.rst:988
 msgid ""
 "As you type a filename, the editor automatically pops up suggestions. Simply"
 " use the :kbd:`Tab` key to select the correct file name. The editor even "
@@ -1265,7 +1452,7 @@ msgid ""
 "the right anchor."
 msgstr "当您键入文件名时，编辑器会自动弹出建议。 只需使用“Tab”键即可选择正确的文件名。 该编辑器甚至还提供了指向另一个 HTML 文件中的锚点的链接的建议。 输入“#”字符后，编辑器将显示目标文件中所有锚点的列表，其中包含一小段文本以帮助您选择正确的锚点。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:861
+#: ../../../__w/calibre/calibre/manual/edit.rst:994
 msgid ""
 "Note that unlike most other completion systems, the editor's completion "
 "system uses subsequence matching. This means that you can type just two or "
@@ -1277,11 +1464,11 @@ msgid ""
 " system, you will find it saves you a lot of time and effort."
 msgstr "请注意，与大多数其他完成系统不同，编辑器的完成系统使用子序列匹配。 这意味着您只需键入文件名中任意位置的两个或三个字母即可完成文件名。 例如，假设您想要文件名“../images/arrow1.png”，您可以简单地键入“ia1”并按“Tab”来完成文件名。 搜索匹配项时，补全系统会优先考虑位于单词开头或紧接路径分隔符之后的字母。 一旦你习惯了这个系统，你会发现它为你节省了大量的时间和精力。"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:871
+#: ../../../__w/calibre/calibre/manual/edit.rst:1004
 msgid "Snippets"
 msgstr "片段"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:873
+#: ../../../__w/calibre/calibre/manual/edit.rst:1006
 msgid ""
 "The calibre E-book editor supports *snippets*. A snippet is a piece of text "
 "that is either re-used often or contains a lot of redundant text. The editor"

@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SMTP" "1" "prosince 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SMTP" "1" "prosince 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-smtp \- calibre-smtp
 .INDENT 0.0
@@ -40,16 +40,17 @@ calibre\-smtp [options] [from to text]
 .UNINDENT
 .UNINDENT
 .sp
-Odeslat e\-mail pomocí protokolu SMTP. \fBcalibre\-smtp\fP má dva režimy. V režimu
-psaní zadáte from to a text, a ty jsou použity k sestavení a odeslání
-e\-mailové zprávy. V režimu filtrování čte \fBcalibre\-smtp\fP kompletní e\-mailovou
-zprávu ze vstupu STDIN a odešle ji.
+Odesílá e\-maily protokolem SMTP. \fBcalibre\-smtp\fP má dva režimy. V režimu sestavení
+zadáte from, to a text, z nichž se vytvoří a odešle e\-mailová zpráva. V režimu
+filtru \fBcalibre\-smtp\fP načte kompletní e\-mailovou zprávu ze STDIN a odešle ji.
 .sp
 text je tělo e\-mailové zprávy.
-Pokud text není zadán, kompletní e\-mailová zpráva je čtena ze vstupu STDIN.
+Není\-li text zadán, načte se ze STDIN kompletní e\-mailová zpráva.
 from je e\-mailová adresa odesílatele a to je e\-mailová adresa příjemce.
-Když je kompletní e\-mail čten ze vstupu STDIN, from a to jsou použity
-pouze při připojení vstupu STDIN, hlavičky zpráv nejsou měněny.
+Při čtení kompletní zprávy ze STDIN jsou from a to volitelné. Použijí se
+jen při komunikaci přes SMTP; hlavičky zprávy se nemění. Pokud nejsou
+zadány, odesílatel se získá z hlavičky From a příjemci z hlaviček To,
+Cc a Bcc.
 .sp
 Kdykoliv předáváte parametry pro \fBcalibre\-smtp\fP, který mají mezery, uzavřete parametry uvozovkami. Například: „/some path/with spaces
 .SH [VOLBY]
@@ -76,7 +77,7 @@ Cesta ke složce maildir pro e\-mailové zprávy, které se nepodařilo odeslat.
 .INDENT 0.0
 .TP
 .B \-\-timeout, \-t
-Časový limit pro připojení
+Časový limit připojení v sekundách. Ve výchozím nastavení se čeká bez časového omezení.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -103,7 +104,7 @@ Předmět e\-mailu
 .UNINDENT
 .SS SMTP RELAY
 .sp
-Volby pro použití serveru přenosu SMTP pro odesílání pošty. Calibre se pokusí odeslat e\-mail přímo, pokud není  zadáno \-\-relay.
+Volby pro použití serveru přenosu SMTP pro odesílání pošty. Calibre se pokusí odeslat e\-mail přímo, pokud není  zadáno \fB\-\-relay\fP\&.
 .INDENT 0.0
 .TP
 .B \-\-cafile

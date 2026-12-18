@@ -51,6 +51,9 @@ def at_start(elem: etree._Element) -> bool:
 
 
 class DetectStructure:
+    def __init__(self) -> None:
+        self.used_ids: dict[str, set[str]] = {}
+
     def __call__(self, oeb: OEBBook, opts: Values | OptionValues) -> None:
         self.log = oeb.log
         self.oeb = oeb
@@ -207,6 +210,7 @@ class DetectStructure:
 
     def create_toc_from_links(self) -> None:
         num = 0
+        seen_texts = {x.title.lower() for x in self.oeb.toc.iter() if x.title}
         for item in self.oeb.spine:
             root = item.data
             assert isinstance(root, etree._Element)  # spine items are always (X)HTML documents
@@ -223,12 +227,12 @@ class DetectStructure:
                     if frag:
                         href = f'{href}#{frag}'
                     if not self.oeb.toc.has_href(href):
-                        text = xml2text(a)
-                        text = text[:100].strip()
-                        if not self.opts.duplicate_links_in_toc and self.oeb.toc.has_text(text):
+                        text = xml2text(a).strip()
+                        if not self.opts.duplicate_links_in_toc and text.lower() in seen_texts:
                             continue
                         try:
-                            self.oeb.toc.add(text, href, play_order=self.oeb.toc.next_play_order())
+                            self.oeb.toc.add(text[:100].strip(), href, play_order=self.oeb.toc.next_play_order())
+                            seen_texts.add(text.lower())
                             num += 1
                         except ValueError:
                             self.oeb.log.exception(f'Failed to process link: {href!r}')
@@ -249,8 +253,17 @@ class DetectStructure:
             text = elem.get('alt', '')
         text = re.sub(r'\s+', ' ', text.strip())
         text = text[:1000].strip()
-        id = elem.get('id', f'calibre_toc_{counter}')
-        elem.set('id', id)
+        id = elem.get('id')
+        if id is None:
+            used_ids = self.used_ids.get(item.href)
+            if used_ids is None:
+                used_ids = self.used_ids[item.href] = set(elem.getroottree().xpath('//@id'))
+            id = f'calibre_toc_{counter}'
+            while id in used_ids:
+                counter += 1
+                id = f'calibre_toc_{counter}'
+            used_ids.add(id)
+            elem.set('id', id)
         href = f'{item.href}#{id}'
         return text, href
 
@@ -373,6 +386,27 @@ def find_tests() -> unittest.TestSuite:
                 self.leveled_toc('<h1>A</h1><h2>B</h2><h3>C</h3>', level3=None),
                 [(0, 'A', 'd0.html'), (1, 'B', 'd0.html')],
             )
+
+        def test_toc_ids_do_not_collide(self) -> None:
+            oeb = make_book('<p id="calibre_toc_1">X</p><h1>A</h1><h1 id="b">B</h1><h1>C</h1>')
+            ds = DetectStructure()
+            ds.oeb, ds.log = oeb, default_log
+            ds.opts = Values({'level1_toc': '//h:h1', 'level2_toc': None, 'level3_toc': None})
+            ds.add_leveled_toc_items()
+            root = oeb.spine[0].data
+            assert isinstance(root, etree._Element)
+            for node in oeb.toc:
+                frag = (node.href or '').partition('#')[2]
+                self.assertEqual([xml2text(x) for x in root.xpath('//*[@id=$id]', id=frag)], [node.title])
+
+        def test_toc_from_links(self) -> None:
+            x = 'x' * 100
+            oeb = make_book(f'<a href="#a">{x}1</a><a href="#b">{x}2</a><a href="#c">{x}1</a><p id="a"/><p id="b"/><p id="c"/>')
+            ds = DetectStructure()
+            ds.oeb, ds.log = oeb, default_log
+            ds.opts = Values({'duplicate_links_in_toc': False, 'max_toc_links': 0})
+            ds.create_toc_from_links()
+            self.assertEqual([n.href for n in oeb.toc], ['d0.html#a', 'd0.html#b'])
 
         def test_rationalize_play_orders(self) -> None:
             root = TOC()

@@ -4,6 +4,7 @@
 
 import io
 import os
+import platform
 import subprocess
 import sys
 import tarfile
@@ -36,7 +37,8 @@ def download_with_retry(url: str | Request, count: int = 5) -> bytes:
 def sw():
     sw = os.environ['SW']
     os.chdir(sw)
-    url = 'https://download.calibre-ebook.com/ci/calibre7/windows-64.tar.xz'
+    arch = 'arm64' if platform.machine().lower() == 'arm64' else '64'
+    url = f'https://download.calibre-ebook.com/ci/calibre7/windows-{arch}.tar.xz'
     tarball = download_with_retry(url)
     with tarfile.open(fileobj=io.BytesIO(tarball)) as tf:
         tf.extractall()
@@ -90,7 +92,11 @@ def test():
 
 
 def setup_env():
-    os.environ['SW'] = SW = r'C:\r\sw64\sw'
+    # The dependency bundle must be extracted at the same prefix it was built
+    # in, as for example, the bundled python's sitecustomize.py adds
+    # {PREFIX}/bin to the DLL search path. bypy uses swarm64 on ARM64.
+    arch = 'arm64' if platform.machine().lower() == 'arm64' else '64'
+    os.environ['SW'] = SW = rf'C:\r\sw{arch}\sw'
     os.makedirs(SW, exist_ok=True)
     os.environ['QMAKE'] = os.path.join(SW, r'qt\bin\qmake')
     os.environ['CALIBRE_QT_PREFIX'] = os.path.join(SW, r'qt')

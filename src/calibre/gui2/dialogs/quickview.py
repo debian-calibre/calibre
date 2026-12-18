@@ -30,6 +30,7 @@ from calibre.utils.date import timestampfromdt
 from calibre.utils.icu import sort_key
 from calibre.utils.iso8601 import UNDEFINED_DATE
 from calibre.utils.localization import _
+from calibre.utils.search_query_parser import exact_match_search
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -458,11 +459,11 @@ class Quickview(QDialog, Ui_Quickview):
             return
         col = self.column_order[current.column()]
         if col == 'title':
-            self.set_search_text('title:="' + current.text().replace('"', '\\"') + '"')
+            self.set_search_text(exact_match_search('title', current.text()))
         elif col == 'authors':
             authors = []
             for aut in [t.strip() for t in current.text().split('&')]:
-                authors.append('authors:="' + aut.replace('"', '\\"') + '"')
+                authors.append(exact_match_search('authors', aut))
             self.set_search_text(' and '.join(authors))
         elif self.fm[col]['datatype'] == 'series':
             db = self.db
@@ -470,14 +471,14 @@ class Quickview(QDialog, Ui_Quickview):
             mi = db.get_metadata(book_id, index_is_id=True, get_user_categories=False)
             t = mi.get(col)
             if t:
-                self.set_search_text(f'{col}:="{t}"')
+                self.set_search_text(exact_match_search(col, str(t)))
             else:
                 self.set_search_text(None)
         elif self.fm[col]['is_multiple']:
-            items = [(col + ':"=' + v.strip() + '"') for v in current.text().split(self.fm[col]['is_multiple']['ui_to_list'])]
+            items = [exact_match_search(col, v.strip()) for v in current.text().split(self.fm[col]['is_multiple']['ui_to_list'])]
             self.set_search_text(' and '.join(items))
         else:
-            self.set_search_text(col + ':"=' + current.text() + '"')
+            self.set_search_text(exact_match_search(col, current.text()))
 
     def tab_pressed(self, in_widget: int, isForward: bool) -> None:
         if isForward:
@@ -572,7 +573,7 @@ class Quickview(QDialog, Ui_Quickview):
             return
         self.fill_in_books_box(str(txt))
         if self.current_key is not None:
-            self.set_search_text(self.current_key + ':"=' + txt.replace('"', '\\"') + '"')
+            self.set_search_text(exact_match_search(self.current_key, txt))
 
     def vl_box_changed(self) -> None:
         gprefs['qv_respects_vls'] = self.apply_vls.isChecked()
@@ -700,13 +701,8 @@ class Quickview(QDialog, Ui_Quickview):
         Given the selected row in the left-hand box, fill in the grid with
         the books that contain that data.
         """
-        # Do a bit of fix-up on the items so that the search works.
-        if selected_item.startswith('.'):
-            sv = '.' + selected_item
-        else:
-            sv = selected_item
         assert self.current_key is not None
-        sv = self.current_key + ':"=' + sv.replace('"', r'\"') + '"'
+        sv = exact_match_search(self.current_key, selected_item)
         db = self.db
         assert db is not None
         if self.apply_vls.isChecked():

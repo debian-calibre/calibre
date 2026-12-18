@@ -3,6 +3,7 @@
 
 import os
 import posixpath
+from collections import Counter
 from contextlib import contextmanager
 from datetime import datetime
 from functools import partial
@@ -47,7 +48,6 @@ from calibre.gui2.widgets2 import Dialog
 from calibre.utils.date import local_tz
 from calibre.utils.icu import primary_sort_key
 from calibre.utils.localization import _
-from calibre.utils.recycle_bin import delete_file
 from calibre_extensions.progress_indicator import set_no_activate_on_click
 
 if TYPE_CHECKING:
@@ -137,13 +137,15 @@ class Files(QAbstractListModel):
         super().__init__(parent=parent)
         self.fi = file_icon_provider()
         self.files: list[ExtraFile] = []
+        self.sort_key: Callable[[ExtraFile], SupportsRichComparison] = self.file_sort_key
+        self.sort_reverse = False
 
-    def refresh(self, key: Callable[[ExtraFile], SupportsRichComparison] | None = None, reverse: bool = False) -> None:
+    def refresh(self) -> None:
         self.modelAboutToBeReset.emit()
         self.files = sorted(
             self.db.list_extra_files(self.book_id, pattern=DATA_FILE_PATTERN),
-            key=key or self.file_sort_key,
-            reverse=reverse,
+            key=self.sort_key,
+            reverse=self.sort_reverse,
         )
         self.modelReset.emit()
 
@@ -162,7 +164,8 @@ class Files(QAbstractListModel):
             k, reverse = self.date_sort_key, True
         elif which == 2:
             k, reverse = self.size_sort_key, True
-        self.refresh(key=k, reverse=reverse)
+        self.sort_key, self.sort_reverse = k, reverse
+        self.refresh()
 
     def rowCount(self, parent: QModelIndex | None = None) -> int:
         return len(self.files)
@@ -464,15 +467,24 @@ class DataFilesManager(Dialog):
             return
 
         m = {f'{DATA_DIR_NAME}/{os.path.basename(x)}': x for x in files}
+        if len(m) < len(files):
+            dups = (k for k, v in Counter(map(os.path.basename, files)).items() if v > 1)
+            error_dialog(
+                self,
+                _('Cannot add'),
+                _('Cannot add multiple files with the same name:') + '\n' + '\n'.join(sorted(dups)),
+                show=True,
+            )
+            return
         added = self.db.add_extra_files(self.book_id, m, replace=False, auto_rename=False)
-        collisions = set(m) - set(added)
+        collisions = [k for k, v in added.items() if not v]
         if collisions:
             if question_dialog(
                 self,
                 _('Replace existing files?'),
                 _('The following files already exist as data files in the book. Replace them?') + '\n' + '\n'.join(x.partition('/')[2] for x in collisions),
             ):
-                self.db.add_extra_files(self.book_id, m, replace=True, auto_rename=False)
+                self.db.add_extra_files(self.book_id, {k: m[k] for k in collisions}, replace=True, auto_rename=False)
         with self.preserve_state():
             self.files.refresh()
 
@@ -491,10 +503,17 @@ class DataFilesManager(Dialog):
             msg = _('Send the {} selected files to the Recycle Bin?').format(len(files))
         if not confirm(msg, 'manage-data-files-confirm-delete'):
             return
-        for f in files:
-            delete_file(f.file_path, permanent=False)
+        errors = self.db.remove_extra_files(self.book_id, (f.relpath for f in files), permanent=False)
         with self.preserve_state():
             self.files.refresh()
+        if errors:
+            error_dialog(
+                self,
+                _('Failed to remove'),
+                _('Could not send the following files to the Recycle Bin:') + '\n' + '\n'.join(x.partition('/')[2] for x in errors),
+                det_msg='\n'.join(f'{k}: {v}' for k, v in errors.items()),
+                show=True,
+            )
 
     def rename_requested(self, idx: int, new_name: str) -> None:
         e = self.files.item_at(idx)
@@ -503,12 +522,14 @@ class DataFilesManager(Dialog):
             error_dialog(self, _('Invalid name'), _('"{}" is not a valid file name').format(new_name), show=True)
             return
         if e.relpath not in self.db.rename_extra_files(self.book_id, {e.relpath: newrelpath}, replace=False):
-            if question_dialog(
+            if not question_dialog(
                 self,
                 _('Replace existing file?'),
                 _('Another data file with the name "{}" already exists. Replace it?').format(new_name),
             ):
-                self.db.rename_extra_files(self.book_id, {e.relpath: newrelpath}, replace=True)
+                return
+            if e.relpath not in self.db.rename_extra_files(self.book_id, {e.relpath: newrelpath}, replace=True):
+                return
         with self.preserve_state():
             self.files.refresh()
         row = self.files.rownum_for_relpath(newrelpath)

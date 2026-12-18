@@ -26,7 +26,7 @@ def option_parser() -> OptionParser:
 %prog [options]
 
 Fetch book metadata from online sources. You must specify at least one
-of title, authors or ISBN.
+of title, authors, ISBN or another identifier supported by the metadata source.
 ''')
     )
     parser.add_option('-t', '--title', help=_('Book title'))
@@ -111,7 +111,9 @@ def main(args: list[str] = sys.argv) -> int:
 
     cf = None
     if opts.cover and results:
-        cover = download_cover(log, title=opts.title, authors=authors, identifiers=result.identifiers, timeout=int(opts.timeout))
+        cover = download_cover(
+            log, title=opts.title, authors=authors, identifiers=result.identifiers, timeout=int(opts.timeout), allowed_plugins=allowed_plugins or None
+        )
         if cover is None:
             if not opts.opf:
                 prints('No cover found', file=sys.stderr)

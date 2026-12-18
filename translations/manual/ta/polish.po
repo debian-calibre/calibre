@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 11:20+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-07-05 16:50+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Tamil (http://app.transifex.com/calibre/calibre/language/ta/)\n"
@@ -188,8 +188,12 @@ msgstr "குறிப்பிட்ட நியமன பெயரால் 
 #: of calibre.ebooks.oeb.polish.container.Container.generate_item:1
 msgid ""
 "Add an item to the manifest with href derived from the given name. Ensures "
-"uniqueness of href and id automatically. Returns generated item."
-msgstr "கொடுக்கப்பட்ட பெயரிலிருந்து பெறப்பட்ட HREF உடன் மேனிஃபெஸ்ட்டுக்கு ஒரு உருப்படியைச் சேர்க்கவும். HREF மற்றும் ID இன் தனித்துவத்தை தானாகவே உறுதி செய்கிறது. வருமானம் உருவாக்கப்பட்ட உருப்படி."
+"uniqueness of href and id automatically. Returns generated item. An empty "
+"file is created for the item, replacing any existing file with the same name"
+" when ``unique_href`` is False, so write the contents of the file only after"
+" calling this method, using the name of the returned item. To add a file "
+"along with its contents, use :meth:`add_file` instead."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of
@@ -235,10 +239,15 @@ msgstr "இந்த கொள்கலன் ஒரு அவிழ்க்க
 msgid ""
 "Iterate over all links in name. If get_line_numbers is True the yields "
 "results of the form (link, line_number, offset). Where line_number is the "
-"line_number at which the link occurs and offset is the number of characters "
-"from the start of the line. Note that offset could actually encompass "
-"several lines if not zero."
-msgstr "பெயரில் உள்ள அனைத்து இணைப்புகளையும் மீண்டும் செயல்படுத்தவும். Get_line_numbers உண்மையாக இருந்தால், படிவத்தின் முடிவுகளை மகசூல் செய்கிறது (இணைப்பு, வரி_நம்பர், ஆஃப்செட்). LINE_NUMBER என்பது வரி_நம்பர் ஆகும், அதில் இணைப்பு நிகழ்கிறது மற்றும் ஆஃப்செட் என்பது வரியின் தொடக்கத்திலிருந்து எழுத்துகளின் எண்ணிக்கை. ஆஃப்செட் உண்மையில் பூஜ்ஜியமாக இல்லாவிட்டால் பல வரிகளை உள்ளடக்கியது என்பதை நினைவில் கொள்க."
+"line_number at which the link occurs. The meaning of offset depends on the "
+"file type and link syntax. For stylesheets, it is the number of characters "
+"from the start of the line. For links in (X)HTML attributes, such as href, "
+"and in the OPF, NCX and SMIL files, it is always zero, regardless of the "
+"position of the link in the line. For links in srcset attributes and in CSS "
+"inside (X)HTML, it is the number of characters from the start of the "
+"attribute value or element text, which could encompass several lines. So do "
+"not use it as a column number in the source."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.make_name_unique:1
@@ -403,12 +412,15 @@ msgstr "பெயரால் குறிப்பிடப்பட்ட க�
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.raw_data:3
 msgid ""
-"If True and the file has a text based MIME type, decode it and return a "
-"unicode object instead of raw bytes."
-msgstr "உண்மை மற்றும் கோப்பில் உரை அடிப்படையிலான மைம் வகை இருந்தால், அதை டிகோட் செய்து மூல பைட்டுகளுக்கு பதிலாக யூனிகோட் பொருளைத் திருப்பித் தரவும்."
+"If True and the file is an HTML file, a stylesheet, plain text "
+"(:code:`text/plain`) or XML (a MIME type ending in :code:`+xml` or "
+":code:`/xml`), decode it and return a unicode object instead of raw bytes. "
+"Other files, including other text based MIME types such as "
+":code:`text/javascript` and :code:`text/csv`, are always returned as bytes."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
-#: of calibre.ebooks.oeb.polish.container.Container.raw_data:4
+#: of calibre.ebooks.oeb.polish.container.Container.raw_data:7
 msgid ""
 "If True the returned unicode object is normalized to the NFC normal form as "
 "is required for the EPUB and AZW3 file formats."
@@ -425,10 +437,16 @@ msgstr ""
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.remove_from_spine:1
 msgid ""
-"Remove the specified items (by canonical name) from the spine. If "
+"Remove the specified items from the spine. ``spine_items`` must be an "
+"iterable of ``(name, remove)`` pairs, in the same order as the items in the "
+"current spine, as returned by :attr:`spine_names`, where ``name`` is the "
+"canonical name of the item and ``remove`` is True if the item should be "
+"removed. Items are matched by position, so a pair whose name does not match "
+"the spine item at the same position is ignored. If "
 "``remove_if_no_longer_in_spine`` is True, the items are also deleted from "
-"the book, not just from the spine."
-msgstr "முதுகெலும்பிலிருந்து குறிப்பிட்ட உருப்படிகளை (நியமன பெயரால்) அகற்றவும். `` Remive_if_no_longer_in_spine`` உண்மையாக இருந்தால், உருப்படிகளும் முதுகெலும்பிலிருந்து மட்டுமல்ல, புத்தகத்திலிருந்து நீக்கப்படுகின்றன."
+"the book, not just from the spine. For example, to remove only "
+":file:`second.xhtml` from the spine, while keeping the file in the book::"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.remove_from_xml:1
@@ -485,7 +503,8 @@ msgstr ""
 #: of calibre.ebooks.oeb.polish.container.Container.replace_links:12
 msgid ""
 "Links in SVG images, such as the href of <image> elements, are replaced with"
-" file_type set to 'svg'."
+" file_type set to 'svg'. Links in EPUB 3 media overlays are replaced with "
+"file_type set to 'smil'."
 msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
@@ -506,25 +525,40 @@ msgstr "முதுகெலும்புகளை முதுகெலு�
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.spine_items:1
 msgid ""
-"An iterator yielding the path for every item in the books' spine. See also: "
-":attr:`spine_iter` and :attr:`spine_items`."
-msgstr "புத்தகங்களின் முதுகெலும்பில் உள்ள ஒவ்வொரு பொருளுக்கும் பாதையை வழங்கும் ஒரு மறு செய்கை. மேலும் காண்க:: attr: `ஸ்பைன்_ஐடிஆர்` மற்றும்: attr:` முதுகெலும்பு_இடெம்ஸ்`."
+"An iterator yielding the path for every item in the books' spine. Linear "
+"items are yielded first, followed by non-linear items, each in their order "
+"in the spine, so the position of an item may differ from its position in the"
+" OPF. To get the items in OPF order, iterate over "
+":code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` and use "
+":attr:`manifest_id_map` to get the names. See also: :attr:`spine_iter` and "
+":attr:`spine_names`."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.spine_iter:1
 msgid ""
 "An iterator that yields item, name is_linear for every item in the books' "
 "spine. item is the lxml element, name is the canonical file name and "
-"is_linear is True if the item is linear. See also: :attr:`spine_names` and "
+"is_linear is True if the item is linear. Linear items are yielded first, "
+"followed by non-linear items, each in their order in the spine, so the "
+"position of an item may differ from its position in the OPF. To get the "
+"items in OPF order, iterate over "
+":code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` and use "
+":attr:`manifest_id_map` to get the names. See also: :attr:`spine_names` and "
 ":attr:`spine_items`."
-msgstr "புத்தகங்களின் முதுகெலும்பில் உள்ள ஒவ்வொரு பொருளுக்கும் உருப்படி, பெயர் IS_LINEAR ஐ வழங்கும் ஒரு மறு செய்கை. உருப்படி எல்எக்ஸ்எம்எல் உறுப்பு, பெயர் என்பது நியமன கோப்பு பெயர் மற்றும் உருப்படி நேரியல் என்றால் ஐஎஸ்_லினேர் உண்மை. மேலும் காண்க:: attr: `ஸ்பைன்_பேம்ஸ்` மற்றும்: attr:` முதுகெலும்பு_இடெம்ஸ்`."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.spine_names:1
 msgid ""
 "An iterator yielding name and is_linear for every item in the books' spine. "
-"See also: :attr:`spine_iter` and :attr:`spine_items`."
-msgstr "புத்தகங்களின் முதுகெலும்பில் உள்ள ஒவ்வொரு பொருளுக்கும் ஒரு மறுசீரமைப்பு பெயர் மற்றும் IS_Linear. மேலும் காண்க:: attr: `ஸ்பைன்_ஐடிஆர்` மற்றும்: attr:` முதுகெலும்பு_இடெம்ஸ்`."
+"Linear items are yielded first, followed by non-linear items, each in their "
+"order in the spine, so the position of an item may differ from its position "
+"in the OPF. To get the items in OPF order, iterate over "
+":code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` and use "
+":attr:`manifest_id_map` to get the names. See also: :attr:`spine_iter` and "
+":attr:`spine_items`."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/polish.rst:36
 msgid "Parsed files and stylesheets"
@@ -618,11 +652,17 @@ msgstr "புதிய நியமன பெயருக்கு பழைய
 msgid ""
 "A callable that takes two arguments ``(name, anchor)`` and returns a new "
 "anchor. This is useful if you need to change the anchors in HTML files. By "
-"default, it does nothing."
-msgstr "அழைக்கக்கூடிய இரண்டு வாதங்களை எடுத்து `(பெயர், நங்கூரம்)` `மற்றும் ஒரு புதிய நங்கூரத்தை வழங்குகிறது. HTML கோப்புகளில் உள்ள நங்கூரங்களை மாற்ற வேண்டியிருந்தால் இது பயனுள்ளதாக இருக்கும். இயல்பாக, இது எதுவும் செய்யாது."
+"default, it does nothing. For links that are only a fragment, such as "
+"``#anchor``, it is called with the name of the file containing the link. For"
+" links that include a file name, it is called with the canonical name of the"
+" target file, but only if that name is in ``link_map``. To change such "
+"anchors without renaming the target file, map its name to itself, for "
+"example: :code:`{'text/chapter.html': 'text/chapter.html'}`. To change "
+"anchors without renaming any files, :func:`replace_ids` is simpler."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/replace.pydocstring
-#: of calibre.ebooks.oeb.polish.replace.replace_links:7
+#: of calibre.ebooks.oeb.polish.replace.replace_links:13
 msgid "If False, links are not replaced in the OPF file."
 msgstr "தவறு என்றால், OPF கோப்பில் இணைப்புகள் மாற்றப்படாது."
 
@@ -655,16 +695,22 @@ msgstr "அழகான அச்சிடுதல் மற்றும் ஆ
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/pretty.pydocstring
 #: of calibre.ebooks.oeb.polish.pretty.fix_html:1
 msgid ""
-"Fix any parsing errors in the HTML represented as a string in raw. Fixing is"
-" done using the HTML5 parsing algorithm."
-msgstr "HTML இல் எந்த பாகுபடுத்தும் பிழைகளையும் ராவில் ஒரு சரமாக குறிப்பிடவும். HTML5 பாகுபடுத்தும் வழிமுறையைப் பயன்படுத்தி சரிசெய்தல் செய்யப்படுகிறது."
+"Fix any parsing errors in the HTML represented as a string in raw. The HTML "
+"is first parsed as XML. If that fails or the root element is not ``<html>`` "
+"in the XHTML namespace, the HTML5 parsing algorithm is used instead. This "
+"means that markup that is well-formed XML but invalid HTML, such as nested "
+"paragraphs, is not fixed."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/pretty.pydocstring
 #: of calibre.ebooks.oeb.polish.pretty.fix_all_html:1
 msgid ""
-"Fix any parsing errors in all HTML files in the container. Fixing is done "
-"using the HTML5 parsing algorithm."
-msgstr "கொள்கலனில் உள்ள அனைத்து HTML கோப்புகளிலும் எந்த பாகுபடுத்தும் பிழைகளையும் சரிசெய்யவும். HTML5 பாகுபடுத்தும் வழிமுறையைப் பயன்படுத்தி சரிசெய்தல் செய்யப்படுகிறது."
+"Fix any parsing errors in all HTML files in the container. The HTML is first"
+" parsed as XML. If that fails or the root element is not ``<html>`` in the "
+"XHTML namespace, the HTML5 parsing algorithm is used instead. This means "
+"that markup that is well-formed XML but invalid HTML, such as nested "
+"paragraphs, is not fixed."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/pretty.pydocstring
 #: of calibre.ebooks.oeb.polish.pretty.pretty_html:1
@@ -721,10 +767,10 @@ msgstr "LOC_OR_XPATH ஆல் குறிப்பிடப்பட்ட ந
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/split.pydocstring
 #: of calibre.ebooks.oeb.polish.split.split:5
 msgid ""
-"Should be an XPath expression such as //h:div[@id=\"split_here\"]. Can also "
+"Should be an XPath expression such as ``//*[@id=\"split_here\"]``. Can also "
 "be a *loc* which is used internally to implement splitting in the preview "
 "panel."
-msgstr "// h: div [@id = \"split_here\"] போன்ற ஒரு XPath வெளிப்பாடாக இருக்க வேண்டும். முன்னோட்டக் குழுவில் பிளவுபடுவதை செயல்படுத்த உள்நாட்டில் பயன்படுத்தப்படும் * லாக் * ஆகவும் இருக்கலாம்."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/split.pydocstring
 #: of calibre.ebooks.oeb.polish.split.split:8
@@ -805,10 +851,11 @@ msgstr "ஒற்றை வாதத்தை எடுக்கும் வி
 msgid ""
 "None or a dictionary that controls how the cover is set. The dictionary can "
 "have entries: **keep_aspect**: True or False  (Preserve aspect ratio of "
-"covers in EPUB) **no_svg**: True or False  (Use an SVG cover wrapper in the "
-"EPUB titlepage) **existing**: True or False  (``cover_path`` refers to an "
-"existing image in the book)"
-msgstr "கவர் எவ்வாறு அமைக்கப்படுகிறது என்பதைக் கட்டுப்படுத்தும் அகராதி எதுவும் இல்லை. அகராதி உள்ளீடுகளைக் கொண்டிருக்கலாம்: ** கீப்_எஸ்பெக்ட் **: உண்மை அல்லது பொய் (எபபில் அட்டைகளின் விகித விகிதத்தைப் பாதுகாக்கவும்) ** No_SVG **: உண்மை அல்லது பொய் (எபப் தலைப்புப் பெட்டியில் ஒரு எஸ்.வி.ஜி கவர் ரேப்பரைப் பயன்படுத்தவும்) ** இருக்கும் **: உண்மை அல்லது பொய் (`` கவர்_பாத்`` புத்தகத்தில் இருக்கும் படத்தைக் குறிக்கிறது)"
+"covers in EPUB) **no_svg**: True or False  (If True, use a HTML img element "
+"for the cover in the EPUB titlepage, otherwise wrap the cover image in SVG) "
+"**existing**: True or False  (``cover_path`` refers to an existing image in "
+"the book)"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/cover.pydocstring
 #: of calibre.ebooks.oeb.polish.cover.mark_as_cover:1
@@ -919,12 +966,14 @@ msgstr "புத்தகத்தில் உள்ள கோப்புக�
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/toc.pydocstring
 #: of calibre.ebooks.oeb.polish.toc.create_inline_toc:1
 msgid ""
-"Create an inline (HTML) Table of Contents from an existing NCX Table of "
-"Contents."
-msgstr "ஏற்கனவே உள்ள NCX உள்ளடக்க அட்டவணையில் இருந்து இன்லைன் (HTML) உள்ளடக்க அட்டவணையை உருவாக்கவும்."
+"Create an inline (HTML) Table of Contents from the existing Table of "
+"Contents of the book. For EPUB 2 books, this is the NCX. For EPUB 3 books, "
+"the navigation document is used, falling back to the NCX if the navigation "
+"document has no entries."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/toc.pydocstring
-#: of calibre.ebooks.oeb.polish.toc.create_inline_toc:3
+#: of calibre.ebooks.oeb.polish.toc.create_inline_toc:6
 msgid "The title for this table of contents."
 msgstr "இந்த உள்ளடக்க அட்டவணைக்கான தலைப்பு."
 
@@ -1071,7 +1120,7 @@ msgid ""
 msgstr "`` For_toolbar`` ஐப் பொறுத்து செருகுநிரல்கள் கருவிப்பட்டி அல்லது செருகுநிரல்கள் மெனுவில் சேர்க்கப்படும் ஒரு QACTION ஐ உருவாக்கவும். உதாரணத்திற்கு::"
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/plugin.pydocstring
-#: of calibre.gui2.tweak_book.plugin.Tool.create_action:19
+#: of calibre.gui2.tweak_book.plugin.Tool.create_action:20
 msgid "Method :meth:`register_shortcut`."
 msgstr "முறை: மெத்: `register_shortcut`."
 
@@ -1133,12 +1182,15 @@ msgstr "பெயரால் குறிப்பிடப்பட்ட க�
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/boss.pydocstring
 #: of calibre.gui2.tweak_book.boss.Boss.edit_file:3
 msgid ""
-"The media type of the file, for example, ``'text/html'``. If not specified "
-"it is guessed from the file extension."
-msgstr "கோப்பின் ஊடக வகை, எடுத்துக்காட்டாக, `` 'உரை/html'```. குறிப்பிடப்படாவிட்டால் அது கோப்பு நீட்டிப்பிலிருந்து யூகிக்கப்படுகிறது."
+"The editor syntax to use for the file, one of ``'html'``, ``'css'``, "
+"``'xml'``, ``'javascript'``, ``'text'`` or ``'raster_image'``. A media type,"
+" for example, ``'text/html'`` is also accepted and converted to the "
+"corresponding syntax. If not specified it is guessed from the file "
+"extension."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/boss.pydocstring
-#: of calibre.gui2.tweak_book.boss.Boss.edit_file:4
+#: of calibre.gui2.tweak_book.boss.Boss.edit_file:7
 msgid "A template to initialize the opened editor with"
 msgstr "திறந்த எடிட்டரைத் தொடங்க ஒரு வார்ப்புரு"
 

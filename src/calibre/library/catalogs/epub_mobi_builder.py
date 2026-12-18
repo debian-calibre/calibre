@@ -36,6 +36,7 @@ from calibre.utils.icu import upper as icu_upper
 from calibre.utils.localization import _, get_lang, lang_as_iso639_1, ngettext
 from calibre.utils.resources import get_image_path as I
 from calibre.utils.resources import get_path as P
+from calibre.utils.search_query_parser import exact_match_search
 from calibre.utils.xml_parse import safe_xml_fromstring
 from calibre.utils.zipfile import ZipFile
 
@@ -76,6 +77,11 @@ class Formatter(TemplateFormatter):
         if key not in book.all_field_keys():
             raise Exception(_('column not in book: ') + str(key))
         return cast('str', book.format_field(str(key), series_with_index=False)[1])
+
+
+def days_since_added(timestamp: datetime.datetime, today: datetime.date) -> int:
+    """Number of local calendar days between the date a book was added and today"""
+    return (today - as_local_time(timestamp).date()).days
 
 
 class CatalogBuilder:
@@ -283,29 +289,29 @@ class CatalogBuilder:
             key = '{} ~{} {}'.format(self._kf_author_to_author_sort(book['author']), self.generate_sort_title(book['series']), series_index)
         return key
 
-    def _kf_books_by_author_sorter_author_sort(self, book: dict[str, Any], longest_author_sort: int = 60) -> str:
+    def _kf_books_by_author_sorter_author_sort(self, book: dict[str, Any]) -> tuple[bytes, bytes, bytes]:
         """Generate book sort key with supplied author_sort.
 
-        Generate a sort key of author_sort, title.
+        Generate a sort key of author_sort, author, title. The author keeps
+        the books of different authors with the same author_sort, such as
+        'John Smith' and 'John Smith (ed.)', together.
         Bang, tilde included to force series to sort after non-series books.
 
         Args:
          book (dict): book metadata
 
         Return:
-         (str): sort key
+         (tuple): sort key
         """
         if not book['series']:
-            fs = '{:<%d}!{!s}' % longest_author_sort  # ruff: ignore[printf-string-formatting]
-            key = fs.format(capitalize(book['author_sort']), capitalize(book['title_sort']))
+            key = '!{!s}'.format(capitalize(book['title_sort']))
         else:
             index = book['series_index']
             integer = int(index)
             fraction = index - integer
             series_index = f"{integer:04}{str(f'{fraction:0.4f}').lstrip('0')}"
-            fs = '{:<%d}~{!s} {!s}' % longest_author_sort  # ruff: ignore[printf-string-formatting]
-            key = fs.format(capitalize(book['author_sort']), self.generate_sort_title(book['series']), series_index)
-        return key
+            key = '~{!s} {!s}'.format(self.generate_sort_title(book['series']), series_index)
+        return sort_key(capitalize(book['author_sort'])), sort_key(book['author']), sort_key(key)
 
     def _kf_books_by_series_sorter(self, book: dict[str, Any]) -> str:
         index = book['series_index']
@@ -801,18 +807,15 @@ class CatalogBuilder:
 
         # books_by_author = sorted(list(books_by_author), key=self._kf_books_by_author_sorter_author)
 
-        # Determine the longest author_sort length before sorting
-        asl = [i['author_sort'] for i in books_by_author]
-        las = max(asl, key=len)
-
         if self.opts.generate_descriptions:
-            self.books_by_description = sorted(books_by_description, key=lambda x: sort_key(self._kf_books_by_author_sorter_author_sort(x, len(las))))
+            self.books_by_description = sorted(books_by_description, key=self._kf_books_by_author_sorter_author_sort)
 
-        books_by_author = sorted(books_by_author, key=lambda x: sort_key(self._kf_books_by_author_sorter_author_sort(x, len(las))))
+        books_by_author = sorted(books_by_author, key=self._kf_books_by_author_sorter_author_sort)
 
         if self.DEBUG and self.opts.verbose:
             tl = [i['title'] for i in books_by_author]
             lt = max(tl, key=len)
+            las = max((i['author_sort'] for i in books_by_author), key=len)
             fs = '{:<6}{:<%d} {:<%d} {}' % (len(lt), len(las))  # ruff: ignore[printf-string-formatting]
             print(fs.format('', 'Title', 'Author', 'Series'))
             for i in books_by_author:
@@ -1055,14 +1058,16 @@ class CatalogBuilder:
         if self.excluded_tags:
             search_terms = []
             for tag in self.excluded_tags:
-                search_terms.append(f'tags:"={tag}"')
+                search_terms.append(exact_match_search('tags', tag))
             search_phrase = 'not ({})'.format(' or '.join(search_terms))
 
         # If a list of ids are provided, don't use search_text
         if self.opts.ids:
             self.opts.search_text = search_phrase
         elif self.opts.search_text:
-            self.opts.search_text += ' ' + search_phrase
+            if search_phrase:
+                # Group the user's search so that the exclusion applies to all of it
+                self.opts.search_text = f'({self.opts.search_text}) and {search_phrase}'
         else:
             self.opts.search_text = search_phrase
 
@@ -1666,10 +1671,7 @@ class CatalogBuilder:
 
         def _add_books_to_html_by_month(this_months_list: list[dict[str, Any]], dtc: int) -> int:
             if len(this_months_list):
-                # Determine the longest author_sort_length before sorting
-                asl = [i['author_sort'] for i in this_months_list]
-                las = max(asl, key=len)
-                this_months_list = sorted(this_months_list, key=lambda x: sort_key(self._kf_books_by_author_sorter_author_sort(x, len(las))))
+                this_months_list = sorted(this_months_list, key=self._kf_books_by_author_sorter_author_sort)
 
                 # Create a new month anchor
                 date_string = strftime('%B %Y', current_date.timetuple())
@@ -1876,7 +1878,7 @@ class CatalogBuilder:
             self.books_by_date_range = sorted(nspt, key=lambda x: (x['timestamp'], x['timestamp']), reverse=True)
 
         date_range_list = []
-        today_time = nowf().replace(hour=23, minute=59, second=59)
+        today = nowf().date()
         for i, date in enumerate(self.DATE_RANGE):
             date_range_limit = self.DATE_RANGE[i]
             if i:
@@ -1885,9 +1887,10 @@ class CatalogBuilder:
                 date_range = f'Last {self.DATE_RANGE[i]} days'
 
             for book in self.books_by_date_range:
-                book_time = book['timestamp']
-                delta = today_time - book_time
-                if delta.days <= date_range_limit:
+                age = days_since_added(book['timestamp'], today)
+                if age < 0:
+                    continue  # ignore books with a date in the future
+                if age < date_range_limit:
                     date_range_list.append(book)
                 else:
                     break
@@ -3453,8 +3456,7 @@ class CatalogBuilder:
         # Create an NCX article entry for each date range
         current_titles_list = []
         master_date_range_list = []
-        today = datetime.datetime.now(local_tz)
-        today_time = datetime.datetime(today.year, today.month, today.day, tzinfo=local_tz)
+        today = nowf().date()
         for i, date in enumerate(self.DATE_RANGE):
             if i:
                 date_range = f'{self.DATE_RANGE[i - 1]} to {self.DATE_RANGE[i]} days ago'
@@ -3463,9 +3465,11 @@ class CatalogBuilder:
             date_range_limit = self.DATE_RANGE[i]
             assert self.books_by_date_range is not None
             for book in self.books_by_date_range:
-                book_time = datetime.datetime(book['timestamp'].year, book['timestamp'].month, book['timestamp'].day, tzinfo=local_tz)
-                if (today_time - book_time).days <= date_range_limit:
-                    # print('generate_ncx_by_date_added: %s added %d days ago' % (book['title'], (today_time-book_time).days))
+                age = days_since_added(book['timestamp'], today)
+                if age < 0:
+                    continue  # ignore books with a date in the future
+                if age < date_range_limit:
+                    # print('generate_ncx_by_date_added: %s added %d days ago' % (book['title'], age))
                     current_titles_list.append(book['title'])
                 else:
                     break
@@ -4091,7 +4095,8 @@ class CatalogBuilder:
         excluded_tags = []
         for rule in self.opts.exclusion_rules:
             if rule[1] == _('Tags'):
-                excluded_tags.extend(rule[2].split(','))
+                # Ignore spaces around the commas, as tags cannot start or end with spaces
+                excluded_tags.extend(t for t in (x.strip() for x in rule[2].split(',')) if t)
 
         # Remove dups
         excluded_tags = list(set(excluded_tags))

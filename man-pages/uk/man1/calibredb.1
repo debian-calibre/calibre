@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBREDB" "1" "грудня 04, 2026" "9.20.0" "calibre"
+.TH "CALIBREDB" "1" "грудня 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibredb \- calibredb
 .INDENT 0.0
@@ -201,7 +201,7 @@ calibredb list [параметри]
 .INDENT 0.0
 .TP
 .B \-\-fields, \-f
-Поля, які слід показувати у списку книг бази даних. Поля у списку слід відокремлювати комами. Можливі поля: author_sort, authors, comments, cover, formats, identifiers, isbn, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, template, timestamp, title, uuid Типовий список: title,authors. Особливим значенням «all» можна скористатися для вибору всіх полів. Крім вбудованих полів, назви яких наведено вище, можна скористатися нетиповими полями, доступ до яких здійснюється у форматі *назва_поля, наприклад, для нетипового поля #rating, слід скористатися назвою *rating
+Поля, які слід показувати у списку книг бази даних. Поля у списку слід відокремлювати комами. Можливі поля: author_sort, authors, comments, cover, formats, identifiers, isbn, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, template, timestamp, title, title_sort, uuid Типовий список: title,authors. Особливим значенням «all» можна скористатися для вибору всіх полів. Крім вбудованих полів, назви яких наведено вище, можна скористатися нетиповими полями, доступ до яких здійснюється у форматі *назва_поля, наприклад, для нетипового поля #rating, слід скористатися назвою *rating
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -221,7 +221,7 @@ calibredb list [параметри]
 .INDENT 0.0
 .TP
 .B \-\-prefix
-Префікс всіх шляхів до файлів. Типовим є абсолютний шлях до теки бібліотеки.
+Префікс для всіх шляхів до файлів, що замінює шлях до теки бібліотеки. Типово буде використано абсолютний шлях до теки бібліотеки. Цей параметр буде проігноровано під час встановлення з\fB\(aq\fPєднання з сервером calibre.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -236,17 +236,17 @@ calibredb list [параметри]
 .INDENT 0.0
 .TP
 .B \-\-sort\-by
-Поле, з яким буде впорядковано результати. Ви можете вказати деілька полів, відокремивши їх комами. Доступні поля: author_sort, authors, comments, cover, formats, identifiers, isbn, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, template, timestamp, title, uuid Типове значення: id. Крім вбудованих полів, назви яких наведено вище, можна скористатися нетиповими полями, доступ до яких здійснюється у форматі *назва_поля, наприклад, для нетипового поля #rating, слід скористатися назвою *rating
+Поле, з яким буде впорядковано результати. Ви можете вказати деілька полів, відокремивши їх комами. Доступні поля: author_sort, authors, comments, cover, formats, identifiers, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, timestamp, title, title_sort, uuid Типове значення: id. Крім вбудованих полів, назви яких наведено вище, можна скористатися нетиповими полями, доступ до яких здійснюється у форматі *назва_поля, наприклад, для нетипового поля #rating, слід скористатися назвою *rating
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-template
-Шаблон, який слід запустити, якщо у списку полів є «template». Зауважте, що шаблони буде проігноровано при з\fB\(aq\fPєднанні із сервером calibre. Типове значення: немає
+The template to run if \fB\(dq\fPtemplate\fB\(dq\fP or \fB\(dq\fPall\fB\(dq\fP is in the field list. This option requires a local library path. Using it when connecting to a calibre server causes the command to exit with an error. Default: None
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-template_file, \-t
-Шлях до файла, що містить шаблон, який слід запустити, якщо у списку полів є «template». Типове значення: немає
+Path to a file containing the template to run if \fB\(dq\fPtemplate\fB\(dq\fP or \fB\(dq\fPall\fB\(dq\fP is in the field list. This option requires a local library path. Using it when connecting to a calibre server causes the command to exit with an error. Default: None
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -263,8 +263,10 @@ calibredb add [параметри] файл1 файл2 файл3 ...
 .UNINDENT
 .UNINDENT
 .sp
-Додати вказані файли як книги до бази даних. Ви також можете вказати теки.
-Докладніший опис параметрів, пов’язаних з теками, наведено нижче.
+Додавання вказаних файлів до бази даних як книг. Також можна вказувати теки — див.
+відповідні параметри для тек нижче. Зауважте, що параметри для встановлення метаданих (наприклад,
+\fB\-\-title\fP, \fB\-\-authors\fP, \fB\-\-tags\fP, \fB\-\-languages\fP ​​тощо) буде проігноровано для книг, доданих із тек.
+Щоб встановити метадані, вказуйте окремі файли.
 .sp
 Якщо ви передаєте аргументи calibredb, які містять пробіли, додайте навколо таких аргументів лапки. Приклад: «/some path/with spaces»
 .INDENT 0.0
@@ -275,7 +277,7 @@ calibredb add [параметри] файл1 файл2 файл3 ...
 .INDENT 0.0
 .TP
 .B \-\-automerge, \-m
-Якщо буде виявлено книги із однаковими назвами і авторами, об\fB\(aq\fPєднати вхідні формати (файли) автоматично із наявними записами книг. Значення «ignore» означає, що дублікати форматів буде відкинуто. Значення «overwrite» означає, що дублікати форматів у бібліотеці буде перезаписано новими доданими файлами. Значення «new_record» означає, що дублікати форматів буде записано до нового запису книги.
+If books with similar titles and authors are found, merge the incoming formats (files) automatically into existing book records. A value of \fB\(dq\fPignore\fB\(dq\fP means duplicate formats are discarded. A value of \fB\(dq\fPoverwrite\fB\(dq\fP means duplicate formats in the library are overwritten with the newly added files. A value of \fB\(dq\fPnew_record\fB\(dq\fP means that if any of the incoming formats already exist in the matching book record, a new book record is created containing all the incoming formats. Incoming formats that are not already present are also added to the existing book record.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -290,7 +292,7 @@ calibredb add [параметри] файл1 файл2 файл3 ...
 .INDENT 0.0
 .TP
 .B \-\-empty, \-e
-Додати порожню книгу (книгу без формату)
+Add an empty book (a book with no formats). This always creates a new book record, even if a book with the same title and authors already exists. The \fB\-\-duplicates\fP and \fB\-\-automerge\fP options have no effect with \fB\-\-empty\fP\&.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -310,12 +312,12 @@ calibredb add [параметри] файл1 файл2 файл3 ...
 .INDENT 0.0
 .TP
 .B \-\-series, \-s
-Встановити цикл для доданих книг
+Set the series of the added book(s). If you omit \fB\-\-series\-index\fP, the series number defaults to 1, replacing any series number in the file.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-series\-index, \-S
-Встановити номер у циклі для доданих книг
+Set the series number of the added book(s). This option only takes effect when you also specify \fB\-\-series\fP, even if the file already contains a series name.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -428,25 +430,24 @@ calibredb show_metadata [параметри] ідентифікатор
 .INDENT 3.5
 .sp
 .EX
-calibredb set_metadata [параметри] ідентифікатор_книги [/шлях/до/метадані.opf]
+calibredb set_metadata [options] book_id [/path/to/metadata.opf]
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Встановити у базі метаданих calibre  для книги, вказаної за
-ідентифікатором, метадані з файла OPF метадані.opf. ідентифікатором
-має бути значення зі списку, який надається командою search. Коротку
-довідку щодо формату OPF можна отримати за допомогою
-ключа \-\-as\-opf, доданого до команди show_metadata.
-Крім того, можна встановлювати метадані для окремих полів за
-допомогою параметра \-\-field. Якщо використовується параметр \-\-field,
-вказувати файл OPF не потрібно.
+Set the metadata stored in the calibre database for the book identified by
+book_id from the OPF file metadata.opf. book_id is a book id number from the
+search command. You can get a quick feel for the OPF format by using the
+\fB\-\-as\-opf\fP switch to the show_metadata command. You can also set the metadata of
+individual fields with the \fB\-\-field\fP option. If you use the \fB\-\-field\fP option, there
+is no need to specify an OPF file. If you specify both, the metadata from the
+OPF file is applied first and then the specified fields override it.
 .sp
 Якщо ви передаєте аргументи calibredb, які містять пробіли, додайте навколо таких аргументів лапки. Приклад: «/some path/with spaces»
 .INDENT 0.0
 .TP
 .B \-\-field, \-f
-Поле, значення якого слід встановити. Формат визначення поля такий: назва_поля:значення. Приклад: \fB\-\-field\fP tags:tag1,tag2. Скористайтеся \fB\-\-list\-fields,\fP щоб отримати список всіх назв полів. Цей параметр можна використовувати декілька разів з метою встановлення значень для декількох полів. Зауваження: для полів мов слід використовувати коди мов ISO639 (наприклад en для англійської, uk для української тощо). Синтаксис ідентифікаторів: \fB\-\-field\fP identifiers:isbn:XXXX,doi:YYYYY. Для булевих полів (полів «так/ ні») слід використовувати значення true та false або yes та no.
+The field to set. Format is field_name:value, for example: \fB\-\-field\fP tags:tag1,tag2. Use \fB\-\-list\-fields\fP to get a list of all field names. You can specify this option multiple times to set multiple fields. Note: For languages you must use the ISO639 language codes (e.g. en or eng for English, fr or fra for French and so on). For identifiers, the syntax is \fB\-\-field\fP identifiers:isbn:XXXX,doi:YYYYY. For boolean (yes/no) fields use true and false or yes and no. For rating fields use a number of stars from 0 to 5, note that this is different from the set_custom command.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -458,16 +459,18 @@ calibredb set_metadata [параметри] ідентифікатор_книг�
 .INDENT 3.5
 .sp
 .EX
-calibredb export [параметри] ідентифікатори
+calibredb export [options] ids
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Експортувати книги, вказані за допомогою ідентифікаторів (розділених
-у списку комами) до файлової системи.
-Під час дії з експортування зберігаються всі формати книги, зображення
-обкладинки книги і метадані (у форматі файла OPF). Також буде збережено усі файли додаткових даних, які пов\(aqязано із книгою.
-Визначити номери ідентифікаторів можна за допомогою команди search.
+Export the books specified by ids (a comma separated list) to the filesystem.
+The \fBexport\fP operation saves all formats of the book, its cover and metadata (in
+an OPF file). Any extra data files associated with the book are also saved.
+You can get id numbers from the search command. Note that if the filename
+template produces the same path for different books, for example because of the
+conversion of non\-English characters to ASCII, the files of later books will
+overwrite earlier ones. Include {id} in the template to avoid this.
 .sp
 Якщо ви передаєте аргументи calibredb, які містять пробіли, додайте навколо таких аргументів лапки. Приклад: «/some path/with spaces»
 .INDENT 0.0
@@ -503,7 +506,7 @@ calibredb export [параметри] ідентифікатори
 .INDENT 0.0
 .TP
 .B \-\-formats
-Відокремлений комами список форматів, у яких слід зберігати кожну книгу. Типово книга зберігатиметься у всіх форматах.
+Comma separated list of formats to save for each book. By default all available formats are saved. Formats that a book does not have are skipped, no conversion is done. The cover, metadata and extra files of the book are still saved even if it has none of the specified formats.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -518,7 +521,7 @@ calibredb export [параметри] ідентифікатори
 .INDENT 0.0
 .TP
 .B \-\-single\-dir
-Експортувати всі книги до однієї теки
+Експортувати всі книги до однієї теки. Будь\-які файли даних, пов’язані з книгою, зберігаються в підтеці, яка має таку саму назву, як і файли книги.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -553,7 +556,7 @@ calibredb catalog /шлях/до/призначення.(csv|epub|mobi|xml...) [
 Експортувати каталог у форматі, вказаної параметром «шлях/до/призначення.суфікс_назви».
 Параметри керують способом показу у виведених даних каталогу.
 Зауважте, що у різних форматах каталогів передбачено підтримку різних наборів параметрів. Щоб переглянути варіанти,
-вкажіть назву файла результатів, а потім параметр \-\-help.
+вкажіть назву файла результатів, а потім параметр \fB\-\-help\fP\&.
 .sp
 Якщо ви передаєте аргументи calibredb, які містять пробіли, додайте навколо таких аргументів лапки. Приклад: «/some path/with spaces»
 .INDENT 0.0
@@ -595,37 +598,37 @@ calibredb catalog /шлях/до/призначення.(csv|epub|mobi|xml...) [
 .INDENT 0.0
 .TP
 .B \-\-exclusion\-rules
-Визначає правила виключення книг зі створеного каталогу. Модель правила виключення записується у форматі (\fB\(aq\fP<назва правила>\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fP<список міток, відокремлених комами>\fB\(aq\fP) або (\fB\(aq\fP<назва правила>\fB\(aq\fP,\fB\(aq\fP<нетиповий стовпчик>\fB\(aq\fP,\fB\(aq\fP<шаблон>\fB\(aq\fP). Приклад: ((\fB\(aq\fPАрхівовані книги\fB\(aq\fP,\fB\(aq\fP#status\fB\(aq\fP,\fB\(aq\fPArchived\fB\(aq\fP),) виключить книги зі значенням «Archived» у нетиповому стовпчику «status». Якщо визначено декілька правил, буде застосовано всі з них. Типове значення:  ((\fB\(aq\fPАрхівовані книги\fB\(aq\fP,\fB\(aq\fP#status\fB\(aq\fP,\fB\(aq\fPArchived\fB\(aq\fP),) виключить книги зі значенням «Archived» у нетиповому стовпчику «status». Якщо визначено декілька правил, буде застосовано всі з них. Типове значення:  \fB\(dq\fP((\fB\(aq\fPCatalogs\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fPCatalog\fB\(aq\fP),)\fB\(dq\fP Застосовується до форматів результатів AZW3, EPUB, MOBI
+Specifies the rules used to exclude books from the generated catalog. The model for an exclusion rule is either (\fB\(aq\fP<rule name>\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fP<comma\-separated list of tags>\fB\(aq\fP) or (\fB\(aq\fP<rule name>\fB\(aq\fP,\fB\(aq\fP<custom column>\fB\(aq\fP,\fB\(aq\fP<pattern>\fB\(aq\fP). For example: ((\fB\(aq\fPArchived books\fB\(aq\fP,\fB\(aq\fP#status\fB\(aq\fP,\fB\(aq\fP^Archived$\fB\(aq\fP),) will exclude a book with a value of \fB\(aq\fPArchived\fB\(aq\fP in the custom column \fB\(aq\fPstatus\fB\(aq\fP\&. For custom columns, the pattern is a case\-insensitive regular expression that can match part of the value, so the pattern \fB\(aq\fPArchived\fB\(aq\fP would also match \fB\(aq\fPNot archived\fB\(aq\fP\&. When multiple rules are defined, all rules will be applied. Default:  \fB\(dq\fP((\fB\(aq\fPCatalogs\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fPCatalog\fB\(aq\fP),)\fB\(dq\fP Applies to: AZW3, EPUB, MOBI output formats
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-authors
-Включення розділу «Автори» до каталогу. Типове значення: «False» Застосування: формати виведення AZW3, EPUB, MOBI
+Включення розділу «Автори» до каталогу. Якщо не вказано жодного перемикача для розділів, буде включено усі розділи. Щоб включити лише певні розділи, вкажіть перемикачі для потрібних вам розділів. Типове значення: «False» Застосування: формати виведення AZW3, EPUB, MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-descriptions
-Включення розділу «Описи» до каталогу. Типове значення: «False» Застосування: формати виведення AZW3, EPUB, MOBI
+Включення розділу «Описи» до каталогу. Якщо не вказано жодного перемикача для розділів, буде включено усі розділи. Щоб включити лише певні розділи, вкажіть перемикачі для потрібних вам розділів. Типове значення: «False» Застосування: формати виведення AZW3, EPUB, MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-genres
-Включення розділу «Жанри» до каталогу. Типове значення: «False» Застосування: формати виведення AZW3, EPUB, MOBI
+Включення розділу «Жанри» до каталогу. Якщо не вказано жодного перемикача для розділів, буде включено усі розділи. Щоб включити лише певні розділи, вкажіть перемикачі для потрібних вам розділів. Типове значення: «False» Застосування: формати виведення AZW3, EPUB, MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-recently\-added
-Включення розділу «Нещодавно додані» до каталогу. Типове значення: «False» Застосування: формати виведення AZW3, EPUB, MOBI
+Включення розділу «Нещодавно додані» до каталогу. Якщо не вказано жодного перемикача для розділів, буде включено усі розділи. Щоб включити лише певні розділи, вкажіть перемикачі для потрібних вам розділів. Типове значення: «False» Застосування: формати виведення AZW3, EPUB, MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-series
-Включення розділу «Цикли» до каталогу. Типове значення: «False» Застосування: формати виведення AZW3, EPUB, MOBI
+Включення розділу «Цикли» до каталогу. Якщо не вказано жодного перемикача для розділів, буде включено усі розділи. Щоб включити лише певні розділи, вкажіть перемикачі для потрібних вам розділів. Типове значення: «False» Застосування: формати виведення AZW3, EPUB, MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-titles
-Включення розділу «Заголовки» до каталогу. Типове значення: «False» Застосування: формати виведення AZW3, EPUB, MOBI
+Включення розділу «Заголовки» до каталогу. Якщо не вказано жодного перемикача для розділів, буде включено усі розділи. Щоб включити лише певні розділи, вкажіть перемикачі для потрібних вам розділів. Типове значення: «False» Застосування: формати виведення AZW3, EPUB, MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -660,38 +663,64 @@ calibredb catalog /шлях/до/призначення.(csv|epub|mobi|xml...) [
 .INDENT 0.0
 .TP
 .B \-\-thumb\-width
-Основний розмір (у дюймах) для зображень обкладинок у каталозі. Діапазон: 1.0 — 2.0 Типове значення: «1.0» Застосування: формати виведення AZW3, EPUB, MOBI
+Основний розмір (у дюймах) для зображень обкладинок у каталозі. Діапазон: 1.0 \- 3.0 Типове значення: «1.0» Застосування: формати виведення AZW3, EPUB, MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-use\-existing\-cover
-Замінювати зображення обкладинок під час створення каталогу. Типове значення: «False» Застосування: формати виведення AZW3, EPUB, MOBI
+Повторно використати обкладинку відповідного каталогу в бібліотеці. Створити нову обкладинку, якщо наявна обкладинка не знайдена.. Типове значення: «False» Застосування: формати виведення AZW3, EPUB, MOBI
 .UNINDENT
 .SH SAVED_SEARCHES
 .INDENT 0.0
 .INDENT 3.5
 .sp
 .EX
-calibredb saved_searches [параметри] (list|add|remove)
+calibredb saved_searches [options] [list|add|remove]
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Керування збереженими записами пошуків, що зберігаються у цій базі даних.
-Якщо ви спробуєте додати запит з назвою, яку вже записано до бази даних,
-попередній запис буде замінено новим.
+Manage the saved searches stored in this database.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Синтаксис для виведення списку, типової дії:
+.EX
+calibredb saved_searches list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-%p \fBsaved_searches\fP list
+List the saved searches, the default action.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Синтаксис для додавання:
+.EX
+calibredb saved_searches add search_name search_expression
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBsaved_searches\fP add назва_пошуку вираз_пошуку
+Add a saved search with the specified expression. If a saved search
+with that name already exists, it is replaced. Quote the search expression
+if it contains spaces, for example:
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Синтаксис для вилучення:
+.EX
+calibredb saved_searches add pick \(aqtitle:Amber or title:Blue\(aq
+.EE
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBsaved_searches\fP remove назва_пошуку
+.EX
+calibredb saved_searches remove search_name
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Remove the saved search.
 .sp
 Якщо ви передаєте аргументи calibredb, які містять пробіли, додайте навколо таких аргументів лапки. Приклад: «/some path/with spaces»
 .SH ADD_CUSTOM_COLUMN
@@ -704,20 +733,22 @@ calibredb add_custom_column [параметри] мітка назва тип_д
 .UNINDENT
 .UNINDENT
 .sp
-Створити нетиповий стовпчик. «мітка» — комп’ютерна назва стовпчика. Мітка
-не повинна містити пробілів і двокрапок. «назва» — зручна для читання назва
-стовпчика. «тип_даних» має бути одним з таких значень: bool, comments, composite, datetime, enumeration, float, int, rating, series, text
+Створити нетиповий стовпчик. «мітка» — комп’ютерна назва стовпчика. Він має
+починатися з літери та містити лише малі літери, цифри й символи підкреслення.
+Він не повинен закінчуватися на «_index».
+назва — це зрозуміла для користувача назва стовпчика; вона може містити пробіли.
+тип_даних — одне з таких значень: bool, comments, composite, datetime, enumeration, float, int, rating, series, text
 .sp
 Якщо ви передаєте аргументи calibredb, які містять пробіли, додайте навколо таких аргументів лапки. Приклад: «/some path/with spaces»
 .INDENT 0.0
 .TP
 .B \-\-display
-Набір параметрів для налаштовування обробки даних у цьому стовпчику. Має бути рядком JSON. Для стовпчиків нумерації скористайтеся \fB\-\-display\fP\fB\(dq\fP{\e \fB\(dq\fPenum_values\e \fB\(dq\fP:[\e \fB\(dq\fPзначення1\e \fB\(dq\fP, \e \fB\(dq\fPзначення2\e \fB\(dq\fP]}\fB\(dq\fP Передбачено багато варіантів передавання значень показаній змінній. Серед варіантів за типами стовпчиків: мішаний тип: composite_template, composite_sort, make_category,contains_html, use_decorations дата і час: date_format нумерація: enum_values, enum_colors, use_decorations ціле, десятковий дріб: number_format текст: is_names, use_decorations  Найкращим способом визначення відповідних комбінацій є створення нетипового стовпчика відповідного типу за допомогою графічного інтерфейсу з наступним вивченням резервної копії OPF книги (переконайтеся, що новий OPF було створено після додавання стовпчика). У такому OPF можна знайти JSON для показу (\fB\(dq\fPdisplay\fB\(dq\fP) нового стовпчика.
+Набір параметрів для налаштовування обробки даних у цьому стовпчику. Має бути рядком JSON. Для стовпчиків нумерації скористайтеся \fB\-\-display=\(dq{\e\(dqenum_values\e\(dq:[\e\(dqзначення1\e\(dq, \e\(dqзначення2\e\(dq]}\(dq\fP Передбачено багато варіантів передавання значень показаній змінній. Серед варіантів за типами стовпчиків: мішаний тип: composite_template, composite_sort, make_category,contains_html, use_decorations дата і час: date_format нумерація: enum_values, enum_colors, use_decorations ціле, десятковий дріб: number_format текст: is_names, use_decorations  Найкращим способом визначення відповідних комбінацій є створення нетипового стовпчика відповідного типу за допомогою графічного інтерфейсу з наступним вивченням резервної копії OPF книги (переконайтеся, що новий OPF було створено після додавання стовпчика). У такому OPF можна знайти JSON для показу (\fB\(dq\fPdisplay\fB\(dq\fP) нового стовпчика.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-is\-multiple
-У цьому стовпчику зберігаються дані, подібні до міток (тобто значення, відокремлені комами). Застосовується, лише якщо типом даних є «text».
+This column stores tag like data (i.e. multiple comma separated values). Only applies if datatype is text or composite. For text columns with is_names set in \fB\-\-display\fP, the values are separated by & instead, like authors.
 .UNINDENT
 .SH CUSTOM_COLUMNS
 .INDENT 0.0
@@ -761,19 +792,23 @@ calibredb remove_custom_column [параметри] мітка
 .INDENT 3.5
 .sp
 .EX
-calibredb set_custom [параметри] стовпчик ідентифікатор значення
+calibredb set_custom [options] column id value
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Встановити значення у нетиповому стовпчику для книги, визначеної ідентифікатором.
-Список ідентифікаторів можна отримати за допомогою команди search.
-Отримати список назв нетипових стовпчиків можна отримати за допомогою
-.INDENT 0.0
-.INDENT 3.5
-команди custom_columns.
-.UNINDENT
-.UNINDENT
+Set the value of a custom column for the book identified by id.
+You can get a list of ids using the search command.
+You can get a list of custom column names using the custom_columns
+command. Note that for rating columns, the value is a number from 0 to 10,
+in units of half stars, so to set a rating of three stars use 6. This is
+different from the set_metadata command, which uses a number of stars from
+0 to 5. For columns that store multiple values, separate the values with
+commas, or with & for columns that store names, like authors. For series
+columns, you can specify the series index in square brackets after the series
+name, for example: \(dqSeries name [5]\(dq. If you do not, the index is calculated
+using the preferences for series numbering, which means that setting the same
+series again can change it.
 .sp
 Якщо ви передаєте аргументи calibredb, які містять пробіли, додайте навколо таких аргументів лапки. Приклад: «/some path/with spaces»
 .INDENT 0.0
@@ -796,13 +831,14 @@ calibredb restore_database [параметри]
 пошкоджено.
 .sp
 ПОПЕРЕДЖЕННЯ: у результаті виконання цієї команди вашу базу даних буде створено
-з нуля. Ви втратите всі збережені дані пошуку, категорії користувача, засоби
-обробки, збережені параметри перетворення окремих книг та нетипові рецепти.
-Відновлені метадані будуть настільки точними, наскільки точними є дані,
-збережені у файлах OPF.
+з нуля. Ви втратите
+всі збережені параметри перетворення для окремих книг, а також власні рецепти. Налаштування бібліотеки,
+зокрема збережені пошукові запити, категорії користувача та правила перетворення метаданих (plugboards), відновлюються з
+файлу \fImetadata_db_prefs_backup.json\fP, розташованого в папці бібліотеки; програма calibre оновлює цей файл під час завершення роботи. Зміни, внесені після створення цієї резервної копії — або ж усі відповідні параметри, якщо придатної резервної копії немає, — будуть втрачені. Точність відновлених метаданих
+залежатиме виключно від даних, що містяться у файлах OPF.
 .sp
-Код завершення дорівнює 0, якщо відновлення виконано успішно; 1, якщо воно повністю не вдалося; і
-2, якщо базу даних було відновлено, але деякі книги чи інші дані відновити не вдалося.
+Код завершення дорівнює 0, якщо відновлення відбулося успішно; 1, якщо воно повністю не вдалося;
+і 2, якщо базу даних вдалося відновити, проте деякі книги чи інші дані відновити не вдалося.
 .sp
 Якщо ви передаєте аргументи calibredb, які містять пробіли, додайте навколо таких аргументів лапки. Приклад: «/some path/with spaces»
 .INDENT 0.0
@@ -815,12 +851,15 @@ calibredb restore_database [параметри]
 .INDENT 3.5
 .sp
 .EX
-calibredb бібліотека_для_перевірки [параметри]
+calibredb check_library [options]
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Виконати деякі перевірки у файловій системі бібліотеки. Звіти буде invalid_titles, extra_titles, invalid_authors, extra_authors, missing_formats, extra_formats, extra_files, missing_covers, extra_covers, malformed_formats, malformed_paths, failed_folders
+Perform some checks on the filesystem representing a library. Reports are invalid_titles, extra_titles, invalid_authors, extra_authors, missing_formats, extra_formats, extra_files, missing_covers, extra_covers, malformed_formats, malformed_paths, failed_folders
+.sp
+Before checking, the library and notes databases are vacuumed, which can take
+some time for large libraries.
 .sp
 Якщо ви передаєте аргументи calibredb, які містять пробіли, додайте навколо таких аргументів лапки. Приклад: «/some path/with spaces»
 .INDENT 0.0
@@ -831,12 +870,12 @@ calibredb бібліотека_для_перевірки [параметри]
 .INDENT 0.0
 .TP
 .B \-\-ignore_extensions, \-e
-Список суфіксів назв, які слід ігнорувати, відокремлений комами. Типове значення: всі (all)
+Список суфіксів назв, які слід ігнорувати, відокремлений комами. Типово не буде проігноровано жодних додаткових суфіксів назв файлів
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-ignore_names, \-n
-Список назв, які слід ігнорувати, відокремлений комами. Типове значення: всі (all)
+Список назв, які слід ігнорувати, відокремлений комами. Типово не буде проігноровано жодних додаткових назв файлів
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -859,13 +898,13 @@ calibredb list_categories [параметри]
 .UNINDENT
 .sp
 Створити звіт щодо даних категорій у базі даних. Отримані дані
-еквівалентні до даних, показаних на панелі навігації мітками.
+еквівалентні даним, показаним на панелі навігації мітками, окрім того, що категорії користувачів і збережені пошукові запити не включено. Щоб переглянути список збережених пошукових запитів, скористайтеся командою saved_searches..
 .sp
 Якщо ви передаєте аргументи calibredb, які містять пробіли, додайте навколо таких аргументів лапки. Приклад: «/some path/with spaces»
 .INDENT 0.0
 .TP
 .B \-\-categories, \-r
-Список назв фільтрів категорій, відокремлених комами. Типове значення: всі (all)
+Список назв категорій, відокремлених комами. Підтримки категорій користувача та збережених пошуків не передбачено. Типове значення: усі підтримувані категорії.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -901,11 +940,13 @@ calibredb backup_metadata [параметри]
 у окремих файла OPF у кожній з тек книг. Зазвичай, така
 дія виконується автоматично, але ви можете наказати програмі
 виконати примусове повторне створення файлів OPF, якщо
-вкажете параметр \-\-all.
+вкажете параметр \fB\-\-all\fP\&.
 .sp
 Зауважте, що зазвичай потреби у цій команді немає, оскільки
 резервні копії файлів OPF створюються автоматично у разі
 внесення змін до метаданих.
+.sp
+Якщо не вдалося записати файли OPF для будь\-яких книг, обробка решти книг все одно виконується, а команда завершує роботу з ненульовим кодом виходу.
 .sp
 Якщо ви передаєте аргументи calibredb, які містять пробіли, додайте навколо таких аргументів лапки. Приклад: «/some path/with spaces»
 .INDENT 0.0
@@ -937,25 +978,30 @@ calibredb clone шлях/до/нової/бібліотеки
 .INDENT 3.5
 .sp
 .EX
-calibredb embed_metadata [параметри] ідентифікатор_книги
+calibredb embed_metadata [options] book_id
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Оновити метадані файлів книги, що зберігаються у бібліотеці calibre на основі
-метаданих з бази даних calibre. Зазвичай, метадані оновлюються лише під
-час експортування файлів з calibre. Ця команда корисна, якщо ви хочете
-оновити файли на місці. Зауважте, що у файлах різних форматів передбачено зберігання
-різних наборів метаданих. Щоб оновити метадані у всіх книгах, скористайтеся
-спеціальним значенням ідентифікатора — «all». Крім того, можна вказати декілька ідентифікаторів
-книг, відокремивши їх пробілами, або діапазони ідентифікаторів з межами,
-відокремленими дефісами. Приклад: calibredb \fBembed_metadata\fP 1 2 10\-15 23
+Update the metadata in the actual book files stored in the calibre library from
+the metadata in the calibre database.  Normally, metadata is updated only when
+exporting files from calibre, this command is useful if you want the files to
+be updated in place. Note that different file formats support different amounts
+of metadata. You can use the special value \(aqall\(aq for book_id to update metadata
+in all books. You can also specify many book ids separated by spaces and id ranges
+separated by hyphens. When specifying a range, the last number in the range is
+not included. For example: calibredb \fBembed_metadata\fP 1 2 10\-15 23 processes the ids
+1, 2, 10 through 14 and 23. Use 10\-16 to include id 15.
+.sp
+The \(dqProcessed\(dq message is printed for every book, even if none of its files
+could be updated, for example, because calibre cannot write metadata to any
+of its formats.
 .sp
 Якщо ви передаєте аргументи calibredb, які містять пробіли, додайте навколо таких аргументів лапки. Приклад: «/some path/with spaces»
 .INDENT 0.0
 .TP
 .B \-\-only\-formats, \-f
-Оновити метадані лише у файлах вказаного формату. Можна вказувати декілька таких параметрів, якщо потрібно обробити файли декількох форматів. Якщо параметр не вказано, програма оновлює усі формати.
+Only update metadata in files of the specified format. Specify it multiple times for multiple formats. By default, all formats are updated. Note that only formats for which calibre has a metadata writer are updated, other formats are silently left unchanged.
 .UNINDENT
 .SH SEARCH
 .INDENT 0.0
@@ -971,7 +1017,12 @@ calibredb search [параметри] вираз для пошуку
 відповідних книг, відокремлених комами. Формат виведення даних корисний
 для передавання іншим командам, які приймають вхідні дані у форматі списку ідентифікаторів.
 .sp
-Виразом для пошуку може бути будь\-який запис потужною мовою запитів calibre. Приклад: calibredb \fBsearch\fP author:asimov \(aqtitle:\(dqi robot\(dq\(aq
+Виразом для пошуку може бути будь\-який запис потужною мовою запитів calibre. Приклад
+.INDENT 0.0
+.INDENT 3.5
+calibredb \fBsearch\fP author:asimov \(aqtitle:\(dqi robot\(dq\(aq
+.UNINDENT
+.UNINDENT
 .sp
 Якщо ви передаєте аргументи calibredb, які містять пробіли, додайте навколо таких аргументів лапки. Приклад: «/some path/with spaces»
 .INDENT 0.0
@@ -989,29 +1040,53 @@ calibredb fts_index [параметри] enable/disable/status/reindex
 .UNINDENT
 .UNINDENT
 .sp
-Керування процедурою індексування для повнотекстового пошуку.
+Керування процесом індексування для повнотекстового пошуку.
 .INDENT 0.0
 .INDENT 3.5
-enable  — увімкнути індексування для повнотекстового пошуку для цієїї бібліотеки
-disable — вимкнути індексування для повнотекстового пошуку для цієї бібліотеки
-status  — показати поточний стан індексування
-reindex — можна скористатися для повторного індексування певних книг або
+.sp
+.EX
+calibredb fts_index enable
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Увімкнути індексування для повнотекстового пошуку у цій бібліотеці.
 .INDENT 0.0
 .INDENT 3.5
-усієї бібліотеки. Щоб повторно індексувати якісь книги,
-вкажіть ідентифікатори книг як додаткові аргументи після
-команди reindex. Якщо ідентифікаторів книг не буде вказано,
-буде виконано повторне індексування усієї бібліотеки.
+.sp
+.EX
+calibredb fts_index disable
+.EE
 .UNINDENT
 .UNINDENT
+.sp
+Вимкнути індексування для повнотекстового пошуку у цій бібліотеці.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index status
+.EE
 .UNINDENT
 .UNINDENT
+.sp
+Показати поточний стан індексування.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index reindex [book_id ...]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Повторно проіндексувати окремі книги або всю бібліотеку. Щоб повторно проіндексувати конкретні книги, вкажіть їхні ідентифікатори (book_id) як додаткові аргументи після команди reindex. Якщо ідентифікатори книг не вказано, буде повторно проіндексовано всю бібліотеку.
 .sp
 Якщо ви передаєте аргументи calibredb, які містять пробіли, додайте навколо таких аргументів лапки. Приклад: «/some path/with spaces»
 .INDENT 0.0
 .TP
 .B \-\-indexing\-speed
-Швидкість індексування. Скористайтеся швидким індексуванням з використанням усіх ресурсів комп\fB\(aq\fPютера або повільним, якщо слід заощаджувати ресурси на індексуванні. Зауважте, що програма скидатиме швидкість на повільну після кожного виклику.
+The speed of indexing. Use fast for fast indexing using all your computers resources and slow for less resource intensive indexing. Note that the speed is reset to slow after every invocation. This option only has an effect when used together with \fB\-\-wait\-for\-completion\fP\&.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1023,12 +1098,21 @@ reindex — можна скористатися для повторного ін
 .INDENT 3.5
 .sp
 .EX
-calibredb fts_search [параметри] вираз для пошуку
+calibredb fts_search [options] search expression
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Виконати повнотекстовий пошук в усій бібліотеці або її підмножині.
+Do a full text search on the entire library or a subset of it. If full text
+searching is not enabled for the library, enable it first with:
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index enable \-\-wait\-for\-completion
+.EE
+.UNINDENT
+.UNINDENT
 .sp
 Якщо ви передаєте аргументи calibredb, які містять пробіли, додайте навколо таких аргументів лапки. Приклад: «/some path/with spaces»
 .INDENT 0.0
@@ -1039,7 +1123,7 @@ calibredb fts_search [параметри] вираз для пошуку
 .INDENT 0.0
 .TP
 .B \-\-include\-snippets
-Включати фрагменти тексту навколо кожного відповідника. Зауважте, що це значно уповільнить пошук.
+Include a short snippet of the text surrounding the matches for each matching book format. A snippet may not show every occurrence of the matched words in the format. Note that this makes searching much slower.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1071,42 +1155,83 @@ calibredb fts_search [параметри] вираз для пошуку
 .INDENT 3.5
 .sp
 .EX
-calibredb notes [параметри] [list|search|show|set|remove]
+calibredb notes [options] [list|search|show|set|remove]
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Керування нотатками, прив’язаними до таких елементів, як автори, серії, теги та видавці. ПОЛЕ — це назва поля (ідентифікатор), наприклад: authors, series, tags, publisher або #mycolumn. ЗАПИС — назва конкретного запису,
-наприклад, ім’я автора. Пошук записів здійснюється без урахування регістру символів.
+Manage the \fBnotes\fP attached to items such as authors, series, tags and
+publishers. FIELD is the lookup name of the field, for example: authors,
+series, tags, publisher or #mycolumn. ITEM is the name of the item, for
+example the name of an author. Items are matched case insensitively.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Виведення списку елементів, що мають нотатки (за бажанням — лише для вказаного поля).
-Це типова дія:
+.EX
+calibredb notes list [FIELD]
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBnotes\fP list [ПОЛЕ]
+List the items that have \fBnotes\fP, optionally only those in the specified field.
+This is the default action.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Пошук у тексті нотаток із використанням того самого синтаксису повнотекстового пошуку SQLite, що і в інструменті «Навігація нотатками» у програмі calibre.
-Для кожного знайденого збігу буде виведено назву поля, назву запису та уривок тексту.
-Скористайтеся параметром \-\-field для пошуку нотаток лише в певному полі:
+.EX
+calibredb notes search \(dqsearch expression\(dq
+.EE
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP search \(dqвираз для пошуку\(dq
-calibredb \fBnotes\fP search \-\-field authors \(dqвираз для пошуку\(dq
+.EX
+calibredb notes search \-\-field authors \(dqsearch expression\(dq
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Виведення нотатки для запису у форматі Markdown або (з параметром \-\-as\-html)
-у вигляді документа HTML з вбудованими зображеннями; цей формат працює з командою set:
+Search the text of \fBnotes\fP using the same SQLite full text search syntax as
+the Browse \fBnotes\fP tool in calibre. Print the field, item name and an excerpt
+for each match. Use \fB\-\-field\fP to search only the \fBnotes\fP in a particular field.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP show ПОЛЕ ЗАПИС
+.EX
+calibredb notes show FIELD ITEM
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Заміна нотатки для запису вмістом файла HTML. Скористайтеся символом «\-»,
-щоб зчитати HTML зі стандартного джерела вхідних даних. Зображення вбудовуються як дані, закодовані в base64;
-для локальних і віддалених бібліотек до нотатки додаються відповідні URL\-адреси.
-У разі використання локальної бібліотеки та зчитування з файла також додаються
-зображення, на які є посилання за відносними шляхами (відносно цього файла):
+Print the note for an item as Markdown formatted text, or with \fB\-\-as\-html\fP as
+an HTML document with any images embedded, suitable for use with set.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP set ПОЛЕ ЗАПИС ФАЙЛ
+.EX
+calibredb notes set FIELD ITEM FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Вилучення нотатки для запису:
+Replace the note for an item with the contents of an HTML file. Use \- to
+read the HTML from standard input. Images embedded as base64\-encoded data:
+URLs are added to the note for both local and remote libraries. When using a
+local library and reading from a file, images in the folder containing the
+file or in its sub\-folders, referenced by paths relative to the file, are added
+as well. Images outside that folder are not added. To include them, embed them
+as data: URLs or move them into the folder.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP remove ПОЛЕ ЗАПИС
+.EX
+calibredb notes remove FIELD ITEM
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Remove the note for an item.
 .sp
 Якщо ви передаєте аргументи calibredb, які містять пробіли, додайте навколо таких аргументів лапки. Приклад: «/some path/with spaces»
 .INDENT 0.0
@@ -1124,67 +1249,112 @@ calibredb \fBnotes\fP remove ПОЛЕ ЗАПИС
 .INDENT 3.5
 .sp
 .EX
-calibredb items [параметри] (rename|remove) ПОЛЕ ЗАПИС ...
+calibredb items [options] (rename|remove) FIELD ITEM ...
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Перейменування або вилучення таких елементів, як автори, мітки, цикли та видавці, в усіх
-книгах — аналогічно до дій «Керування авторами, мітками тощо» в інтерфейсі
-програми calibre. ПОЛЕ — це внутрішня назва поля, наприклад: authors, tags,
-series, publisher або #mycolumn. Пошук елементів здійснюється без урахування регістру.
+Rename or remove \fBitems\fP such as authors, tags, series and publishers in all
+books, the same as the Manage authors, tags, etc. actions in the calibre
+interface. FIELD is the lookup name of the field, for example: authors, tags,
+series, publisher or #mycolumn. Items are matched case insensitively.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Перейменування елемента. Якщо елемент із назвою НОВА_НАЗВА вже існує,
-відбувається об\(aqєднання двох записів. Для полів, що містять кілька значень,
-НОВА_НАЗВА може включати кілька значень, розділених відповідним для цього поля
-роздільником (наприклад, відокремлення комою для міток). У такому разі запис буде замінено
-всіма вказаними значеннями:
+.EX
+calibredb items rename FIELD ITEM NEW_NAME
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBitems\fP rename ПОЛЕ ЗАПИС НОВА_НАЗВА
+Rename an item. If an item named NEW_NAME already exists, the two \fBitems\fP are
+merged. For fields that contain multiple values, NEW_NAME can contain more
+than one value, separated by the separator for the field, for example a comma
+for tags. The item is then replaced by all the values. When renaming a series
+to the name of an existing series, the books being moved into the existing
+series may get new series numbers, depending on the series_index_auto_increment
+tweak. By default, they are numbered after the highest existing number in the
+series. When renaming an author, the author sort of the affected books is
+recalculated, replacing any custom author sort values.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Вилучення одного або кількох записів з усіх книг. Записи авторів вилучати не можна:
+.EX
+calibredb items remove FIELD ITEM [ITEM ...]
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBitems\fP remove ПОЛЕ ЗАПИС [ЗАПИС ...]
+Remove one or more \fBitems\fP from all books. Authors cannot be removed.
 .sp
 Якщо ви передаєте аргументи calibredb, які містять пробіли, додайте навколо таких аргументів лапки. Приклад: «/some path/with spaces»
 .INDENT 0.0
 .TP
 .B \-\-search, \-s
-Вносити зміни лише до книг, які відповідають виразу для пошуку. Приклад: tags:\fB\(dq\fP=Fiction\fB\(dq\fP
+Only change books that match the specified search expression, for example: tags:\fB\(dq\fP=Fiction\fB\(dq\fP\&. Note that an item has a single spelling across the library, so if the new name differs only in case from an existing item, the case is changed for all books that have that item and they are included in the count of changed books.
 .UNINDENT
 .SH VIRTUAL_LIBRARIES
 .INDENT 0.0
 .INDENT 3.5
 .sp
 .EX
-calibredb virtual_libraries [параметри] (list|add|rename|remove)
+calibredb virtual_libraries [options] [list|add|rename|remove]
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Керування віртуальними бібліотеками цієї бібліотеки. Віртуальна бібліотека є результатом пошуку, який містить лише ті книги, які відповідають певним критеріям пошуку. Щоб переглянути список віртуальної бібліотеки або виконати у ній пошук, скористайтеся такою командою: calibredb search \(aqvl:\(dqname\(dq\(aq
+Manage the Virtual libraries of this library. A Virtual library is a search
+that behaves as though the library contains only the books it matches. To list
+or search the books in a Virtual library, use: calibredb search \(aqvl:\(dqname\(dq\(aq
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Вивести список віртуальних бібліотек з параметрами пошуку та кількістю книг у них, типова дія:
+.EX
+calibredb virtual_libraries list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBvirtual_libraries\fP list
+List the Virtual libraries, with their searches and number of books. This is the
+default action.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Створити віртуальну бібліотеку на основі пошуку:
+.EX
+calibredb virtual_libraries add name search_expression
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBvirtual_libraries\fP add назва вираз_для_пошуку
+Create a Virtual library from a search.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Перейменувати віртуальну бібліотеку:
+.EX
+calibredb virtual_libraries rename name new_name
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBvirtual_libraries\fP rename назва нова_назва
+Rename a Virtual library. The searches of other Virtual libraries that refer to
+it with vl: still use the old name, update them using the add action with the
+\fB\-\-replace\fP option.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Вилучити віртуальні бібліотеки без зміни книг у них:
+.EX
+calibredb virtual_libraries remove name ...
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBvirtual_libraries\fP remove назва ...
+Remove Virtual libraries, the books in them are not changed.
 .sp
 Якщо ви передаєте аргументи calibredb, які містять пробіли, додайте навколо таких аргументів лапки. Приклад: «/some path/with spaces»
 .INDENT 0.0
 .TP
 .B \-\-for\-machine
-Вивести результати списку у форматі JSON, який є зручнішими для комп\fB\(aq\fPютерної обробки
+Generate output in JSON format, which is more suitable for machine parsing. Only affects the list action, the other actions do not produce JSON output.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1196,36 +1366,91 @@ calibredb \fBvirtual_libraries\fP remove назва ...
 .INDENT 3.5
 .sp
 .EX
-calibredb annotations [параметри] (list|search|export|import|remove)
+calibredb annotations [options] [list|search|export|import|remove]
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Керування анотаціями (підсвічуваннями та закладками) у книгах — як створеними у програмі перегляду електронних книг calibre, так і синхронізованими з інших програм.
+Manage the \fBannotations\fP, that is the highlights and bookmarks, of books, as
+created in the calibre E\-book viewer or synced from other applications.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Виведення списку анотацій із зазначенням їхніх ідентифікаторів:
+.EX
+calibredb annotations list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP list
+List the \fBannotations\fP, with their ids. This is the default action.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Пошук у позначеному тексті, нотатках до анотацій та назвах закладок із використанням того самого синтаксису повнотекстового пошуку SQLite, що і в інструменті «Навігація анотаціями». Результати впорядковуються за релевантністю; вони містять ідентифікатори анотацій, назви книг і відповідні уривки тексту. Скористайтеся параметром \-\-search для обмеження пошуку певними книгами, \-\-type — для вибору типу анотацій, \-\-user\-type та \-\-annotation\-user — для фільтрування за користувачем, \-\-no\-stemming — для пошуку точних форм слів, або \-\-format json — для отримання результатів у форматі масиву JSON (що включає дані анотацій та уривки тексту):
+.EX
+calibredb annotations search \(dqsearch expression\(dq
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP search \(dqпошуковий запит\(dq
+Search highlighted text, annotation notes and bookmark titles using the same
+SQLite full text search syntax as the Browse \fBannotations\fP tool. Results are
+ordered by relevance and include annotation ids, book titles and matching
+excerpts. Use \fB\-\-search\fP to restrict the books, \fB\-\-type\fP to restrict the annotation
+type, \fB\-\-user\-type\fP and \fB\-\-annotation\-user\fP to restrict the user, \fB\-\-no\-stemming\fP to
+match exact word forms, or \fB\-\-format\fP json for a JSON array of results including
+the annotation data and excerpts.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Експорт анотацій у форматі звичайного тексту, Markdown або JSON (з групуванням за книгами). Формат JSON відповідає структурі збірки анотацій calibre, яку можна створити за допомогою кнопки «Експортувати» в інструменті «Навігація анотаціями»:
+.EX
+calibredb annotations export
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP export
+Export the \fBannotations\fP as plain text or Markdown, grouped by book, or as JSON.
+The JSON is the same calibre annotation collection as created by the Export
+button in the Browse \fBannotations\fP tool. In it, the \fBannotations\fP of a book are not
+necessarily consecutive, use their book_id to group them.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Імпорт збірки анотацій calibre, експортованої у форматі JSON за допомогою цієї команди або інструменту «Навігація анотаціями». Збірка має містити анотації лише до однієї книги. ІДЕНТИФІКАТОР_КНИГИ — це ідентифікатор цільової книги (а не той, що міститься у файлі). Буде імпортовано лише анотації вказаного формату (ФОРМАТ); анотації інших форматів буде проігноровано. Формат (ФОРМАТ) має існувати в цільовій книзі. Скористайтеся тією самою редакцією книги, щоб позиції збігалися:
+.EX
+calibredb annotations import BOOK_ID FORMAT FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP import ІДЕНТИФІКАТОР_КНИГИ ФОРМАТ ФАЙЛ
+Import a calibre annotation collection exported as JSON by this command or
+the Browse \fBannotations\fP tool. The collection must contain \fBannotations\fP from
+only one book, including the \fBannotations\fP of formats that are skipped. BOOK_ID is the destination book id, not the id stored in the
+file. Only the \fBannotations\fP of the format FORMAT are imported, \fBannotations\fP of
+other formats are skipped. FORMAT must exist in the destination book. Use the
+same edition of the book so positions match.
 .sp
-Якщо замість ФАЙЛ вказати «\-», дані будуть зчитані зі стандартного вхідного потоку даних. Перед імпортом уся збірка проходить перевірку. Анотації буде об\(aqєднано з наявними відповідно до правил програми перегляду: підсвічування зіставляються за UUID, а закладки — за назвою; у разі конфлікту перевага надається анотації з новішою міткою часу. Повторний імпорт не створює дублікатів. Анотації та позиції читання, що не стосуються імпортованих даних, залишаються без змін.
+Use \- for FILE to read from standard input. The entire collection is
+validated before importing. Annotations are merged with existing ones using
+the viewer\(aqs rules: highlights are matched by UUID and bookmarks by title,
+and the newer timestamp wins. Repeated imports do not create duplicates.
+Unrelated \fBannotations\fP and reading positions are preserved.
 .sp
-Типово анотації імпортуються до набору даних програми перегляду електронних книг calibre. Щоб імпортувати їх для користувача сервера даних, скористайтеся параметрами \-\-user\-type web \-\-annotation\-user КОРИСТУВАЧ. Експортовані колекції містять інформацію про те, якому користувачеві належать анотації; якщо ж збірка містить анотації кількох користувачів, її буде відхилено. Щоб експортувати анотації лише одного користувача, скористайтеся під час експортування параметрами \-\-user\-type та \-\-annotation\-user.
+By default \fBannotations\fP are imported into those of the calibre E\-book viewer.
+Use \fB\-\-user\-type\fP web \fB\-\-annotation\-user\fP USER to import them into those of a
+Content server user instead. Exported collections record the user the
+\fBannotations\fP belong to, and if the \fBannotations\fP of the format FORMAT in a
+collection belong to more than one user, it is rejected. The users of
+\fBannotations\fP of other formats are ignored. Use the \fB\-\-user\-type\fP and \fB\-\-annotation\-user\fP
+options when exporting, to export the \fBannotations\fP of a single user.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Остаточно вилучити анотації із зазначеними ідентифікаторами (як показано у списку):
+.EX
+calibredb annotations remove ID ...
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP remove ІДЕНТИФІКАТОР ...
+Permanently remove the \fBannotations\fP with the specified ids, as shown by list.
 .sp
 Якщо ви передаєте аргументи calibredb, які містять пробіли, додайте навколо таких аргументів лапки. Приклад: «/some path/with spaces»
 .INDENT 0.0
@@ -1263,29 +1488,62 @@ calibredb \fBannotations\fP remove ІДЕНТИФІКАТОР ...
 .INDENT 3.5
 .sp
 .EX
-calibredb trash [options] (list|restore|delete|empty) [ідентифікатори]
+calibredb trash [options] (list|restore|delete|empty) [ids]
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Керування книгами та форматами, які було вилучено і переміщено до смітника. Об’єкти у смітнику буде автоматично і остаточно вилучено за кілька днів.
-Параметр \fIідентифікатори — це список ідентифікаторів книг, відокремлених комами (аналогічно до команди remove), наприклад: \(ga23,34,57\-85\fP (якщо вказано діапазон, останнє число в ньому не буде враховано).
+Manage the books and formats that have been removed and placed in the \fBtrash\fP bin.
+Entries in the \fBtrash\fP bin are permanently deleted automatically after some days.
+ids is a comma separated list of book ids, as for the remove command, for
+example: 23,34,57\-85 (when specifying a range, the last number in the range is
+not included).
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Показати список вилучених книг і форматів, найсвіжіші вилучені першими, з часом вилучення у місцевому часовому поясі. Вилучені формати книг, яких вже не існує буде позначено, як такі, що неможливо відновити, їх можна лише вилучити зі списку. З параметром \-\-for\-machine, час буде вказано за Грінвичем:
+.EX
+calibredb trash list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBtrash\fP list
+List the removed books and formats, most recently removed first, with the
+times they were removed in local time. Removed formats of books that no longer
+exist are marked as not restorable, they can only be deleted. With
+\fB\-\-for\-machine\fP, the times are in UTC.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Відновити вилучені книги або, з \-\-formats, вилучені формати книг:
+.EX
+calibredb trash restore ids
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBtrash\fP restore ids
+Restore removed books, or with \fB\-\-formats\fP, all the removed formats of books.
+If a book already has a format with the same name as a restored format, the
+existing file is replaced without confirmation and is not placed in the trash
+bin.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Остаточно вилучити записи з теки смітника:
+.EX
+calibredb trash delete ids
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBtrash\fP delete ids
+Permanently delete entries from the \fBtrash\fP bin.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Остаточно вилучити усе у теці смітника:
+.EX
+calibredb trash empty
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBtrash\fP empty
+Permanently delete everything in the \fBtrash\fP bin.
 .sp
 Якщо ви передаєте аргументи calibredb, які містять пробіли, додайте навколо таких аргументів лапки. Приклад: «/some path/with spaces»
 .INDENT 0.0
@@ -1303,37 +1561,81 @@ calibredb \fBtrash\fP empty
 .INDENT 3.5
 .sp
 .EX
-calibredb data_files [параметри] (list|add|get|rename|remove) ІДЕНТИФІКАТОР_КНИГИ ...
+calibredb data_files [options] (list|add|get|rename|remove) BOOK_ID ...
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Керування додатковими файлами даних, пов’язаними з книгою, у локальних або віддалених бібліотеках.
-Назви слід вказувати відносно каталогу даних книги. Для підкаталогів скористайтеся символом /; також можна використовувати . Файли, у назвах яких є символ , буде показано у списку, але інші дії з ними виконувати не можна.
-Ця команда не надає доступу до форматів електронних книг, обкладинок та файлів metadata.opf.
-Для роботи з віддаленими бібліотеками, як і у випадку з іншими командами керування, потрібен обліковий запис із правами на запис. ПІдтримки облікових записів з обмеженнями пошуку для окремих бібліотек не передбачено.
+Manage the extra data files associated with a book, in local or remote libraries.
+Names are relative to the book\(aqs data directory. Use a forward slash (/) or a
+backslash as the separator for subdirectories. Files whose names contain a
+literal backslash are listed, but cannot otherwise be managed.
+E\-book formats, covers and metadata.opf cannot be accessed with this command.
+Remote libraries require an account with write access, as for other management
+commands, and do not support accounts with per\-library search restrictions.
+With remote libraries, each file is transferred in a single request, so very
+large files need enough memory on both the client and the server, and uploads
+are limited by the maximum request size of the server.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Виведення списку назв файлів, їхніх розмірів у байтах і часу останньої зміни (у секундах від початку епохи Unix). Для отримання результату у форматі JSON скористайтеся параметром \-\-for\-machine:
+.EX
+calibredb data_files list BOOK_ID
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBdata_files\fP list ІДЕНТИФІКАТОР_КНИГИ
+List file names, sizes in bytes and modification times (seconds since the Unix
+epoch). Use \fB\-\-for\-machine\fP for JSON output.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Додавання файла. Скористайтеся його базовою назвою; за допомогою параметра \-\-name можна вказати нетипову назву або підкаталог. Наявні файли не буде замінено, якщо не вказано параметр \-\-replace. Цю дію також можна виконати за допомогою команди add_format з аргументом \-\-as\-extra\-data\-file:
+.EX
+calibredb data_files add BOOK_ID FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBdata_files\fP add ІДЕНТИФІКАТОР_КНИГИ ФАЙЛ
+Add a file, using its basename, or \fB\-\-name\fP to specify a name or subdirectory.
+Existing files are not replaced unless \fB\-\-replace\fP is specified.
 .sp
-Збереження файла даних у вказаному місці (\-\-output) на локальному комп’ютері. Наявні файли за вказаним шляхом не буде замінено, якщо не вказано параметр \-\-replace:
+To add a file by its basename and preserve an existing file using add_format,
+use: calibredb add_format \fB\-\-as\-extra\-data\-file\fP \fB\-\-dont\-replace\fP BOOK_ID FILE
+Omitting \fB\-\-dont\-replace\fP allows add_format to overwrite an existing file.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBdata_files\fP get ІДЕНТИФІКАТОР_КНИГИ НАЗВА \-\-output FILE
+.EX
+calibredb data_files get BOOK_ID NAME \-\-output FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Перейменування файла. Якщо файл з такою назвою вже існує, файл не буде замінено, доки не буде вказано параметр \-\-replace:
+Save one data file to \fB\-\-output\fP on the local machine. Existing output files
+are not replaced unless \fB\-\-replace\fP is specified.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBdata_files\fP rename ІДЕНТИФІКАТОР_КНИГИ НАЗВА НОВА_НАЗВА
+.EX
+calibredb data_files rename BOOK_ID NAME NEW_NAME
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Вилучення файла (переміщення до системної теки смітника). Використання параметра \-\-permanent призводить до остаточного вилучення. У випадку віддалених бібліотек ця дія виконується на сервері:
+Rename a file. Existing destinations are not replaced unless \fB\-\-replace\fP is set.
+Directories left empty by the rename are deleted.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBdata_files\fP remove ІДЕНТИФІКАТОР_КНИГИ НАЗВА
+.EX
+calibredb data_files remove BOOK_ID NAME
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Каталоги, що залишилися порожніми після перейменування або вилучення файлів, також буде вилучено. При роботі з віддаленими бібліотеками кожен файл передається в межах одного запиту; тому для дуже великих файлів потрібен достатній обсяг пам’яті як на клієнті, так і на сервері, а розмір файлів, що завантажуються, обмежений максимально допустимим розміром запиту на сервері.
+Remove a file to the operating system\(aqs recycle bin. With \fB\-\-permanent\fP, delete
+it permanently instead. For remote libraries this happens on the server.
+Directories left empty by the removal are deleted.
 .sp
 Якщо ви передаєте аргументи calibredb, які містять пробіли, додайте навколо таких аргументів лапки. Приклад: «/some path/with spaces»
 .INDENT 0.0

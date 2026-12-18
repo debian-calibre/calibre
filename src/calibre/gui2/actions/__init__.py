@@ -188,7 +188,7 @@ class InterfaceAction(QObject):
 
     #: If True, then this InterfaceAction will have the opportunity to interact
     #: with drag and drop events. See the methods, :meth:`accept_enter_event`,
-    #: :meth`:accept_drag_move_event`, :meth:`drop_event` for details.
+    #: :meth:`accept_drag_move_event`, :meth:`drop_event` for details.
     accepts_drops = False
 
     qaction: QAction
@@ -321,8 +321,11 @@ class InterfaceAction(QObject):
         """
         Convenience method to easily add actions to a QMenu.
         Returns the created QAction. This action has one extra attribute
-        calibre_shortcut_unique_name which if not None refers to the unique
-        name under which this action is registered with the keyboard manager.
+        calibre_shortcut_unique_name which holds the unique name generated
+        for this action. It is set even when ``shortcut`` is False, in which
+        case the action is not registered with the keyboard manager. To check
+        whether the action was registered, test whether this name is in
+        ``self.gui.keyboard.shortcuts``.
 
         :param menu: The QMenu the newly created action will be added to
         :param unique_name: A unique name for this action, this must be
@@ -424,7 +427,7 @@ class InterfaceAction(QObject):
     def location_selected(self, loc: str) -> None:
         """
         Called whenever the book list being displayed in calibre changes.
-        Currently values for loc are: ``library, main, card and cardb``.
+        Currently values for loc are: ``'library'``, ``'main'``, ``'carda'`` and ``'cardb'``.
 
         This method should enable/disable this action and its sub actions as
         appropriate for the location.
@@ -469,7 +472,7 @@ class InterfaceAction(QObject):
         """
         Called when displaying the context menu in the Tag browser. ``index`` is
         the QModelIndex that points to the Tag browser item that was right clicked.
-        Test it for validity with index.valid() and get the underlying TagTreeItem
+        Test it for validity with index.isValid() and get the underlying TagTreeItem
         object with index.data(Qt.ItemDataRole.UserRole). Any action objects
         yielded by this method will be added to the context menu.
         """

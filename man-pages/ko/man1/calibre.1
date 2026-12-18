@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE" "1" "12월 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE" "1" "12월 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre \- calibre
 .INDENT 0.0
@@ -40,22 +40,18 @@ calibre [options] [path_to_ebook 또는 calibre url ...]
 .UNINDENT
 .UNINDENT
 .sp
-\fBcalibre\(ga의 메인 그래픽 사용자 인터페이스를 실행하고 선택적으로 path_to_ebook에 있는 전자책을 데이터베이스에 추가합니다. 책 추가 외에도 :command:\(gacalibre\fP URL을 지정해 다양한 동작을 수행할 수 있습니다. 예를 들어:
+calibre의 메인 그래픽 사용자 인터페이스를 실행하고 선택적으로 path_to_ebook에 있는 전자책을 데이터베이스에 추가합니다. 책 추가 외에도 \fBcalibre\fP URL을 지정해 다양한 동작을 수행할 수 있습니다. 예를 들어:
 .sp
 \fBcalibre\fP://view\-book/test_library/1842/epub
 .sp
 위 URL은 라이브러리 \(dqtest_library\(dq에서 id 1842인 EPUB 형식의 책을 \fBcalibre\fP 전자책 뷰어로 엽니다. 라이브러리 이름은 공백을 밑줄로 바꾼 라이브러리 폴더 이름입니다. 다양한 URL 기반 동작에 대한 전체 설명은 사용 설명서에 있습니다.
 .sp
-:command:
-.nf
-\(ga
-.fi
-calibre\(ga에 공백이 포함된 인수를 전달할 때는 항상 인수를 따옴표로 묶으십시오. 예: \(dq/some path/with spaces\(dq
+calibre에 공백이 포함된 인수를 전달할 때는 항상 인수를 따옴표로 묶으십시오. 예: \(dq/some path/with spaces\(dq
 .SH [옵션]
 .INDENT 0.0
 .TP
 .B \-\-add\-and\-delete
-Add the book at the specified path to the library and then delete it. Works only for files inside the temporary folder of the system.
+Add the book at the specified path to the library and then delete it. The file is deleted even if adding it fails or is canceled. Works only for files inside the temporary folder of the system.
 .UNINDENT
 .INDENT 0.0
 .TP

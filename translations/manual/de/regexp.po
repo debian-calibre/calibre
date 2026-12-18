@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-17 16:44+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:35+0000\n"
 "Last-Translator: Niemand Jedermann, 2021\n"
 "Language-Team: German (http://app.transifex.com/calibre/calibre/language/de/)\n"
@@ -236,33 +236,39 @@ msgid "``\\d``"
 msgstr "``\\d``"
 
 #: ../../../__w/calibre/calibre/manual/regexp.rst:70
-msgid "is equivalent to ``[0-9]``"
+msgid ""
+"matches any Unicode decimal digit, such as ``0`` or ``٣``. Use ``[0-9]`` if "
+"you want to match only the ASCII digits."
 msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:72
+#: ../../../__w/calibre/calibre/manual/regexp.rst:73
 msgid "``\\w``"
 msgstr "``\\w``"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:73
-msgid "is equivalent to ``[a-zA-Z0-9_]``"
-msgstr ""
-
-#: ../../../__w/calibre/calibre/manual/regexp.rst:76
-msgid "``\\s``"
-msgstr "``\\s``"
-
-#: ../../../__w/calibre/calibre/manual/regexp.rst:77
-msgid "is equivalent to any whitespace"
+#: ../../../__w/calibre/calibre/manual/regexp.rst:74
+msgid ""
+"matches any Unicode word character, including letters, decimal digits, "
+"combining marks and connector punctuation such as the underscore, in any "
+"script, for example ``a``, ``å`` or ``_``. Use ``[a-zA-Z0-9_]`` if you want "
+"to match only ASCII word characters."
 msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/regexp.rst:80
+msgid "``\\s``"
+msgstr "``\\s``"
+
+#: ../../../__w/calibre/calibre/manual/regexp.rst:81
+msgid "is equivalent to any whitespace"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/regexp.rst:84
 msgid ""
 "\"Whitespace\" is a term for anything that won't be printed. These "
 "characters include space, tabulator, line feed, form feed, carriage return, "
 "non-breaking spaces, etc."
 msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:83
+#: ../../../__w/calibre/calibre/manual/regexp.rst:87
 msgid ""
 "The upper and lower case sets may match both upper and lowercase if the "
 "setting to make searches case insensitive is enabled. Such settings are "
@@ -271,28 +277,29 @@ msgid ""
 " :guilabel:`Edit book` tool."
 msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:89
+#: ../../../__w/calibre/calibre/manual/regexp.rst:93
 msgid ""
 "As a last note on sets, you can also define a set as any character *but* "
 "those in the set. You do that by including the character ``\"^\"`` as the "
 "*very first character in the set*. Thus, ``[^a]`` would match any character "
 "excluding \"a\". That's called complementing the set. Those escape sequence "
 "shorthands we saw earlier can also be complemented: ``\"\\D\"`` means any "
-"non-number character, thus being equivalent to ``[^0-9]``. The other "
-"shorthands can be complemented by, you guessed it, using the respective "
-"uppercase letter instead of the lowercase one. So, going back to the example"
-" ``<p[^>]*>`` from the previous section, now you can see that the character "
-"set it's using tries to match any character except for a closing angle "
-"bracket."
-msgstr "Ein letzter Hinweis zu Mengen: Sie können eine Menge auch so festlegen, dass jedes Zeichen gemeint ist *außer* denen in der Menge! Dazu schreiben Sie als allererstes Zeichen ein ``\"^\"`` in die Menge. So entspricht ``[^a]`` jedem Zeichen außer dem \"a\". Man spricht auch vom Komplement dieser Menge. Die Abkürzungen mit Hilfe von Escape-Sequenzen funktionieren auch mit Komplementbildung: ``\"\\D\"`` bedeutet so viel wie \"alles außer Zahlen\", anders ausgedrückt also ``[^0-9]``. Der oben erwähnte Ausdruck ``<p[^>]*>`` versucht, wie man sieht, jedem Zeichen zu entsprechen mit Ausnahme der schließenden spitzen Klammer."
+"character that is not a Unicode decimal digit. Note that it is not "
+"equivalent to ``[^0-9]``, which also matches digits from other scripts, such"
+" as ``٣``. The other shorthands can be complemented by, you guessed it, "
+"using the respective uppercase letter instead of the lowercase one. So, "
+"going back to the example ``<p[^>]*>`` from the previous section, now you "
+"can see that the character set it's using tries to match any character "
+"except for a closing angle bracket."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:94
+#: ../../../__w/calibre/calibre/manual/regexp.rst:98
 msgid ""
 "But if I had a few varying strings I wanted to match, things get "
 "complicated?"
 msgstr "Aber wenn ich jetzt nach ein paar unterschiedlichen Zeichenfolgen gleichzeitig suchen möchte - wird die Sache dann sehr kompliziert?"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:96
+#: ../../../__w/calibre/calibre/manual/regexp.rst:100
 msgid ""
 "Fear not, life still is good and easy. Consider this example: The book "
 "you're converting has \"Title\" written on every odd page and \"Author\" "
@@ -308,7 +315,7 @@ msgid ""
 "the even pages). Well, wasn't that easy?"
 msgstr "Keine Angst, das Leben ist noch immer schön und leicht. Betrachten Sie dieses Beispiel: Das Buch, das Sie konvertieren hat \"Titel\" auf jeder ungeraden, und \"Autor\" auf jeder geraden Seite stehen. Das sieht im Druck toll aus, stimmt's? Nur: Bei Ebooks ist das lästig. Sie können ganze Ausdrücke mit normalen Klammern gruppieren, und das Zeichen ``\"|\"`` erlaubt Ihnen *entweder* den Ausdruck links *oder* denjenigen rechts davon zu finden. Kombinieren Sie diese beiden und sie haben es. Das war zu schnell? OK, als Erstes kombinieren wir die Ausdrücke für gerade und ungerade Seiten, erhalten also ``(Title)(Author)`` für unsere zwei benötigten Ausdrücke. Nun vereinfachen wir das Ganze, indem wir den senkrechten Strich verwenden (``\"|\"`` wird senkrechter Strich oder Verkettungszeichen genannt): Wenn Sie den Ausdruck ``(Title|Author)`` verwenden finden Sie entweder \"Titel\" (auf den ungeraden Seiten) oder \"Autor\" (auf den geraden Seiten). Na, war das nicht einfach?"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:98
+#: ../../../__w/calibre/calibre/manual/regexp.rst:102
 msgid ""
 "You can, of course, use the vertical bar without using grouping parentheses,"
 " as well. Remember when I said that quantifiers repeat the element preceding"
@@ -324,11 +331,11 @@ msgid ""
 "short: If in doubt, use grouping together with the vertical bar."
 msgstr "Sie können den senkrechten Strich natürlich auch ohne gruppierende Klammern verwenden. Erinnern Sie sich, dass ich sagte Quantifizierer wiederholten das vorangegangene Element? Nun, der senkrechte Strich funktioniert ein wenig anders: Der Ausdruck \"Titel|Autor\" wird also entweder die Zeichenfolge \"Titel\" oder die Zeichenfolge \"Autor\" finden, genau wie das vorhergehende Beispiel mit der Gruppierung. *Der senkrechte Strich wählt aus zwischen der ganzen Zeichenfolge vor und der nach ihm*. Wollten Sie also die Zeichenfolgen \"Calibre\" und \"calibre\" finden und dabei nur zwischen dem großen und dem kleinen \"c\" wählen, müssten Sie den Ausdruck ``(c|C)alibre`` verwenden, bei dem die Gruppierung sicherstellt, dass nur das \"c\" gewählt wird. Sollten Sie ``c|Calibre`` verwenden, fänden Sie die Zeichenfolgen \"c\" oder \"Calibre\", was nicht unsere Absicht war. Kurz gesagt: Verwenden Sie im Zweifel die Gruppierung zusammen mit dem senkrechten Strich."
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:101
+#: ../../../__w/calibre/calibre/manual/regexp.rst:105
 msgid "You missed..."
 msgstr "Da fehlt noch ..."
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:103
+#: ../../../__w/calibre/calibre/manual/regexp.rst:107
 msgid ""
 "... wait just a minute, there's one last, really neat thing you can do with "
 "groups. If you have a group that you previously matched, you can use "
@@ -339,13 +346,13 @@ msgid ""
 "match the whole string!"
 msgstr "... es gäbe da noch eine letzte, wirklich geschickte Sache, die Sie mit Gruppen anstellen können. Wenn Sie einen Gruppierungsausdruck haben, den Sie zuvor eingesetzt haben, können Sie Referenzen auf diese Gruppe im weiteren Ausdruck verwenden: Gruppen werden beginnend mit 1 nummeriert, und Sie werden referenziert, indem die Nummer der Gruppe mit einer \"Escape-Sequenz\" versehen wird, folglich würde die fünfte Gruppe als ``\\5`` referenziert. Daher fänden Sie bei einer Suche nach ``([^ ]+) \\1`` in der Zeichenfolge \"Test Test\" die komplette Zeichenfolge!"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:107
+#: ../../../__w/calibre/calibre/manual/regexp.rst:111
 msgid ""
 "In the beginning, you said there was a way to make a regular expression case"
 " insensitive?"
 msgstr "Hatten Sie anfangs nicht gesagt, dass reguläre Ausdrücke auch unabhängig von Groß- und Kleinschreibung gemacht werden könnten?"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:109
+#: ../../../__w/calibre/calibre/manual/regexp.rst:113
 msgid ""
 "Yes, I did, thanks for paying attention and reminding me. You can tell "
 "calibre how you want certain things handled by using something called flags."
@@ -356,7 +363,7 @@ msgid ""
 "\"Test\", \"tEst\", \"TEst\" and any case variation you could think of."
 msgstr "Ja, das habe ich. Danke für's Aufpassen. Sie können Calibre sagen, wie es mit bestimmten Dingen umgehen soll, indem Sie sogenannte \"Flags\" verwenden. Sie fügen Flags in ihren Ausdruck mithilfe des speziellen Konstrukts ``(?Flag hierher)`` ein, in welchem Sie selbstverständlich \"Flags hierher\" durch die genauen Flags, die Sie wollen, ersetzen würden. Um die Groß-/Kleinschreibung zu ignorieren lautet die Flag ``i``, folglich würden Sie ``(?i)`` in Ihren Ausdruck einfügen. Also würde ``(?i)test`` mit \"Test\", \"tEst\", \"TEst\" übereinstimmen und jegliche Variation der Groß-/Kleinschreibung, die Ihnen einfällt."
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:111
+#: ../../../__w/calibre/calibre/manual/regexp.rst:115
 msgid ""
 "Another useful flag lets the dot match any character at all, *including* the"
 " newline, the flag ``s``. If you want to use multiple flags in an "
@@ -365,17 +372,17 @@ msgid ""
 "``(?si)`` would be equivalent to the above."
 msgstr "Das Flag ``s`` sorgt dafür, dass mit dem Punkt jedes beliebige Zeichen gefunden wird, *einschließlich* \"Newline\". Wenn du mehrere Flags in einem Ausdruck verwenden möchtest, fasse sie einfach in der selben Anweisung zusammen: ``(?is)`` würde Groß-/Kleinschreibung ignorieren und der Punkt würde alle Zeichen finden. Es spielt keine Rolle, welches Flag du zuerst angibst: ``(?si)`` würde das selbe bewirken wie die Kombination oben."
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:114
+#: ../../../__w/calibre/calibre/manual/regexp.rst:118
 msgid ""
 "I think I'm beginning to understand these regular expressions now... how do "
 "I use them in calibre?"
 msgstr "Mir scheint, ich verstehe allmählich etwas von regulären Ausdrücken ... und wie benutze ich sie nun in calibre?"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:117
+#: ../../../__w/calibre/calibre/manual/regexp.rst:121
 msgid "Conversions"
 msgstr "Konvertierungen"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:119
+#: ../../../__w/calibre/calibre/manual/regexp.rst:123
 msgid ""
 "Let's begin with the conversion settings, which is really neat. In the "
 ":guilabel:`Search & replace` part, you can input a regexp (short for regular"
@@ -391,7 +398,7 @@ msgid ""
 "convert. Be careful if your conversion source has tags like this example::"
 msgstr "Lass uns mit den Umwandlungseinstellungen beginnen. Im Teil :guilabel:`Search & replace` kannst du eine Regexp (kurz für Regular expression) eingeben, der die Zeichenkette beschreibt, die während der Umwandlung ersetzt wird. Der angenehme Teil ist der Assistent. Klicke auf den Zauberstab und du erhälst eine Vorschau dessen, was Calibre während des Umwandlungprozesses \"sieht\". Scrolle zu der Zeichenkette, die du entfernen möchtest, wähle sie aus, kopiere sie und füge sie in das Regexp-Feld oben im Fenster ein. Wenn es variable Teile gibt, wie Seitenzahlen oder ähnliches, verwende Mengen und Quantifizierer um diese abzudecken und wenn du schon mal dabei bist: Denke daran Sonderzeichen zu maskieren, falls es welche gibt. Drücke auf die Schaltfläche :guilabel:`Test` und Calibre hebt die Teile hervor, die ersetzt würden, wenn du diesen Regexp anwendest. Sobald du zufrieden bist, drücke OK und starte den Prozess. Sei vorsichtig careful wenn deine Quelle mit Tags wie in diesem Beispiel versehen ist:"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:129
+#: ../../../__w/calibre/calibre/manual/regexp.rst:133
 msgid ""
 "(shamelessly ripped out of `this thread "
 "<https://www.mobileread.com/forums/showthread.php?t=75594\">`_). You'd have "
@@ -407,22 +414,25 @@ msgid ""
 "enclosed text in bold print), and it's a fair bet that we'll remove portions"
 " of the book in this way. Instead, include the beginning of the enclosed "
 "string as well, making the regular expression "
-"``<b.*?>\\s*Generated\\s+by\\s+ABC\\s+Amber\\s+LIT.*?</b>`` The ``\\s`` with"
-" quantifiers are included here instead of explicitly using the spaces as "
-"seen in the string to catch any variations of the string that might occur. "
-"Remember to check what calibre will remove to make sure you don't remove any"
-" portions you want to keep if you test a new expression. If you only check "
-"one occurrence, you might miss a mismatch somewhere else in the text. Also "
-"note that should you accidentally remove more or fewer tags than you "
-"actually wanted to, calibre tries to repair the damaged code after doing the"
-" removal."
+"``(?s)<b\\b[^>]*>\\s*Generated\\s+by\\s+ABC\\s+Amber\\s+LIT.*?</b>`` The "
+"``\\s`` with quantifiers are included here instead of explicitly using the "
+"spaces as seen in the string to catch any variations of the string that "
+"might occur. The ``(?s)`` flag at the start allows ``.`` to match line "
+"breaks as well, which is needed because the text being removed spans "
+"multiple lines, and ``[^>]*`` ensures the match for the opening tag stays "
+"within a single tag. Remember to check what calibre will remove to make sure"
+" you don't remove any portions you want to keep if you test a new "
+"expression. If you only check one occurrence, you might miss a mismatch "
+"somewhere else in the text. Also note that should you accidentally remove "
+"more or fewer tags than you actually wanted to, calibre tries to repair the "
+"damaged code after doing the removal."
 msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:132
+#: ../../../__w/calibre/calibre/manual/regexp.rst:136
 msgid "Adding books"
 msgstr "Hinzufügen von Büchern"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:134
+#: ../../../__w/calibre/calibre/manual/regexp.rst:138
 msgid ""
 "Another thing you can use regular expressions for is to extract metadata "
 "from filenames. You can find this feature in the \"Adding books\" part of "
@@ -442,14 +452,19 @@ msgid ""
 "the field actually matches. And also note that, when using the test field "
 "calibre provides, you need to add the file extension to your testing "
 "filename, otherwise you won't get any matches at all, despite using a "
-"working expression."
+"working expression. Note that when actually adding books, if your expression"
+" does not match a filename, calibre tries the expression ``^(?P<title>.+) - "
+"(?P<author>[^-]+)$``, which matches the filenames calibre itself creates "
+"when saving books, so a file named ``Notes - Ada Reader.txt`` will still get"
+" the title ``Notes`` and the author ``Ada Reader``. The test field does not "
+"use this fallback expression."
 msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:138
+#: ../../../__w/calibre/calibre/manual/regexp.rst:147
 msgid "Bulk editing metadata"
 msgstr "Gleichzeitiges Bearbeiten von Metadaten"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:140
+#: ../../../__w/calibre/calibre/manual/regexp.rst:149
 msgid ""
 "The last part is regular expression :guilabel:`Search and replace` in "
 "metadata fields. You can access this by selecting multiple books in the "
@@ -465,9 +480,12 @@ msgid ""
 "\\d+ - .*`` in the title field and replacing it with ``\\1`` in the series "
 "field. See what I did there? That's a reference to the first group you're "
 "replacing the series field with. Now that you have the series all set, you "
-"only need to do another search for ``.*? -`` in the title field and replace "
-"it with ``\"\"`` (an empty string), again in the title field, and your "
-"metadata is all neat and tidy. Isn't that great? By the way, instead of "
+"only need to do another search for ``^Dune\\s+\\d+\\s+-\\s+`` in the title "
+"field and replace it with ``\"\"`` (an empty string), again in the title "
+"field, and your metadata is all neat and tidy. Anchoring the expression to "
+"the start of the title with ``^`` ensures that only the numbered series "
+"prefix is removed, so a title such as ``Dune 2 - Dune Messiah - Illustrated "
+"Edition`` keeps its subtitle. Isn't that great? By the way, instead of "
 "replacing the entire field, you can also append or prepend to the field, so,"
 " if you *wanted* the book title to be prepended with series info, you could "
 "do that as well. As you by now have undoubtedly noticed, there's a checkbox "
@@ -475,7 +493,7 @@ msgid ""
 " behaviour here."
 msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:142
+#: ../../../__w/calibre/calibre/manual/regexp.rst:151
 msgid ""
 "Well, that just about concludes the very short introduction to regular "
 "expressions. Hopefully I'll have shown you enough to at least get you "
@@ -484,7 +502,7 @@ msgid ""
 "<https://docs.python.org/library/re.html>`_."
 msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:144
+#: ../../../__w/calibre/calibre/manual/regexp.rst:153
 msgid ""
 "One last word of warning, though: Regexps are powerful, but also really easy"
 " to get wrong. calibre provides really great testing possibilities to see if"
@@ -494,47 +512,47 @@ msgid ""
 "learn from it."
 msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:148
+#: ../../../__w/calibre/calibre/manual/regexp.rst:157
 msgid "Quick reference"
 msgstr "Schnellreferenz"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:156
+#: ../../../__w/calibre/calibre/manual/regexp.rst:165
 msgid "Credits"
 msgstr "Danksagung"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:158
+#: ../../../__w/calibre/calibre/manual/regexp.rst:167
 msgid "Thanks for helping with tips, corrections and such:"
 msgstr "Ich bedanke mich für Hinweise, Korrekturen und so weiter bei:"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:160
+#: ../../../__w/calibre/calibre/manual/regexp.rst:169
 msgid "ldolse"
 msgstr "ldolse"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:161
+#: ../../../__w/calibre/calibre/manual/regexp.rst:170
 msgid "kovidgoyal"
 msgstr "kovidgoyal"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:162
+#: ../../../__w/calibre/calibre/manual/regexp.rst:171
 msgid "chaley"
 msgstr "chaley"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:163
+#: ../../../__w/calibre/calibre/manual/regexp.rst:172
 msgid "dwanthny"
 msgstr "dwanthny"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:164
+#: ../../../__w/calibre/calibre/manual/regexp.rst:173
 msgid "kacir"
 msgstr "kacir"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:165
+#: ../../../__w/calibre/calibre/manual/regexp.rst:174
 msgid "Starson17"
 msgstr "Starson17"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:166
+#: ../../../__w/calibre/calibre/manual/regexp.rst:175
 msgid "Orpheu"
 msgstr "Orpheu"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:168
+#: ../../../__w/calibre/calibre/manual/regexp.rst:177
 msgid ""
 "For more about regexps see `The Python User Manual "
 "<https://docs.python.org/library/re.html>`_. The actual regular expression "

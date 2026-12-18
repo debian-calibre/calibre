@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 11:20+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:36+0000\n"
 "Last-Translator: Merarom <merarom@yahoo.es>, 2014,2017\n"
 "Language-Team: Swedish (http://app.transifex.com/calibre/calibre/language/sv/)\n"
@@ -50,11 +50,11 @@ msgid ""
 "Start menu in Windows.  On macOS, you can pin it to the dock and launch it "
 "from there. On Linux you can use its launcher in the desktop menus or run "
 "the command :command:`ebook-viewer`."
-msgstr "Du kan visa någon av böckerna i ditt calibre-bibliotek genom att välja boken och trycka på knappen :guilabel:`Visa`. Detta öppnar boken i e-bokvisaren. Du kan också starta e-bokvisaren själv från startmenyn i Windows. I macOS kan du fästa den till dockan och starta den därifrån. I Linux kan du använda startprogrammet i skrivbordsmenyerna eller köra kommandot :command:`ebook-viewer`."
+msgstr "Markera en bok i ditt calibre-bibliotek och klicka på :guilabel:`Visa` för att öppna den i e-bokvisaren. Du kan också starta visaren separat från startmenyn i Windows. I macOS kan du fästa den i Dock och starta den därifrån. I Linux hittar du visaren i programmenyn. Du kan även starta den med kommandot :command:`ebook-viewer`."
 
 #: ../../../__w/calibre/calibre/manual/viewer.rst:25
 msgid "Navigating around an e-book"
-msgstr "Navigera runt i en e-bok"
+msgstr "Navigera i en e-bok"
 
 #: ../../../__w/calibre/calibre/manual/viewer.rst:27
 msgid "You can \"turn pages\" in a book by either:"
@@ -123,14 +123,17 @@ msgid ""
 "saved in the EPUB file itself. You can add bookmarks, then send the file to "
 "a friend.  When they open the file, they will be able to see your bookmarks."
 " You can turn off this behavior in the :guilabel:`Miscellaneous` section of "
-"the viewer preferences."
-msgstr "När du stänger e-bokvisaren sparas din läsposition så att du kan fortsätta på samma ställe nästa gång du öppnar boken. Du kan också lägga till bokmärken med knappen :guilabel:`Bokmärken` i visarens kontroller eller genom att trycka på :kbd:`Ctrl+B`. I EPUB-böcker sparas bokmärkena i själva filen. Om du sedan skickar filen till en vän kan vännen se dina bokmärken. Du kan stänga av funktionen under :guilabel:`Diverse` i visarens inställningar."
+"the viewer preferences. Note that highlights, including any notes attached "
+"to them, and the last read position are also saved in the file. Turning off "
+"this behavior only stops future updates, it does not remove the annotations "
+"already saved in the file."
+msgstr "När du stänger e-bokvisaren sparas din läsposition så att du kan fortsätta på samma ställe nästa gång du öppnar boken. Du kan också lägga till bokmärken med knappen :guilabel:`Bokmärken` i visarens kontroller eller genom att trycka på :kbd:`Ctrl+B`. I EPUB-böcker sparas bokmärkena i själva filen. Om du sedan skickar filen till en vän kan vännen se dina bokmärken. Du kan stänga av funktionen under :guilabel:`Diverse` i visarens inställningar. Även markeringar med tillhörande anteckningar och den senaste läspositionen sparas i filen. Om du stänger av funktionen förhindrar du bara framtida uppdateringar. Anteckningar och markeringar som redan finns i filen ligger kvar."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:70
+#: ../../../__w/calibre/calibre/manual/viewer.rst:73
 msgid "Table of Contents"
 msgstr "Innehållsförteckning"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:72
+#: ../../../__w/calibre/calibre/manual/viewer.rst:75
 msgid ""
 "If the book you are reading defines a Table of Contents, you can access it "
 "by pressing the :guilabel:`Table of Contents` button. This will bring up a "
@@ -138,34 +141,38 @@ msgid ""
 "portion of the book."
 msgstr "Om boken har en innehållsförteckning öppnar du den med knappen :guilabel:`Innehållsförteckning`. Då visas en lista över bokens avsnitt. Klicka på ett avsnitt för att gå dit."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:79
+#: ../../../__w/calibre/calibre/manual/viewer.rst:82
 msgid "Navigating by location"
 msgstr "Navigering efter plats"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:81
+#: ../../../__w/calibre/calibre/manual/viewer.rst:84
 msgid ""
 "E-books, unlike paper books, have no concept of pages. You can refer to "
 "precise locations in e-books using the :guilabel:`Go to->Location` "
 "functionality in the viewer controls."
-msgstr "E-böcker har ingen fast sidindelning som pappersböcker har. Med :guilabel:`Gå till->Plats` i visarens kontroller kan du hänvisa till en exakt plats i en e-bok."
+msgstr "Till skillnad från pappersböcker har e-böcker ingen fast sidindelning. Med :guilabel:`Gå till → Plats` i visarens kontroller kan du hänvisa till en exakt plats i en e-bok."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:85
+#: ../../../__w/calibre/calibre/manual/viewer.rst:88
 msgid ""
 "You can use this location information to unambiguously refer to parts of the"
 " books when discussing it with friends or referring to it in other works. "
 "You can enter these locations under :guilabel:`Go to->Location` in the "
 "viewer controls. To jump halfway through the book, enter ``50%``. Decimal "
 "percentages such as ``37.5%`` also work."
-msgstr "Med platsangivelsen kan du hänvisa till ett visst ställe i boken när du diskuterar den med vänner eller hänvisar till den i ett annat verk. Ange platsen under :guilabel:`Gå till->Plats` i visarens kontroller. Skriv ``50%`` för att hoppa till mitten av boken. Du kan också ange procent med decimaler, till exempel ``37.5%``."
+msgstr "Med platsangivelsen kan du hänvisa till ett visst ställe i boken när du diskuterar den med vänner eller hänvisar till den i ett annat verk. Ange platsen under :guilabel:`Gå till → Plats` i visarens kontroller. Skriv ``50%`` för att hoppa till mitten av boken. Du kan också ange procent med decimaler, till exempel ``37.5%``."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:91
+#: ../../../__w/calibre/calibre/manual/viewer.rst:94
 msgid ""
-"There is a URL you can copy to the clipboard and paste into other programs "
+"If the book is part of a calibre library, there is also a :guilabel:`URL for"
+" this position` you can copy to the clipboard and paste into other programs "
 "or documents. Clicking on this URL will open the book in the calibre E-book "
-"viewer at the current location."
-msgstr "Det finns en URL som du kan kopiera till urklipp och klistra in i andra program eller dokument. Om du klickar på denna URL öppnas boken på den aktuella platsen i calibres e-bokvisare."
+"viewer at the current location. For a book opened from outside a calibre "
+"library, no such URL is available. Instead, you can copy the "
+":guilabel:`Current location` value, and later, after opening the same book, "
+"enter it in :guilabel:`Go to->Location` to return to that location."
+msgstr "Om boken finns i ett calibre-bibliotek kan du även kopiera :guilabel:`URL:en för denna position` till urklipp och klistra in den i andra program eller dokument. När du klickar på länken öppnas boken på den aktuella platsen i calibres e-bokvisare. Om du öppnar en bok utanför ett calibre-bibliotek finns ingen sådan länk. Då kan du i stället kopiera värdet för :guilabel:`Aktuell plats`. När du öppnar samma bok igen kan du ange värdet under :guilabel:`Gå till → Plats` för att komma tillbaka till den platsen."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:95
+#: ../../../__w/calibre/calibre/manual/viewer.rst:102
 msgid ""
 "If you click on links inside the e-book to take you to different parts of "
 "the book, such as an endnote, you can use the :guilabel:`Back` and "
@@ -173,31 +180,34 @@ msgid ""
 "These buttons behave just like those in a web browser."
 msgstr "Om du klickar på länkar i e-boken för att gå till andra delar av boken, till exempel en slutnot, kan du använda knapparna :guilabel:`Tillbaka` och :guilabel:`Framåt` i det övre vänstra hörnet av visarens kontroller. Knapparna fungerar på samma sätt som motsvarande knappar i en webbläsare."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:101
+#: ../../../__w/calibre/calibre/manual/viewer.rst:108
 msgid "Reference mode"
 msgstr "Referensläge"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:103
+#: ../../../__w/calibre/calibre/manual/viewer.rst:110
 msgid ""
 "calibre also has a very handy :guilabel:`Reference mode`. You can turn it on"
 " by clicking the :guilabel:`Reference mode` button in the viewer controls.  "
 "Once you do this, every paragraph will have a unique number displayed at the"
 " start, made up of the section and paragraph numbers."
-msgstr "calibre har också ett praktiskt :guilabel:`Referensläge`. Du kan slå på det genom att klicka på knappen :guilabel:`Referensläge` i visarens kontroller. När du har gjort detta kommer varje stycke att ha ett unikt nummer som visas i början, som består av avsnitt- och styckenumren."
+msgstr "I calibres :guilabel:`Referensläge` visas ett unikt nummer i början av varje stycke. Numret består av avsnittsnumret och styckets nummer inom avsnittet. Klicka på :guilabel:`Referensläge` i visarens kontroller för att aktivera läget."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:108
+#: ../../../__w/calibre/calibre/manual/viewer.rst:115
 msgid ""
 "You can use this number to unambiguously refer to parts of the books when "
 "discussing it with friends or referring to it in other works. You can enter "
-"these numbers in the :guilabel:`Go to function` to navigate to a particular "
-"reference location."
-msgstr "Du kan använda numret för att entydigt hänvisa till delar av boken när du diskuterar den med vänner eller hänvisar till den i andra verk. Ange numret i funktionen :guilabel:`Gå till` för att gå till en viss referensplats."
+"these numbers in :guilabel:`Go to->Location` to navigate to a particular "
+"reference location, by prefixing them with ``ref:``. For example, if "
+":guilabel:`Reference mode` shows ``2.3`` beside a paragraph, enter "
+"``ref:2.3`` in :guilabel:`Go to->Location` to return to that paragraph. "
+"Without the prefix, the number is interpreted as a book position instead."
+msgstr "Du kan använda numret för att entydigt hänvisa till en del av boken när du diskuterar den med vänner eller hänvisar till den i ett annat verk. För att gå till en viss referensplats anger du numret med prefixet ``ref:`` under :guilabel:`Gå till → Plats`. Om du till exempel ser ``2.3`` bredvid ett stycke i :guilabel:`Referensläge`, anger du ``ref:2.3`` under :guilabel:`Gå till → Plats` för att återvända till stycket. Utan prefixet tolkas numret i stället som en position i boken."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:115
+#: ../../../__w/calibre/calibre/manual/viewer.rst:125
 msgid "Highlighting text"
 msgstr "Markera text"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:117
+#: ../../../__w/calibre/calibre/manual/viewer.rst:127
 msgid ""
 "When you select text in the viewer, a little popup bar appears next to the "
 "selection. You can click the highlight button in that bar to create a "
@@ -208,50 +218,50 @@ msgid ""
 " scroll while selecting. You can also :kbd:`Shift+click` or :kbd:`right "
 "click` to extend the selection, particularly useful for multi-page "
 "selections."
-msgstr "När du markerar text i visaren visas ett litet popup-fält bredvid markeringen. Du kan klicka på markeringsknappen i fältet för att skapa en markering. Du kan lägga till anteckningar och ändra färgen på markeringen. På en pekskärm trycker du länge på ett ord för att markera det och visa popup-fältet. När du är i markeringsläget kan du ändra vilken text som markeras med hjälp av pekskärmsvänliga markeringshandtag. Dra handtagen till den övre eller nedre marginalen för att bläddra medan du markerar. Du kan också :kbd:`Skift+klicka` eller :kbd:`högerklicka` för att utöka markeringen, särskilt användbart för flersidiga markeringar."
+msgstr "När du markerar text i visaren visas ett litet fält intill texten. Klicka på markeringsknappen i fältet för att spara markeringen. Du kan lägga till anteckningar och ändra markeringens färg. På en pekskärm håller du fingret på ett ord för att markera det och visa fältet. Dra i markeringshandtagen för att ändra vilken text som markeras. Dra ett handtag till den övre eller nedre marginalen för att bläddra medan du markerar. Du kan också :kbd:`Skift+klicka` eller :kbd:`högerklicka` för att utöka markeringen. Det är särskilt användbart när du vill markera text som sträcker sig över flera sidor."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:126
+#: ../../../__w/calibre/calibre/manual/viewer.rst:136
 msgid ""
 "You can use the :guilabel:`Highlights` button in the viewer controls to show"
 " a separate panel with a list of all highlights in the book, sorted by "
 "chapter."
 msgstr "Du kan använda knappen :guilabel:`Markeringar` i visarens kontroller för att visa en separat panel med en lista över alla markeringar i boken, sorterade efter kapitel."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:130
+#: ../../../__w/calibre/calibre/manual/viewer.rst:140
 msgid ""
 "You can browse *all highlights* in your entire calibre library by right "
 "clicking the :guilabel:`View` button and choosing :guilabel:`Browse "
 "annotations`."
 msgstr "Du kan bläddra bland *alla markeringar* i hela ditt calibre-bibliotek genom att högerklicka på knappen :guilabel:`Visa` och välja :guilabel:`Bläddra bland noteringar`."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:134
+#: ../../../__w/calibre/calibre/manual/viewer.rst:144
 msgid ""
 "Finally, if you use the calibre Content server's in browser viewer, you can "
 "have the viewer sync its annotations with the browser viewer by going to "
 ":guilabel:`Preferences->Miscellaneous` in the viewer preferences and "
 "entering the username of the Content server viewer to sync with. Use the "
 "special value ``*`` to sync with anonymous users."
-msgstr "Om du använder webbläsarvisaren i calibres innehållsserver kan du synkronisera e-bokvisarens noteringar med den. Gå till :guilabel:`Inställningar->Diverse` i e-bokvisaren och ange användarnamnet för den användare på innehållsservern som du vill synkronisera med. Använd specialvärdet ``*`` för att synkronisera med anonyma användare."
+msgstr "Om du använder webbläsarvisaren i calibres innehållsserver kan du synkronisera e-bokvisarens noteringar med den. Gå till :guilabel:`Inställningar → Diverse` i e-bokvisaren och ange användarnamnet för den användare på innehållsservern som du vill synkronisera med. Använd specialvärdet ``*`` för att synkronisera med anonyma användare."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:142
+#: ../../../__w/calibre/calibre/manual/viewer.rst:152
 msgid "Accessibility information"
 msgstr "Tillgänglighetsinformation"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:144
+#: ../../../__w/calibre/calibre/manual/viewer.rst:154
 msgid ""
 "For EPUB books, open :guilabel:`Go to->Metadata` in the viewer controls to "
 "see the book's declared accessibility information. This can include a "
 "summary, available reading modes, navigation features and hazards such as "
 "flashing content. If the book supplies no information about hazards, the "
 "viewer reports that separately from an explicit declaration of no hazards."
-msgstr "För EPUB-böcker kan du öppna :guilabel:`Gå till->Metadata` i visarens kontroller för att se de tillgänglighetsuppgifter som har angetts för boken. Där kan det finnas en sammanfattning, uppgifter om läslägen och navigeringsfunktioner samt varningar om exempelvis blinkande innehåll. Om boken saknar uppgifter om risker framgår det i visaren. Det skiljer sig från en uttrycklig uppgift om att inga risker finns."
+msgstr "För EPUB-böcker kan du öppna :guilabel:`Gå till → Metadata` i visarens kontroller för att se de tillgänglighetsuppgifter som har angetts för boken. Där kan det finnas en sammanfattning, uppgifter om läslägen och navigeringsfunktioner samt varningar om exempelvis blinkande innehåll. Om boken saknar uppgifter om risker framgår det i visaren. Det skiljer sig från en uttrycklig uppgift om att inga risker finns."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:151
-#: ../../../__w/calibre/calibre/manual/viewer.rst:356
+#: ../../../__w/calibre/calibre/manual/viewer.rst:163
+#: ../../../__w/calibre/calibre/manual/viewer.rst:402
 msgid "Read aloud"
 msgstr "Högläsning"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:153
+#: ../../../__w/calibre/calibre/manual/viewer.rst:165
 msgid ""
 "The viewer can read book text aloud. To use it you can simply click the "
 ":guilabel:`Read aloud` button in the viewer controls to start reading book "
@@ -263,7 +273,7 @@ msgid ""
 " while :guilabel:`Read aloud` is active."
 msgstr "Visaren kan läsa upp texten i en bok. Klicka på :guilabel:`Läs högt` i visarens kontroller för att börja. Ordet eller meningen som läses upp markeras. Talet skapas med det neurala talsyntesprogrammet `Piper <https://github.com/rhasspy/piper>`__ eller med operativsystemets talsyntes. Klicka på kugghjulet i fältet som visas när :guilabel:`Läs högt` är aktivt för att byta talsyntes eller röst."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:162
+#: ../../../__w/calibre/calibre/manual/viewer.rst:174
 msgid ""
 "To have reading pause by itself after a while, for example when listening in"
 " bed, click the moon icon in the :guilabel:`Read aloud` bar and choose how "
@@ -273,69 +283,87 @@ msgid ""
 " off."
 msgstr "Om du vill att högläsningen ska pausas automatiskt efter en stund, till exempel när du lyssnar i sängen, klickar du på månikonen i fältet :guilabel:`Läs högt` och väljer hur länge du vill lyssna. När tiden är ute pausas högläsningen. Klicka på :guilabel:`Fortsätt läsa` för att fortsätta från samma ställe. Klicka på månikonen igen för att se när högläsningen pausas, ändra tiden eller stänga av timern."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:168
+#: ../../../__w/calibre/calibre/manual/viewer.rst:180
+msgid ""
+"While reading is paused, you can select text to look it up, highlight it and"
+" so on, by dragging over it with the mouse or by long pressing on a word. "
+"The selection bar is shown for the selected text, press :kbd:`L` to look it "
+"up. Press :kbd:`Esc` to clear the selection, then continue reading from "
+"where you paused by clicking :guilabel:`Resume reading`. Clicking or tapping"
+" on a word still continues reading from that word."
+msgstr "När högläsningen är pausad kan du markera text för att till exempel slå upp ord eller färgmarkera ett avsnitt. Dra med musen över texten eller håll fingret på ett ord. Då visas markeringsfältet. Tryck på :kbd:`L` för att slå upp den markerade texten. Tryck på :kbd:`Esc` för att avmarkera texten och klicka sedan på :guilabel:`Fortsätt läsa` för att återuppta högläsningen där du pausade. Om du klickar eller trycker på ett ord fortsätter högläsningen som vanligt från det ordet."
+
+#: ../../../__w/calibre/calibre/manual/viewer.rst:187
 msgid ""
 "You can also read aloud highlighted passages by adding the :guilabel:`Read "
 "aloud` button to the selection bar in the viewer preferences under "
 ":guilabel:`Selection behavior`."
 msgstr "Du kan också få markerade avsnitt upplästa. Lägg till knappen :guilabel:`Läs högt` i markeringsfältet under :guilabel:`Markeringsbeteende` i visarens inställningar."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:173
+#: ../../../__w/calibre/calibre/manual/viewer.rst:192
 msgid ""
 "Support for text-to-speech in browsers is very incomplete and bug-ridden so "
 "how well :guilabel:`Read aloud` will work in the in-browser viewer is "
 "dependent on how well the underlying browser supports text-to-speech."
-msgstr "Stödet för text-till-tal i webbläsare är mycket ofullständigt och innehåller många fel. Hur väl :guilabel:`Läs högt` fungerar i webbläsarvisaren beror därför på hur väl den underliggande webbläsaren stöder text-till-tal."
+msgstr "Stödet för talsyntes i webbläsare är mycket begränsat och har många brister. Hur väl :guilabel:`Läs högt` fungerar i webbläsarvisaren beror därför på vilken webbläsare du använder."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:179
+#: ../../../__w/calibre/calibre/manual/viewer.rst:198
 msgid "Searching the text"
 msgstr "Söka i texten"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:181
+#: ../../../__w/calibre/calibre/manual/viewer.rst:200
 msgid ""
 "The viewer has very powerful search capabilities. Press the :kbd:`Ctrl+F` "
 "key or access the viewer controls and click search. The simplest form of "
 "searching is to just search for whatever text you enter in the text box. The"
 " different forms of searching are chosen by the search mode box below the "
 "search input. Available modes are:"
-msgstr "Visaren har mycket kraftfulla sökmöjligheter. Tryck på tangenterna :kbd:`Ctrl+F` eller gå till visarens kontroller och klicka på sök. Den enklaste formen av sökning är att bara söka efter vilken text du än skriver i textrutan. De olika sökformerna väljs av söklägesrutan under sökinmatningen. Tillgängliga lägen är:"
+msgstr "Tryck på :kbd:`Ctrl+F` eller klicka på Sök i visarens kontroller för att söka i boken. I det enklaste läget skriver du bara in den text du söker efter. I rutan under sökfältet kan du välja mellan följande söklägen:"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:187
+#: ../../../__w/calibre/calibre/manual/viewer.rst:206
 msgid ""
 ":guilabel:`Contains` - The simplest default mode. The text entered in the "
 "search box is searched for anywhere. All punctuation, accents and spaces are"
 " ignored. For example, the search: ``Pena`` will match all of the following:"
 " ``penal, pen a, pen.a and Peña``. If you select the :guilabel:`Case "
-"sensitive` box then accents, spaces and punctuation are no longer ignored."
-msgstr ":guilabel:`Innehåller` – Det enklaste standardläget. Texten i sökrutan söks efter överallt. Skiljetecken, accenter och blanksteg ignoreras. Sökningen ``Pena`` matchar till exempel ``penal, pen a, pen.a and Peña``. Om du markerar :guilabel:`Skiftlägeskänslig` ignoreras inte längre accenter, blanksteg och skiljetecken."
+"sensitive` box then accents, spaces and punctuation are no longer ignored. "
+"However, even then, straight quotation marks in the search text also match "
+"curly quotation marks and spaces match any run of whitespace, including non-"
+"breaking spaces. Use :guilabel:`Regex` mode to distinguish these characters."
+msgstr ":guilabel:`Innehåller` – det enklaste sökläget, som används som standard. Visaren söker efter den angivna texten även inuti ord och bortser från skiljetecken, accenter och blanksteg. Sökningen ``Pena`` hittar till exempel ``penal``, ``pen a``, ``pen.a`` och ``Peña``. Om du markerar :guilabel:`Skiftlägeskänslig` tar sökningen även hänsyn till accenter, blanksteg och skiljetecken. Raka citattecken i söktexten matchar dock fortfarande typografiska citattecken och mellanslag matchar ett eller flera blanktecken i följd, även hårda mellanslag. Använd sökläget :guilabel:`Regex` för att skilja mellan dessa tecken."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:193
+#: ../../../__w/calibre/calibre/manual/viewer.rst:216
 msgid ""
 ":guilabel:`Whole words` - Searches for whole words. So for example, the "
 "search ``pena`` will match the word ``Peña`` but not the word ``Penal``. As "
 "with :guilabel:`Contains` searches above, accents and punctuation are "
-"ignored unless the :guilabel:`Case sensitive` box is checked."
-msgstr ":guilabel:`Hela ord` – Söker efter hela ord. Sökningen ``pena`` matchar till exempel ordet ``Peña`` men inte ``Penal``. Precis som vid sökning med :guilabel:`Innehåller` ignoreras accenter och skiljetecken, om inte :guilabel:`Skiftlägeskänslig` är markerat."
+"ignored unless the :guilabel:`Case sensitive` box is checked, and straight "
+"quotation marks and spaces match their variants even when it is checked."
+msgstr ":guilabel:`Hela ord` – söker efter hela ord. Sökningen ``pena`` matchar till exempel ordet ``Peña`` men inte ``Penal``. Precis som vid sökning med :guilabel:`Innehåller` ignoreras accenter och skiljetecken om inte rutan :guilabel:`Skiftlägeskänslig` är markerad. Även när rutan är markerad matchar raka citattecken och mellanslag sina respektive varianter."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:198
+#: ../../../__w/calibre/calibre/manual/viewer.rst:222
 msgid ""
 ":guilabel:`Nearby words` - Searches for whole words that are near each "
 "other. So for example, the search ``calibre cool`` will match places where "
 "the words ``calibre`` and ``cool`` occur within sixty characters of each "
 "other. To change the number of characters add the new number to the end of "
 "the list of words. For instance, ``calibre cool awesome 120`` will match "
-"places where the three words occur within 120 characters of each other. Note"
-" that punctuation and accents are *not* ignored for these searches."
-msgstr ":guilabel:`Närliggande ord` - Söker efter hela ord som är nära varandra. Så till exempel kommer sökningen ``calibre cool`` att matcha platser där orden ``calibre`` och ``cool`` förekommer inom sextio tecken från varandra. För att ändra antalet tecken lägg till det nya numret i slutet av listan med ord. Till exempel kommer ``calibre cool awesome 120`` att matcha platser där de tre orden förekommer inom 120 tecken från varandra. Observera att skiljetecken och accenter *inte* ignoreras för dessa sökningar."
+"places where the three words occur with at most 120 characters between each "
+"word and the next one in the text. Note that the limit applies to the gap "
+"between consecutive matched words, so the first and last words can be "
+"further apart than the limit. The words can occur in the text in any order, "
+"not necessarily the order in which they are entered. Note that punctuation "
+"and accents are *not* ignored for these searches."
+msgstr ":guilabel:`Närliggande ord` – söker efter hela ord som står nära varandra. Sökningen ``calibre cool`` hittar till exempel ställen där orden ``calibre`` och ``cool`` står högst 60 tecken från varandra. Ange ett tal efter sökorden för att ändra avståndet. Sökningen ``calibre cool awesome 120`` hittar ställen där alla tre orden förekommer med högst 120 tecken mellan varje ord och nästa träff i texten. Gränsen gäller alltså för avståndet mellan två på varandra följande träffar. Avståndet mellan det första och det sista ordet kan vara större. Orden kan förekomma i valfri ordning i texten. Vid sådana sökningar ignoreras *inte* skiljetecken och accenter."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:206
+#: ../../../__w/calibre/calibre/manual/viewer.rst:234
 msgid ""
 ":guilabel:`Regex` - Interprets the search text as a *regular expression*. To"
 " learn more about using regular expressions, see :doc:`the tutorial "
 "<regexp>`."
-msgstr ":guilabel:`Regex` - Tolkar söktexten som ett *reguljärt uttryck*. För att lära dig mer om hur du använder reguljära uttryck, se :doc:`manualen <regexp>`."
+msgstr ":guilabel:`Regex` – tolkar söktexten som ett *reguljärt uttryck*. Läs mer i :doc:`handledningen om reguljära uttryck <regexp>`."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:210
+#: ../../../__w/calibre/calibre/manual/viewer.rst:238
 msgid ""
 "By default, the whole book is searched. To search only the chapter you are "
 "reading, change :guilabel:`Entire book` to :guilabel:`Current chapter` in "
@@ -347,11 +375,11 @@ msgid ""
 "position is before its first entry, the whole book is searched."
 msgstr "Som standard genomsöks hela boken. Om du bara vill söka i kapitlet du läser ändrar du :guilabel:`Hela boken` till :guilabel:`Nuvarande kapitel` i rutan under söklägesrutan. Kapitlet är den post på översta nivån i :guilabel:`Innehållsförteckning` som innehåller den aktuella positionen, inklusive alla dess underavsnitt. Om boken har en enda post på översta nivån som innehåller alla andra, till exempel en post för bokens titel, används dess underposter som kapitel i stället. Om boken saknar innehållsförteckning eller om den aktuella positionen ligger före dess första post genomsöks hela boken."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:221
+#: ../../../__w/calibre/calibre/manual/viewer.rst:249
 msgid "Following links using only the keyboard"
 msgstr "Följa länkar med endast tangentbordet"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:223
+#: ../../../__w/calibre/calibre/manual/viewer.rst:251
 msgid ""
 "The E-book viewer has a :guilabel:`Hints mode` that allows you to click "
 "links in the text without using the mouse. Press the :kbd:`Alt+F` key and "
@@ -361,45 +389,50 @@ msgid ""
 "link."
 msgstr "E-bokvisaren har ett :guilabel:`Tipsläge` som gör det möjligt att följa länkar utan mus. Tryck på :kbd:`Alt+F`, så markeras alla länkar på den aktuella skärmen med en bokstav eller siffra. Tryck på motsvarande tangent för att öppna länken. Tryck på :kbd:`Esc` för att avsluta :guilabel:`Tipsläge` utan att välja en länk."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:229
+#: ../../../__w/calibre/calibre/manual/viewer.rst:257
 msgid ""
 "If more than thirty five links are on-screen then some of them will have "
-"multiple letters, in which case type the first and second, or the first and "
-"press :kbd:`Enter` to activate. You can also use the :kbd:`Backspace` key to"
-" undo a mistake in typing."
-msgstr "Om fler än trettiofem länkar visas på skärmen får vissa av dem beteckningar med flera bokstäver. Skriv då den första och den andra bokstaven, eller skriv den första och tryck på :kbd:`Enter` för att aktivera länken. Du kan också använda tangenten :kbd:`Baksteg` för att rätta ett skrivfel."
+"multiple letters. Type the letters shown for the link you want, it is "
+"activated as soon as what you have typed matches only a single link. If the "
+"letters of a shorter hint are also the start of longer hints, press "
+":kbd:`Enter` after typing them to activate the link with the shorter hint. "
+"For example, type :kbd:`1` and then :kbd:`Enter` to activate the link with "
+"the hint ``1`` and :kbd:`1` and then :kbd:`0` to activate the link with the "
+"hint ``10``. You can also use the :kbd:`Backspace` key to undo a mistake in "
+"typing."
+msgstr "Om fler än 35 länkar visas på skärmen får vissa länkar beteckningar med flera tecken. Skriv de tecken som visas för önskad länk. Länken aktiveras så snart det du har skrivit bara matchar en enda länk. Om flera längre beteckningar börjar med samma tecken som en kortare beteckning trycker du på :kbd:`Enter` efter den kortare för att aktivera den länken. Tryck till exempel på :kbd:`1` och sedan :kbd:`Enter` för att aktivera länken med beteckningen ``1`` och på :kbd:`1` och sedan :kbd:`0` för att aktivera länken med beteckningen ``10``. Om du skriver fel kan du rätta det med :kbd:`Baksteg`."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:236
+#: ../../../__w/calibre/calibre/manual/viewer.rst:268
 msgid "Customizing the look and feel of your reading experience"
-msgstr "Anpassa utseendet och känslan av din läsupplevelse"
+msgstr "Anpassa läsvyn"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:238
+#: ../../../__w/calibre/calibre/manual/viewer.rst:270
 msgid ""
 "You can change font sizes on the fly by using :guilabel:`Font size` in the "
 "viewer controls or :kbd:`Ctrl++` or :kbd:`Ctrl+-` or holding the :kbd:`Ctrl`"
 " key and using the mouse wheel."
-msgstr "Du kan ändra teckensnittsstorleken direkt med :guilabel:`Teckensnittsstorlek` i visarens kontroller, med :kbd:`Ctrl++` eller :kbd:`Ctrl+-`, eller genom att hålla ner :kbd:`Ctrl` och använda mushjulet."
+msgstr "Du kan ändra teckenstorleken direkt med :guilabel:`Teckenstorlek` i visarens kontroller eller med :kbd:`Ctrl++` och :kbd:`Ctrl+-`. Du kan också hålla ned :kbd:`Ctrl` och rulla med mushjulet."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:242
+#: ../../../__w/calibre/calibre/manual/viewer.rst:274
 msgid ""
 "Colors can be changed in the :guilabel:`Colors` section of the viewer "
 "preferences."
-msgstr "Färger kan ändras i avsnittet :guilabel:`Färger` i inställningarna för visaren."
+msgstr "Du kan ändra färgerna under :guilabel:`Färger` i visarens inställningar."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:245
+#: ../../../__w/calibre/calibre/manual/viewer.rst:277
 msgid ""
 "You can change the number of pages displayed on the screen as well as page "
 "margins in :guilabel:`Page layout` in the viewer preferences."
-msgstr "Du kan ändra antalet sidor som visas på skärmen samt sidmarginaler i :guilabel:`Sidutformning` i visarens inställningar."
+msgstr "Under :guilabel:`Sidutformning` i visarens inställningar kan du ändra sidmarginalerna och välja hur många sidor som ska visas samtidigt."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:248
+#: ../../../__w/calibre/calibre/manual/viewer.rst:280
 msgid ""
 "You can display custom headers and footers such as time left to read, "
 "current chapter title, book position, etc. via the :guilabel:`Headers and "
 "footers` section of the viewer preferences."
 msgstr "Under :guilabel:`Sidhuvuden och sidfötter` i visarens inställningar kan du välja vad som ska visas i sidhuvudet och sidfoten, till exempel återstående lästid, kapitlets titel eller din plats i boken."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:252
+#: ../../../__w/calibre/calibre/manual/viewer.rst:284
 msgid ""
 "More advanced customization can be achieved by the :guilabel:`Styles` "
 "settings. Here you can specify a background image to display under the text "
@@ -407,24 +440,32 @@ msgid ""
 "it you can do things like change paragraph styles, text justification, etc."
 "  For examples of custom stylesheets used by calibre's users, see `the "
 "forums <https://www.mobileread.com/forums/showthread.php?t=51500>`_."
-msgstr "Mer avancerad anpassning görs under :guilabel:`Format`. Där kan du ange en bakgrundsbild som ska visas bakom texten och en stilmall som ska tillämpas på alla böcker. Med stilmallen kan du till exempel ändra styckeformat och textjustering. Exempel på anpassade stilmallar som används av calibre-användare finns i `forumet <https://www.mobileread.com/forums/showthread.php?t=51500>`_."
+msgstr "Mer avancerad anpassning görs under :guilabel:`Stilar`. Där kan du ange en bakgrundsbild som ska visas bakom texten och en stilmall som ska tillämpas på alla böcker. Med stilmallen kan du till exempel ändra styckeformat och textjustering. Exempel på anpassade stilmallar som används av calibre-användare finns i `forumet <https://www.mobileread.com/forums/showthread.php?t=51500>`_."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:260
+#: ../../../__w/calibre/calibre/manual/viewer.rst:292
 msgid "Dictionary lookup"
 msgstr "Ordboksuppslagning"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:262
+#: ../../../__w/calibre/calibre/manual/viewer.rst:294
 msgid ""
 "You can look up the meaning of words in the current book by double clicking "
 "or long tapping the word you want to lookup and then clicking the lookup "
 "button that looks like a library."
-msgstr "Du kan slå upp betydelsen av ord i den aktuella boken genom att dubbelklicka eller trycka länge på ordet du vill slå upp och sedan klicka på uppslagsknappen som ser ut som ett bibliotek."
+msgstr "För att slå upp ett ord i boken dubbelklickar du på ordet eller håller fingret på det. Klicka sedan på uppslagsknappen, som ser ut som ett bibliotek."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:267
+#: ../../../__w/calibre/calibre/manual/viewer.rst:298
+msgid ""
+"You can also look up words while :guilabel:`Read aloud` is paused, without "
+"losing your place. Drag over the text or long press on the word, then click "
+"the lookup button or press :kbd:`L`. See :ref:`Read aloud "
+"<viewer_read_aloud>` for details."
+msgstr "Du kan även pausa :guilabel:`Läs högt` och slå upp ord utan att förlora din läsposition. Dra över texten eller håll fingret på ordet. Klicka sedan på uppslagsknappen eller tryck på :kbd:`L`. Läs mer i avsnittet :ref:`Högläsning <viewer_read_aloud>`."
+
+#: ../../../__w/calibre/calibre/manual/viewer.rst:304
 msgid "Custom lookup sources"
 msgstr "Anpassade uppslagskällor"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:269
+#: ../../../__w/calibre/calibre/manual/viewer.rst:306
 msgid ""
 "In addition to the built-in sources (such as Google dictionary and Wordnik),"
 " you can add your own. In the :guilabel:`Lookup` panel, click :guilabel:`Add"
@@ -432,9 +473,9 @@ msgid ""
 "placeholder :code:`{word}` in the URL is replaced with the selected word at "
 "lookup time. You can also restrict a source to specific book languages so "
 "that it is only used when the book matches."
-msgstr "Förutom de inbyggda källorna, till exempel Googles ordbok och Wordnik, kan du lägga till egna. Klicka på :guilabel:`Lägg till källor` i panelen :guilabel:`Uppslag`, sedan på :guilabel:`Lägg till`, och ange ett namn och en URL-mall. Platshållaren :code:`{word}` i URL:en ersätts med det markerade ordet vid uppslagningen. Du kan även begränsa en källa till vissa bokspråk så att den bara används när bokens språk matchar."
+msgstr "Du kan lägga till egna uppslagskällor utöver de inbyggda, till exempel Googles ordbok och Wordnik. I panelen :guilabel:`Uppslag` klickar du på :guilabel:`Lägg till källor` och sedan på :guilabel:`Lägg till`. Ange ett namn och en URL-mall. Vid uppslagningen ersätts platshållaren :code:`{word}` i URL:en med det markerade ordet. Du kan också ange att en källa bara ska användas för böcker på vissa språk."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:276
+#: ../../../__w/calibre/calibre/manual/viewer.rst:313
 msgid ""
 "This can be used to point the viewer at any web dictionary that exposes a "
 "per-word URL, or at a local HTTP server running on your machine. For "
@@ -443,34 +484,46 @@ msgid ""
 " for using dictionaries that are not available online."
 msgstr "På detta sätt kan visaren använda valfri webbordbok som har en URL för varje ord, eller en lokal HTTP-server på din dator. URL-mallen :code:`http://127.0.0.1:8000/{word}` skickar till exempel förfrågan till en lokal ordboksserver. Det är användbart för läsning utan internetanslutning eller för ordböcker som inte finns tillgängliga på nätet."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:284
+#: ../../../__w/calibre/calibre/manual/viewer.rst:321
 msgid "Copying text and images"
 msgstr "Kopiera text och bilder"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:286
+#: ../../../__w/calibre/calibre/manual/viewer.rst:323
 msgid ""
 "You can select text and images by dragging the content with your mouse and "
 "then right clicking and selecting :guilabel:`Copy` to copy to the clipboard."
 "  The copied material can be pasted into another application as plain text "
 "and images."
-msgstr "Du kan markera text och bilder genom att dra över innehållet med musen och sedan högerklicka och välja :guilabel:`Kopiera` för att kopiera till urklipp. Det kopierade materialet kan klistras in i ett annat program som oformaterad text och bilder."
+msgstr "Dra med musen över den text och de bilder du vill markera. Högerklicka sedan och välj :guilabel:`Kopiera` för att kopiera markeringen till urklipp. Du kan klistra in innehållet som oformaterad text och bilder i ett annat program."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:292
+#: ../../../__w/calibre/calibre/manual/viewer.rst:329
 msgid "Zooming in on images"
 msgstr "Zooma in på bilder"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:294
+#: ../../../__w/calibre/calibre/manual/viewer.rst:331
 msgid ""
 "You can zoom in to show an image at full size in a separate window by either"
 " double clicking or long tapping on it. You can also right click on it and "
 "choose :guilabel:`View image`."
-msgstr "Du kan zooma in för att visa en bild i full storlek i ett separat fönster genom att antingen dubbelklicka eller trycka länge på den. Du kan också högerklicka på den och välja :guilabel:`Visa bild`."
+msgstr "Dubbelklicka på bilden eller håll fingret på den för att visa den i full storlek i ett separat fönster. Du kan också högerklicka på bilden och välja :guilabel:`Visa bild`."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:300
+#: ../../../__w/calibre/calibre/manual/viewer.rst:337
+msgid "Viewing large tables"
+msgstr "Visa stora tabeller"
+
+#: ../../../__w/calibre/calibre/manual/viewer.rst:339
+msgid ""
+"Tables cannot be reflowed, so in paged mode, large tables can get cut off. "
+"To see the entire table, right click on it and choose :guilabel:`View "
+"table`. This will show the table in a popup window that can be scrolled. "
+"Alternatively, switch to flow mode, in which tables are never cut off."
+msgstr "Tabeller kan inte anpassas till sidans format på samma sätt som vanlig text. I sidindelat läge kan delar av en stor tabell därför hamna utanför sidan. Högerklicka på tabellen och välj :guilabel:`Visa tabell` för att öppna hela tabellen i ett separat fönster där du kan rulla. Du kan också växla till flödesläge, där tabeller alltid visas i sin helhet."
+
+#: ../../../__w/calibre/calibre/manual/viewer.rst:346
 msgid "Syncing with a paper edition of the current book"
 msgstr "Synkronisera med en pappersutgåva av den aktuella boken"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:302
+#: ../../../__w/calibre/calibre/manual/viewer.rst:348
 msgid ""
 "Some e-books, that have corresponding print editions, include metadata that "
 "marks the start of each paper page. For such e-books, the viewer allows you "
@@ -479,531 +532,531 @@ msgid ""
 "corresponding to the current location in the book's headers or footers via "
 "the viewer settings, by adding :guilabel:`Pages from paper edition` to "
 "either the header or the footer."
-msgstr "Vissa e-böcker, som har motsvarande tryckta upplagor, innehåller metadata som markerar början på varje papperssida. För sådana e-böcker låter visaren dig hoppa till en viss sida i den tryckta utgåvan via :guilabel:`Gå till`-knappen i visningskontrollerna. Du kan också valfritt visa papperssidan som motsvarar den aktuella platsen i bokens sidhuvuden eller sidfötter via visningsinställningarna, genom att lägga till :guilabel:`Sidor från pappersutgåvan` till antingen sidhuvudet eller sidfoten."
+msgstr "Vissa e-böcker innehåller metadata som anger var varje sida i den tryckta upplagan börjar. I sådana böcker kan du hoppa till en viss sida i den tryckta upplagan med knappen :guilabel:`Gå till` i visarens kontroller. Om du vill se vilken tryckt sida som motsvarar din aktuella läsposition kan du lägga till :guilabel:`Sidnummer från pappersutgåvan` i sidhuvudet eller sidfoten i visarens inställningar."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:313
+#: ../../../__w/calibre/calibre/manual/viewer.rst:359
 msgid "Keyboard shortcuts"
 msgstr "Kortkommandon"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:315
+#: ../../../__w/calibre/calibre/manual/viewer.rst:361
 msgid ""
 "The viewer has extensive keyboard shortcuts, like the rest of calibre. They "
 "can be customised in the viewer :guilabel:`Preferences`. The default "
 "shortcuts are listed below:"
-msgstr "Visaren har, liksom resten av calibre, många kortkommandon. De kan anpassas i visarens :guilabel:`Inställningar`. Standardkommandona anges nedan:"
+msgstr "Liksom resten av calibre har visaren många kortkommandon. Du kan anpassa dem under :guilabel:`Inställningar` i visaren. Följande kortkommandon används som standard:"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:319
+#: ../../../__w/calibre/calibre/manual/viewer.rst:365
 msgid "Keyboard shortcuts for the calibre E-book viewer"
 msgstr "Kortkommandon för calibres e-bokvisare"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:323
+#: ../../../__w/calibre/calibre/manual/viewer.rst:369
 msgid "Keyboard shortcut"
 msgstr "Kortkommando"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:324
+#: ../../../__w/calibre/calibre/manual/viewer.rst:370
 msgid "Action"
 msgstr "Åtgärd"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:325
+#: ../../../__w/calibre/calibre/manual/viewer.rst:371
 msgid ":kbd:`Home, Ctrl+ArrowUp, Ctrl+ArrowLeft`"
 msgstr ":kbd:`Home, Ctrl+ArrowUp, Ctrl+ArrowLeft`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:326
+#: ../../../__w/calibre/calibre/manual/viewer.rst:372
 msgid "Scroll to the start of the current file in a multi-file book"
 msgstr "Bläddra till början av den aktuella filen i en bok med flera filer"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:327
+#: ../../../__w/calibre/calibre/manual/viewer.rst:373
 msgid ":kbd:`Ctrl+Home`"
 msgstr ":kbd:`Ctrl+Home`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:328
+#: ../../../__w/calibre/calibre/manual/viewer.rst:374
 msgid "Scroll to the beginning of the book"
 msgstr "Bläddra till början av boken"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:329
+#: ../../../__w/calibre/calibre/manual/viewer.rst:375
 msgid ":kbd:`Ctrl+End`"
 msgstr ":kbd:`Ctrl+End`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:330
+#: ../../../__w/calibre/calibre/manual/viewer.rst:376
 msgid "Scroll to the end of the book"
 msgstr "Bläddra till slutet av boken"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:331
+#: ../../../__w/calibre/calibre/manual/viewer.rst:377
 msgid ":kbd:`End, Ctrl+ArrowDown, Ctrl+ArrowRight`"
 msgstr ":kbd:`End, Ctrl+ArrowDown, Ctrl+ArrowRight`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:332
+#: ../../../__w/calibre/calibre/manual/viewer.rst:378
 msgid "Scroll to the end of the current file in a multi-file book"
 msgstr "Bläddra till slutet av den aktuella filen i en bok med flera filer"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:333
+#: ../../../__w/calibre/calibre/manual/viewer.rst:379
 msgid ":kbd:`ArrowUp`"
 msgstr ":kbd:`ArrowUp`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:334
+#: ../../../__w/calibre/calibre/manual/viewer.rst:380
 msgid ""
 "Scroll backwards, smoothly in flow mode and by screen fulls in paged mode"
-msgstr "Rulla bakåt, jämnt i flödesläge och en skärm i taget i sidindelat läge"
+msgstr "Rulla mjukt bakåt i flödesläge och en skärm i taget i sidindelat läge"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:335
+#: ../../../__w/calibre/calibre/manual/viewer.rst:381
 msgid ":kbd:`ArrowDown`"
 msgstr ":kbd:`ArrowDown`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:336
+#: ../../../__w/calibre/calibre/manual/viewer.rst:382
 msgid ""
 "Scroll forwards, smoothly in flow mode and by screen fulls in paged mode"
-msgstr "Rulla framåt, jämnt i flödesläge och en skärm i taget i sidindelat läge"
+msgstr "Rulla mjukt framåt i flödesläge och en skärm i taget i sidindelat läge"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:337
+#: ../../../__w/calibre/calibre/manual/viewer.rst:383
 msgid ":kbd:`ArrowLeft`"
 msgstr ":kbd:`ArrowLeft`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:338
+#: ../../../__w/calibre/calibre/manual/viewer.rst:384
 msgid "Scroll leftwards by a little in flow mode and by a page in paged mode"
-msgstr "Bläddra lite åt vänster i flödesläge och en sida åt vänster i sidindelat läge"
+msgstr "Rulla lite åt vänster i flödesläge och en sida i taget i sidindelat läge"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:339
+#: ../../../__w/calibre/calibre/manual/viewer.rst:385
 msgid ":kbd:`ArrowRight`"
 msgstr ":kbd:`ArrowRight`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:340
+#: ../../../__w/calibre/calibre/manual/viewer.rst:386
 msgid "Scroll rightwards by a little in flow mode and by a page in paged mode"
-msgstr "Bläddra lite åt höger i flödesläge och en sida åt höger i sidindelat läge"
+msgstr "Rulla lite åt höger i flödesläge och en sida i taget i sidindelat läge"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:341
+#: ../../../__w/calibre/calibre/manual/viewer.rst:387
 msgid ":kbd:`PageUp, Shift+Spacebar`"
-msgstr ":kbd:`PageUp, Skift+Mellanslagstangenten`"
+msgstr ":kbd:`PageUp, Skift+Mellanslag`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:342
+#: ../../../__w/calibre/calibre/manual/viewer.rst:388
 msgid "Scroll backwards by screen-fulls"
 msgstr "Bläddra bakåt en skärm i taget"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:343
+#: ../../../__w/calibre/calibre/manual/viewer.rst:389
 msgid ":kbd:`PageDown, Spacebar`"
-msgstr ":kbd:`PageDown, Mellanslagstangenten`"
+msgstr ":kbd:`PageDown, Mellanslag`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:344
+#: ../../../__w/calibre/calibre/manual/viewer.rst:390
 msgid "Scroll forwards by screen-fulls"
 msgstr "Bläddra framåt en skärm i taget"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:345
+#: ../../../__w/calibre/calibre/manual/viewer.rst:391
 msgid ":kbd:`Ctrl+PageUp`"
 msgstr ":kbd:`Ctrl+PageUp`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:346
+#: ../../../__w/calibre/calibre/manual/viewer.rst:392
 msgid "Scroll to the previous section"
 msgstr "Bläddra till föregående avsnitt"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:347
+#: ../../../__w/calibre/calibre/manual/viewer.rst:393
 msgid ":kbd:`Ctrl+PageDown`"
 msgstr ":kbd:`Ctrl+PageDown`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:348
+#: ../../../__w/calibre/calibre/manual/viewer.rst:394
 msgid "Scroll to the next section"
 msgstr "Bläddra till nästa avsnitt"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:349
+#: ../../../__w/calibre/calibre/manual/viewer.rst:395
 msgid ":kbd:`Alt+ArrowLeft`"
 msgstr ":kbd:`Alt+ArrowLeft`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:350
+#: ../../../__w/calibre/calibre/manual/viewer.rst:396
 msgid "Back"
 msgstr "Tillbaka"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:351
+#: ../../../__w/calibre/calibre/manual/viewer.rst:397
 msgid ":kbd:`Alt+ArrowRight`"
 msgstr ":kbd:`Alt+ArrowRight`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:352
+#: ../../../__w/calibre/calibre/manual/viewer.rst:398
 msgid "Forward"
 msgstr "Framåt"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:353
+#: ../../../__w/calibre/calibre/manual/viewer.rst:399
 msgid ":kbd:`Ctrl+T`"
 msgstr ":kbd:`Ctrl+T`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:354
+#: ../../../__w/calibre/calibre/manual/viewer.rst:400
 msgid "Toggle Table of Contents"
-msgstr "Växla innehållsförteckning"
+msgstr "Visa eller dölj innehållsförteckningen"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:355
+#: ../../../__w/calibre/calibre/manual/viewer.rst:401
 msgid ":kbd:`Ctrl+S`"
 msgstr ":kbd:`Ctrl+S`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:357
+#: ../../../__w/calibre/calibre/manual/viewer.rst:403
 msgid ":kbd:`Alt+P`"
 msgstr ":kbd:`Alt+P`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:358
+#: ../../../__w/calibre/calibre/manual/viewer.rst:404
 msgid ""
 "Change settings quickly by creating and switching to :guilabel:`profiles`"
-msgstr "Ändra inställningar snabbt genom att skapa och byta till :guilabel:`profiler`"
+msgstr "Ändra inställningarna snabbt genom att skapa och växla mellan :guilabel:`Profiler`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:359
+#: ../../../__w/calibre/calibre/manual/viewer.rst:405
 msgid ":kbd:`Alt+f`"
 msgstr ":kbd:`Alt+f`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:360
+#: ../../../__w/calibre/calibre/manual/viewer.rst:406
 msgid "Follow links with the keyboard"
 msgstr "Följ länkar med tangentbordet"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:361
+#: ../../../__w/calibre/calibre/manual/viewer.rst:407
 msgid ":kbd:`Ctrl+C`"
 msgstr ":kbd:`Ctrl+C`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:362
+#: ../../../__w/calibre/calibre/manual/viewer.rst:408
 msgid "Copy to clipboard"
 msgstr "Kopiera till urklipp"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:363
+#: ../../../__w/calibre/calibre/manual/viewer.rst:409
 msgid ":kbd:`Alt+C`"
 msgstr ":kbd:`Alt+C`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:364
+#: ../../../__w/calibre/calibre/manual/viewer.rst:410
 msgid "Copy current location to clipboard"
 msgstr "Kopiera aktuell plats till urklipp"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:365
+#: ../../../__w/calibre/calibre/manual/viewer.rst:411
 msgid ":kbd:`Ctrl+Shift+C`"
 msgstr ":kbd:`Ctrl+Skift+C`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:366
+#: ../../../__w/calibre/calibre/manual/viewer.rst:412
 msgid "Copy current location as calibre:// URL to clipboard"
 msgstr "Kopiera aktuell plats som calibre://-URL till urklipp"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:367
+#: ../../../__w/calibre/calibre/manual/viewer.rst:413
 msgid ":kbd:`/, Ctrl+f, Cmd+f`"
 msgstr ":kbd:`/, Ctrl+f, Cmd+f`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:368
+#: ../../../__w/calibre/calibre/manual/viewer.rst:414
 msgid "Start search"
-msgstr "Påbörja sökning"
+msgstr "Starta sökning"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:369
+#: ../../../__w/calibre/calibre/manual/viewer.rst:415
 msgid ":kbd:`F3, Enter`"
 msgstr ":kbd:`F3, Enter`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:370
+#: ../../../__w/calibre/calibre/manual/viewer.rst:416
 msgid "Find next"
-msgstr "Hitta nästa"
+msgstr "Sök nästa"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:371
+#: ../../../__w/calibre/calibre/manual/viewer.rst:417
 msgid ":kbd:`Shift+F3, Shift+Enter`"
 msgstr ":kbd:`Skift+F3, Skift+Enter`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:372
+#: ../../../__w/calibre/calibre/manual/viewer.rst:418
 msgid "Find previous"
-msgstr "Hitta föregående"
+msgstr "Sök föregående"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:373
+#: ../../../__w/calibre/calibre/manual/viewer.rst:419
 msgid ":kbd:`Ctrl+Plus, Meta+Plus`"
 msgstr ":kbd:`Ctrl+Plus, Meta+Plus`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:374
+#: ../../../__w/calibre/calibre/manual/viewer.rst:420
 msgid "Increase font size"
-msgstr "Öka teckensnittsstorleken"
+msgstr "Öka teckenstorleken"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:375
+#: ../../../__w/calibre/calibre/manual/viewer.rst:421
 msgid ":kbd:`Ctrl+Minus, Meta+Minus`"
 msgstr ":kbd:`Ctrl+Minus, Meta+Minus`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:376
+#: ../../../__w/calibre/calibre/manual/viewer.rst:422
 msgid "Decrease font size"
-msgstr "Minska teckensnittsstorleken"
+msgstr "Minska teckenstorleken"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:377
+#: ../../../__w/calibre/calibre/manual/viewer.rst:423
 msgid ":kbd:`Ctrl+0`"
 msgstr ":kbd:`Ctrl+0`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:378
+#: ../../../__w/calibre/calibre/manual/viewer.rst:424
 msgid "Restore default font size"
-msgstr "Återställ standardteckensnittsstorlek"
+msgstr "Återställ standardteckenstorleken"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:379
+#: ../../../__w/calibre/calibre/manual/viewer.rst:425
 msgid ":kbd:`Ctrl+]`"
 msgstr ":kbd:`Ctrl+]`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:380
+#: ../../../__w/calibre/calibre/manual/viewer.rst:426
 msgid "Increase number of pages per screen"
 msgstr "Öka antalet sidor per skärm"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:381
+#: ../../../__w/calibre/calibre/manual/viewer.rst:427
 msgid ":kbd:`Ctrl+[`"
 msgstr ":kbd:`Ctrl+[`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:382
+#: ../../../__w/calibre/calibre/manual/viewer.rst:428
 msgid "Decrease number of pages per screen"
 msgstr "Minska antalet sidor per skärm"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:383
+#: ../../../__w/calibre/calibre/manual/viewer.rst:429
 msgid ":kbd:`Ctrl+Alt+C`"
 msgstr ":kbd:`Ctrl+Alt+C`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:384
+#: ../../../__w/calibre/calibre/manual/viewer.rst:430
 msgid "Make number of pages per screen automatic"
 msgstr "Ställ in antalet sidor per skärm automatiskt"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:385
+#: ../../../__w/calibre/calibre/manual/viewer.rst:431
 msgid ":kbd:`F11, Ctrl+Shift+F`"
 msgstr ":kbd:`F11, Ctrl+Skift+F`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:386
+#: ../../../__w/calibre/calibre/manual/viewer.rst:432
 msgid "Toggle full screen"
 msgstr "Växla helskärmsläge"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:387
+#: ../../../__w/calibre/calibre/manual/viewer.rst:433
 msgid ":kbd:`Ctrl+M`"
 msgstr ":kbd:`Ctrl+M`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:388
+#: ../../../__w/calibre/calibre/manual/viewer.rst:434
 msgid "Toggle between Paged mode and Flow mode for text layout"
 msgstr "Växla mellan sidindelat läge och flödesläge för textutformning"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:389
+#: ../../../__w/calibre/calibre/manual/viewer.rst:435
 msgid ":kbd:`Ctrl+W`"
 msgstr ":kbd:`Ctrl+W`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:390
+#: ../../../__w/calibre/calibre/manual/viewer.rst:436
 msgid "Toggle the scrollbar"
 msgstr "Visa/dölj rullisten"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:391
+#: ../../../__w/calibre/calibre/manual/viewer.rst:437
 msgid ":kbd:`Ctrl+X`"
 msgstr ":kbd:`Ctrl+X`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:392
+#: ../../../__w/calibre/calibre/manual/viewer.rst:438
 msgid "Toggle the Reference mode"
 msgstr "Växla referensläge"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:393
+#: ../../../__w/calibre/calibre/manual/viewer.rst:439
 msgid ":kbd:`Ctrl+B`"
 msgstr ":kbd:`Ctrl+B`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:394
+#: ../../../__w/calibre/calibre/manual/viewer.rst:440
 msgid "Show/hide bookmarks"
 msgstr "Visa/dölj bokmärken"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:395
+#: ../../../__w/calibre/calibre/manual/viewer.rst:441
 msgid ":kbd:`Ctrl+Alt+B`"
 msgstr ":kbd:`Ctrl+Alt+B`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:396
+#: ../../../__w/calibre/calibre/manual/viewer.rst:442
 msgid "New bookmark"
 msgstr "Nytt bokmärke"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:397
+#: ../../../__w/calibre/calibre/manual/viewer.rst:443
 msgid ":kbd:`Ctrl+N, Ctrl+E`"
 msgstr ":kbd:`Ctrl+N, Ctrl+E`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:398
+#: ../../../__w/calibre/calibre/manual/viewer.rst:444
 msgid "Show the book metadata"
 msgstr "Visa bokens metadata"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:399
+#: ../../../__w/calibre/calibre/manual/viewer.rst:445
 msgid ":kbd:`Ctrl+Alt+F5, Ctrl+Alt+R`"
 msgstr ":kbd:`Ctrl+Alt+F5, Ctrl+Alt+R`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:400
+#: ../../../__w/calibre/calibre/manual/viewer.rst:446
 msgid "Reload book"
 msgstr "Ladda om boken"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:401
+#: ../../../__w/calibre/calibre/manual/viewer.rst:447
 msgid ":kbd:`Ctrl+Shift+ArrowRight`"
 msgstr ":kbd:`Ctrl+Skift+ArrowRight`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:402
+#: ../../../__w/calibre/calibre/manual/viewer.rst:448
 msgid "Alter the current selection forward by a word"
 msgstr "Ändra den aktuella markeringen framåt med ett ord"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:403
+#: ../../../__w/calibre/calibre/manual/viewer.rst:449
 msgid ":kbd:`Ctrl+Shift+ArrowLeft`"
 msgstr ":kbd:`Ctrl+Skift+ArrowLeft`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:404
+#: ../../../__w/calibre/calibre/manual/viewer.rst:450
 msgid "Alter the current selection backwards by a word"
 msgstr "Ändra den aktuella markeringen bakåt med ett ord"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:405
+#: ../../../__w/calibre/calibre/manual/viewer.rst:451
 msgid ":kbd:`Shift+ArrowRight`"
 msgstr ":kbd:`Skift+ArrowRight`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:406
+#: ../../../__w/calibre/calibre/manual/viewer.rst:452
 msgid "Alter the current selection forward by a character"
 msgstr "Ändra den aktuella markeringen framåt med ett tecken"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:407
+#: ../../../__w/calibre/calibre/manual/viewer.rst:453
 msgid ":kbd:`Shift+ArrowLeft`"
 msgstr ":kbd:`Skift+ArrowLeft`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:408
+#: ../../../__w/calibre/calibre/manual/viewer.rst:454
 msgid "Alter the current selection backwards by a character"
 msgstr "Ändra den aktuella markeringen bakåt med ett tecken"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:409
+#: ../../../__w/calibre/calibre/manual/viewer.rst:455
 msgid ":kbd:`Shift+ArrowDown`"
 msgstr ":kbd:`Skift+ArrowDown`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:410
+#: ../../../__w/calibre/calibre/manual/viewer.rst:456
 msgid "Alter the current selection forward by a line"
 msgstr "Ändra den aktuella markeringen framåt med en rad"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:411
+#: ../../../__w/calibre/calibre/manual/viewer.rst:457
 msgid ":kbd:`Shift+Home`"
 msgstr ":kbd:`Skift+Home`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:412
+#: ../../../__w/calibre/calibre/manual/viewer.rst:458
 msgid "Extend the current selection to the start of the line"
 msgstr "Utvidga den aktuella markeringen till början av raden"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:413
+#: ../../../__w/calibre/calibre/manual/viewer.rst:459
 msgid ":kbd:`Shift+End`"
 msgstr ":kbd:`Skift+End`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:414
+#: ../../../__w/calibre/calibre/manual/viewer.rst:460
 msgid "Extend the current selection to the end of the line"
 msgstr "Utvidga den aktuella markeringen till slutet av raden"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:415
+#: ../../../__w/calibre/calibre/manual/viewer.rst:461
 msgid ":kbd:`Ctrl+A`"
 msgstr ":kbd:`Ctrl+A`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:416
+#: ../../../__w/calibre/calibre/manual/viewer.rst:462
 msgid "Select all"
 msgstr "Markera allt"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:417
+#: ../../../__w/calibre/calibre/manual/viewer.rst:463
 msgid ":kbd:`Shift+ArrowUp`"
 msgstr ":kbd:`Skift+ArrowUp`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:418
+#: ../../../__w/calibre/calibre/manual/viewer.rst:464
 msgid "Alter the current selection backwards by a line"
 msgstr "Ändra den aktuella markeringen bakåt med en rad"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:419
+#: ../../../__w/calibre/calibre/manual/viewer.rst:465
 msgid ":kbd:`Ctrl+Shift+ArrowDown`"
 msgstr ":kbd:`Ctrl+Skift+ArrowDown`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:420
+#: ../../../__w/calibre/calibre/manual/viewer.rst:466
 msgid "Alter the current selection forward by a paragraph"
 msgstr "Ändra den aktuella markeringen framåt med ett stycke"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:421
+#: ../../../__w/calibre/calibre/manual/viewer.rst:467
 msgid ":kbd:`Ctrl+Shift+ArrowUp`"
 msgstr ":kbd:`Ctrl+Skift+ArrowUp`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:422
+#: ../../../__w/calibre/calibre/manual/viewer.rst:468
 msgid "Alter the current selection backwards by a paragraph"
 msgstr "Ändra den aktuella markeringen bakåt med ett stycke"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:423
+#: ../../../__w/calibre/calibre/manual/viewer.rst:469
 msgid ":kbd:`Esc, MenuKey`"
 msgstr ":kbd:`Esc, MenuKey`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:424
+#: ../../../__w/calibre/calibre/manual/viewer.rst:470
 msgid "Show the E-book viewer controls"
 msgstr "Visa e-bokvisarens kontroller"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:425
+#: ../../../__w/calibre/calibre/manual/viewer.rst:471
 msgid ":kbd:`Ctrl+Comma, Ctrl+Esc, Meta+Esc, Meta+Comma`"
 msgstr ":kbd:`Ctrl+Kommatecken, Ctrl+Esc, Meta+Esc, Meta+Kommatecken`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:426
+#: ../../../__w/calibre/calibre/manual/viewer.rst:472
 msgid "Show E-book viewer preferences"
 msgstr "Visa e-bokvisarens inställningar"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:427
+#: ../../../__w/calibre/calibre/manual/viewer.rst:473
 msgid ":kbd:`Ctrl+G, ;, :`"
 msgstr ":kbd:`Ctrl+G, ;, :`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:428
+#: ../../../__w/calibre/calibre/manual/viewer.rst:474
 msgid "Go to a specified book location or position"
-msgstr "Gå till en specifik bokplats eller position"
+msgstr "Gå till en angiven plats eller position i boken"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:429
+#: ../../../__w/calibre/calibre/manual/viewer.rst:475
 msgid ":kbd:`Ctrl+Spacebar`"
-msgstr ":kbd:`Ctrl+Mellanslagstangent`"
+msgstr ":kbd:`Ctrl+Mellanslag`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:430
+#: ../../../__w/calibre/calibre/manual/viewer.rst:476
 msgid "Toggle auto-scroll"
-msgstr "Växla automatisk bläddring"
+msgstr "Växla automatisk rullning"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:431
+#: ../../../__w/calibre/calibre/manual/viewer.rst:477
 msgid ":kbd:`Alt+ArrowUp`"
 msgstr ":kbd:`Alt+ArrowUp`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:432
+#: ../../../__w/calibre/calibre/manual/viewer.rst:478
 msgid "Auto scroll faster"
-msgstr "Bläddra snabbare automatiskt"
+msgstr "Öka hastigheten för automatisk rullning"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:433
+#: ../../../__w/calibre/calibre/manual/viewer.rst:479
 msgid ":kbd:`Alt+ArrowDown`"
 msgstr ":kbd:`Alt+ArrowDown`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:434
+#: ../../../__w/calibre/calibre/manual/viewer.rst:480
 msgid "Auto scroll slower"
-msgstr "Bläddra långsammare automatiskt"
+msgstr "Sänk hastigheten för automatisk rullning"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:435
+#: ../../../__w/calibre/calibre/manual/viewer.rst:481
 msgid ":kbd:`Ctrl+I`"
 msgstr ":kbd:`Ctrl+I`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:436
+#: ../../../__w/calibre/calibre/manual/viewer.rst:482
 msgid "Show/hide Inspector"
 msgstr "Visa/dölj inspektören"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:437
+#: ../../../__w/calibre/calibre/manual/viewer.rst:483
 msgid ":kbd:`Ctrl+L`"
 msgstr ":kbd:`Ctrl+L`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:438
+#: ../../../__w/calibre/calibre/manual/viewer.rst:484
 msgid "Show/hide the word lookup panel"
 msgstr "Visa/dölj orduppslagningspanelen"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:439
+#: ../../../__w/calibre/calibre/manual/viewer.rst:485
 msgid ":kbd:`Ctrl+Q (Cmd+Q on macOS)`"
 msgstr ":kbd:`Ctrl+Q (Cmd+Q i macOS)`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:440
+#: ../../../__w/calibre/calibre/manual/viewer.rst:486
 msgid "Quit"
 msgstr "Avsluta"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:441
+#: ../../../__w/calibre/calibre/manual/viewer.rst:487
 msgid ":kbd:`Ctrl+P`"
 msgstr ":kbd:`Ctrl+P`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:442
+#: ../../../__w/calibre/calibre/manual/viewer.rst:488
 msgid "Print book to PDF"
 msgstr "Skriv ut boken till PDF"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:443
+#: ../../../__w/calibre/calibre/manual/viewer.rst:489
 msgid ":kbd:`Ctrl+F11`"
 msgstr ":kbd:`Ctrl+F11`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:444
+#: ../../../__w/calibre/calibre/manual/viewer.rst:490
 msgid "Toggle the toolbar"
 msgstr "Visa/dölj verktygsfältet"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:445
+#: ../../../__w/calibre/calibre/manual/viewer.rst:491
 msgid ":kbd:`Ctrl+H`"
 msgstr ":kbd:`Ctrl+H`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:446
+#: ../../../__w/calibre/calibre/manual/viewer.rst:492
 msgid "Toggle the highlights panel"
-msgstr "Växla markeringspanelen"
+msgstr "Visa eller dölj panelen med markeringar"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:447
+#: ../../../__w/calibre/calibre/manual/viewer.rst:493
 msgid ":kbd:`Ctrl+D`"
 msgstr ":kbd:`Ctrl+D`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:448
+#: ../../../__w/calibre/calibre/manual/viewer.rst:494
 msgid "Edit this book"
 msgstr "Redigera denna bok"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:451
+#: ../../../__w/calibre/calibre/manual/viewer.rst:497
 msgid "Non re-flowable content"
 msgstr "Innehåll som inte kan flödas om"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:453
+#: ../../../__w/calibre/calibre/manual/viewer.rst:499
 msgid ""
 "Some books have very wide content that cannot be broken up at page "
 "boundaries. For example tables or :code:`<pre>` tags. In such cases, you "
@@ -1011,13 +1064,13 @@ msgid ""
 "this content. Alternately, you can also add the following CSS to the "
 ":guilabel:`Styles` section of the viewer preferences to force the viewer to "
 "break up lines of text in :code:`<pre>` tags::"
-msgstr "Vissa böcker har mycket brett innehåll som inte kan delas upp vid sidgränser. Till exempel tabeller eller :code:`<pre>`-taggar. I sådana fall bör du växla visaren till *flödesläge* genom att trycka på :kbd:`Ctrl+M` för att läsa detta innehåll. Alternativt kan du också lägga till följande CSS till sektionen :guilabel:`Format` i visarens inställningar för att tvinga visaren att bryta upp textrader i :code:`<pre>`-taggar::"
+msgstr "Vissa böcker innehåller tabeller eller :code:`<pre>`-element som är för breda för att få plats på en sida och inte kan delas upp vid sidgränsen. Tryck på :kbd:`Ctrl+M` för att växla till *flödesläge* och läsa hela innehållet. Du kan också lägga till följande CSS under :guilabel:`Stilar` i visarens inställningar för att tvinga fram radbrytningar i :code:`<pre>`-element::"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:464
+#: ../../../__w/calibre/calibre/manual/viewer.rst:510
 msgid "Designing your book to work well with the calibre E-book viewer"
 msgstr "Utforma din bok så att den fungerar bra med calibres e-bokvisare"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:466
+#: ../../../__w/calibre/calibre/manual/viewer.rst:512
 msgid ""
 "The calibre E-book viewer will set the ``is-calibre-viewer`` class on the "
 "root element. So you can write CSS rules that apply only for it. "
@@ -1025,47 +1078,47 @@ msgid ""
 "element:"
 msgstr "calibres e-bokvisare anger klassen ``is-calibre-viewer`` på rotelementet. Du kan därför skriva CSS-regler som endast gäller visaren. Dessutom anger visaren följande klasser på elementet ``body``:"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:470
+#: ../../../__w/calibre/calibre/manual/viewer.rst:516
 msgid "``body.calibre-viewer-dark-colors``"
 msgstr "``body.calibre-viewer-dark-colors``"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:471
+#: ../../../__w/calibre/calibre/manual/viewer.rst:517
 msgid "Set when using a dark color scheme"
 msgstr "Anges när ett mörkt färgschema används"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:473
+#: ../../../__w/calibre/calibre/manual/viewer.rst:519
 msgid "``body.calibre-viewer-light-colors``"
 msgstr "``body.calibre-viewer-light-colors``"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:474
+#: ../../../__w/calibre/calibre/manual/viewer.rst:520
 msgid "Set when using a light color scheme"
 msgstr "Anges när ett ljust färgschema används"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:476
+#: ../../../__w/calibre/calibre/manual/viewer.rst:522
 msgid "``body.calibre-viewer-paginated``"
 msgstr "``body.calibre-viewer-paginated``"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:477
+#: ../../../__w/calibre/calibre/manual/viewer.rst:523
 msgid "Set when in paged mode"
 msgstr "Anges i sidindelat läge"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:479
+#: ../../../__w/calibre/calibre/manual/viewer.rst:525
 msgid "``body.calibre-viewer-scrolling``"
 msgstr "``body.calibre-viewer-scrolling``"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:480
+#: ../../../__w/calibre/calibre/manual/viewer.rst:526
 msgid "Set when in flow (non-paginated) mode"
 msgstr "Anges i flödesläge (utan sidindelning)"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:482
+#: ../../../__w/calibre/calibre/manual/viewer.rst:528
 msgid "``body.calibre-footnote-container``"
 msgstr "``body.calibre-footnote-container``"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:483
+#: ../../../__w/calibre/calibre/manual/viewer.rst:529
 msgid "Set when displaying a popup footnote"
 msgstr "Anges när en fotnot visas i ett popup-fönster"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:485
+#: ../../../__w/calibre/calibre/manual/viewer.rst:531
 msgid ""
 "Finally, you can use the calibre color scheme colors via `CSS variables "
 "<https://developer.mozilla.org/en-"
@@ -1073,4 +1126,4 @@ msgid ""
 "defines the following variables: ``--calibre-viewer-background-color``, "
 "``--calibre-viewer-foreground-color`` and optionally ``--calibre-viewer-"
 "link-color`` in color themes that define a link color."
-msgstr "Slutligen kan du använda calibre-färgschemats färger via `CSS-variabler <https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties>`_. E-boksvisaren calibre definierar följande variabler: ``--calibre-viewer-background-color``, ``--calibre-viewer-foreground-color`` och valfritt ``--calibre-viewer-link-color`` i färgteman som definierar en länkfärg."
+msgstr "Du kan använda färgerna i calibres färgschema med hjälp av `CSS-variabler <https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties>`_. I e-bokvisaren finns variablerna ``--calibre-viewer-background-color`` och ``--calibre-viewer-foreground-color``. I färgteman som anger en länkfärg finns även ``--calibre-viewer-link-color``."

@@ -44,6 +44,8 @@ def create_misc_panel(container, apply_func, cancel_func):
 
     sai = E.input(name='sync_annots_user', type='text', title=_(
         'The username of a Content server user that you want all annotations synced with.'
+        ' For books in your calibre library, this syncs bookmarks, highlights, the last read position'
+        ' and any data saved by scripts in the book.'
         ' Use the special value * to sync with anonymous users'
     ))
     sai.value = settings.sync_annots_user if jstype(settings.sync_annots_user) is 'string' else DEFAULTS.sync_annots_user
@@ -58,9 +60,13 @@ def create_misc_panel(container, apply_func, cancel_func):
     container.lastChild.append(
         create_button(_('Customize toolbar'), action=ui_operations.customize_toolbar))
     container.append(cb('show_actions_toolbar_in_fullscreen', _('Keep the toolbar in full screen mode (needs restart)')))
-    container.append(cb('remember_last_read', _('Remember current page when quitting')))
+    container.append(cb('remember_last_read', _('Resume reading at the last read position when opening a book')))
+    container.lastChild.title = _(
+        'The last read position is always recorded, this setting only controls whether'
+        ' the book is opened at that position. The position is also saved in the e-book file'
+        ' if keeping a copy of annotations in the e-book file is enabled.')
     container.append(cb('restore_docks', _('Restore open panels such as Table of Contents, Search, etc. on restart')))
-    container.append(cb('save_annotations_in_ebook', _('Keep a copy of annotations/bookmarks in the e-book file, for easy sharing')))
+    container.append(cb('save_annotations_in_ebook', _('Keep a copy of annotations/bookmarks in the e-book file (EPUB only), for easy sharing')))
     container.append(sync_annots)
     container.append(cb('singleinstance', _('Allow only a single instance of the viewer (needs restart)')))
     container.append(cb('hide_tooltips', _('Hide mouse-over tooltips in the book text')))

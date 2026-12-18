@@ -1,11 +1,12 @@
 #!/usr/bin/env python
 # License: GPLv3 Copyright: 2013, Kovid Goyal <kovid at kovidgoyal.net>
 
+import re
 from typing import TYPE_CHECKING, cast
 
 from calibre.customize.ui import output_profiles
 from calibre.ebooks.conversion.config import load_defaults
-from calibre.ebooks.oeb.base import OPF, XPath
+from calibre.ebooks.oeb.base import OEB_DOCS, OEB_STYLES, OPF, SVG_MIME, XPath
 from calibre.ebooks.oeb.polish.cover import find_cover_page
 from calibre.ebooks.oeb.transforms.jacket import referenced_images
 from calibre.ebooks.oeb.transforms.jacket import render_jacket as render
@@ -44,17 +45,23 @@ def is_current_jacket(root: _Element) -> bool:
     return len(XPath('//h:meta[@name="calibre-content" and @content="jacket"]')(root)) > 0
 
 
+#: File names of jackets created by old calibre versions, that are not marked as jackets
+LEGACY_JACKET_NAME_PAT = re.compile(r'jacket[-_]?\d*\.xhtml')
+
+
 def find_existing_jacket(container: Container) -> str | None:
-    for item in container.spine_items:
-        name = container.abspath_to_name(item)
-        if container.book_type == 'azw3':
-            root = cast('_Element', container.parsed(name))  # spine items are HTML, parsed into lxml trees
-            if is_current_jacket(root):
-                return name
-        elif name.rpartition('/')[-1].startswith('jacket') and name.endswith('.xhtml'):
-            root = cast('_Element', container.parsed(name))  # spine items are HTML, parsed into lxml trees
-            if is_current_jacket(root) or is_legacy_jacket(root):
-                return name
+    names = [name for name, _linear in container.spine_names if container.mime_map.get(name) in OEB_DOCS]
+    for name in names:
+        root = cast('_Element', container.parsed(name))  # spine items are HTML, parsed into lxml trees
+        if is_current_jacket(root):
+            return name
+    if container.book_type != 'azw3':
+        for name in names:
+            if LEGACY_JACKET_NAME_PAT.fullmatch(name.rpartition('/')[-1]) is not None:
+                root = cast('_Element', container.parsed(name))  # spine items are HTML, parsed into lxml trees
+                if is_legacy_jacket(root):
+                    return name
+    return None
 
 
 def replace_jacket(container: Container, name: str) -> None:
@@ -73,12 +80,33 @@ def remove_jacket(container: Container) -> bool:
     return False
 
 
+def images_used_elsewhere(container: Container, jacket: str) -> set[str]:
+    "The names of files referenced by files other than the jacket, and the cover image"
+    from calibre.ebooks.oeb.polish.cover import get_raster_cover_name
+    from calibre.ebooks.oeb.polish.report import safe_href_to_name
+
+    ans: set[str] = set()
+    if cover := get_raster_cover_name(container):
+        ans.add(cover)
+    link_sources = OEB_STYLES | OEB_DOCS | {SVG_MIME}
+    for name, mt in container.mime_map.items():
+        if name != jacket and mt in link_sources and container.exists(name):
+            for href in container.iterlinks(name, get_line_numbers=False):
+                if (target := safe_href_to_name(container, href, name)) is not None:
+                    ans.add(target)
+    return ans
+
+
 def remove_jacket_images(container: Container, name: str) -> None:
     root = cast('_Element', container.parsed_cache[name])  # the jacket was parsed by find_existing_jacket()
+    used_elsewhere: set[str] | None = None
     for img in root.xpath('//*[local-name() = "img" and @src]'):
         iname = container.href_to_name(img.get('src'), name)
         if container.has_name(iname):
-            container.remove_item(iname)
+            if used_elsewhere is None:
+                used_elsewhere = images_used_elsewhere(container, name)
+            if iname not in used_elsewhere:
+                container.remove_item(iname)
 
 
 def add_or_replace_jacket(container: Container) -> bool:

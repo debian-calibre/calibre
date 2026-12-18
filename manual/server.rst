@@ -99,8 +99,10 @@ steps:
      do not handle authentication. You can sometimes workaround this by
      including the username and password in the URL, for example:
      ``http://username:password@192.168.1.2:8080``.
+     If you put your password in the address, anyone you share that address
+     with can see the password.
 
-  #. If you are stuck, you can always ask for help in the `calibre user forums`_.
+  #. If you are stuck, you can always ask for help in the `calibre user forums <https://www.mobileread.com/forums/forumdisplay.php?f=166>`__.
 
 
 Accessing the server from anywhere on the internet
@@ -169,7 +171,8 @@ dots in the top right corner.
 
 Sorting and searching of the book list should be familiar to calibre users.
 They can be accessed by clicking their icons in the top right area. They both
-work exactly the same as in the main calibre program. The search page even
+work the same as in the main calibre program, except that template searches
+(``template:``) are not allowed, for security. The search page even
 allows you to construct search queries by clicking on authors/tags/etc., just as
 you can using the Tag browser in the main program.
 
@@ -191,7 +194,8 @@ multiple devices and it will remember your last read position. If it does not
 you can force a sync by tapping in the top quarter and choosing
 :guilabel:`Sync`.
 
-You can also sync your highlights, bookmarks and last read position between the
+You can also sync your highlights, bookmarks, last read position and any data
+saved by scripts in interactive books between the
 browser viewer and the calibre desktop :ref:`E-book viewer <viewer>`. In the
 desktop viewer, go to :guilabel:`Preferences->Miscellaneous` and enter the
 username of the Content server user you use in the browser in the
@@ -293,6 +297,11 @@ to manage user accounts for the server. However, if you want to run the
 standalone server and cannot run the main calibre program on the same
 computer/user account, you can also manage users using just the command-line.
 
+.. note::
+
+   The Content Server stores account passwords in plain text in its user database.
+   Keep this file and any backups that contain it private.
+
 You can manage user accounts using the ``--manage-users`` option
 to the standalone ``calibre-server`` program. Suppose you want to store
 the user database in the folder ``/srv/calibre``, then you create it
@@ -318,7 +327,7 @@ the Content server followed by ``/kosync``, for example::
 
     http://192.168.1.2:8080/kosync
 
-If you are `Using a URL prefix`_, include it before ``/kosync``.
+If you are :ref:`Using a URL prefix <using-a-url-prefix>`, include it before ``/kosync``.
 Then use :guilabel:`Login` with the username and password of a user account on
 the Content server. Accounts cannot be created from KOReader, they are managed
 by calibre as described above. Users that are only allowed read access cannot
@@ -372,14 +381,14 @@ Now setup the virtual host in your main server, for example, for nginx::
 
     http {
         client_max_body_size 64M;  # needed to upload large books
-    }
 
-    server {
-        listen [::]:80;
-        server_name myserver.example.com;
+        server {
+            listen [::]:80;
+            server_name myserver.example.com;
 
-        location / {
-            proxy_pass http://127.0.0.1:8080;
+            location / {
+                proxy_pass http://127.0.0.1:8080;
+            }
         }
     }
 
@@ -397,6 +406,8 @@ Or, for Apache::
 
 
 
+.. _using-a-url-prefix:
+
 Using a URL prefix
 ^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -411,16 +422,20 @@ With nginx, the required configuration is::
 
     http {
         client_max_body_size 64M;  # needed to upload large books
-    }
 
-    proxy_set_header X-Forwarded-For $remote_addr;
-    location /calibre/ {
-        proxy_buffering off;
-        proxy_pass http://127.0.0.1:8080$request_uri;
-    }
-    location /calibre {
-        # we need a trailing slash for the Application Cache to work
-        rewrite /calibre /calibre/ permanent;
+        server {
+            # Your existing server settings such as listen and server_name go here
+
+            proxy_set_header X-Forwarded-For $remote_addr;
+            location /calibre/ {
+                proxy_buffering off;
+                proxy_pass http://127.0.0.1:8080$request_uri;
+            }
+            location /calibre {
+                # we need a trailing slash for the Application Cache to work
+                rewrite /calibre /calibre/ permanent;
+            }
+        }
     }
 
 
@@ -453,7 +468,6 @@ That's all, you will now be able to access the calibre Content server under the 
     is faster. To do so, pass the ``--auth-mode=basic`` option to
     ``calibre-server``.
 
-.. _calibre user forums: https://www.mobileread.com/forums/forumdisplay.php?f=166
 
 
 Creating a service for the calibre server on a modern Linux system

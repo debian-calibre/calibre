@@ -11,7 +11,13 @@ from typing import TYPE_CHECKING, NamedTuple, TypedDict, cast
 from calibre.ebooks.oeb.polish.container import get_container
 from calibre.ebooks.oeb.polish.cover import set_cover
 from calibre.ebooks.oeb.polish.css import remove_unused_css
-from calibre.ebooks.oeb.polish.download import download_external_resources, get_external_resources, replace_resources
+from calibre.ebooks.oeb.polish.download import (
+    download_external_resources,
+    download_stylesheet_resources,
+    downloaded_stylesheets,
+    get_external_resources,
+    replace_resources,
+)
 from calibre.ebooks.oeb.polish.embed import embed_all_fonts
 from calibre.ebooks.oeb.polish.hyphenation import add_soft_hyphens, remove_soft_hyphens
 from calibre.ebooks.oeb.polish.images import compress_images, remove_unused_images
@@ -106,7 +112,9 @@ changes needed for the desired effect.</p>
     'embed': _('''\
 <p>Embed all fonts that are referenced in the document and are not already embedded.
 This will scan your computer for the fonts, and if they are found, they will be
-embedded into the document.</p>
+embedded into the document. Note that only the first font in a list of fonts
+in the font-family CSS property is embedded. If that font is not found, the
+fallback fonts later in the list are not embedded.</p>
 <p>Please ensure that you have the proper license for embedding the fonts used in this document.</p>
 '''),
     'subset': _('''\
@@ -144,7 +152,8 @@ when single quotes at the start of contractions are involved.</p>
 <p>Remove all unused CSS rules from stylesheets and &lt;style&gt; tags. Some books
 created from production templates can have a large number of extra CSS rules
 that don't match any actual content. These extra rules can slow down readers
-that need to parse them all.</p>
+that need to parse them all. Stylesheets that are not referenced by any file in
+the book are removed entirely.</p>
 '''),
     'compress_images': _('''\
 <p>Losslessly compress images in the book, to reduce the filesize, without
@@ -152,14 +161,22 @@ affecting image quality.</p>
 '''),
     'upgrade_book': _('''\
 <p>Upgrade the internal structures of the book, if possible. For instance,
-upgrades EPUB 2 books to EPUB 3 books.</p>
+upgrades EPUB 2 books to EPUB 3 books. When upgrading to EPUB 3, the legacy
+NCX Table of Contents is removed, as it is replaced by an EPUB 3 navigation
+document. To keep the NCX for older readers, use the Upgrade book internals
+tool in the calibre book editor instead.</p>
 '''),
     'add_soft_hyphens': _('''\
 <p>Add soft hyphens to all words in the book. This allows the book to be rendered
-better when the text is justified, in readers that do not support hyphenation.</p>
+better when the text is justified, in readers that do not support hyphenation.
+Words are only hyphenated if a hyphenation dictionary is available for their
+language, which is the language of the book unless specified in the text with the
+lang attribute. Text in some tags, such as pre and code, is not hyphenated.</p>
 '''),
     'remove_soft_hyphens': _('''\
-<p>Remove soft hyphens from all text in the book.</p>
+<p>Remove soft hyphens from all text in the HTML files of the book.
+Attribute values, such as the alt text of images, and text in other files,
+such as SVG images, metadata and the NCX Table of Contents, are not changed.</p>
 '''),
     'download_external_resources': _('''\
 <p>Download external resources such as images, stylesheets, etc. that point to URLs instead of files in the book.
@@ -172,7 +189,8 @@ All such resources will be downloaded and added to the book so that the book no 
 <li>Fix any errors in the HTML markup of all HTML files in the book, such as unclosed tags.
 This is the same as the <i>Fix HTML - all files</i> tool in the calibre e-book editor.</li>
 <li>Remove all images that are not referenced by any HTML file in the book or by
-any stylesheet used by those files. The cover image is always kept.</li>
+any stylesheet used by those files. The cover image and images that are pages of the book,
+such as SVG files in the spine, are always kept, along with the images they reference.</li>
 <li>Check the book for errors and automatically fix all errors that can be fixed automatically.
 This is the same as running <i>Check book</i> in the calibre e-book editor and then
 using <i>Try to fix all fixable errors automatically</i>. Rules that you have chosen
@@ -220,6 +238,14 @@ def download_resources(ebook: Container, report: Report) -> bool:
         n = len(url_to_referrer_map)
         report(ngettext('Downloading one external resource', 'Downloading {} external resources', n).format(n))
         replacements, failures = download_external_resources(ebook, url_to_referrer_map)
+        if replacements:
+            if replace_resources(ebook, url_to_referrer_map, replacements):
+                changed = True
+            # Downloaded stylesheets can refer to further external resources
+            css_replacements, css_failures = download_stylesheet_resources(ebook, downloaded_stylesheets(ebook, replacements))
+            replacements.update(css_replacements)
+            failures.update(css_failures)
+            changed |= bool(css_replacements)
         if not failures:
             report(_('Successfully downloaded all resources'))
         else:
@@ -229,9 +255,6 @@ def download_resources(ebook: Container, report: Report) -> bool:
             else:
                 report(_('Failed to download all resources, see details below:'))
             report(''.join(tb))
-        if replacements:
-            if replace_resources(ebook, url_to_referrer_map, replacements):
-                changed = True
     else:
         report(_('No external resources found in book'))
     return changed
@@ -322,9 +345,6 @@ def polish_one(ebook: Container, opts: Opts, report: Report, customization: dict
         has_subsettable_fonts = True
         break
 
-    if (opts.subset and has_subsettable_fonts) or opts.embed:
-        stats = StatsCollector(ebook, do_embed=opts.embed)
-
     if opts.opf:
         changed = True
         rt(_('Updating metadata'))
@@ -367,6 +387,11 @@ def polish_one(ebook: Container, opts: Opts, report: Report, customization: dict
         if smarten_punctuation(ebook, report):
             changed = True
         report('')
+
+    # Collect font usage only after all actions that change the text, such as
+    # smartening punctuation, so that subset fonts contain all used characters
+    if (opts.subset and has_subsettable_fonts) or opts.embed:
+        stats = StatsCollector(ebook, do_embed=opts.embed)
 
     if opts.embed:
         rt(_('Embedding referenced fonts'))
@@ -501,7 +526,16 @@ def option_parser() -> OptionParser:
             'If no cover is present, or the cover is not properly identified, inserts a new cover.'
         ),
     )
-    a('--opf', '-o', help=_('Path to an OPF file. The metadata in the book is updated from the OPF file.'))
+    a(
+        '--opf',
+        '-o',
+        help=_(
+            'Path to an OPF file. The metadata in the book is replaced by the metadata from the OPF file,'
+            ' so fields not present in the OPF file, such as the publisher, tags or comments, are cleared.'
+            ' If the book has a metadata jacket, it is regenerated from the new metadata, replacing any'
+            ' changes made to it by hand.'
+        ),
+    )
     o('--jacket', '-j', help=CLI_HELP['jacket'])
     o('--remove-jacket', help=CLI_HELP['remove_jacket'])
     o('--smarten-punctuation', '-p', help=CLI_HELP['smarten_punctuation'])

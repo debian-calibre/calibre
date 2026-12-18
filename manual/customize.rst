@@ -38,7 +38,7 @@ Environment variables
     * ``CALIBRE_CONFIG_DIRECTORY`` - sets the folder where configuration files are stored/read.
     * ``CALIBRE_TEMP_DIR`` - sets the temporary folder used by calibre
     * ``CALIBRE_CACHE_DIRECTORY`` - sets the folder calibre uses to cache persistent data between sessions
-    * ``CALIBRE_OVERRIDE_DATABASE_PATH`` - allows you to specify the full path to metadata.db. Using this variable you can have metadata.db be in a location other than the library folder. Useful if your library folder is on a networked drive that does not support file locking.
+    * ``CALIBRE_OVERRIDE_DATABASE_PATH`` - allows you to specify the full path to metadata.db. Using this variable you can have metadata.db be in a location other than the library folder. Useful if your library folder is on a networked drive that does not support file locking. Note that the existing metadata.db is not moved or copied, you must do that yourself, otherwise a new, empty database is created. Switching libraries is disabled while this variable is set.
     * ``CALIBRE_ALLOW_PYTHON_TEMPLATES`` - if set to a value other than ``1`` disables the use of Python based templates in calibre.
     * ``CALIBRE_DEVELOP_FROM`` - used to run from a calibre development environment. See :ref:`develop`.
     * ``CALIBRE_OVERRIDE_LANG`` - used to force the language used by the interface (ISO 639 language code)
@@ -51,7 +51,7 @@ Environment variables
       downside is that calibre may not follow the system look and feel. If
       you set this environment variable on Linux, it will cause calibre to use
       the system theme -- beware of crashes and hangs.
-    * ``CALIBRE_SHOW_DEPRECATION_WARNINGS`` - causes calibre to print deprecation warnings to stdout. Useful for calibre developers.
+    * ``CALIBRE_SHOW_DEPRECATION_WARNINGS`` - leaves the handling of deprecation warnings to Python's warning filters, instead of calibre ignoring them. Warnings that are displayed normally go to stderr. Useful for calibre developers.
     * ``CALIBRE_NO_DEFAULT_PROGRAMS`` - prevent calibre from automatically registering the filetypes it is capable of handling with Windows.
     * ``CALIBRE_USE_SYSTEM_CERTIFICATES`` - make calibre use the system certificate store for SSL certificate verification instead of its own certificate store on Windows and macOS.
     * ``CALIBRE_NO_ICONS_IN_MENUS`` - Disable icons in menus

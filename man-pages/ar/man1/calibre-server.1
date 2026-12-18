@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SERVER" "1" "ديسمبر 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SERVER" "1" "ديسمبر 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-server \- calibre-server
 .INDENT 0.0
@@ -97,7 +97,7 @@ calibre\-server [خيارات] [مسار إلى مجلد المكتبة...]
 .INDENT 0.0
 .TP
 .B \-\-displayed\-fields
-تقييد حقول المستخدم المعرفة المعروضة.       قائمة مفصولة بفاصلات من حقول البيانات الوصفية المعرفة من قبل المستخدم والتي سيتم عرضها بواسطة خادم المحتوى في عرضي /opds و /mobile. إذا حددت هذا الخيار، فلن يتم عرض أي حقول غير موجودة في هذه القائمة. على سبيل المثال: my_rating,my_tags
+تقييد حقول المستخدم المعرفة المعروضة.       قائمة مفصولة بفاصلات من حقول البيانات الوصفية المعرفة من قبل المستخدم والتي سيتم عرضها بواسطة خادم المحتوى في عرضي /opds و /mobile. إذا حددت هذا الخيار، فلن يتم عرض أي حقول غير موجودة في هذه القائمة. على سبيل المثال: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -112,7 +112,7 @@ calibre\-server [خيارات] [مسار إلى مجلد المكتبة...]
 .INDENT 0.0
 .TP
 .B \-\-enable\-fallback\-to\-detected\-interface, \-\-disable\-fallback\-to\-detected\-interface
-العودة إلى الواجهة المكتشفة تلقائيًا.       إذا تعذر على الخادم لسبب ما الارتباط بالواجهة المحددة في خيار listen_on، فسيحاول اكتشاف واجهة تتصل بالعالم الخارجي والارتباط بها. افتراضيًا، هذا الخيار ممكّن.
+العودة إلى الواجهة المكتشفة تلقائيًا.       If for some reason the server is unable to bind to the interface specified in the listen_on option, then it will try to detect an interface that connects to the outside world and bind to that. Note that this can expose the server on interfaces you did not intend, for example, when you set listen_on to 127.0.0.1 to restrict access to the local machine. Has no effect when listen_on is not set. افتراضيًا، هذا الخيار معطل.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -142,7 +142,7 @@ calibre\-server [خيارات] [مسار إلى مجلد المكتبة...]
 .INDENT 0.0
 .TP
 .B \-\-ignored\-fields
-حقول البيانات الوصفية المعرفة من قبل المستخدم التي تم تجاهلها.      قائمة مفصولة بفاصلات من حقول البيانات الوصفية المعرفة من قبل المستخدم والتي لن يتم عرضها بواسطة خادم المحتوى في عرضي /opds و /mobile. على سبيل المثال: my_rating,my_tags
+حقول البيانات الوصفية المعرفة من قبل المستخدم التي تم تجاهلها.      قائمة مفصولة بفاصلات من حقول البيانات الوصفية المعرفة من قبل المستخدم والتي لن يتم عرضها بواسطة خادم المحتوى في عرضي /opds و /mobile. على سبيل المثال: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -182,12 +182,12 @@ calibre\-server [خيارات] [مسار إلى مجلد المكتبة...]
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-items
-أقصى عدد كتب في مواجز OPDS.         الحد الأقصى لعدد الكتب التي سيعيدها الخادم في موجز اكتساب OPDS واحد.
+أقصى عدد كتب في مواجز OPDS.         The maximum number of books that the server will return in a single OPDS acquisition feed. This also limits the number of entries, such as authors, tags or first letter groups, in a single page of category feeds.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-ungrouped\-items
-الحد الأقصى لعدد العناصر غير المجمعة في خلاصات OPDS.        تجميع العناصر في فئات مثل المؤلف/الوسوم بالحرف الأول عندما يكون عدد العناصر أكثر من هذا العدد. اضبط على صفر لتعطيل.
+الحد الأقصى لعدد العناصر غير المجمعة في خلاصات OPDS.        Group items in categories such as author/tags by first letter when there are more than this number of items. Set to zero to disable grouping.
 .UNINDENT
 .INDENT 0.0
 .TP

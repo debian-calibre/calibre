@@ -17,6 +17,8 @@ from calibre.ebooks.oeb.polish.tests.base import BaseTest
 from calibre.ebooks.oeb.polish.tests.structure import cmi, create_epub
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from calibre.ebooks.oeb.polish.container import Container
 
 counter = count()
@@ -81,14 +83,79 @@ class PolishCSS(BaseTest):
         style = root.xpath('//*[local-name()="style"]')[0]
         self.assertNotIn('nothing', style.text)
 
+        # Classes used in attribute selectors are kept
+        for css, expected in (('[class~=lead] { x: y }', ['lead']), ('[class^=lead] { x: y }', ['lead unused'])):
+            c = self.container({'a.html': html('<p class="lead unused">x</p>'), 's.css': css})
+            remove_unused_css(c, remove_unused_classes=True)
+            self.assertEqual(c.parsed('a.html').xpath('//*[local-name()="p"]/@class'), expected)
+
+        # Classes only used by removed rules are removed in the same run
+        c = self.container({'a.html': html('<p class="a b c">x</p>', '<style>div.a { x: y }</style>'), 's.css': 'div.b { x: y } .c { x: y }'})
+        self.assertTrue(remove_unused_css(c, remove_unused_classes=True))
+        self.assertEqual(c.parsed('a.html').xpath('//*[local-name()="p"]/@class'), ['c'])
+        self.assertFalse(remove_unused_css(c, remove_unused_classes=True))
+
         c = self.container({'a.html': html('<p>x</p>'), 's.css': 'p { x: 1 } p { y: 2 } @media print { p { x: 1 } p { y: 2 } } a { z: 3 } b { z: 3 }'})
         self.assertTrue(remove_unused_css(c, merge_rules=True, merge_rules_with_identical_properties=True))
         sheet = c.parsed_stylesheet('s.css')
         # Merged in the same list of rules only
         self.assertEqual(sheet.css_text, 'p {\n  x: 1;\n  y: 2;\n}\n@media print {\n  p {\n    x: 1;\n    y: 2;\n  }\n}')
 
+    def test_svg_stylesheets(self) -> None:
+        from calibre.ebooks.oeb.polish.check.links import UnreferencedResource, check_links
+        from calibre.ebooks.oeb.polish.css import remove_unused_css
+
+        svg = '<svg xmlns="http://www.w3.org/2000/svg"><style>@import url(colors.css);</style><circle class="c" r="5"/></svg>'
+        c = self.container({
+            'a.html': '<html xmlns="http://www.w3.org/1999/xhtml"><body><object data="d.svg" type="image/svg+xml"/></body></html>',
+            'd.svg': svg,
+            'colors.css': '.c { fill: white } .unused { fill: red }',
+        })
+        # Stylesheets imported by a used SVG image are used
+        self.assertFalse([e for e in check_links(c) if isinstance(e, UnreferencedResource)])
+        self.assertTrue(remove_unused_css(c, remove_unreferenced_sheets=True))
+        self.assertEqual(self.style_rules(c.parsed_stylesheet('colors.css')), ['.c'])
+
+    def test_merging_preserves_cascade(self) -> None:
+        from calibre.ebooks.oeb.polish.css import merge_identical_properties, merge_identical_selectors
+
+        c = self.container({'a.html': html('<p>x</p>')})
+
+        def selectors(css: str, func: Callable[[Stylesheet], int]) -> list[str]:
+            sheet = c.parse_stylesheet(css)
+            func(sheet)
+            return self.style_rules(sheet)
+
+        # A conflicting rule in between prevents merging
+        ms, mp = merge_identical_selectors, merge_identical_properties
+        self.assertEqual(selectors('.a { font-style: italic } .b { font-weight: normal } .a { font-weight: bold }', ms), ['.a', '.b', '.a'])
+        self.assertEqual(selectors('.a { font-style: italic } .b { font: 1em serif } .a { font-weight: bold }', merge_identical_selectors), ['.a', '.b', '.a'])
+        self.assertEqual(selectors('.a { font-weight: bold } .b { font-weight: normal } .c { font-weight: bold }', mp), ['.a', '.b', '.c'])
+        self.assertEqual(selectors('.a { color: red } @media print { .b { color: blue } } .a { x: y }', merge_identical_selectors), ['.a', '.b', '.a'])
+        # Rules in between that do not conflict do not prevent merging
+        self.assertEqual(selectors('.a { font-style: italic } .b { color: red } .a { font-weight: bold }', merge_identical_selectors), ['.a', '.b'])
+        self.assertEqual(selectors('.a { font-weight: bold } .b { color: red } .c { font-weight: bold }', merge_identical_properties), ['.a, .c', '.b'])
+        # A merged rule can no longer be merged across the conflicting rule, but
+        # the later rules can still be merged with each other
+        self.assertEqual(selectors('.a { x: 1 } .b { x: 2 } .a { x: 3 } .a { y: 4 }', merge_identical_selectors), ['.a', '.b', '.a'])
+        # Merged properties come after shorthands that would override them
+        sheet = c.parse_stylesheet('.a { font-weight: normal; font: italic 1em serif } .a { font-weight: bold }')
+        merge_identical_selectors(sheet)
+        style = next(iter(sheet.rules)).style
+        self.assertEqual([p.name for p in style], ['font', 'font-weight'])
+        # An earlier !important declaration is not overridden by a later normal one
+        for first, second, expected in (
+            ('x', 'y', 'y'),
+            ('x !important', 'y', 'x !important'),
+            ('x', 'y !important', 'y !important'),
+            ('x !important', 'y !important', 'y !important'),
+        ):
+            sheet = c.parse_stylesheet(f'.a {{ display: {first} }} .a {{ display: {second} }}')
+            merge_identical_selectors(sheet)
+            self.assertEqual(sheet.css_text, f'.a {{\n  display: {expected};\n}}')
+
     def test_filter_and_rename(self) -> None:
-        from calibre.ebooks.oeb.polish.css import filter_css, rename_class, rename_ids_in_css, sort_sheet
+        from calibre.ebooks.oeb.polish.css import filter_css, filter_declaration, rename_class, rename_class_in_sheet, rename_ids_in_css, sort_sheet
 
         c = self.container({
             'a.html': html(
@@ -106,9 +173,34 @@ class PolishCSS(BaseTest):
         self.assertEqual(root.xpath('//*[local-name()="p"]/@style'), ['margin-top: 1px; margin-right: 1px; margin-bottom: 1px', 'margin-top: 1px'])
         self.assertEqual(root.xpath('//*[local-name()="style"]')[0].text.strip(), '')
 
+        bg = self.container({
+            's.css': '.a { background: black } .b { background: url(x.png) no-repeat white !important; color: red }'
+            ' .c { background: url(x.png), url(y.png) 0 0 / cover }'
+        })
+        self.assertTrue(filter_css(bg, {'color', 'background-color'}))
+        rules = [r.css_text for r in bg.parsed_stylesheet('s.css').iter_rules(RuleType.STYLE)]
+        self.assertEqual(rules, ['.b {\n  background: url(x.png) no-repeat !important;\n}', '.c {\n  background: url(x.png), url(y.png) 0 0 / cover;\n}'])
+
+        def fd(css: str, *props: str) -> str:
+            style = c.parse_style(css)
+            filter_declaration(style, set(props))
+            return style.to_css(single_line=True)
+
+        # The last or most important declaration of a property wins
+        self.assertEqual(fd('margin-right: 1em; margin: 2em', 'margin-top'), 'margin-right: 2em; margin-bottom: 2em; margin-left: 2em')
+        self.assertEqual(fd('margin: 2em; margin-right: 1em', 'margin-top'), 'margin-bottom: 2em; margin-left: 2em; margin-right: 1em')
+        self.assertEqual(fd('margin-right: 1em !important; margin: 2em', 'margin-top'), 'margin-right: 1em !important; margin-bottom: 2em; margin-left: 2em')
+        self.assertEqual(
+            fd('margin: 2em !important; margin-right: 1em', 'margin-top'),
+            'margin-right: 2em !important; margin-bottom: 2em !important; margin-left: 2em !important',
+        )
+
         self.assertTrue(rename_class(c, 'old', '1new'))
         # Whole class names only, escaped as needed
         self.assertEqual(self.style_rules(sheet), ['p.\\31 new, .old-x, #old'])
+        sheet2 = c.parse_stylesheet('p[class~="old"] > a:not([CLASS~=old i]), [class~=old-x], [class*=old], [class=old] {}')
+        self.assertTrue(rename_class_in_sheet(sheet2, 'old', 'new'))
+        self.assertEqual(self.style_rules(sheet2), ['p[class~="new"] > a:not([class~="new" i]), [class~=old-x], [class*=old], [class=old]'])
         self.assertEqual(root.xpath('//*[local-name()="p"]/@class'), ['1new old-x'])
         self.assertTrue(rename_ids_in_css(c, {'old': 'new'}))
         self.assertEqual(self.style_rules(sheet), ['p.\\31 new, .old-x, #new'])
@@ -147,6 +239,34 @@ class PolishCSS(BaseTest):
         rule = sheet.rules[0]
         assert isinstance(rule, StyleRule)
         self.assertEqual(rule.style['font'], 'bold 2em "New One", Other')
+
+        # Fonts with only local() or missing sources are not embedded
+        c = self.container({'s.css': '@font-face { font-family: L; src: local(x) } @font-face { font-family: M; src: url(m.ttf) }'})
+        self.assertEqual(font_family_data(c), {'L': False, 'M': False})
+
+        # Font files used by other families are not removed
+        c = self.container({
+            's.css': '@font-face { font-family: A; src: url(f.ttf) } @font-face { font-family: B; src: url(f.ttf) }'
+            ' @font-face { font-family: C; src: url(g.ttf) }',
+            'f.ttf': b'font',
+            'g.ttf': b'font',
+        })
+        self.assertTrue(change_font(c, 'A'))
+        self.assertTrue(c.has_name('f.ttf'))
+        self.assertTrue(change_font(c, 'C'))
+        self.assertFalse(c.has_name('g.ttf'))
+        self.assertEqual(font_family_data(c), {'B': True})
+
+        # Removing the only family in a font shorthand keeps the other properties
+        c = self.container({'s.css': 'p { font: italic bold 24px/1.5 A !important; color: blue }'})
+        self.assertTrue(change_font(c, 'A'))
+        rule = c.parsed_stylesheet('s.css').rules[0]
+        assert isinstance(rule, StyleRule)
+        self.assertEqual(
+            rule.style.to_css(single_line=True),
+            'font-style: italic !important; font-variant: normal !important; font-weight: bold !important; font-stretch: normal !important;'
+            ' font-size: 24px !important; line-height: 1.5 !important; color: blue',
+        )
 
     def test_jump_to_class(self) -> None:
         from calibre.gui2.tweak_book.jump_to_class import NoMatchingRuleFound, RuleLocation, find_first_matching_rule

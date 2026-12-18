@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SERVER" "1" "डिसेंबर 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SERVER" "1" "डिसेंबर 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-server \- calibre-server
 .INDENT 0.0
@@ -100,7 +100,7 @@ Path to a JSON file containing a template for the custom book list mode. The eas
 .INDENT 0.0
 .TP
 .B \-\-displayed\-fields
-Restrict displayed user\-defined fields.     Comma separated list of user\-defined metadata fields that will be displayed by the Content server in the /opds and /mobile views. If you specify this option, any fields not in this list will not be displayed. For example: my_rating,my_tags
+Restrict displayed user\-defined fields.     Comma separated list of user\-defined metadata fields that will be displayed by the Content server in the /opds and /mobile views. If you specify this option, any fields not in this list will not be displayed. For example: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -115,7 +115,7 @@ Password based authentication to access the server.         Normally, the server
 .INDENT 0.0
 .TP
 .B \-\-enable\-fallback\-to\-detected\-interface, \-\-disable\-fallback\-to\-detected\-interface
-Fallback to auto\-detected interface.        If for some reason the server is unable to bind to the interface specified in the listen_on option, then it will try to detect an interface that connects to the outside world and bind to that. डिफॉल्टने हा पर्याय सक्रिय असतो.
+Fallback to auto\-detected interface.        If for some reason the server is unable to bind to the interface specified in the listen_on option, then it will try to detect an interface that connects to the outside world and bind to that. Note that this can expose the server on interfaces you did not intend, for example, when you set listen_on to 127.0.0.1 to restrict access to the local machine. Has no effect when listen_on is not set. डिफॉल्टने हा पर्याय निष्क्रिय असतो.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -145,7 +145,7 @@ Zero copy file transfers for increased performance.         This will use zero\-
 .INDENT 0.0
 .TP
 .B \-\-ignored\-fields
-प्रयोक्त्याने निश्चित केलेले मेटाडेटा रकाने दुर्लक्ष करा.   सामग्रीच्या /opds आणि /mobile दृश्यांमध्ये न दाखवले जाणार्‍या प्रयोक्ताने निश्चित केलेल्या मेटाडेटा रकान्यांची स्वल्पविरामाने विभाजित केलेली यादी. उदाहरणार्थ: my_rating,my_tags
+प्रयोक्त्याने निश्चित केलेले मेटाडेटा रकाने दुर्लक्ष करा.   सामग्रीच्या /opds आणि /mobile दृश्यांमध्ये न दाखवले जाणार्‍या प्रयोक्ताने निश्चित केलेल्या मेटाडेटा रकान्यांची स्वल्पविरामाने विभाजित केलेली यादी. उदाहरणार्थ: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -185,12 +185,12 @@ Manage the database of users allowed to connect to this server. You can use it i
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-items
-OPDS फीडांमधील पुस्तकांची कमाल संख्या.      The maximum number of books that the server will return in a single OPDS acquisition feed.
+OPDS फीडांमधील पुस्तकांची कमाल संख्या.      The maximum number of books that the server will return in a single OPDS acquisition feed. This also limits the number of entries, such as authors, tags or first letter groups, in a single page of category feeds.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-ungrouped\-items
-Maximum number of ungrouped items in OPDS feeds.    Group items in categories such as author/tags by first letter when there are more than this number of items. Set to zero to disable.
+Maximum number of ungrouped items in OPDS feeds.    Group items in categories such as author/tags by first letter when there are more than this number of items. Set to zero to disable grouping.
 .UNINDENT
 .INDENT 0.0
 .TP

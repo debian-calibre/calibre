@@ -128,6 +128,10 @@ class Plugin:  # {{{
     #: When more than one plugin exists for a filetype,
     #: the plugins are run in order of decreasing priority.
     #: Plugins with higher priority will be run first.
+    #: For :class:`FileTypePlugin`, plugins registered for the specific
+    #: file type are run first, followed by plugins registered for all
+    #: file types (``'*'``). Within each group, plugins are run in order
+    #: of decreasing priority.
     #: The highest possible priority is ``sys.maxsize``.
     #: Default priority is 1.
     priority = 1
@@ -406,7 +410,9 @@ class FileTypePlugin(Plugin):  # {{{
     """
 
     #: Set of file types for which this plugin should be run.
-    #: Use '*' for all file types.
+    #: Use '*' for all file types. Plugins registered for '*' are
+    #: run after plugins registered for the specific file type,
+    #: regardless of :attr:`Plugin.priority`.
     #: For example: ``{'lit', 'mobi', 'prc'}``
     file_types = set()
 
@@ -508,7 +514,9 @@ class FileTypePlugin(Plugin):  # {{{
         has been added to a book. postadd() is called only when an entire book record
         with possibly more than one book file has been created for the first time.
         This is useful if you wish to modify the book record in the database when the
-        book is first added to calibre.
+        book is first added to calibre. It is called once for every newly
+        created book record, regardless of :attr:`file_types` and the formats
+        the book has, which can be none.
 
         :param book_id: Database id of the added book.
         :param fmt_map: Map of file format to path from which the file format
@@ -550,7 +558,7 @@ class MetadataReaderPlugin(Plugin):  # {{{
 
         :param type: The type of file. Guaranteed to be one of the entries
             in :attr:`file_types`.
-        :return: A :class:`calibre.ebooks.metadata.book.Metadata` object
+        :return: A :class:`calibre.ebooks.metadata.book.base.Metadata` object
         """
         return
 
@@ -560,7 +568,7 @@ class MetadataReaderPlugin(Plugin):  # {{{
 
 class MetadataWriterPlugin(Plugin):  # {{{
     """
-    A plugin that implements reading metadata from a set of file types.
+    A plugin that implements writing metadata to a set of file types.
     """
 
     #: Set of file types for which this plugin should be run.
@@ -576,17 +584,21 @@ class MetadataWriterPlugin(Plugin):  # {{{
     def __init__(self, plugin_path: str | None) -> None:
         Plugin.__init__(self, plugin_path)
         self.apply_null = False
+        #: The fields to remove from the file if they are null in the metadata
+        #: being written, as with apply_null but only for these fields.
+        #: See :func:`calibre.ebooks.metadata.null_remover`.
+        self.null_fields: frozenset[str] = frozenset()
         self.force_identifiers = False
 
     def set_metadata(self, stream: IO[bytes], mi: Metadata, type: str) -> None:
         """
         Set metadata for the file represented by stream (a file like object
-        that supports reading). Raise an exception when there is an error
-        with the input data.
+        that supports reading, writing and seeking). Raise an exception when
+        there is an error with the input data.
 
         :param type: The type of file. Guaranteed to be one of the entries
             in :attr:`file_types`.
-        :param mi: A :class:`calibre.ebooks.metadata.book.Metadata` object
+        :param mi: A :class:`calibre.ebooks.metadata.book.base.Metadata` object
         """
         pass
 
@@ -607,14 +619,15 @@ class CatalogPlugin(Plugin):  # {{{
 
     type = _('Catalog generator')
 
-    #: CLI parser options specific to this plugin, declared as `namedtuple` `Option`:
+    #: CLI parser options specific to this plugin, declared as `namedtuple` `Option`::
     #:
     #:     from collections import namedtuple
-    #:     Option = namedtuple('Option', 'option, default, dest, help')
+    #:     Option = namedtuple('Option', 'option, default, dest, action, help')
     #:     cli_options = [Option('--catalog-title', default = 'My Catalog',
-    #:     dest = 'catalog_title', help = (_('Title of generated catalog. \nDefault:') + " '" + '%default' + "'"))]
-    #:     cli_options parsed in calibre.db.cli.cmd_catalog:option_parser()
+    #:         dest = 'catalog_title', action = 'store',
+    #:         help = (_('Title of generated catalog. \nDefault:') + " '" + '%default' + "'"))]
     #:
+    #: cli_options are parsed in calibre.db.cli.cmd_catalog:option_parser()
     cli_options = []
 
     def _field_sorter(self, key: str) -> str:
@@ -729,17 +742,24 @@ class CatalogPlugin(Plugin):  # {{{
     ) -> object:
         """
         Run the plugin. Must be implemented in subclasses.
-        It should generate the catalog in the format specified
-        in file_types, returning the absolute path to the
-        generated catalog file. If an error is encountered
+        It must generate the catalog in the format specified
+        in file_types and write the finished catalog to
+        ``path_to_output``. If an error is encountered
         it should raise an Exception.
 
-        The generated catalog file should be created with the
-        :meth:`temporary_file` method.
+        You can use the :meth:`temporary_file` method to create
+        intermediate files, but the finished catalog must be
+        written to ``path_to_output``.
 
-        :param path_to_output: Absolute path to the generated catalog file.
-        :param opts: A dictionary of keyword arguments
-        :param db: A LibraryDatabase2 object
+        Return None on success. In the GUI, a non-empty return
+        value is interpreted as a list of diagnostic messages,
+        the first entry being the title of the dialog used to
+        display the remaining messages.
+
+        :param path_to_output: Absolute path to which the generated catalog must be written.
+        :param opts: An options object, with the options available as attributes, for example: ``opts.verbose``
+        :param db: A LibraryDatabase object
+        :param notification: A callable used to report progress
         """
         # Default implementation does nothing
         raise NotImplementedError('CatalogPlugin.generate_catalog() default method, should be overridden in subclass')

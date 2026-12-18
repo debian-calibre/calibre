@@ -3,18 +3,19 @@
 
 import datetime
 import os
+import shutil
 import unittest
 from io import BytesIO
 from time import time
 from typing import TYPE_CHECKING
 
 from calibre.db.tests.base import BaseTest
-from calibre.utils.date import utc_tz
+from calibre.utils.date import local_tz, utc_tz
 from calibre.utils.localization import calibre_langcode_to_name
 from calibre.utils.search_query_parser import ParseException
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable
+    from collections.abc import Callable, Iterable, Iterator
 
     from apsw import Cursor
 
@@ -24,7 +25,10 @@ if TYPE_CHECKING:
 
 
 def p(x: str) -> datetime.datetime:
-    return datetime.datetime.strptime(x, '%Y-%m-%d').replace(tzinfo=utc_tz)
+    # Use local midnight so that the date is the same in the local timezone,
+    # which is what date searches and sorting operate in, regardless of the
+    # timezone the tests are run in.
+    return datetime.datetime.strptime(x, '%Y-%m-%d').replace(tzinfo=local_tz)
 
 
 class ReadingTest(BaseTest):
@@ -121,6 +125,9 @@ class ReadingTest(BaseTest):
                 if isinstance(val, tuple) and 'authors' not in field and 'languages' not in field:
                     val, expected_val = set(val), set(expected_val)
                 self.assertEqual(expected_val, val, f'Book id: {book_id} Field: {field} failed: {expected_val!r} != {val!r}')
+        # unknown fields return the default value
+        self.assertEqual('d', cache.field_for('#unknown', 1, 'd'))
+        self.assertEqual({1: 'd', 2: 'd'}, cache.all_field_for('#unknown', (1, 2), 'd'))
         # }}}
 
     def test_sorting(self) -> None:  # {{{
@@ -287,6 +294,13 @@ class ReadingTest(BaseTest):
         buf = BytesIO()
         self.assertFalse(cache.copy_cover_to(99999, buf), 'copy_cover_to() did not return False for non-existent book_id')
         self.assertFalse(cache.copy_cover_to(3, buf), 'copy_cover_to() did not return False for non-existent cover')
+        self.assertTrue(cache.copy_cover_to(1, buf))
+        self.assertEqual(buf.getvalue(), covers[1])
+        cover_path = os.path.join(self.library_path, cache.field_for('path', 1), 'cover.jpg')
+        self.assertFalse(cache.copy_cover_to(1, cover_path))
+        with open(cover_path, 'r+b') as f:
+            self.assertFalse(cache.copy_cover_to(1, f), 'copy_cover_to() did not return False for a stream open on the cover')
+            self.assertEqual(f.tell(), 0)
 
     # }}}
 
@@ -343,6 +357,7 @@ class ReadingTest(BaseTest):
                 'identifiers:z',
                 # Text tests
                 'title:="Title One"',
+                'title:"=Title One"',
                 'title:~title',
                 '#enum:=one',
                 '#enum:tw',
@@ -390,6 +405,37 @@ class ReadingTest(BaseTest):
         self.assertEqual(cache.search('id:1', ''), {1})
         self.assertEqual(cache.search('id:>1', ''), {2, 3})
 
+        # Regex identifier types with true/false
+        orig_ids = {k: cache.field_for('identifiers', k) for k in (1, 2, 3)}
+        cache.set_field('identifiers', {1: {'isbn': '1'}, 2: {'doi': '2'}, 3: {}})
+        self.assertEqual(cache.search('identifiers:~^is:true'), {1})
+        self.assertEqual(cache.search('identifiers:~^is:false'), {2, 3})
+        self.assertEqual(cache.search('identifiers:isbn:false'), {2, 3})
+        # An explicit prefix matches true/false as values
+        cache.set_field('identifiers', {1: {'test': 'false'}, 2: {'test': 'true'}, 3: {}})
+        self.assertEqual(cache.search('identifiers:=test:=false'), {1})
+        self.assertEqual(cache.search('identifiers:=test:=true'), {2})
+        self.assertEqual(cache.search('identifiers:test:~^true$'), {2})
+        self.assertEqual(cache.search('identifiers:test:true'), {1, 2})
+        # Case sensitive searching applies to identifier values
+        from calibre.db.search import KeyPairSearch
+
+        kps = KeyPairSearch()
+
+        def fi() -> Iterator[tuple[dict[str, str], set[int]]]:
+            yield {'ref': 'AbC123'}, {1}
+            yield {'ref': 'abc123'}, {2}
+
+        for q, cs, ans in (
+            ('ref:AbC', False, {1, 2}),
+            ('ref:AbC', True, {1}),
+            ('Ref:=abc123', True, {2}),
+            ('ref:~^A', True, {1}),
+            ('ref:True', True, {1, 2}),
+        ):
+            self.assertEqual(kps(q, fi, {1, 2, 3}, True, cs), ans, f'{q} with case_sensitive={cs}')
+        cache.set_field('identifiers', orig_ids)
+
         # Numeric/rating searches with relops in the old db were incorrect, so
         # test them specifically here
         cache.set_field('rating', {1: 4, 2: 2, 3: 5})
@@ -412,6 +458,13 @@ class ReadingTest(BaseTest):
         self.assertEqual(cache.search('#rating:inf'), set())
         self.assertEqual(cache.search('#rating:<inf'), {1, 2, 3})
         self.assertEqual(cache.search('#rating:>1e400'), set())
+        # Ordering comparisons use the exact value, not the nearest half star
+        self.assertEqual(cache.search('#rating:>1.4'), {1, 2, 3})
+        self.assertEqual(cache.search('#rating:<1.6'), {1})
+        self.assertEqual(cache.search('#rating:>=1.6'), {2, 3})
+        self.assertEqual(cache.search('#rating:<=1.4'), set())
+        self.assertEqual(cache.search('#rating:>=1.5'), {1, 2, 3})
+        self.assertEqual(cache.search('#rating:!=1.6'), {2, 3})
         # Unqualified numbers must match ratings the same way as qualified ones
         self.assertEqual(cache.search('1.5'), {1})
         self.assertEqual(cache.search('4.5'), {3})
@@ -786,6 +839,37 @@ class ReadingTest(BaseTest):
 
     # }}}
 
+    def test_sort_authors_by_name_in_categories(self) -> None:  # {{{
+        "Test the tweak to sort and group authors by name in the Tag browser"
+        from unittest.mock import patch
+
+        from calibre.db import categories
+
+        cache = self.init_cache(self.library_path)
+        cache.set_field('authors', {1: ['Zed Adams'], 2: ['Amy Zola'], 3: ['Bob Young']})
+
+        def authors(**kw: object) -> list[tuple[str, str | None]]:
+            return [(t.name, t.sort) for t in cache.get_categories(**kw)['authors']]
+
+        by_sort = [('Zed Adams', 'Adams, Zed'), ('Bob Young', 'Young, Bob'), ('Amy Zola', 'Zola, Amy')]
+        by_name = [('Amy Zola', 'Amy Zola'), ('Bob Young', 'Bob Young'), ('Zed Adams', 'Zed Adams')]
+        self.assertEqual(by_sort, authors(first_letter_sort=True))
+        tw = dict(categories.tweaks)
+        tw['categories_sort_authors_by_name'] = True
+        with patch.object(categories, 'tweaks', tw):
+            cache.categories_cache.invalidate_all()
+            for fl in (False, True):
+                self.assertEqual(by_name, authors(first_letter_sort=fl))
+            # Items refreshed incrementally also use the name
+            cache.set_field('authors', {1: ['Cat Black']})
+            self.assertEqual([('Amy Zola', 'Amy Zola'), ('Bob Young', 'Bob Young'), ('Cat Black', 'Cat Black')], authors())
+            # Ignored when the author sort is displayed as the name
+            tw['categories_use_field_for_author_name'] = 'author_sort'
+            cache.categories_cache.invalidate_all()
+            self.assertEqual([('Cat Black', 'Black, Cat'), ('Bob Young', 'Young, Bob'), ('Amy Zola', 'Zola, Amy')], authors())
+
+    # }}}
+
     def test_get_formats(self) -> None:  # {{{
         "Test reading ebook formats using the format() method"
         from calibre.db.cache import NoSuchFormat
@@ -809,6 +893,15 @@ class ReadingTest(BaseTest):
                     self.assertEqual(old, f.read(), 'Failed to read format as path')
                 with open(cache.format(book_id, fmt, as_path=True), 'rb') as f:
                     self.assertEqual(old, f.read(), 'Failed to read format as path')
+        # Formats of different books with the same file name must not share a path
+        cache.set_field('title', {2: cache.field_for('title', 1)})
+        cache.set_field('authors', {2: cache.field_for('authors', 1)})
+        p1 = cache.format(1, 'FMT1', as_path=True, preserve_filename=True)
+        p2 = cache.format(2, 'FMT1', as_path=True, preserve_filename=True)
+        self.assertEqual(os.path.basename(p1), os.path.basename(p2))
+        self.assertNotEqual(p1, p2)
+        with open(p1, 'rb') as f:
+            self.assertEqual(cache.format(1, 'FMT1'), f.read())
 
         buf = BytesIO()
         self.assertRaises(
@@ -833,6 +926,19 @@ class ReadingTest(BaseTest):
         os.rename(path, changed_path)
         self.assertEqual(cache.format_abspath(1, fmt), path)
         self.assertFalse(os.path.exists(changed_path))
+
+        # A registered format whose file is missing is returned as None
+        changed_path = os.path.join(self.mkdtemp(), os.path.basename(path))
+        shutil.move(path, changed_path)
+        try:
+            self.assertIn(fmt, cache.formats(1, verify_formats=False))
+            self.assertIsNone(cache.format(1, fmt))
+            self.assertIsNone(cache.format(1, fmt, as_file=True))
+            self.assertIsNone(cache.format(1, fmt, as_path=True))
+            self.assertIsNone(cache.format(1, fmt, as_path=True, preserve_filename=True))
+        finally:
+            shutil.move(changed_path, path)
+        self.assertTrue(cache.format(1, fmt))
 
     # }}}
 
@@ -925,6 +1031,17 @@ class ReadingTest(BaseTest):
         self.assertEqual({s: db.get_next_series_num_for(s) for s in series}, nvals)
         db.close()
 
+        from calibre.db import _get_next_series_num_for_list
+        from calibre.utils.config_base import tweaks
+
+        orig = tweaks['series_index_auto_increment']
+        tweaks['series_index_auto_increment'] = 'last_free'
+        try:
+            for indices, expected in (((1, 3.5), 3), ((1, 3), 2), ((1, 2, 4.5), 4), ((1, 2, 3), 4), ((0.5,), 1.5)):
+                self.assertEqual(_get_next_series_num_for_list(indices, unwrap=False), expected, f'{indices=}')
+        finally:
+            tweaks['series_index_auto_increment'] = orig
+
     # }}}
 
     def test_has_book(self) -> None:  # {{{
@@ -961,6 +1078,16 @@ class ReadingTest(BaseTest):
             ae(cache.all_field_names('authors', book_ids), frozenset(n for b in book_ids for n in cache.field_for('authors', b)))
             ae(cache.all_field_names('formats', book_ids), frozenset(f for b in book_ids for f in (cache.formats(b) or ())))
         ae(cache.all_field_names('publisher', (3,)), frozenset())
+        for field in ('title', 'author_sort', 'tags', 'series'):
+            ae(cache.field_ids_for(field, 999), (), field)
+            ae(cache.books_for_field(field, 999), set(), field)
+        ae(cache.field_ids_for('title', 1), (1,))
+        ae(cache.books_for_field('title', 1), {1})
+        tag_id = cache.field_ids_for('tags', 1)[0]
+        books = cache.books_for_field('tags', tag_id)
+        expected = set(books)
+        books.clear()
+        ae(cache.books_for_field('tags', tag_id), expected)
         with self.assertRaises(ValueError):
             cache.all_field_names('title', (1,))
         with self.assertRaises(ValueError):
@@ -1049,6 +1176,21 @@ class ReadingTest(BaseTest):
         self.assertFalse(_match('thehobbit', ('The Hobbit',), CONTAINS_MATCH, use_primary_find_in_search=False))
         self.assertTrue(_match('thehobbit', ('The Hobbit',), CONTAINS_MATCH, use_primary_find_in_search=True))
 
+        # leading periods are only special in equality matches
+        from calibre.db.search import ACCENT_MATCH, EQUALS_MATCH, REGEXP_MATCH
+
+        self.assertFalse(_match('..x', ('ax',), REGEXP_MATCH))
+        self.assertTrue(_match('..x', ('abx',), REGEXP_MATCH))
+        self.assertFalse(_match('..x', ('a.x',), ACCENT_MATCH))
+        self.assertTrue(_match('..x', ('a..x',), ACCENT_MATCH))
+        self.assertTrue(_match('..military', ('history.military.wwii',), EQUALS_MATCH))
+
+        # regular expressions see the original case so that inline groups can disable IGNORECASE
+        self.assertTrue(_match('^alpha$', ('Alpha',), REGEXP_MATCH))
+        self.assertTrue(_match('^(?-i:Alpha)$', ('Alpha',), REGEXP_MATCH))
+        self.assertFalse(_match('^(?-i:alpha)$', ('Alpha',), REGEXP_MATCH))
+        self.assertTrue(_match('^(?-i:[A-Z])', ('Alpha',), REGEXP_MATCH))
+
     # }}}
 
     def test_search_caching(self) -> None:  # {{{
@@ -1106,6 +1248,11 @@ class ReadingTest(BaseTest):
         cache.set_field('publisher', {3: 'ppppp', 2: 'other'})
         # Test cache update worked
         test(True, {2, 3}, 'title:=xxx or title:"=Title One"')
+        # Modifying a returned result must not change the cached result
+        cache.search('title:=xxx').add(1)
+        cache.search('', 'title:=xxx').add(1)
+        test(True, {3}, 'title:=xxx')
+        test(True, {3}, '', 'title:=xxx', num=1)
 
     # }}}
 
@@ -1150,6 +1297,104 @@ class ReadingTest(BaseTest):
         cache.saved_search_add('Mine', 'series:true and rating:>=3')
         self.assertEqual({1}, self.init_cache(cache.backend.library_path).search('search:"=Mine"'))
         self.assertEqual({1}, cache.search('search:"=Mine"'))
+
+    # }}}
+
+    def test_escaped_search_values(self) -> None:  # {{{
+        "Test that values containing backslashes and quotes can be searched for exactly"
+        from calibre.utils.search_query_parser import escape_search_value, exact_match_search
+
+        cache = self.init_cache()
+        names = ('a\\', 'a\\\\b', 'x\\"y\\(')
+        cache.set_field('tags', {i: (name,) for i, name in enumerate(names, start=1)})
+        for i, name in enumerate(names, start=1):
+            self.assertEqual({i}, cache.search(exact_match_search('tags', name)), name)
+            self.assertEqual({i}, cache.search(f'tags:"=.{escape_search_value(name)}"'), name)
+
+        # Values with leading periods must be matched literally, not as
+        # hierarchical searches
+        names = ('..f(o)', '.f(o)', 'a.f(o)')
+        cache.set_field('tags', {i: (name,) for i, name in enumerate(names, start=1)})
+        for i, name in enumerate(names, start=1):
+            self.assertEqual({i}, cache.search(exact_match_search('tags', name)), name)
+        cache.set_field('#float', {1: 0.5, 2: 1.5})
+        self.assertEqual({1}, cache.search(exact_match_search('#float', '.5')))
+
+    # }}}
+
+    def test_hierarchy_separators(self) -> None:  # {{{
+        "Test choosing the separator between the levels of hierarchical categories"
+        from calibre.db.categories import hierarchy_components
+        from calibre.ebooks.metadata.book.base import Metadata
+        from calibre.ebooks.metadata.book.formatter import SafeFormat
+
+        self.assertEqual(['A', 'B'], hierarchy_components('A.B'))
+        for name in ('U.S.A.', '.A', 'A..B', 'A. B'):
+            self.assertEqual([name], hierarchy_components(name), f'{name!r} is not a clean hierarchy')
+        self.assertEqual(['FICTION', 'Fantasy'], hierarchy_components('FICTION / Fantasy', ' / '))
+        self.assertEqual(['FICTION / Fantasy'], hierarchy_components('FICTION / Fantasy', '/'))
+        self.assertEqual(['Biography', 'U.S.A.'], hierarchy_components('Biography/U.S.A.', '/'))
+
+        cache = self.init_cache()
+        cache.set_field('tags', {1: ['Biography/U.S.A.', 'A.B'], 2: ['Biography/U.K.', 'Biography a/x'], 3: ['FICTION / Fantasy / Urban']})
+        cache.set_pref('categories_using_hierarchy', ['tags', 'series'])
+        # Only valid separators of hierarchical categories are used
+        cache.set_pref('categories_hierarchy_separators', {'tags': '/', 'series': 'x', 'authors': '/'})
+        self.assertEqual({'tags': '/', 'series': '.'}, cache.hierarchy_separators())
+        self.assertEqual('.', cache.hierarchy_separator('authors'))
+
+        def s(query: str) -> set[int]:
+            return cache.search(query)
+
+        # Searching for the same thing before and after changing the separator
+        # checks that the cached search results are cleared
+        self.assertEqual({1, 2}, s('tags:"=.Biography"'))
+        self.assertEqual({1}, s('tags:"=.Biography/U.S.A."'))
+        self.assertEqual(set(), s('tags:"=.Biography/U"'))
+        self.assertEqual({1}, s('tags:"=..U.S.A."'))
+        self.assertEqual(set(), s('tags:"=.A"'), 'A.B is not hierarchical with the / separator')
+        self.assertEqual(set(), s('tags:"=.FICTION"'))
+        cache.set_pref('categories_hierarchy_separators', {'tags': ' / '})
+        self.assertEqual({3}, s('tags:"=.FICTION"'))
+        self.assertEqual({3}, s('tags:"=.fiction / fantasy"'))
+        self.assertEqual({3}, s('tags:"=..Fantasy"'))
+        self.assertEqual(set(), s('tags:"=.Biography"'))
+        cache.set_pref('categories_hierarchy_separators', {})
+        self.assertEqual({1}, s('tags:"=.A"'))
+        self.assertEqual({1}, s('tags:"=..B"'))
+        self.assertEqual(set(), s('tags:"=.Biography"'))
+        # A separator is used only while its category is hierarchical
+        cache.set_pref('categories_hierarchy_separators', {'tags': '/'})
+        self.assertEqual({1, 2}, s('tags:"=.Biography"'))
+        cache.set_pref('categories_using_hierarchy', [])
+        self.assertEqual(set(), s('tags:"=.Biography"'))
+        self.assertEqual({}, cache.hierarchy_separators())
+        cache.set_pref('categories_using_hierarchy', ['tags'])
+
+        # The separator sorts before other characters, so that a hierarchy
+        # stays together in the Tag browser
+        def names(**kw: str | bool) -> list[str]:
+            return [t.name for t in cache.get_categories(**kw)['tags'] if t.name.startswith('Biography')]
+
+        expected = ['Biography/U.K.', 'Biography/U.S.A.', 'Biography a/x']
+        self.assertEqual(expected, names())
+        self.assertEqual(expected, names(first_letter_sort=True))
+        cache.set_pref('categories_hierarchy_separators', {'tags': '.'})
+        self.assertEqual(['Biography a/x', 'Biography/U.K.', 'Biography/U.S.A.'], names())
+
+        # The template function subitems() takes an optional separator
+        mi = Metadata('Title', ['Author One'])
+        mi.tags = ['FICTION / Fantasy / Urban', 'History.Military']
+
+        def t(template: str, expected: str) -> None:
+            self.assertEqual(SafeFormat().safe_format(template, {}, 'TEMPLATE ERROR', mi), expected)
+
+        t('{tags:subitems(0,1)}', 'FICTION / Fantasy / Urban, History')
+        t('{tags:subitems(0,2, / )}', 'FICTION / Fantasy, History.Military')
+        t("program: subitems($tags, -1, 0, ' / ')", 'History.Military, Urban')
+        t("program: subitems('A/B/C, D/E', 1, 0, '/')", 'B/C, E')
+        t("program: subitems('A//B', 0, 1, '/')", 'A//B')
+        self.assertTrue(SafeFormat().safe_format("program: subitems($tags, 0, 1, '')", {}, 'TEMPLATE ERROR', mi).startswith('TEMPLATE ERROR'))
 
     # }}}
 
@@ -1436,13 +1681,20 @@ class ReadingTest(BaseTest):
         ):
             self.assertEqual(books, cache.find_identical_books(mi))
             self.assertEqual(books, find_identical_books(mi, data))
+        # Author names containing double quotes and backslashes
+        for author in ('John "Red" Smith', 'John \\ Smith'):
+            qmi = Metadata('An Evening', [author])
+            q = cache.create_book_entry(qmi)
+            cache.create_book_entry(Metadata('An Evening', [author.replace('"', '').replace('\\', '')]))
+            self.assertEqual({q}, cache.find_identical_books(qmi))
+            self.assertEqual({q}, find_identical_books(qmi, cache.data_for_find_identical_books()))
 
     # }}}
 
     def test_last_read_positions(self) -> None:  # {{{
         cache = self.init_cache(self.library_path)
         self.assertFalse(cache.get_last_read_positions(1, 'x', 'u'))
-        self.assertRaises(Exception, cache.set_last_read_position, 12, 'x', cfi='c')  # ruff: ignore[assert-raises-exception]
+        self.assertRaises(Exception, cache.set_last_read_position, 12, 'x', cfi='c')  # ruff: ignore[assert-raises-exception-or-base-exception]
         epoch = time()
         cache.set_last_read_position(1, 'EPUB', 'user', 'device', 'cFi', epoch, 0.3)
         self.assertFalse(cache.get_last_read_positions(1, 'x', 'u'))
@@ -1493,6 +1745,10 @@ class ReadingTest(BaseTest):
         trp('25%', '_,percent')
         trp('0.35', ',pos_frac,furthest')
         trp('0.25', ',pos_frac,furthest,fmt1')
+        # test raw_list with the lazily evaluated list of formats
+        for m in (db.get_metadata(1), db.get_proxy_metadata(1)):
+            v = formatter.safe_format("program: raw_list('formats', '-')", {}, 'TEMPLATE ERROR', m)
+            self.assertEqual(v, 'FMT1-FMT2')
         # test width_from_pages
         v = formatter.safe_format('{#pages:width_from_pages(2,2,0.5)}', {}, 'TEMPLATE ERROR', mi)
         self.assertEqual(v, '1.0')
@@ -1504,6 +1760,19 @@ class ReadingTest(BaseTest):
         self.assertEqual(int(float(v) * 1000), 26)
         v = formatter.safe_format('{#pages:width_from_pages(1500,2,11)}', {}, 'TEMPLATE ERROR', mi)
         self.assertEqual(int(float(v) * 1000), 26)
+        for template, expected in (
+            ('program: width_from_pages(add(1000, 500))', '1.0'),
+            ("program: width_from_pages('1500.5')", '0.3'),
+            ("program: width_from_pages('')", '0.3'),
+        ):
+            self.assertEqual(formatter.safe_format(template, {}, 'TEMPLATE ERROR', mi), expected, template)
+        # test extra file functions with a missing file
+        for template in (
+            "program: extra_file_modtime('missing.txt', '')",
+            "program: extra_file_modtime('missing.txt', 'yyyy-MM-dd')",
+            "program: extra_file_size('missing.txt')",
+        ):
+            self.assertEqual(formatter.safe_format(template, {}, 'TEMPLATE ERROR', mi), '-1', template)
 
         # test counting books matching the search
         v = formatter.safe_format('program: book_count("series:true", 0)', {}, 'TEMPLATE ERROR', mi)
@@ -1559,6 +1828,64 @@ class ReadingTest(BaseTest):
         # test getting value of an int (rating)
         v = formatter.safe_format('program: book_values("rating", "title:true", ",", 0)', {}, 'TEMPLATE ERROR', mi)
         self.assertEqual(set(v.split(',')), {'4', '6'})
+
+        # test getting the size, which is named book_size in the metadata object
+        v = formatter.safe_format('program: book_values("size", "id:1", ",", 0)', {}, 'TEMPLATE ERROR', mi)
+        self.assertEqual(v, str(db.field_for('size', 1)))
+        self.assertNotEqual(v, '0')
+
+        # test getting cover, which is not a raw value in the metadata object
+        v = formatter.safe_format('program: book_values("cover", "id:1", ",", 0)', {}, 'TEMPLATE ERROR', mi)
+        self.assertEqual(v, '1')
+        v = formatter.safe_format('program: book_values("cover", "cover:false", ",", 0)', {}, 'TEMPLATE ERROR', mi)
+        self.assertEqual(v, '0')
+
+    # }}}
+
+    def test_template_language(self) -> None:  # {{{
+        from calibre.ebooks.metadata.book.base import Metadata
+        from calibre.ebooks.metadata.book.formatter import SafeFormat
+
+        mi = Metadata('Title', ['Author One'])
+        mi.rating = 8.0
+
+        def t(template: str, expected: str) -> None:
+            self.assertEqual(SafeFormat().safe_format('program: ' + template, {}, 'TEMPLATE ERROR', mi), expected)
+
+        # return inside for loops over range()
+        t("for i in range(5): if i == 3 then return 'found ' & i fi rof; 'not found'", 'found 3')
+        t('def f(lim): for i in range(10): if i * i >=# lim then return i fi rof; -1 fed; f(10)', '4')
+        t("for x in 'a,b': for i in range(3): if i == 1 then return x & i fi rof rof; 'none'", 'a1')
+
+        # for loops over fields that have no value
+        t("r = 'none'; for x in 'series': r = x rof; r", 'none')
+        t("for x in 'publisher': x rof", '')
+        # for loops over fields with a single value that is not a string
+        t("for x in 'rating': x rof", '8.0')
+        # names of methods of the book are used as literal lists
+        t("for x in 'get': x rof", 'get')
+
+        # return, break and continue inside the operands of operators
+        t("if (if 1 then return 'ret' fi) && 1 then 'x' fi", 'ret')
+        t("if 1 ==# (if 1 then return 'ret' fi) then 'x' fi", 'ret')
+        t("for x in 'a,b,c': r = x; if (if x == 'b' then break fi) || '' then 'y' fi rof; r", 'b')
+        t("r = ''; for x in 'a,b,c': if !(if x == 'b' then continue fi) then r = r & x fi rof; r", 'ac')
+
+        # list_union has the items of list2 first, then those only in list1.
+        # Items in both lists use the spelling from list1, duplicates in a
+        # list use the first spelling
+        t("list_union('A, B', 'C, a', ',')", 'C, A, B')
+        t("list_union('a, B', 'b, C', ',')", 'B, C, a')
+        t("list_union('', 'b, a, B', ',')", 'b, a')
+        t("list_union('x, X', '', ',')", 'x')
+        t("merge_lists('A&B', 'C&b', '&')", 'C&B&A')
+
+        # list_re replaces case insensitively, as it matches, and removes
+        # duplicates case insensitively
+        t("list_re('Fiction, History', ',', 'fiction', 'Fic')", 'Fic')
+        t(r"list_re('Fiction, history', ',', '^(f|h)', 'X\1')", 'XFiction, Xhistory')
+        t("list_re('Fiction, fiction', ',', 'fic', '')", 'Fiction')
+        t("list_re_group('Fiction, fiction, History', ',', '.', '(f)', 'X')", 'Xiction, History')
 
     # }}}
 

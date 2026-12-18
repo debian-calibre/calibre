@@ -66,12 +66,15 @@ dont_split_on_page_breaks = OptionRecommendation(
 )
 extract_to = OptionRecommendation(
     name='extract_to',
-    help=_('Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful.'),
+    help=_(
+        'Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful.'
+        ' If the path points to a file, the conversion fails without changing the file.'
+    ),
 )
 
 max_image_size_help = _(
     'The maximum image size (width x height). A value of {0} means use the screen size from the output'
-    ' profile. A value of {1} means no maximum size is specified. For example, a value of {2}'
+    ' profile, minus the page margins. A value of {1} means no maximum size is specified. For example, a value of {2}'
     ' will cause all images to be resized so that their width is no more than {3} pixels and'
     ' their height is no more than {4} pixels. Note that this only affects the size of the actual'
     ' image files themselves. Any given image may be rendered at a different size depending on the styling'
@@ -146,7 +149,10 @@ class EPUBOutput(OutputFormatPlugin):
         OptionRecommendation(
             name='epub_inline_toc',
             recommended_value=False,
-            help=_('Insert an inline Table of Contents that will appear as part of the main book content.'),
+            help=_(
+                'Insert an inline Table of Contents that will appear as part of the main book content.'
+                ' It is only inserted if the Table of Contents has at least two entries, counting entries at all levels.'
+            ),
         ),
         OptionRecommendation(
             name='epub_toc_at_end',
@@ -246,6 +252,8 @@ class EPUBOutput(OutputFormatPlugin):
         oeb = oeb_book
         output_path = output
         self.log, self.opts, self.oeb = log, opts, oeb
+        if opts.extract_to is not None and os.path.exists(opts.extract_to) and not os.path.isdir(opts.extract_to):
+            raise NotADirectoryError(f'The path to extract the book to is not a folder: {opts.extract_to}')
 
         if self.opts.epub_inline_toc:
             from calibre.ebooks.mobi.writer8.toc import TOCAdder
@@ -269,10 +277,6 @@ class EPUBOutput(OutputFormatPlugin):
         self.workaround_webkit_quirks()
         self.upshift_markup()
 
-        from calibre.ebooks.oeb.transforms.rescale import RescaleImages
-
-        RescaleImages(check_colorspaces=True)(oeb, opts, max_size=self.opts.epub_max_image_size)
-
         from calibre.ebooks.oeb.transforms.split import Split
 
         split = Split(not self.opts.dont_split_on_page_breaks, max_flow_size=self.opts.flow_size * 1024)
@@ -286,6 +290,12 @@ class EPUBOutput(OutputFormatPlugin):
             preserve_aspect_ratio=self.opts.preserve_cover_aspect_ratio,
         )
         cm(self.oeb, self.opts, self.log)
+
+        # Rescale after the cover manager has run so that any generated
+        # default cover is also rescaled
+        from calibre.ebooks.oeb.transforms.rescale import RescaleImages
+
+        RescaleImages(check_colorspaces=True)(oeb, opts, max_size=self.opts.epub_max_image_size)
         self.set_html_languages()
 
         self.workaround_sony_quirks()
@@ -358,10 +368,7 @@ class EPUBOutput(OutputFormatPlugin):
                 from calibre.utils.zipfile import ZipFile
 
                 if os.path.exists(opts.extract_to):
-                    if os.path.isdir(opts.extract_to):
-                        shutil.rmtree(opts.extract_to)
-                    else:
-                        os.remove(opts.extract_to)
+                    shutil.rmtree(opts.extract_to)
                 os.mkdir(opts.extract_to)
                 with ZipFile(output_path) as zf:
                     zf.extractall(path=opts.extract_to)
@@ -495,7 +502,7 @@ class EPUBOutput(OutputFormatPlugin):
         from kgcss import RuleType, Stylesheet
         from lxml import etree
 
-        from calibre.ebooks.oeb.base import XHTML, XPath, barename, single_class_name, urlunquote
+        from calibre.ebooks.oeb.base import XHTML, XPath, barename, extract, single_class_name, urlunquote
 
         stylesheet = self.oeb.manifest.main_stylesheet
         # ADE cries big wet tears when it encounters an invalid fragment
@@ -525,7 +532,7 @@ class EPUBOutput(OutputFormatPlugin):
                     if src in ('', '#') or src.startswith('http:'):
                         bad.append(x)
                 for img in bad:
-                    img.getparent().remove(img)
+                    extract(img)
 
                 # Add id attribute to <a> tags that have name
                 for x in XPath('//h:a[@name]')(body):
@@ -728,17 +735,21 @@ class KEPUBOutput(OutputFormatPlugin):
                 'Modify how hyphenation is performed for this book. Note that hyphenation'
                 ' does not perform well for all languages, as it depends on the dictionaries'
                 ' present on the device, which are not always of the highest quality.'
+                ' Without this option, the other hyphenation options have no effect.'
             ),
         ),
         OptionRecommendation(
             name='kepub_disable_hyphenation',
             recommended_value=False,
-            help=_('Override all hyphenation settings in book, forcefully disabling hyphenation completely.'),
+            help=_(
+                'Override all hyphenation settings in book, forcefully disabling hyphenation completely.'
+                ' Only works if the option to modify hyphenation is also enabled.'
+            ),
         ),
         OptionRecommendation(
             name='kepub_hyphenation_min_chars',
             recommended_value=6,
-            help=_('Minimum word length to hyphenate, in characters.'),
+            help=_('Minimum word length to hyphenate, in characters. Only works if the option to modify hyphenation is also enabled.'),
         ),
         OptionRecommendation(name='kepub_hyphenation_min_chars_before', recommended_value=3, help=_('Minimum characters before hyphens.')),
         OptionRecommendation(name='kepub_hyphenation_min_chars_after', recommended_value=3, help=_('Minimum characters after hyphens.')),

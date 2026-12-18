@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SERVER" "1" "joulukuuta 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SERVER" "1" "joulukuuta 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-server \- calibre-server
 .INDENT 0.0
@@ -42,7 +42,7 @@ calibre\-server [options] [path to library folder...]
 .sp
 Käynnistä calibren sisältöpalvelin. Calibre Content \-palvelin esittää
 calibre\-kirjastot internetin kautta. Voit määrittää polun kirjastoon
-kansiot argumentteina \fBcalibre\-server\fP\-komentoon. Jos et määritä mitään polkuja, kaikkia
+kansiot argumentteina calibre\-server\-komentoon. Jos et määritä mitään polkuja, kaikkia
 kirjastoja, jotka calibren pääohjelma tuntee, käytetään.
 .sp
 Aina kun annat \fBcalibre\-server\fP:lle argumentteja, joissa on välilyöntejä, sulje argumentit lainausmerkkeihin. Esimerkiksi: \(dq/some path/with spaces\(dq
@@ -100,7 +100,7 @@ Suorita prosessi taustalla demonina (vain Linux).
 .INDENT 0.0
 .TP
 .B \-\-displayed\-fields
-Rajoita näytettäviä käyttäjän määrittämiä kenttiä.  Pilkulla erotettu luettelo käyttäjän määrittämistä metadatakentistä, jotka sisältöpalvelin näyttää /opds\- ja /mobile\-näkymissä. Jos määrität tämän vaihtoehdon, luettelon ulkopuolisia kenttiä ei näytetä. Esimerkiksi: my_rating,my_tags
+Rajoita näytettäviä käyttäjän määrittämiä kenttiä.  Pilkulla erotettu luettelo käyttäjän määrittämistä metadatakentistä, jotka sisältöpalvelin näyttää /opds\- ja /mobile\-näkymissä. Jos määrität tämän vaihtoehdon, luettelon ulkopuolisia kenttiä ei näytetä. Esimerkiksi: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -115,7 +115,7 @@ Salasanapohjainen todennus palvelimeen pääsemiseksi.        Normaalisti palvel
 .INDENT 0.0
 .TP
 .B \-\-enable\-fallback\-to\-detected\-interface, \-\-disable\-fallback\-to\-detected\-interface
-Palaa automaattisesti havaittuun liitäntään.        Jos palvelin ei jostain syystä pysty sitoutumaan listen_on\-vaihtoehdossa määritettyyn rajapintaan, se yrittää löytää rajapinnan, joka muodostaa yhteyden ulkomaailmaan, ja sitoutuu siihen. Oletusarvoisesti tämä vaihtoehto on käytössä.
+Palaa automaattisesti havaittuun liitäntään.        If for some reason the server is unable to bind to the interface specified in the listen_on option, then it will try to detect an interface that connects to the outside world and bind to that. Note that this can expose the server on interfaces you did not intend, for example, when you set listen_on to 127.0.0.1 to restrict access to the local machine. Has no effect when listen_on is not set. Oletuksena tämä vaihtoehto on poistettu käytöstä.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -145,7 +145,7 @@ näytä tämä ohjeviesti ja poistu
 .INDENT 0.0
 .TP
 .B \-\-ignored\-fields
-Ohitetut käyttäjän määrittämät metatietokentät.     Pilkulla erotettu luettelo käyttäjän määrittämistä metatietokentistä, joita sisältöpalvelin ei näytä /opds\- ja /mobile\-näkymissä. Esimerkiksi: my_rating,my_tags
+Ohitetut käyttäjän määrittämät metatietokentät.     Pilkulla erotettu luettelo käyttäjän määrittämistä metatietokentistä, joita sisältöpalvelin ei näytä /opds\- ja /mobile\-näkymissä. Esimerkiksi: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -185,12 +185,12 @@ Lokitiedoston enimmäiskoko (MB).    Palvelimen tuottamien lokitiedostojen enimm
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-items
-Kirjojen enimmäismäärä OPDS\-syötteissä.     Kirjojen enimmäismäärä, jonka palvelin palauttaa yhdessä OPDS\-hankintasyötteessä.
+Kirjojen enimmäismäärä OPDS\-syötteissä.     The maximum number of books that the server will return in a single OPDS acquisition feed. This also limits the number of entries, such as authors, tags or first letter groups, in a single page of category feeds.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-ungrouped\-items
-Ryhmittämättömien kohteiden enimmäismäärä OPDS\-syötteissä.  Ryhmittele kohteet kategorioihin, kuten kirjoittaja/tagit alkukirjaimen mukaan, kun kohteita on enemmän kuin tämä määrä. Nollan asettaminen poistaa käytöstä.
+Ryhmittämättömien kohteiden enimmäismäärä OPDS\-syötteissä.  Group items in categories such as author/tags by first letter when there are more than this number of items. Set to zero to disable grouping.
 .UNINDENT
 .INDENT 0.0
 .TP

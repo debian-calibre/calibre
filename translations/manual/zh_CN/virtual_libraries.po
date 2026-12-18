@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-12 02:31+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:36+0000\n"
 "Last-Translator: RERBIN MA, 2026\n"
 "Language-Team: Chinese (China) (http://app.transifex.com/calibre/calibre/language/zh_CN/)\n"
@@ -88,105 +88,126 @@ msgid ""
 "matched by that search. First, type in the search you want to use in the "
 "Search bar or build a search using the :guilabel:`Tag browser`. When you are"
 " happy with the returned results, click the :guilabel:`Virtual library` "
-"button, choose :guilabel:`Create library` and enter a name for the new "
-"Virtual library. The Virtual library will then be created based on the "
-"search you just typed in. Searches are very powerful, for examples of the "
+"button, choose :guilabel:`Create Virtual library` and enter a name for the "
+"new Virtual library. Check the :guilabel:`Search expression` before saving. "
+"It combines the currently selected Virtual library, any additional "
+"restriction and the contents of the Search bar with ``and``. If you want the"
+" Virtual library to be based only on the search you typed, edit the "
+"expression accordingly. Searches are very powerful, for examples of the "
 "kinds of things you can do with them, see :ref:`search_interface`."
-msgstr "虚拟书库基于*搜索*。 您可以使用任何搜索作为虚拟书库的基础。 虚拟书库将仅包含与该搜索匹配的书籍。 首先，在搜索栏中输入您要使用的搜索或使用“标签浏览器”构建搜索。 当您对返回的结果感到满意时，单击“虚拟书库”按钮，选择“创建书库”并输入新虚拟书库的名称。 然后，将根据您刚刚输入的搜索创建虚拟书库。搜索非常强大，有关您可以使用它们执行的操作的示例，请参阅“search_interface”。"
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:58
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:60
 msgid "Examples of useful Virtual libraries"
 msgstr "有用的虚拟书库示例"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:60
-msgid "Books added to calibre in the last day::"
-msgstr "在最后一天添加到calibre的图书："
-
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:61
-msgid "date:>1daysago"
-msgstr "日期：>1天前"
-
 #: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:62
-msgid "Books added to calibre in the last month::"
-msgstr "上个月添加到 calibre 的书籍："
+msgid "Books added to calibre today::"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:63
+msgid "date:today"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:64
+msgid "Books added to calibre in the last 30 days, including today::"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:65
 msgid "date:>30daysago"
 msgstr "日期：>30天前"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:64
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:66
+msgid "Books added to calibre in the previous calendar month::"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:67
+msgid "date:lastmonth"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:68
 msgid "Books with a rating of 5 stars::"
 msgstr "评分为 5 星的书籍："
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:65
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:69
 msgid "rating:5"
 msgstr "评分：5"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:66
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:70
 msgid "Books with a rating of at least 4 stars::"
 msgstr "评分至少为 4 星的书籍："
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:67
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:71
 msgid "rating:>=4"
 msgstr "评分：>=4"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:68
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:72
 msgid "Books with no rating::"
 msgstr "没有评级的书籍："
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:69
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:73
 msgid "rating:false"
 msgstr "评级：无"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:70
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:74
 msgid "Periodicals downloaded by the Fetch News function in calibre::"
 msgstr "calibre 中的“获取新闻”功能下载的期刊："
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:71
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:75
 msgid "tags:=News and author:=calibre"
 msgstr "标签：=新闻 和 作者：=calibre"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:72
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:77
+msgid ""
+"``News`` is the tag assigned when the news is downloaded with the English "
+"user interface. With other interface languages, the tag is translated, so "
+"substitute the tag actually shown in your library. If you downloaded news "
+"using different interface languages, combine the tags with ``or`` inside "
+"parentheses, for example: ``(tags:=News or tags:=Nyheter) and "
+"author:=calibre``"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:82
 msgid "Books with no tags::"
 msgstr "没有标签的书籍："
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:73
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:83
 msgid "tags:false"
 msgstr "标签：无"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:74
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:84
 msgid "Books with no covers::"
 msgstr "没有封面的书籍："
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:75
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:85
 msgid "cover:false"
 msgstr "封面：无"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:78
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:88
 msgid "Working with Virtual libraries"
 msgstr "使用虚拟书库"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:80
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:90
 msgid ""
 "You can edit a previously created Virtual library or remove it, by clicking "
 "the :guilabel:`Virtual library` and choosing the appropriate action."
 msgstr "您可以编辑或删除以前创建的虚拟书库，方法是单击`虚拟书库`并选择适当的操作。"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:83
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:93
 msgid ""
 "You can tell calibre that you always want to apply a particular Virtual "
 "library when the current library is opened, by going to "
 ":guilabel:`Preferences->Interface->Behavior`."
 msgstr "您可以通过“首选项->界面->行为”告诉 calibre，在打开当前书库时您始终希望应用特定的虚拟书库。"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:87
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:97
 msgid ""
 "You can quickly use the current search as a temporary Virtual library by "
 "clicking the :guilabel:`Virtual library` button and choosing the "
 ":guilabel:`*current search` entry."
 msgstr "通过单击“虚拟书库”按钮并选择“*当前搜索”条目，您可以快速将当前搜索用作临时虚拟书库。"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:91
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:101
 msgid ""
 "You can display all available Virtual libraries as tabs above the book list."
 " This is particularly handy if you like switching between Virtual libraries "
@@ -196,11 +217,11 @@ msgid ""
 "restored by right-clicking on the tab bar."
 msgstr "您可以将所有可用的虚拟书库显示为图书列表上方的选项卡。 如果您喜欢经常在虚拟书库之间切换，这尤其方便。 单击“虚拟书库”按钮并选择“将虚拟书库显示为选项卡”。 您可以通过拖放来重新排列选项卡并关闭您不想看到的选项卡。 右键单击选项卡栏可以恢复关闭的选项卡。"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:99
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:109
 msgid "Using Virtual libraries in searches"
 msgstr "在搜索中使用虚拟书库"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:101
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:111
 msgid ""
 "You can search for books that are in a Virtual library using the ``vl:`` "
 "prefix. For example, ``vl:Read`` will find all the books in the *Read* "
@@ -209,13 +230,13 @@ msgid ""
 "libraries."
 msgstr "您可以使用“vl:”前缀搜索虚拟书库中的书籍。 例如，``vl:Read`` 将查找 *Read* 虚拟书库中的所有书籍。 搜索``vl:Read 和 vl:\"Science Fiction\"`` 将找到 *Read* 和 *Science Fiction* 虚拟书库中的所有书籍。"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:106
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:116
 msgid ""
 "The value following ``vl:`` must be the name of a Virtual library. If the "
 "Virtual library name contains spaces then surround it with quotes."
 msgstr "``vl:`` 后面的值必须是虚拟书库的名称。 如果虚拟书库名称包含空格，则用引号将其引起来。"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:109
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:119
 msgid ""
 "One use for a Virtual library search is in the Content server. In "
 ":guilabel:`Preferences->Sharing over the net->Require username and password`"
@@ -225,11 +246,11 @@ msgid ""
 "Virtual library."
 msgstr "虚拟书库搜索的一种用途是在内容服务器中。 在“首选项 -> 通过网络共享 -> 需要用户名和密码”中，您可以限制用户可见的 calibre 书库。 对于每个可见的书库，您可以指定一个搜索表达式以进一步限制可以查看的书籍。 使用 ``vl:\"虚拟书库名称\"`` 将书籍限制为虚拟书库中的书籍。"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:116
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:126
 msgid "Using additional restrictions"
 msgstr "使用附加限制"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:118
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:128
 msgid ""
 "You can further restrict the books shown in a Virtual library by using "
 ":guilabel:`Additional restrictions`. An additional restriction is a saved "
@@ -241,3 +262,15 @@ msgid ""
 ":guilabel:`Additional restriction` option to show only unread Historical "
 "Fiction books. To learn about saved searches, see :ref:`saved_searches`."
 msgstr "您可以使用“其他限制”进一步限制虚拟书库中显示的书籍。 附加限制是您之前创建的已保存搜索，可以应用于当前虚拟书库以进一步限制虚拟书库中显示的图书。 例如，假设您有一个虚拟书库，其中包含标记为“历史小说”的书籍，以及一个显示未读书籍的已保存搜索，您可以单击“虚拟书库”按钮，然后选择“其他限制”选项以仅显示 未读过的历史小说书籍。 要了解已保存的搜索，请参阅“saved_searches”。"
+
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:138
+msgid ""
+"You can also use a search without saving it first. Type the search into the "
+"Search bar, then click the :guilabel:`Virtual library` button and choose "
+":guilabel:`Additional restriction->*current search`. Note that this is "
+"different from the :guilabel:`*current search` entry directly in the "
+":guilabel:`Virtual library` menu, which replaces the current Virtual library"
+" with a temporary one. To remove just the additional restriction, while "
+"keeping the current Virtual library, choose :guilabel:`Additional "
+"restriction-><None>`."
+msgstr ""

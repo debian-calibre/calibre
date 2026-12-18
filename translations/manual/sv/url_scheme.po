@@ -4,15 +4,15 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
-# efef6ec5b435a041fce803c7f8af77d2_2341d43, 2020
+# efef6ec5b435a041fce803c7f8af77d2_2341d43, 2026
 # Jonatan Nyberg, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: calibre 9.14.0\n"
+"Project-Id-Version: calibre 9.20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-16 15:05+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2020-11-12 05:43+0000\n"
 "Last-Translator: Jonatan Nyberg, 2026\n"
 "Language-Team: Swedish (https://app.transifex.com/calibre/teams/19337/sv/)\n"
@@ -65,11 +65,11 @@ msgid "Switch to a specific library"
 msgstr "Växla till ett specifikt bibliotek"
 
 #: ../../../__w/calibre/calibre/manual/url_scheme.rst:28
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:47
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:77
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:91
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:122
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:133
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:57
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:87
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:101
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:134
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:145
 msgid "The URL syntax is::"
 msgstr "URL-syntaxen är::"
 
@@ -95,39 +95,62 @@ msgstr ""
 "Där delen efter prefixet ``_hex_-`` är biblioteksnamnet kodat som UTF-8 och "
 "varje byte representerad av två hexadecimala tecken."
 
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:45
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:43
+msgid ""
+"If two library folders have the same name after replacing spaces with "
+"underscores, for example, :file:`My Books` and :file:`My_Books`, a number is"
+" added to the end of the name of one of them, giving ``My_Books`` and "
+"``My_Books1``. Which library gets the plain name depends on how frequently "
+"the libraries are used, so it can change when calibre is restarted and links"
+" to these libraries can then point to the other library. Hex encoding does "
+"not prevent this, as it encodes the same name. For links that always point "
+"to the same library, use library folder names that remain different after "
+"replacing spaces with underscores."
+msgstr ""
+"Om två biblioteksmappar får samma namn när blanksteg ersätts med "
+"understreck, till exempel :file:`My Books` och :file:`My_Books`, får det ena"
+" namnet ett nummer på slutet. Namnen blir då ``My_Books`` och ``My_Books1``."
+" Vilket bibliotek som får namnet utan nummer beror på hur ofta biblioteken "
+"används. Det kan därför ändras när du startar om calibre, så att länkar till"
+" det ena biblioteket i stället pekar på det andra. Hexkodning förhindrar "
+"inte detta eftersom samma namn kodas. Om du vill att länkarna alltid ska "
+"peka på samma bibliotek ska du ge biblioteksmapparna namn som skiljer sig åt"
+" även när blanksteg har ersatts med understreck."
+
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:55
 msgid "Show a specific book in calibre"
 msgstr "Visa en specifik bok i calibre"
 
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:51
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:61
 msgid ""
 "This will show the book with ``book_id`` (a number) in calibre. The ids for "
 "books can be seen in the calibre interface by hovering over the "
-":guilabel:`Click to open` link in the :guilabel:`Book details` panel, it is "
-"the number in brackets at the end of the path to the book folder."
+":guilabel:`Book files` link in the :guilabel:`Book details` panel, it is the"
+" number in brackets at the end of the path to the book folder."
 msgstr ""
-"Detta visar boken med ``book_id`` (ett tal) i calibre. Du kan se bok-ID:t i "
-"calibres gränssnitt genom att hålla muspekaren över länken :guilabel:`Klicka"
-" för att öppna` i panelen :guilabel:`Bokdetaljer`. ID:t är talet inom "
-"parentes i slutet av sökvägen till bokmappen."
+"Det här visar boken med angivet ``book_id`` (ett tal) i calibre. Du kan se "
+"bokens ID genom att hålla muspekaren över länken :guilabel:`Bokfiler` i "
+"panelen :guilabel:`Bokdetaljer`. Det är talet inom parentes i slutet av "
+"sökvägen till bokmappen."
 
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:56
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:66
 msgid ""
 "You can copy a link to the current book displayed in calibre by right "
-"clicking the :guilabel:`Book details` panel and choosing :guilabel:`Copy "
-"link to book`."
+"clicking the :guilabel:`Book details` panel and choosing "
+":guilabel:`Copy->Link to show book in calibre`."
 msgstr ""
-"Du kan kopiera en länk till den aktuella boken genom att högerklicka i "
-"panelen :guilabel:`Bokdetaljer` och välja :guilabel:`Kopiera länk till bok`."
+"Du kan kopiera en länk till den bok som visas i calibre genom att "
+"högerklicka i panelen :guilabel:`Bokdetaljer` och välja "
+":guilabel:`Kopiera->Länk för att visa bok i calibre`."
 
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:59
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:69
 msgid ""
 "If a search is active and the book is not matched by the search then the "
 "search is cleared."
 msgstr ""
 "Om en sökning är aktiv och boken inte matchas av sökningen rensas sökningen."
 
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:61
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:71
 msgid ""
 "If a Virtual library is selected, calibre will use it when showing the book."
 " If the book isn't found in that virtual library then the virtual library is"
@@ -136,7 +159,7 @@ msgstr ""
 "Om ett virtuellt bibliotek är valt använder calibre det när boken visas. Om "
 "boken inte finns där återställs valet av virtuellt bibliotek."
 
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:64
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:74
 msgid ""
 "If you want to switch to a particular Virtual library when showing the book,"
 " use::"
@@ -144,7 +167,7 @@ msgstr ""
 "Om du vill växla till ett visst virtuellt bibliotek när boken visas använder"
 " du::"
 
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:70
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:80
 msgid ""
 "replacing spaces in the Virtual library name by ``%20``. If the book isn't "
 "found in that virtual library then the virtual library is ignored."
@@ -152,11 +175,11 @@ msgstr ""
 "Ersätt blanksteg i det virtuella bibliotekets namn med ``%20``. Om boken "
 "inte finns i det virtuella biblioteket ignoreras det virtuella biblioteket."
 
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:75
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:85
 msgid "Open a specific book in the E-book viewer at a specific position"
 msgstr "Öppna en specifik bok i e-bokvisaren på en specifik position"
 
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:81
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:91
 msgid ""
 "Here, ``book_format`` is the format of the book, for example, ``EPUB`` or "
 "``MOBI`` and the ``location`` is an optional location inside the book. The "
@@ -170,11 +193,11 @@ msgstr ""
 "till->Plats` bland visningskontrollerna. Där visas en länk som du kan "
 "kopiera och klistra in någon annanstans."
 
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:89
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:99
 msgid "Searching for books"
 msgstr "Söka efter böcker"
 
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:96
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:106
 msgid ""
 "Here query is any valid :ref:`search expression <search_interface>`. If the "
 "search expression is complicated, :ref:`encode it as a hex string "
@@ -185,25 +208,30 @@ msgstr ""
 "är komplicerat kan du :ref:`koda det som en hexsträng <hex_encoding>` och "
 "använda ``eq`` i stället. Om query utelämnas rensas den aktuella sökningen."
 
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:101
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:111
 msgid ""
 "By default, if a Virtual library is selected, calibre will clear it before "
-"doing the search to ensure all books are found. If you want to preserve the "
-"Virtual library, use::"
+"doing the search. However, if an :guilabel:`Additional restriction` is "
+"active in the current library, it still applies, so some matching books may "
+"not be shown. To search the entire library, clear the additional restriction"
+" before opening the link. If you want to preserve the Virtual library, use::"
 msgstr ""
-"Som standard återställer calibre valet av virtuellt bibliotek innan "
-"sökningen genomförs, så att alla böcker kan hittas. Om du vill behålla det "
+"Om ett virtuellt bibliotek är valt lämnar calibre det som standard innan "
+"sökningen utförs. En aktiv :guilabel:`Ytterligare begränsning` i det "
+"aktuella biblioteket gäller dock fortfarande, så vissa böcker som matchar "
+"sökningen kanske inte visas. Ta bort den ytterligare begränsningen innan du "
+"öppnar länken om du vill söka i hela biblioteket. Om du vill behålla det "
 "virtuella biblioteket använder du::"
 
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:107
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:119
 msgid "If you want to switch to a particular Virtual library, use::"
 msgstr "Om du vill växla till ett visst virtuellt bibliotek använder du::"
 
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:113
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:125
 msgid "replacing spaces in the Virtual library name by ``%20``."
 msgstr "Ersätt blanksteg i det virtuella bibliotekets namn med ``%20``."
 
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:115
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:127
 msgid ""
 "If you perform a search in calibre and want to generate a link for it you "
 "can do so by right clicking the search bar and choosing :guilabel:`Copy "
@@ -213,11 +241,11 @@ msgstr ""
 "det genom att högerklicka på sökfältet och välja :guilabel:`Kopiera sökning "
 "som URL`."
 
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:120
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:132
 msgid "Open a book details window on a book in some library"
 msgstr "Öppna bokdetaljerna för en bok i ett bibliotek"
 
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:126
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:138
 msgid ""
 "This opens a book details window on the specified book from the specified "
 "library without changing the current library or the selected book."
@@ -226,11 +254,11 @@ msgstr ""
 "angivna biblioteket utan att ändra det aktuella biblioteket eller den valda "
 "boken."
 
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:131
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:143
 msgid "Open the notes associated with an author/series/etc."
 msgstr "Öppna anteckningarna som är kopplade till en författare, serie etc."
 
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:137
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:149
 msgid ""
 "This opens a window showing the notes of the specified item. The easiest way"
 " to create such URLs is to show the notes you want in calibre and click the "
@@ -242,7 +270,7 @@ msgstr ""
 "vill ha i calibre och klicka på knappen :guilabel:`Kopiera URL` för att "
 "kopiera URL:en till urklipp och klistra in den där du behöver."
 
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:142
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:154
 msgid ""
 "Here ``Field_Name`` is the name of the columns such as ``authors`` or "
 "``tags``. For user created columns, replace the leading ``#`` in the field "
@@ -252,7 +280,7 @@ msgstr ""
 "``tags``. För användarskapade kolumner ersätter du det inledande ``#`` i "
 "fältnamnet med ett understreck, så att ``#mytags`` blir ``_mytags``."
 
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:146
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:158
 msgid ""
 "In addition to specifying items by id using ``Item_Id`` you can also specify"
 " them by name using either ``val_Item_Name`` or "
@@ -262,11 +290,11 @@ msgstr ""
 "med antingen ``val_Item_Name`` eller ``hex_Hex_Encoded_Item_Name``. "
 "Exempel::"
 
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:156
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:168
 msgid "Hex encoding of URL parameters"
 msgstr "Hexkodning av URL-parametrar"
 
-#: ../../../__w/calibre/calibre/manual/url_scheme.rst:158
+#: ../../../__w/calibre/calibre/manual/url_scheme.rst:170
 msgid ""
 "Hex encoding of URL parameters is done by first encoding the parameter as "
 "UTF-8 bytes, and then replacing each byte by two hexadecimal characters "

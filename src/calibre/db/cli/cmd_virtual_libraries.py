@@ -110,22 +110,24 @@ Manage the Virtual libraries of this library. A Virtual library is a search
 that behaves as though the library contains only the books it matches. To list
 or search the books in a Virtual library, use: calibredb search 'vl:"name"'
 
-List the Virtual libraries, with their searches and number of books. This is the
-default action:
-
 %prog virtual_libraries list
 
-Create a Virtual library from a search:
+List the Virtual libraries, with their searches and number of books. This is the
+default action.
 
 %prog virtual_libraries add name search_expression
 
-Rename a Virtual library:
+Create a Virtual library from a search.
 
 %prog virtual_libraries rename name new_name
 
-Remove Virtual libraries, the books in them are not changed:
+Rename a Virtual library. The searches of other Virtual libraries that refer to
+it with vl: still use the old name, update them using the add action with the
+--replace option.
 
 %prog virtual_libraries remove name ...
+
+Remove Virtual libraries, the books in them are not changed.
 '''
         )
     )
@@ -139,7 +141,10 @@ Remove Virtual libraries, the books in them are not changed:
         '--for-machine',
         default=False,
         action='store_true',
-        help=_('Generate output in JSON format, which is more suitable for machine parsing'),
+        help=_(
+            'Generate output in JSON format, which is more suitable for machine parsing. Only affects the list action,'
+            ' the other actions do not produce JSON output.'
+        ),
     )
     return parser
 

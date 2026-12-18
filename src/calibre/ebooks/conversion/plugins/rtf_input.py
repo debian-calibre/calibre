@@ -364,14 +364,17 @@ def find_tests() -> unittest.TestSuite:
                 ans.append(f'\\uc{len(fallback)}\\u{ord(c)}' + ''.join(f"\\'{b:02x}" for b in fallback))
         return ''.join(ans)
 
-    def convert(rtf: str, input_encoding: str | None = None) -> str:
+    def convert_xml(rtf: str | bytes, input_encoding: str | None = None) -> bytes:
         with TemporaryDirectory() as tdir, CurrentDir(tdir):
-            with open('input.rtf', 'w', encoding='ascii') as f:
-                f.write(rtf)
+            with open('input.rtf', 'wb') as f:
+                f.write(rtf if isinstance(rtf, bytes) else rtf.encode('ascii'))
             plugin = RTFInput(None)
             plugin.opts = Values({'input_encoding': input_encoding, 'debug_pipeline': None})
-            root = safe_xml_fromstring(plugin.generate_xml('input.rtf'))
-            return ''.join(root.xpath('//*[local-name()="para"]//text()')).strip()
+            return plugin.generate_xml('input.rtf')
+
+    def convert(rtf: str | bytes, input_encoding: str | None = None) -> str:
+        root = safe_xml_fromstring(convert_xml(rtf, input_encoding))
+        return ''.join(root.xpath('//*[local-name()="para"]//text()')).strip()
 
     class RTFInputTest(unittest.TestCase):
         def test_code_pages_without_table(self) -> None:
@@ -437,6 +440,11 @@ def find_tests() -> unittest.TestSuite:
             self.assertEqual(convert(rtf('1252', "{\\f2 \\'e9}", fonts)), 'é')
             # UTF-8 documents with Latin fonts
             self.assertEqual(convert(rtf('65001', "caf\\'c3\\'a9 \\'e2\\'82\\'ac", '{\\f0\\fswiss\\fcharset0 Helvetica;}')), 'café €')
+            # fonts with the same name and different code pages
+            same_name = '{\\f0\\froman\\fcharset0 Times;}{\\f1\\froman\\fcharset128 Times;}'
+            self.assertEqual(convert(rtf('1252', "{\\f0 caf\\'e9} {\\f1 I\\'81\\'66ll}", same_name)), 'café I’ll')
+            root = safe_xml_fromstring(convert_xml(rtf('1252', "{\\f1 I\\'81\\'66ll}", same_name)))
+            self.assertEqual({x.get('font-style') for x in root.xpath('//*[@font-style]')}, {'Times'})
 
         def test_code_page_extras(self) -> None:
             self.assertEqual(convert(rtf('936', "a\\'80b")), 'a€b')
@@ -444,6 +452,44 @@ def find_tests() -> unittest.TestSuite:
 
         def test_input_encoding(self) -> None:
             self.assertEqual(convert(rtf('', hex_escapes('日本語', 'cp932')), input_encoding='shift_jis'), '日本語')
+
+        def test_raw_8bit_text(self) -> None:
+            # bytes above 0x7f that are not written as hex escapes are decoded
+            # with the code page of the document
+            self.assertEqual(convert(rtf('1251', 'Привет, мир').encode('cp1251')), 'Привет, мир')
+            self.assertEqual(convert(rtf('1252', 'café naïve').encode('cp1252')), 'café naïve')
+            # except runs of bytes that are valid UTF-8
+            self.assertEqual(convert(rtf('1252', 'café €').encode('utf-8')), 'café €')
+            self.assertEqual(convert(rtf('1252', 'a \ufffd b').encode('utf-8')), 'a \ufffd b')
+            self.assertEqual(convert(rtf('1252', 'café € x').encode('utf-8').replace(b'x', b'\xff')), 'café € ÿ')
+            self.assertEqual(convert(rtf('1252', 'é x').encode('cp1252').replace(b'x', '€'.encode('utf-8'))), 'é €')
+            # characters of multibyte code pages whose second byte is a
+            # backslash or a brace
+            for text, code_page, codec in (('ソース 表示 日本語', '932', 'cp932'), ('中文 testing', '936', 'gbk')):
+                self.assertEqual(convert(rtf(code_page, text).encode(codec)), text)
+            self.assertEqual(convert(rtf('', 'ソース').encode('cp932'), input_encoding='shift_jis'), 'ソース')
+            # binary data is not changed
+            from calibre.ebooks.rtf2xml.line_endings import escape_raw_bytes
+
+            self.assertEqual(escape_raw_bytes(b'\\bin3 \xe9\\\xff\xe9', frozenset()), b"\\bin3 \xe9\\\xff\\'e9")
+            self.assertEqual(escape_raw_bytes(b'\\\\bin3 \xe9', frozenset()), b"\\\\bin3 \\'e9")
+
+        def test_footnotes_without_pard(self) -> None:
+            # the text of a footnote that does not start with \pard must stay in
+            # the footnote and not move the text that follows it
+            body = 'Alpha{\\up6 \\chftn}{\\footnote Note A.}after one.\\par\n\\pard Beta{\\up6 \\chftn}{\\footnote Note B.}after two.'
+            root = safe_xml_fromstring(convert_xml(rtf('1252', body)))
+            outside_notes = 'not(ancestor::*[local-name()="footnote"])'
+            paras = root.xpath(f'//*[local-name()="para"][{outside_notes}]')
+            self.assertEqual([''.join(p.xpath(f'.//text()[{outside_notes}]')) for p in paras], ['Alpha1after one.', 'Beta2after two.'])
+            self.assertEqual([''.join(n.itertext()) for n in root.xpath('//*[local-name()="footnote"]')], ['Note A.', 'Note B.'])
+
+        def test_unbalanced_braces(self) -> None:
+            from calibre.ebooks.rtf2xml.ParseRtf import InvalidRtfException
+
+            for body in ('a}} b\\u8364 ? c', 'a}} \\uc1 b', 'a}} {b}'):
+                with self.assertRaises(InvalidRtfException, msg=body):
+                    convert('{\\rtf1\\ansi ' + body + '}')
 
     return unittest.defaultTestLoader.loadTestsFromTestCase(RTFInputTest)
 

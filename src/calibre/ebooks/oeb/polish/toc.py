@@ -13,7 +13,7 @@ from lxml import etree
 from lxml.builder import ElementMaker
 
 from calibre import __version__
-from calibre.ebooks.oeb.base import EPUB_NS, NCX, NCX_NS, OEB_DOCS, XHTML, XHTML_NS, XML, XML_NS, XPath, serialize, uuid_id, xml2text
+from calibre.ebooks.oeb.base import EPUB_NS, NCX, NCX_NS, OEB_DOCS, XHTML, XHTML_NS, XML, XML_NS, XPath, barename, serialize, uuid_id, xml2text
 from calibre.ebooks.oeb.polish.accessibility import role_for
 from calibre.ebooks.oeb.polish.container import OPF_NAMESPACES
 from calibre.ebooks.oeb.polish.errors import MalformedMarkup
@@ -200,7 +200,11 @@ def parse_ncx(container: Container, ncx_name: str) -> TOC:
             break
     for pl in root.xpath('//*[calibre:lower-case(local-name()) = "pagelist"]'):
         for pt in pl.xpath('descendant::*[calibre:lower-case(local-name()) = "pagetarget"]'):
-            pagenum = pt.get('value')
+            # The label is the page name, such as xii, while value is only a number, which calibre itself writes as a counter
+            nl = child_xpath(pt, 'navlabel')
+            texts = child_xpath(nl[0], 'text') if nl else []
+            label = etree.tostring(texts[0], method='text', encoding='unicode', with_tail=False) if texts else ''
+            pagenum = ' '.join(label.split()) or pt.get('value')
             if pagenum:
                 href = pt.xpath('descendant::*[calibre:lower-case(local-name()) = "content"]/@src')
                 if href:
@@ -208,6 +212,80 @@ def parse_ncx(container: Container, ncx_name: str) -> TOC:
                     frag = urlparse(href[0]).fragment or None
                     toc_root.page_list.append({'dest': dest, 'pagenum': pagenum, 'frag': frag})
     return toc_root
+
+
+#: Values of the class attribute of an NCX navList that correspond to EPUB 3 nav types
+NAV_LIST_TYPES = frozenset(('loi', 'lot', 'loa', 'lov'))
+
+
+class NavList(NamedTuple):
+    title: str
+    #: The class of the navList, if it is a known EPUB 3 nav type
+    ntype: str | None
+    #: Entries with the keys dest, frag and title
+    entries: list[NavEntry]
+
+
+def ncx_label(node: _Element) -> str:
+    nl = child_xpath(node, 'navlabel')
+    texts = child_xpath(nl[0], 'text') if nl else []
+    label = etree.tostring(texts[0], method='text', encoding='unicode', with_tail=False) if texts else ''
+    return ' '.join(label.split())
+
+
+def parse_ncx_nav_lists(container: Container, ncx_name: str) -> list[NavList]:
+    """Return the supplementary navigation lists (navList), such as lists of
+    illustrations, in the specified NCX"""
+    root = container.parsed(ncx_name)
+    assert isinstance(root, etree._Element)
+    ans = []
+    for nl in root.xpath('//*[calibre:lower-case(local-name()) = "navlist"]'):
+        entries: list[NavEntry] = []
+        for nt in child_xpath(nl, 'navtarget'):
+            href = nt.xpath('descendant::*[calibre:lower-case(local-name()) = "content"]/@src')
+            if href:
+                entries.append({
+                    'dest': container.href_to_name(href[0], base=ncx_name),
+                    'frag': urlparse(href[0]).fragment or None,
+                    'title': ncx_label(nt),
+                })
+        if entries:
+            ntype = (nl.get('class') or '').strip().lower()
+            ans.append(NavList(ncx_label(nl), ntype if ntype in NAV_LIST_TYPES else None, entries))
+    return ans
+
+
+def add_nav_lists(container: Container, nav_lists: Iterable[NavList]) -> None:
+    """Add the specified navigation lists to the nav document as extra <nav> elements"""
+    tocname = find_existing_nav_toc(container)
+    if tocname is None:
+        return
+    root = container.parsed(tocname)
+    assert isinstance(root, etree._Element)
+    body = first_child(root, XHTML('body'))
+    if body is None:
+        return
+    for nav_list in nav_lists:
+        entries = [e for e in nav_list.entries if e['dest'] is not None and container.has_name(e['dest']) and container.mime_map[e['dest']] in OEB_DOCS]
+        if not entries:
+            continue
+        nav = body.makeelement(XHTML('nav'))
+        body.append(nav)
+        if nav_list.ntype:
+            nav.set(f'{{{EPUB_NS}}}type', nav_list.ntype)
+        if nav_list.title:
+            h = nav.makeelement(XHTML('h1'))
+            h.text = nav_list.title
+            nav.append(h)
+        ol = nav.makeelement(XHTML('ol'))
+        nav.append(ol)
+        for entry in entries:
+            a = create_nav_li(container, ol, entry, tocname)
+            a.text = entry['title'] or None
+        pretty_xml_tree(nav)
+        collapse_li(nav)
+        nav.tail = '\n'
+    container.dirty(tocname)
 
 
 def add_from_li(container: Container, li: _Element, parent: TOC, nav_name: str) -> TOC:
@@ -523,10 +601,8 @@ def from_links(container: Container) -> TOC:
     """
     Generate a Table of Contents from links in the book.
     """
-    toc = TOC()
+    candidates = TOC()
     link_path = XPath('//h:a[@href]')
-    seen_titles: set[str] = set()
-    seen_dests: set[tuple[str | None, str | None]] = set()
     for name, is_linear in container.spine_names:
         root = container.parsed(name)
         assert isinstance(root, etree._Element)
@@ -541,27 +617,46 @@ def from_links(container: Container) -> TOC:
             else:
                 href, _, frag = href.partition('#')
                 dest = container.href_to_name(href, base=name)
-            frag = frag or None
-            if (dest, frag) in seen_dests:
-                continue
-            seen_dests.add((dest, frag))
-            text = elem_to_toc_text(a)
-            if text in seen_titles:
-                continue
-            seen_titles.add(text)
-            toc.add(text, dest, frag=frag)
-    verify_toc_destinations(container, toc)
-    for child in toc:
-        if not child.dest_exists:
-            toc.remove(child)
+            candidates.add(elem_to_toc_text(a), dest, frag=frag or None)
+    verify_toc_destinations(container, candidates)
+    # Only links that are accepted count when checking for duplicate titles
+    # and destinations, so that a broken or duplicate link does not cause a
+    # later valid link to be discarded
+    toc = TOC()
+    seen_titles: set[str | None] = set()
+    seen_dests: set[tuple[str | None, str | None]] = set()
+    for child in candidates:
+        if not child.dest_exists or (child.dest, child.frag) in seen_dests or child.title in seen_titles:
+            continue
+        seen_dests.add((child.dest, child.frag))
+        seen_titles.add(child.title)
+        toc.add(child.title, child.dest, frag=child.frag).dest_exists = True
     return toc
+
+
+# Tags whose contents are not displayed as text
+_invisible_tags = frozenset({'script', 'style', 'noscript', 'template', 'head', 'title', 'meta', 'link'})
+# Tags that group blocks, whose first block should be used instead of all their text
+_container_tags = frozenset({'div', 'section', 'article', 'header', 'footer', 'main', 'aside', 'nav', 'figure', 'blockquote', 'hgroup'})
+
+
+def has_direct_text(node: _Element) -> bool:
+    return bool((node.text or '').strip()) or any((child.tail or '').strip() for child in node)
 
 
 def find_text(node: _Element) -> str | None:
     LIMIT = 200
     pat = re.compile(r'\s+')
     for child in node:
-        if isinstance(child, etree._Element):
+        # Comments and processing instructions are also instances of _Element, but their tag is not a string
+        if isinstance(child, etree._Element) and isinstance(child.tag, str):
+            tag = barename(child.tag).lower()
+            if tag in _invisible_tags:
+                continue
+            if tag in _container_tags and not has_direct_text(child):
+                if text := find_text(child):
+                    return text
+                continue
             text = xml2text(child).strip()
             text = pat.sub(' ', text)
             if len(text) < 1:
@@ -912,6 +1007,10 @@ def set_landmarks(container: Container, root: _Element, tocname: str, landmarks:
             a = create_nav_li(container, ol, entry, tocname)
             a.set(f'{{{EPUB_NS}}}type', etype)
             a.text = entry['title'] or None
+    if not len(ol):
+        # An empty list is invalid and the landmarks nav is optional
+        extract(nav)
+        return
     restore_nav_ids(container, root, tocname, nav, saved_ids)
     pretty_xml_tree(nav)
     collapse_li(nav)
@@ -979,9 +1078,13 @@ def commit_nav_toc(
             if dest is not None and container.has_name(dest) and container.mime_map[dest] in OEB_DOCS:
                 a = create_nav_li(container, ol, entry, tocname)
                 a.text = str(entry['pagenum'])
-        restore_nav_ids(container, root, tocname, nav, saved_page_list_ids)
-        pretty_xml_tree(nav)
-        collapse_li(nav)
+        if len(ol):
+            restore_nav_ids(container, root, tocname, nav, saved_page_list_ids)
+            pretty_xml_tree(nav)
+            collapse_li(nav)
+        else:
+            # An empty list is invalid and the page-list nav is optional
+            extract(nav)
     container.replace(tocname, root)
 
 
@@ -1071,7 +1174,10 @@ def toc_to_html(toc: TOC, container: Container, toc_name: str | None, title: str
 
 def create_inline_toc(container: Container, title: str | None = None) -> str | None:
     """
-    Create an inline (HTML) Table of Contents from an existing NCX Table of Contents.
+    Create an inline (HTML) Table of Contents from the existing Table of
+    Contents of the book. For EPUB 2 books, this is the NCX. For EPUB 3
+    books, the navigation document is used, falling back to the NCX if the
+    navigation document has no entries.
 
     :param title: The title for this table of contents.
     """
@@ -1091,7 +1197,7 @@ def create_inline_toc(container: Container, title: str | None = None) -> str | N
     raw = serialize(html, 'text/html')
     if name is None:
         name, c = 'toc.xhtml', 0
-        while container.has_name(name):
+        while container.has_name_case_insensitive(name) or container.manifest_has_name(name):
             c += 1
             name = f'toc{c}.xhtml'
         container.add_file(name, raw, spine_index=0)

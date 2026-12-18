@@ -301,7 +301,8 @@ class ModifyCSSGroupBox(DeviceOptionsGroupBox):
                 'When sending a book, the driver adds the contents of {0} to all stylesheets in the book. '
                 'This file is searched for in the root folder of the main memory of the device. '
                 'As well as this, if the file contains settings for "orphans" or "widows", '
-                'these are removed from all styles in the original stylesheet.'
+                'these are removed from all styles in the original stylesheet. '
+                'Similarly, if it contains any @page rules, all @page rules in the original stylesheet are removed.'
             ).format(device.KOBO_EXTRA_CSSFILE),
         )
         la.setWordWrap(True)
@@ -328,7 +329,8 @@ class ModifyCSSGroupBox(DeviceOptionsGroupBox):
         self.dev_list.setCurrentRow(0)
         self.dev_list.currentItemChanged.connect(self.current_device_changed)
         self.current_device_changed()
-        self.clear_button = b = QPushButton(_('&Clear all model specific CSS'))
+        self.clear_button = b = QPushButton(_('&Clear all CSS'))
+        b.setToolTip(_('Clear the CSS for all entries above, including the one for All models'))
         l.addWidget(b)
         b.clicked.connect(self.clear_all_css)
 
@@ -546,7 +548,7 @@ class CollectionsGroupBox(DeviceOptionsGroupBox):
 
         self.setCheckable(True)
         self.setChecked(device.get_pref('manage_collections'))
-        self.setToolTip(wrap_msg(_('Create new collections on the Kobo if they do not exist. This is only for firmware V2.0.0 or later.')))
+        self.setToolTip(wrap_msg(_('Manage collections on the Kobo using the specified columns or template. This is only for firmware V2.0.0 or later.')))
 
         self.use_collections_columns_checkbox = create_checkbox(
             _('Collections columns:'),
@@ -883,9 +885,8 @@ class AdvancedGroupBox(DeviceOptionsGroupBox):
                 'to perform full read-write functionality - Here be Dragons!! '
                 'Enable only if you are comfortable with restoring your kobo '
                 'to factory defaults and testing software. '
-                'This driver supports firmware V2.x.x and DBVersion up to '
-            )
-            + str(device.supported_dbversion),
+                'This driver supports firmware up to V{0}.{1}.x and DBVersion up to {2}.'
+            ).format(*device.max_supported_fwversion[:2], device.supported_dbversion),
             device.get_pref('support_newer_firmware'),
         )
 

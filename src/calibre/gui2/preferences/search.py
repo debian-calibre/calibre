@@ -42,9 +42,11 @@ class ConfigWidget(ConfigWidgetBase, Ui_Form):
         r('limit_search_columns_to', prefs, setting=CommaSeparatedList, choices=fl)
         self.clear_history_button.clicked.connect(self.clear_histories)
         self.opt_use_primary_find_in_search.setToolTip(
-            _('Searching will ignore accents on characters as well as punctuation and spaces.\nSo for example: {0} will match {1}').format(
-                'Penasthumb', 'Peña’s Thumb'
-            )
+            _(
+                'Searching will ignore accents on characters as well as punctuation and spaces.\nSo for example: {0} will match {1}.\n'
+                'Which characters are considered variants of each other depends on the language used for sorting,'
+                ' for example, in Spanish n and {2} are different letters.'
+            ).format('Cafenoir', 'Café Noir', 'ñ')
         )
         self.gst_explanation.setText(
             '<p>'
@@ -181,7 +183,7 @@ class ConfigWidget(ConfigWidgetBase, Ui_Form):
         else:
             orig_name = ''
         if name != orig_name:
-            if name in self.db.field_metadata.get_search_terms() and name not in self.orig_gst_keys:
+            if (orig_name and name in self.gst) or (name in self.db.field_metadata.get_search_terms() and name not in self.orig_gst_keys):
                 return error_dialog(
                     self.gui,
                     _('Grouped search terms'),
@@ -314,7 +316,7 @@ class ConfigWidget(ConfigWidgetBase, Ui_Form):
             history.set('lineedit_history_' + key, [])
         from calibre.gui2.viewer.config import vprefs
 
-        for k in ('search', 'highlights'):
+        for k in ('search', 'highlights-search'):
             vprefs.set(f'saved-{k}-settings', {})
         from calibre.gui2.ui import get_gui
 

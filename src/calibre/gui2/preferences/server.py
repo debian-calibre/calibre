@@ -49,7 +49,7 @@ from calibre.gui2.widgets import HistoryLineEdit
 from calibre.srv.code import custom_list_template as default_custom_list_template
 from calibre.srv.embedded import custom_list_template, search_the_net_urls
 from calibre.srv.library_broker import load_gui_libraries
-from calibre.srv.loop import parse_trusted_ips
+from calibre.srv.loop import IncompleteSSLConfig, InvalidSSLConfig, check_ssl_config, create_ssl_context, parse_trusted_ips
 from calibre.srv.opts import change_settings, options, server_config
 from calibre.srv.users import UserManager, create_user_data, validate_password, validate_username
 from calibre.utils.icu import primary_sort_key
@@ -1414,15 +1414,11 @@ class ConfigWidget(ConfigWidgetBase):
             self.start_server()
 
     def test_server(self) -> None:
-        from calibre.utils.network import format_addr_for_url, get_fallback_server_addr
-
-        prefix = self.advanced_tab.get('url_prefix') or ''
-        protocol = 'https' if self.advanced_tab.has_ssl else 'http'
-        addr = self.advanced_tab.get('listen_on') or get_fallback_server_addr()
-        assert isinstance(addr, str)
-        addr = {'0.0.0.0': '127.0.0.1', '::': '::1'}.get(addr, addr)
-        url = f'{protocol}://{format_addr_for_url(addr)}:{self.main_tab.opt_port.value()}{prefix}'
-        open_url(QUrl(url))
+        # Open the URL of the running server, not one built from the
+        # possibly changed but not yet applied settings in this dialog
+        if self.server is None or not self.server.is_running:
+            return
+        open_url(QUrl(self.server.local_url))
 
     def view_server_logs(self) -> None:
         from calibre.srv.embedded import log_paths
@@ -1497,6 +1493,24 @@ class ConfigWidget(ConfigWidgetBase):
                     show=True,
                 )
                 self.tabs_widget.setCurrentWidget(self.users_tab)
+                return False
+        # The SSL options use Path widgets whose values are str | None
+        certfile = cast('str | None', self.advanced_tab.get('ssl_certfile'))
+        keyfile = cast('str | None', self.advanced_tab.get('ssl_keyfile'))
+        try:
+            check_ssl_config(certfile, keyfile)
+        except IncompleteSSLConfig as e:
+            error_dialog(self, _('Incomplete SSL settings'), str(e), show=True)
+            self.tabs_widget.setCurrentWidget(self.advanced_tab)
+            return False
+        if certfile and keyfile:
+            # Validate the certificate and key before saving the settings, so
+            # that a running server is not stopped only to fail to restart
+            try:
+                create_ssl_context(certfile, keyfile)
+            except InvalidSSLConfig as e:
+                error_dialog(self, _('Invalid SSL settings'), str(e), show=True)
+                self.tabs_widget.setCurrentWidget(self.advanced_tab)
                 return False
         if settings['trusted_ips']:
             try:

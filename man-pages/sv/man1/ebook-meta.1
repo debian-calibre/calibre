@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-META" "1" "december 04, 2026" "9.20.0" "calibre"
+.TH "EBOOK-META" "1" "december 18, 2026" "9.21.0" "calibre"
 .SH NAME
 ebook-meta \- ebook-meta
 .INDENT 0.0
@@ -40,15 +40,26 @@ ebook\-meta ebook_file [options]
 .UNINDENT
 .UNINDENT
 .sp
-Läs/skriv metadata från/till e\-boksfiler.
+Läs metadata från eller skriv metadata till e\-boksfiler.
 .sp
-Format som stöds för läsning av metadata: azw, azw1, azw3, azw4, cb7, cbc, cbr, cbz, chm, docx, epub, fb2, fbz, html, htmlz, imp, kepub, lit, lrf, lrx, mobi, odt, oebzip, opf, pdb, pdf, pml, pmlz, pobi, prc, rar, rb, rtf, snb, tpz, txt, txtz, updb, zip
+Format som stöds för läsning av metadata: azw, azw1, azw3, azw4, cb7, cbc, cbr, cbz, chm, djv, djvu, docx, epub, fb2, fbz, html, htmlz, imp, kepub, lit, lrf, lrx, mobi, odt, oebzip, opf, pdb, pdf, pml, pmlz, pobi, prc, rar, rb, rtf, snb, tpz, txt, txtz, updb, zip
 .sp
 Format som stöds för skrivning av metadata: azw, azw1, azw3, azw4, docx, epub, fb2, fbz, htmlz, kepub, lrf, mobi, odt, pdb, pdf, prc, rtf, tpz, txtz
 .sp
-Olika filtyper stöder olika slags metadata. Om du försöker ange
-metadata för en filtyp som inte stöder dem ignoreras dessa metadata
-utan något meddelande.
+Olika filtyper stöder olika typer av metadata. Om du försöker ange metadata
+som filtypen inte stöder ignoreras dessa utan något meddelande.
+.sp
+Om du vill ta bort kommentarer, utgivare, serie, betyg, taggar, bokens
+producent, språk eller publiceringsdatum ur en fil anger du ett tomt värde
+för respektive fält, till exempel \fB\-\-tags \(dq\(dq\fP för att ta bort taggarna.
+Vilka fält som går att ta bort beror på filtypen.
+.sp
+Om en OPF\-fil med samma basnamn som e\-boken finns i samma mapp, till
+exempel book.opf bredvid book.epub, har metadata i OPF\-filen företräde
+framför metadata som är inbäddade i e\-boken. Det gäller även vid skrivning.
+Om du ändrar ett enda fält kan därför även andra metadata från OPF\-filen
+skrivas till e\-boken. Om du bara vill läsa eller redigera inbäddade metadata
+ska du arbeta med en kopia av e\-boken i en mapp utan motsvarande OPF\-fil.
 .sp
 När du skickar argument som innehåller blanksteg till \fBebook\-meta\fP ska du omge argumenten med citattecken. Till exempel: \(dq/some path/with spaces\(dq
 .SH [ALTERNATIV]
@@ -95,12 +106,12 @@ Tillåt inte standardomslag som skapas genom att återge den första sidan, vilk
 .INDENT 0.0
 .TP
 .B \-\-from\-opf
-Läs metadata från den angivna OPF\-filen och använd dem som metadata i e\-boken. Metadata som anges på kommandoraden kommer att åsidosätta metadata som lästs från OPF\-filen
+Läs metadata från den angivna OPF\-filen och använd dem för att ange metadata i e\-boken. Metadata som anges på kommandoraden har företräde framför metadata från OPF\-filen. Taggar från OPF\-filen slås samman med befintliga taggar i e\-boken. Om du vill ersätta de befintliga taggarna anger du även hela listan med taggar med \fB\-\-tags\fP\&.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-get\-cover
-Hämta omslag från e\-bok och spara det som den angivna filen.
+Hämta omslaget från e\-boken och spara det i den angivna filen. Om e\-boken saknar omslag visas ett meddelande. Den angivna filen skapas eller ändras då inte.
 .UNINDENT
 .INDENT 0.0
 .TP

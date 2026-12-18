@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SERVER" "1" "december 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SERVER" "1" "december 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-server \- calibre-server
 .INDENT 0.0
@@ -70,12 +70,12 @@ Ladda om servern automatiskt när källkoden ändras. Användbart vid utveckling
 .INDENT 0.0
 .TP
 .B \-\-ban\-after
-Antal misslyckade inloggningar för uteslutningar.   Antal misslyckade inloggningsförsök varefter en IP\-adress är utesluten
+Antal misslyckade inloggningsförsök före blockering.        Antalet misslyckade inloggningsförsök som krävs för att en IP\-adress ska blockeras
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-ban\-for
-Uteslut IP\-adresser som har upprepade misslyckade inloggningsförsök.        Blockerar tillfälligt åtkomst från IP\-adresser med upprepade misslyckade inloggningsförsök. Blockeringen varar i det angivna antalet minuter. Detta motverkar försök att gissa lösenord. Om värdet är noll sker ingen blockering.
+Blockera IP\-adresser efter upprepade misslyckade inloggningsförsök.         Blockerar tillfälligt åtkomst från IP\-adresser med upprepade misslyckade inloggningsförsök. Blockeringen varar i det angivna antalet minuter. Detta motverkar försök att gissa lösenord. Om värdet är noll sker ingen blockering.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -100,7 +100,7 @@ Kör process i bakgrunden som en demon (endast Linux).
 .INDENT 0.0
 .TP
 .B \-\-displayed\-fields
-Begränsa användardefinierade fält som ska visas.    Kommaseparerad lista över användardefinierade metadatafält som innehållsservern visar i vyerna /opds och /mobile. Om du anger detta alternativ visas inga fält som saknas i listan. Till exempel: my_rating,my_tags
+Begränsa användardefinierade fält som ska visas.    Kommaseparerad lista över användardefinierade metadatafält som innehållsservern visar i vyerna /opds och /mobile. Om du anger detta alternativ visas inga fält som saknas i listan. Till exempel: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -115,7 +115,7 @@ Lösenordsbaserad autentisering för att komma åt servern.    Normalt är serve
 .INDENT 0.0
 .TP
 .B \-\-enable\-fallback\-to\-detected\-interface, \-\-disable\-fallback\-to\-detected\-interface
-Använd ett automatiskt identifierat gränssnitt som reserv.  Om servern av någon anledning inte kan binda till gränssnittet som anges i alternativet listen_on, kommer den att försöka identifiera ett gränssnitt som ansluter till omvärlden och binda till det. Som standard är det här alternativet aktiverat.
+Använd ett automatiskt identifierat gränssnitt som reserv.  Om servern inte kan lyssna på det nätverksgränssnitt som anges med listen_on försöker den hitta ett annat gränssnitt med anslutning till omvärlden och lyssna där. Det kan göra servern åtkomlig via andra gränssnitt än du avsett, till exempel om du har satt listen_on till 127.0.0.1 för att begränsa åtkomsten till den lokala datorn. Inställningen har ingen effekt om listen_on inte har angetts. Som standard är det här alternativet inaktiverat.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -145,7 +145,7 @@ visa denna hjälptext och avsluta
 .INDENT 0.0
 .TP
 .B \-\-ignored\-fields
-Ignorerade användardefinierade metadatafält.        Kommaseparerad lista över användardefinierade metadatafält som innehållsservern inte visar i vyerna /opds och /mobile. Till exempel: my_rating,my_tags
+Ignorerade användardefinierade metadatafält.        Kommaseparerad lista över användardefinierade metadatafält som innehållsservern inte visar i vyerna /opds och /mobile. Till exempel: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -185,12 +185,12 @@ Största loggfilstorlek (i MB).      Den största tillåtna storleken på loggfi
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-items
-Högst antal böcker i OPDS\-flöden.   Högsta antalet böcker som servern kommer att returnera i ett enskilt OPDS\-anskaffningsflöde.
+Högst antal böcker i OPDS\-flöden.   The maximum number of books that the server will return in a single OPDS acquisition feed. This also limits the number of entries, such as authors, tags or first letter groups, in a single page of category feeds.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-ungrouped\-items
-Högst antal ogrupperade poster i OPDS\-flöden.       Gruppera poster i kategorier som författare/taggar efter första bokstaven när det finns fler än det här antalet poster. Ange noll för att inaktivera.
+Högst antal ogrupperade poster i OPDS\-flöden.       Gruppera poster efter första bokstaven i kategorier som författare och taggar när antalet poster överstiger det angivna värdet. Ange noll för att stänga av grupperingen.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -225,12 +225,12 @@ Total tid i sekunder att vänta på ren avstängning.
 .INDENT 0.0
 .TP
 .B \-\-ssl\-certfile
-Sökväg till SSL\-certifikatfil.
+Sökväg till SSL\-certifikatfilen.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-ssl\-keyfile
-Sökväg till privat SSL\-nyckelfil.
+Sökväg till filen med den privata SSL\-nyckeln.
 .UNINDENT
 .INDENT 0.0
 .TP

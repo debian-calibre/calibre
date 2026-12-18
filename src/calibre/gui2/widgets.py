@@ -110,6 +110,9 @@ class FilenamePattern(QWidget, Ui_Form):  # {{{
     def __init__(self, parent: QWidget | None) -> None:
         QWidget.__init__(self, parent)
         self.setupUi(self)
+        # Can be set to a function returning the current, possibly not yet
+        # saved, value of the swap author names setting for use when testing
+        self.get_swap_author_names: Callable[[], bool] | None = None
         try:
             self.help_label.setText(self.help_label.text() % localize_user_manual_link('https://manual.calibre-ebook.com/regexp.html'))
         except TypeError:
@@ -162,13 +165,27 @@ class FilenamePattern(QWidget, Ui_Form):  # {{{
         from calibre.ebooks.metadata import authors_to_string
         from calibre.ebooks.metadata.meta import metadata_from_filename
 
+        # Clear the results of any previous test so they are not mistaken for
+        # the results of this one
+        for w in (self.title, self.authors, self.series, self.series_index, self.publisher, self.pubdate, self.isbn, self.comments):
+            w.setText('')
         fname = str(self.filename.text())
         ext = os.path.splitext(fname)[1][1:].lower()
-        if ext not in BOOK_EXTENSIONS:
+        if not ext:
             return warning_dialog(
                 self,
                 _('Test file name invalid'),
                 _('The file name <b>%s</b> does not appear to end with a file extension. It must end with a file  extension like .epub or .mobi') % fname,
+                show=True,
+            )
+        if ext not in BOOK_EXTENSIONS:
+            return warning_dialog(
+                self,
+                _('Test file name invalid'),
+                _(
+                    'The file extension <b>.{0}</b> of the file name <b>{1}</b> is not a recognized e-book file extension.'
+                    ' Use a file extension like .epub or .mobi'
+                ).format(ext, fname),
                 show=True,
             )
 
@@ -177,7 +194,8 @@ class FilenamePattern(QWidget, Ui_Form):  # {{{
         except Exception as err:
             error_dialog(self, _('Invalid regular expression'), _('Invalid regular expression: %s') % err).exec()
             return
-        mi = metadata_from_filename(fname, pat)
+        swap_author_names = None if self.get_swap_author_names is None else self.get_swap_author_names()
+        mi = metadata_from_filename(fname, pat, swap_author_names=swap_author_names)
         if mi.title:
             self.title.setText(mi.title)
         else:
@@ -213,8 +231,9 @@ class FilenamePattern(QWidget, Ui_Form):  # {{{
     def pattern(self) -> re.Pattern[str]:
         re_line_edit = self.re.lineEdit()
         assert re_line_edit is not None
-        pat = str(re_line_edit.text())
-        return re.compile(pat)
+        from calibre.ebooks.metadata.meta import compile_filename_pattern
+
+        return compile_filename_pattern(str(re_line_edit.text()))
 
     def commit(self) -> str:
         pat = self.pattern().pattern

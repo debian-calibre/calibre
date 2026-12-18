@@ -70,6 +70,7 @@ class HTMLInput(InputFormatPlugin):
                 'files into a standard folder hierarchy. Only use this option '
                 'if you know what you are doing as it can result in various '
                 'nasty side effects in the rest of the conversion pipeline.'
+                ' This option is only supported when the input is an OPF file, not an HTML file.'
             ),
         ),
         OptionRecommendation(
@@ -107,9 +108,9 @@ class HTMLInput(InputFormatPlugin):
         if file_ext != 'opf':
             if opts.dont_package:
                 raise ValueError('The --dont-package option is not supported for an HTML input file')
-            from calibre.ebooks.metadata.html import get_metadata
+            from calibre.ebooks.metadata.html import get_metadata_
 
-            mi = get_metadata(stream)
+            mi = get_metadata_(stream.read(), encoding=opts.input_encoding)
             if fname:
                 from calibre.ebooks.metadata.meta import metadata_from_filename
 

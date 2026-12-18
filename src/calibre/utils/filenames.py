@@ -242,7 +242,7 @@ def case_preserving_open_file(path: str | bytes, mode: str | None = 'wb', mkdir_
         ans = fpath = cpath
     else:
         fname = components[-1]
-        ans = open(os.path.join(cpath, fname), mode)  # ruff: ignore[open-file-with-context-handler]
+        ans = open(os.path.join(cpath, fname), mode)  # ruff: ignore[open-file-without-context-manager]
         # Ensure file and all its metadata is written to disk so that subsequent
         # listdir() has file name in it. I don't know if this is actually
         # necessary, but given the diversity of platforms, best to be safe.
@@ -471,19 +471,6 @@ class WindowsAtomicFolderMove:
                 if not raw:
                     break
                 f.write(raw)
-
-    def release_file(self, path: str) -> None:
-        "Release the lock on the file pointed to by path. Will also release the lock on any hardlinks to path"
-        key = None
-        for p, h in self.handle_map.items():
-            if samefile_windows(path, p):
-                key = (p, h)
-                break
-        if key is not None:
-            key[1].close()
-            remove = [f for f, h in self.handle_map.items() if h is key[1]]
-            for x in remove:
-                self.handle_map.pop(x)
 
     def close_handles(self) -> None:
         for h in self.handle_map.values():
@@ -803,8 +790,6 @@ def clone_file_metadata(src_fd: int, dest_fd: int, dest_name: str = '') -> None:
     if hasattr(os, 'fchown'):
         import errno
         import stat
-
-        from calibre.utils.filenames import format_permissions
 
         st = os.stat(src_fd)
         try:

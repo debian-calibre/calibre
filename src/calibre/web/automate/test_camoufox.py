@@ -1120,6 +1120,20 @@ class TestCamoufoxKeyboard(unittest.TestCase):
         self.assertFalse(camoufox.has_repeated_keys('', ''))
         self.assertFalse(camoufox.has_repeated_keys('edited', 'EDITED'))
         self.assertFalse(camoufox.has_repeated_keys('5551234', '555-1234'))
+        # A backspace correcting a mistake that repeated, deleting the
+        # character in front of the mistake too, or that was dropped, leaving
+        # the mistake behind
+        self.assertTrue(camoufox.has_repeated_keys('corrected', 'correced', (7,)))
+        self.assertTrue(camoufox.has_repeated_keys('corrected', 'corred', (7,)))
+        self.assertTrue(camoufox.has_repeated_keys('corrected', 'correctwed', (7,)))
+        # but only where a mistake was corrected
+        self.assertFalse(camoufox.has_repeated_keys('corrected', 'correced'))
+        self.assertFalse(camoufox.has_repeated_keys('corrected', 'correced', (3,)))
+        self.assertFalse(camoufox.has_repeated_keys('corrected', 'correctwed', (3,)))
+        self.assertFalse(camoufox.has_repeated_keys('555-1234', '5551234', (5,)))
+        K = camoufox.Keystroke
+        plan = [K(key, '' if key == 'Backspace' else key, 0, 0) for key in ('a', 'x', 'Backspace', 'b', 'é', 'w', 'Backspace', 'c')]
+        self.assertEqual(camoufox.corrected_offsets(plan), (1, 3))
 
     def test_hands_and_neighbours(self) -> None:
         self.assertEqual(camoufox.key_hand('f'), 'left')
@@ -1568,7 +1582,7 @@ class TestCamoufoxBrowser(unittest.TestCase):
         self.run_shared(check)
 
     def test_new_page_not_answered(self) -> None:
-        "A Browser.newPage that is not answered in time is asked again, and the tab it creates late is closed"
+        "A Browser.newPage that is not answered in time is asked again, and whichever of the tabs created is not used is closed"
 
         async def check(browser: camoufox.Browser) -> None:
             connection = browser.connection
@@ -1610,6 +1624,116 @@ class TestCamoufoxBrowser(unittest.TestCase):
             self.assertEqual(set(browser.open_pages) - before, {page})
             self.assertEqual(await browser.popup_pages(), ())
             self.assertEqual(await page.evaluate('1 + 1'), 2)
+
+        self.run_shared(check)
+
+    def test_new_page_never_ready(self) -> None:
+        "A new tab that never becomes ready is closed and another one asked for"
+
+        async def check(browser: camoufox.Browser) -> None:
+            handle_event = camoufox.Page.handle_event
+            wait_until_ready = camoufox.Page.wait_until_ready
+            before = set(browser.open_pages)
+            dropped: list[camoufox.Page] = []
+
+            def is_dropped(page: camoufox.Page) -> bool:
+                # The first new tab, which is either sent Page.ready or waited
+                # on first, depending on whether Page.ready arrives before
+                # Browser.newPage is answered
+                if not dropped and page not in before:
+                    dropped.append(page)
+                return bool(dropped) and dropped[0] is page
+
+            def drop_first_ready(page: camoufox.Page, method: str, params: dict[str, Any]) -> None:
+                if method == 'Page.ready' and is_dropped(page):
+                    return
+                handle_event(page, method, params)
+
+            def wait_briefly_for_first(page: camoufox.Page, timeout: float = camoufox.DEFAULT_TIMEOUT) -> Awaitable[None]:
+                # Only the wait for the tab that never becomes ready is short,
+                # asking for tabs and waiting for the others to attach and
+                # become ready is given long enough even on slow CI machines,
+                # where these can take longer than a short timeout, making
+                # every attempt time out.
+                return wait_until_ready(page, min(timeout, 0.5) if is_dropped(page) else timeout)
+
+            with (
+                patch.object(camoufox, 'NEW_PAGE_ATTEMPT_TIMEOUT', 30),
+                patch.object(camoufox.Page, 'handle_event', drop_first_ready),
+                patch.object(camoufox.Page, 'wait_until_ready', wait_briefly_for_first),
+            ):
+                page = await browser.new_page(timeout=60)
+            self.assertEqual(len(dropped), 1)
+            self.assertIsNot(dropped[0], page)
+            await asyncio.wait_for(asyncio.gather(*browser.closing_abandoned), 30)
+            self.assertTrue(dropped[0].closed)
+            self.assertEqual(set(browser.open_pages) - before, {page})
+            self.assertEqual(await browser.popup_pages(), ())
+            self.assertEqual(await page.evaluate('1 + 1'), 2)
+            await page.close()
+
+        self.run_shared(check)
+
+    def test_new_page_slow_to_be_ready(self) -> None:
+        "A new tab slower to become ready than an attempt allows is still used, rather than given up on"
+
+        async def check(browser: camoufox.Browser) -> None:
+            handle_event = camoufox.Page.handle_event
+            loop = asyncio.get_running_loop()
+            before = set(browser.open_pages)
+            connection = browser.connection
+            real_request = connection.request
+            replies: list[asyncio.Future[dict[str, Any]]] = []
+            held: list[tuple[camoufox.Page, str, dict[str, Any]]] = []
+
+            def first_target() -> str:
+                # The first tab becomes ready only once another has been
+                # asked for, and no later one ever does, so the new tab can
+                # only be had by waiting on the first beyond the time an
+                # attempt allows. This depends on the order of events rather
+                # than on how fast the machine is.
+                if len(replies) < 2 or not replies[0].done() or replies[0].cancelled() or replies[0].exception() is not None:
+                    return ''
+                return str((replies[0].result().get('result') or {}).get('targetId') or '')
+
+            def release() -> None:
+                if target := first_target():
+                    for item in [h for h in held if h[0].target_id == target]:
+                        held.remove(item)
+                        loop.call_soon(handle_event, *item)
+
+            def delay_ready(page: camoufox.Page, method: str, params: dict[str, Any]) -> None:
+                if method == 'Page.ready':
+                    held.append((page, method, params))
+                    release()
+                    return
+                handle_event(page, method, params)
+
+            def request(method: str, params: Mapping[str, Any] | None = None, session_id: str = '') -> tuple[int, asyncio.Future[dict[str, Any]]]:
+                message_id, reply = real_request(method, params, session_id)
+                if method == 'Browser.newPage':
+                    replies.append(reply)
+                    reply.add_done_callback(lambda _: release())
+                    release()
+                return message_id, reply
+
+            with (
+                patch.object(camoufox, 'NEW_PAGE_ATTEMPT_TIMEOUT', 0.2),
+                patch.object(camoufox.Page, 'handle_event', delay_ready),
+                patch.object(connection, 'request', request),
+            ):
+                page = await browser.new_page(timeout=30)
+            self.assertFalse(page.closed)
+            self.assertGreaterEqual(len(replies), 2)
+            self.assertEqual(page.target_id, first_target())
+            # Any other tab asked for is closed, one whose request was still
+            # unanswered only once the answer arrives
+            await asyncio.wait_for(asyncio.gather(*replies), 30)
+            await asyncio.wait_for(asyncio.gather(*browser.closing_abandoned), 30)
+            self.assertEqual(set(browser.open_pages) - before, {page})
+            self.assertEqual(await browser.popup_pages(), ())
+            self.assertEqual(await page.evaluate('1 + 1'), 2)
+            await page.close()
 
         self.run_shared(check)
 
@@ -2016,6 +2140,27 @@ class TestCamoufoxBrowser(unittest.TestCase):
                 await page.fill('#text', 'corrected', mistakes=1.0)
             self.assertEqual(await page.evaluate('document.getElementById("text").value'), 'corrected')
 
+            # and a backspace correcting a mistake that the browser auto
+            # repeats, deleting the character in front of the mistake as well,
+            # is noticed and the text typed again
+            backspaces: list[str] = []
+
+            async def down_repeating_backspace(key: str, *, repeat: bool = False) -> None:
+                await down(key, repeat=repeat)
+                if key == 'Backspace':
+                    backspaces.append(key)
+                    if len(backspaces) == 3:
+                        await down(key, repeat=True)
+
+            with (
+                patch.object(camoufox, 'MISTAKE_NOTICE', (0.01, 0.02)),
+                patch.object(camoufox, 'MISTAKE_REPAIR', (0.01, 0.02)),
+                patch.object(keyboard, 'down', down_repeating_backspace),
+            ):
+                await page.fill('#text', 'corrected', mistakes=1.0)
+            self.assertGreater(len(backspaces), 2 * len('corrected'), 'the text was not typed again')
+            self.assertEqual(await page.evaluate('document.getElementById("text").value'), 'corrected')
+
             # A modifier the browser lets go of before the key it modifies
             # turns select all into a plain key that is typed, which is noticed
             # and select all pressed again, so the text is still replaced
@@ -2074,6 +2219,11 @@ class TestCamoufoxBrowser(unittest.TestCase):
             await page.fill('#text', text)
             self.assertEqual(await page.evaluate('document.getElementById("text").value'), text)
             downs = [e for e in await page.evaluate('window.__keys') if e['type'] == 'keydown']
+            # On a heavily loaded machine fill can see a key come out repeated
+            # and clear the field and type everything again, so only look at
+            # what was typed after the Backspace that cleared it the last time
+            last_clear = max(i for i, e in enumerate(downs) if e['key'] == 'Backspace')
+            downs = [e for e in downs[last_clear + 1 :] if not e['repeat']]
             accented = [e for e in downs if e['key'] == 'é']
             self.assertEqual(len(accented), 1)
             self.assertEqual((accented[0]['code'], accented[0]['keyCode']), ('KeyE', 69))

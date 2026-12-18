@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-12 07:53+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:34+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Japanese (http://app.transifex.com/calibre/calibre/language/ja/)\n"
@@ -38,8 +38,8 @@ msgid ""
 "criteria in the main window. With a single book selected, all books in your "
 "library will be candidates for inclusion in the generated catalog. "
 "Individual books may be excluded by various criteria; see the "
-":ref:`excluded_genres` section below for more information."
-msgstr "ライブラリの *すべて* をカタログ化したい場合、メインウィンドウの中の検索や絞り込み条件はすべて削除してください。ある一冊の本を選択すると、ライブラリ内のすべての本がカタログ化の候補となります。個々の本はさまざまな基準により除外されることがあります。:ref:`excluded_genres` の章を参照してください。"
+":ref:`excluded_books` section below for more information."
+msgstr "ライブラリの *すべて* をカタログ化したい場合、メインウィンドウの中の検索や絞り込み条件はすべて削除してください。ある一冊の本を選択すると、ライブラリ内のすべての本がカタログ化の候補となります。個々の本はさまざまな基準により除外されることがあります。:ref:`excluded_books` の章を参照してください。"
 
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:17
 msgid ""
@@ -86,9 +86,12 @@ msgstr "カタログ: デバイスに自動で送信オプション"
 
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:34
 msgid ""
-"Enabling :guilabel:`Send catalog to device automatically` will download the "
-"generated catalog to a connected device upon completion."
-msgstr ":guilabel:`デバイスにカタログを自動的に送信` を有効にすると、生成したカタログを作成完了時に接続されているデバイスにダウンロードします。"
+"Enabling :guilabel:`Send catalog to device automatically` will send the "
+"generated catalog to a connected device upon completion, or the next time "
+"you connect a device. This requires :guilabel:`Add catalog to library` to "
+"also be enabled. If :guilabel:`Add catalog to library` is disabled, calibre "
+"asks where to save the catalog and does not send it to the device."
+msgstr ":guilabel:`デバイスにカタログを自動的に送信` を有効にすると、生成したカタログを作成完了時、または次にデバイスを接続したときに、接続されているデバイスに送信します。これには :guilabel:`ライブラリにカタログを追加` も有効にする必要があります。:guilabel:`ライブラリにカタログを追加` が無効の場合、calibre はカタログの保存先を尋ね、デバイスには送信しません。"
 
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:37
 msgid "Included sections"
@@ -128,10 +131,11 @@ msgstr ":guilabel:`ジャンル` - リストの中にある個々のジャンル
 
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:49
 msgid ""
-":guilabel:`Recently Added` - all books, sorted in reverse chronological "
-"order. List includes books added in the last 30 days, then a month-by-month "
-"listing of added books."
-msgstr ":guilabel:`最近追加した本` - すべての本が、新しい順に並べ替えられます。リストには過去 30 日以内に追加された本、次いで月ごとに追加された本が含まれます。"
+":guilabel:`Recently Added` - a list of books added in the last 30 days, "
+"newest first, followed by a month-by-month listing of all books, starting "
+"with the most recent month. Within each month, books are grouped by author. "
+"Recently added books appear in both lists."
+msgstr ":guilabel:`最近追加した本` - 過去 30 日以内に追加された本の新しい順のリストと、それに続く、最も新しい月から始まるすべての本の月ごとのリスト。各月の中では、本は著者ごとにまとめられます。最近追加した本は両方のリストに含まれます。"
 
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:50
 msgid ""
@@ -193,19 +197,19 @@ msgid ""
 "are ignored."
 msgstr "最初に一致したルールがプレフィックスを提供します。無効に設定されているルール、または不完全なルールは無視されます。"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:72
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:74
 msgid "Excluded books"
 msgstr "除外する本"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:74
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:76
 msgid "Excluded books in catalog"
 msgstr "カタログで除外する本"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:78
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:80
 msgid "Exclusion rules allow you to specify books that will not be cataloged."
 msgstr "除外ルールを使用すると、カタログ化しない本を指定できます。"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:80
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:82
 msgid ""
 "The checkbox in the first column enables the rule. :guilabel:`Name` is a "
 "rule name that you provide. :guilabel:`Field` is either :guilabel:`Tags` or "
@@ -214,38 +218,47 @@ msgid ""
 "will be excluded from the generated catalog."
 msgstr "最初の列のチェックボックスでルールを有効にします。:guilabel:`名前` は任意に付けるルール名です。:guilabel:`項目` は :guilabel:`タグ` またはライブラリのカスタム列です。:guilabel:`値` は一致する :guilabel:`項目` の内容です。除外ルールが満たされると、その本は生成されるカタログから除外されます。"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:82
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:84
 msgid "Two exclusion rules have been specified in the example above:"
 msgstr "上の例では 2 つの除外ルールが指定されています:"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:84
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:86
 msgid ""
 "The :guilabel:`Catalogs` rule specifies that any book with a "
 ":guilabel:`Catalog` tag will be excluded from the generated catalog."
 msgstr ":guilabel:`Catalogs` ルールは、:guilabel:`Catalog` タグのついた本を生成するカタログから除外するよう指定しています。"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:85
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:87
 msgid ""
 "The :guilabel:`Archived` Books rule specifies that any book with a value of "
 ":guilabel:`Archived` in the custom column :guilabel:`Status` will be "
 "excluded from the generated catalog."
 msgstr ":guilabel:`Archived Books` ルールは、カスタム列 :guilabel:`Status` の値が :guilabel:`Archived` の本を生成されるカタログから除外するよう指定しています。"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:87
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:89
+msgid ""
+"For a custom column, :guilabel:`Value` is a case-insensitive regular "
+"expression that can match part of the value. For example, the pattern "
+"``Archived`` also matches ``Not archived``. To exclude only books whose "
+":guilabel:`Status` is exactly ``Archived``, use ``^Archived$`` as the "
+"pattern."
+msgstr "カスタム列の場合、:guilabel:`値` は大文字・小文字を区別しない正規表現で、値の一部にも一致します。たとえば、パターン ``Archived`` は ``Not archived`` にも一致します。:guilabel:`ステータス` が正確に ``Archived`` である本だけを除外するには、パターンに ``^Archived$`` を使用します。"
+
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:91
 msgid ""
 "All rules are evaluated for every book. Disabled or incomplete rules are "
 "ignored."
 msgstr "すべてのルールはすべての本に対して評価されます。無効に設定されているルール、または不完全なルールは無視されます。"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:92
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:96
 msgid "Excluded genres"
 msgstr "除外するジャンル"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:94
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:98
 msgid "Excluded genres in catalog"
 msgstr "カタログで除外するジャンル"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:98
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:102
 msgid ""
 "When the catalog is generated, tags in your database are used as genres. For"
 " example, you may use the tags ``Fiction`` and ``Nonfiction``. These tags "
@@ -254,41 +267,45 @@ msgid ""
 "in every genre section for which it has a corresponding tag."
 msgstr "カタログが生成されるとき、データベース中のタグがジャンルとして使用されます。たとえばタグ ``Fiction`` および ``Nonfiction`` を使用できます。こうしたタグは生成されたカタログ内でジャンルとなり、割り当てられたタグに基づいてそれぞれのジャンルのリストに本が載せられます。本は、関連付けられたタグを持つジャンルのセクションすべてに載せられます。"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:100
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:104
 msgid ""
 "You may be using certain tags for other purposes, perhaps a + to indicate a "
 "read book, or a bracketed tag like ``[Amazon Freebie]`` to indicate a book's"
 " source. The :guilabel:`Excluded genres` regex allows you to specify tags "
 "that you don't want used as genres in the generated catalog. The default "
-"exclusion regex pattern ``\\[.+\\]\\+`` excludes any tags of the form "
-"``[tag]``, as well as excluding ``+``, the default tag for read books, from "
-"being used as genres in the generated catalog."
-msgstr "あるタグを別の用途に使用している場合もあるでしょう。たとえば読んだ本を示す + や、``[Amazon Freebie]`` のように本の出典を示すためにタグをカッコで囲んだりするかもしれません。:guilabel:`除外するジャンル` の正規表現を使うと、生成されるカタログの中でジャンルとして扱いたくないタグを指定することができます。デフォルトの除外正規表現パターン ``\\[.+\\]\\+`` は ``[tag]`` の形式のタグ、および既読を表すデフォルトのタグである ``+`` タグを、生成されるカタログでジャンルとして使用されるものから除外します。"
+"exclusion regex pattern ``\\[.+\\]|^\\+$`` excludes any tags containing text"
+" in square brackets, such as ``[tag]``, as well as excluding ``+``, the "
+"default tag for read books, from being used as genres in the generated "
+"catalog."
+msgstr "あるタグを別の用途に使用している場合もあるでしょう。たとえば読んだ本を示す + や、``[Amazon Freebie]`` のように本の出典を示すためにタグをカッコで囲んだりするかもしれません。:guilabel:`除外するジャンル` の正規表現を使うと、生成されるカタログの中でジャンルとして扱いたくないタグを指定することができます。デフォルトの除外正規表現パターン ``\\[.+\\]|^\\+$`` は、``[tag]`` のように角カッコで囲まれたテキストを含むタグ、および既読を表すデフォルトのタグである ``+`` タグを、生成されるカタログでジャンルとして使用されるものから除外します。"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:102
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:106
 msgid ""
-"You can also use an exact tag name in a regex. For example, ``[Amazon "
-"Freebie]`` or ``[Project Gutenberg]``. If you want to list multiple exact "
-"tags for exclusion, put a pipe (vertical bar) character between them: "
-"``[Amazon Freebie]|[Project Gutenberg]``."
-msgstr "正規表現の中でタグ名そのものを使用することもできます。たとえば ``[Amazon Freebie]`` や ``[Project Gutenberg]`` です。もし複数のタグ名を除外の一覧に設定したい場合には、次のようにパイプ (縦線) 文字を間にはさんでください: ``[Amazon Freebie]|[Project Gutenberg]``"
+"You can also use an exact tag name in a regex. Note that the regex matches "
+"anywhere in a tag, so to match only the exact tag, anchor the pattern with "
+"``^`` and ``$``. Also, characters that have a special meaning in regular "
+"expressions, such as square brackets, must be escaped with a backslash. For "
+"example, ``^\\[Amazon Freebie\\]$`` or ``^\\[Project Gutenberg\\]$``. If you"
+" want to list multiple exact tags for exclusion, put a pipe (vertical bar) "
+"character between them: ``^\\[(?:Amazon Freebie|Project Gutenberg)\\]$``."
+msgstr "正規表現の中でタグ名そのものを使用することもできます。正規表現はタグの中のどこにでもマッチするため、そのタグ名だけにマッチさせるには、パターンの先頭に ``^``、末尾に ``$`` を付けてください。また、角カッコのように正規表現で特別な意味を持つ文字は、バックスラッシュでエスケープする必要があります。たとえば ``^\\[Amazon Freebie\\]$`` や ``^\\[Project Gutenberg\\]$`` です。もし複数のタグ名を除外の一覧に設定したい場合には、次のようにパイプ (縦線) 文字を間にはさんでください: ``^\\[(?:Amazon Freebie|Project Gutenberg)\\]$``"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:104
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:108
 msgid ""
 ":guilabel:`Results of regex` shows you which tags will be excluded when the "
 "catalog is built, based on the tags in your database and the regex pattern "
 "you enter. The results are updated as you modify the regex pattern."
 msgstr ":guilabel:`正規表現の結果` には、データベース中のタグと入力した正規表現に基づいて、カタログ作成時にどのタグが除外されるかが表示されます。正規表現を変更すると、結果が更新されます。"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:107
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:111
 msgid "Other options"
 msgstr "その他のオプション"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:109
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:113
 msgid "Other options for catalog"
 msgstr "カタログのその他のオプション"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:113
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:117
 msgid ""
 ":guilabel:`Catalog cover` specifies whether to generate a new cover or use "
 "an existing cover. It is possible to create a custom cover for your catalogs"
@@ -297,7 +314,7 @@ msgid ""
 "existing cover`. Otherwise, select :guilabel:`Generate new cover`."
 msgstr ":guilabel:`カタログの表紙` には、新しい表紙を生成するのか既存の表紙を使用するのかを指定します。カタログの表紙をカスタムで作成することが可能です。詳しくは :ref:`custom_catalog_covers` を参照してください。作成したカスタムな表紙を再利用したい場合には、:guilabel:`既存の表紙を使用` を選択します。そうでなければ :guilabel:`新しい表紙を生成` を選択してください。"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:115
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:119
 msgid ""
 ":guilabel:`Extra Description note` specifies a custom column's contents to "
 "be inserted into the Description page, next to the cover thumbnail. For "
@@ -307,7 +324,7 @@ msgid ""
 "<https://www.mobileread.com/forums/showpost.php?p=1335767&postcount=395>`_."
 msgstr ":guilabel:`追加の概要` には、表紙のサムネイルの横にある説明ページに挿入されるカスタム列の内容を指定します。たとえば、カスタム列 :guilabel:`Last Read` を使って最後に本を読んだ日付を表示したい場合があります。さらに高度な追加の概要機能の使い方については `calibre フォーラムのこの投稿 <https://www.mobileread.com/forums/showpost.php?p=1335767&postcount=395>`_ を参照してください。"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:117
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:121
 msgid ""
 ":guilabel:`Thumb width` specifies a width preference for cover thumbnails "
 "included with Descriptions pages. Thumbnails are cached to improve "
@@ -318,7 +335,7 @@ msgid ""
 "catalog will take advantage of the thumbnail cache."
 msgstr ":guilabel:`サムネイル幅` には、説明ページに含まれる表紙サムネイルの幅を指定します。サムネイルは性能向上のためキャッシュされます。異なる幅を試すには、気に入った幅がわかるまで数冊の本だけのカタログを生成してみて、それから完全なカタログを生成してください。新しいサムネイル幅で最初にカタログが生成されるときにはパフォーマンスが低下しますが、その後に続けてカタログを作るときにはサムネイルのキャッシュを利用します。"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:119
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:123
 msgid ""
 ":guilabel:`Merge with comments` specifies a custom column whose content will"
 " be non-destructively merged with the comments metadata during catalog "
@@ -330,11 +347,11 @@ msgid ""
 "composite``."
 msgstr ":guilabel:`コメントと統合` では、カタログ生成時にコメント書誌と非破壊的に内容を統合するカスタム列を指定します。たとえば、:guilabel:`Author bio` というカスタム列をコメント書誌に追加したい場合があります。カスタム列の内容を挿入する位置は、コメントセクションの *前または後* から選択できます。またオプションで追加した内容を水平ルールセパレータで区切ることもできます。使用できるカスタム列のタイプには ``テキスト, コメント, および複合`` が含まれます。"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:124
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:128
 msgid "Custom catalog covers"
 msgstr "カスタムなカタログの表紙"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:128
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:132
 msgid ""
 "|cc| With the `Generate Cover plugin "
 "<https://www.mobileread.com/forums/showthread.php?t=124219>`_ installed, you"
@@ -342,15 +359,15 @@ msgid ""
 ":guilabel:`Preferences > Advanced > Plugins > Get new plugins`."
 msgstr "|cc| `Generate Cover plugin <https://www.mobileread.com/forums/showthread.php?t=124219>`_ をインストールすると、カタログのカスタム表紙を作成できます。プラグインをインストールするには、:guilabel:`環境設定 > 高度な設定 > プラグイン > 新しいプラグインを取得` へ行きます。"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:126
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:130
 msgid "cc"
 msgstr "cc"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:132
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:136
 msgid "Additional help resources"
 msgstr "その他のヘルプリソース"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:134
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:138
 msgid ""
 "For more information on calibre's Catalog feature, see the MobileRead forum "
 "sticky `Creating Catalogs - Start here "
@@ -359,7 +376,7 @@ msgid ""
 "submit a bug report."
 msgstr "calibre のカタログ機能の詳細については、MobileRead フォーラムのスティッキー `Creating Catalogs - Start here <https://www.mobileread.com/forums/showthread.php?t=118556>`_ を参照してください。そこにカタログテンプレートのカスタマイズ方法とバグ報告の仕方が載っています。"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:136
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:140
 msgid ""
 "To ask questions or discuss calibre's Catalog feature with other users, "
 "visit the MobileRead forum `Library Management "

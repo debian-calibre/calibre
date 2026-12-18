@@ -42,6 +42,7 @@ from read_book.resources import load_resources
 from read_book.scrollbar import BookScrollbar
 from read_book.search import SearchOverlay
 from read_book.selection_bar import SelectionBar
+from read_book.settings import update_long_tap_duration
 from read_book.shortcuts import create_shortcut_map
 from read_book.smil import get_smil_audio_map
 from read_book.timers import Timers
@@ -230,7 +231,7 @@ class View:
         self.current_toc_node = self.current_toc_toplevel_node = self.current_toc_parent_node = None
         self.current_toc_families = []
         self.report_cfi_callbacks = {}
-        self.page_turn_old_rect = None
+        self.page_turn_old_rect = self.page_turn_old_page_rect = None
         self.get_cfi_counter = 0
         self.show_loading_callback_timer = None
         self.timer_ids = {'clock': 0}
@@ -496,8 +497,13 @@ class View:
         if ui_operations.overlay_visibility_changed:
             ui_operations.overlay_visibility_changed(visible)
         if visible:
+            # Looking up a word selected while Read aloud is paused must not
+            # stop it, so that reading can continue from the same place
+            panel = self.overlay.panels[-1] if self.overlay.panels.length else None
+            keep_read_aloud = panel is not None and panel.keeps_read_aloud is True
             for x in self.modal_overlays:
-                x.hide()
+                if not keep_read_aloud or x is not self.read_aloud:
+                    x.hide()
         else:
             self.selection_bar.update_position()
 
@@ -638,6 +644,7 @@ class View:
         }
         if ui_operations.selection_changed:
             ui_operations.selection_changed(self.currently_showing.selection.text, self.currently_showing.selection.annot_id)
+        self.read_aloud.selection_changed(data.empty, data.selection_change_caused_by_search)
         self.selection_bar.update_position()
 
     def new_bookmark(self):
@@ -1010,6 +1017,7 @@ class View:
                 # are not carried over to a book with no saved annotations
                 self.annotations_manager.set_bookmarks(bm or [])
             self.annotations_manager.set_highlights(hl or [])
+            self.annotations_manager.clear_unanchored_highlights()
             if runtime.is_standalone_viewer:
                 add_book_to_recently_viewed(book)
         if ui_operations.update_last_read_time:
@@ -1102,6 +1110,7 @@ class View:
             'scroll_stop_boundaries': sd.get('scroll_stop_boundaries'),
             'reverse_page_turn_zones': sd.get('reverse_page_turn_zones'),
             'gesture_overrides': sd.get('gesture_overrides'),
+            'long_tap_duration': sd.get('long_tap_duration'),
         }
 
     def show_name(self, name, initial_position=None, animated=False):
@@ -1116,6 +1125,7 @@ class View:
             'loading': True, 'spine_index': idx, 'selection': {'empty': True}, 'on_load': [],
             'animated': v'!!animated',
         }
+        update_long_tap_duration(self.currently_showing.settings.long_tap_duration)
         self.timers.set_chapter(name)
         self.show_loading()
         set_current_spine_item(name)
@@ -1296,10 +1306,19 @@ class View:
         r = self.iframe.getBoundingClientRect()
         return [r.left, r.top, r.width, r.height]
 
+    def page_rect(self):
+        # The whole page, including the header, footer and side margins
+        l = document.getElementById('book-left-margin').getBoundingClientRect()
+        r = document.getElementById('book-right-margin').getBoundingClientRect()
+        t = document.getElementById('book-top-margin').getBoundingClientRect()
+        b = document.getElementById('book-bottom-margin').getBoundingClientRect()
+        return [l.left, t.top, r.right - l.left, b.bottom - t.top]
+
     def on_page_turn(self, data):
         # Page turn animations drawn by the UI, see page_turn.pyj
         if data.which is 'snapshot':
             self.page_turn_old_rect = self.iframe_rect()
+            self.page_turn_old_page_rect = self.page_rect()
             if ui_operations.page_turn:
                 ui_operations.page_turn('snapshot', {'id': data.id})
             else:
@@ -1310,8 +1329,10 @@ class View:
                 if params:
                     params.old_rect = self.page_turn_old_rect or self.iframe_rect()
                     params.new_rect = self.iframe_rect()
+                    params.old_page_rect = self.page_turn_old_page_rect or self.page_rect()
+                    params.new_page_rect = self.page_rect()
                 ui_operations.page_turn(data.which, params)
-            self.page_turn_old_rect = None
+            self.page_turn_old_rect = self.page_turn_old_page_rect = None
         elif data.which is 'load_timeout':
             if self.currently_showing.loading:
                 # Hide the partially loaded spine item, as is done for loads

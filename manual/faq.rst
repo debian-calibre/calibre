@@ -18,7 +18,7 @@ What formats does calibre support conversion to/from?
 calibre supports the conversion of many input formats to many output formats.
 It can convert every input format in the following list, to every output format.
 
-*Input Formats:* AZW, AZW3, AZW4, CBZ, CBR, CB7, CBC, CHM, DJVU, DOCX, EPUB, FB2, FBZ, HTML, HTMLZ, KEPUB, LIT, LRF, MOBI, ODT, PDF, PRC, PDB, PML, RB, RTF, SNB, TCR, TXT, TXTZ
+*Input Formats:* AZW, AZW3, AZW4, CBZ, CBR, CB7, CBC, CHM, DJVU, DOCX, EPUB, FB2, FBZ, HTML, HTMLZ, KEPUB, LIT, LRF, Markdown (MD, MARKDOWN), MOBI, ODT, PDF, PRC, PDB, PML, RB, RTF, SNB, TCR, Textile (TEXTILE), TXT, TXTZ
 
 *Output Formats:* AZW3, EPUB, DOCX, FB2, HTMLZ, KEPUB, OEB, LIT, LRF, MOBI, PDB, PMLZ, RB, PDF, RTF, SNB, TCR, TXT, TXTZ, ZIP
 
@@ -1128,6 +1128,6 @@ I leave figuring out the exact command line as an exercise for the reader.
 
 Finally, you can add downloaded news to the calibre library with::
 
-   /opt/calibre/calibredb add --with-library /path/to/library outfile.epub
+   /opt/calibre/calibredb add --with-library /path/to/library outputfile.epub
 
 Remember to read the :ref:`cli` section of the calibre User Manual to learn more about these, and other commands.

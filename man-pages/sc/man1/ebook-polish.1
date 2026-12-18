@@ -1,0 +1,146 @@
+.\" Man page generated from reStructuredText
+.\" by the Docutils 0.22.4 manpage writer.
+.
+.
+.nr rst2man-indent-level 0
+.
+.de1 rstReportMargin
+\\$1 \\n[an-margin]
+level \\n[rst2man-indent-level]
+level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
+-
+\\n[rst2man-indent0]
+\\n[rst2man-indent1]
+\\n[rst2man-indent2]
+..
+.de1 INDENT
+.\" .rstReportMargin pre:
+. RS \\$1
+. nr rst2man-indent\\n[rst2man-indent-level] \\n[an-margin]
+. nr rst2man-indent-level +1
+.\" .rstReportMargin post:
+..
+.de UNINDENT
+. RE
+.\" indent \\n[an-margin]
+.\" old: \\n[rst2man-indent\\n[rst2man-indent-level]]
+.nr rst2man-indent-level -1
+.\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
+.in \\n[rst2man-indent\\n[rst2man-indent-level]]u
+..
+.TH "EBOOK-POLISH" "1" "nadale 18, 2026" "9.21.0" "calibre"
+.SH NAME
+ebook-polish \- ebook-polish
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+ebook\-polish [optziones] documentu_de_intrada [documentu_de_essida]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Sa lustradura de sos libros serbit a dare su tocu finale de perfetzione
+a sos libros eletrònicos chi as fatu cun cura.
+.sp
+Sa lustradura chircat de reduire a su mìnimu sas modìficas a su còdighe internu de su libru eletrònicu tuo.
+A diferèntzia de sa cunversione, non ispianat su CSS, non muda su nùmene de sos documentos, non càmbiat sa mannària
+de sos caràteres, no acontzat sos màrgines, etc. Cada atzione faghet petzi sas modìficas
+mìnimas chi bi cherent pro otènnere s\(aqefetu chi si cheret.
+.sp
+Dias dèpere impreare custa aina comente ùrtimu passu de su protzessu de creatzione de su libru eletrònicu tuo.
+.sp
+Tene contu chi sa lustradura funtzionat petzi cun documentos in sos formados AZW3 o EPUB o KEPUB.
+.sp
+Cando colas a \fBebook\-polish\fP argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.SH [OPTZIONES]
+.INDENT 0.0
+.TP
+.B \-\-add\-soft\-hyphens, \-H
+Add soft hyphens to all words in the book. This allows the book to be rendered better when the text is justified, in readers that do not support hyphenation. Words are only hyphenated if a hyphenation dictionary is available for their language, which is the language of the book unless specified in the text with the lang attribute. Text in some tags, such as pre and code, is not hyphenated.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-cleanup
+Clean up the internals of the book. This performs the following actions: Fix any errors in the HTML markup of all HTML files in the book, such as unclosed tags. This is the same as the Fix HTML \- all files tool in the calibre e\-book editor. Remove all images that are not referenced by any HTML file in the book or by any stylesheet used by those files. The cover image and images that are pages of the book, such as SVG files in the spine, are always kept, along with the images they reference. Check the book for errors and automatically fix all errors that can be fixed automatically. This is the same as running Check book in the calibre e\-book editor and then using Try to fix all fixable errors automatically. Rules that you have chosen to skip in the Check book tool of the editor are skipped here as well. Errors that cannot be fixed automatically are listed in the report. Beautify (pretty print) all HTML, CSS and XML files in the book, making them easier to read and edit. This is the same as the Beautify all files tool in the calibre e\-book editor. Note that unlike the other actions, this re\-formats the code of the book and can rename files, so it changes the internals of the book a lot more.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-compress\-images, \-i
+Cumprime sas immàgines de su libru pro reduire sa mannària de sos documentos, chene pèrdidas de calidade de sas immàgines.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-cover, \-c
+Percursu de un\fB\(aq\fPimmàgine de cobertedda. Càmbiat sa cobertedda indicada in su libru eletrònicu. Si non b\fB\(aq\fPat peruna cobertedda, o si sa cobertedda no est identificada bene, nde insertat una noa.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-download\-external\-resources, \-d
+Iscàrriga sas risorsas esternas, comente immàgines, fògios de istile, etc., chi puntant a URL imbetzes de a documentos de su libru. Totu custas risorsas ant a èssere iscarrigadas e annantas a su libru, gasi su libru no at a fàghere prus riferimentu a peruna risorsa esterna.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-embed\-fonts, \-e
+Embed all fonts that are referenced in the document and are not already embedded. This will scan your computer for the fonts, and if they are found, they will be embedded into the document. Note that only the first font in a list of fonts in the font\-family CSS property is embedded. If that font is not found, the fallback fonts later in the list are not embedded. Please ensure that you have the proper license for embedding the fonts used in this document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-help, \-h
+ammustra custu messàgiu de agiudu e essi
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-jacket, \-j
+Inserta a su cumintzu de su libru una pàgina de \fB\(dq\fPsubracobertedda de su libru\fB\(dq\fP chi cuntenet totu sos metadatos de su libru, comente tìtulu, etichetas, autores, sèrie, cummentos, etc. Cale si siat subracobertedda de su libru annanta in antis at a èssere sostituida.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-opf, \-o
+Path to an OPF file. The metadata in the book is replaced by the metadata from the OPF file, so fields not present in the OPF file, such as the publisher, tags or comments, are cleared. If the book has a metadata jacket, it is regenerated from the new metadata, replacing any changes made to it by hand.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-remove\-jacket
+Boga una pàgina de subracobertedda de su libru annanta in antis.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-remove\-soft\-hyphens
+Remove soft hyphens from all text in the HTML files of the book. Attribute values, such as the alt text of images, and text in other files, such as SVG images, metadata and the NCX Table of Contents, are not changed.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-remove\-unused\-css, \-u
+Remove all unused CSS rules from stylesheets and <style> tags. Some books created from production templates can have a large number of extra CSS rules that don\fB\(aq\fPt match any actual content. These extra rules can slow down readers that need to parse them all. Stylesheets that are not referenced by any file in the book are removed entirely.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-smarten\-punctuation, \-p
+Cunverte in sos ecuivalentes tipogràficos curretos issoro sos tratigheddos, sos puntos de suspensione, sas virguleddas, sas sèries de tratigheddos, etc. de su testu sèmplitze. Tene contu chi a bortas s\fB\(aq\fPalgoritmu podet generare risultados isballiados, mescamente cando bi sunt virguleddas sìngulas a su cumintzu de paràulas abbreviadas.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-subset\-fonts, \-f
+Reduire sos caràteres cheret nàrrere a reduire unu caràtere incorporadu pro chi cuntèngiat petzi sas formas de caràtere chi su libru impreat de cussu caràtere. Custu reduit meda sa mannària de sos documentos de sos caràteres (a s\fB\(aq\fPispissu sa mannària de sos documentos de sos caràteres si reduit a sa metade). Pro esèmpiu, si su libru impreat unu caràtere ispetzìficu pro sos tìtulos, sa redutzione at a lassare in cussu caràtere petzi sas formas de caràtere chi sunt in sos tìtulos de su libru. O, si su libru tenet incorporadas sas versiones in grassetu e in cursivu de unu caràtere, ma su testu in grassetu e in cursivu est pagu frecuente, o non b\fB\(aq\fPest pròpiu, tando sos caràteres in grassetu e in cursivu si podent reduire a pagas formas de caràtere o si podent bogare de su totu. S\fB\(aq\fPùnicu difetu de sa redutzione de sos caràteres est chi, si in su benidore detzides de annànghere àteru testu a sos libros tuos, su testu nou diat pòdere cuntènnere formas de caràtere chi mancant in su caràtere reduidu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-upgrade\-book, \-U
+Upgrade the internal structures of the book, if possible. For instance, upgrades EPUB 2 books to EPUB 3 books. When upgrading to EPUB 3, the legacy NCX Table of Contents is removed, as it is replaced by an EPUB 3 navigation document. To keep the NCX for older readers, use the Upgrade book internals tool in the calibre book editor instead.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-verbose
+Produi un\fB\(aq\fPessida cun prus detàllios, ùtile pro sa depuratzione.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-version
+ammustra su nùmeru de versione de su programma e essi
+.UNINDENT
+.SH Author
+Kovid Goyal
+.SH Copyright
+Kovid Goyal
+.\" End of generated man page.

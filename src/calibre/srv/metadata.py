@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, NamedTuple, TypedDict, cast
 from urllib.parse import quote
 
 from calibre.constants import config_dir
-from calibre.db.categories import Tag, category_display_order
+from calibre.db.categories import DEFAULT_HIERARCHY_SEPARATOR, Tag, category_display_order, hierarchy_components
 from calibre.db.constants import DATA_FILE_PATTERN, TEMPLATE_ICON_INDICATOR
 from calibre.ebooks.metadata.sources.identify import urls_from_identifiers
 from calibre.library.comments import comments_to_html, markdown
@@ -49,6 +49,8 @@ if TYPE_CHECKING:
     type ItemMap = dict[str, dict]
     type TagMap = dict[int, tuple[str, dict]]
     type CategoryData = Mapping[str, list[Tag]]
+    # A value icon for an item: (item, icon, value icon template, value for the template)
+    type PendingIcon = tuple[dict, str | None, str | None, str]
 
 IGNORED_FIELDS = frozenset('cover ondevice path marked au_map'.split())
 
@@ -229,7 +231,9 @@ def web_search_link(db: Cache, book_id: int, field: str, item_val: str) -> tuple
     return '', ''
 
 
-def get_icon_for_node(node: dict, parent: TreeNode, node_to_tag_map: dict[str, Tag], tag_map: TagMap, eval_formatter: EvalFormatter, db: Cache) -> None:
+def get_icon_for_node(node: dict, parent: TreeNode, node_to_tag_map: dict[str, Tag], tag_map: TagMap, pending_icons: list[PendingIcon]) -> None:
+    # Templates are evaluated later by set_value_icons(), once the counts and
+    # ratings including children are known
     category = node['category']
     if category in ('search', 'formats') or category.startswith('@'):
         return
@@ -256,20 +260,31 @@ def get_icon_for_node(node: dict, parent: TreeNode, node_to_tag_map: dict[str, T
             par = pd
             val_icon = None
     if val_icon is None and TEMPLATE_ICON_INDICATOR in value_icons.get(category, {}):
-        v = {
-            'category': category,
-            'value': name_for_icon(node),
-            'count': node.get('count', ''),
-            'avg_rating': node.get('avg_rating', ''),
-        }
-        t = eval_formatter.safe_format(value_icons[category][TEMPLATE_ICON_INDICATOR][0], v, 'VALUE_ICON_TEMPLATE_ERROR', {}, database=db)
-        if t:
+        pending_icons.append((node, None, value_icons[category][TEMPLATE_ICON_INDICATOR][0], name_for_icon(node)))
+    elif val_icon:
+        pending_icons.append((node, val_icon, None, ''))
+
+
+def set_value_icons(pending_icons: list[PendingIcon], eval_formatter: EvalFormatter, db: Cache) -> None:
+    for node, val_icon, template, value in pending_icons:
+        if template is not None:
+            v = {
+                'category': node['category'],
+                'value': value,
+                'count': node.get('count', ''),
+                'avg_rating': node.get('avg_rating', ''),
+            }
+            try:
+                t = eval_formatter.safe_format(template, v, 'VALUE_ICON_TEMPLATE_ERROR', {}, database=db)
+            except Exception:
+                import traceback
+
+                traceback.print_exc()
+                continue
             # Use POSIX path separator
-            val_icon = 'template_icons/' + t
-        else:
-            val_icon = None
-    if val_icon:
-        node['value_icon'] = val_icon
+            val_icon = ('template_icons/' + t) if t else None
+        if val_icon:
+            node['value_icon'] = val_icon
 
 
 class CategoriesSettings(NamedTuple):
@@ -279,6 +294,9 @@ class CategoriesSettings(NamedTuple):
     sort_by: str
     template: str | None
     using_hierarchy: frozenset[str]
+    # The (category, separator) pairs of the hierarchical categories, a tuple
+    # so that the settings can be part of a cache key
+    hierarchy_separators: tuple[tuple[str, str], ...]
     grouped_search_terms: GroupedSearchTerms | tuple
     hidden_categories: frozenset[str]
     hide_empty_categories: bool
@@ -344,7 +362,8 @@ def categories_settings(
         if sort_by != 'name':
             collapse_model = 'partition'
         template = tweaks[f'categories_collapsed_{sort_by}_template']
-    using_hierarchy = frozenset(db.pref('categories_using_hierarchy', []))
+    hierarchy_separators = db.hierarchy_separators()
+    using_hierarchy = frozenset(hierarchy_separators)
     hidden_categories = frozenset(db.pref('tag_browser_hidden_categories', set()))
     return CategoriesSettings(
         dont_collapse,
@@ -353,6 +372,7 @@ def categories_settings(
         sort_by,
         template,
         using_hierarchy,
+        tuple(sorted(hierarchy_separators.items())),
         gst_container(db.pref('grouped_search_terms', {})),
         hidden_categories,
         query.get('hide_empty_categories') == 'yes',
@@ -470,13 +490,6 @@ def build_first_letter_list(category_items: list[Tag]) -> list[str]:
 categories_with_ratings = {'authors', 'series', 'publisher', 'tags'}
 
 
-def get_name_components(name: str) -> list[str]:
-    components = list(filter(None, [t.strip() for t in name.split('.')]))
-    if not components or '.'.join(components) != name:
-        components = [name]
-    return components
-
-
 def collapse_partition(
     collapse_nodes: list[TreeNode],
     items: ItemMap,
@@ -487,6 +500,7 @@ def collapse_partition(
     top_level_component: str,
     cat_len: int,
     category_is_hierarchical: bool,
+    hierarchy_separator: str,
     category_items: list[Tag],
     eval_formatter: EvalFormatter,
     is_gst: bool,
@@ -495,16 +509,16 @@ def collapse_partition(
 ) -> tuple[int, TreeNode]:
     # Only partition at the top level. This means that we must not do a break
     # until the outermost component changes.
-    if idx >= last_idx + opts.collapse_at and not tag.original_name.startswith(top_level_component + '.'):
+    if idx >= last_idx + opts.collapse_at and not tag.original_name.startswith(top_level_component + hierarchy_separator):
         last = idx + opts.collapse_at - 1 if cat_len > idx + opts.collapse_at else cat_len - 1
         if category_is_hierarchical:
             ct = copy(category_items[last])
-            components = get_name_components(ct.original_name)
+            components = hierarchy_components(ct.original_name, hierarchy_separator)
             ct.sort = ct.name = components[0]
             # Do the first node after the last node so that the components
             # array contains the right values to be used later
             ct2 = copy(tag)
-            components = get_name_components(ct2.original_name)
+            components = hierarchy_components(ct2.original_name, hierarchy_separator)
             ct2.sort = ct2.name = components[0]
             format_data = {'last': ct, 'first': ct2}
         else:
@@ -577,7 +591,7 @@ def process_category_node(
     intermediate_nodes: dict[tuple[str | None, str], TreeNode],
     hierarchical_items: set[str],
     folder_items: set[str],
-    db: Cache,
+    pending_icons: list[PendingIcon],
 ) -> None:
     category = items[category_node['id']]['category']
     if category not in category_data:
@@ -598,6 +612,8 @@ def process_category_node(
     category_is_hierarchical = (
         category in opts.using_hierarchy and opts.sort_by == 'name' and category not in {'authors', 'publisher', 'news', 'formats', 'rating'}
     )
+    separators = dict(opts.hierarchy_separators)
+    category_sep = separators.get(category, DEFAULT_HIERARCHY_SEPARATOR)
     clear_rating = category not in categories_with_ratings and not fm['is_custom'] and fm['kind'] != 'user'
     collapsible = collapse_model != 'disable' and cat_len > opts.collapse_at
     partitioned = collapse_model == 'partition'
@@ -618,7 +634,7 @@ def process_category_node(
         node: TreeNode = {'id': node_id, 'children': []}
         parent['children'].append(node)
         try:
-            get_icon_for_node(node_data, parent, node_to_tag_map, tag_map, eval_formatter, db)
+            get_icon_for_node(node_data, parent, node_to_tag_map, tag_map, pending_icons)
         except Exception:
             import traceback
 
@@ -638,6 +654,7 @@ def process_category_node(
                     top_level_component,
                     cat_len,
                     category_is_hierarchical,
+                    category_sep,
                     category_items,
                     eval_formatter,
                     is_gst,
@@ -660,7 +677,9 @@ def process_category_node(
             node_parent = category_node
 
         tag_is_hierarchical = id(tag) in hierarchical_tags
-        components = get_name_components(tag.original_name) if category_is_hierarchical or tag_is_hierarchical else (tag.original_name,)
+        # Items in User categories use the separator of the category they come from
+        tag_sep = category_sep if tag.category == category else separators.get(tag.category or '', DEFAULT_HIERARCHY_SEPARATOR)
+        components = hierarchy_components(tag.original_name, tag_sep) if category_is_hierarchical or tag_is_hierarchical else (tag.original_name,)
 
         if not tag_is_hierarchical and (
             is_user_category or not category_is_hierarchical or len(components) == 1 or (fm['is_custom'] and fm['display'].get('is_names', False))
@@ -668,11 +687,16 @@ def process_category_node(
             node, item = create_tag_node(tag, node_parent)
             category_child_map[item['name'], item['category']] = node
             intermediate_nodes[tag.category, tag.original_name] = node
+            if category_is_hierarchical:
+                # This item can be the parent of the following ones
+                top_level_component = components[0]
         else:
             orig_node_parent = node_parent
             for i, component in enumerate(components):
                 if i == 0:
                     child_map = category_child_map
+                    # Used to not partition between the items of a hierarchy
+                    top_level_component = component
                 else:
                     child_map = {}
                     for sibling in node_parent['children']:
@@ -695,7 +719,7 @@ def process_category_node(
                     hierarchical_tags.add(id(node_to_tag_map[node_parent['id']]))
                 else:
                     if i < len(components) - 1:  # Non-leaf node
-                        original_name = '.'.join(components[: i + 1])
+                        original_name = tag_sep.join(components[: i + 1])
                         inode = intermediate_nodes.get((tag.category, original_name), None)
                         if inode is None:
                             t = copy(tag)
@@ -756,6 +780,7 @@ def fillout_tree(
     # ids of the intermediate nodes of hierarchical items, that is, the ones
     # that have no books of their own
     folder_items = set()
+    pending_icons: list[PendingIcon] = []
     # User categories have to be processed after normal categories as they can
     # reference hierarchical nodes that were created only during processing of
     # normal categories
@@ -780,7 +805,7 @@ def fillout_tree(
                 intermediate_nodes,
                 hierarchical_items,
                 folder_items,
-                db,
+                pending_icons,
             )
 
     if opts.folders_first and folder_items:
@@ -807,6 +832,9 @@ def fillout_tree(
     for node in collapse_nodes:
         item = items[node['id']]
         item['count'] = sum(1 for _ in iternode_descendants(node))
+
+    # Value icon templates get the count and average rating including children
+    set_value_icons(pending_icons, eval_formatter, db)
 
 
 def render_categories(opts: CategoriesSettings, db: Cache, category_data: CategoryData) -> dict[str, object]:

@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-POLISH" "1" "detsember 04, 2026" "9.20.0" "calibre"
+.TH "EBOOK-POLISH" "1" "detsember 18, 2026" "9.21.0" "calibre"
 .SH NAME
 ebook-polish \- ebook-polish
 .INDENT 0.0
@@ -57,12 +57,12 @@ Alati kui edastad programmile \fBebook\-polish\fP tühikuid sisaldavaid argument
 .INDENT 0.0
 .TP
 .B \-\-add\-soft\-hyphens, \-H
-Add soft hyphens to all words in the book. This allows the book to be rendered better when the text is justified, in readers that do not support hyphenation.
+Add soft hyphens to all words in the book. This allows the book to be rendered better when the text is justified, in readers that do not support hyphenation. Words are only hyphenated if a hyphenation dictionary is available for their language, which is the language of the book unless specified in the text with the lang attribute. Text in some tags, such as pre and code, is not hyphenated.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-cleanup
-Clean up the internals of the book. This performs the following actions: Fix any errors in the HTML markup of all HTML files in the book, such as unclosed tags. This is the same as the Fix HTML \- all files tool in the calibre e\-book editor. Remove all images that are not referenced by any HTML file in the book or by any stylesheet used by those files. The cover image is always kept. Check the book for errors and automatically fix all errors that can be fixed automatically. This is the same as running Check book in the calibre e\-book editor and then using Try to fix all fixable errors automatically. Rules that you have chosen to skip in the Check book tool of the editor are skipped here as well. Errors that cannot be fixed automatically are listed in the report. Beautify (pretty print) all HTML, CSS and XML files in the book, making them easier to read and edit. This is the same as the Beautify all files tool in the calibre e\-book editor. Note that unlike the other actions, this re\-formats the code of the book and can rename files, so it changes the internals of the book a lot more.
+Clean up the internals of the book. This performs the following actions: Fix any errors in the HTML markup of all HTML files in the book, such as unclosed tags. This is the same as the Fix HTML \- all files tool in the calibre e\-book editor. Remove all images that are not referenced by any HTML file in the book or by any stylesheet used by those files. The cover image and images that are pages of the book, such as SVG files in the spine, are always kept, along with the images they reference. Check the book for errors and automatically fix all errors that can be fixed automatically. This is the same as running Check book in the calibre e\-book editor and then using Try to fix all fixable errors automatically. Rules that you have chosen to skip in the Check book tool of the editor are skipped here as well. Errors that cannot be fixed automatically are listed in the report. Beautify (pretty print) all HTML, CSS and XML files in the book, making them easier to read and edit. This is the same as the Beautify all files tool in the calibre e\-book editor. Note that unlike the other actions, this re\-formats the code of the book and can rename files, so it changes the internals of the book a lot more.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -82,7 +82,7 @@ Download external resources such as images, stylesheets, etc. that point to URLs
 .INDENT 0.0
 .TP
 .B \-\-embed\-fonts, \-e
-Embed all fonts that are referenced in the document and are not already embedded. This will scan your computer for the fonts, and if they are found, they will be embedded into the document. Please ensure that you have the proper license for embedding the fonts used in this document.
+Embed all fonts that are referenced in the document and are not already embedded. This will scan your computer for the fonts, and if they are found, they will be embedded into the document. Note that only the first font in a list of fonts in the font\-family CSS property is embedded. If that font is not found, the fallback fonts later in the list are not embedded. Please ensure that you have the proper license for embedding the fonts used in this document.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -97,7 +97,7 @@ Sisesta raamatu algusesse \fB\(dq\fPraamatuümbrise\fB\(dq\fP leht, mis sisaldab
 .INDENT 0.0
 .TP
 .B \-\-opf, \-o
-Path to an OPF file. The metadata in the book is updated from the OPF file.
+Path to an OPF file. The metadata in the book is replaced by the metadata from the OPF file, so fields not present in the OPF file, such as the publisher, tags or comments, are cleared. If the book has a metadata jacket, it is regenerated from the new metadata, replacing any changes made to it by hand.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -107,12 +107,12 @@ Eemalda eelnevalt sisestatud raamatuümbrise leht.
 .INDENT 0.0
 .TP
 .B \-\-remove\-soft\-hyphens
-Remove soft hyphens from all text in the book.
+Remove soft hyphens from all text in the HTML files of the book. Attribute values, such as the alt text of images, and text in other files, such as SVG images, metadata and the NCX Table of Contents, are not changed.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-remove\-unused\-css, \-u
-Remove all unused CSS rules from stylesheets and <style> tags. Some books created from production templates can have a large number of extra CSS rules that don\fB\(aq\fPt match any actual content. These extra rules can slow down readers that need to parse them all.
+Remove all unused CSS rules from stylesheets and <style> tags. Some books created from production templates can have a large number of extra CSS rules that don\fB\(aq\fPt match any actual content. These extra rules can slow down readers that need to parse them all. Stylesheets that are not referenced by any file in the book are removed entirely.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -127,7 +127,7 @@ Subsetting fonts means reducing an embedded font to contain only the characters 
 .INDENT 0.0
 .TP
 .B \-\-upgrade\-book, \-U
-Uuenda raamatu sisemist ülesehitust, kui võimalik. Näiteks uuendab EPUB 2 raamatud EPUB 3 raamatuteks.
+Upgrade the internal structures of the book, if possible. For instance, upgrades EPUB 2 books to EPUB 3 books. When upgrading to EPUB 3, the legacy NCX Table of Contents is removed, as it is replaced by an EPUB 3 navigation document. To keep the NCX for older readers, use the Upgrade book internals tool in the calibre book editor instead.
 .UNINDENT
 .INDENT 0.0
 .TP

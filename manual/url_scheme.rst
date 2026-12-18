@@ -35,10 +35,20 @@ use :ref:`hex encoding <hex_encoding>` for the library names, useful if the libr
 special characters that would otherwise require URL encoding. Hex encoded
 library names look like::
 
-    _hex_-AD23F4BC
+    _hex_-4c6962726172795f4e616d65
 
 Where the part after the ``_hex_-`` prefix is the library name encoded as UTF-8
 and every byte represented by two hexadecimal characters.
+
+If two library folders have the same name after replacing spaces with
+underscores, for example, :file:`My Books` and :file:`My_Books`, a number is
+added to the end of the name of one of them, giving ``My_Books`` and
+``My_Books1``. Which library gets the plain name depends on how frequently the
+libraries are used, so it can change when calibre is restarted and links to
+these libraries can then point to the other library. Hex encoding does not
+prevent this, as it encodes the same name. For links that always point to the
+same library, use library folder names that remain different after replacing
+spaces with underscores.
 
 
 Show a specific book in calibre
@@ -50,11 +60,11 @@ The URL syntax is::
 
 This will show the book with ``book_id`` (a number) in calibre. The ids for
 books can be seen in the calibre interface by hovering over the
-:guilabel:`Click to open` link in the :guilabel:`Book details` panel, it is the number in
+:guilabel:`Book files` link in the :guilabel:`Book details` panel, it is the number in
 brackets at the end of the path to the book folder.
 
 You can copy a link to the current book displayed in calibre by right clicking
-the :guilabel:`Book details` panel and choosing :guilabel:`Copy link to book`.
+the :guilabel:`Book details` panel and choosing :guilabel:`Copy->Link to show book in calibre`.
 
 If a search is active and the book is not matched by the search then the search is cleared.
 
@@ -99,8 +109,10 @@ and use ``eq`` instead. Leaving out the query will cause the current search to
 be cleared.
 
 By default, if a Virtual library is selected, calibre will clear it before
-doing the search to ensure all books are found. If you want to preserve the
-Virtual library, use::
+doing the search. However, if an :guilabel:`Additional restriction` is active
+in the current library, it still applies, so some matching books may not be
+shown. To search the entire library, clear the additional restriction before
+opening the link. If you want to preserve the Virtual library, use::
 
     calibre://search/Library_Name?q=query&virtual_library=_
 
@@ -147,7 +159,7 @@ In addition to specifying items by id using ``Item_Id`` you can also specify
 them by name using either ``val_Item_Name`` or ``hex_Hex_Encoded_Item_Name``.
 For example::
 
-    calibre://book-details/Library_Name/authors/val_John%20Doe
+    calibre://show-note/Library_Name/authors/val_John%20Doe
 
 
 .. _hex_encoding:

@@ -193,12 +193,12 @@ class ChooseMerge(Dialog):
         cb(
             'replace_cover',
             _('Replace existing cover'),
-            _('Replace the cover in the target book with the dragged cover'),
+            _('Replace the cover in the target book with the dragged cover. Only used when merging metadata.'),
         )
         cb(
             'save_alternate_cover',
             _('Save alternate cover'),
-            _('Save the replaced or discarded cover in the data files associated with the target book as an alternate cover'),
+            _('Save the replaced or discarded cover in the data files associated with the target book as an alternate cover. Only used when merging metadata.'),
             defval=False,
         )
         l.addStretch(10)
@@ -243,7 +243,7 @@ class ChooseMerge(Dialog):
         if rm:
             msg += _('After being merged, the selected books will be <b>deleted</b>.')
             if mf:
-                msg += '<br><br>' + _('Any duplicate formats in the selected books will be permanently <b>deleted</b> from your calibre library.')
+                msg += '<br><br>' + _('Any duplicate formats in the selected books will be <b>deleted</b>.')
         elif mf:
             msg += _('Any formats not in the target book will be added to it from the selected books.')
         if not msg.endswith('<br>'):

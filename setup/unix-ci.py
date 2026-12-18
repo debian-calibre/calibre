@@ -6,6 +6,7 @@ import glob
 import io
 import lzma
 import os
+import platform
 import shlex
 import subprocess
 import sys
@@ -262,6 +263,7 @@ IGNORED_DEPENDENCY_PACKAGES = [
 LINUX_BUNDLE = 'linux-64'
 MACOS_BUNDLE = 'macos-64'
 WINDOWS_BUNDLE = 'windows-64'
+WINDOWS_ARM64_BUNDLE = 'windows-arm64'
 
 
 def install_bundle(dest=SW, which=''):
@@ -272,12 +274,8 @@ def install_bundle(dest=SW, which=''):
 
 
 def check_dependencies() -> None:
-    dest = os.path.join(SW, LINUX_BUNDLE)
-    install_bundle(dest, os.path.basename(dest))
-    dest = os.path.join(SW, MACOS_BUNDLE)
-    install_bundle(dest, os.path.basename(dest))
-    dest = os.path.join(SW, WINDOWS_BUNDLE)
-    install_bundle(dest, os.path.basename(dest))
+    for bundle in (LINUX_BUNDLE, MACOS_BUNDLE, WINDOWS_BUNDLE, WINDOWS_ARM64_BUNDLE):
+        install_bundle(os.path.join(SW, bundle), bundle)
     grype = install_grype()
     with open((gc := os.path.expanduser('~/.grype.yml')), 'w') as f:
         print('ignore:', file=f)
@@ -355,6 +353,11 @@ username = api
         os.environ['TX'] = os.path.abspath('tx')
         run(sys.executable, 'setup.py', 'pot', timeout=30 * 60)
     elif action == 'browser-deps':
+        if iswindows and platform.machine().lower() == 'arm64':
+            # The browser tests are not run on Windows ARM64, see
+            # skip_camoufox_tests in src/calibre/utils/run_tests.py
+            print('Skipping download of browser automation dependencies on Windows ARM64', flush=True)
+            return
         runtime_env()
         # Hundreds of megabytes of browser, so allow plenty of time for it
         run_python('setup.py browser_deps', timeout=1800, print_crash_reports=False)

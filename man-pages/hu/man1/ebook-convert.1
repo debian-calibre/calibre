@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-CONVERT" "1" "december 04, 2026" "9.20.0" "calibre"
+.TH "EBOOK-CONVERT" "1" "december 18, 2026" "9.21.0" "calibre"
 .SH NAME
 ebook-convert \- ebook-convert
 .INDENT 0.0
@@ -51,7 +51,7 @@ A bemeneti és kimeneti fájl megadása után testreszabhatja az átalakítást 
 Az átalakítási rendszer teljes dokumentációját lásd
 E\-book conversion \%<#\:conversion>
 .sp
-Amikor olyan argumentumokat ad át \fBebook\-convert\fP\-nak, amelyekben szóköz van, tegye idézőjelek közé az argumentumokat. Például: \(dq/some path/with spaces\(dq
+Amikor olyan argumentumokat ad át ebook\-convert\-nak, amelyekben szóköz van, tegye idézőjelek közé az argumentumokat. Például: \(dq/some path/with spaces\(dq
 .sp
 TA beállítások és az opciók alapértelmezett értékei a bemeneti és kimeneti
 formátumtól függően változnak, ezért mindig ellenőrizze a következőket:
@@ -64,10 +64,6 @@ ebook\-convert myfile.input_format myfile.output_format \-h
 Az alábbiakban felsoroljuk azokat a beállításokat, amelyek minden konverzióra jellemzőek,
 majd az egyes bemeneti és kimeneti formátumokra jellemző beállításokat.
 .INDENT 0.0
-.IP \(bu 2
-BEMENET\-BEÁLLÍTÁSOK
-.IP \(bu 2
-KIMENET\-BEÁLLÍTÁSOK
 .IP \(bu 2
 MEGJELENÉS
 .IP \(bu 2
@@ -82,6 +78,90 @@ TARTALOMJEGYZÉK
 METAADATOK
 .IP \(bu 2
 HIBAKERESÉS
+.IP \(bu 2
+AZW4 Input Options
+.IP \(bu 2
+CHM Input Options
+.IP \(bu 2
+Comic Input Options
+.IP \(bu 2
+DJVU Input Options
+.IP \(bu 2
+DOCX Input Options
+.IP \(bu 2
+EPUB Input Options
+.IP \(bu 2
+FB2 Input Options
+.IP \(bu 2
+HTLZ Input Options
+.IP \(bu 2
+HTML Input Options
+.IP \(bu 2
+LIT Input Options
+.IP \(bu 2
+LRF Input Options
+.IP \(bu 2
+MOBI Input Options
+.IP \(bu 2
+ODT Input Options
+.IP \(bu 2
+PDB Input Options
+.IP \(bu 2
+PDF Input Options
+.IP \(bu 2
+PML Input Options
+.IP \(bu 2
+RB Input Options
+.IP \(bu 2
+RTF Input Options
+.IP \(bu 2
+Recipe Input Options
+.IP \(bu 2
+SNB Input Options
+.IP \(bu 2
+TCR Input Options
+.IP \(bu 2
+TXT Input Options
+.IP \(bu 2
+AZW3 Output Options
+.IP \(bu 2
+DOCX Output Options
+.IP \(bu 2
+EPUB Output Options
+.IP \(bu 2
+FB2 Output Options
+.IP \(bu 2
+HTML Output Options
+.IP \(bu 2
+HTMLZ Output Options
+.IP \(bu 2
+KEPUB Output Options
+.IP \(bu 2
+LIT Output Options
+.IP \(bu 2
+LRF Output Options
+.IP \(bu 2
+MOBI Output Options
+.IP \(bu 2
+OEB Output Options
+.IP \(bu 2
+PDB Output Options
+.IP \(bu 2
+PDF Output Options
+.IP \(bu 2
+PML Output Options
+.IP \(bu 2
+RB Output Options
+.IP \(bu 2
+RTF Output Options
+.IP \(bu 2
+SNB Output Options
+.IP \(bu 2
+TCR Output Options
+.IP \(bu 2
+TXT Output Options
+.IP \(bu 2
+TXTZ Output Options
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -108,89 +188,13 @@ Adja meg a kimeneti profilt. A kimeneti profil megmondja a konvertáló rendszer
 .B \-\-version
 program verziójának megjelenítése és kilépés
 .UNINDENT
-.SH BEMENET-BEÁLLÍTÁSOK
-.sp
-A(z) mobi bemeneti fájl feldolgozását vezérlő kapcsolók
-.INDENT 0.0
-.TP
-.B \-\-input\-encoding
-A forrás dokumentum karakterkódolásának meghatározása. Ez felülírja a dokumentum eredetei beállításait. Különösen hasznos olyan dokumentumoknál, ahol nincs, vagy hibásan van beállítva a karakterkódolás.
-.UNINDENT
-.SH KIMENET-BEÁLLÍTÁSOK
-.sp
-A(z) epub kimenet feldolgozását vezérlő kapcsolók
-.INDENT 0.0
-.TP
-.B \-\-dont\-split\-on\-page\-breaks
-Oldaltörésnél történő szétvágás kikapcsolása. Normális esetben a bemeneti fájlok minden oldaltörésnél két részre lesznek vágva. Ez olyan e\-book formátumot eredményez, amelyet gyorsabban, kevesebb erőforrást igényelve lehet beolvasni. Ez a művelet azonban lassú, és ha a forrásfájl sok oldaltörést tartalmaz, akkor érdemes alkalmazni ezt az opciót.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-flatten
-Ez az opciók csak akkor szükséges, ha ez EPUB\-ot FBReaderJ\-vel szándékozik olvasni. Leegyszerűsíti az EPUB felépítését, az összes fájlt a felső szintre helyezi.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-inline\-toc
-Egy beágyazott tartalomjegyzék beillesztése, amely a fő könyvtartalom részeként fog megjelenni.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-max\-image\-size
-A maximális képméret (szélesség x magasság). A profile érték azt jelenti, hogy a kimeneti profilból származó képernyőméretet kell használni. Az none érték azt jelenti, hogy nincs megadva maximális méret. Például egy 100x200 érték az összes képet átméretezi úgy, hogy szélességük legfeljebb 100 képpont, magasságuk pedig legfeljebb 200 képpont legyen. Vegye figyelembe, hogy ez csak maguknak a tényleges képfájloknak a méretét érinti. A dokumentumban alkalmazott stílustól függően bármely adott kép eltérő méretben jeleníthető meg.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-toc\-at\-end
-A beszúrt tartalomjegyzéket helyezze a könyv végére az eleje helyett.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-version
-A generálandó EPUB\-fájl verziója. Az EPUB 2 a legszélesebb körben kompatibilis, csak akkor használja az EPUB 3\-at, ha tudja, hogy valóban szüksége van rá.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-extract\-to
-Bontsa ki a létrehozott könyv tartalmát a megadott mappába. Először a mappa tartalma törlődik, ezért legyen óvatos.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-flow\-size
-Ossza fel az összes ennél a méretnél nagyobb HTML\-fájlt (KB\-ban). Erre azért van szükség, mert a legtöbb EPUB\-olvasó nem tudja kezelni a nagy fájlméreteket. Az alapértelmezett 260KB az Adobe Digital Editions használatához szükséges méret. Állítsa 0\-ra a méretalapú felosztás letiltásához.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-no\-default\-epub\-cover
-Alapesetben, ha a forrás fájl nem tartalmaz borítót, és Ön nem ad meg egyet, akkor egy generált borító készül a könyvhöz a címmel, szerzővel stb. Ez az opció letiltja ezt az automatikusan generált borítót.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-no\-svg\-cover
-Ne használjon SVG fájlt borítónak. Ezzel az opcióval az EPUB használható lesz olyan eszközökön, amelyek nem támogatják az SVG\-t, mint az iPhone vagy a JetBookLite. Enélkül az opció nélkül, az ilyen eszközök, egy üres lapot jelenítenek meg borítóként.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-preserve\-cover\-aspect\-ratio
-Ha SVG borító esetén használja ezt az opciót, akkor a borító a képernyő méretéhez lesz igazítva a méretarány megtartásával. Ez azt jelenti, hogy a a borító széleinél margó látható esetenként, de a kép nem lesz torzított. Ha nem használja ezt az opciót, akkor a borító kitölti a képernyőt, de enyhén torz lehet.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-pretty\-print
-Ez egy általánosan elfogadható kimenetet hoz létre. Néhány kimeneti bővítmény esetén nincs semmilyen hatása.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-toc\-title
-Cím bármely generált soron belüli tartalomjegyzékhez.
-.UNINDENT
 .SH MEGJELENÉS
 .sp
 A kimeneti formátum megjelenítésének beállításai
 .INDENT 0.0
 .TP
 .B \-\-asciiize
-Unicode karakterek átírása ASCII\-ábrázolásra. Használja körültekintően, mert ezzel a Unicode karaktereket ASCII\-re cseréli. Például a „Pelé” helyett „Pele” lesz. Vegye figyelembe azt is, hogy azokban az esetekben, amikor egy karakternek többszörös ábrázolása van (például a kínai és a japán által megosztott karakterek), az aktuális Calibre interfésznyelven alapuló ábrázolás kerül felhasználásra.
+Transliterate Unicode characters to an ASCII representation. Use with care because this will replace Unicode characters with ASCII. For instance it will replace \fB\(dq\fPPelé\fB\(dq\fP with \fB\(dq\fPPele\fB\(dq\fP\&. Only text is transliterated, attribute values such as link targets and IDs are left unchanged. Also, note that in cases where there are multiple representations of a character (characters shared by Chinese and Japanese for instance) the representation based on the current calibre interface language will be used.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -200,7 +204,7 @@ The base font size in pts. All font sizes in the produced book will be rescaled 
 .INDENT 0.0
 .TP
 .B \-\-change\-justification
-Szöveg rendezés módosítása. A „left” érték minden sorkizárt szöveget balra igazít. A „justify” érték minden igazítatlan szöveget sorkizárttá tesz. Az „original” (alapértelmezett) érték nem változtatja a forrás rendezettségét. Megjegyzendő, hogy csak néhány kimeneti formátum támogatja a rendezéseket.
+Change text justification. A value of \fB\(dq\fPleft\fB\(dq\fP converts all justified text in the source to left aligned (i.e. unjustified) text. A value of \fB\(dq\fPjustify\fB\(dq\fP converts all left aligned text to justified. Text with other alignments, such as centered or right aligned text, is not changed. A value of \fB\(dq\fPoriginal\fB\(dq\fP (the default) does not change justification in the source file. Note that only some output formats support justification.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -240,12 +244,12 @@ CSS betűnevek megfeleltetése betűméret pontoknak. Vegyük például a 12,12,
 .INDENT 0.0
 .TP
 .B \-\-insert\-blank\-line
-Egy üres sor beillesztése a bekezdések közé. Nem működik, ha a forrásfájl nem használ bekezdéseket (<p> vagy <div> címkéket).
+Insert a blank line between paragraphs. The top and bottom padding and borders of paragraphs are removed. Will not work if the source file does not use paragraphs (<p> or <div> tags).
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-insert\-blank\-line\-size
-A beillesztendő üres sorok magassága (em\-ben). A bekezdések között ennek az értéknek a kétszerese lesz, mert eléjük és utánuk is beszúrásra kerül.
+Set the height of the inserted blank lines (in em). This is used as the top and bottom margins of every paragraph. As the margins of adjacent paragraphs normally overlap, the space between paragraphs will usually be the value set here.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -260,7 +264,7 @@ Sormagasság pontban. Megadja az egymást követő sorok közti távolságot. Cs
 .INDENT 0.0
 .TP
 .B \-\-linearize\-tables
-Néhány rosszul megtervezett dokumentumban szükségtelenül alkalmaznak táblázatokat a szöveg formázására. Ezeknél a fájloknál a táblázatokban lévő szöveg gyakran nem fér ki a lapra. Ez az opció kinyeri a táblázat tartalmát és soros szöveggé alakítja azt.
+Some badly designed documents use tables to control the layout of text on the page. When converted these documents often have text that runs off the page and other artifacts. This option will extract the content from the tables and present it in a linear fashion. Note that for MOBI output, this only affects the old MOBI 6 part of the file, tables are kept in the newer KF8 part. Use AZW3 output to linearize tables in KF8 books.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -270,12 +274,12 @@ Az alsó margó beállítása pontokban. Alapértelmezés 5.0. Ha nulla értékr
 .INDENT 0.0
 .TP
 .B \-\-margin\-left
-A bal oldali margó beállítása pontokban. Alapértelmezés 5.0. Ha nulla értékre állítja be, akkor nem lesz margó (az eredeti dokumentum margóbeállítása megmarad). Megjegyzés: Az oldalorientált formátumok, például a PDF és a DOCX saját margó beállításokkal rendelkeznek, amelyek elsőbbséget élveznek.
+Set the left margin in pts. Default is 5.0. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: Page oriented formats such as PDF and DOCX have their own margin settings that take precedence. However, for PDF output, this margin is still applied to the text, in addition to the PDF page margin.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-margin\-right
-A jobb oldali margó beállítása pontokban. Alapértelmezés 5.0. Ha nulla értékre állítja be, akkor nem lesz margó (az eredeti dokumentum margóbeállítása megmarad). Megjegyzés: Az oldalorientált formátumok, például a PDF és a DOCX saját margó beállításokkal rendelkeznek, amelyek elsőbbséget élveznek.
+Set the right margin in pts. Default is 5.0. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: Page oriented formats such as PDF and DOCX have their own margin settings that take precedence. However, for PDF output, this margin is still applied to the text, in addition to the PDF page margin.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -290,12 +294,12 @@ Minimális sormagasság, az elem számolt betűméretének százaléka. A Calibr
 .INDENT 0.0
 .TP
 .B \-\-remove\-paragraph\-spacing
-Bekezdések közötti szünet eltüntetése. Egyúttal a behúzást is 1.5\-re állítja. Ez a funkció nem működik, ha a forrás fájl nem használ bekezdéseket (<p> vagy <div> HTML címkéket).
+Remove spacing between paragraphs. Also sets an indent on paragraphs of 1.5em, except for centered and right aligned paragraphs. The top and bottom padding and borders of paragraphs are also removed. Spacing removal will not work if the source file does not use paragraphs (<p> or <div> tags).
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-remove\-paragraph\-spacing\-indent\-size
-Amikor a Calibre eltávolítja az üres sorokat, automatikusan behúzással látja a következő bekezdést a könnyebb olvashatóság érdekében. Ez az opció ennek a behúzásnak a beállítására szolgál (em\-ben). Ha az értéket negatívra állítja, akkor a Calibre nem módosítja a behúzást.
+When calibre removes blank lines between paragraphs, it automatically sets a paragraph indent, to ensure that paragraphs can be easily distinguished. This option controls the width of that indent (in em). If you set this value negative, then the indent specified in the input document is used, that is, calibre does not change the indentation. For plain TXT output, paragraphs are always indented with a tab, regardless of this setting.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -324,55 +328,51 @@ Az elegánsabb, szebb írásjelek (idézőjel, gondolatjel, stb.) egyszerűbb me
 .UNINDENT
 .SH HEURISZTIKUS FELDOLGOZÁS
 .sp
-A dokumentum szövegének és felépítésének módosítása megadott minták alapján. Alapértelmezetten ki van kapcsolva. Engedélyezéshez ezt használja: \-\-enable\-heuristics, letiltáshoz ezt: \-\-disable\-
-.nf
-*
-.fi
-\&.
+A dokumentum szövegének és felépítésének módosítása megadott minták alapján. Alapértelmezetten ki van kapcsolva. Engedélyezéshez ezt használja: \fB\-\-enable\-heuristics\fP, letiltáshoz ezt: \fB\-\-disable\-*\fP\&.
 .INDENT 0.0
 .TP
 .B \-\-disable\-dehyphenate
-Elemzi az elválasztott szavakat a dokumentumban. Maga a dokumentum szolgál szótárként annak meghatározásához, hogy az elválasztójel szükséges vagy eltávolítandó.
+Disable the following action: Elemzi az elválasztott szavakat a dokumentumban. Maga a dokumentum szolgál szótárként annak meghatározásához, hogy az elválasztójel szükséges vagy eltávolítandó.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-delete\-blank\-paragraphs
-Üres bekezdések eltávolítása a dokumentumból, ha más, nem üres bekezdések között vannak
+Disable the following action: Üres bekezdések eltávolítása a dokumentumból, ha más, nem üres bekezdések között vannak
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-fix\-indents
-A több nem\-törhető szóközzel létrehozott behúzásokat alakítsa CSS behúzássá.
+Disable the following action: A több nem\-törhető szóközzel létrehozott behúzásokat alakítsa CSS behúzássá.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-format\-scene\-breaks
-A balra rendezett fejezet elválasztók középre rendezettek lesznek. A több üres sort is tartalmazó fejezet elválasztókat lecseréli vízszintes vonalra.
+Disable the following action: A balra rendezett fejezet elválasztók középre rendezettek lesznek. A több üres sort is tartalmazó fejezet elválasztókat lecseréli vízszintes vonalra.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-italicize\-common\-cases
-Dőlt szövegre utaló szavak és minták keresése, és a találatok dőltté tétele.
+Disable the following action: Dőlt szövegre utaló szavak és minták keresése, és a találatok dőltté tétele.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-markup\-chapter\-headings
-Ismerje fel a formázatlan fejezet címeket és alcímeket. Változtassa őket h2 és h3 tag\-ekké. Ez a beállítás nem hoz létre Tartalomjegyzéket, de később használható a „Struktúra felismerés” módban egy létrehozásához.
+Disable the following action: Ismerje fel a formázatlan fejezet címeket és alcímeket. Változtassa őket h2 és h3 tag\-ekké. Ez a beállítás nem hoz létre Tartalomjegyzéket, de később használható a „Struktúra felismerés” módban egy létrehozásához.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-renumber\-headings
-Az egymást követő <h1> és <h2> HTML tag\-eket rendezi sorba, hogy a címsorokban ne legyen törés.
+Disable the following action: Az egymást követő <h1> és <h2> HTML tag\-eket rendezi sorba, hogy a címsorokban ne legyen törés.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-unwrap\-lines
-Sortördelés megszüntetése az írásjelek és egyéb formázások használatával.
+Disable the following action: Sortördelés megszüntetése az írásjelek és egyéb formázások használatával.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-enable\-heuristics
-Heurisztikus feldolgozás. Ezt be kell kapcsolni, hogy bármilyen heurisztikus feldolgozás megtörténjen.
+Enable heuristic processing. This option must be set for any heuristic processing to take place. Note that each HTML file in the book is checked separately and heuristic processing is skipped for files with fewer than 50 words, even in a longer book.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -386,11 +386,11 @@ Fejezet elválasztók cseréje a kiválasztott szövegre. Alapértelmezettként 
 .UNINDENT
 .SH KERESÉS ÉS CSERE
 .sp
-A dokumentum szövegének és felépítésének módosítása felhasználó által megadott minták alapján.
+Modify the document text and structure using user defined patterns. The rules from \fB\-\-search\-replace\fP are run first, in the order they appear in the file. Then the numbered rules are run in the order 3, 2, 1, regardless of their position on the command line. Each rule acts on the result of the preceding rules.
 .INDENT 0.0
 .TP
 .B \-\-search\-replace
-Keresési és csere reguláris kifejezéseket tartalmazó fájl elérési útja. A fájlnak tartalmaznia kell a reguláris kifejezés váltakozó sorait, amelyeket helyettesítési minta követ (amely lehet egy üres sor is). A reguláris kifejezésnek Python regex szintaxisában kell lennie, és a fájlnak UTF\-8 kódolásúnak kell lennie.
+Path to a file containing search and replace regular expressions. The file must contain alternating lines of regular expression followed by replacement pattern (which can be an empty line). Empty lines where a regular expression is expected are ignored. The regular expression must be in the Python regex syntax and the file must be UTF\-8 encoded.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -433,7 +433,7 @@ Ha <img> címkének nincs alt attribútuma, ellenőrizze a társított képfájl
 .INDENT 0.0
 .TP
 .B \-\-chapter
-XPath kifejezés a fejezetcímek észlelésére. Az alapértelmezés szerint minden <h1> vagy (or)  <h2> címkét, amely a „fejezet”, „könyv”, „szakasz”, „prológus”, „epilógus” vagy „rész” szavakat tartalmazza fejezetcímként kell kezelni, valamint minden olyan címkét, amelyhez class=\fB\(dq\fPchapter tartozik. A használt kifejezésnek ki kell értékelnie egy elemlistát. A fejezetfelismerés letiltásához használja a \fB\(dq\fP/\fB\(dq\fP kifejezést. A funkció használatához további segítségért tekintse meg a Calibre felhasználói kézikönyv XPath oktatóanyagát.
+An XPath expression to detect chapter titles. The default is to consider <h1> or <h2> tags that contain the whole words \fB\(dq\fPchapter\fB\(dq\fP, \fB\(dq\fPbook\fB\(dq\fP, \fB\(dq\fPsection\fB\(dq\fP, \fB\(dq\fPprolog\fB\(dq\fP, \fB\(dq\fPprologue\fB\(dq\fP, \fB\(dq\fPepilogue\fB\(dq\fP or \fB\(dq\fPpart\fB\(dq\fP as chapter titles as well as any tags that have class=\fB\(dq\fPchapter\fB\(dq\fP\&. The expression used must evaluate to a list of elements. To disable chapter detection, use the expression \fB\(dq\fP/\fB\(dq\fP\&. See the XPath Tutorial in the calibre User Manual for further help on using this feature.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -443,7 +443,7 @@ A felismert fejezetekre alkalmazandó formázás. A lehetséges értékek: „pa
 .INDENT 0.0
 .TP
 .B \-\-disable\-remove\-fake\-margins
-Egyes dokumentumok a bal és jobb margót minden bekezdésnél külön adják meg. A Calibre megpróbálja ezt felismerni és eltávolítani a felesleges margókat. Néha a szükséges margók is törlődnek. Ilyenkor ezzel ki lehet kapcsolni az eltávolítást.
+Disable the following action: Egyes dokumentumok a bal és jobb margót minden bekezdésnél külön adják meg. A Calibre megpróbálja ezt felismerni és eltávolítani a felesleges margókat. Néha a szükséges margók is törlődnek. Ilyenkor ezzel ki lehet kapcsolni az eltávolítást.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -453,7 +453,7 @@ Beilleszti a könyv metaadatait a könyv elejére. Ez akkor hasznos, ha az e\-k�
 .INDENT 0.0
 .TP
 .B \-\-page\-breaks\-before
-Egy XPath kifejezés. A megadott elem elé oldaltörés lesz beillesztve. A tiltásához használja a következő kifejezést: /
+An XPath expression. Page breaks are inserted before the specified elements. Note that no page break is inserted before an <h1> or <h2> tag that immediately follows another <h1> or <h2> tag with only whitespace between them. To disable use the expression: /
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -496,7 +496,7 @@ XPath kifejezés, amely megadja azokat a „címkéket” (tags), melyek a Tarta
 .INDENT 0.0
 .TP
 .B \-\-max\-toc\-links
-A tartalomjegyzékbe beilleszthető linkek maximális száma. Állítsa 0\-ra a letiltáshoz. Alapértelmezett: 50. Csak akkor lesznek beszúrva a linkek, ha a számuk kisebb a beállítottnál.
+Maximum number of links to insert into the TOC. A positive value limits how many links are added. Zero allows any number of links. To skip link collection, set the chapter threshold to zero. Default is: 50. Links are only added to the TOC if less than the threshold number of chapters were detected.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -511,12 +511,12 @@ A megadott reguláris kifejezésnek megfelelő bejegyzések eltávolítása a Ta
 .INDENT 0.0
 .TP
 .B \-\-toc\-threshold
-Ha ennél kevesebb fejezet detektálható automatikusan, akkor a tartalomjegyzékben a bejegyzések linkek legyenek. Alapértelmezett: 6
+If fewer than this number of chapters is added to the Table of Contents, then links are added to the Table of Contents. Note that if detected chapters are not added to the Table of Contents, this count is zero. Default: 6
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-use\-auto\-toc
-Általában ha a forrásfájl tartalmaz Tartalomjegyzéket, az kerül felhasználásra az automatikusan generált helyett. Ezzel a beállítással mindig az automatikusan generált lesz használva.
+Normally, if the source file already has a Table of Contents, it is used in preference to the auto\-generated one. With this option, the auto\-generated one is used instead, unless it has fewer than two entries and the original one has more than two entries.
 .UNINDENT
 .SH METAADATOK
 .sp
@@ -594,7 +594,7 @@ Könyv címkéinek megadása. Ez egy vesszővel elválasztott lista legyen.
 .INDENT 0.0
 .TP
 .B \-\-timestamp
-Könyv időbélyeg megadása (már nem használt)
+Set the book timestamp. For MOBI and AZW3 output, this is used as the publication date if no publication date is available. Use \fB\-\-pubdate\fP to specify the publication date explicitly.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -612,12 +612,1144 @@ A hibakereséshez használható opciók
 .INDENT 0.0
 .TP
 .B \-\-debug\-pipeline, \-d
-A konvertálás egyes szakaszainak mentése a megadott mappába. Hasznos lehet, ha nem tudja, melyik szakasznál keletkezett a konvertálási hiba.
+Save the output from different stages of the conversion pipeline to the specified folder. Useful if you are unsure at which stage of the conversion process a bug is occurring. Use a new, empty folder, as any existing input, parsed, structure and processed sub\-folders in it will be deleted and any existing README.txt file will be overwritten.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-verbose, \-v
 Bőbeszédűség szintje. Adja meg többször a nagyobb bőbeszédűség érdekében. Kétszer megadva teljes bőbeszédűséget, egyszer közepes bőbeszédűséget és nulla legkisebb bőbeszédűséget eredményez.
+.UNINDENT
+.SH AZW4 INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH CHM INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH COMIC INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-colors
+Csökkentse a képen használt színek számát. Ez csak akkor működik, ha a PNG kimeneti formátumot választja. Hasznos a fájlméret csökkentése. A kikapcsoláshoz állítsa nullára. A maximális érték 256. Alapértelmezés szerint ki van kapcsolva.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-comic\-image\-size
+Specify the image size as width x height pixels, for example: 123x321. Normally, an image size is automatically calculated from the output profile, this option overrides it. Note that images are not resized if either dimension of the resized image would be 3000 pixels or larger.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-despeckle
+Szemcseszűrés bekapcsolása. A szemcse típusú zajt jelentősen csökkenti, de sokkal nagyobb feldolgozási időt eredményezhet.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-disable\-trim
+Képregény lapok vágásának tiltása. Néhány képregénynél a vágás nem csak a szegélyt, hanem a tartalom egy részét is eltünteti.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-add\-comic\-pages\-to\-toc
+CBC konvertálásakor ne adjon hozzá hivatkozásokat a TOC minden oldalához. Vegye figyelembe, hogy ez csak akkor érvényes, ha a TOC egynél több szakaszt tartalmaz
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-grayscale
+Ne konvertálja a képeket szürkeárnyalatossá (fekete\-fehérre)
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-normalize
+Normalizálás tiltása az élénk színű képeknél (növeli a kontrasztot). Alapértelmezett: Nincs
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-sharpen
+Képélesítés letiltása.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-aspect\-ratio
+A képméretarány megtartása. Alapértelmezett: kijelző kitöltése.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-landscape
+Don\fB\(aq\fPt split landscape images into two portrait images. Instead, rotate them 90 degrees counterclockwise.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-process
+Képek változatlanul tartása módosítás nélkül
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-sort
+Don\fB\(aq\fPt sort the files found in the comic alphabetically by name. Instead sort them by their modification time as stored in the comic archive, oldest first.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-output\-format
+Az a formátum, amelybe a létrehozott e\-könyvben lévő képek konvertálódnak. Kísérletezhet, hogy megtudja, melyik formátum biztosítja az optimális méretet és megjelenést a készülékén.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-right2left
+Jobbról balra haladó kiadványoknál (pl. Manga) portréoldalakba hasítás jobbról balra.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-wide
+Keep aspect ratio and scale image using screen height as image width for viewing in landscape mode. Note that 25 pixels are added to the screen height when calculating the image width, to account for the status bar on some devices. Ignored if \fB\-\-keep\-aspect\-ratio\fP is also set.
+.UNINDENT
+.SH DJVU INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH DOCX INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-docx\-inline\-subsup
+A felső és alsó indexeket úgy jelenítse meg, hogy azok ne befolyásolják a sor magasságát
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-cover
+Általában, ha a dokumentum elején egy borítónak tűnő nagy kép található, akkor azt eltávolítják a dokumentumból, és a létrehozott e\-könyv borítójaként használják. Ez az opció kikapcsolja ezt a viselkedést.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-pagebreaks\-between\-notes
+Do not insert a page break after every footnote or endnote.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH EPUB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH FB2 INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-fb2\-toc
+Ne illesszen be a \fB\(dq\fPTartalomjegyzéket\fB\(dq\fP a könyv elejére
+.UNINDENT
+.SH HTLZ INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH HTML INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-allow\-local\-files\-outside\-root
+Általában a HTML\-fájl vagy annak alárendelt forrásai csak akkor engedélyezettek, ha az eredeti HTML\-fájl almappájában vannak. Ez az opció lehetővé teszi a helyi fájlok felvételét a számítógép bármely helyéről. Ez biztonsági kockázatot jelenthet, ha nem megbízható HTML\-kódot konvertál, és az átalakítás eredményének terjesztésére számít.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-breadth\-first
+Linkek követése a HTML fájlokban szélességi keresés alapján. Alapesetben mélységi kereséssel történik a linkkövetés.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-package
+Normally this input plugin re\-arranges all the input files into a standard folder hierarchy. Only use this option if you know what you are doing as it can result in various nasty side effects in the rest of the conversion pipeline. This option is only supported when the input is an OPF file, not an HTML file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-levels
+A vizsgálat maximális mélysége a HTML fájl linkjeinek követésekor. Nem lehet negatív szám. A \fB\(aq\fP0\fB\(aq\fP azt jelenti, hogy nincs link\-követés. Alapértelmezett: 5.
+.UNINDENT
+.SH LIT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH LRF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH MOBI INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH ODT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH PDB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH PDF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-images
+Ne nyerje ki a képeket a dokumentumból
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-engine
+The PDF engine to use, the \fB\(dq\fPcalibre\fB\(dq\fP engine is recommended as it has automatic header and footer removal. The \fB\(dq\fPimages\fB\(dq\fP engine does not extract any text, instead it turns every page into an image, as it looks in the PDF. Use it for scanned books that have no text, or whose layout should not change. Choices: calibre, pdftohtml, images
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-regex
+Regular expression to remove lines at the bottom of a page. This tests the last line of a page. If it matches and is removed, the previous line is also tested, so up to two lines at the bottom of a page can be removed. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-skip
+Skip text whose top edge is below the specified vertical position, in pixels, measured from the top of a page. Images are not removed. Negative numbers mean auto\-detect and remove footers, zero means do not remove footers and positive numbers mean remove footers that start below that many pixels from the top of the page. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-regex
+Regular expression to remove lines at the top of a page. This tests the first line of a page. If it matches and is removed, the next line is also tested, so up to two lines at the top of a page can be removed. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-skip
+Skip text whose top edge is above the specified position, in pixels, measured from the top of a page. Images are not removed. Negative numbers mean auto\-detect and remove headers, zero means do not remove headers and positive numbers mean remove headers that appear above that many pixels from the top of the page. Works only with the new PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-image\-size
+The size, in pixels, of the longer side of the images of the pages. Zero means that the size of the images depends on the size of the pages in the PDF, at 150 pixels per inch. Works only with the images engine. Default: 1600
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-unwrap\-factor
+Scale used to determine the length at which a line should be unwrapped. Valid values are a decimal between 0 and 1. With the calibre engine, it is a fraction of the page width, or of the column width on pages split into columns, a line must be longer than this to be joined to the next line. With the pdftohtml engine, it is a position in the distribution of line lengths, with 0.5 being the median. The default is 0.45. Lower it to unwrap shorter lines.
+.UNINDENT
+.SH PML INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH RB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH RTF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-ignore\-wmf
+A WMF formátumú képek figyelmen kívül hagyása ahelyett, hogy helyőrző képpel cserélné le őket.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH RECIPE INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-download\-recipe
+Ne töltse le a Calibre kiszolgálójáról a beépített hírösszeállítások legújabb verzióját
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-lrf
+Optimize fetching for subsequent conversion to LRF.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-password
+Jelszó a tartalomelérését autentikációhoz kötő oldalakhoz.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-recipe\-specific\-option
+Sémaspecifikus lehetőségek. A szintaxis: opció_név:érték. Például: \fB\-\-recipe\-specific\-option\fP\fB=date:2030\-11\-30\fP\&. Többször is megadható a különböző opciók beállításához. A rsémához rendelkezésre álló összes lehetőség listájának megtekintéséhez használja a \fB\-\-recipe\-specific\-option\fP\fB=list\fP alkalmazást.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-test
+Useful for recipe development. Forces max_articles_per_feed to 2 and downloads at most 2 feeds. You can change the number of feeds and articles by supplying optional arguments. For example: \fB\-\-test\fP 3 1 will download at most 3 feeds and only 1 article per feed. Note that the feed limit only restricts which feeds articles are downloaded from. For recipes that specify a list of RSS feeds, every feed in the list is still fetched and parsed.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-username
+Felhasználónév azokhoz az oldalakhoz ahol bejelentkezés szükséges.
+.UNINDENT
+.SH SNB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH TCR INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH TXT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-formatting\-type
+Formatting used within the document. * auto: Automatikusan dönti el, hogy melyik formázási processzort használja * plain: Nincs formázás * heuristic: Használjon heurisztikát a fejezetcímek, dőlt betűk stb. meghatározásához. * textile: Használja a Textil jelölőnyelvet * markdown: Markdown jelölőnyelv használata Note that for input files with the extensions .md, .markdown and .textile, the formatting type associated with the extension is always used, regardless of this setting. To treat such a file as plain text, rename it to have the .txt extension. To learn more about Markdown see \%<https://\:daringfireball\:.net/\:projects/\:markdown/>
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-markdown\-extensions
+Enable extensions to Markdown syntax. Extensions are formatting that is not part of the standard Markdown format. The extensions enabled by default: footnotes, tables, toc. The meta extension is always enabled, to read book metadata such as the title and authors from the start of the document. If your document starts with a line such as \fB\(dq\fPNote: Read this first\fB\(dq\fP, put a blank line before it to keep it in the text of the book. To learn more about Markdown extensions, see \%<https://\:python-markdown\:.github\:.io/\:extensions/> This should be a comma separated list of extensions to enable: * abbr: Rövidítések * admonition: Támogatási figyelmeztetések * attr_list: Attribútum hozzáadása a HTML\-címkékhez * codehilite: Kódkiemelés hozzáadása via Pygments * def_list: Definíciós listák * extra: Különféle gyakori bővítmények engedélyezése * fenced_code: Alternatív kódblokk szintaxis * footnotes: Lábjegyzetek * legacy_attrs: Örökölt elem attribútumok használata * legacy_em: Örökölt aláhúzáskezelés használata a kapcsolódó szavakhoz * meta: Metaadatok a dokumentumban * nl2br: Új sorok kezelése sortörésként * sane_lists: Ne engedélyezze a listatípusok keverését * smarty: Használja a Markdown belső smartypants elemzőjét * tables: Táblázatok támogatása * toc: Tartalomjegyzék generálása * wikilinks: Wiki stílusú linkek
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-paragraph\-type
+Feltételezendő bekezdésszerkezet. A \fB\(dq\fPKI\fB\(dq\fP értéke olyan formázott dokumentumoknál hasznos, mint a Markdown vagy Textile. A választási lehetőségek a következők:: * automatikus: Próbálja meg automatikusan felismerni a bekezdéstípust * blokk: Az üres sor kezelése bekezdés törésként * egyetlen: Tegyük fel, hogy minden sor egy bekezdés * nyomtatás:  Tegyük fel, hogy minden 2+ szóközzel kezdődő sor, vagy a tabulátor egy bekezdést kezd el * formázatlan: A legtöbb sorban kemény sortörések, kevés/nincs üres sor vagy behúzás van * ki: Ne módosítsa a bekezdés szerkezetét
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-spaces
+Normally extra spaces are condensed into a single space. With this option all spaces will be displayed. Do not use this with Markdown that has indented code blocks, as they will no longer be recognized as code.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-in\-remove\-indents
+Általában a sor elején lévő, egynél több szóköz változatlanul marad. Ez az opció eltávolítja a felesleges szóközöket.
+.UNINDENT
+.SH AZW3 OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-compress
+A fájltartalom tömörítésének tiltása.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Kicsomagolja a generált AZW3 fájl tartalmát a megadott mappába. Először a mappa tartalma törlődik, ezért legyen óvatos..
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-toc\-at\-start
+A Tartalomjegyzék hozzáadásakor az a könyv elejére kerül a vége helyett. Nem javasolt.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-toc
+Ne adja hozzá a Tartalomjegyzéket a könyvhöz. Akkor lehet hasznos, ha a könyv saját tartalomjegyzékkel rendelkezik.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefer\-author\-sort
+When present, generate a sort name from the name of each author, such as Doe, Jane for Jane Doe, and use it as the author. The value of the author sort field is not used.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ez egy általánosan elfogadható kimenetet hoz létre. Néhány kimeneti bővítmény esetén nincs semmilyen hatása.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-share\-not\-sync
+A könyv tartalom megosztásának engedélyezése Facebookon (vagy más oldalon) Kindle esetén. FIGYELEM: ennek az opciónak használata letiltja az „Utolsó olvasási pozíció szinkronizálását” opciót számos eszközön. Panaszkodni az Amazonnál lehet.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Cím bármely generált soron belüli tartalomjegyzékhez.
+.UNINDENT
+.SH DOCX OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-docx\-custom\-page\-size
+A dokumentum egyedi mérete. Használja a szélesség x magasság űrlapot, például: \fB\(dq\fP123x321\fB\(dq\fP a szélesség és magasság megadásához (pontokban). Ez felülír minden megadott oldalméretet.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-cover
+Ne illessze be a könyv borítóját képként a dokumentum elejére. Ha ezt a lehetőséget választja, a könyv borítója el lesz vetve.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-toc
+Ne illessze be a tartalomjegyzéket oldalként a dokumentum elejére.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-notes
+How to output footnotes and endnotes. With footnotes they are converted into native Word footnotes, with endnotes into native Word endnotes and with links they are left as hyperlinks to the notes text. Notes are detected using semantic markup, if present, or else superscripted links whose destination links back to them. Default is footnotes.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-bottom
+Az alsó margó mérete pontokban. Alapértelmezett érték: 72pt. Felülírja az általánosan beállított alsó margó értéket.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-left
+The size of the left page margin, in pts. Default is 72pt. Overrides the common left page margin setting, unless set to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-right
+A jobb oldali margó mérete pontokban. Alapértelmezett érték: 72pt. Felülírja az általánosan beállított jobb oldali margó értéket.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-top
+A felső margó mérete pontokban. Alapértelmezett érték: 72pt. Felülírja az általánosan beállított felső margó értéket.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-size
+Az oldal mérete. Az alapértelmezett a \fB\(dq\fPletter\fB\(dq\fP\&. Választható [\fB\(aq\fPa0\fB\(aq\fP, \fB\(aq\fPa1\fB\(aq\fP, \fB\(aq\fPa2\fB\(aq\fP, \fB\(aq\fPa3\fB\(aq\fP, \fB\(aq\fPa4\fB\(aq\fP, \fB\(aq\fPa5\fB\(aq\fP, \fB\(aq\fPa6\fB\(aq\fP, \fB\(aq\fPb0\fB\(aq\fP, \fB\(aq\fPb1\fB\(aq\fP, \fB\(aq\fPb2\fB\(aq\fP, \fB\(aq\fPb3\fB\(aq\fP, \fB\(aq\fPb4\fB\(aq\fP, \fB\(aq\fPb5\fB\(aq\fP, \fB\(aq\fPb6\fB\(aq\fP, \fB\(aq\fPlegal\fB\(aq\fP, \fB\(aq\fPletter\fB\(aq\fP]
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Kicsomagolja a generált DOCX fájl tartalmát a megadott mappába. Először a mappa tartalma törlődik, ezért legyen óvatos..
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+A borítókép képarányának megtartása. Ne nyújtsa ki, hogy az egész oldalt lefedje.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ez egy általánosan elfogadható kimenetet hoz létre. Néhány kimeneti bővítmény esetén nincs semmilyen hatása.
+.UNINDENT
+.SH EPUB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-split\-on\-page\-breaks
+Oldaltörésnél történő szétvágás kikapcsolása. Normális esetben a bemeneti fájlok minden oldaltörésnél két részre lesznek vágva. Ez olyan e\-book formátumot eredményez, amelyet gyorsabban, kevesebb erőforrást igényelve lehet beolvasni. Ez a művelet azonban lassú, és ha a forrásfájl sok oldaltörést tartalmaz, akkor érdemes alkalmazni ezt az opciót.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-flatten
+Ez az opciók csak akkor szükséges, ha ez EPUB\-ot FBReaderJ\-vel szándékozik olvasni. Leegyszerűsíti az EPUB felépítését, az összes fájlt a felső szintre helyezi.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-inline\-toc
+Insert an inline Table of Contents that will appear as part of the main book content. It is only inserted if the Table of Contents has at least two entries, counting entries at all levels.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-max\-image\-size
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-toc\-at\-end
+A beszúrt tartalomjegyzéket helyezze a könyv végére az eleje helyett.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-version
+A generálandó EPUB\-fájl verziója. Az EPUB 2 a legszélesebb körben kompatibilis, csak akkor használja az EPUB 3\-at, ha tudja, hogy valóban szüksége van rá.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful. If the path points to a file, the conversion fails without changing the file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-flow\-size
+Ossza fel az összes ennél a méretnél nagyobb HTML\-fájlt (KB\-ban). Erre azért van szükség, mert a legtöbb EPUB\-olvasó nem tudja kezelni a nagy fájlméreteket. Az alapértelmezett 260KB az Adobe Digital Editions használatához szükséges méret. Állítsa 0\-ra a méretalapú felosztás letiltásához.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-default\-epub\-cover
+Alapesetben, ha a forrás fájl nem tartalmaz borítót, és Ön nem ad meg egyet, akkor egy generált borító készül a könyvhöz a címmel, szerzővel stb. Ez az opció letiltja ezt az automatikusan generált borítót.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-svg\-cover
+Ne használjon SVG fájlt borítónak. Ezzel az opcióval az EPUB használható lesz olyan eszközökön, amelyek nem támogatják az SVG\-t, mint az iPhone vagy a JetBookLite. Enélkül az opció nélkül, az ilyen eszközök, egy üres lapot jelenítenek meg borítóként.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+Ha SVG borító esetén használja ezt az opciót, akkor a borító a képernyő méretéhez lesz igazítva a méretarány megtartásával. Ez azt jelenti, hogy a a borító széleinél margó látható esetenként, de a kép nem lesz torzított. Ha nem használja ezt az opciót, akkor a borító kitölti a képernyőt, de enyhén torz lehet.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ez egy általánosan elfogadható kimenetet hoz létre. Néhány kimeneti bővítmény esetén nincs semmilyen hatása.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Cím bármely generált soron belüli tartalomjegyzékhez.
+.UNINDENT
+.SH FB2 OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-fb2\-genre
+A könyv műfaja. Lehetőségek: sf_history, sf_action, sf_epic, sf_heroic, sf_detective, sf_cyberpunk, sf_space, sf_social, sf_horror, sf_humor, sf_fantasy, sf, det_classic, det_police, det_action, det_irony, det_history, det_espionage, det_crime, det_political, det_maniac, det_hard, thriller, detective, prose_classic, prose_history, prose_contemporary, prose_counter, prose_rus_classic, prose_su_classics, love_contemporary, love_history, love_detective, love_short, love_erotica, adv_western, adv_history, adv_indian, adv_maritime, adv_geo, adv_animal, adventure, child_tale, child_verse, child_prose, child_sf, child_det, child_adv, child_education, children, poetry, dramaturgy, antique_ant, antique_european, antique_russian, antique_east, antique_myths, antique, sci_history, sci_psychology, sci_culture, sci_religion, sci_philosophy, sci_politics, sci_business, sci_juris, sci_linguistic, sci_medicine, sci_phys, sci_math, sci_chem, sci_biology, sci_tech, science, comp_www, comp_programming, comp_hard, comp_soft, comp_db, comp_osnet, computers, ref_encyc, ref_dict, ref_ref, ref_guide, reference, nonf_biography, nonf_publicism, nonf_criticism, design, nonfiction, religion_rel, religion_esoterics, religion_self, religion, humor_anecdote, humor_prose, humor_verse, humor, home_cooking, home_pets, home_crafts, home_entertain, home_health, home_garden, home_diy, home_sport, home_sex, home   Nézze meg: \%<http://\:www\:.fictionbook\:.org/\:index\:.php/\:Eng:FictionBook_2\:.1_genres> egy teljes lista leírásokkal.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ez egy általánosan elfogadható kimenetet hoz létre. Néhány kimeneti bővítmény esetén nincs semmilyen hatása.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sectionize
+A szakaszok létrehozása módjának megadása:  *semmi: Egyetlen szakasz  * fájlok: Szakasz fájlonként  * toc: Szakasz bejegyzésenként a ToC\-ben Ha a ToC alapú generálás sikertelen, módosítsa a \fB\(dq\fPStruktúra felismerés\fB\(dq\fP és/vagy a \fB\(dq\fPTartalomjegyzék\fB\(dq\fP beállításait (kapcsolja be a \fB\(dq\fPMindig az automatikusan generált tartalomjegyzék\fB\(dq\fP beállítást).
+.UNINDENT
+.SH HTML OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Kicsomagolja a létrehozott ZIP fájl tartalmát a megadott mappába. FIGYELMEZTETÉS: A mappa tartalma törlődik.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ez egy általánosan elfogadható kimenetet hoz létre. Néhány kimeneti bővítmény esetén nincs semmilyen hatása.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-css
+CSS file used for the output instead of the default CSS.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-html
+Template used for the generation of the HTML contents of the book instead of the default template. In Mustache format.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-html\-index
+Template used for generation of the HTML index file instead of the default template. In Mustache format.
+.UNINDENT
+.SH HTMLZ OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-class\-style
+A CSS kezelése css\-type = \fB\(aq\fPclass\fB\(aq\fP használatakor. Az alapértelmezés a külső. külső: Használj külső CSS fájlt sorban: Használd a <style> címkét a HTML fájlban
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-css\-type
+A CSS kezelésének módja. Alapértelmezés az osztály. osztály: Használj CSS osztályokat sorban: Használj stílus attribútum címke: Használj HTML címkéket ahol csak lehetséges
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-title\-filename
+Ha ez a beállítás be van állítva, akkor a HTMLZ archívumban lévő HTML fájl fájlneve a könyv címén alapul.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ez egy általánosan elfogadható kimenetet hoz létre. Néhány kimeneti bővítmény esetén nincs semmilyen hatása.
+.UNINDENT
+.SH KEPUB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-split\-on\-page\-breaks
+Oldaltörésnél történő szétvágás kikapcsolása. Normális esetben a bemeneti fájlok minden oldaltörésnél két részre lesznek vágva. Ez olyan e\-book formátumot eredményez, amelyet gyorsabban, kevesebb erőforrást igényelve lehet beolvasni. Ez a művelet azonban lassú, és ha a forrásfájl sok oldaltörést tartalmaz, akkor érdemes alkalmazni ezt az opciót.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful. If the path points to a file, the conversion fails without changing the file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-flow\-size
+Ossza fel az összes ennél nagyobb méretnél (KB\-ban) nagyobb HTML\-fájlt. Erre azért van szükség, mert egyes eszközök nem tudnak nagy fájlméretet kezelni. Állítsa 0\-ra a méretalapú felosztás letiltásához.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-affect\-hyphenation
+Modify how hyphenation is performed for this book. Note that hyphenation does not perform well for all languages, as it depends on the dictionaries present on the device, which are not always of the highest quality. Without this option, the other hyphenation options have no effect.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-disable\-hyphenation
+Override all hyphenation settings in book, forcefully disabling hyphenation completely. Only works if the option to modify hyphenation is also enabled.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-limit\-lines
+Maximum egymást követő kötőjeles sorok.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars
+Minimum word length to hyphenate, in characters. Only works if the option to modify hyphenation is also enabled.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars\-after
+Minimális karakterek a kötőjelek után.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars\-before
+Minimális karakterek a kötőjelek előtt.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-max\-image\-size
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-prefer\-justification
+A Kobo KEPUB megjelenítőjében van egy hiba, ha a szöveg igazítása be van kapcsolva. Vagy nem igazítja ki megfelelően a szöveget, vagy kiemeléskor hézagok keletkeznek a szomszédos kiemelt szövegrészek között. Alapértelmezés szerint a Calibre olyan KEPUB\-okat generál, amelyek elkerülik a kiemelési hézagokat a rosszabb szövegigazítás rovására. Ez a beállítás megfordítja ezt a kompromisszumot. Használja ezt a beállítást, ha igazítást használ olvasás közben a Kobo eszközén.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ez egy általánosan elfogadható kimenetet hoz létre. Néhány kimeneti bővítmény esetén nincs semmilyen hatása.
+.UNINDENT
+.SH LIT OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ez egy általánosan elfogadható kimenetet hoz létre. Néhány kimeneti bővítmény esetén nincs semmilyen hatása.
+.UNINDENT
+.SH LRF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-enable\-autorotation
+Rotate landscape images 90 degrees counterclockwise if they are wider than the available text area.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header
+Fejléc megjelenítése minden oldalon a könyv szerzőjével és címével.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header\-format
+A fejléc formátuma. %a a szerző nevével, %t pedig a könyv címével lesz helyettesítve. Alapértelmezett: %t by %a
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header\-separation
+Sorköz hozzáadása a fejléc alá. Alapértelmezett: 0 pont.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-minimum\-indent
+A behúzás mérete a bekezdések elején (mértékegység: tipográfiai pont). Alapértelmezés: 0
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mono\-family
+A beágyazandó monospace betűtípus
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ez egy általánosan elfogadható kimenetet hoz létre. Néhány kimeneti bővítmény esetén nincs semmilyen hatása.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-render\-tables\-as\-images
+Ennek az opciónak nincs hatása
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sans\-family
+A beágyazandó sans\-serif betűtípus
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-serif\-family
+A beágyazandó serif betűtípus
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-text\-size\-multiplier\-for\-rendered\-tables
+Ennek az opciónak nincs hatása
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-wordspace
+Set the space between words in pts. For text larger than 12pt, one quarter of the font size is used instead. Default is 2.5
+.UNINDENT
+.SH MOBI OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-compress
+A fájltartalom tömörítésének tiltása.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Kicsomagolja a generált MOBI fájl tartalmát a megadott mappába. Először a mappa tartalma törlődik, ezért legyen óvatos..
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-file\-type
+Alapértelmezés szerint a Calibre olyan MOBI fájlokat hoz létre, amelyek a régi MOBI 6 formátumot tartalmazzák. Ez a formátum minden eszközzel kompatibilis. Ennek a beállításnak a megváltoztatásával azonban Calibre lehetőséget kap, hogy olyan MOBI\-fájlokat állítson elő, amelyek a MOBI 6\-ot és az új KF8 formátumot is tartalmazzák, vagy csak az új KF8 formátumot. A KF8 több funkcióval rendelkezik, mint a MOBI 6, de csak az újabb Kindle olvasóvak működik. Engedélyezett értékek: old, both, new
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-ignore\-margins
+Prevent left margins in the input document from being converted to blockquote indentation in the MOBI 6 output. Vertical spacing is still preserved. This option has no effect on the KF8 part of the book.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-keep\-original\-images
+By default calibre converts all images to JPEG format in the output MOBI file. This is for maximum compatibility as some older MOBI viewers have problems with other image formats. This option tells calibre not to do this. Useful if your document contains lots of GIF/PNG images that become very large when converted to JPEG. Note that PNG images are still converted to GIF for Kindle compatibility, which can reduce the number of colors in them to 256 or fewer.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-toc\-at\-start
+A Tartalomjegyzék hozzáadásakor az a könyv elejére kerül a vége helyett. Nem javasolt.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-toc
+Ne adja hozzá a Tartalomjegyzéket a könyvhöz. Akkor lehet hasznos, ha a könyv saját tartalomjegyzékkel rendelkezik.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-personal\-doc
+Személyes dokumentumként megjelölendő MOBI\-fájlok címkéje. Ez az opció nincs hatással az átalakításra. Csak akkor használható, ha MOBI fájlokat küld egy eszközre. Ha a küldendő fájl rendelkezik a megadott címkével, akkor a Kindle\-be küldéskor személyes dokumentumként lesz megjelölve. Használja a * értéket, hogy megfeleljen az összes könyvnek.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefer\-author\-sort
+When present, generate a sort name from the name of each author, such as Doe, Jane for Jane Doe, and use it as the author. The value of the author sort field is not used.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ez egy általánosan elfogadható kimenetet hoz létre. Néhány kimeneti bővítmény esetén nincs semmilyen hatása.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-share\-not\-sync
+A könyv tartalom megosztásának engedélyezése Facebookon (vagy más oldalon) Kindle esetén. FIGYELEM: ennek az opciónak használata letiltja az „Utolsó olvasási pozíció szinkronizálását” opciót számos eszközön. Panaszkodni az Amazonnál lehet.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Cím bármely generált soron belüli tartalomjegyzékhez.
+.UNINDENT
+.SH OEB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ez egy általánosan elfogadható kimenetet hoz létre. Néhány kimeneti bővítmény esetén nincs semmilyen hatása.
+.UNINDENT
+.SH PDB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-format, \-f
+A PDB tárolóban használható formátum. A választási lehetőségek a következők:doc, ereader, ztxt
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Tartalomjegyzék hozzáadása a könyv elejéhez.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdb\-output\-encoding
+A kimeneti dokumentum karakterkódolása. Alapértelmezett: cp1252. Ezt nem minden formátum támogatja.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ez egy általánosan elfogadható kimenetet hoz létre. Néhány kimeneti bővítmény esetén nincs semmilyen hatása.
+.UNINDENT
+.SH PDF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-custom\-size
+A dokumentum egyedi mérete. Használja a szélesség x magasság űrlapot pl. \fB\(dq\fP123x321\fB\(dq\fP a szélesség és magasság megadásához. Ez felülír minden megadott papírméretet.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-paper\-size
+The size of the paper. This size will be overridden by a valid custom size or, when the option to use the page size of the output profile is enabled, by the size of a non default output profile. Default is letter. Choices are a0, a1, a2, a3, a4, a5, a6, b0, b1, b2, b3, b4, b5, b6, legal, letter
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-add\-toc
+Egy tartalomjegyzék hozzáadása a PDF végéhez, amely felsorolja az oldalszámokat. Hasznos a PDF nyomtatása esetén. Ha ezt a PDF\-et elektronikus használatra szánják, használja helyette a PDF\-vázlatot.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-default\-font\-size
+The default font size (in pixels). When the base font size in the Look & feel section is zero, this is used as the base font size, i.e. the size of the bulk of the text in the document. When the base font size is set, it is used for the text instead.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-template
+An HTML template used to generate élőláb on every page. The strings _PAGENUM_, _TITLE_, _AUTHOR_ and _SECTION_ will be replaced by their current values. The cover page, if any, is skipped and not counted, so the first page after it is page 1.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-template
+An HTML template used to generate fejlécek on every page. The strings _PAGENUM_, _TITLE_, _AUTHOR_ and _SECTION_ will be replaced by their current values. The cover page, if any, is skipped and not counted, so the first page after it is page 1.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-hyphenate
+A hosszú szavak tördelése a sorok végén. Ez egyenletesebb megjelenést kölcsönözhet a jobb margón lévő szövegnek. Vegye figyelembe, hogy a használt betűtípusoktól függően ez a beállítás megszakíthatja a szöveg másolását a PDF\-fájlból.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mark\-links
+Az összes hivatkozást vegye körül piros mezővel, amely hasznos a hibakereséshez.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mono\-family
+A monospace betűtípusok megjelenítésére használt betűtípuscsalád. Csak akkor működik, ha a betűtípus elérhető a rendszerben.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mono\-font\-size
+Az alapértelmezett betűméret a rögzített szélességű szövegekhez (képpontban)
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-no\-cover
+Ne illessze be a könyv borítóját képként a dokumentum elejére. Ha ezt a lehetőséget választja, a könyv borítója el lesz vetve.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-odd\-even\-offset
+A szöveg vízszintes eltolása a megadott eltolással (pontokban). A páratlan oldalakon jobbra, a páros oldalakon balra tolódik el. Használjon negatív számokat az ellenkező hatás eléréséhez. Vegye figyelembe, hogy ezt a beállítást a rendszer figyelmen kívül hagyja azokon az oldalakon, ahol a margók kisebbek, mint a megadott eltolás. A váltás a PDF CropBox beállításával történik, nem minden szoftver tartja tiszteletben a CropBox\-ot.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-bottom
+Az alsó margó mérete pontokban. Alapértelmezett érték: 72pt. Felülírja az általánosan beállított alsó margó értéket.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-left
+The size of the left page margin, in pts. Default is 72pt. Overrides the common left page margin setting, unless set to zero. Note that the common left margin is still applied to the body of the text, in addition to this page margin. To have only this page margin, set the common left margin to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-right
+The size of the right page margin, in pts. Default is 72pt. Overrides the common right page margin setting, unless set to zero. Note that the common right margin is still applied to the body of the text, in addition to this page margin. To have only this page margin, set the common right margin to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-top
+A felső margó mérete pontokban. Alapértelmezett érték: 72pt. Felülírja az általánosan beállított felső margó értéket.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-number\-map
+Szükség szerint állítsa be az oldalszámokat. A szintaxis az oldalszám JavaScript\-kifejezése. Például: \fB\(dq\fPif (n < 3) 0; else n \- 3;\fB\(dq\fP, ahol n az aktuális oldalszám.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-numbers
+Add page numbers to the bottom of every page in the generated PDF file, except the cover. If you specify a footer template, it will take precedence over this option.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-sans\-family
+A sans\-serif betűtípusok megjelenítésére használt betűtípuscsalád. Csak akkor működik, ha a betűtípus az egész rendszerben elérhető.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-serif\-family
+A serif betűtípusok megjelenítésére használt betűtípuscsalád. Csak akkor működik, ha a betűtípus az egész rendszerben elérhető.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-standard\-font
+A betűcsalád típusa, amelyet olyan betűtípusok megjelenítéséhez használnak, amelyeknél nincs megadva betűcsalád.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-use\-document\-margins
+Használja a bemeneti dokumentumban megadott oldalmargókat a @page CSS szabályokon keresztül. Ennek eredményeként a rendszer figyelmen kívül hagyja a konverziós beállításokban megadott margókat. Ha a dokumentum nem határozza meg az oldalmargókat, a konverziós beállításokat a rendszer tartalékként fogja használni.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+A borító képarányának megtartása megnyújtás helyett, hogy kitöltse a generált PDF teljes első oldalát.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ez egy általánosan elfogadható kimenetet hoz létre. Néhány kimeneti bővítmény esetén nincs semmilyen hatása.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+A generált Tartalomjegyzék címe.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-uncompressed\-pdf
+Tömörítetlen PDF\-fájl létrehozása, amely hasznos a hibakereséshez.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-unit, \-u
+Az oldalméretek mértékegysége. Az alapértelmezett a hüvelyk. A lehetőségek a következők: millimeter, centimeter, point, inch, pica, didot, cicero, devicepixel Megjegyzés: Ez nem írja felül a margók mértékegységét!
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-profile\-size
+A PDF kimeneti beállításoknál megadott papírméret helyett használjon az aktuális kimeneti profilnak megfelelő papírméretet. Hasznos, ha PDF\-et szeretne létrehozni egy adott eszközön való megtekintéshez.
+.UNINDENT
+.SH PML OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-full\-image\-depth
+Ne csökkentse a képek méretét, vagy bitmélységét. Ez a csökkentés alapesetben megtörténik, hogy megfeleljen olyan alkalmazásoknak, mint a Dropbook, melyek maguk nem tudják a képeket konvertálni.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Tartalomjegyzék hozzáadása a könyv elejéhez.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pml\-output\-encoding
+A kimeneti karakterkódolás megadása. Az alapértelmezett: cp1252.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ez egy általánosan elfogadható kimenetet hoz létre. Néhány kimeneti bővítmény esetén nincs semmilyen hatása.
+.UNINDENT
+.SH RB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Tartalomjegyzék hozzáadása a könyv elejéhez.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ez egy általánosan elfogadható kimenetet hoz létre. Néhány kimeneti bővítmény esetén nincs semmilyen hatása.
+.UNINDENT
+.SH RTF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ez egy általánosan elfogadható kimenetet hoz létre. Néhány kimeneti bővítmény esetén nincs semmilyen hatása.
+.UNINDENT
+.SH SNB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ez egy általánosan elfogadható kimenetet hoz létre. Néhány kimeneti bővítmény esetén nincs semmilyen hatása.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-dont\-indent\-first\-line
+Határozza meg, hogy  beillesszen\-e két space\-t minden bekezdés első sora elé.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-full\-screen
+Use the full screen size of the output profile instead of the comic screen size as the maximum size of images. Only images larger than the maximum size are shrunk, so depending on the output profile, this can result in smaller images.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-hide\-chapter\-name
+Határozza meg, hogy mutassa, vagy elrejtse\-e az összes fejezet címét. Hasznos pl. a képregényeknél.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-insert\-empty\-line
+Határozza meg, hogy beillesszen\-e egy üres sort két bekezdés közé.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-max\-line\-length
+Az egy sorban lévő karakterek maximális száma. A darabolás a megadott érték utáni első szóköznél lesz. A legkisebb érték 25 karakter. Adjon meg 0\-át a sordarabolás tiltásához.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-output\-encoding
+This option is ignored. SNB files are always encoded in UTF\-8.
+.UNINDENT
+.SH TCR OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ez egy általánosan elfogadható kimenetet hoz létre. Néhány kimeneti bővítmény esetén nincs semmilyen hatása.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-tcr\-output\-encoding
+Határozza meg a kimenő dokumentum karakter kódját. Az alapbeállítás utf\-8.
+.UNINDENT
+.SH TXT OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-force\-max\-line\-length
+Force splitting on the max\-line\-length value when no space is present. Also allows max\-line\-length to be below the minimum. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Add Table of Contents to beginning of the book. Only works with plain formatting, it is ignored for Markdown and Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-color
+Ne távolítsa el a betűszínt a kimenetből. Ez csak akkor hasznos, ha a TXT kimeneti formázás textile\-re van állítva. A textile az egyetlen formázás, amely támogatja a betűszín beállítását. Ha ez az opció nincs megadva, a betűszín nem lesz beállítva, és alapértelmezés szerint az olvasó által megjelenített színnel jelenik meg (általában fekete).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-image\-references
+Keep image references in Markdown or Textile output. For example, Markdown output can include a reference to an embedded image. Use TXTZ output to package the image files with the text. Plain text does not support image references.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-links
+Do not remove links within the document. This is only useful with Markdown or Textile output because links are always removed with plain text output. With Markdown formatting, only links to external URLs and email addresses are kept, as links to locations inside the document cannot be preserved.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-line\-length
+The maximum number of characters per line. This splits on the first space before the specified value. If no space is found the line will be broken at the space after and will exceed the specified value. Also, there is a minimum of 25 characters. Use 0 to disable line splitting. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-newline, \-n
+A használandó új sor típusa. A lehetőségek a következők: [\fB\(aq\fPold_mac\fB\(aq\fP, \fB\(aq\fPsystem\fB\(aq\fP, \fB\(aq\fPunix\fB\(aq\fP, \fB\(aq\fPwindows\fB\(aq\fP].  Az alapértelmezett a \fB\(dq\fPrendszer\fB\(dq\fP\&. Mac OS 9 és korábbi verziókkal való kompatibilitás érdekében használja az „old_mac” fájlt. MacOS esetén használja a „unix”\-ot. A \fB\(dq\fPrendszer\fB\(dq\fP alapértelmezés szerint az operációs rendszer által használt új sor típust használja.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ez egy általánosan elfogadható kimenetet hoz létre. Néhány kimeneti bővítmény esetén nincs semmilyen hatása.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-encoding
+Specify the character encoding of the output document. The default is utf\-8. Note that calibre always reads TXTZ files as utf\-8, so use the default for TXTZ files that you want to convert with calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-formatting
+A dokumentumon belül használt formázás. * sima: Sima szöveg * markdown: Markdown formázott szöveg * textile: Textil formázott szöveg
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-alt\-text\-for\-images
+Replace images with the text from the alt attribute, if any. With Markdown or Textile output, this is ignored if the option to keep image references is specified. With plain text output, which does not support image references, it always applies.
+.UNINDENT
+.SH TXTZ OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-force\-max\-line\-length
+Force splitting on the max\-line\-length value when no space is present. Also allows max\-line\-length to be below the minimum. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Add Table of Contents to beginning of the book. Only works with plain formatting, it is ignored for Markdown and Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-color
+Ne távolítsa el a betűszínt a kimenetből. Ez csak akkor hasznos, ha a TXT kimeneti formázás textile\-re van állítva. A textile az egyetlen formázás, amely támogatja a betűszín beállítását. Ha ez az opció nincs megadva, a betűszín nem lesz beállítva, és alapértelmezés szerint az olvasó által megjelenített színnel jelenik meg (általában fekete).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-image\-references
+Keep image references in Markdown or Textile output. For example, Markdown output can include a reference to an embedded image. Use TXTZ output to package the image files with the text. Plain text does not support image references.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-links
+Do not remove links within the document. This is only useful with Markdown or Textile output because links are always removed with plain text output. With Markdown formatting, only links to external URLs and email addresses are kept, as links to locations inside the document cannot be preserved.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-line\-length
+The maximum number of characters per line. This splits on the first space before the specified value. If no space is found the line will be broken at the space after and will exceed the specified value. Also, there is a minimum of 25 characters. Use 0 to disable line splitting. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-newline, \-n
+A használandó új sor típusa. A lehetőségek a következők: [\fB\(aq\fPold_mac\fB\(aq\fP, \fB\(aq\fPsystem\fB\(aq\fP, \fB\(aq\fPunix\fB\(aq\fP, \fB\(aq\fPwindows\fB\(aq\fP].  Az alapértelmezett a \fB\(dq\fPrendszer\fB\(dq\fP\&. Mac OS 9 és korábbi verziókkal való kompatibilitás érdekében használja az „old_mac” fájlt. MacOS esetén használja a „unix”\-ot. A \fB\(dq\fPrendszer\fB\(dq\fP alapértelmezés szerint az operációs rendszer által használt új sor típust használja.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ez egy általánosan elfogadható kimenetet hoz létre. Néhány kimeneti bővítmény esetén nincs semmilyen hatása.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-encoding
+Specify the character encoding of the output document. The default is utf\-8. Note that calibre always reads TXTZ files as utf\-8, so use the default for TXTZ files that you want to convert with calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-formatting
+A dokumentumon belül használt formázás. * sima: Sima szöveg * markdown: Markdown formázott szöveg * textile: Textil formázott szöveg
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-alt\-text\-for\-images
+Replace images with the text from the alt attribute, if any. With Markdown or Textile output, this is ignored if the option to keep image references is specified. With plain text output, which does not support image references, it always applies.
 .UNINDENT
 .SH Author
 Kovid Goyal

@@ -17,7 +17,7 @@ from base64 import standard_b64decode
 from http.client import responses
 from typing import TYPE_CHECKING, Self, cast
 from urllib.error import URLError
-from urllib.parse import quote, urljoin, urlparse, urlsplit, urlunparse, urlunsplit
+from urllib.parse import quote, unquote, urljoin, urlparse, urlsplit, urlunparse, urlunsplit
 from urllib.request import url2pathname, urlopen
 
 from calibre import browser, relpath, unicode_path
@@ -130,8 +130,17 @@ def default_is_link_wanted(url: str, tag: Tag) -> bool:
     raise NotImplementedError()
 
 
+def is_stylesheet_link(tag: Tag) -> bool:
+    """Return True if tag is a <link> whose rel contains the stylesheet token"""
+    if tag.name.lower() != 'link':
+        return False
+    rel = tag.get('rel') or ''
+    tokens = rel.split() if isinstance(rel, str) else [str(x) for x in rel]
+    return 'stylesheet' in (t.lower() for t in tokens)
+
+
 class RecursiveFetcher:
-    LINK_FILTER = tuple(re.compile(i, re.IGNORECASE) for i in (r'.exe\s*$', r'.mp3\s*$', r'.ogg\s*$', r'^\s*mailto:', r'^\s*$'))
+    LINK_FILTER = tuple(re.compile(i, re.IGNORECASE) for i in (r'\.exe\s*$', r'\.mp3\s*$', r'\.ogg\s*$', r'^\s*mailto:', r'^\s*$'))
     # ADBLOCK_FILTER = tuple(re.compile(i, re.IGNORECASE) for it in
     #                       (
     #
@@ -296,7 +305,13 @@ class RecursiveFetcher:
             url = url[is_local:]
             if iswindows and url.startswith('/'):
                 url = url[1:]
-            with open(url, 'rb') as f:
+            # Decode percent escapes, as produced by, for example,
+            # Path.as_uri(), falling back to the undecoded path for
+            # compatibility with unescaped file URLs
+            path = unquote(url)
+            if path != url and not os.path.exists(path) and os.path.exists(url):
+                path = url
+            with open(path, 'rb') as f:
                 data = response(f.read())
                 data.newurl = 'file:' + url  # This is what mechanize does for
                 # local URLs
@@ -369,7 +384,7 @@ class RecursiveFetcher:
             try:
                 mtype = cast('str', tag['type'])
             except KeyError:
-                mtype = 'text/css' if tag.name.lower() == 'style' else ''
+                mtype = 'text/css' if tag.name.lower() == 'style' or is_stylesheet_link(tag) else ''
             if mtype.lower() != 'text/css':
                 continue
             if tag.has_attr('href'):
@@ -395,7 +410,7 @@ class RecursiveFetcher:
                     x.write(data)
                 tag['href'] = stylepath
             else:
-                for ns in tag.find_all(text=True):
+                for ns in tag.find_all(string=True):
                     src = str(ns)
                     m = self.__class__.CSS_IMPORT_PATTERN.search(src)
                     if m:
@@ -464,6 +479,9 @@ class RecursiveFetcher:
             fname = ascii_filename('img' + str(c))
             data = self.preprocess_image_ext(data, iurl) if self.preprocess_image_ext is not None else data
             if data is None:
+                if iurl.startswith('data:'):
+                    # The image is embedded so it has to be removed to skip it
+                    tag.decompose()
                 continue
             itype = what(None, data)
             if itype == 'svg' or (itype is None and b'<svg' in data[:1024]):
@@ -488,6 +506,9 @@ class RecursiveFetcher:
                             data = self.rescale_image(data)
                         except Exception:
                             self.log.exception('failed to compress image ' + iurl)
+                        else:
+                            # Rescaling can change the image type, for example, from PNG to JPEG
+                            itype = what(None, data) or itype
                     # Moon+ apparently cannot handle .jpeg files
                     if itype == 'jpeg':
                         itype = 'jpg'
@@ -557,8 +578,13 @@ class RecursiveFetcher:
                 if nurl in self.filemap:
                     self.localize_link(tag, 'href', self.filemap[nurl])
                     continue
-                if self.files > self.max_files:
-                    return res
+                if recursion_level > 0:
+                    # Count each linked file before descending into it, so
+                    # that the limit applies to the whole chain of links.
+                    # The starting URL is not counted.
+                    if self.files >= self.max_files:
+                        return res
+                    self.files += 1
                 linkdir = 'link' + str(c) if into_dir else ''
                 linkdiskpath = os.path.join(diskpath, linkdir)
                 if not os.path.exists(linkdiskpath):
@@ -626,7 +652,6 @@ class RecursiveFetcher:
                     self.log.exception('Could not fetch link', iurl)
                 finally:
                     self.current_dir = diskpath
-                    self.files += 1
         finally:
             self.current_dir = prev_dir
         if self.show_progress:
@@ -668,7 +693,7 @@ def option_parser(usage: str | None = None) -> OptionParser:
         default=sys.maxsize,
         type='int',
         dest='max_files',
-        help=_('The maximum number of files to download. This only applies to files from <a href> tags. Default is %default'),
+        help=_('The maximum number of files to download. This only applies to files from <a href> tags, the starting URL is not counted. Default is %default'),
     )
     parser.add_option(
         '--delay',
@@ -691,7 +716,9 @@ def option_parser(usage: str | None = None) -> OptionParser:
             'Only links that match this regular expression will be followed. '
             'This option can be specified multiple times, in which case as long '
             'as a link matches any one regexp, it will be followed. By default all '
-            'links are followed.'
+            'links are followed. Relative links are resolved to full URLs before '
+            'matching, the regexp can match anywhere in the URL and matching is case '
+            'insensitive. The starting URL is always downloaded.'
         ),
     )
     parser.add_option(
@@ -705,6 +732,9 @@ def option_parser(usage: str | None = None) -> OptionParser:
             ' long as any regexp matches a link, it will be ignored. By'
             ' default, no links are ignored. If both filter regexp and match'
             ' regexp are specified, then filter regexp is applied first.'
+            ' Relative links are resolved to full URLs before matching, the'
+            ' regexp can match anywhere in the URL and matching is case'
+            ' insensitive. The starting URL is always downloaded.'
         ),
     )
     parser.add_option(

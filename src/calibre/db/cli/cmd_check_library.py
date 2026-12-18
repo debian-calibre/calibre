@@ -39,6 +39,9 @@ def option_parser(get_parser: Callable[[str], OptionParser], args: Sequence[str]
 %prog check_library [options]
 
 Perform some checks on the filesystem representing a library. Reports are {0}
+
+Before checking, the library and notes databases are vacuumed, which can take
+some time for large libraries.
 '''
         ).format(', '.join([c[0] for c in CHECKS]))
     )
@@ -52,7 +55,7 @@ Perform some checks on the filesystem representing a library. Reports are {0}
         '--ignore_extensions',
         default=None,
         dest='exts',
-        help=_('Comma-separated list of extensions to ignore.\nDefault: all'),
+        help=_('Comma-separated list of extensions to ignore.\nBy default, no additional file extensions are ignored'),
     )
 
     parser.add_option(
@@ -60,7 +63,7 @@ Perform some checks on the filesystem representing a library. Reports are {0}
         '--ignore_names',
         default=None,
         dest='names',
-        help=_('Comma-separated list of names to ignore.\nDefault: all'),
+        help=_('Comma-separated list of names to ignore.\nBy default, no additional file names are ignored'),
     )
     parser.add_option(
         '--vacuum-fts-db',
@@ -106,7 +109,7 @@ def main(opts: Values, args: list[str], dbctx: DBContext) -> int:
                     found = True
                     break
             if not found:
-                prints(_('Unknown report check'), r)
+                prints(_('Unknown report check'), r, file=sys.stderr)
                 return 1
 
     if opts.names is None:
@@ -123,7 +126,7 @@ def main(opts: Values, args: list[str], dbctx: DBContext) -> int:
         raise SystemExit(1)
 
     db = LibraryDatabase(dbctx.library_path)
-    prints(_('Vacuuming database...'))
+    prints(_('Vacuuming database...'), file=sys.stderr)
     db.new_api.vacuum(opts.vacuum_fts_db)
     checker = CheckLibrary(dbctx.library_path, db)
     checker.scan_library(names, exts)

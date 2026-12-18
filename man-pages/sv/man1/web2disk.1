@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "WEB2DISK" "1" "december 04, 2026" "9.20.0" "calibre"
+.TH "WEB2DISK" "1" "december 18, 2026" "9.21.0" "calibre"
 .SH NAME
 web2disk \- web2disk
 .INDENT 0.0
@@ -67,7 +67,7 @@ Teckenkodningen för de webbplatser du försöker hämta. Som standard försöke
 .INDENT 0.0
 .TP
 .B \-\-filter\-regexp
-Länkar som matchar detta reguljära uttryck ignoreras. Alternativet kan anges flera gånger. Då ignoreras en länk om den matchar minst ett av uttrycken. Som standard ignoreras inga länkar. Om både filtreringsuttryck och matchningsuttryck anges tillämpas filtreringsuttrycken först.
+Ignorera länkar som matchar det här reguljära uttrycket. Du kan ange alternativet flera gånger. Då räcker det att länken matchar ett av uttrycken. Som standard ignoreras inga länkar. Om du anger både ett filteruttryck och ett matchningsuttryck tillämpas filteruttrycket först. Relativa länkar görs om till fullständiga webbadresser före matchningen. Uttrycket kan matcha var som helst i adressen och matchningen sker utan hänsyn till skiftläge. Startadressen hämtas alltid.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -77,12 +77,12 @@ visa denna hjälptext och avsluta
 .INDENT 0.0
 .TP
 .B \-\-match\-regexp
-Endast länkar som matchar detta reguljära uttryck följs. Alternativet kan anges flera gånger. Då följs en länk om den matchar minst ett av uttrycken. Som standard följs alla länkar.
+Följ bara länkar som matchar det här reguljära uttrycket. Du kan ange alternativet flera gånger. Då räcker det att länken matchar ett av uttrycken. Som standard följs alla länkar. Relativa länkar görs om till fullständiga webbadresser före matchningen. Uttrycket kan matcha var som helst i adressen och matchningen sker utan hänsyn till skiftläge. Startadressen hämtas alltid.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-files, \-n
-Det högsta antalet filer att hämta. Detta gäller endast filer som länkas via <a href>\-taggar. Standard är 9223372036854775807
+Högsta antal filer att hämta. Gäller endast filer från <a href>\-taggar. Startadressen räknas inte. Standardvärdet är 9223372036854775807
 .UNINDENT
 .INDENT 0.0
 .TP

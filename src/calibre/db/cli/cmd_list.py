@@ -53,7 +53,14 @@ FIELDS = {
     'identifiers',
     'languages',
     'template',
+    'title_sort',
 }
+# Alternate names accepted for fields
+FIELD_ALIASES = {'sort': 'title_sort'}
+# Fields whose name in the database differs from the name used by this command
+DB_FIELD_NAMES = {'title_sort': 'sort'}
+# Fields that are computed for display and cannot be used for sorting
+SORT_FIELDS = FIELDS - {'isbn', 'template'}
 
 
 def formats(db: Cache, book_id: int) -> Iterator[str]:
@@ -92,12 +99,14 @@ def implementation(
             afields.add('*' + k[1:])
         if 'all' in fields:
             fields = sorted(afields if template else (afields - {'template'}))
+        fields = [FIELD_ALIASES.get(f, f) for f in fields]
         sort_by = sort_by or 'id'
-        sort_fields = sort_by.split(',')
+        sort_fields = [FIELD_ALIASES.get(sf, sf) for sf in sort_by.split(',')]
+        sfields = (afields - FIELDS) | SORT_FIELDS
         for sf in sort_fields:
-            if sf not in afields:
+            if sf not in sfields:
                 return f'Unknown sort field: {sf}'
-        sort_spec = [((sf if not sf.startswith('*') else '#' + sf[1:]), ascending) for sf in sort_fields]
+        sort_spec = [((DB_FIELD_NAMES.get(sf, sf) if not sf.startswith('*') else '#' + sf[1:]), ascending) for sf in sort_fields]
         if not set(fields).issubset(afields):
             return 'Unknown fields: {}'.format(', '.join(set(fields) - afields))
         if search_text:
@@ -141,7 +150,7 @@ def implementation(
                 if field == 'cover':
                     data[field] = {k: cover(db, k) for k in book_ids}
                     continue
-            data[field] = db.all_field_for(field, book_ids)
+            data[field] = db.all_field_for(DB_FIELD_NAMES.get(field, field), book_ids)
     return {'book_ids': book_ids, 'data': data, 'metadata': metadata, 'fields': fields}  # ty: ignore[invalid-argument-type, invalid-explicit-return]
 
 
@@ -162,6 +171,20 @@ def stringify(data: dict[str, dict[int, object]], metadata: dict[str, dict[str, 
                         data[field] = {k: ism['list_to_ui'].join(v) for k, v in data[field].items()}  # ty: ignore[not-subscriptable]
                         if field == 'formats':
                             data[field] = {k: '[' + v + ']' for k, v in data[field].items()}  # ty: ignore[unsupported-operator]
+
+
+def apply_prefix(data: dict[str, dict[int, object]], library_path: str, prefix: str) -> None:
+    # Replace the library folder at the start of format and cover paths with prefix
+    def replace(path: str) -> str:
+        for root in {library_path, library_path.replace(os.sep, '/')}:
+            if path == root or path.startswith((root + os.sep, root + '/')):
+                return prefix + path[len(root) :]
+        return path
+
+    if 'formats' in data:
+        data['formats'] = {k: [replace(x) for x in cast('list[str]', v)] for k, v in data['formats'].items()}
+    if 'cover' in data:
+        data['cover'] = {k: replace(v) if isinstance(v, str) else v for k, v in data['cover'].items()}
 
 
 def as_machine_data(book_ids: Iterable[int], data: dict[str, dict[int, object]], metadata: dict[str, dict[str, object]]) -> Iterator[dict[str, object]]:
@@ -210,7 +233,8 @@ def do_list(
         ascending = True
     if dbctx.is_remote and (template or template_file):
         raise SystemExit(_('The use of templates is disallowed when connecting to remote servers for security reasons'))
-    if 'template' in (f.strip() for f in fields):
+    sfields = {f.strip() for f in fields}
+    if 'template' in sfields or ('all' in sfields and (template or template_file)):
         if template_file:
             with open(template_file, 'rb') as f:
                 template = f.read().decode('utf-8')
@@ -229,6 +253,8 @@ def do_list(
     except ValueError:
         pass
     fields = ['id'] + fields
+    if prefix is not None and not dbctx.is_remote:
+        apply_prefix(data, os.path.abspath(dbctx.library_path), prefix)
     stringify(data, metadata, for_machine)
     if for_machine:
         raw = json.dumps(list(as_machine_data(book_ids, data, metadata)), indent=2, sort_keys=True)
@@ -334,7 +360,7 @@ List the books available in the calibre database.
             ' In addition to the builtin fields above, custom fields are'
             ' also available as *field_name, for example, for a custom field'
             ' #rating, use the name: *rating'
-        ).format(', '.join(sorted(FIELDS)), 'id'),
+        ).format(', '.join(sorted(SORT_FIELDS)), 'id'),
     )
     parser.add_option('--ascending', default=False, action='store_true', help=_('Sort results in ascending order'))
     parser.add_option(
@@ -358,7 +384,10 @@ List the books available in the calibre database.
     parser.add_option(
         '--prefix',
         default=None,
-        help=_('The prefix for all file paths. Default is the absolute path to the library folder.'),
+        help=_(
+            'The prefix for all file paths, replacing the path to the library folder. Default is the absolute path to the library folder.'
+            ' Ignored when connecting to a calibre server.'
+        ),
     )
     parser.add_option('--limit', default=-1, type=int, help=_('The maximum number of results to display. Default: all'))
     parser.add_option(
@@ -370,15 +399,19 @@ List the books available in the calibre database.
     parser.add_option(
         '--template',
         default=None,
-        help=_('The template to run if "{}" is in the field list. Note that templates are ignored while connecting to a calibre server. Default: None').format(
-            'template'
-        ),
+        help=_(
+            'The template to run if "{}" or "{}" is in the field list. This option requires a local library path.'
+            ' Using it when connecting to a calibre server causes the command to exit with an error. Default: None'
+        ).format('template', 'all'),
     )
     parser.add_option(
         '--template_file',
         '-t',
         default=None,
-        help=_('Path to a file containing the template to run if "{}" is in the field list. Default: None').format('template'),
+        help=_(
+            'Path to a file containing the template to run if "{}" or "{}" is in the field list. This option requires a local library path.'
+            ' Using it when connecting to a calibre server causes the command to exit with an error. Default: None'
+        ).format('template', 'all'),
     )
     parser.add_option(
         '--template_heading',

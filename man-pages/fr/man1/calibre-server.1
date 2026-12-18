@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SERVER" "1" "décembre 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SERVER" "1" "décembre 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-server \- calibre-server
 .INDENT 0.0
@@ -100,7 +100,7 @@ Exécute le processus en tâche de fond comme un daemon (Linux uniquement)
 .INDENT 0.0
 .TP
 .B \-\-displayed\-fields
-Restreindre l\fB\(aq\fPaffichage des champs définis par l\fB\(aq\fPutilisateur.       Liste de champs de métadonnées définis par l\fB\(aq\fPutilisateur séparée par des virgules qui seront montrés par le Serveur de contenu dans les affichages /opds et /mobile. Si vous spécifiez cette option, tous les champs qui ne sont pas dans cette liste ne seront pas affichés. Par exemple : my_rating,my_tags
+Restreindre l\fB\(aq\fPaffichage des champs définis par l\fB\(aq\fPutilisateur.       Liste de champs de métadonnées définis par l\fB\(aq\fPutilisateur séparée par des virgules qui seront montrés par le Serveur de contenu dans les affichages /opds et /mobile. Si vous spécifiez cette option, tous les champs qui ne sont pas dans cette liste ne seront pas affichés. Par exemple : #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -115,7 +115,7 @@ Authentification basée sur un mot de passe pour accéder au serveur.         No
 .INDENT 0.0
 .TP
 .B \-\-enable\-fallback\-to\-detected\-interface, \-\-disable\-fallback\-to\-detected\-interface
-Retour à l\fB\(aq\fPauto\-détection de l\fB\(aq\fPinterface.   Si pour une raison quelconque le serveur est incapable de se lier à l\fB\(aq\fPinterface dans l\fB\(aq\fPoption listen_on, alors il essayera de détecter une interface qui se connecte avec le monde extérieur et se liera à celle\-là. Par défaut, cette option est activée.
+Retour à l\fB\(aq\fPauto\-détection de l\fB\(aq\fPinterface.   Si, pour une raison quelconque, le serveur ne parvient pas à se lier à l\fB\(aq\fPinterface spécifiée dans l\fB\(aq\fPoption \fB\(aq\fPlisten_on\fB\(aq\fP, il tentera alors de détecter une interface connectée au monde extérieur et s\fB\(aq\fPy liera. Notez que cela peut exposer le serveur sur des interfaces que vous n\fB\(aq\fPaviez pas prévues, par exemple lorsque vous définissez \fB\(aq\fPlisten_on\fB\(aq\fP sur 127.0.0.1 pour restreindre l\fB\(aq\fPaccès à la machine locale. N\fB\(aq\fPa aucun effet lorsque \fB\(aq\fPlisten_on\fB\(aq\fP n\fB\(aq\fPest pas défini. Par défaut, cette option est désactivée.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -145,7 +145,7 @@ affiche ce message d\fB\(aq\fPaide et quitte
 .INDENT 0.0
 .TP
 .B \-\-ignored\-fields
-Champs de métadonnées définis par l\fB\(aq\fPutilisateur ignorés.    Liste de champs de métadonnées définis par l\fB\(aq\fPutilisateur séparés par des virgules qui ne seront pas montrés par le Serveur de contenu dans les affichages /opds et /mobile. Par exemple : my_rating,my_tags
+Champs de métadonnées définis par l\fB\(aq\fPutilisateur ignorés.    Liste de champs de métadonnées définis par l\fB\(aq\fPutilisateur séparés par des virgules qui ne seront pas montrés par le Serveur de contenu dans les affichages /opds et /mobile. Par exemple : #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -185,12 +185,12 @@ Taille max. du fichier journal (en MB).     La taille maximale des fichiers jour
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-items
-Nombre maximum de livres dans les flux OPDS.        Le nombre maximum de livres que serveur renverra dans un seul flux d\fB\(aq\fPacquisition OPDS.
+Nombre maximum de livres dans les flux OPDS.        The maximum number of books that the server will return in a single OPDS acquisition feed. This also limits the number of entries, such as authors, tags or first letter groups, in a single page of category feeds.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-ungrouped\-items
-Le nombre maximum d\fB\(aq\fPéléments dégroupés dans les flux OPDS.  Groupe les éléments en catégories telles que auteur/étiquettes à l’aide de la première lettre quand il y a plus que ce nombre d’articles. Réglez à zéro pour désactiver.
+Le nombre maximum d\fB\(aq\fPéléments dégroupés dans les flux OPDS.  Groupe les éléments en catégories telles que auteur/étiquettes à l\fB\(aq\fPaide de la première lettre quand il y a plus que ce nombre d\fB\(aq\fParticles. Réglez à zéro pour désactiver le regroupement.
 .UNINDENT
 .INDENT 0.0
 .TP

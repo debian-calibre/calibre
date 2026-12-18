@@ -29,10 +29,10 @@ from calibre.ebooks.metadata import title_sort
 from calibre.ebooks.metadata.book.base import Metadata, field_metadata
 from calibre.ebooks.metadata.search_internet import qquote
 from calibre.utils.config import tweaks
-from calibre.utils.date import UNDEFINED_DATE, format_date, now, parse_date
+from calibre.utils.date import UNDEFINED_DATE, format_date, is_date_undefined, now, parse_date
 from calibre.utils.icu import capitalize, sort_key, strcmp
 from calibre.utils.icu import lower as icu_lower
-from calibre.utils.localization import _, calibre_langcode_to_name, canonicalize_lang
+from calibre.utils.localization import _, calibre_langcode_to_name, canonicalize_lang, reverse_lang_map_for_ui
 from calibre.utils.localization import _ as xlated
 from calibre.utils.titlecase import titlecase
 
@@ -105,6 +105,25 @@ class TranslatedStringWithRaw(str):
         if self.did_format:
             return txt.format(*self.saved_args, **self.saved_kwargs)
         return txt
+
+    def with_paragraph_appended(self, english: str, other: str) -> TranslatedStringWithRaw:
+        # Return a copy with a paragraph appended, preserving the untranslated
+        # and unformatted variants as well as the saved format() arguments
+        def a(txt: str, para: str) -> str:
+            return f'{txt.rstrip()}\n\n{para}'
+
+        v = TranslatedStringWithRaw(
+            a(self.raw_english, english),
+            a(self.raw_other, other),
+            a(self.formatted_english, english),
+            a(self.formatted_other, other),
+            self.msgid,
+        )
+        if self.did_format:
+            v.saved_args = self.saved_args
+            v.saved_kwargs = self.saved_kwargs
+            v.did_format = True
+        return v
 
 
 def translate_ffml(txt: str) -> TranslatedStringWithRaw:
@@ -268,13 +287,27 @@ class FormatterFunction:
     def __doc__getter__(self) -> str:
         return _('No documentation provided')
 
+    def _aliases_paragraph(self, in_english: bool = False) -> str:
+        names = ', '.join(f'``{a}()``' for a in [*self.aliases, self.name])
+        return ('Aliases: {}' if in_english else _('Aliases: {}')).format(names)
+
+    def _doc_with_aliases(self) -> str:
+        doc = self.__doc__getter__()
+        if not self.aliases:
+            return doc
+        if isinstance(doc, TranslatedStringWithRaw):
+            # Must return a TranslatedStringWithRaw as the documentation
+            # viewers/editors use its untranslated variants
+            return doc.with_paragraph_appended(self._aliases_paragraph(in_english=True), self._aliases_paragraph())
+        return f'{doc.rstrip()}\n\n{self._aliases_paragraph()}'
+
     @property
     def doc(self) -> str:
-        return self.__doc__getter__()
+        return self._doc_with_aliases()
 
     @property
     def __doc__(self) -> str:
-        return self.__doc__getter__()
+        return self._doc_with_aliases()
 
     @property
     def program_text(self) -> str:
@@ -423,7 +456,7 @@ class BuiltinFirstMatchingCmp(BuiltinFormatterFunction):
     def __doc__getter__(self) -> TranslatedStringWithRaw:
         return translate_ffml(
             r'''
-``first_matching_cmp(val, [ cmp, result, ]* else_result)`` -- compares ``val < cmp``
+``first_matching_cmp(val, [ cmp, result, ]* else_result)`` -- compares ``val <# cmp`` (numerically)
 in sequence, returning the associated ``result`` for the first comparison that
 succeeds.[/] Returns ``else_result`` if no comparison succeeds.
 
@@ -500,6 +533,7 @@ class BuiltinAdd(BuiltinFormatterFunction):
 ``add(x [, y]*)`` -- returns the sum of its arguments.[/] Throws an exception if an
 argument is not a number. In most cases you can use the ``+`` operator instead
 of this function.
+An empty value or the value ``None`` is treated as zero.
 '''
         )
 
@@ -522,6 +556,7 @@ class BuiltinSubtract(BuiltinFormatterFunction):
 ``subtract(x, y)`` -- returns ``x - y``.[/] Throws an exception if either ``x`` or
 ``y`` are not numbers. This function can usually be replaced by the ``-``
 operator.
+An empty value or the value ``None`` is treated as zero.
 '''
         )
 
@@ -543,6 +578,7 @@ class BuiltinMultiply(BuiltinFormatterFunction):
 ``multiply(x [, y]*)`` -- returns the product of its arguments.[/] Throws an
 exception if any argument is not a number. This function can usually be replaced
 by the ``*`` operator.
+An empty value or the value ``None`` is treated as zero.
 '''
         )
 
@@ -565,6 +601,7 @@ class BuiltinDivide(BuiltinFormatterFunction):
 ``divide(x, y)`` -- returns ``x / y``.[/] Throws an exception if either ``x`` or
 ``y`` are not numbers. This function can usually be replaced by the ``/``
 operator.
+An empty value or the value ``None`` is treated as zero. Throws an exception if ``y`` is zero.
 '''
         )
 
@@ -585,6 +622,7 @@ class BuiltinCeiling(BuiltinFormatterFunction):
             r'''
 ``ceiling(value)`` -- returns the smallest integer greater than or equal to ``value``.[/]
 Throws an exception if ``value`` is not a number.
+An empty value or the value ``None`` is treated as zero.
 '''
         )
 
@@ -604,6 +642,7 @@ class BuiltinFloor(BuiltinFormatterFunction):
             r'''
 ``floor(value)`` -- returns the largest integer less than or equal to ``value``.[/] Throws
 an exception if ``value`` is not a number.
+An empty value or the value ``None`` is treated as zero.
 '''
         )
 
@@ -623,6 +662,7 @@ class BuiltinRound(BuiltinFormatterFunction):
             r'''
 ``round(value)`` -- returns the nearest integer to ``value``.[/] Throws an exception if
 ``value`` is not a number.
+An empty value or the value ``None`` is treated as zero.
 '''
         )
 
@@ -640,8 +680,10 @@ class BuiltinMod(BuiltinFormatterFunction):
     def __doc__getter__(self) -> TranslatedStringWithRaw:
         return translate_ffml(
             r'''
-``mod(value, y)`` -- returns the ``floor`` of the remainder of ``value / y``.[/] Throws an
+``mod(value, y)`` -- returns the remainder of ``value / y`` (``value % y``),
+with any fractional part discarded by rounding toward zero.[/] Throws an
 exception if either ``value`` or ``y`` is not a number.
+An empty value or the value ``None`` is treated as zero. Throws an exception if ``y`` is zero.
 '''
         )
 
@@ -661,8 +703,14 @@ class BuiltinFractionalPart(BuiltinFormatterFunction):
         return translate_ffml(
             r'''
 ``fractional_part(value)`` -- returns the part of the value after the decimal
-point.[/] For example, ``fractional_part(3.14)`` returns ``0.14``. Throws an
+point.[/] For example, ``fractional_part(3.125)`` returns ``0.125``. As the
+value is converted to a binary floating point number, the result can have
+rounding errors, for example, ``fractional_part(3.14)`` returns
+``0.14000000000000012``. Use :ref:`format_number` to
+display the result with fewer decimal places, for example,
+``format_number(fractional_part(3.14), '{:.2f}')`` returns ``0.14``. Throws an
 exception if ``value`` is not a number.
+An empty value or the value ``None`` is treated as zero.
 '''
         )
 
@@ -685,7 +733,7 @@ own context, meaning that variables are not shared between the caller and the
 template evaluation.  If not using General Program Mode, because the ``{`` and
 ``}`` characters are special, you must use ``[[`` for the ``{`` character and
 ``]]`` for the } character; they are converted automatically. For example,
-``template(\'[[title_sort]]\')`` will evaluate the template ``{title_sort}`` and return
+``template('[[title_sort]]')`` will evaluate the template ``{title_sort}`` and return
 its value. Note also that prefixes and suffixes (the ``|prefix|suffix`` syntax)
 cannot be used in the argument to this function when using template program
 mode.
@@ -708,9 +756,18 @@ class BuiltinEval(BuiltinFormatterFunction):
     def __doc__getter__(self) -> TranslatedStringWithRaw:
         return translate_ffml(
             r'''
-``eval(string)`` -- evaluates the string as a program, passing the local
-variables.[/] This permits using the template processor to construct complex
-results from local variables. In
+``eval(string)`` -- evaluates the string as a new template, with the local
+variables of the caller available as fields.[/] This permits using the template
+processor to construct complex results from local variables. Unless the
+string starts with ``program:`` it is treated as a Single Function Mode
+template, where text outside ``{}`` is returned unchanged, so for example
+``eval('add(4, 2)')`` returns the text ``add(4, 2)``. To evaluate an
+expression, start the string with ``program:`` and use field references to read
+the local variables. For example, the following returns ``6.0``:
+
+``program: x = 4; eval('program: add($x, 2)')``
+
+In
 [URL href="https://manual.calibre-ebook.com/template_lang.html#more-complex-programs-in-template-expressions-template-program-mode"]
 Template Program Mode[/URL],
 because the ``{`` and ``}`` characters are interpreted before the template is
@@ -770,8 +827,8 @@ Example:
 [/CODE]
 is equivalent to:
 [CODE]
-    var_0 = 'one'
-    var_1 = 'two'
+    var_0 = 'one';
+    var_1 = 'two';
     var_2 = 'foo'
 [/CODE]
 '''
@@ -802,7 +859,7 @@ black hole. The ``print`` function always returns its first argument.
 
     def evaluate(self, formatter: Formatter, kwargs: Kwargs, mi: Metadata, locals: Locals, *args: str) -> Result:
         print(args)
-        return ''
+        return args[0] if args else ''
 
 
 class BuiltinField(BuiltinFormatterFunction):
@@ -832,9 +889,10 @@ class BuiltinRawField(BuiltinFormatterFunction):
         return translate_ffml(
             r'''
 ``raw_field(lookup_name [, optional_default])`` -- returns the metadata field
-named by ``lookup_name`` without applying any formatting.[/] It evaluates and
-returns the optional second argument ``optional_default`` if the field's value
-is undefined (``None``). The ``$$`` prefix can be used instead of the function,
+named by ``lookup_name`` without applying any formatting.[/] It returns the
+optional second argument ``optional_default`` if the field's value is undefined
+(``None``). Note that ``optional_default`` is always evaluated, even if the field
+has a value. The ``$$`` prefix can be used instead of the function,
 as in ``$$pubdate``.
 '''
         )
@@ -868,9 +926,11 @@ separated by ``separator``.
         )
 
     def evaluate(self, formatter: Formatter, kwargs: Kwargs, mi: Metadata, locals: Locals, *args: str) -> Result:
+        from calibre.db.lazy import FormatsList
+
         name, separator = args
         res = getattr(mi, name, None)
-        if not isinstance(res, list):
+        if not isinstance(res, (list, FormatsList)):
             return f'{name} is not a list'
         return separator.join(res)
 
@@ -883,12 +943,13 @@ class BuiltinSubstr(BuiltinFormatterFunction):
     def __doc__getter__(self) -> TranslatedStringWithRaw:
         return translate_ffml(
             r'''
-``substr(value, start, end)`` -- returns the ``start``'th through the ``end``'th
-characters of ``value``.[/] The first character in ``value`` is the zero'th character.
-If ``end`` is negative then it indicates that many characters counting from the
-right. If ``end`` is zero, then it indicates the last character. For example,
-``substr('12345', 1, 0)`` returns ``'2345'``, and ``substr('12345', 1, -1)``
-returns ``'234'``.
+``substr(value, start, end)`` -- returns the characters of ``value`` beginning
+at the ``start``'th character and stopping just before the ``end``'th
+character.[/] The first character in ``value`` is the zero'th character. If
+``end`` is negative then it indicates that many characters counting from the
+right. If ``end`` is zero, then the rest of ``value`` is included. For example,
+``substr('12345', 1, 3)`` returns ``'23'``, ``substr('12345', 1, 0)`` returns
+``'2345'``, and ``substr('12345', 1, -1)`` returns ``'234'``.
 '''
         )
 
@@ -908,19 +969,28 @@ class BuiltinLookup(BuiltinFormatterFunction):
 ``lookup(value, [ pattern, key, ]* else_key)`` -- The patterns will be checked against
 the ``value`` in order.[/] If a ``pattern`` matches then the value of the field named by
 ``key`` is returned. If no pattern matches then the value of the field named by
-``else_key`` is returned. See also the :ref:`switch` function.
+``else_key`` is returned. For compatibility, the three argument form
+``lookup(value, if_not_empty_key, if_empty_key)`` is also supported: it returns
+the value of the field named by ``if_not_empty_key`` if ``value`` is not empty,
+otherwise the value of the field named by ``if_empty_key``. See also the
+:ref:`switch` function.
 '''
         )
 
     def evaluate(self, formatter: Formatter, kwargs: Kwargs, mi: Metadata, locals: Locals, *all_args: str) -> Result:
+        if len(all_args) != 3 and (len(all_args) < 2 or len(all_args) % 2 != 0):
+            raise ValueError(
+                _(
+                    'lookup() requires a value followed by zero or more pattern and key pairs and then a fallback key. '
+                    'The three argument form lookup(value, if_not_empty_key, if_empty_key) is also supported.'
+                )
+            )
         val, *args = all_args
         if len(args) == 2:  # here for backwards compatibility
             if val:
                 return formatter.vformat('{' + args[0].strip() + '}', [], kwargs)  # ty: ignore[no-matching-overload]
             else:
                 return formatter.vformat('{' + args[1].strip() + '}', [], kwargs)  # ty: ignore[no-matching-overload]
-        if (len(args) % 2) != 1:
-            raise ValueError(_('lookup requires either 2 or an odd number of arguments'))
         i = 0
         while i < len(args):
             if i + 1 >= len(args):
@@ -1043,7 +1113,7 @@ class BuiltinStrcatMax(BuiltinFormatterFunction):
 ``strcat_max(max, string1 [, prefix2, string2]*)`` -- Returns a string formed by
 concatenating the arguments.[/] The returned value is initialized to ``string1``.
 Strings made from ``prefix, string`` pairs are added to the end of the value as
-long as the resulting string length is less than ``max``. Prefixes can be empty.
+long as the resulting string length is less than or equal to ``max``. Prefixes can be empty.
 Returns ``string1`` even if ``string1`` is longer than ``max``. You can pass as
 many ``prefix, string`` pairs as you wish.
 '''
@@ -1076,6 +1146,7 @@ class BuiltinInList(BuiltinFormatterFunction):
     name = 'list_contains'
     arg_count = -1
     category = LIST_LOOKUP
+    aliases = ['in_list']
 
     def __doc__getter__(self) -> TranslatedStringWithRaw:
         return translate_ffml(
@@ -1084,15 +1155,11 @@ class BuiltinInList(BuiltinFormatterFunction):
 ``value`` as a list of items separated by ``separator``, checking the ``pattern``
 against each item in the list.[/] If the ``pattern`` matches an item then return
 ``found_val``, otherwise return ``not_found_val``. The pair ``pattern`` and
-``found_value`` can be repeated as many times as desired, permitting returning
+``found_val`` can be repeated as many times as desired, permitting returning
 different values depending on the item's value. The patterns are checked in
 order, and the first match is returned.
-
-Aliases: in_list(), list_contains()
 '''
         )
-
-    aliases = ['in_list']
 
     def evaluate(self, formatter: Formatter, kwargs: Kwargs, mi: Metadata, locals: Locals, *all_args: str) -> Result:
         val, sep, *args = all_args
@@ -1125,10 +1192,10 @@ the ``value`` as a list of items separated by ``separator`` then compare ``strin
 against each value in the list.[/] The ``string`` is not a regular expression. If
 ``string`` is equal to any item (ignoring case) then return the corresponding
 ``found_val``. If ``string`` contains ``separators`` then it is also treated as
-a list and each subvalue is checked. The ``string`` and ``found_value`` pairs
+a list and each subvalue is checked. The ``string`` and ``found_val`` pairs
 can be repeated as many times as desired, permitting returning different values
 depending on string's value. If none of the strings match then
-``not_found_value`` is returned. The strings are checked in order. The first
+``not_found_val`` is returned. The strings are checked in order. The first
 match is returned.
 '''
         )
@@ -1166,7 +1233,10 @@ class BuiltinIdentifierInList(BuiltinFormatterFunction):
 format ``id_name:value``.[/] The ``id_name`` parameter is the id_name text to
 search for, either ``id_name`` or ``id_name:regexp``. The first case matches if
 there is any identifier matching that id_name. The second case matches if
-id_name matches an identifier and the regexp matches the identifier's value. If
+id_name matches an identifier and the regexp matches the identifier's value.
+The ``id_name`` is compared case-sensitively, so use it exactly as it appears in
+the list. The regexp searches anywhere in the value, ignoring case. For example,
+``local:bc`` matches ``local:AbC``, use ``local:^bc$`` to match the entire value. If
 ``found_val`` and ``not_found_val`` are provided then if there is a match then
 return ``found_val``, otherwise return ``not_found_val``. If ``found_val`` and
 ``not_found_val`` are not provided then if there is a match then return the
@@ -1236,7 +1306,7 @@ Template Program Mode[/URL], like for the ``template`` and the
 
 The following example looks for a series with more than one word and uppercases the first word:
 [CODE]
-program: re_group(field('series'), "(\S* )(.*)", "{$:uppercase()}", "{$}")'}
+program: re_group(field('series'), "(\S* )(.*)", "{$:uppercase()}", "{$}")
 [/CODE]
 '''
         )
@@ -1249,8 +1319,8 @@ program: re_group(field('series'), "(\S* )(.*)", "{$:uppercase()}", "{$}")'}
 
         def repl(mo: Match[str] | None) -> str:
             res = ''
-            if mo and mo.lastindex:
-                for dex in range(mo.lastindex):
+            if mo:
+                for dex in range(mo.re.groups):
                     gv = mo.group(dex + 1)
                     if gv is None:
                         continue
@@ -1322,12 +1392,12 @@ integers.
 
 Example: assume you want to display the title with a length of at most
 15 characters in length. One template that does this is
-``{title:shorten(9,-,5)}``. For a book with the title `Ancient English Laws in
-the Times of Ivanhoe` the result will be `Ancient E-anhoe`: the first 9
-characters of the title, a ``-``, then the last 5 characters. If the value's
-length is less than ``left chars`` + ``right chars`` + the length of ``middle text``
-then the value will be returned unchanged. For example, the title `The
-Dome` would not be changed.
+``{title:shorten(9,-,5)}``. For a book with the title
+`Ancient English Laws in the Times of Ivanhoe` the result will be
+`Ancient E-anhoe`: the first 9 characters of the title, a ``-``, then the last
+5 characters. If the value's length is less than or equal to ``left_chars`` +
+``right_chars`` + the length of ``middle_text`` then the value will be returned
+unchanged. For example, the title `The Dome` would not be changed.
 '''
         )
 
@@ -1351,12 +1421,11 @@ class BuiltinCount(BuiltinFormatterFunction):
         return translate_ffml(
             r'''
 ``list_count(value, separator)`` -- interprets the value as a list of items separated by
-``separator`` and returns the number of items in the list.[/] Most lists use
-a comma as the separator, but ``authors`` uses an ampersand (&).
+``separator`` and returns the number of items in the list.[/] Empty items are
+not counted. Most lists use a comma as the separator, but ``authors`` uses an
+ampersand (&).
 
 Examples: ``{tags:list_count(,)}``, ``{authors:list_count(&)}``.
-
-Aliases: ``count()``, ``list_count()``
 '''
         )
 
@@ -1377,8 +1446,6 @@ class BuiltinListCountMatching(BuiltinFormatterFunction):
 ``list_count_matching(value, pattern, separator)`` -- interprets ``value`` as a
 list of items separated by ``separator``, returning the number of items in the
 list that match the regular expression ``pattern``.[/]
-
-Aliases: ``list_count_matching()``, ``count_matching()``
 '''
         )
 
@@ -1402,8 +1469,10 @@ class BuiltinListitem(BuiltinFormatterFunction):
 ``list_item(value, index, separator)`` -- interpret the ``value`` as a list of items
 separated by ``separator``, returning the 'index'th item.[/] The first item is
 number zero. The last item has the index ``-1`` as in
-``list_item(-1,separator)``. If the item is not in the list, then the empty
-string is returned. The separator has the same meaning as in the count function,
+``list_item(value, -1, separator)`` or, in Single Function Mode,
+``{tags:list_item(-1,\,)}``. Empty items keep their positions, so use ``-1``
+rather than ``list_count()`` to get the last item. If the item is not in the
+list, then the empty string is returned. The separator has the same meaning as in the count function,
 usually comma but is ampersand for author-like lists.
 '''
         )
@@ -1494,6 +1563,14 @@ formats of a book.[/] The ``date_format_string`` parameter specifies how the dat
 is to be formatted. See the :ref:`format_date` function for details. You can use
 the :ref:`select` function to get the modification time for a specific format. Note
 that format names are always uppercase, as in EPUB.
+
+As commas separate the items in the list, the formatted dates must not contain
+commas. Also, special formats like ``to_number`` from :ref:`format_date` are not
+supported. To be safe, select the date in ``iso`` format first and then format it
+with :ref:`format_date`, for example:
+[CODE]
+format_date(select(formats_modtimes('iso'), 'EPUB'), 'MMM dd, yyyy')
+[/CODE]
 '''
         )
 
@@ -1546,9 +1623,15 @@ class BuiltinFormatsPaths(BuiltinFormatterFunction):
 ``formats_paths([separator])`` -- return a ``separator``-separated list of
 colon-separated items ``FMT:PATH`` giving the full path to the formats of a
 book.[/] The ``separator`` argument is optional. If not supplied then the
-separator is ``', '`` (comma space). If the separator is a comma then you can
-use the ``select()`` function to get the path for a specific format. Note that
-format names are always uppercase, as in EPUB.
+separator is ``','`` (a comma without a space). Note that format names are
+always uppercase, as in EPUB. To get the path for a specific format, use a
+separator that cannot appear in the paths, such as a vertical bar, along with
+the ``list_re()`` function. For example:
+[CODE]
+program: list_re(formats_paths('|'), '|', '^EPUB:(.*)$', '\1')
+[/CODE]
+Do not use the ``select()`` function for this, as it splits the list at every
+comma, including commas in the paths, which can result in incorrect paths.
 '''
         )
 
@@ -1579,7 +1662,7 @@ are shortened consistently. Another is to be sure the paths on the device match
 the paths in the calibre library.
 
 A book path consists of 3 segments: the author, the title including the calibre
-database id in parentheses, and the format (author - title). Calibre can
+database id in parentheses, and the format (title - author). Calibre can
 shorten any of the three because of file name length limitations. You choose
 which segments to include by passing ``1`` for that segment. If you don't want
 a segment then pass ``0`` or the empty string for that segment. For example,
@@ -1596,7 +1679,7 @@ the path without the extension then add the desired extension to it.
 Examples: Assume there is a book in the calibre library with an epub format by
 Joe Blogs with title 'Help'. It would have the path
 [CODE]
-Joe Blogs/Help - (calibre_id)/Help - Joe Blogs.epub
+Joe Blogs/Help (calibre_id)/Help - Joe Blogs.epub
 [/CODE]
 The following shows what is returned for various parameters:
 [LIST]
@@ -1604,7 +1687,7 @@ The following shows what is returned for various parameters:
 [*]``formats_path_segments(0, 0, 1, 1, '/')`` returns `Help - Joe Blogs.epub`
 [*]``formats_path_segments(1, 0, 1, 1, '/')`` returns `Joe Blogs/Help - Joe Blogs.epub`
 [*]``formats_path_segments(1, 0, 1, 0, '/')`` returns `Joe Blogs/Help - Joe Blogs`
-[*]``formats_path_segments(0, 1, 0, 0, '/')`` returns `Help - (calibre_id)`
+[*]``formats_path_segments(0, 1, 0, 0, '/')`` returns `Help (calibre_id)`
 [/LIST]
 '''
         )
@@ -1664,9 +1747,10 @@ class BuiltinFormatNumber(BuiltinFormatterFunction):
             r'''
 ``format_number(value, template)`` -- interprets the ``value`` as a number and formats that
 number using a Python formatting template such as ``{0:5.2f}`` or ``{0:,d}`` or
-``${0:5,.2f}``.[/] The formatting template must begin with ``{0:`` and end with
-``}`` as in the above examples. Exception: you can leave off the leading "{0:"
-and trailing "}" if the format template contains only a format. See the
+``${0:5,.2f}``.[/] The formatting template must contain a replacement field such
+as ``{0:,.2f}``, and can contain literal text before or after the field, as in
+``USD {0:,.2f} per book``. Alternatively, you can pass only the format
+specification, leaving off the ``{0:`` and ``}``, as in ``,.2f``. See the
 [URL href="https://manual.calibre-ebook.com/template_lang.html"]
 Template Language[/URL] and the
 [URL href="https://docs.python.org/3/library/string.html#formatstrings"]
@@ -1688,7 +1772,11 @@ Python[/URL] documentation for more examples. Returns the empty string if format
             return template.format(v1)
         except Exception:
             pass
-        try:  # Try formatting the value as an int
+        try:  # Try formatting the value as an int, without the precision lost by float()
+            return template.format(int(val))
+        except Exception:
+            pass
+        try:  # Try formatting the value as an integral float, such as 3.0
             v2 = trunc(v1)
             if v2 == v1:
                 return template.format(v2)
@@ -1742,20 +1830,31 @@ Examples assuming that the tags column (which is comma-separated) contains "A, B
 
 class BuiltinSubitems(BuiltinFormatterFunction):
     name = 'subitems'
-    arg_count = 3
+    arg_count = -1
     category = LIST_MANIPULATION
 
     def __doc__getter__(self) -> TranslatedStringWithRaw:
         return translate_ffml(
             r'''
-``subitems(value, start_index, end_index)`` -- This function breaks apart lists of
-tag-like hierarchical items such as genres.[/] It interprets the ``value`` as a comma-
-separated list of tag-like items, where each item is a period-separated list. It
-returns a new list made by extracting from each item the components from
-``start_index`` to ``end_index``, then merging the results back together.
-Duplicates are removed. The first subitem in a period-separated list has an
-index of zero. If an index is negative then it counts from the end of the list.
-As a special case, an ``end_index`` of zero is assumed to be the length of the list.
+``subitems(value, start_index, end_index [, separator])`` -- This function breaks
+apart lists of tag-like hierarchical items such as genres.[/] It interprets the
+``value`` as a comma-separated list of tag-like items, where each item is a
+period-separated list. It returns a new list made by extracting from each item
+the components from ``start_index`` to ``end_index``, then merging the results
+back together. Duplicates are removed. The first subitem in a period-separated
+list has an index of zero. If an index is negative then it counts from the end
+of the list. As a special case, an ``end_index`` of zero is assumed to be the
+length of the list.
+
+The optional ``separator`` is the text between the components of the items,
+used for columns whose hierarchy separator is not the period. It defaults to
+the period. Spaces around the separator are significant, for example
+``subitems($#genre, 0, 1, ' / ')`` returns "FICTION" for a #genre column
+containing "FICTION / Fantasy". When the separator is not a period, items that do
+not form a clean hierarchy, such as ones with empty components, are returned as
+a single component. With a period, an item is split only at periods
+that have a character other than a period or a space on both sides, so for
+example "A.B..C" is split into "A" and "B..C".
 
 Examples:
 [LIST]
@@ -1777,24 +1876,38 @@ Examples:
     period_pattern = re.compile(r'(?<=[^\.\s])\.(?=[^\.\s])', re.UNICODE)
 
     def evaluate(self, formatter: Formatter, kwargs: Kwargs, mi: Metadata, locals: Locals, *args: str) -> Result:
-        val, start_index, end_index = args
+        if len(args) == 3:
+            val, start_index, end_index = args
+            sep = '.'
+        elif len(args) == 4:
+            val, start_index, end_index, sep = args
+            if not sep:
+                raise ValueError(_('subitems: the separator must not be empty'))
+        else:
+            raise ValueError(_('Incorrect number of arguments for function {0}').format('subitems'))
         if not val:
             return ''
         si = int(start_index)
         ei = int(end_index)
-        has_periods = '.' in val
+        has_seps = sep in val
         items = [v.strip() for v in val.split(',') if v.strip()]
         rv = set()
+        if sep == '.':
+            split_item = self.period_pattern.split
+        else:
+            from calibre.db.categories import hierarchy_components
+
+            split_item = partial(hierarchy_components, sep=sep)
         for item in items:
-            if has_periods and '.' in item:
-                components = self.period_pattern.split(item)
+            if has_seps and sep in item:
+                components = split_item(item)
             else:
                 components = [item]
             try:
                 if ei == 0:
-                    t = '.'.join(components[si:]).strip()
+                    t = sep.join(components[si:]).strip()
                 else:
-                    t = '.'.join(components[si:ei]).strip()
+                    t = sep.join(components[si:ei]).strip()
                 if t:
                     rv.add(t)
             except Exception:
@@ -1828,8 +1941,8 @@ The formatting codes are:
 [*]``MMMM :`` the long localized month name (e.g. "January" to "December")
 [*]``yy   :`` the year as two digit number (00 to 99)
 [*]``yyyy :`` the year as four digit number.
-[*]``h    :`` the hours without a leading 0 (0 to 11 or 0 to 23, depending on am/pm)
-[*]``hh   :`` the hours with a leading 0 (00 to 11 or 00 to 23, depending on am/pm)
+[*]``h    :`` the hours without a leading 0 (1 to 12 with am/pm or 0 to 23 without am/pm)
+[*]``hh   :`` the hours with a leading 0 (01 to 12 with am/pm or 00 to 23 without am/pm)
 [*]``m    :`` the minutes without a leading 0 (0 to 59)
 [*]``mm   :`` the minutes with a leading 0 (00 to 59)
 [*]``s    :`` the seconds without a leading 0 (0 to 59)
@@ -1904,7 +2017,7 @@ format_date_field('#date_read', 'MMM dd, yyyy')
             val = mi.get(field, None)
             if mi.metadata_for_field(field)['datatype'] != 'datetime':  # ty: ignore[not-subscriptable] None for non-field keys raises TypeError, handled below
                 raise ValueError(_("Function {0}: field '{1}' is not a date").format('format_date_field', field))
-            if val is None:
+            if val is None or (isinstance(val, datetime) and is_date_undefined(val)):
                 s = ''
             elif format_string == 'to_number':
                 assert isinstance(val, datetime)  # the value of a datetime field
@@ -2003,7 +2116,10 @@ class BuiltinBooksize(BuiltinFormatterFunction):
     def __doc__getter__(self) -> TranslatedStringWithRaw:
         return translate_ffml(
             r'''
-``booksize()`` -- returns the value of the calibre ``size`` field. Returns '' if the book has no formats.[/]
+``booksize()`` -- returns the value of the calibre ``size`` field. Returns ``0`` if the book has no formats.[/]
+Note that ``0`` is a non-empty string and so is treated as true in conditions. To check
+whether a book has any formats, use ``$formats`` instead, as in
+``program: if $formats then 'has files' else 'no files' fi``
 
 This function works only in the GUI. If you want to use this value in save-to-disk
 or send-to-device templates then you must make a custom "Column built from
@@ -2033,8 +2149,10 @@ class BuiltinOndevice(BuiltinFormatterFunction):
     def __doc__getter__(self) -> TranslatedStringWithRaw:
         return translate_ffml(
             r'''
-``ondevice()`` -- return the string ``'Yes'`` if ``ondevice`` is set, otherwise
-return the empty string.[/] This function works only in the GUI. If you want to use
+``ondevice()`` -- return ``'Yes'`` if ``ondevice`` is set, otherwise
+return the empty string.[/] The ``'Yes'`` is translated into the language of
+the user interface, so to test the result use ``if ondevice() then ... fi``
+rather than comparing it to ``'Yes'``. This function works only in the GUI. If you want to use
 this value in save-to-disk or send-to-device templates then you must make a
 custom "Column built from other columns", use the function in that column\'s
 template, and use that column\'s value in your save/send templates.
@@ -2058,8 +2176,11 @@ class BuiltinAnnotationCount(BuiltinFormatterFunction):
         return translate_ffml(
             r'''
 ``annotation_count()`` -- return the total number of annotations of all types
-attached to the current book.[/] This function works only in the GUI and the
-content server.
+attached to the current book.[/] If the book has no annotations then the empty
+string is returned instead of ``0``, so the result can be used as a condition.
+Use ``ifempty(annotation_count(), 0)`` to display a zero or
+``annotation_count() ==# 0`` to test for no annotations. This function works
+only in the GUI and the content server.
 '''
         )
 
@@ -2116,7 +2237,10 @@ class BuiltinHasCover(BuiltinFormatterFunction):
     def __doc__getter__(self) -> TranslatedStringWithRaw:
         return translate_ffml(
             r'''
-``has_cover()`` -- return ``'Yes'`` if the book has a cover, otherwise the empty string.
+``has_cover()`` -- return ``'Yes'`` if the book has a cover, otherwise the empty string.[/]
+The ``'Yes'`` is translated into the language of the user interface, so to
+test the result use ``if has_cover() then ... fi`` rather than comparing it to
+``'Yes'``.
 '''
         )
 
@@ -2281,26 +2405,35 @@ class BuiltinListUnion(BuiltinFormatterFunction):
     name = 'list_union'
     arg_count = 3
     category = LIST_MANIPULATION
+    aliases = ['merge_lists']
 
     def __doc__getter__(self) -> TranslatedStringWithRaw:
         return translate_ffml(
             r'''
 ``list_union(list1, list2, separator)`` -- return a list made by merging the
 items in ``list1`` and ``list2``[/], removing duplicate items using a case-insensitive
-comparison. If items differ in case, the one in ``list1`` is used.
+comparison. If items differ in case, the one in ``list1`` is used. If an item
+occurs more than once in a list with different case, the first one is used. The
+result has the items of ``list2`` first, followed by the items only in ``list1``.
 The items in ``list1`` and ``list2`` are separated by ``separator``, as are the
 items in the returned list.
-
-Aliases: ``merge_lists()``, ``list_union()``
 '''
         )
 
-    aliases = ['merge_lists']
-
     def evaluate(self, formatter: Formatter, kwargs: Kwargs, mi: Metadata, locals: Locals, *args: str) -> Result:
         list1, list2, separator = args
-        res = {icu_lower(l.strip()): l.strip() for l in list2.split(separator) if l.strip()}
-        res.update({icu_lower(l.strip()): l.strip() for l in list1.split(separator) if l.strip()})
+
+        def unique_items(lst: str) -> dict[str, str]:
+            # Map the lowercased item to the first spelling of it in the list
+            ans: dict[str, str] = {}
+            for item in lst.split(separator):
+                if item := item.strip():
+                    ans.setdefault(icu_lower(item), item)
+            return ans
+
+        # The items of list2 come first followed by the items only in list1.
+        # Items in both lists use the spelling from list1.
+        res = unique_items(list2) | unique_items(list1)
         if separator == ',':
             separator = ', '
         return separator.join(res.values())
@@ -2325,6 +2458,8 @@ positive. The ``limit`` sets the maximum length of the list and has a default of
 ``range()`` with one argument specifies ``stop``. Two arguments specify
 ``start`` and ``stop``. Three arguments specify ``start``, ``stop``, and
 ``step``. Four arguments specify ``start``, ``stop``, ``step`` and ``limit``.
+Arguments that are not whole numbers, such as ``3.5``, are truncated to whole
+numbers, as in the ``for`` statement.
 
 Examples:
 [CODE]
@@ -2335,25 +2470,30 @@ range(1, 5) -> '1, 2, 3, 4'
 range(1, 5, 2) -> '1, 3'
 range(1, 5, 2, 5) -> '1, 3'
 range(1, 5, 2, 1) -> error(limit exceeded)
+range(add(1, 2)) -> '0, 1, 2'
 [/CODE]
 '''
         )
 
     def evaluate(self, formatter: Formatter, kwargs: Kwargs, mi: Metadata, locals: Locals, *args: str) -> Result:
+        def to_int(v: str) -> int:
+            # Use the same conversion as the for statement, truncating non-integer values
+            return int(float(v if v and v != 'None' else 0))
+
         limit_val = 1000
         start_val = 0
         step_val = 1
         if len(args) == 1:
-            stop_val = int(args[0] if args[0] and args[0] != 'None' else 0)
+            stop_val = to_int(args[0])
         elif len(args) == 2:
-            start_val = int(args[0] if args[0] and args[0] != 'None' else 0)
-            stop_val = int(args[1] if args[1] and args[1] != 'None' else 0)
+            start_val = to_int(args[0])
+            stop_val = to_int(args[1])
         elif len(args) >= 3:
-            start_val = int(args[0] if args[0] and args[0] != 'None' else 0)
-            stop_val = int(args[1] if args[1] and args[1] != 'None' else 0)
-            step_val = int(args[2] if args[2] and args[2] != 'None' else 0)
+            start_val = to_int(args[0])
+            stop_val = to_int(args[1])
+            step_val = to_int(args[2])
             if len(args) > 3:
-                limit_val = int(args[3] if args[3] and args[3] != 'None' else 0)
+                limit_val = to_int(args[3])
         r = range(start_val, stop_val, step_val)
         if len(r) > limit_val:
             raise ValueError(_('{0}: length ({1}) longer than limit ({2})').format('range', len(r), str(limit_val)))
@@ -2395,6 +2535,9 @@ class BuiltinListDifference(BuiltinFormatterFunction):
 from ``list1`` any item found in ``list2``[/] using a case-insensitive comparison.
 The items in ``list1`` and ``list2`` are separated by ``separator``, as are the
 items in the returned list.
+The returned list keeps the order of the items in ``list1``. Repeated items in
+``list1`` are removed using a case-sensitive comparison, keeping the first one,
+so items that differ only in case are all kept.
 '''
         )
 
@@ -2424,6 +2567,9 @@ class BuiltinListIntersection(BuiltinFormatterFunction):
 from ``list1`` any item not found in ``list2``[/] using a case-insensitive
 comparison. The items in ``list1`` and ``list2`` are separated by ``separator``, as
 are the items in the returned list.
+The returned list keeps the order of the items in ``list1``. Repeated items in
+``list1`` are removed using a case-sensitive comparison, keeping the first one,
+so items that differ only in case are all kept.
 '''
         )
 
@@ -2450,8 +2596,9 @@ class BuiltinListSort(BuiltinFormatterFunction):
         return translate_ffml(
             r'''
 ``list_sort(value, direction, separator)`` -- return ``value`` sorted using a
-case-insensitive lexical sort.[/] If ``direction`` is zero (number or character),
-``value`` is sorted ascending, otherwise descending. The list items are separated
+case-insensitive lexical sort.[/] If ``direction`` is ``0`` or ``'0'``,
+``value`` is sorted ascending, otherwise descending. Any other value, including
+one that is numerically zero such as ``0.0``, sorts descending. The list items are separated
 by ``separator``, as are the items in the returned list.
 '''
         )
@@ -2489,6 +2636,19 @@ relevant. The comparison is case-insensitive.
         return no_val
 
 
+def split_unique_items(items: Iterable[str], separator: str) -> list[str]:
+    # Split each item at separator, removing empty items and items that are
+    # duplicates when compared case insensitively, keeping the first one
+    ans: list[str] = []
+    seen: set[str] = set()
+    for item in items:
+        for i in item.split(separator):
+            if (i := i.strip()) and (key := icu_lower(i)) not in seen:
+                seen.add(key)
+                ans.append(i)
+    return ans
+
+
 class BuiltinListRe(BuiltinFormatterFunction):
     name = 'list_re'
     arg_count = 4
@@ -2501,21 +2661,22 @@ class BuiltinListRe(BuiltinFormatterFunction):
 first separating ``src_list`` into items using the ``separator`` character.[/] For
 each item in the list, check if it matches ``include_re``. If it does then add
 it to the list to be returned. If ``opt_replace`` is not the empty string then
-apply the replacement before adding the item to the returned list.
+apply the replacement before adding the item to the returned list. Both the
+matching and the replacement are case-insensitive. Duplicate items are removed
+from the returned list using a case-insensitive comparison, keeping the first one.
 '''
         )
 
     def evaluate(self, formatter: Formatter, kwargs: Kwargs, mi: Metadata, locals: Locals, *args: str) -> Result:
         src_list, separator, include_re, opt_replace = args
         l = [l.strip() for l in src_list.split(separator) if l.strip()]
-        res = []
+        matched: list[str] = []
         for item in l:
             if re.search(include_re, item, flags=re.IGNORECASE) is not None:
                 if opt_replace:
-                    item = re.sub(include_re, opt_replace, item)
-                for i in [t.strip() for t in item.split(separator) if t.strip()]:
-                    if i not in res:
-                        res.append(i)
+                    item = re.sub(include_re, opt_replace, item, flags=re.IGNORECASE)
+                matched.append(item)
+        res = split_unique_items(matched, separator)
         if separator == ',':
             return ', '.join(res)
         return separator.join(res)
@@ -2541,13 +2702,13 @@ uses ``re_group(item, search_re, template ...)`` when doing the replacements.
 
         allow_python = formatter.allow_python_templates
         l = [l.strip() for l in src_list.split(separator) if l.strip()]
-        res = []
+        matched: list[str] = []
         for item in l:
 
             def repl(mo: Match[str] | None) -> str:
                 newval = ''
-                if mo and mo.lastindex:
-                    for dex in range(mo.lastindex):
+                if mo:
+                    for dex in range(mo.re.groups):
                         gv = mo.group(dex + 1)
                         if gv is None:
                             continue
@@ -2561,10 +2722,8 @@ uses ``re_group(item, search_re, template ...)`` when doing the replacements.
                 return newval
 
             if re.search(include_re, item, flags=re.IGNORECASE) is not None:
-                item = re.sub(search_re, repl, item, flags=re.IGNORECASE)
-                for i in [t.strip() for t in item.split(separator) if t.strip()]:
-                    if i not in res:
-                        res.append(i)
+                matched.append(re.sub(search_re, repl, item, flags=re.IGNORECASE))
+        res = split_unique_items(matched, separator)
         if separator == ',':
             return ', '.join(res)
         return separator.join(res)
@@ -2598,9 +2757,12 @@ class BuiltinDaysBetween(BuiltinFormatterFunction):
         return translate_ffml(
             r'''
 ``days_between(date1, date2)`` -- return the number of days between ``date1``
-and ``date2``.[/] The number is positive if ``date1`` is greater than ``date2``,
-otherwise negative. If either ``date1`` or ``date2`` are not dates, the function
-returns the empty string.
+and ``date2``, that is ``date1`` minus ``date2``, rounded to one decimal place.[/]
+The number is positive if ``date1`` is greater than ``date2``, otherwise
+negative. Because of the rounding, dates less than 1.2 hours apart can
+give ``0.0`` or ``-0.0``. To check which of two dates is later, compare them
+using ``format_date(date, 'to_number')`` instead. If either ``date1`` or
+``date2`` are not dates, the function returns the empty string.
 '''
         )
 
@@ -2627,11 +2789,11 @@ class BuiltinDateArithmetic(BuiltinFormatterFunction):
     def __doc__getter__(self) -> TranslatedStringWithRaw:
         return translate_ffml(
             r'''
-``date_arithmetic(value, calc_spec, fmt)`` -- Calculate a new date from ``value``
+``date_arithmetic(value, calc_spec [, fmt])`` -- Calculate a new date from ``value``
 using ``calc_spec``.[/] Return the new date formatted according to optional
 ``fmt``: if not supplied then the result will be in ISO format. The ``calc_spec`` is
 a string formed by concatenating pairs of ``vW`` (``valueWhat``) where ``v`` is
-a possibly-negative number and W is one of the following letters:
+a possibly-negative integer and W is one of the following letters:
 [LIST]
 [*]``s``: add ``v`` seconds to ``date``
 [*]``m``: add ``v`` minutes to ``date``
@@ -2641,6 +2803,10 @@ a possibly-negative number and W is one of the following letters:
 [*]``y``: add ``v`` years to ``date``, where a year is 365 days.
 [/LIST]
 Example: ``'1s3d-1m'`` will add 1 second, add 3 days, and subtract 1 minute from ``date``.
+Fractional amounts are not allowed. For example, to add one and a half days use
+``'1d12h'`` or ``'36h'``, not ``'1.5d'``. Note that a day is always exactly 24
+hours, so across a daylight saving time change the local time of the result can
+shift, possibly changing the date.
   '''
         )
 
@@ -2715,22 +2881,22 @@ class BuiltinLanguageCodes(BuiltinFormatterFunction):
             r'''
 ``language_codes(lang_strings)`` -- return the
 [URL href="https://www.loc.gov/standards/iso639-2/php/code_list.php"]language codes[/URL] for the language
-names passed in ``lang_strings``.[/] The strings must be in the language of the
-current locale. ``lang_strings`` is a comma-separated list.
+names passed in ``lang_strings``.[/] The names can be either in English or in
+the language of the current locale, such as the names returned by
+``language_strings()``. Names that are not recognized are ignored.
+``lang_strings`` is a comma-separated list.
 '''
         )
 
     def evaluate(self, formatter: Formatter, kwargs: Kwargs, mi: Metadata, locals: Locals, *args: str) -> Result:
         (lang_strings,) = args
         retval = []
+        rmap = reverse_lang_map_for_ui()
         for c in [c.strip() for c in lang_strings.split(',') if c.strip()]:
-            try:
-                cv = canonicalize_lang(c)
-                if cv:
-                    retval.append(canonicalize_lang(cv))
-            except Exception:
-                pass
-        return ', '.join(retval)  # ty: ignore[no-matching-overload]
+            cv = canonicalize_lang(c) or rmap.get(c)
+            if cv:
+                retval.append(cv)
+        return ', '.join(retval)
 
 
 class BuiltinCurrentLibraryName(BuiltinFormatterFunction):
@@ -2926,7 +3092,8 @@ program:
     for t in $tags:
         l = get_link('tags', t);
         if l then
-            ans = list_join(', ', ans, ',', t & ':' & get_link('tags', t), ',')
+            if ans then ans = ans & ', ' fi;
+            ans = ans & t & ':' & l
         fi
     rof;
 ans
@@ -2966,8 +3133,9 @@ An author is separated from its link value by the ``val_separator`` string
 with no added spaces. Assuming the ``val_separator`` is a colon,
 ``author:link value`` pairs are separated by the
 ``pair_separator`` string argument with no added spaces. It is up to you to
-choose separators that do not occur in author names or links. An author
-is included even if the author link is empty.
+choose separators that do not occur in author names or links. Only authors
+with a non-empty link are included. If none of the book's authors has a link,
+the result is an empty string.
 '''
         )
 
@@ -3182,10 +3350,16 @@ class BuiltinSwapAroundArticles(BuiltinFormatterFunction):
             r''' ``swap_around_articles(value, separator)`` -- returns the ``value`` with
 articles moved to the end, separated by a semicolon.[/] The ``value`` can be a
 list, in which case each item in the list is processed. If the ``value`` is a
-list then you must provide the ``separator``. If no ``separator`` is provided
-or the separator is the empty string then the ``value`` is treated as being a
-single value, not a list. The `articles` are those used by calibre to generate
-the ``title_sort``.
+list then you must provide the ``separator``. If the ``separator`` is the empty
+string then the ``value`` is treated as being a single value, not a list. In
+Single Function Mode the ``separator`` can be omitted, as in
+``{title:swap_around_articles()}``. In General Program Mode both arguments are
+required, so use an empty string as the ``separator`` for a single value, as in
+``swap_around_articles($title, '')``. The `articles` are those used by calibre
+to generate the ``title_sort``. All commas in the resulting values are replaced
+with semicolons, including commas present in the original text. If the
+``value`` is a list then the resulting items are sorted before being joined
+using the ``separator``.
 '''
         )
 
@@ -3261,8 +3435,10 @@ class BuiltinSetGlobals(BuiltinFormatterFunction):
             r'''
 ``set_globals(id[=expression] [, id[=expression]]*)`` -- Sets `global
 variables` that can be passed into the formatter.[/] The globals are given the name
-of the ``id`` passed in. The value of the ``id`` is used unless an expression is
-provided.
+of the ``id`` passed in. If a local variable named ``id`` exists then its value is
+stored in the global, even if the value is empty. Otherwise the ``expression``
+is evaluated and its result is stored. If there is no expression then the
+global is set to the empty string.
 '''
         )
 
@@ -3372,6 +3548,29 @@ when shown in Book Details.
             return str(e)
 
 
+class BuiltinSearchEscape(BuiltinFormatterFunction):
+    name = 'search_escape'
+    arg_count = 1
+    category = STRING_MANIPULATION
+
+    def __doc__getter__(self) -> TranslatedStringWithRaw:
+        return translate_ffml(
+            r'''
+``search_escape(value)`` -- escape backslashes and double quotes in ``value``
+so that it can be used inside a double quoted value in the
+[URL href="https://manual.calibre-ebook.com/gui.html#the-search-interface"]
+calibre search syntax[/URL].[/] The result must be enclosed in double quotes,
+for example: ``'series:"=' & search_escape($series) & '"'``
+'''
+        )
+
+    def evaluate(self, formatter: Formatter, kwargs: Kwargs, mi: Metadata, locals: Locals, *args: str) -> Result:
+        from calibre.utils.search_query_parser import escape_search_value
+
+        (val,) = args
+        return escape_search_value(val)
+
+
 class BuiltinBookCount(BuiltinFormatterFunction):
     name = 'book_count'
     arg_count = 2
@@ -3386,7 +3585,9 @@ This function and its companion ``book_values()`` are particularly useful in
 template searches, supporting searches that combine information from many books
 such as looking for series with only one book. It cannot be used in composite
 columns unless the tweak ``allow_template_database_functions_in_composites`` is
-set to True. It can be used only in the GUI.
+set to True. ``query`` uses the
+[URL href="https://manual.calibre-ebook.com/gui.html#the-search-interface"]
+calibre search syntax[/URL].
 
 For example this template search uses this function and its companion to find all series with only one book:
 [LIST]
@@ -3397,16 +3598,20 @@ is:
 program:
     vals = globals(vals='');
     if !vals then
-        all_series = book_values('series', 'series:true', ',', 0);
-        for series in all_series:
-            if book_count('series:="' & series & '"', 0) == 1 then
-                vals = list_join(',', vals, ',', series, ',')
+        all_series = book_values('series', 'series:true', '|', 0);
+        for series in all_series separator '|':
+            if book_count('series:"=' & search_escape(series) & '"', 0) == 1 then
+                vals = list_join('|', vals, '|', series, '|')
             fi
         rof;
         set_globals(vals)
     fi;
-    str_in_list(vals, ',', $series, 1, '')
+    str_in_list(vals, '|', $series, 1, '')
 [/CODE]
+The ``|`` character is used to separate the series names, as they can contain
+commas. It must not occur in any series name.
+The ``search_escape()`` call escapes backslashes and double quotes in the series
+name so that it can be safely used inside the double quoted search value.
 The first time the template runs (the first book checked) it stores the results
 of the database lookups in a ``global`` template variable named ``vals``. These
 results are used to check subsequent books without redoing the lookups.
@@ -3452,12 +3657,17 @@ class BuiltinBookValues(BuiltinFormatterFunction):
 ``book_values(column, query, sep, use_vl)`` -- returns a list of the unique
 values contained in the column ``column`` (a lookup name), separated by ``sep``,
 in the books found by searching for ``query``.[/] If ``use_vl`` is ``0`` (zero)
-then virtual libraries are ignored. This function and its companion
+then virtual libraries are ignored. The values are the raw values stored in the
+database, which can differ from what ``$column`` returns. For example, ratings
+are returned on a scale of 0 to 10 while ``$rating`` and ``rating_to_stars()``
+use a scale of 0 to 5, so divide each rating by 2 before passing it to
+``rating_to_stars()``. This function and its companion
 ``book_count()`` are particularly useful in template searches, supporting
 searches that combine information from many books such as looking for series
 with only one book. It cannot be used in composite columns unless the tweak
-``allow_template_database_functions_in_composites`` is set to True. This function
-can be used only in the GUI and the content server.
+``allow_template_database_functions_in_composites`` is set to True. ``query`` uses the
+[URL href="https://manual.calibre-ebook.com/gui.html#the-search-interface"]
+calibre search syntax[/URL]. This function can be used only in the GUI and the content server.
 '''
         )
 
@@ -3476,8 +3686,15 @@ can be used only in the GUI and the content server.
             else:
                 ids = db.search_getting_ids(query, None, use_virtual_library=True)  # ty: ignore[missing-attribute]
             s = set()
+            # The size field is named book_size in the metadata object
+            key = 'book_size' if column == 'size' else column
             for id_ in ids:
-                f = db.new_api.get_proxy_metadata(id_).get(column, None)
+                if column == 'cover':
+                    # The metadata object has no raw value for cover, so read
+                    # the has cover flag from the database
+                    f = db.new_api.field_for('cover', id_)
+                else:
+                    f = db.new_api.get_proxy_metadata(id_).get(key, None)
                 if isinstance(f, (tuple, list)):
                     s.update(f)
                 elif f is not None:
@@ -3539,9 +3756,9 @@ content server.
         )
 
     def evaluate(self, formatter: Formatter, kwargs: Kwargs, mi: Metadata, locals: Locals, *all_args: str) -> Result:
+        if not 1 <= len(all_args) <= 2:
+            raise ValueError(_('{0}() requires a separator and accepts one optional pattern').format('extra_file_names'))
         sep, *args = all_args
-        if len(args) > 1:
-            raise ValueError(_('Incorrect number of arguments for function {0}').format('has_extra_files'))
         pattern = args[0] if len(args) == 1 else None
         db = self.get_database(mi, formatter=formatter).new_api
         try:
@@ -3596,7 +3813,9 @@ class BuiltinExtraFileModtime(BuiltinFormatterFunction):
 ``extra_file_modtime(file_name, format_string)`` -- returns the modification
 time of the extra file ``file_name`` in the book's ``data/`` folder[/] if it
 exists, otherwise ``-1``. The modtime is formatted according to
-``format_string`` (see :ref:`format_date` for details). If ``format_string`` is
+``format_string``, which is a date format such as ``yyyy-MM-dd`` or ``iso``
+(see :ref:`format_date` for details). The special :ref:`format_date` formats
+``to_number`` and ``from_number`` are not supported. If ``format_string`` is
 the empty string, returns the modtime as the floating point number of seconds
 since the epoch.  See also the functions :ref:`has_extra_files`,
 :ref:`extra_file_names` and :ref:`extra_file_size`. The epoch is OS dependent.
@@ -3615,7 +3834,7 @@ This function can be used only in the GUI and the content server.
                     if format_string:
                         return format_date(datetime.fromtimestamp(val), format_string)  # ruff: ignore[call-datetime-fromtimestamp]
                     return str(val)
-            return str(1.0)
+            return '-1'
         except Exception as e:
             traceback.print_exc()
             raise ValueError(e)
@@ -3704,16 +3923,23 @@ This function has two variants:
 [LIST]
 [*]if ``field_value`` is not ``''`` (the empty string) return ``'1'`` if the
 value ``field_value`` in the field ``field_name`` has a note, otherwise ``''``.
+The value is looked up in the whole library, so the result does not depend on
+whether the current book has that value.
 
-Example: ``has_note('tags', 'Fiction')`` returns ``'1'`` if the tag ``fiction`` has an attached note, otherwise ``''``.
+Example: ``has_note('tags', 'Fiction')`` returns ``'1'`` if the tag ``Fiction`` has an attached note, otherwise ``''``.
 
-[*]If ``field_value`` is ``''`` then return a list of values in ``field_name``
-that have a note. If no item in the field has a note, return ``''``.  This
+[*]If ``field_value`` is ``''`` then return a list of the values in ``field_name``
+of the current book that have a note. If no item in the field has a note, return ``''``.  This
 variant is useful for showing column icons if any value in the field has a note,
 rather than a specific value.
 
 Example: ``has_note('authors', '')``   returns a list of authors that have notes, or
 ``''`` if no author has a note.
+
+To check whether the current book has the tag ``Fiction`` and that tag has a note, use:
+[CODE]
+    str_in_list(has_note('tags', ''), ',', 'Fiction', '1', '')
+[/CODE]
 [/LIST]
 
 You can test if all the values in ``field_name`` have a note by comparing the
@@ -3763,7 +3989,9 @@ Any other value matches the corresponding username as used in the Content server
 
 The ``output_fmt`` parameter controls the format of the text returned by this function. It takes any of the following values:
 [LIST]
-[*] ``page_count`` - the default, outputs ``pages read / total pages``. If page counting is not enabled outputs percent read instead.
+[*] ``page_count`` - the default, outputs ``pages read / total pages`` if the book has a page count greater than zero,
+otherwise outputs percent read instead. A book has a single page count, which may have been calculated from a
+different format than the one the reading progress is for.
 [*] ``percent`` - outputs percent read
 [*] ``percent_number`` - outputs percent read as a number without the trailing percent sign, useful for sorting.
 [*] ``pos_frac`` - outputs a fraction between zero and one.
@@ -3779,7 +4007,8 @@ It accepts two values:
 [/LIST]
 
 The ``fmt`` parameter controls which book format is used. The default is to return records for all formats, the specific
-record is then selected by the ``which`` parameter.
+record is then selected by the ``which`` parameter. Note that ``fmt`` only selects the reading progress record, it does
+not affect the total pages used by ``page_count``. If no record matches, the reading progress is zero.
 
 Some examples:
 [CODE]
@@ -3903,11 +4132,11 @@ returns
 https://en.wikipedia.org/w/index.php?search=Niccol%C3%B2+Machiavelli
 [/CODE]
 
-If you are writing a custom column book details URL template then use ``$item_name`` or
-``field('item_name')`` to obtain the value of the field that was clicked on.
+If you are writing a custom column book details URL template then use ``$item_value`` or
+``field('item_value')`` to obtain the value of the field that was clicked on.
 Example: if `{0}` was clicked then you can construct the URL using:
 [CODE]
-make_url('https://en.wikipedia.org/w/index.php', 'search', $item_name)
+make_url('https://en.wikipedia.org/w/index.php', 'search', $item_value)
 [/CODE]
 
 See also the functions :ref:`make_url_extended`, :ref:`query_string` and :ref:`encode_for_url`.
@@ -3937,7 +4166,7 @@ class BuiltinMakeUrlExtended(BuiltinFormatterFunction):
 ``make_url_extended(...)`` -- this function is similar to :ref:`make_url` but
 gives you more control over the URL components. The components of a URL are
 
-[B]scheme[/B]:://[B]authority[/B]/[B]path[/B]?[B]query string[/B].
+[B]scheme[/B]://[B]authority[/B]/[B]path[/B]?[B]query string[/B].
 
 See [URL href="https://en.wikipedia.org/wiki/URL"]Uniform Resource Locator[/URL] on Wikipedia for more detail.
 
@@ -3967,11 +4196,11 @@ https://en.wikipedia.org/w/index.php?search=Niccol%C3%B2+Machiavelli
 
 See the :ref:`query_string` function for an example using ``make_url_extended()`` with a ``query_string``.
 
-If you are writing a custom column book details URL template then use ``$item_name`` or
-``field('item_name')`` to obtain the value of the field that was clicked on.
+If you are writing a custom column book details URL template then use ``$item_value`` or
+``field('item_value')`` to obtain the value of the field that was clicked on.
 Example: if `{0}` was clicked on then you can construct the URL using :
 [CODE]
-make_url_extended('https', 'en.wikipedia.org', '/w/index.php', 'search', $item_name')
+make_url_extended('https', 'en.wikipedia.org', '/w/index.php', 'search', $item_value)
 [/CODE]
 
 See also the functions :ref:`make_url`, :ref:`query_string` and :ref:`encode_for_url`.
@@ -3993,7 +4222,9 @@ See also the functions :ref:`make_url`, :ref:`query_string` and :ref:`encode_for
             qs = args[0]
         if qs:
             qs = '?' + qs
-        return f"{scheme}://{authority}{'/' if authority else ''}{path.removeprefix('/')}{qs}"
+        # A file URL without a host must keep the slash before the path, see RFC 8089
+        sep = '/' if authority or scheme.lower() == 'file' else ''
+        return f'{scheme}://{authority}{sep}{path.removeprefix("/")}{qs}'
 
 
 class BuiltinQueryString(BuiltinFormatterFunction):
@@ -4010,15 +4241,18 @@ A query string is a series of items where each item looks like ``query_name=quer
 where ``query_value`` is URL-encoded as instructed. The query items are separated by
 ``'&'`` (ampersand) characters.[/]
 
-If ``how_to_encode`` is ``0`` then ``query_value`` is encoded and spaces are replaced
-with ``'+'`` (plus) signs. If ``how_to_encode`` is ``1`` then ``query_value`` is
-encoded with spaces replaced by ``%20``. If ``how_to_encode`` is ``2`` then ``query_value``
-is returned unchanged; no encoding is done and spaces are not replaced. If you want
+Leading and trailing whitespace is first removed from ``query_value``, then it is
+encoded as follows. If ``how_to_encode`` is ``0`` then ``query_value`` is encoded and spaces
+are replaced with ``'+'`` (plus) signs. If ``how_to_encode`` is ``1`` then ``query_value`` is
+encoded with spaces replaced by ``%20``. If ``how_to_encode`` is ``2`` then no further
+encoding is done and spaces are not replaced. If you need to preserve leading or
+trailing spaces, encode the value yourself with :ref:`encode_for_url` and use
+``how_to_encode`` of ``2``. If you want
 ``query_value`` not to be encoded but spaces to be replaced then use the :ref:`re`
 function, as in ``re($series, ' ', '%20')``
 
 You use this function if you need specific control over how the parts of the
-query string are constructed. You could then use the resultingquery string in
+query string are constructed. You could then use the resulting query string in
 :ref:`make_url_extended`, as in
 [CODE]
 make_url_extended(
@@ -4037,8 +4271,8 @@ The returned value is a URL query string with all the specified items, for examp
 ``name1=val1[&nameN=valN]*``. Note that the ``'?'`` `path` / `query string` separator
 is not included in the returned result.
 
-If you are writing a custom column book details URL template then use ``$item_name`` or
-``field('item_name')`` to obtain the unencoded value of the field that was clicked.
+If you are writing a custom column book details URL template then use ``$item_value`` or
+``field('item_value')`` to obtain the unencoded value of the field that was clicked.
 You also have ``item_value_quoted`` where the value is already encoded with plus signs
 replacing spaces, and ``item_value_no_plus`` where the value is already encoded
 with ``%20`` replacing spaces.
@@ -4075,7 +4309,7 @@ class BuiltinEncodeForURL(BuiltinFormatterFunction):
 specified by ``use_plus``. The value is first URL-encoded. Next, if ``use_plus`` is ``0`` then
 spaces are replaced by ``'+'`` (plus) signs. If it is ``1`` then spaces are replaced by ``%20``.[/]
 
-If you do not want the value to be encoding but to have spaces replaced then use the
+To replace spaces without encoding the other characters, use the
 :ref:`re` function, as in ``re($series, ' ', '%20')``
 
 See also the functions :ref:`make_url`, :ref:`make_url_extended` and :ref:`query_string`.
@@ -4085,7 +4319,7 @@ See also the functions :ref:`make_url`, :ref:`make_url_extended` and :ref:`query
     def evaluate(self, formatter: Formatter, kwargs: Kwargs, mi: Metadata, locals: Locals, *args: str) -> Result:
         value, use_plus = args
         if use_plus not in ('0', '1'):
-            raise ValueError(_('In {} the second argument must be 0, or 1, not {}').format('quote_for_url', use_plus))
+            raise ValueError(_('In {} the second argument must be 0, or 1, not {}').format(self.name, use_plus))
         return qquote(value, use_plus=use_plus == '0')
 
 
@@ -4117,7 +4351,7 @@ and 20 seconds, which totals to 176,420 seconds.
 [*]``format_duration(176420, '[d][h][m][s]')`` will return the value ``2d 1h 0m 20s``.
 [*]``format_duration(176420, '[h][m][s]')`` will return the value ``49h 0m 20s``.
 [*]``format_duration(176420, 'Your reading time is [d][h][m][s]')`` returns the value
-``Your reading time is 49h 0m 20s``.
+``Your reading time is 2d 1h 0m 20s``.
 [*]``format_duration(176420, '[w][d][h][m][s]')`` will return the value ``2d 1h 0m 20s``.
 Note that the zero weeks value is not returned.
 [/LIST]
@@ -4143,18 +4377,23 @@ more than 1.
 [/LIST]
 The second form is equivalent to the third form in many languages.
 
-For example, the selector:
+For example, the selector (using the uppercase ``W`` so that zero weeks is shown):
 [LIST]
-[*]``[w: weeks | week | weeks ]`` produces ``'0 weeks '``, ``'1 week '``, or ``'2 weeks '``.
-[*]``[w: weeks | week ]`` produces ``'0 weeks '``, ``'1 week '``, or ``'2 weeks '``.
-[*]``[w: weeks ]`` produces ``0 weeks '``, ``1 weeks '``, or ``2 weeks '``.
+[*]``[W: weeks | week | weeks ]`` produces ``'0 weeks '``, ``'1 week '``, or ``'2 weeks '``.
+[*]``[W: weeks | week ]`` produces ``'0 weeks '``, ``'1 week '``, or ``'2 weeks '``.
+[*]``[W: weeks ]`` produces ``'0 weeks '``, ``'1 weeks '``, or ``'2 weeks '``.
 [/LIST]
+With the lowercase ``w`` selector the zero weeks value is not shown.
 
 The optional ``largest_unit`` parameter specifies the largest of weeks, days, hours, minutes,
 and seconds that will be produced by the template. It must be one of the value selectors.
 This can be useful to truncate a value.
 
 ``format_duration(176420, '[h][m][s]', 'd')`` will return the value ``1h 0m 20s`` instead of ``49h 0m 20s``.
+
+If the value is negative then its absolute value is formatted and a minus sign
+is placed before the first value shown. For example,
+``format_duration(-3601, '[h][m][s]')`` returns ``-1h 0m 1s``.
 '''
         )
 
@@ -4178,12 +4417,19 @@ This can be useful to truncate a value.
                     raise ValueError(_('The {} format specifier is not valid').format(m.group()))
             largest_unit = 'smhdw'[highest_index]
 
-        int_val = remainder = round(float(value)) if value else 0
+        int_val = round(float(value)) if value else 0
+        # Decompose the absolute value and show the sign once, on the first
+        # displayed value. Negative values cannot be decomposed directly as
+        # divmod() would produce a mix of negative and positive units.
+        is_negative = int_val < 0
+        int_val = remainder = abs(int_val)
         weeks, remainder = divmod(remainder, 60 * 60 * 24 * 7) if largest_unit == 'w' else (-1, remainder)
         days, remainder = divmod(remainder, 60 * 60 * 24) if largest_unit in 'wd' else (-1, remainder)
         hours, remainder = divmod(remainder, 60 * 60) if largest_unit in 'wdh' else (-1, remainder)
         minutes, remainder = divmod(remainder, 60) if largest_unit in 'wdhm' else (-1, remainder)
         seconds = remainder
+
+        sign = '-' if is_negative else ''
 
         def repl(mo: Match[str]) -> str:
             fmt_char = mo.group(1)
@@ -4207,17 +4453,21 @@ This can be useful to truncate a value.
                         zero_suffix = one_suffix = more_suffix = '@@too many suffixes@@'
 
             def val_with_suffix(val: int, test_val: int) -> str:
+                nonlocal sign
                 match val:
                     case -1:
                         return ''
                     case 0 if fmt_char.islower() and int_val < test_val:
                         return ''
                     case 0:
-                        return str(val) + zero_suffix
+                        suffix = zero_suffix
                     case 1:
-                        return str(val) + one_suffix
+                        suffix = one_suffix
                     case _:
-                        return str(val) + more_suffix
+                        suffix = more_suffix
+                ans = sign + str(val) + suffix
+                sign = ''
+                return ans
 
             match fmt_char.lower():
                 case 'w':
@@ -4244,8 +4494,10 @@ class BuiltinSelectedBooks(BuiltinFormatterFunction):
     def __doc__getter__(self) -> TranslatedStringWithRaw:
         return translate_ffml(
             r'''
-``selected_books([sorted_by, ascending])`` -- returns a list of book ids in
-selection order for the currently selected books.
+``selected_books()`` -- returns a list of book ids in selection order for the
+currently selected books. To sort the selected books, use
+:ref:`sort_book_ids`, for example:
+``sort_book_ids(selected_books(), 'title', 1)``.
 
 This function can be used only in the GUI.
 '''
@@ -4289,11 +4541,13 @@ This function can be used only in the GUI.
         g = get_gui()
         if g is None:
             return ''
-        bids = [int(b.strip()) for b in book_ids.split(',')]
         if len(args) < 2:
             raise ValueError(_('The sort_book_ids function requires at least 3 arguments'))
         if len(args) % 2 != 0:
             raise ValueError(_('The id and direction arguments must be in pairs'))
+        bids = [int(b) for b in (b.strip() for b in book_ids.split(',')) if b]
+        if not bids:
+            return ''
         sort_spec = []
         for i in range(0, len(args), 2):
             sort_by = args[i]
@@ -4311,8 +4565,9 @@ class BuiltinSelectedColumn(BuiltinFormatterFunction):
     def __doc__getter__(self) -> TranslatedStringWithRaw:
         return translate_ffml(
             r'''
-``selected_column()`` -- returns the lookup name of the column containing the currently
-selected cell. It returns ``''`` if no cell is selected.
+``selected_column()`` -- returns the lookup name of the column containing the current
+cell. It returns ``''`` if there is no current cell. Note that there can be a
+current cell even if no books are selected.
 
 This function can be used only in the GUI.
 '''
@@ -4349,8 +4604,11 @@ arguments control how the width is calculated.
 [LIST]
 [*] ``num_of_pages_for_max_width`` -- controls the widest books, any book with at least the specified number of pages is given width 1. Defaults to ``1500``.
 [*] ``logarithmic_factor`` --  controls how quickly width varies as pages range from 0 to the maximum. Defaults to ``2``.
-[*] ``default_width`` -- is the width for books with an invalid number of pages.
+[*] ``default_width`` -- is the width for books with an invalid number of pages. Defaults to ``0.3``.
 [/LIST]
+
+The number of pages must be a non-negative whole number, such as ``1500`` or ``1500.0``.
+An empty value, a negative number or a number with a fractional part gives ``default_width``.
 '''
         )
 
@@ -4371,8 +4629,15 @@ arguments control how the width is calculated.
                 num_of_pages_for_max_width, logarithmic_factor, default_width = int(args[0]), float(args[1]), args[2]
         try:
             pages = int(val)
-        except Exception:
-            return default_width
+        except ValueError:
+            # Accept whole numbers in decimal form, such as the 1500.0 returned by add()
+            try:
+                fpages = float(val)
+            except ValueError:
+                return default_width
+            if not fpages.is_integer():
+                return default_width
+            pages = int(fpages)
         if pages < 0:
             return default_width
         return str(width_from_pages(pages, num_of_pages_for_max_width, logarithmic_factor))
@@ -4432,7 +4697,12 @@ The intended use is to simplify long sequences of ``str & str`` or strcat(a,b,c)
 Text between braces (``{`` and ``}``) must be General Program Mode template
 expressions. The expressions, which can be expression lists, are evaluated in
 the current context (current book and local variables). Text not between
-braces is passed through unchanged.
+braces is passed through unchanged. An expression ends at the first closing
+brace, even one inside a quoted string. If an expression needs a closing brace,
+for example in a regular expression or in a format such as ``'{0:,.2f}'``,
+compute the value in a local variable before calling ``f_string()`` and use the
+variable in the braces. For :ref:`format_number` you can also use a format
+without braces, as in ``{format_number(price, ',.2f')}``.
 
 Examples:
 [LIST]
@@ -4445,7 +4715,7 @@ replaced with the title of the current book. For example, if the book's title is
 f_string("Today's date: the {d = today(); format_date(d, 'd')} of {format_date(d, 'MMMM')}, {format_date(d, 'yyyy')}")
 [/CODE]
 returns the string `Today's date: the 18 of September, 2025`.
-Note the expression list (an assignment then an ``if`` statement) used in the first ``{ ... }`` group to assign today's date to a local variable.
+Note the expression list (an assignment then a call to ``format_date()``) used in the first ``{ ... }`` group to assign today's date to a local variable.
 [*]If the book is book #3 in a series named `Foo` that has 5 books then this template
 [CODE]
 program:

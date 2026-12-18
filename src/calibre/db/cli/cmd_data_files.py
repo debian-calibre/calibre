@@ -190,42 +190,45 @@ def option_parser(get_parser: Callable[[str], OptionParser], args: Sequence[str]
 %prog data_files [options] (list|add|get|rename|remove) BOOK_ID ...
 
 Manage the extra data files associated with a book, in local or remote libraries.
-Names are relative to the book's data directory. Use / for subdirectories,
-\\ is also accepted. Files whose names contain a \\ are listed, but cannot
-otherwise be managed.
+Names are relative to the book's data directory. Use a forward slash (/) or a
+backslash as the separator for subdirectories. Files whose names contain a
+literal backslash are listed, but cannot otherwise be managed.
 E-book formats, covers and metadata.opf cannot be accessed with this command.
 Remote libraries require an account with write access, as for other management
 commands, and do not support accounts with per-library search restrictions.
-
-List file names, sizes in bytes and modification times (seconds since the Unix
-epoch). Use --for-machine for JSON output:
+With remote libraries, each file is transferred in a single request, so very
+large files need enough memory on both the client and the server, and uploads
+are limited by the maximum request size of the server.
 
 %prog data_files list BOOK_ID
 
-Add a file, using its basename, or --name to specify a name or subdirectory.
-Existing files are not replaced unless --replace is specified. This is also
-available through add_format --as-extra-data-file:
+List file names, sizes in bytes and modification times (seconds since the Unix
+epoch). Use --for-machine for JSON output.
 
 %prog data_files add BOOK_ID FILE
 
-Save one data file to --output on the local machine. Existing output files
-are not replaced unless --replace is specified:
+Add a file, using its basename, or --name to specify a name or subdirectory.
+Existing files are not replaced unless --replace is specified.
+
+To add a file by its basename and preserve an existing file using add_format,
+use: calibredb add_format --as-extra-data-file --dont-replace BOOK_ID FILE
+Omitting --dont-replace allows add_format to overwrite an existing file.
 
 %prog data_files get BOOK_ID NAME --output FILE
 
-Rename a file. Existing destinations are not replaced unless --replace is set:
+Save one data file to --output on the local machine. Existing output files
+are not replaced unless --replace is specified.
 
 %prog data_files rename BOOK_ID NAME NEW_NAME
 
-Remove a file to the operating system's recycle bin. With --permanent, delete
-it permanently instead. For remote libraries this happens on the server:
+Rename a file. Existing destinations are not replaced unless --replace is set.
+Directories left empty by the rename are deleted.
 
 %prog data_files remove BOOK_ID NAME
 
-Directories left empty by rename and remove are deleted. With remote
-libraries, each file is transferred in a single request, so very large files
-need enough memory on both the client and the server, and uploads are limited
-by the maximum request size of the server.
+Remove a file to the operating system's recycle bin. With --permanent, delete
+it permanently instead. For remote libraries this happens on the server.
+Directories left empty by the removal are deleted.
 ''')
     )
     parser.add_option('--for-machine', action='store_true', default=False, help=_('Output the list of files as JSON'))

@@ -4,6 +4,7 @@
 import os
 import re
 import sys
+import unicodedata
 from bisect import bisect_left
 from html import escape
 from itertools import accumulate
@@ -14,6 +15,7 @@ from lxml import etree
 
 from calibre.ebooks.conversion.preprocess import repeated_hyphen_joins
 from calibre.ebooks.pdf.bidi import fix_markup_line, has_rtl, is_predominantly_rtl, markup_to_text
+from calibre.ptempfile import base_dir
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator, Sequence
@@ -284,6 +286,47 @@ PAGE_MIN_PAGES_PER_SIDE = 4
 PAGE_INDENT_MAX_FRACTION = 0.1
 # The margins of the two sides must differ by more than this to tell swapped sides from a moved page
 SWAPPED_SIDES_MIN_DIFFERENCE = 4 * SAME_INDENT
+
+
+# Characters between the words of a title, including the non-breaking space and the Unicode hyphen
+TITLE_SEPARATORS = frozenset(' \xa0-\u2010')
+# Apostrophes within a word, as in L’ÉTRANGER or М’ЯТА. U+02BC is a letter to str.isalpha().
+TITLE_APOSTROPHES = frozenset("'\u2019\u02bc")
+
+
+def is_cased_title(text: str) -> bool:
+    """
+    Is the text only words of letters that have capital and small forms,
+    separated by spaces and hyphens? Scripts without capital letters, such as
+    Chinese or Hebrew, are excluded, as a centered line in them is often a line
+    of a poem. Combining marks are allowed, for decomposed letters.
+    """
+    text = text.strip()
+    has_letter = False
+    for i, c in enumerate(text):
+        if c in TITLE_APOSTROPHES:
+            # Only within a word, not as a quotation mark around it
+            if not (0 < i < len(text) - 1 and is_letter_or_mark(text[i - 1]) and text[i + 1].isalpha()):
+                return False
+        elif c.isalpha():
+            if not (c.isupper() or c.islower()):
+                return False
+            has_letter = True
+        elif c not in TITLE_SEPARATORS and not unicodedata.category(c).startswith('M'):
+            return False
+    return has_letter
+
+
+def is_letter_or_mark(c: str) -> bool:
+    return c.isalpha() or unicodedata.category(c).startswith('M')
+
+
+def is_capitals(text: str) -> bool:
+    """
+    Is the text a cased title in capital letters? The German sharp s has no
+    common capital form, so it can stay small.
+    """
+    return is_cased_title(text) and any(c.isupper() for c in text) and not any(c.islower() and c != 'ß' for c in text)
 
 
 def float_attrs(elem: _Element, *names: str) -> map[float]:
@@ -974,11 +1017,6 @@ class Column:
                 elem.top_gap_ratio = None
             else:
                 elem.top_gap_ratio = (self.elements[i - 1].bottom - elem.top) / self.average_line_separation
-
-    def previous_element(self, idx: int) -> PageElement | None:
-        if idx == 0:
-            return None
-        return self.elements[idx - 1]
 
     def dump(self, f: IO[str], num: int) -> None:
         f.write(f'******** Column {num}\n\n')
@@ -1771,9 +1809,9 @@ class Page:
                 # Some PDFs have chapter starts within the page so this check often fails
                 elif (
                     self.is_chapter_heading(t, self.texts[i + 1] if i + 1 < m else None, first, column_widths[t.column], stats)
-                    or (first and t.align == 'C' and re.match(r'(?i)^\s*[a-z -]+\s*$', t.text_as_string) is not None)
+                    or (first and t.align == 'C' and is_cased_title(t.text_as_string))
                     # Not smaller text, such as labels in a figure
-                    or (first and (t.start_font_size_em == 0 or t.start_font_size_em >= 0.95) and re.match(r'^\s*[A-Z -]+\s*$', t.text_as_string) is not None)
+                    or (first and (t.start_font_size_em == 0 or t.start_font_size_em >= 0.95) and is_capitals(t.text_as_string))
                 ):
                     t.tag = 'h2'
             first = False
@@ -2291,9 +2329,12 @@ class Page:
             region.collect_stats()
             region.linearize()
 
-    def to_html(self) -> list[str]:
+    def to_html(self, follows_heading: bool = False) -> list[str]:
         # If ans.append is used, newlines are inserted between each element
         ans: list[str] = []
+        # Whether the last element output is an h1 or h2, which is so across
+        # pages when follows_heading is True
+        prev_heading = follows_heading
         iind = 0
         itop = 0
         ilen = len(self.imgs)
@@ -2313,9 +2354,20 @@ class Page:
                 ans[-1] += self.imgs[iind].to_html()
                 ans[-1] += '</p>'
                 iind += 1
+                prev_heading = False
             if text.blank_line_before > 0:
                 ans.append('<p style="text-align:center">&#160;</p>')
+                prev_heading = False
             ans.append(f'<{text.tag}')
+            is_heading = text.tag in ('h1', 'h2')
+            # The class lets calibre find a heading of the layout, in any
+            # language, as a chapter for the Table of Contents. Not for a
+            # heading right after another one, such as the author after the
+            # title, as calibre puts a page break before every chapter, and
+            # keeps adjacent headings together only when they are not chapters
+            if is_heading and not prev_heading:
+                ans[-1] += ' class="chapter"'
+            prev_heading = is_heading
             # Should be only for Headings, but there is no guarantee that the heading will be recognised
             # So put in an ID once per page in case the Contents references it
             #   and  text.tag[0] == 'h'
@@ -2345,6 +2397,7 @@ class Page:
             ans[-1] += f'</{text.tag}>'  # Closing tag
             if text.blank_line_after > 0:
                 ans.append('<p style="text-align:center">&#160;</p>')
+                prev_heading = False
 
         # Any remaining images
         while iind < ilen:
@@ -2460,6 +2513,30 @@ def align_page_margins(root: _Element) -> list[tuple[int, float]]:
                 e.set('left', str(left + shift))
         moved.append((int(page.get('number', 0)), shift))
     return moved
+
+
+DEFAULT_TITLE = 'Converted Ebook'
+
+
+def html_title(pdf_path: str) -> str:
+    """
+    The title of the generated HTML: the name of the PDF file without its folders, as they can name the user or other
+    private places. The command line is not used, as the conversion does not always run from it.
+    """
+    if not pdf_path:
+        return DEFAULT_TITLE
+    # The GUI converts a copy of the book in the calibre temporary folder, whose random name means nothing
+    path, temp = os.path.abspath(pdf_path), os.path.abspath(base_dir())
+    try:
+        in_temp = os.path.commonpath((path, temp)) == temp
+    except ValueError:  # Paths on different drives on Windows
+        in_temp = False
+    if in_temp:
+        return DEFAULT_TITLE
+    name = os.path.basename(path)
+    # A file named only .pdf has no stem, and a leading dot only hides the file
+    stem = name[:-4] if name.lower().endswith('.pdf') else os.path.splitext(name)[0]
+    return stem.lstrip('.').strip() or DEFAULT_TITLE
 
 
 class PDFDocument:
@@ -3428,10 +3505,7 @@ class PDFDocument:
                 last_region = region
 
     def render(self) -> None:
-        #### Where does the title come from if not run from command line?
-        title = 'Converted Ebook'
-        if len(sys.argv) > 1:
-            title = sys.argv[1]
+        title = escape(html_title(self.pdf_path))
         # Need to insert font info and styles
         html = [
             '<?xml version="1.0" encoding="UTF-8"?>',
@@ -3442,10 +3516,16 @@ class PDFDocument:
             '</head>',
         ]
         body: list[str] = []
+        follows_heading = False
         for page in self.pages:
-            body.extend(page.to_html())
+            html_elements = page.to_html(follows_heading)
+            body.extend(html_elements)
+            # A page without elements leaves the previous heading adjacent to the next page
+            if html_elements:
+                follows_heading = html_elements[-1].startswith(('<h1', '<h2'))
             if page.page_break_after:
                 body += ['<div style="page-break-after:always"></div>']
+                follows_heading = False
         # Without this right-to-left text renders with its punctuation in the
         # wrong places, as the reading system assumes left-to-right paragraphs
         raw_body = '\n'.join(body)

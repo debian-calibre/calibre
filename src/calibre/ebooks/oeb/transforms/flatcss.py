@@ -124,6 +124,11 @@ class NullMapper:
 
 def FontMapper(sbase: float | None = None, dbase: float | None = None, dkey: Iterable[float] | None = None) -> KeyMapper | ScaleMapper | NullMapper:
     if sbase and dbase and dkey:
+        dkey = list(dkey)
+        if not any(abs(float(x) - float(dbase)) < 0.1 for x in dkey):
+            # The base font size must be in the key, otherwise text at the
+            # base font size is mapped to the nearest size in the key instead
+            dkey.append(dbase)
         return KeyMapper(sbase, dbase, dkey)
     elif sbase and dbase:
         return ScaleMapper(sbase, dbase)
@@ -153,6 +158,37 @@ class EmbedFontsCSSRules:
             sheet = parse_stylesheet('\n\n'.join(x.css_text for x in self.rules), log=_css_logger)
             self.href = oeb.manifest.add(iid, href, cast('str', guess_type(href)[0]), data=sheet).href
         return self.href
+
+
+def remove_color_from_background(val: str) -> str:
+    """Return the value of a background shorthand property with any color
+    component removed, keeping all other components, such as images."""
+    from kgcss.tokenizer import TokenType, tokenize
+
+    # Find the top level components of the value as (start, end) offsets
+    components: list[tuple[int, int]] = []
+    depth = start = 0
+    for tok in tokenize(val, comments=False):
+        if tok.type in (TokenType.FUNCTION, TokenType.LEFT_PAREN):
+            if not depth:
+                start = tok.pos
+            depth += 1
+        elif depth:
+            if tok.type == TokenType.RIGHT_PAREN:
+                depth -= 1
+                if not depth:
+                    components.append((start, tok.end))
+        elif tok.type not in (TokenType.WHITESPACE, TokenType.COMMA):
+            components.append((tok.pos, tok.end))
+    if depth:  # unclosed function
+        components.append((start, len(val)))
+    for start, end in reversed(components):
+        if is_color(val[start:end]):
+            # Also remove the whitespace following the color
+            while end < len(val) and val[end].isspace():
+                end += 1
+            val = val[:start] + val[end:]
+    return val.strip()
 
 
 class CSSFlattener:
@@ -216,6 +252,12 @@ class CSSFlattener:
             if epub3_nav is not None and epub3_nav not in self.items:
                 self.items.append(epub3_nav)
 
+        # The margin properties on <body> that are set from the page margin conversion options
+        self.body_page_margins = {'margin-top', 'margin-bottom'}
+        if float(self.context.margin_left) >= 0:
+            self.body_page_margins.add('margin-left')
+        if float(self.context.margin_right) >= 0:
+            self.body_page_margins.add('margin-right')
         self.filter_css: frozenset[str] | set[str] = frozenset()
         if self.opts.filter_css:
             try:
@@ -337,6 +379,7 @@ class CSSFlattener:
                 body.set('style', html.attrib['style'] + ';' + b)
                 del html.attrib['style']
             bs = body.get('style', '').split(';')
+            # Note that any properties added here must also be added to self.body_page_margins
             bs.append('margin-top: 0pt')
             bs.append('margin-bottom: 0pt')
             if float(self.context.margin_left) >= 0:
@@ -591,9 +634,18 @@ class CSSFlattener:
 
         if cssdict:
             for x in self.filter_css:
+                if tag == 'body' and x in self.body_page_margins:
+                    # These are set from the page margins conversion options, not the source styles
+                    continue
                 popval = cssdict.pop(x, None)
                 if self.body_font_family and popval and x == 'font-family' and popval.partition(',')[0][1:-1] == self.body_font_family.partition(',')[0][1:-1]:
                     cssdict[x] = popval
+            if 'background-color' in self.filter_css and 'background' not in self.filter_css and (bg := cssdict.get('background')):
+                # Remove only the color from the background shorthand, keeping images, etc.
+                if bg := remove_color_from_background(bg):
+                    cssdict['background'] = bg
+                else:
+                    del cssdict['background']
 
         if cssdict:
             if self.lineh and self.fbase and tag not in ('body', 'html'):
@@ -611,7 +663,10 @@ class CSSFlattener:
             if 'vertical-align' in cssdict and cssdict['vertical-align'] == 'sup':
                 cssdict['vertical-align'] = 'super'
         if self.lineh and 'line-height' not in cssdict and tag != 'html':
-            lineh = self.lineh / (psize * self.render_scale)
+            # em units are relative to the font size of the element itself. When
+            # font rescaling is disabled, psize is not updated to the font size of this element.
+            lh_fsize = fsize if self.context.disable_font_rescaling and isinstance(fsize, (int, float)) and fsize > 0 else psize
+            lineh = self.lineh / (lh_fsize * self.render_scale)
             cssdict['line-height'] = f'{lineh:0.5f}em'
 
         if (self.context.remove_paragraph_spacing or self.context.insert_blank_line) and tag in ('p', 'div'):

@@ -1,0 +1,1678 @@
+.\" Man page generated from reStructuredText
+.\" by the Docutils 0.22.4 manpage writer.
+.
+.
+.nr rst2man-indent-level 0
+.
+.de1 rstReportMargin
+\\$1 \\n[an-margin]
+level \\n[rst2man-indent-level]
+level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
+-
+\\n[rst2man-indent0]
+\\n[rst2man-indent1]
+\\n[rst2man-indent2]
+..
+.de1 INDENT
+.\" .rstReportMargin pre:
+. RS \\$1
+. nr rst2man-indent\\n[rst2man-indent-level] \\n[an-margin]
+. nr rst2man-indent-level +1
+.\" .rstReportMargin post:
+..
+.de UNINDENT
+. RE
+.\" indent \\n[an-margin]
+.\" old: \\n[rst2man-indent\\n[rst2man-indent-level]]
+.nr rst2man-indent-level -1
+.\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
+.in \\n[rst2man-indent\\n[rst2man-indent-level]]u
+..
+.TH "CALIBREDB" "1" "nadale 18, 2026" "9.21.0" "calibre"
+.SH NAME
+calibredb \- calibredb
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb cumandu [optziones] [argumentos]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+\fBcalibredb\fP est s\(aqinterfache de lìnia de cumandu de sa base de datos de calibre. Tenet
+unos cantos suta\-cumandos, documentados inoghe in bassu.
+.sp
+\fBcalibredb\fP si podet impreare pro manigiare siat una base de datos de calibre
+indicada cun su percursu suo, siat unu Serbidore de cuntenutos de calibre in funtzione
+in s\(aqelaboradore locale o in internet. Podes aviare unu
+Serbidore de cuntenutos de calibre cun su programma \fBcalibre\-server\fP
+o, in su programma printzipale de calibre, incarchende Connete/cumpartzi  → 
+Avia su serbidore de cuntenutos\&. Dae chi \fBcalibredb\fP podet fàghere modìficas a sas
+bibliotecas de calibre tuas, in antis depes cunfigurare s\(aqautenticatzione in su serbidore. Lu
+podes fàghere in duas maneras:
+.INDENT 0.0
+.INDENT 3.5
+.INDENT 0.0
+.IP \(bu 2
+Si pensas de ti connètere petzi a unu serbidore in funtzione in su matessi elaboradore,
+bastat chi impreas s\(aqoptzione \fB\-\-enable\-local\-write\fP de su
+serbidore de cuntenutos, pro permìtere a cale si siat programma chi funtzionet in
+s\(aqelaboradore locale, calibredb incluidu, de fàghere modìficas a sos datos de calibre tuos. Si
+faghes funtzionare su serbidore dae su programma printzipale de calibre, custa optzione est in
+Preferèntzias → Cumpartzidura in sa rete → Avantzadas\&. Però tene contu chi
+unos cantos navigadores, prus che totu Firefox, permitint fintzas a cale si siat situ web
+de atzèdere a sos serbidores locales. Si impreas Firefox, est mègius chi cunfigures unu nùmene
+de utente e una crae, comente est descritu inoghe in bassu. Sa restritzione de s\(aqatzessu a sa rete
+locale (Local Network Access) non b\(aqest galu in sa versione 149 de Firefox.
+.IP \(bu 2
+Si cheres abilitare s\(aqatzessu dae internet, tando dias dèpere cunfigurare
+contos de utente in su serbidore e impreare sas optziones \fB\-\-username\fP e \fB\-\-password\fP
+de \fBcalibredb\fP pro li dare s\(aqatzessu. Podes cunfigurare s\(aqautenticatzione
+de sos utentes pro \fBcalibre\-server\fP impreende s\(aqoptzione \fB\-\-enable\-auth\fP
+e impreende \fB\-\-manage\-users\fP pro creare sos contos de utente.
+Si ses faghende funtzionare su serbidore dae su programma printzipale de calibre, imprea
+Preferèntzias → Cumpartzidura in sa rete → Pedi su nùmene de utente e sa crae\&.
+.UNINDENT
+.UNINDENT
+.UNINDENT
+.sp
+Pro ti connètere a unu serbidore de cuntenutos in funtzione, cola s\(aqURL de su serbidore a
+s\(aqoptzione \fB\-\-with\-library\fP; pro detàllios e esèmpios, abbàida sa documentatzione de
+cussa optzione.
+.INDENT 0.0
+.IP \(bu 2
+OPTZIONES GLOBALES
+.IP \(bu 2
+list
+.IP \(bu 2
+add
+.INDENT 2.0
+.IP \(bu 2
+ANNANTA DAE CARTELLAS
+.UNINDENT
+.IP \(bu 2
+remove
+.IP \(bu 2
+add_format
+.IP \(bu 2
+remove_format
+.IP \(bu 2
+show_metadata
+.IP \(bu 2
+set_metadata
+.IP \(bu 2
+export
+.IP \(bu 2
+catalog
+.INDENT 2.0
+.IP \(bu 2
+OPTZIONES EPUB
+.UNINDENT
+.IP \(bu 2
+saved_searches
+.IP \(bu 2
+add_custom_column
+.IP \(bu 2
+custom_columns
+.IP \(bu 2
+remove_custom_column
+.IP \(bu 2
+set_custom
+.IP \(bu 2
+restore_database
+.IP \(bu 2
+check_library
+.IP \(bu 2
+list_categories
+.IP \(bu 2
+backup_metadata
+.IP \(bu 2
+clone
+.IP \(bu 2
+embed_metadata
+.IP \(bu 2
+search
+.IP \(bu 2
+fts_index
+.IP \(bu 2
+fts_search
+.IP \(bu 2
+notes
+.IP \(bu 2
+items
+.IP \(bu 2
+virtual_libraries
+.IP \(bu 2
+annotations
+.IP \(bu 2
+trash
+.IP \(bu 2
+data_files
+.UNINDENT
+.SH OPTZIONES GLOBALES
+.INDENT 0.0
+.TP
+.B \-\-help, \-h
+ammustra custu messàgiu de agiudu e essi
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-library\-path, \-\-with\-library
+Percursu de sa biblioteca de calibre. In manera predefinida s\fB\(aq\fPimpreat su percursu sarvadu in sas impostatziones. Ti podes fintzas connètere a unu serbidore de cuntenutos de calibre pro fàghere atziones in bibliotecas remotas. Pro lu fàghere, imprea un\fB\(aq\fPURL de su tipu \%<http://\:hostname:port/#\:library_id>, pro esèmpiu \%<http://\:localhost:8080/#\:mylibrary>\&. library_id est s\fB\(aq\fPid de sa biblioteca a sa cale ti cheres connètere in su serbidore de cuntenutos. Podes impreare su valore ispetziale \- pro library_id pro otènnere una lista de sos id de sas bibliotecas disponìbiles in su serbidore. Pro sos detàllios subra comente cunfigurare s\fB\(aq\fPatzessu tràmite unu serbidore de cuntenutos, abbàida \%<https://\:manual\:.calibre-ebook\:.com/\:generated/\:en/\:calibredb\:.html>\&.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-password
+Crae pro sa connessione a unu serbidore de cuntenutos de calibre. Pro lèghere sa crae dae s\fB\(aq\fPintrada istandard, imprea su valore ispetziale: <stdin>. Pro lèghere sa crae dae un\fB\(aq\fParchìviu, imprea: <f:/path/to/file> (est a nàrrere <f: sighidu dae su percursu intreu de s\fB\(aq\fParchìviu e dae unu > a sa fine). Sos caràteres < e > sunt netzessàrios: ammenta·ti de los protègere comente rechedet sa shell tua o de impreare sas virguleddas.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-timeout
+Su tempus màssimu de isetu, in segundos, cando ti connetes a una biblioteca de calibre in sa rete. Su valore predefinidu est de duos minutos.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-username
+Nùmene de utente pro sa connessione a unu serbidore de cuntenutos de calibre
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-version
+ammustra su nùmeru de versione de su programma e essi
+.UNINDENT
+.SH LIST
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb list [optziones]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Elenca sos libros disponìbiles in sa base de datos de calibre.
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-ascending
+Òrdina sos risultados a crèschere
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-fields, \-f
+Sos campos de ammustrare cando si elencant sos libros de sa base de datos. Depet èssere una lista de campos separados dae vìrgulas. Campos disponìbiles: author_sort, authors, comments, cover, formats, identifiers, isbn, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, template, timestamp, title, title_sort, uuid Valore predefinidu: title,authors. Su campu ispetziale \fB\(dq\fPall\fB\(dq\fP si podet impreare pro seletzionare totu sos campos. In prus de sos campos integrados de susu, sunt disponìbiles fintzas sos campos personalizados comente *nùmene_de_su_campu: pro esèmpiu, pro unu campu personalizadu #rating, imprea su nùmene *rating
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-for\-machine
+Gènera s\fB\(aq\fPessida in formadu JSON, prus adatu a s\fB\(aq\fPanàlisi automàtica. Cun custa optzione, sas optziones de largària de sa lìnia e de su separadore non sunt cunsideradas.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-limit
+Su nùmeru màssimu de risultados de ammustrare. Valore predefinidu: totu
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-line\-width, \-w
+Sa largària màssima de una lìnia sola in s\fB\(aq\fPessida. In manera predefinida s\fB\(aq\fPimpreat sa mannària de s\fB\(aq\fPischermu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefix
+The prefix for all file paths, replacing the path to the library folder. Default is the absolute path to the library folder. Ignored when connecting to a calibre server.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-search, \-s
+Filtra sos risultados cun s\fB\(aq\fPespressione de chirca. Pro su formadu de s\fB\(aq\fPespressione de chirca, abbàida sa documentatzione subra sa chirca in su Manuale de s\fB\(aq\fPutente. In manera predefinida non si faghet perunu filtru.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-separator
+S\fB\(aq\fPistringa impreada pro separare sos campos. Su predefinidu est un\fB\(aq\fPispàtziu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sort\-by
+Su campu pro ordinare sos risultados. Podes indicare prus campos separende·los cun vìrgulas. Campos disponìbiles: author_sort, authors, comments, cover, formats, identifiers, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, timestamp, title, title_sort, uuid Valore predefinidu: id. In prus de sos campos integrados de susu, sunt disponìbiles fintzas sos campos personalizados comente *nùmene_de_su_campu: pro esèmpiu, pro unu campu personalizadu #rating, imprea su nùmene *rating
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template
+The template to run if \fB\(dq\fPtemplate\fB\(dq\fP or \fB\(dq\fPall\fB\(dq\fP is in the field list. This option requires a local library path. Using it when connecting to a calibre server causes the command to exit with an error. Default: None
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template_file, \-t
+Path to a file containing the template to run if \fB\(dq\fPtemplate\fB\(dq\fP or \fB\(dq\fPall\fB\(dq\fP is in the field list. This option requires a local library path. Using it when connecting to a calibre server causes the command to exit with an error. Default: None
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template_heading
+Intestatzione pro sa colunna de su modellu. Valore predefinidu: template. Custa optzione no est cunsiderada si est impostada s\fB\(aq\fPoptzione \fB\-\-for\-machine\fP
+.UNINDENT
+.SH ADD
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb add [options] file1 file2 file3 ...
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Add the specified files as books to the database. You can also specify folders, see
+the folder related options below. Note that the options to set metadata, such as
+\fB\-\-title\fP, \fB\-\-authors\fP, \fB\-\-tags\fP, \fB\-\-languages\fP, etc. are ignored for books added from folders.
+To set metadata, specify the individual files instead.
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-authors, \-a
+Imposta sos autores de sos libros annantos
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-automerge, \-m
+If books with similar titles and authors are found, merge the incoming formats (files) automatically into existing book records. A value of \fB\(dq\fPignore\fB\(dq\fP means duplicate formats are discarded. A value of \fB\(dq\fPoverwrite\fB\(dq\fP means duplicate formats in the library are overwritten with the newly added files. A value of \fB\(dq\fPnew_record\fB\(dq\fP means that if any of the incoming formats already exist in the matching book record, a new book record is created containing all the incoming formats. Incoming formats that are not already present are also added to the existing book record.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-cover, \-c
+Percursu de sa cobertedda de impreare pro su libru annantu
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-duplicates, \-d
+Annanghe libros a sa base de datos fintzas si esistint giai. Su cunfrontu si faghet segundu sos tìtulos e sos autores de sos libros. Tene contu chi s\fB\(aq\fPoptzione \fB\-\-automerge\fP tenet prioridade.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-empty, \-e
+Add an empty book (a book with no formats). This always creates a new book record, even if a book with the same title and authors already exists. The \fB\-\-duplicates\fP and \fB\-\-automerge\fP options have no effect with \fB\-\-empty\fP\&.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-identifier, \-I
+Imposta sos identificadores de custu libru, pro esèmpiu \-I asin:XXX \-I isbn:YYY
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-isbn, \-i
+Imposta s\fB\(aq\fPISBN de sos libros annantos
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-languages, \-l
+Una lista de limbas separadas dae vìrgulas (est mègius a impreare sos còdighes de limba ISO639, ma calicunu nùmene de limba podet èssere reconnotu puru)
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-series, \-s
+Set the series of the added book(s). If you omit \fB\-\-series\-index\fP, the series number defaults to 1, replacing any series number in the file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-series\-index, \-S
+Set the series number of the added book(s). This option only takes effect when you also specify \fB\-\-series\fP, even if the file already contains a series name.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-tags, \-T
+Imposta sas etichetas de sos libros annantos
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-title, \-t
+Imposta su tìtulu de sos libros annantos
+.UNINDENT
+.SS ANNANTA DAE CARTELLAS
+.sp
+Optziones pro controllare s\(aqannanta de libros dae cartellas. In manera predefinida benint annantos petzi sos documentos cun estensiones de tipos de documentu de libros eletrònicos connotos.
+.INDENT 0.0
+.TP
+.B \-\-add
+Un\fB\(aq\fPischema (glob) de nùmenes de documentu: sos documentos chi currispondent a custu ischema ant a èssere annantos cando si chircant documentos in sas cartellas, fintzas si non sunt de unu tipu de documentu de libru eletrònicu connotu. Si podet indicare prus bortas pro prus ischemas.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-ignore
+Un\fB\(aq\fPischema (glob) de nùmenes de documentu: sos documentos chi currispondent a custu ischema ant a èssere lassados a banda cando si chircant documentos in sas cartellas. Si podet indicare prus bortas pro prus ischemas. Pro esèmpiu: *.pdf at a lassare a banda totu sos documentos PDF
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-one\-book\-per\-directory, \-1
+Cunsìdera chi cada cartella tenet unu libru lògicu ebbia e chi totu sos documentos chi cuntenet sunt formados de libru eletrònicu diferentes de cussu libru
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-recurse, \-r
+Elàbora fintzas sas sutacartellas
+.UNINDENT
+.SH REMOVE
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb remove id
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Boga dae sa base de datos sos libros identificados dae id. id depet èssere una lista de nùmeros id separados dae vìrgulas (sos nùmeros id los podes otènnere cun su cumandu search). Pro esèmpiu, 23,34,57\-85 (cando indicas un\(aqintervallu, s\(aqùrtimu nùmeru de s\(aqintervallu no est incluidu).
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-permanent
+No imprees s\fB\(aq\fParga
+.UNINDENT
+.SH ADD_FORMAT
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb add_format [optziones] id documentu_de_su_libru
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Annanghe su libru eletrònicu chi est in documentu_de_su_libru a sos formados disponìbiles pro su libru lògicu identificadu dae id. Podes otènnere s\(aqid impreende su cumandu search. Si su formadu esistit giai, benit sostituidu, francu chi siat indicada s\(aqoptzione pro no lu sostituire.
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-as\-extra\-data\-file
+Annanghe su documentu a su libru comente archìviu de datos in prus, e non comente formadu de libru eletrònicu
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-replace
+Non sostituas su formadu si esistit giai
+.UNINDENT
+.SH REMOVE_FORMAT
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb remove_format [optziones] id fmt
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Boga su formadu fmt dae su libru lògicu identificadu dae id. Podes otènnere s\(aqid cun su cumandu search. fmt depet èssere un\(aqestensione de documentu comente LRF o TXT o EPUB. Si su libru lògicu non tenet su formadu fmt, non faghet nudda.
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.SH SHOW_METADATA
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb show_metadata [optziones] id
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Ammustra sos metadatos sarvados in sa base de datos de calibre pro su libru identificadu dae id.
+id est unu nùmeru id dae su cumandu search.
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-as\-opf
+Ammustra sos metadatos in formadu OPF (XML)
+.UNINDENT
+.SH SET_METADATA
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb set_metadata [options] book_id [/path/to/metadata.opf]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Set the metadata stored in the calibre database for the book identified by
+book_id from the OPF file metadata.opf. book_id is a book id number from the
+search command. You can get a quick feel for the OPF format by using the
+\fB\-\-as\-opf\fP switch to the show_metadata command. You can also set the metadata of
+individual fields with the \fB\-\-field\fP option. If you use the \fB\-\-field\fP option, there
+is no need to specify an OPF file. If you specify both, the metadata from the
+OPF file is applied first and then the specified fields override it.
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-field, \-f
+The field to set. Format is field_name:value, for example: \fB\-\-field\fP tags:tag1,tag2. Use \fB\-\-list\-fields\fP to get a list of all field names. You can specify this option multiple times to set multiple fields. Note: For languages you must use the ISO639 language codes (e.g. en or eng for English, fr or fra for French and so on). For identifiers, the syntax is \fB\-\-field\fP identifiers:isbn:XXXX,doi:YYYYY. For boolean (yes/no) fields use true and false or yes and no. For rating fields use a number of stars from 0 to 5, note that this is different from the set_custom command.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-list\-fields, \-l
+Elenca sos nùmenes de sos campos de metadatos chi si podent impreare cun s\fB\(aq\fPoptzione \fB\-\-field\fP
+.UNINDENT
+.SH EXPORT
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb export [options] ids
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Export the books specified by ids (a comma separated list) to the filesystem.
+The \fBexport\fP operation saves all formats of the book, its cover and metadata (in
+an OPF file). Any extra data files associated with the book are also saved.
+You can get id numbers from the search command. Note that if the filename
+template produces the same path for different books, for example because of the
+conversion of non\-English characters to ASCII, the files of later books will
+overwrite earlier ones. Include {id} in the template to avoid this.
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-all
+Esporta totu sos libros de sa base de datos, chene tènnere in contu sa lista de sos id.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-asciiize
+Faghe in manera chi calibre cunvertat totu sos caràteres no inglesos in sos caràteres inglesos currispondentes in sos nùmenes de sos documentos. Est ùtile si sarvas in unu sistema de archìvios betzu chene suportu cumpletu pro sos nùmenes de documentu Unicode. Si indicas custa optzione, custu cumportamentu at a èssere disativadu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-save\-cover
+De sòlitu, calibre sarvat sa cobertedda in unu documentu a banda, paris cun sos documentos de sos libros eletrònicos. Si indicas custa optzione, custu cumportamentu at a èssere disativadu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-save\-extra\-files
+Cando si sarvat su libru, sarva fintzas sos archìvios de datos assotziados a su libru Si indicas custa optzione, custu cumportamentu at a èssere disativadu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-update\-metadata
+De sòlitu, calibre atualizat sos metadatos de sos documentos sarvados cun cussos chi sunt in sa biblioteca de calibre. Faghet prus lentu su sarvamentu in su discu. Si indicas custa optzione, custu cumportamentu at a èssere disativadu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-write\-opf
+De sòlitu, calibre iscriet sos metadatos in un\fB\(aq\fParchìviu OPF a banda, paris cun sos documentos de sos libros eletrònicos. Si indicas custa optzione, custu cumportamentu at a èssere disativadu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-formats
+Comma separated list of formats to save for each book. By default all available formats are saved. Formats that a book does not have are skipped, no conversion is done. The cover, metadata and extra files of the book are still saved even if it has none of the specified formats.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-progress
+Ammustra su progressu
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-replace\-whitespace
+Sostitui sos ispàtzios cun tratigheddos bassos.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-single\-dir
+Export all books into a single folder. Any data files associated with a book are saved into a sub\-folder with the same name as the book files.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template
+Su modellu pro controllare su nùmene de sos documentos sarvados e s\fB\(aq\fPistrutura de sas cartellas issoro. Su valore predefinidu est \fB\(dq\fP{author_sort}/{title}/{title} \- {authors}\fB\(dq\fP, chi sarvat sos libros in una sutacartella pro cada autore, cun nùmenes de documentu chi cuntenent su tìtulu e s\fB\(aq\fPautore. Sos controllos disponìbiles sunt: {author_sort, authors, id, isbn, languages, last_modified, pages, pubdate, publisher, rating, series, series_index, tags, timestamp, title}
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-timefmt
+Su formadu in ue ammustrare sas datas. %d \- die, %b \- mese, %m \- nùmeru de su mese, %Y \- annu. Su valore predefinidu est: %b, %Y
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-to\-dir
+Esporta sos libros in sa cartella indicada. Su predefinidu est .
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-to\-lowercase
+Cunverte sos percursos in minùsculas.
+.UNINDENT
+.SH CATALOG
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb catalog /percursu/de/destinatzione.(csv|epub|mobi|xml...) [optziones]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Esporta unu catàlogu in su formadu indicadu dae s\(aqestensione de percursu/de/destinatzione.
+Sas optziones controllant comente sunt ammustrados sos elementos in su catàlogu generadu.
+Tene contu chi formados de catàlogu diferentes suportant grupos de optziones diferentes. Pro
+bìdere sas optziones diferentes, indica su nùmene de s\(aqarchìviu de essida e a pustis
+s\(aqoptzione \fB\-\-help\fP\&.
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-ids, \-i
+Lista de id de sa base de datos de incluire in su catàlogu, separados dae vìrgulas. Si est indicada, \fB\-\-search\fP no est cunsideradu. Valore predefinidu: totu
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-search, \-s
+Filtra sos risultados cun s\fB\(aq\fPespressione de chirca. Pro su formadu de s\fB\(aq\fPespressione de chirca, abbàida sa documentatzione subra sa chirca in su Manuale de s\fB\(aq\fPutente. Valore predefinidu: perunu filtru
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-verbose, \-v
+Ammustra informatziones de essida in detàlliu. Ùtile pro sa depuratzione
+.UNINDENT
+.SS OPTZIONES EPUB
+.INDENT 0.0
+.TP
+.B \-\-catalog\-title
+Tìtulu de su catàlogu generadu, impreadu comente tìtulu in sos metadatos. Valore predefinidu: \fB\(aq\fPMy Books\fB\(aq\fP Si àplicat a: formados de essida AZW3, EPUB, MOBI
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-cross\-reference\-authors
+Crea rimandos in sa setzione Autores pro sos libros cun prus autores. Valore predefinidu: \fB\(aq\fPFalse\fB\(aq\fP Si àplicat a: formados de essida AZW3, EPUB, MOBI
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-debug\-pipeline
+Sarva in sa cartella indicada s\fB\(aq\fPessida de sas fases diferentes de sa cadena de cunversione. Est ùtile si non ses seguru de sa fase de su protzessu de cunversione in ue b\fB\(aq\fPat un\fB\(aq\fPerrore. Valore predefinidu: \fB\(aq\fPNone\fB\(aq\fP Si àplicat a: formados de essida AZW3, EPUB, MOBI
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-exclude\-genre
+Espressione regulare chi descriet sas etichetas de escludere comente gèneres. Su valore predefinidu \fB\(aq\fP[.+]|^+$\fB\(aq\fP esclude sas etichetas intre parèntesis cuadras, pro esèmpiu \fB\(aq\fP[Project Gutenberg]\fB\(aq\fP, e \fB\(aq\fP+\fB\(aq\fP, s\fB\(aq\fPeticheta predefinida pro sos libros lèghidos. Si àplicat a: formados de essida AZW3, EPUB, MOBI
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-exclusion\-rules
+Specifies the rules used to exclude books from the generated catalog. The model for an exclusion rule is either (\fB\(aq\fP<rule name>\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fP<comma\-separated list of tags>\fB\(aq\fP) or (\fB\(aq\fP<rule name>\fB\(aq\fP,\fB\(aq\fP<custom column>\fB\(aq\fP,\fB\(aq\fP<pattern>\fB\(aq\fP). For example: ((\fB\(aq\fPArchived books\fB\(aq\fP,\fB\(aq\fP#status\fB\(aq\fP,\fB\(aq\fP^Archived$\fB\(aq\fP),) will exclude a book with a value of \fB\(aq\fPArchived\fB\(aq\fP in the custom column \fB\(aq\fPstatus\fB\(aq\fP\&. For custom columns, the pattern is a case\-insensitive regular expression that can match part of the value, so the pattern \fB\(aq\fPArchived\fB\(aq\fP would also match \fB\(aq\fPNot archived\fB\(aq\fP\&. When multiple rules are defined, all rules will be applied. Default:  \fB\(dq\fP((\fB\(aq\fPCatalogs\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fPCatalog\fB\(aq\fP),)\fB\(dq\fP Applies to: AZW3, EPUB, MOBI output formats
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-generate\-authors
+Include \fB\(aq\fPAuthors\fB\(aq\fP section in catalog. If none of the section switches are specified, all sections are included. To include only some sections, specify the switches for the sections you want. Default: \fB\(aq\fPFalse\fB\(aq\fP Applies to: AZW3, EPUB, MOBI output formats
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-generate\-descriptions
+Include \fB\(aq\fPDescriptions\fB\(aq\fP section in catalog. If none of the section switches are specified, all sections are included. To include only some sections, specify the switches for the sections you want. Default: \fB\(aq\fPFalse\fB\(aq\fP Applies to: AZW3, EPUB, MOBI output formats
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-generate\-genres
+Include \fB\(aq\fPGenres\fB\(aq\fP section in catalog. If none of the section switches are specified, all sections are included. To include only some sections, specify the switches for the sections you want. Default: \fB\(aq\fPFalse\fB\(aq\fP Applies to: AZW3, EPUB, MOBI output formats
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-generate\-recently\-added
+Include \fB\(aq\fPRecently Added\fB\(aq\fP section in catalog. If none of the section switches are specified, all sections are included. To include only some sections, specify the switches for the sections you want. Default: \fB\(aq\fPFalse\fB\(aq\fP Applies to: AZW3, EPUB, MOBI output formats
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-generate\-series
+Include \fB\(aq\fPSeries\fB\(aq\fP section in catalog. If none of the section switches are specified, all sections are included. To include only some sections, specify the switches for the sections you want. Default: \fB\(aq\fPFalse\fB\(aq\fP Applies to: AZW3, EPUB, MOBI output formats
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-generate\-titles
+Include \fB\(aq\fPTitles\fB\(aq\fP section in catalog. If none of the section switches are specified, all sections are included. To include only some sections, specify the switches for the sections you want. Default: \fB\(aq\fPFalse\fB\(aq\fP Applies to: AZW3, EPUB, MOBI output formats
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-genre\-source\-field
+Campu de orìgine pro sa setzione \fB\(aq\fPGèneres\fB\(aq\fP\&. Valore predefinidu: \fB\(aq\fPEtichetas\fB\(aq\fP Si àplicat a: formados de essida AZW3, EPUB, MOBI
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header\-note\-source\-field
+Campu personalizadu chi cuntenet su testu de sa nota de insertare in s\fB\(aq\fPintestatzione de sa Descritzione. Valore predefinidu: \fB\(aq\fP\fB\(aq\fP Si àplicat a: formados de essida AZW3, EPUB, MOBI
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-merge\-comments\-rule
+#<campu personalizadu>:[before|after]:[True|False], in ue:  <campu personalizadu> Campu personalizadu chi cuntenet sas notas de aunire cun sos cummentos  [before|after] Positzione de sas notas, in antis o a pustis de sos cummentos  [True|False] \- Si si insertat una lìnia orizontale intre sas notas e sos cummentos Valore predefinidu: \fB\(aq\fP::\fB\(aq\fP Si àplicat a: formados de essida AZW3, EPUB, MOBI
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-output\-profile
+Indicat su profilu de essida. In unos cantos casos bisòngiat unu profilu de essida pro adatare mègius su catàlogu a su dispositivu. Pro esèmpiu, \fB\(aq\fPkindle\fB\(aq\fP o \fB\(aq\fPkindle_dx\fB\(aq\fP creant un\fB\(aq\fPìnditze istruturadu cun Setziones e Artìculos. Valore predefinidu: \fB\(aq\fPNone\fB\(aq\fP Si àplicat a: formados de essida AZW3, EPUB, MOBI
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefix\-rules
+Indicat sas règulas impreadas pro incluire prefissos chi indicant sos libros lèghidos, sos elementos de sa lista de sos disìgios e àteros prefissos indicados dae s\fB\(aq\fPutente. Su modellu de una règula de prefissu est (\fB\(aq\fP<nùmene de sa règula>\fB\(aq\fP,\fB\(aq\fP<campu de orìgine>\fB\(aq\fP,\fB\(aq\fP<ischema>\fB\(aq\fP,\fB\(aq\fP<prefissu>\fB\(aq\fP). Cando sunt definidas prus règulas, s\fB\(aq\fPat a impreare sa prima règula chi currispondet. Valore predefinidu: \fB\(dq\fP((\fB\(aq\fPRead books\fB\(aq\fP,\fB\(aq\fPtags\fB\(aq\fP,\fB\(aq\fP+\fB\(aq\fP,\fB\(aq\fP✓\fB\(aq\fP),(\fB\(aq\fPWishlist item\fB\(aq\fP,\fB\(aq\fPtags\fB\(aq\fP,\fB\(aq\fPWishlist\fB\(aq\fP,\fB\(aq\fP×\fB\(aq\fP))\fB\(dq\fP Si àplicat a: formados de essida AZW3, EPUB, MOBI
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preset
+Imprea una cunfiguratzione cun nùmene creada cun s\fB\(aq\fPaina gràfica pro creare catàlogos. Una cunfiguratzione indicat totu sas impostatziones pro creare unu catàlogu. Valore predefinidu: \fB\(aq\fPNone\fB\(aq\fP Si àplicat a: formados de essida AZW3, EPUB, MOBI
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-thumb\-width
+Size hint (in inches) for book covers in catalog. Range: 1.0 \- 3.0 Default: \fB\(aq\fP1.0\fB\(aq\fP Applies to: AZW3, EPUB, MOBI output formats
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-existing\-cover
+Reuse the cover of a matching catalog in the library. Generate a new cover if no existing cover is found. Default: \fB\(aq\fPFalse\fB\(aq\fP Applies to: AZW3, EPUB, MOBI output formats
+.UNINDENT
+.SH SAVED_SEARCHES
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb saved_searches [options] [list|add|remove]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Manage the saved searches stored in this database.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb saved_searches list
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+List the saved searches, the default action.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb saved_searches add search_name search_expression
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Add a saved search with the specified expression. If a saved search
+with that name already exists, it is replaced. Quote the search expression
+if it contains spaces, for example:
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb saved_searches add pick \(aqtitle:Amber or title:Blue\(aq
+.EE
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb saved_searches remove search_name
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Remove the saved search.
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.SH ADD_CUSTOM_COLUMN
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb add_custom_column [options] label name datatype
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Create a custom column. label is the machine friendly name of the column. It must
+start with a letter and contain only lower case letters, digits and underscores.
+It must not end with _index.
+name is the human friendly name of the column, it can contain spaces.
+datatype is one of: bool, comments, composite, datetime, enumeration, float, int, rating, series, text
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-display
+Unu ditzionàriu de optziones pro personalizare comente sunt interpretados sos datos de custa colunna. Est un\fB\(aq\fPistringa JSON. Pro sas colunnas de enumeratzione, imprea \fB\-\-display=\(dq{\e\(dqenum_values\e\(dq:[\e\(dqval1\e\(dq, \e\(dqval2\e\(dq]}\(dq\fP Bi sunt medas optziones chi podent andare in sa variàbile display. Sas optziones pro tipu de colunna sunt: composite: composite_template, composite_sort, make_category,contains_html, use_decorations datetime: date_format enumeration: enum_values, enum_colors, use_decorations int, float: number_format text: is_names, use_decorations  Sa manera mègius pro agatare cumbinatziones vàlidas est de creare una colunna personalizada de su tipu adatu in s\fB\(aq\fPinterfache gràfica e a pustis abbaidare s\fB\(aq\fParchìviu OPF de còpia de seguresa de unu libru (assegura·ti chi siat istadu creadu un\fB\(aq\fPOPF nou a pustis chi est istada annanta sa colunna). In s\fB\(aq\fPOPF as a bìdere su JSON pro su \fB\(dq\fPdisplay\fB\(dq\fP de sa colunna noa.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-is\-multiple
+This column stores tag like data (i.e. multiple comma separated values). Only applies if datatype is text or composite. For text columns with is_names set in \fB\-\-display\fP, the values are separated by & instead, like authors.
+.UNINDENT
+.SH CUSTOM_COLUMNS
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb custom_columns [optziones]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Elenca sas colunnas personalizadas disponìbiles. Ammustrat sas etichetas e sos id de sas colunnas.
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-details, \-d
+Ammustra sos detàllios de cada colunna.
+.UNINDENT
+.SH REMOVE_CUSTOM_COLUMN
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb remove_custom_column [optziones] eticheta
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Boga sa colunna personalizada identificada dae eticheta. Podes bìdere sas
+colunnas disponìbiles cun su cumandu custom_columns.
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-force, \-f
+Non pedas cunfirma
+.UNINDENT
+.SH SET_CUSTOM
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb set_custom [options] column id value
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Set the value of a custom column for the book identified by id.
+You can get a list of ids using the search command.
+You can get a list of custom column names using the custom_columns
+command. Note that for rating columns, the value is a number from 0 to 10,
+in units of half stars, so to set a rating of three stars use 6. This is
+different from the set_metadata command, which uses a number of stars from
+0 to 5. For columns that store multiple values, separate the values with
+commas, or with & for columns that store names, like authors. For series
+columns, you can specify the series index in square brackets after the series
+name, for example: \(dqSeries name [5]\(dq. If you do not, the index is calculated
+using the preferences for series numbering, which means that setting the same
+series again can change it.
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-append, \-a
+Si sa colunna sarvat prus valores, annanghe sos valores indicados a sos chi bi sunt giai, imbetzes de los sostituire.
+.UNINDENT
+.SH RESTORE_DATABASE
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb restore_database [options]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Restore this database from the metadata stored in OPF files in each
+folder of the calibre library. This is useful if your metadata.db file
+has been corrupted.
+.sp
+WARNING: This command completely regenerates your database. You will lose
+all stored per\-book conversion settings and custom recipes. Library preferences
+such as saved searches, user categories and plugboards are restored from the
+metadata_db_prefs_backup.json file in the library folder, which the calibre
+program updates when it shuts down. Changes made after that backup was written, or all
+such preferences if no usable backup exists, will be lost. Restored metadata
+will only be as accurate as what is found in the OPF files.
+.sp
+The exit status is 0 if the restore succeeded, 1 if it failed completely and
+2 if the database was restored but some books or other data could not be.
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-really\-do\-it, \-r
+Faghe a beru su recùperu. Su cumandu non funtzionat si no est indicada custa optzione.
+.UNINDENT
+.SH CHECK_LIBRARY
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb check_library [options]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Perform some checks on the filesystem representing a library. Reports are invalid_titles, extra_titles, invalid_authors, extra_authors, missing_formats, extra_formats, extra_files, missing_covers, extra_covers, malformed_formats, malformed_paths, failed_folders
+.sp
+Before checking, the library and notes databases are vacuumed, which can take
+some time for large libraries.
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-csv, \-c
+Essida in CSV
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-ignore_extensions, \-e
+Comma\-separated list of extensions to ignore. By default, no additional file extensions are ignored
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-ignore_names, \-n
+Comma\-separated list of names to ignore. By default, no additional file names are ignored
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-report, \-r
+Lista de raportos separados dae vìrgulas. Valore predefinidu: totu
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-vacuum\-fts\-db
+Lìmpia sa base de datos de sa chirca in su testu intreu. Podet èssere lentu meda e impreare meda memòria, segundu sa mannària de sa base de datos.
+.UNINDENT
+.SH LIST_CATEGORIES
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb list_categories [options]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Produce a report of the category information in the database. The
+information is the equivalent of what is shown in the Tag browser, except
+that user categories and saved searches are not included. To list saved
+searches, use the saved_searches command.
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-categories, \-r
+Comma\-separated list of category lookup names. User categories and saved searches are not supported. Default: all supported categories
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-csv, \-c
+Essida in CSV
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dialect
+Su tipu de archìviu CSV de produire. Optziones: excel, excel\-tab, unix
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-item_count, \-i
+Ammustra petzi su nùmeru de elementos de una categoria, imbetzes de sos contos pro cada elementu in intro de sa categoria
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-width, \-w
+Sa largària màssima de una lìnia sola in s\fB\(aq\fPessida. In manera predefinida s\fB\(aq\fPimpreat sa mannària de s\fB\(aq\fPischermu.
+.UNINDENT
+.SH BACKUP_METADATA
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb backup_metadata [options]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Backup the metadata stored in the database into individual OPF files in each
+books folder. This normally happens automatically, but you can run this
+command to force re\-generation of the OPF files, with the \fB\-\-all\fP option.
+.sp
+Note that there is normally no need to do this, as the OPF files are backed up
+automatically, every time metadata is changed.
+.sp
+If the OPF files of any books could not be written, the remaining books are
+still processed and the command exits with a non\-zero exit status.
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-all
+De sòlitu, custu cumandu traballat petzi subra sos libros chi tenent archìvios OPF no atualizados. Custa optzione lu faghet traballare subra totu sos libros.
+.UNINDENT
+.SH CLONE
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb clone percursu/de/sa/biblioteca/noa
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Crea unu \fBclone\fP de sa biblioteca atuale. Custu creat una biblioteca noa e bòida chi tenet totu sas
+matessi colunnas personalizadas, bibliotecas virtuales e àteras impostatziones de sa biblioteca atuale.
+.sp
+Sa biblioteca clonada no at a cuntènnere libros. Si cheres creare unu duplicadu cumpletu, cun
+totu sos libros, imprea sas ainas de su sistema de archìvios tuo pro copiare sa cartella de sa biblioteca.
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.SH EMBED_METADATA
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb embed_metadata [options] book_id
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Update the metadata in the actual book files stored in the calibre library from
+the metadata in the calibre database.  Normally, metadata is updated only when
+exporting files from calibre, this command is useful if you want the files to
+be updated in place. Note that different file formats support different amounts
+of metadata. You can use the special value \(aqall\(aq for book_id to update metadata
+in all books. You can also specify many book ids separated by spaces and id ranges
+separated by hyphens. When specifying a range, the last number in the range is
+not included. For example: calibredb \fBembed_metadata\fP 1 2 10\-15 23 processes the ids
+1, 2, 10 through 14 and 23. Use 10\-16 to include id 15.
+.sp
+The \(dqProcessed\(dq message is printed for every book, even if none of its files
+could be updated, for example, because calibre cannot write metadata to any
+of its formats.
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-only\-formats, \-f
+Only update metadata in files of the specified format. Specify it multiple times for multiple formats. By default, all formats are updated. Note that only formats for which calibre has a metadata writer are updated, other formats are silently left unchanged.
+.UNINDENT
+.SH SEARCH
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb search [options] search expression
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Search the library for the specified \fBsearch\fP term, returning a comma separated
+list of book ids matching the \fBsearch\fP expression. The output format is useful
+to feed into other commands that accept a list of ids as input.
+.sp
+The \fBsearch\fP expression can be anything from calibre\(aqs powerful \fBsearch\fP query
+language, for example:
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb search author:asimov \(aqtitle:\(dqi robot\(dq\(aq
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-limit, \-l
+Su nùmeru màssimu de risultados de torrare. Su predefinidu est totu sos risultados.
+.UNINDENT
+.SH FTS_INDEX
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index [options] enable/disable/status/reindex
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Control the Full text search indexing process.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index enable
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Turn on FTS indexing for this library.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index disable
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Turn off FTS indexing for this library.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index status
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Show the current indexing status.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index reindex [book_id ...]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Re\-index either particular books or the entire library. To re\-index
+particular books specify the book ids as additional arguments after the
+reindex command. If no book ids are specified the entire library is
+re\-indexed.
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-indexing\-speed
+The speed of indexing. Use fast for fast indexing using all your computers resources and slow for less resource intensive indexing. Note that the speed is reset to slow after every invocation. This option only has an effect when used together with \fB\-\-wait\-for\-completion\fP\&.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-wait\-for\-completion
+Iseta finas a cando totu sos libros sunt inditzizados, ammustrende a intervallos su progressu de s\fB\(aq\fPinditzizatzione
+.UNINDENT
+.SH FTS_SEARCH
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_search [options] search expression
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Do a full text search on the entire library or a subset of it. If full text
+searching is not enabled for the library, enable it first with:
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index enable \-\-wait\-for\-completion
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-do\-not\-match\-on\-related\-words
+Chirca petzi sas paràulas esatas, e non sas paràulas ligadas. Gasi, correction non currispondet a correcting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-include\-snippets
+Include a short snippet of the text surrounding the matches for each matching book format. A snippet may not show every occurrence of the matched words in the format. Note that this makes searching much slower.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-indexing\-threshold
+Cantu de sa biblioteca depet èssere inditzizadu in antis chi sa chirca siat permìtida, in pertzentuale. Su predefinidu est 90
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-match\-end\-marker
+Su sinnu impreadu pro indicare sa fine de una paràula currispondente in intro de unu brocu de testu
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-match\-start\-marker
+Su sinnu impreadu pro indicare s\fB\(aq\fPincumintzu de una paràula currispondente in intro de unu brocu de testu
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-output\-format
+Su formadu in ue dare sos risultados de sa chirca: \fB\(dq\fPtext\fB\(dq\fP pro testu sèmplitze o \fB\(dq\fPjson\fB\(dq\fP pro un\fB\(aq\fPessida JSON.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-restrict\-to
+Lìmita sos libros in ue chircare, cun un\fB\(aq\fPespressione de chirca o cun sos id. Pro esèmpiu: ids:1,2,3 pro limitare pro id o search:tag:foo pro limitare a sos libros cun s\fB\(aq\fPeticheta foo.
+.UNINDENT
+.SH NOTES
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb notes [options] [list|search|show|set|remove]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Manage the \fBnotes\fP attached to items such as authors, series, tags and
+publishers. FIELD is the lookup name of the field, for example: authors,
+series, tags, publisher or #mycolumn. ITEM is the name of the item, for
+example the name of an author. Items are matched case insensitively.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb notes list [FIELD]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+List the items that have \fBnotes\fP, optionally only those in the specified field.
+This is the default action.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb notes search \(dqsearch expression\(dq
+.EE
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb notes search \-\-field authors \(dqsearch expression\(dq
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Search the text of \fBnotes\fP using the same SQLite full text search syntax as
+the Browse \fBnotes\fP tool in calibre. Print the field, item name and an excerpt
+for each match. Use \fB\-\-field\fP to search only the \fBnotes\fP in a particular field.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb notes show FIELD ITEM
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Print the note for an item as Markdown formatted text, or with \fB\-\-as\-html\fP as
+an HTML document with any images embedded, suitable for use with set.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb notes set FIELD ITEM FILE
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Replace the note for an item with the contents of an HTML file. Use \- to
+read the HTML from standard input. Images embedded as base64\-encoded data:
+URLs are added to the note for both local and remote libraries. When using a
+local library and reading from a file, images in the folder containing the
+file or in its sub\-folders, referenced by paths relative to the file, are added
+as well. Images outside that folder are not added. To include them, embed them
+as data: URLs or move them into the folder.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb notes remove FIELD ITEM
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Remove the note for an item.
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-as\-html
+Cando ammustras una nota, ammustra·la in HTML imbetzes de testu in formadu Markdown
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-field
+Cando chircas in sas notas, lìmita sa chirca a custu campu, pro esèmpiu: authors, tags o #mycolumn
+.UNINDENT
+.SH ITEMS
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb items [options] (rename|remove) FIELD ITEM ...
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Rename or remove \fBitems\fP such as authors, tags, series and publishers in all
+books, the same as the Manage authors, tags, etc. actions in the calibre
+interface. FIELD is the lookup name of the field, for example: authors, tags,
+series, publisher or #mycolumn. Items are matched case insensitively.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb items rename FIELD ITEM NEW_NAME
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Rename an item. If an item named NEW_NAME already exists, the two \fBitems\fP are
+merged. For fields that contain multiple values, NEW_NAME can contain more
+than one value, separated by the separator for the field, for example a comma
+for tags. The item is then replaced by all the values. When renaming a series
+to the name of an existing series, the books being moved into the existing
+series may get new series numbers, depending on the series_index_auto_increment
+tweak. By default, they are numbered after the highest existing number in the
+series. When renaming an author, the author sort of the affected books is
+recalculated, replacing any custom author sort values.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb items remove FIELD ITEM [ITEM ...]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Remove one or more \fBitems\fP from all books. Authors cannot be removed.
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-search, \-s
+Only change books that match the specified search expression, for example: tags:\fB\(dq\fP=Fiction\fB\(dq\fP\&. Note that an item has a single spelling across the library, so if the new name differs only in case from an existing item, the case is changed for all books that have that item and they are included in the count of changed books.
+.UNINDENT
+.SH VIRTUAL_LIBRARIES
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb virtual_libraries [options] [list|add|rename|remove]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Manage the Virtual libraries of this library. A Virtual library is a search
+that behaves as though the library contains only the books it matches. To list
+or search the books in a Virtual library, use: calibredb search \(aqvl:\(dqname\(dq\(aq
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb virtual_libraries list
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+List the Virtual libraries, with their searches and number of books. This is the
+default action.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb virtual_libraries add name search_expression
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Create a Virtual library from a search.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb virtual_libraries rename name new_name
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Rename a Virtual library. The searches of other Virtual libraries that refer to
+it with vl: still use the old name, update them using the add action with the
+\fB\-\-replace\fP option.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb virtual_libraries remove name ...
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Remove Virtual libraries, the books in them are not changed.
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-for\-machine
+Generate output in JSON format, which is more suitable for machine parsing. Only affects the list action, the other actions do not produce JSON output.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-replace
+Cando annanghes una biblioteca virtuale, si nde esistit giai una cun su matessi nùmene, sostitui sa chirca sua
+.UNINDENT
+.SH ANNOTATIONS
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb annotations [options] [list|search|export|import|remove]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Manage the \fBannotations\fP, that is the highlights and bookmarks, of books, as
+created in the calibre E\-book viewer or synced from other applications.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb annotations list
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+List the \fBannotations\fP, with their ids. This is the default action.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb annotations search \(dqsearch expression\(dq
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Search highlighted text, annotation notes and bookmark titles using the same
+SQLite full text search syntax as the Browse \fBannotations\fP tool. Results are
+ordered by relevance and include annotation ids, book titles and matching
+excerpts. Use \fB\-\-search\fP to restrict the books, \fB\-\-type\fP to restrict the annotation
+type, \fB\-\-user\-type\fP and \fB\-\-annotation\-user\fP to restrict the user, \fB\-\-no\-stemming\fP to
+match exact word forms, or \fB\-\-format\fP json for a JSON array of results including
+the annotation data and excerpts.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb annotations export
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Export the \fBannotations\fP as plain text or Markdown, grouped by book, or as JSON.
+The JSON is the same calibre annotation collection as created by the Export
+button in the Browse \fBannotations\fP tool. In it, the \fBannotations\fP of a book are not
+necessarily consecutive, use their book_id to group them.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb annotations import BOOK_ID FORMAT FILE
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Import a calibre annotation collection exported as JSON by this command or
+the Browse \fBannotations\fP tool. The collection must contain \fBannotations\fP from
+only one book, including the \fBannotations\fP of formats that are skipped. BOOK_ID is the destination book id, not the id stored in the
+file. Only the \fBannotations\fP of the format FORMAT are imported, \fBannotations\fP of
+other formats are skipped. FORMAT must exist in the destination book. Use the
+same edition of the book so positions match.
+.sp
+Use \- for FILE to read from standard input. The entire collection is
+validated before importing. Annotations are merged with existing ones using
+the viewer\(aqs rules: highlights are matched by UUID and bookmarks by title,
+and the newer timestamp wins. Repeated imports do not create duplicates.
+Unrelated \fBannotations\fP and reading positions are preserved.
+.sp
+By default \fBannotations\fP are imported into those of the calibre E\-book viewer.
+Use \fB\-\-user\-type\fP web \fB\-\-annotation\-user\fP USER to import them into those of a
+Content server user instead. Exported collections record the user the
+\fBannotations\fP belong to, and if the \fBannotations\fP of the format FORMAT in a
+collection belong to more than one user, it is rejected. The users of
+\fBannotations\fP of other formats are ignored. Use the \fB\-\-user\-type\fP and \fB\-\-annotation\-user\fP
+options when exporting, to export the \fBannotations\fP of a single user.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb annotations remove ID ...
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Permanently remove the \fBannotations\fP with the specified ids, as shown by list.
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-annotation\-user
+Elenca, chirca o esporta petzi sas annotatziones de s\fB\(aq\fPutente indicadu. Pro s\fB\(aq\fPimportatzione, s\fB\(aq\fPutente de su serbidore de cuntenutos pro su cale importare sas annotatziones, netzessàriu cun \fB\-\-user\-type\fP web. Tene contu chi podet èssere cale si siat utente, e non petzi su chi s\fB\(aq\fPimpreat pro si connètere a una biblioteca remota.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-format, \-f
+Su formadu de esportatzione, unu de custos: text, markdown, json. Pro sa chirca, text o json. Valore predefinidu: text
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-stemming
+Pro sa chirca, chirca sas formas esatas de sas paràulas imbetzes de sas raighinas issoro
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-search, \-s
+Elenca, chirca o esporta petzi sas annotatziones de sos libros chi currispondent a s\fB\(aq\fPespressione de chirca indicada, pro esèmpiu: \fB\-\-search\fP \fB\(dq\fPseries:Foundation\fB\(dq\fP
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-type, \-t
+Elenca, chirca o esporta petzi sas annotatziones de su tipu indicadu, unu de custos: highlight, bookmark
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-user\-type
+Elenca, chirca o esporta petzi sas annotatziones de su tipu de utente indicadu. Pro s\fB\(aq\fPimportatzione, su tipu de utente pro su cale importare sas annotatziones: su Visualizadore de libros eletrònicos de calibre (local) o un\fB\(aq\fPutente de su serbidore de cuntenutos (web). Pro s\fB\(aq\fPimportatzione su predefinidu est local.
+.UNINDENT
+.SH TRASH
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb trash [options] (list|restore|delete|empty) [ids]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Manage the books and formats that have been removed and placed in the \fBtrash\fP bin.
+Entries in the \fBtrash\fP bin are permanently deleted automatically after some days.
+ids is a comma separated list of book ids, as for the remove command, for
+example: 23,34,57\-85 (when specifying a range, the last number in the range is
+not included).
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb trash list
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+List the removed books and formats, most recently removed first, with the
+times they were removed in local time. Removed formats of books that no longer
+exist are marked as not restorable, they can only be deleted. With
+\fB\-\-for\-machine\fP, the times are in UTC.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb trash restore ids
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Restore removed books, or with \fB\-\-formats\fP, all the removed formats of books.
+If a book already has a format with the same name as a restored format, the
+existing file is replaced without confirmation and is not placed in the trash
+bin.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb trash delete ids
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Permanently delete entries from the \fBtrash\fP bin.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb trash empty
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Permanently delete everything in the \fBtrash\fP bin.
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-for\-machine
+Gènera s\fB\(aq\fPessida de s\fB\(aq\fPatzione list in formadu JSON, prus adatu a s\fB\(aq\fPanàlisi automàtica
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-formats
+Àplica s\fB\(aq\fPatzione a sos formados bogados de sos libros indicados, imbetzes de a sos libros bogados
+.UNINDENT
+.SH DATA_FILES
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb data_files [options] (list|add|get|rename|remove) BOOK_ID ...
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Manage the extra data files associated with a book, in local or remote libraries.
+Names are relative to the book\(aqs data directory. Use a forward slash (/) or a
+backslash as the separator for subdirectories. Files whose names contain a
+literal backslash are listed, but cannot otherwise be managed.
+E\-book formats, covers and metadata.opf cannot be accessed with this command.
+Remote libraries require an account with write access, as for other management
+commands, and do not support accounts with per\-library search restrictions.
+With remote libraries, each file is transferred in a single request, so very
+large files need enough memory on both the client and the server, and uploads
+are limited by the maximum request size of the server.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb data_files list BOOK_ID
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+List file names, sizes in bytes and modification times (seconds since the Unix
+epoch). Use \fB\-\-for\-machine\fP for JSON output.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb data_files add BOOK_ID FILE
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Add a file, using its basename, or \fB\-\-name\fP to specify a name or subdirectory.
+Existing files are not replaced unless \fB\-\-replace\fP is specified.
+.sp
+To add a file by its basename and preserve an existing file using add_format,
+use: calibredb add_format \fB\-\-as\-extra\-data\-file\fP \fB\-\-dont\-replace\fP BOOK_ID FILE
+Omitting \fB\-\-dont\-replace\fP allows add_format to overwrite an existing file.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb data_files get BOOK_ID NAME \-\-output FILE
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Save one data file to \fB\-\-output\fP on the local machine. Existing output files
+are not replaced unless \fB\-\-replace\fP is specified.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb data_files rename BOOK_ID NAME NEW_NAME
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Rename a file. Existing destinations are not replaced unless \fB\-\-replace\fP is set.
+Directories left empty by the rename are deleted.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb data_files remove BOOK_ID NAME
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Remove a file to the operating system\(aqs recycle bin. With \fB\-\-permanent\fP, delete
+it permanently instead. For remote libraries this happens on the server.
+Directories left empty by the removal are deleted.
+.sp
+Cando colas a calibredb argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.INDENT 0.0
+.TP
+.B \-\-for\-machine
+Ammustra sa lista de sos archìvios in formadu JSON
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-name
+Nùmene de impreare pro s\fB\(aq\fParchìviu annantu, relativu a sa cartella de sos datos
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-output
+Destinatzione locale pro s\fB\(aq\fPatzione get
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-permanent
+Iscantzella s\fB\(aq\fParchìviu de datos in manera definitiva imbetzes de impreare s\fB\(aq\fParga
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-replace
+Permite de sostituire sos archìvios chi esistint giai cun sas atziones add, get e rename
+.UNINDENT
+.SH Author
+Kovid Goyal
+.SH Copyright
+Kovid Goyal
+.\" End of generated man page.

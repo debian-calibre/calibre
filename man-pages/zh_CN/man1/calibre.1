@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE" "1" "十二月 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE" "1" "十二月 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre \- calibre
 .INDENT 0.0
@@ -41,15 +41,11 @@ calibre [options] [path_to_ebook or calibre url ...]
 .UNINDENT
 .sp
 启动主图形用户界面，并可选地将位于path_to_book的电子书添加到数据库中。
-您还可以指定:command:\fIcalibre\fP URL来执行各种不同的操作，而不仅仅是添加书籍。例如：
+您还可以指定calibre URL来执行各种不同的操作，而不仅仅是添加书籍。例如：
 .sp
 \fBcalibre\fP://view\-book/test_library/1842/epub
 .sp
-将通过:command:
-.nf
-\(ga
-.fi
-calibre\(ga电子书阅读器以EPUB格式打开书库“test_library”中的id为1842的书籍。
+将通过calibre电子书阅读器以EPUB格式打开书库“test_library”中的id为1842的书籍。
 书库名称是书库的文件夹名称，空格用下划线替换。
 用户手册中对各种基于URL的操作进行了详细描述。
 .sp
@@ -58,7 +54,7 @@ calibre\(ga电子书阅读器以EPUB格式打开书库“test_library”中的id
 .INDENT 0.0
 .TP
 .B \-\-add\-and\-delete
-Add the book at the specified path to the library and then delete it. Works only for files inside the temporary folder of the system.
+Add the book at the specified path to the library and then delete it. The file is deleted even if adding it fails or is canceled. Works only for files inside the temporary folder of the system.
 .UNINDENT
 .INDENT 0.0
 .TP

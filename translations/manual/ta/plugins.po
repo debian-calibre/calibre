@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 03:11+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:35+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Tamil (http://app.transifex.com/calibre/calibre/language/ta/)\n"
@@ -164,9 +164,12 @@ msgstr "இந்த சொருகி ஆசிரியர்"
 msgid ""
 "When more than one plugin exists for a filetype, the plugins are run in "
 "order of decreasing priority. Plugins with higher priority will be run "
-"first. The highest possible priority is ``sys.maxsize``. Default priority is"
-" 1."
-msgstr "ஒரு பைல்டைப்பிற்கு ஒன்றுக்கு மேற்பட்ட சொருகி இருக்கும்போது, முன்னுரிமையைக் குறைக்கும் பொருட்டு செருகுநிரல்கள் இயக்கப்படுகின்றன. அதிக முன்னுரிமை கொண்ட செருகுநிரல்கள் முதலில் இயக்கப்படும். அதிக முன்னுரிமை `` sys.maxsize``. இயல்புநிலை முன்னுரிமை 1."
+"first. For :class:`FileTypePlugin`, plugins registered for the specific file"
+" type are run first, followed by plugins registered for all file types "
+"(``'*'``). Within each group, plugins are run in order of decreasing "
+"priority. The highest possible priority is ``sys.maxsize``. Default priority"
+" is 1."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.Plugin.minimum_calibre_version:1
@@ -393,8 +396,10 @@ msgstr "ஒரு குறிப்பிட்ட கோப்பு வகை
 #: calibre.customize.FileTypePlugin.file_types:1
 msgid ""
 "Set of file types for which this plugin should be run. Use '*' for all file "
-"types. For example: ``{'lit', 'mobi', 'prc'}``"
-msgstr "இந்த சொருகி இயக்கப்பட வேண்டிய கோப்பு வகைகளின் தொகுப்பு. எல்லா கோப்பு வகைகளுக்கும் '*' பயன்படுத்தவும். எடுத்துக்காட்டாக: `` {'லிட்', 'மொபி', 'பி.ஆர்.சி'} ``"
+"types. Plugins registered for '*' are run after plugins registered for the "
+"specific file type, regardless of :attr:`Plugin.priority`. For example: "
+"``{'lit', 'mobi', 'prc'}``"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.FileTypePlugin.on_import:1
@@ -481,7 +486,7 @@ msgid ""
 msgstr "இடுகை இறக்குமதி என்று அழைக்கப்படுகிறது, அதாவது, புத்தகக் கோப்பு தரவுத்தளத்தில் சேர்க்கப்பட்ட பிறகு. இது வேறுபட்டது என்பதை நினைவில் கொள்க: மெத்: `போச்டாட்` இது புத்தக பதிவு முதல் முறையாக உருவாக்கப்படும்போது அழைக்கப்படுகிறது. ஒரு புதிய கோப்பு புத்தக பதிவில் சேர்க்கப்படும்போதெல்லாம் இந்த முறை அழைக்கப்படுகிறது. புதிதாக சேர்க்கப்பட்ட கோப்பின் உள்ளடக்கங்களின் அடிப்படையில் புத்தக பதிவை மாற்றுவதற்கு இது பயனுள்ளதாக இருக்கும்."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
-#: calibre.customize.FileTypePlugin.postadd:8
+#: calibre.customize.FileTypePlugin.postadd:10
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.FileTypePlugin.postconvert:5
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
@@ -535,11 +540,13 @@ msgid ""
 "file has been added to a book. postadd() is called only when an entire book "
 "record with possibly more than one book file has been created for the first "
 "time. This is useful if you wish to modify the book record in the database "
-"when the book is first added to calibre."
-msgstr "போச்ட் சேர் என்று அழைக்கப்படுகிறது, அதாவது டி.பியில் ஒரு நூல் சேர்க்கப்பட்ட பிறகு. இது வேறுபட்டது என்பதை நினைவில் கொள்க: மெத்: `போச்டிம்போர்ட்`, இது ஒரு புத்தகக் கோப்பு ஒரு புத்தகத்தில் சேர்க்கப்பட்ட பிறகு அழைக்கப்படுகிறது. முதல் முறையாக ஒன்றுக்கு மேற்பட்ட புத்தகக் கோப்புகளைக் கொண்ட ஒரு முழு புத்தகப் பதிவும் உருவாக்கப்பட்டால் மட்டுமே போச்டாட் () என்று அழைக்கப்படுகிறது. நூல் முதலில் காலிபரில் சேர்க்கப்படும்போது தரவுத்தளத்தில் புத்தக பதிவை மாற்ற விரும்பினால் இது பயனுள்ளதாக இருக்கும்."
+"when the book is first added to calibre. It is called once for every newly "
+"created book record, regardless of :attr:`file_types` and the formats the "
+"book has, which can be none."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
-#: calibre.customize.FileTypePlugin.postadd:9
+#: calibre.customize.FileTypePlugin.postadd:11
 msgid ""
 "Map of file format to path from which the file format was added. Note that "
 "this might or might not point to an actual existing file, as sometimes files"
@@ -548,7 +555,7 @@ msgid ""
 msgstr "கோப்பு வடிவத்தின் வரைபடம் கோப்பு வடிவம் சேர்க்கப்பட்ட பாதைக்கு. சில நேரங்களில் கோப்புகள் ச்ட்ரீம்களாக சேர்க்கப்படுவதால், இது தற்போதுள்ள உண்மையான கோப்பை சுட்டிக்காட்டலாம் அல்லது சுட்டிக்காட்டாது என்பதை நினைவில் கொள்க. இந்த சந்தர்ப்பத்தில் இது போலி மதிப்பு அல்லது இல்லாத பாதையாக இருக்கலாம்."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
-#: calibre.customize.FileTypePlugin.postadd:13
+#: calibre.customize.FileTypePlugin.postadd:15
 msgid "Library database"
 msgstr "நூலக தரவுத்தளம்"
 
@@ -558,8 +565,6 @@ msgstr "மேனிலை தரவு செருகுநிரல்கள�
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.MetadataReaderPlugin:1
-#: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
-#: calibre.customize.MetadataWriterPlugin:1
 msgid "A plugin that implements reading metadata from a set of file types."
 msgstr "கோப்பு வகைகளின் தொகுப்பிலிருந்து மெட்டாடேட்டாவைப் படிப்பதை செயல்படுத்தும் ஒரு சொருகி."
 
@@ -592,18 +597,41 @@ msgstr "கோப்பு வகை. உள்ளீடுகளில் ஒ�
 #: calibre.customize.MetadataReaderPlugin.get_metadata:7
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.MetadataWriterPlugin.set_metadata:7
-msgid "A :class:`calibre.ebooks.metadata.book.Metadata` object"
-msgstr "ப: வகுப்பு: `calibre.ebooks.metadata.book.metadata` பொருள்"
+msgid "A :class:`calibre.ebooks.metadata.book.base.Metadata` object"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
+#: calibre.customize.MetadataWriterPlugin:1
+msgid "A plugin that implements writing metadata to a set of file types."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
+#: calibre.customize.MetadataWriterPlugin.null_fields:1
+msgid ""
+"The fields to remove from the file if they are null in the metadata being "
+"written, as with apply_null but only for these fields. See "
+":func:`calibre.ebooks.metadata.null_remover`."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.MetadataWriterPlugin.set_metadata:1
 msgid ""
 "Set metadata for the file represented by stream (a file like object that "
-"supports reading). Raise an exception when there is an error with the input "
-"data."
-msgstr "ச்ட்ரீம் பிரதிநிதித்துவப்படுத்தும் கோப்பிற்கான மெட்டாடேட்டாவை அமைக்கவும் (வாசிப்பை ஆதரிக்கும் பொருள் போன்ற கோப்பு). உள்ளீட்டு தரவுடன் பிழை இருக்கும்போது விதிவிலக்கை எழுப்புங்கள்."
+"supports reading, writing and seeking). Raise an exception when there is an "
+"error with the input data."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:54
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/__init__.pydocstring
+#: of calibre.ebooks.metadata.null_remover:1
+msgid ""
+"Return a function that tells metadata writers if a field that is null in the"
+" metadata being written is removed from the file, instead of keeping the "
+"value in the file. With apply_null all null fields are removed, otherwise "
+"only those in null_fields, which uses the names of the fields in Metadata, "
+"such as comments, tags or languages."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/plugins.rst:56
 msgid "Catalog plugins"
 msgstr "அட்டவணை செருகுநிரல்கள்"
 
@@ -623,18 +651,13 @@ msgstr "இந்த சொருகி இயக்க வேண்டிய �
 #: calibre.customize.CatalogPlugin.cli_options:1
 msgid ""
 "CLI parser options specific to this plugin, declared as `namedtuple` "
-"`Option`:"
-msgstr "இந்த சொருகி குறிப்பிட்ட cli பாகுபடுத்தி விருப்பங்கள், `பெயரிடப்பட்ட` விருப்பம்` என அறிவிக்கப்பட்டன:"
+"`Option`::"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
-#: calibre.customize.CatalogPlugin.cli_options:3
-msgid ""
-"from collections import namedtuple Option = namedtuple('Option', 'option, "
-"default, dest, help') cli_options = [Option('--catalog-title', default = 'My"
-" Catalog', dest = 'catalog_title', help = (_('Title of generated catalog. "
-"\\nDefault:') + \" '\" + '%default' + \"'\"))] cli_options parsed in "
-"calibre.db.cli.cmd_catalog:option_parser()"
-msgstr "சேகரிப்புகளிலிருந்து இறக்குமதி பெயரிடப்பட்டது பெயரிடப்பட்டது (_ ('உருவாக்கப்பட்ட பட்டியலின் தலைப்பு."
+#: calibre.customize.CatalogPlugin.cli_options:9
+msgid "cli_options are parsed in calibre.db.cli.cmd_catalog:option_parser()"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.CatalogPlugin.initialize:1
@@ -647,35 +670,50 @@ msgstr "சொருகி ஒரு உள்ளமைக்கப்பட்�
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.CatalogPlugin.run:1
 msgid ""
-"Run the plugin. Must be implemented in subclasses. It should generate the "
-"catalog in the format specified in file_types, returning the absolute path "
-"to the generated catalog file. If an error is encountered it should raise an"
-" Exception."
-msgstr "சொருகி இயக்கவும். துணைப்பிரிவுகளில் செயல்படுத்தப்பட வேண்டும். இது file_types இல் குறிப்பிடப்பட்டுள்ள வடிவத்தில் பட்டியலை உருவாக்க வேண்டும், உருவாக்கப்பட்ட பட்டியல் கோப்பிற்கு முழுமையான பாதையை திருப்பி அனுப்புகிறது. பிழை ஏற்பட்டால் அது ஒரு விதிவிலக்கை உயர்த்த வேண்டும்."
+"Run the plugin. Must be implemented in subclasses. It must generate the "
+"catalog in the format specified in file_types and write the finished catalog"
+" to ``path_to_output``. If an error is encountered it should raise an "
+"Exception."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.CatalogPlugin.run:7
 msgid ""
-"The generated catalog file should be created with the :meth:`temporary_file`"
-" method."
-msgstr "உருவாக்கப்பட்ட பட்டியல் கோப்பு: மெத்: `தற்காலிக_பீல்` முறையுடன் உருவாக்கப்பட வேண்டும்."
-
-#: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
-#: calibre.customize.CatalogPlugin.run:10
-msgid "Absolute path to the generated catalog file."
-msgstr "உருவாக்கப்பட்ட பட்டியல் கோப்பிற்கான முழுமையான பாதை."
+"You can use the :meth:`temporary_file` method to create intermediate files, "
+"but the finished catalog must be written to ``path_to_output``."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.CatalogPlugin.run:11
-msgid "A dictionary of keyword arguments"
-msgstr "முக்கிய வாதங்களின் அகராதி"
+msgid ""
+"Return None on success. In the GUI, a non-empty return value is interpreted "
+"as a list of diagnostic messages, the first entry being the title of the "
+"dialog used to display the remaining messages."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
-#: calibre.customize.CatalogPlugin.run:12
-msgid "A LibraryDatabase2 object"
-msgstr "ஒரு நூலக டேட்டாபேச் 2 பொருள்"
+#: calibre.customize.CatalogPlugin.run:16
+msgid "Absolute path to which the generated catalog must be written."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:64
+#: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
+#: calibre.customize.CatalogPlugin.run:17
+msgid ""
+"An options object, with the options available as attributes, for example: "
+"``opts.verbose``"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
+#: calibre.customize.CatalogPlugin.run:18
+msgid "A LibraryDatabase object"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
+#: calibre.customize.CatalogPlugin.run:19
+msgid "A callable used to report progress"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/plugins.rst:66
 msgid "Metadata download plugins"
 msgstr "மேனிலை தரவு பதிவிறக்க செருகுநிரல்கள்"
 
@@ -1038,26 +1076,34 @@ msgstr "தற்போதைய பயனர் இடைமுக மொழி
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:14
-msgid "Prefer results that are an exact title match to the query"
-msgstr "வினவலுக்கு சரியான தலைப்பு பொருந்தக்கூடிய முடிவுகளை விரும்புங்கள்"
+msgid ""
+"Prefer results whose title matches the query title, after both are "
+"normalized by lowercasing, removing a leading \"the\", \"a\", \"an\", \"of\""
+" or \"and\", removing a trailing parenthesized suffix and collapsing "
+"whitespace. So, for example, \"The Moon\" and \"Moon (Workbook)\" are "
+"considered to match. Authors are not compared."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:15
-msgid "Prefer results with longer comments (greater than 10% longer)"
-msgstr "நீண்ட கருத்துகளுடன் முடிவுகளை விரும்புங்கள் (10% க்கும் அதிகமானவை)"
+#: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:19
+msgid ""
+"Prefer results with longer comments. Comment lengths are grouped into bands "
+"that are about 10% wide, so that small differences in length are ignored. "
+"Results with no comments come last."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:16
+#: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:22
 msgid ""
 "Use the relevance of the result as reported by the metadata source's search"
 msgstr "மேனிலை தரவு மூலத்தின் தேடலால் அறிவிக்கப்பட்ட முடிவின் பொருத்தத்தைப் பயன்படுத்தவும்"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:17
+#: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:23
 msgid "engine"
 msgstr "இயந்திரம்"
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:76
+#: ../../../__w/calibre/calibre/manual/plugins.rst:78
 msgid "Conversion plugins"
 msgstr "மாற்று செருகுநிரல்கள்"
 
@@ -1293,6 +1339,19 @@ msgstr "மாற்று குழாயால் பயன்படுத்�
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/conversion.pydocstring
 #: of
+#: calibre.customize.conversion.OutputFormatPlugin.renderer_base_font_size:1
+msgid ""
+"The font size, in pts, that the renderer for this output format uses for "
+"text with no specified font size. Return None, the default, if it is the "
+"base font size of the output profile, as is the case for e-book readers. "
+"When not None and the user has not specified a base font size, this is the "
+"size of the bulk of the text in the output. When the user has specified a "
+"base font size, font sizes in the output are made relative to this size so "
+"that the bulk of the text is rendered at the specified base font size."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/customize/conversion.pydocstring
+#: of
 #: calibre.customize.conversion.OutputFormatPlugin.specialize_css_for_output:1
 msgid ""
 "Can be used to make changes to the CSS during the CSS flattening process."
@@ -1321,11 +1380,11 @@ msgid ""
 "builtin output plugins for examples."
 msgstr "இந்த சொருகி காலிபர் gui இல் கட்டமைக்கப் பயன்படுத்தப்படும் விட்செட்டை உருவாக்க அழைக்கப்பட்டார். விட்செட் சொருகி விட்செட் வகுப்பின் ஒரு நிகழ்வாக இருக்க வேண்டும். எடுத்துக்காட்டுகளுக்கு பில்டின் வெளியீட்டு செருகுநிரல்களைப் பார்க்கவும்."
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:91
+#: ../../../__w/calibre/calibre/manual/plugins.rst:93
 msgid "Device drivers"
 msgstr "சாதன இயக்கிகள்"
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:95
+#: ../../../__w/calibre/calibre/manual/plugins.rst:97
 msgid ""
 "The base class for all device drivers is :class:`DevicePlugin`. However, if "
 "your device exposes itself as a USBMS drive to the operating system, you "
@@ -1593,15 +1652,16 @@ msgstr "உண்மை என்றால், சாதனத்திற்க
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/device.pydocstring
 #: of calibre.devices.usbms.device.Device.set_progress_reporter:3
 msgid ""
-"Function that is called with a % progress (number between 0 and 100) for "
-"various tasks. If it is called with -1 that means that the task does not "
-"have any progress information"
-msgstr "பல்வேறு பணிகளுக்கு % முன்னேற்றத்துடன் (0 மற்றும் 100 க்கு இடையில் எண்) அழைக்கப்படும் செயல்பாடு. இது -1 உடன் அழைக்கப்பட்டால், அதாவது பணிக்கு எந்த முன்னேற்றத் தகவலும் இல்லை என்று பொருள்"
+"Function that is called as ``report_progress(fraction, message)`` to report "
+"progress for various tasks. ``fraction`` is a number between 0.0 and 1.0, "
+"for example, 0.5 for 50% and 1.0 for completion, and ``message`` is a status"
+" message. Use 0 if the task does not have any progress information."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
-#: calibre.devices.interface.DevicePlugin.reset:7
+#: calibre.devices.interface.DevicePlugin.reset:10
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/device.pydocstring
-#: of calibre.devices.usbms.device.Device.reset:7
+#: of calibre.devices.usbms.device.Device.reset:10
 msgid "Device information from the device scanner"
 msgstr "சாதன ச்கேனரிலிருந்து சாதன செய்தி"
 
@@ -1828,8 +1888,10 @@ msgstr "அட்டை ஆ"
 #: of calibre.devices.usbms.device.Device.free_space:6
 msgid ""
 "A 3 element list with free space in bytes of (1, 2, 3). If a particular "
-"device doesn't have any of these locations it should return -1."
-msgstr "(1, 2, 3) பைட்டுகளில் இலவச இடத்துடன் 3 உறுப்பு பட்டியல். ஒரு குறிப்பிட்ட சாதனத்தில் இந்த இடங்கள் எதுவும் இல்லை என்றால், அது -1 திரும்ப வேண்டும்."
+"device doesn't have any of these locations it should return -1 or 0 for it. "
+"The builtin USBMS and MTP drivers return 0. Use :meth:`card_prefix` to tell "
+"a missing card (whose prefix is None) from a full one."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.books:1
@@ -1888,21 +1950,23 @@ msgstr "புத்தகங்கள் ஒரு முறை சாதனத
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.upload_books:10
 msgid ""
-"If not None, it is a list of :class:`Metadata` objects. The idea is to use "
-"the metadata to determine where on the device to put the book. len(metadata)"
-" == len(files). Apart from the regular cover (path to cover), there may also"
-" be a thumbnail attribute, which should be used in preference. The thumbnail"
-" attribute is of the form (width, height, cover_data as jpeg)."
-msgstr "எதுவுமில்லை என்றால், அது ஒரு பட்டியல்: வகுப்பு: `மெட்டாடேட்டா` பொருள்கள். சாதனத்தில் புத்தகத்தை எங்கு வைக்க வேண்டும் என்பதை தீர்மானிக்க மெட்டாடேட்டாவைப் பயன்படுத்துவது சிந்தனை. லென் (மெட்டாடேட்டா) == லென் (கோப்புகள்). வழக்கமான கவர் (மறைப்பதற்கான பாதை) தவிர, ஒரு சிறு பண்புக்கூறும் இருக்கலாம், இது விருப்பத்தேர்வில் பயன்படுத்தப்பட வேண்டும். சிறு பண்புக்கூறு வடிவத்தில் உள்ளது (அகலம், உயரம், கவர்_டேட்டா jpeg என)."
+"A list of :class:`Metadata` objects, calibre always passes it. The idea is "
+"to use the metadata to determine where on the device to put the book. "
+"len(metadata) == len(files). Apart from the regular cover (path to cover), "
+"there may also be a thumbnail attribute, which should be used in preference."
+" The thumbnail attribute is of the form (width, height, cover_data as jpeg)."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.upload_books:17
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.upload_books:17
 msgid ""
-"A list of 3-element tuples. The list is meant to be passed to "
-":meth:`add_books_to_metadata`."
-msgstr "3-உறுப்பு டூப்பிள் பட்டியல். பின்னர் பட்டியல் அனுப்பப்பட வேண்டும்: முறை: `add_books_to_metadata`."
+"A list of driver specific locations, one per uploaded file, in the same "
+"order as ``files``. The list is meant to be passed to "
+":meth:`add_books_to_metadata`. For example, the USBMS driver returns "
+"``(path, on_card)`` pairs."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.add_books_to_metadata:1
@@ -1917,8 +1981,8 @@ msgstr "புத்தக பட்டியல்களில் இடங்�
 #: calibre.devices.interface.DevicePlugin.add_books_to_metadata:4
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.add_books_to_metadata:4
-msgid "Result of a call to L{upload_books}"
-msgstr "l {upload_books}"
+msgid "Result of a call to :meth:`upload_books`"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.add_books_to_metadata:5
@@ -1931,18 +1995,15 @@ msgstr "பட்டியல்: வகுப்பு: `மெட்டாட�
 #: calibre.devices.interface.DevicePlugin.add_books_to_metadata:7
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.remove_books_from_metadata:5
-#: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
-#: calibre.devices.interface.DevicePlugin.sync_booklists:3
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.add_books_to_metadata:7
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.remove_books_from_metadata:5
-#: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
-#: of calibre.devices.usbms.driver.USBMS.sync_booklists:3
 msgid ""
-"A tuple containing the result of calls to (:meth:`books(oncard=None)`, "
-":meth:`books(oncard='carda')`, :meth`books(oncard='cardb')`)."
-msgstr "அழைப்புகளின் முடிவைக் கொண்ட ஒரு டூப்பிள் (: `புத்தகங்கள் (oncard = none)`,: மெத்: `புத்தகங்கள் (oncard = 'carta')`,: meth`books (oncard = 'cardb') `)."
+"A tuple containing the results of calls to :meth:`books` for main memory "
+"(``oncard=None``), card A (``oncard='carda'``) and card B "
+"(``oncard='cardb'``), in that order."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.delete_books:1
@@ -1973,6 +2034,17 @@ msgstr "சாதனத்தில் புத்தகங்களுக்�
 #: of calibre.devices.usbms.driver.USBMS.sync_booklists:1
 msgid "Update metadata on device."
 msgstr "சாதனத்தில் மெட்டாடேட்டாவைப் புதுப்பிக்கவும்."
+
+#: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
+#: calibre.devices.interface.DevicePlugin.sync_booklists:3
+#: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
+#: of calibre.devices.usbms.driver.USBMS.sync_booklists:3
+msgid ""
+"A tuple containing the results of calls to :meth:`books` for main memory "
+"(``oncard=None``), card A (``oncard='carda'``) and card B "
+"(``oncard='cardb'``), in that order. During a partial sync, an entry can be "
+"None if that location is not being updated."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.get_file:1
@@ -2332,11 +2404,11 @@ msgstr "தொடர்களில் இருந்து உருவாக�
 msgid "A list of attributes of the Book object"
 msgstr "புத்தகத்தின் பொருளின் பண்புகளின் பட்டியல்"
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:110
+#: ../../../__w/calibre/calibre/manual/plugins.rst:112
 msgid "USB Mass Storage based devices"
 msgstr "யூ.எச்.பி வெகுசன சேமிப்பு அடிப்படையிலான சாதனங்கள்"
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:112
+#: ../../../__w/calibre/calibre/manual/plugins.rst:114
 msgid ""
 "The base class for such devices is "
 ":class:`calibre.devices.usbms.driver.USBMS`. This class in turn inherits "
@@ -2438,6 +2510,26 @@ msgid ""
 msgstr "அனைத்து யுஎச்பிஎம்எச் சாதனங்களுக்கான அடிப்படை வகுப்பு. மெட்டாடேட்டா/கேச்சிங் மெட்டாடேட்டா/போன்றவற்றை அனுப்புதல்/பெறுதல்/புதுப்பிப்பதற்கான தர்க்கத்தை செயல்படுத்துகிறது."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
+#: of calibre.devices.usbms.driver.USBMS.SCAN_SKIP_DIR_SUFFIXES:1
+msgid "Folders whose names end with one of these are not searched for books"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
+#: of calibre.devices.usbms.driver.USBMS.FOLDER_SCAN_THREADS:1
+msgid ""
+"Number of folders to list at the same time when the device is a folder, "
+"which may be on a slow network drive, see :meth:`scan_threads`"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
+#: of calibre.devices.usbms.driver.USBMS.scan_threads:1
+msgid ""
+"The number of threads to use to list the folders on the device. Only folders"
+" connected as devices use more than one, as they may be on a high latency "
+"network drive, whereas real devices gain nothing from it."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.upload_cover:1
 msgid "Upload book cover to the device. Default implementation does nothing."
 msgstr "சாதனத்தில் புத்தக அட்டையை பதிவேற்றவும். இயல்புநிலை செயல்படுத்தல் எதுவும் செய்யாது."
@@ -2467,11 +2559,37 @@ msgstr "மின் புத்தக கோப்பிற்கான மு
 msgid "Return path with platform native path separators"
 msgstr "இயங்குதள பூர்வீக பாதை பிரிப்பான்களுடன் திரும்பும் பாதை"
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:157
+#: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
+#: of calibre.devices.usbms.driver.USBMS.supports_deferred_datetime:1
+msgid ""
+"True if :attr:`book_class` can be created without looking up the date of the"
+" book file, see the defer_datetime argument of :class:`Book`. Book classes "
+"that override __init__() without that argument are created normally."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
+#: of calibre.devices.usbms.driver.USBMS.parse_metadata_cache:1
+msgid ""
+"Do not look up the date of every book, which is slow on network drives, the "
+"caller must set it. Only use when :meth:`supports_deferred_datetime` returns"
+" True."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
+#: of calibre.devices.usbms.driver.USBMS.update_metadata_item:1
+msgid "Re-read the metadata of book if the size of its file changed."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
+#: of calibre.devices.usbms.driver.USBMS.update_metadata_item:3
+msgid "The size of the file, if already known, to avoid a stat() call."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/plugins.rst:161
 msgid "User interface actions"
 msgstr "பயனர் இடைமுக செயல்கள்"
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:159
+#: ../../../__w/calibre/calibre/manual/plugins.rst:163
 msgid ""
 "If you are adding your own plugin in a ZIP file, you should subclass both "
 "InterfaceActionBase and InterfaceAction. The :meth:`load_actual_plugin` "
@@ -2618,8 +2736,8 @@ msgstr "செயல் 'நடப்பு' என்பது தற்போ�
 msgid ""
 "If True, then this InterfaceAction will have the opportunity to interact "
 "with drag and drop events. See the methods, :meth:`accept_enter_event`, "
-":meth`:accept_drag_move_event`, :meth:`drop_event` for details."
-msgstr "உண்மை என்றால், இந்த இடைமுகத்திற்கு இழுவை மற்றும் நிகழ்வுகளுடன் தொடர்பு கொள்ள வாய்ப்பு கிடைக்கும். முறைகளைக் காண்க,: மெத்: `ஏற்றுக்கொள்_இன்டெவென்ட்`,: மெத்`: ஏற்றுக்கொள்_ட்ராக்_மோவ்_வென்ட்`,: விவரங்களுக்கு:` டிராப்_இவென்ட்`."
+":meth:`accept_drag_move_event`, :meth:`drop_event` for details."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
 #: of calibre.gui2.actions.InterfaceAction.accept_drag_move_event:1
@@ -2647,36 +2765,38 @@ msgstr "இந்த முறை சில பயனுள்ள செயல�
 msgid ""
 "Convenience method to easily add actions to a QMenu. Returns the created "
 "QAction. This action has one extra attribute calibre_shortcut_unique_name "
-"which if not None refers to the unique name under which this action is "
-"registered with the keyboard manager."
-msgstr "ஒரு qmenu க்கு எளிதாக செயல்களைச் சேர்க்க வசதியான முறை. உருவாக்கப்பட்ட qaction ஐ வழங்குகிறது. இந்த செயலில் ஒரு கூடுதல் பண்புக்கூறு calibre_shortcut_unique_name உள்ளது, இல்லையென்றால் இந்த நடவடிக்கை விசைப்பலகை மேலாளரிடம் பதிவு செய்யப்பட்டுள்ள தனித்துவமான பெயரைக் குறிக்கவில்லை."
+"which holds the unique name generated for this action. It is set even when "
+"``shortcut`` is False, in which case the action is not registered with the "
+"keyboard manager. To check whether the action was registered, test whether "
+"this name is in ``self.gui.keyboard.shortcuts``."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:6
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:9
 msgid "The QMenu the newly created action will be added to"
 msgstr "qmenu புதிதாக உருவாக்கப்பட்ட நடவடிக்கை சேர்க்கப்படும்"
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:7
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:10
 msgid ""
 "A unique name for this action, this must be globally unique, so make it as "
 "descriptive as possible. If in doubt, add an UUID to it."
 msgstr "இந்த செயலுக்கான ஒரு தனித்துவமான பெயர், இது உலகளவில் தனித்துவமாக இருக்க வேண்டும், எனவே அதை முடிந்தவரை விளக்கமாக மாற்றவும். ஐயம் இருந்தால், அதில் ஒரு uuid ஐச் சேர்க்கவும்."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:10
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:13
 msgid "The text of the action."
 msgstr "செயலின் உரை."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:11
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:14
 msgid ""
 "Either a QIcon or a file name. The file name is passed to the QIcon.ic() "
 "builtin, so you do not need to pass the full path to the images folder."
 msgstr "ஒரு கிகான் அல்லது கோப்பு பெயர். கோப்பு பெயர் qicon.ic () பில்டினுக்கு அனுப்பப்படுகிறது, எனவே நீங்கள் முழு பாதையையும் படக் கோப்புறையில் அனுப்ப தேவையில்லை."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:14
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:17
 msgid ""
 "A string, a list of strings, None or False. If False, no keyboard shortcut "
 "is registered for this action. If None, a keyboard shortcut with no default "
@@ -2685,25 +2805,25 @@ msgid ""
 msgstr "ஒரு சரம், சரங்களின் பட்டியல், எதுவுமில்லை அல்லது பொய். தவறு என்றால், இந்த செயலுக்கு விசைப்பலகை குறுக்குவழி எதுவும் பதிவு செய்யப்படவில்லை. எதுவுமில்லை என்றால், இயல்புநிலை விசைப்பலகை இல்லாத விசைப்பலகை குறுக்குவழி பதிவு செய்யப்படுகிறது. சரம் மற்றும் சரங்களின் பட்டியல் குறிப்பிட்டபடி இயல்புநிலை விசைப்பலகையுடன் குறுக்குவழியை பதிவு செய்யுங்கள்."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:18
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:21
 msgid "A description for this action. Used to set tooltips."
 msgstr "இந்த செயலுக்கான விளக்கம். உதவிக்குறிப்புகளை அமைக்கப் பயன்படுகிறது."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:20
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:23
 msgid ""
 "A callable which is connected to the triggered signal of the created action."
 msgstr "உருவாக்கப்பட்ட செயலின் தூண்டப்பட்ட சமிக்ஞையுடன் இணைக்கப்பட்டுள்ள அழைக்கக்கூடியது."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:22
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:25
 msgid ""
 "The text displayed to the user when customizing the keyboard shortcuts for "
 "this action. By default it is set to the value of ``text``."
 msgstr "இந்த செயலுக்கான விசைப்பலகை குறுக்குவழிகளைத் தனிப்பயனாக்கும்போது பயனருக்கு காட்டப்படும் உரை. இயல்பாக இது `` உரை`` மதிப்புக்கு அமைக்கப்பட்டுள்ளது."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:25
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:28
 msgid ""
 "Shortcuts for actions that don't always appear, or are library dependent, "
 "may disappear when other keyboard shortcuts are edited unless "
@@ -2729,8 +2849,8 @@ msgstr "இந்த சொருகி அமைக்கவும். து�
 #: of calibre.gui2.actions.InterfaceAction.location_selected:1
 msgid ""
 "Called whenever the book list being displayed in calibre changes. Currently "
-"values for loc are: ``library, main, card and cardb``."
-msgstr "புத்தக பட்டியல் காலிபர் மாற்றங்களில் காட்டப்படும் போதெல்லாம் அழைக்கப்படுகிறது. தற்போது loc க்கான மதிப்புகள்: `` நூலகம், முதன்மை, அட்டை மற்றும் அட்டை மற்றும்."
+"values for loc are: ``'library'``, ``'main'``, ``'carda'`` and ``'cardb'``."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
 #: of calibre.gui2.actions.InterfaceAction.location_selected:4
@@ -2780,10 +2900,10 @@ msgstr "முதன்மையான gui இன் துவக்கம் �
 msgid ""
 "Called when displaying the context menu in the Tag browser. ``index`` is the"
 " QModelIndex that points to the Tag browser item that was right clicked. "
-"Test it for validity with index.valid() and get the underlying TagTreeItem "
-"object with index.data(Qt.ItemDataRole.UserRole). Any action objects yielded"
-" by this method will be added to the context menu."
-msgstr "குறிச்சொல் உலாவியில் சூழல் மெனுவைக் காண்பிக்கும் போது அழைக்கப்படுகிறது. `` குறியீட்டு`` என்பது qmodelindex என்பது வலது சொடுக்கு செய்த குறிச்சொல் உலாவி உருப்படியை சுட்டிக்காட்டுகிறது. index.valid () உடன் செல்லுபடியாகும் தன்மைக்கு இதைச் சோதித்து, index.data (qt.itemdatarole.userrole) உடன் அடிப்படை tagtreitem பொருளைப் பெறுங்கள். இந்த முறையால் வழங்கப்படும் எந்தவொரு செயல் பொருள்களும் சூழல் பட்டியலில் சேர்க்கப்படும்."
+"Test it for validity with index.isValid() and get the underlying TagTreeItem"
+" object with index.data(Qt.ItemDataRole.UserRole). Any action objects "
+"yielded by this method will be added to the context menu."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
 #: of calibre.gui2.actions.InterfaceAction.shutting_down:1
@@ -2803,7 +2923,7 @@ msgstr ""
 msgid "This method must return the actual interface action plugin object."
 msgstr "இந்த முறை உண்மையான இடைமுக செயல் சொருகி பொருளைத் தர வேண்டும்."
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:175
+#: ../../../__w/calibre/calibre/manual/plugins.rst:179
 msgid "Preferences plugins"
 msgstr "விருப்பத்தேர்வுகள் செருகுநிரல்கள்"
 

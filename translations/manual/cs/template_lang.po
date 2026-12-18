@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-24 05:21+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:34+0000\n"
 "Last-Translator: Michal Várady <miko.vaji@gmail.com>, 2026\n"
 "Language-Team: Czech (http://app.transifex.com/calibre/calibre/language/cs/)\n"
@@ -72,8 +72,8 @@ msgid ""
 "``template expression`` consists of text and names in curly brackets "
 "(``{}``) that is replaced by the corresponding metadata from the book being "
 "processed. For example, the default template in calibre used for saving "
-"books to device has 4 ``template expressions``::"
-msgstr "Základní šablona se skládá z jednoho nebo více ``výrazů šablony``. ``Výraz šablony`` se skládá z textu a názvů ve složených závorkách (``{}``), které jsou nahrazeny odpovídajícími metadaty ze zpracovávané knihy. Například výchozí šablona, kterou calibre používá při ukládání knih do zařízení, má čtyři ``výrazy šablony``::"
+"books to disk has 4 ``template expressions``::"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:23
 msgid "For the book \"The Foundation\" by \"Isaac Asimov\" the template will become::"
@@ -190,10 +190,10 @@ msgstr "``{field:|prefix_text|suffix_text}``"
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:73
 msgid ""
 "This ``template expression`` says that if ``field`` has the value `XXXX` "
-"then the result will be `prefix_textXXXXXsuffix_text`. If ``field`` is empty"
-" (has no value) then the result will be the empty string (nothing) because "
+"then the result will be `prefix_textXXXXsuffix_text`. If ``field`` is empty "
+"(has no value) then the result will be the empty string (nothing) because "
 "the prefix and suffix are ignored. The prefix and suffix can contain blanks."
-msgstr "Tento ``výraz šablony`` říká, že pokud má ``field`` hodnotu `XXXX`, výsledkem bude `prefix_textXXXXsuffix_text`. Pokud je ``field`` prázdné (nemá žádnou hodnotu), výsledkem bude prázdný řetězec (nic), protože předpona a přípona se ignorují. Předpona a přípona mohou obsahovat mezery."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:75
 msgid ""
@@ -215,8 +215,8 @@ msgid ""
 msgstr "Spojovníky budou zahrnuty jen tehdy, pokud má kniha pořadí v sérii, které má pouze v případě, že patří do série. Pokud budeme pokračovat v příkladu Foundation, šablona vytvoří `Foundation - 1 - Second Foundation`."
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:83
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:293
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:469
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:294
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:474
 msgid "Notes:"
 msgstr "Poznámky:"
 
@@ -331,10 +331,10 @@ msgid ""
 "send-to-device and save-to-disk operations. A plugboard permits you to "
 "specify a template to provide the data to write into the book's metadata. "
 "You can use plugboards to modify the following fields: authors, author_sort,"
-" language, publisher, tags, title, title_sort. This feature helps people who"
-" want to use different metadata in books on devices to solve sorting or "
-"display issues."
-msgstr "Zásuvné panely se používají ke změně metadat zapisovaných do knih během operací odeslání do zařízení a uložení na disk. Zásuvný panel umožňuje zadat šablonu, která poskytne data zapisovaná do metadat knihy. Pomocí zásuvných panelů můžete upravit následující pole: authors, author_sort, language, publisher, tags, title, title_sort. Tato funkce pomáhá lidem, kteří chtějí v knihách na zařízeních používat jiná metadata kvůli řešení problémů s řazením nebo zobrazením."
+" comments, language, publisher, series, series_index, tags, title, "
+"title_sort. This feature helps people who want to use different metadata in "
+"books on devices to solve sorting or display issues."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:125
 msgid ""
@@ -350,8 +350,9 @@ msgstr "Při vytváření zásuvného panelu určíte formát a zařízení, pro
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:127
 msgid ""
 "Plugboards are quite flexible and can be written in Single Function Mode, "
-"Template Program Mode, General Program Mode, or Python Template mode."
-msgstr "Zásuvné panely jsou poměrně flexibilní a lze je psát v režimu jedné funkce, režimu programu šablony, obecném režimu programu nebo režimu pythonové šablony."
+"Template Program Mode or General Program Mode. Python Template Mode cannot "
+"be used in plugboards."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:129
 msgid ""
@@ -446,9 +447,13 @@ msgid ""
 "Function names must always be followed by opening and closing parentheses. "
 "Some functions require extra values (arguments), and these go inside the "
 "parentheses. Arguments are separated by commas. Literal commas (commas as "
-"text, not argument separators) must be preceded by a backslash (``\\``) . "
-"The last (or only) argument cannot contain a textual closing parenthesis."
-msgstr "Za názvy funkcí musí vždy následovat otevírací a uzavírací závorka. Některé funkce vyžadují další hodnoty (argumenty) a ty se zapisují do závorek. Argumenty jsou oddělené čárkami. Doslovným čárkám (čárkám jako textu, ne jako oddělovačům argumentů) musí předcházet zpětné lomítko (``\\``). Poslední (nebo jediný) argument nesmí obsahovat uzavírací závorku zadanou jako text."
+"text, not argument separators) must be preceded by a backslash (``\\``), as "
+"in ``{tags:list_item(1,\\,)}``. The last argument cannot contain a textual "
+"closing parenthesis. The exception is functions that take only one argument "
+"in addition to the field value, such as ``list_count`` and ``ifempty``. For "
+"these the text between the parentheses is used unchanged, so commas and "
+"closing parentheses must not be escaped, as in ``{tags:list_count(,)}``."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:163
 msgid ""
@@ -534,12 +539,14 @@ msgstr "**Použití funkcí a formátování ve stejné šabloně**"
 msgid ""
 "Suppose you have an integer custom column ``#myint`` that you want displayed"
 " with leading zeros, as in ``003``. One way to do this is to use a format of"
-" ``0>3s``. However, by default if a number (integer or float) equals zero "
-"then the value is displayed as the empty string so zero values will produce "
-"the empty string, not ``000``. If you want to see ``000`` values then you "
-"use both the format string and the ``ifempty`` function to change the empty "
-"value back to a zero. The template would be::"
-msgstr "Předpokládejme, že máte celočíselný vlastní sloupec ``#myint``, který chcete zobrazit s počátečními nulami, například jako ``003``. Jedním způsobem je použít formát ``0>3s``. Ve výchozím nastavení se však číslo (celé číslo nebo číslo s plovoucí desetinnou čárkou) rovné nule zobrazí jako prázdný řetězec, takže nulové hodnoty vytvoří prázdný řetězec, ne ``000``. Pokud chcete vidět hodnoty ``000``, použijte formátovací řetězec i funkci ``ifempty`` a změňte prázdnou hodnotu zpět na nulu. Šablona by byla::"
+" ``0>3s``, as in ``{#myint:0>3s}``. This displays a zero value as ``000`` "
+"and leaves books with no value empty. However, when saving to disk or "
+"sending to device, a number (integer or float) that equals zero is converted"
+" to the empty string before formatting, so zero values will produce the "
+"empty string, not ``000``. If you want to see ``000`` in that case, or for "
+"books with no value, then use both the format string and the ``ifempty`` "
+"function to change the empty value to a zero. The template would be::"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:233
 msgid ""
@@ -558,83 +565,83 @@ msgid ""
 "defined by the following grammar::"
 msgstr "`Obecný režim programu` (`GPM`) nahrazuje `výrazy šablony` programem napsaným v `jazyce šablon`. Syntaxe jazyka je definována následující gramatikou::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:295
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:296
 msgid ""
 "a ``top_expression`` always has a value. The value of an ``expression_list``"
 " is the value of the last ``top_expression`` in the list. For example, the "
 "value of the expression list ``1;2;'foobar';3`` is ``3``."
 msgstr "``top_expression`` má vždy hodnotu. Hodnota ``expression_list`` je hodnota posledního ``top_expression`` v seznamu. Například hodnota seznamu výrazů ``1;2;'foobar';3`` je ``3``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:296
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:297
 msgid "In a logical context, any non-empty value is ``True``"
 msgstr "V logickém kontextu je každá neprázdná hodnota ``True``"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:297
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:298
 msgid "In a logical context, the empty value is ``False``"
 msgstr "V logickém kontextu je prázdná hodnota ``False``"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:298
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:299
 msgid ""
 "Strings and numbers can be used interchangeably. For example, ``10`` and "
 "``'10'`` are the same thing."
 msgstr "Řetězce a čísla lze používat zaměnitelně. Například ``10`` a ``'10'`` jsou totéž."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:299
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:300
 msgid ""
 "Comments are lines starting with a '#' character, possibly preceded by "
 "blanks or tabs."
 msgstr "Komentáře jsou řádky začínající znakem „#“, kterému mohou předcházet mezery nebo tabulátory."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:301
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:302
 msgid "**Operator precedence**"
 msgstr "**Priorita operátorů**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:303
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:304
 msgid ""
 "The operator precedence (order of evaluation) from highest (evaluated first)"
 " to lowest (evaluated last) is:"
 msgstr "Priorita operátorů (pořadí vyhodnocení) od nejvyšší (vyhodnocuje se jako první) po nejnižší (vyhodnocuje se jako poslední) je:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:305
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:306
 msgid ""
 "Function calls, constants, parenthesized expressions, statement expressions,"
 " assignment expressions, field references."
 msgstr "Volání funkcí, konstanty, výrazy v závorkách, výrazy příkazů, přiřazovací výrazy, odkazy na pole."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:306
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:307
 msgid ""
 "Unary plus (``+``) and minus (``-``). These operators evaluate right to "
 "left."
 msgstr "Unární plus (``+``) a minus (``-``). Tyto operátory se vyhodnocují zprava doleva."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:308
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:309
 msgid ""
 "These and all the other arithmetic operators return integers if the "
 "expression results in a fractional part equal to zero. For example, if an "
 "expression returns ``3.0`` it is changed to ``3``."
 msgstr "Tyto i všechny ostatní aritmetické operátory vracejí celá čísla, pokud výsledkem výrazu je desetinná část rovná nule. Pokud například výraz vrátí ``3.0``, změní se na ``3``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:309
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:310
 msgid ""
 "Multiply (``*``) and divide (``/``). These operators are associative and "
 "evaluate left to right. Use parentheses if you want to change the order of "
 "evaluation."
 msgstr "Násobení (``*``) a dělení (``/``). Tyto operátory jsou asociativní a vyhodnocují se zleva doprava. Pokud chcete změnit pořadí vyhodnocení, použijte závorky."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:310
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:311
 msgid ""
 "Add (``+``) and subtract (``-``). These operators are associative and "
 "evaluate left to right."
 msgstr "Sčítání (``+``) a odčítání (``-``). Tyto operátory jsou asociativní a vyhodnocují se zleva doprava."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:311
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:312
 msgid ""
 "Numeric and string comparisons. These operators return ``'1'`` if the "
 "comparison succeeds, otherwise the empty string (``''``). Comparisons are "
 "not associative: ``a < b < c`` is a syntax error."
 msgstr "Číselná a řetězcová porovnání. Tyto operátory vracejí ``'1'``, pokud je porovnání úspěšné, jinak prázdný řetězec (``''``). Porovnání nejsou asociativní: ``a < b < c`` je syntaktická chyba."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:312
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:313
 msgid ""
 "String concatenation (``&``). The ``&`` operator returns a string formed by "
 "concatenating the left-hand and right-hand expressions. Example: ``'aaa' & "
@@ -642,13 +649,13 @@ msgid ""
 " to right."
 msgstr "Zřetězení řetězců (``&``). Operátor ``&`` vrací řetězec vytvořený zřetězením levého a pravého výrazu. Příklad: ``'aaa' & 'bbb'`` vrátí ``'aaabbb'``. Operátor je asociativní a vyhodnocuje se zleva doprava."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:313
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:314
 msgid ""
 "Unary logical not (``!``). This operator returns ``'1'`` if the expression "
 "is False (evaluates to the empty string), otherwise ``''``."
 msgstr "Unární logické ne (``!``). Tento operátor vrací ``'1'``, pokud je výraz False (vyhodnotí se jako prázdný řetězec), jinak vrací ``''``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:314
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:315
 msgid ""
 "Logical and (``&&``). This operator returns '1' if both the left-hand and "
 "right-hand expressions are True, or the empty string ``''`` if either is "
@@ -656,7 +663,7 @@ msgid ""
 "circuiting <https://chortle.ccsu.edu/java5/Notes/chap40/ch40_2.html>`_."
 msgstr "Logické a (``&&``). Tento operátor vrací '1', pokud jsou levý i pravý výraz True, nebo prázdný řetězec ``''``, pokud je kterýkoli z nich False. Je asociativní, vyhodnocuje se zleva doprava a používá `zkratové vyhodnocování <https://chortle.ccsu.edu/java5/Notes/chap40/ch40_2.html>`_."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:315
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:316
 msgid ""
 "Logical or (``||``). This operator returns ``'1'`` if either the left-hand "
 "or right-hand expression is True, or ``''`` if both are False. It is "
@@ -666,11 +673,11 @@ msgid ""
 "expressions are True."
 msgstr "Logické nebo (``||``). Tento operátor vrací ``'1'``, pokud je levý nebo pravý výraz True, nebo ``''``, pokud jsou oba False. Je asociativní, vyhodnocuje se zleva doprava a používá `zkratové vyhodnocování <https://chortle.ccsu.edu/java5/Notes/chap40/ch40_2.html>`_. Je to `inkluzivní nebo`, které vrací ``'1'``, pokud jsou levý i pravý výraz True."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:317
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:318
 msgid "**Field references**"
 msgstr "**Odkazy na pole**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:319
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:320
 msgid ""
 "A ``field_reference`` evaluates to the value of the metadata field named by "
 "lookup name that follows the ``$`` or ``$$``. Using ``$`` is equivalent to "
@@ -678,11 +685,11 @@ msgid ""
 ":ref:`ff_raw_field` function. Examples::"
 msgstr "``field_reference`` se vyhodnotí jako hodnota pole metadat určeného názvem vyhledávání, který následuje za ``$`` nebo ``$$``. Použití ``$`` je ekvivalentní použití funkce :ref:`ff_field`. Použití ``$$`` je ekvivalentní použití funkce :ref:`ff_raw_field`. Příklady::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:326
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:327
 msgid "**If expressions**"
 msgstr "**Výrazy if**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:328
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:329
 msgid ""
 "``If`` expressions first evaluate the ``condition``. If the ``condition`` is"
 " True (a non-empty value) then the ``expression_list`` in the ``then`` "
@@ -698,55 +705,60 @@ msgid ""
 " if no expression list was evaluated."
 msgstr "Výrazy ``if`` nejprve vyhodnotí ``condition``. Pokud je ``condition`` True (neprázdná hodnota), vyhodnotí se ``expression_list`` ve větvi ``then``. Pokud je False, vyhodnotí se, pokud existuje, ``expression_list`` ve větvi ``elif`` nebo ``else``. Části ``elif`` a ``else`` jsou volitelné. Slova ``if``, ``then``, ``elif``, ``else`` a ``fi`` jsou rezervovaná; nemůžete je použít jako názvy identifikátorů. Nové řádky a bílé znaky můžete vložit všude, kde dávají smysl. ``condition`` je ``top_expression``, ne ``expression_list``; středníky nejsou povoleny. ``expression_lists`` jsou sekvence ``top_expressions`` oddělené středníky. Výraz ``if`` vrátí výsledek posledního ``top_expression`` ve vyhodnoceném ``expression_list`` nebo prázdný řetězec, pokud nebyl vyhodnocen žádný seznam výrazů."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:330
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:331
 msgid "Examples::"
 msgstr "Příklady::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:343
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:344
 msgid "Nested ``if`` example::"
 msgstr "Příklad vnořeného ``if``::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:356
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:357
 msgid ""
 "As said above, an ``if`` produces a value. This means that all the following"
 " are equivalent::"
 msgstr "Jak bylo uvedeno výše, ``if`` produkuje hodnotu. To znamená, že všechny následující zápisy jsou ekvivalentní::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:362
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:363
 msgid ""
 "For example, this program returns the value of the ``series`` column if the "
 "book has a series, otherwise the value of the ``title`` column::"
 msgstr "Například tento program vrátí hodnotu sloupce ``series``, pokud má kniha sérii, jinak hodnotu sloupce ``title``::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:366
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:367
 msgid "**For expressions**"
 msgstr "**Výrazy for**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:368
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:369
 msgid ""
 "The ``for`` expression iterates over a list of values, processing them one "
 "at a time. The ``list_expression`` must evaluate either to a metadata field "
 "``lookup name`` e.g., ``tags`` or ``#genre``, or to a list of values. The "
 ":ref:`ff_range` generates a list of numbers. If the result is a valid "
 "``lookup name`` then the field's value is fetched and the separator "
-"specified for that field type is used. If the result isn't a valid lookup "
-"name then it is assumed to be a list of values. The list is assumed to be "
-"separated by commas unless the optional keyword ``separator`` is supplied, "
-"in which case the list values must be separated by the result of evaluating "
-"the ``separator_expr``. A separator cannot be used if the list is generated "
-"by ``range()``. Each value in the list is assigned to the specified variable"
-" then the ``expression_list`` is evaluated. You can use ``break`` to jump "
-"out of the loop, and ``continue`` to jump to the beginning of the loop for "
-"the next iteration."
-msgstr "Výraz ``for`` iteruje přes seznam hodnot a zpracovává je po jedné. ``list_expression`` se musí vyhodnotit buď jako ``název vyhledávání`` pole metadat, např. ``tags`` nebo ``#genre``, nebo jako seznam hodnot. :ref:`ff_range` generuje seznam čísel. Pokud je výsledkem platný ``název vyhledávání``, načte se hodnota pole a použije se oddělovač určený pro tento typ pole. Pokud výsledkem není platný název vyhledávání, předpokládá se, že jde o seznam hodnot. Předpokládá se, že seznam je oddělen čárkami, pokud není zadáno volitelné klíčové slovo ``separator``; v takovém případě musí být hodnoty seznamu odděleny výsledkem vyhodnocení ``separator_expr``. Oddělovač nelze použít, pokud seznam generuje ``range()``. Každá hodnota v seznamu se přiřadí zadané proměnné a potom se vyhodnotí ``expression_list``. Pomocí ``break`` můžete vyskočit ze smyčky a pomocí ``continue`` přejít na začátek smyčky pro další iteraci."
+"specified for that field type is used. For ``identifiers`` the values are "
+"the identifier types such as ``isbn``, without the identifiers themselves. "
+"Use ``$identifiers`` as the ``list_expression`` to get ``type:value`` pairs."
+" If the result isn't a valid lookup name then it is assumed to be a list of "
+"values. The list is assumed to be separated by commas unless the optional "
+"keyword ``separator`` is supplied, in which case the list values must be "
+"separated by the result of evaluating the ``separator_expr``. The "
+"``separator_expr`` is a single expression, so an expression using operators "
+"must be enclosed in parentheses, as in ``separator (':' & ':')``. A "
+"separator cannot be used if the list is generated by ``range()``. Each value"
+" in the list is assigned to the specified variable then the "
+"``expression_list`` is evaluated. You can use ``break`` to jump out of the "
+"loop, and ``continue`` to jump to the beginning of the loop for the next "
+"iteration."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:370
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:371
 msgid ""
 "Example: This template removes the first hierarchical name for each value in"
 " Genre (``#genre``), constructing a list with the new names::"
 msgstr "Příklad: Tato šablona odebere z každé hodnoty pole Žánr (``#genre``) první úroveň hierarchického názvu a vytvoří seznam s novými názvy::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:380
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:381
 msgid ""
 "If the original Genre is `History.Military, Science Fiction.Alternate "
 "History, ReadMe` then the template returns `Military, Alternate History, "
@@ -756,7 +768,7 @@ msgid ""
 "value to Genre."
 msgstr "Pokud je původní Žánr `History.Military, Science Fiction.Alternate History, ReadMe`, šablona vrátí `Military, Alternate History, ReadMe`. Tuto šablonu můžete v calibre použít v :guilabel:`Upravit metadata hromadně -> Hledat a nahradit` s položkou :guilabel:`Hledat` nastavenou na ``template`` k odstranění první úrovně hierarchie a přiřazení výsledné hodnoty do pole Žánr."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:383
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:384
 msgid ""
 "Note: the last line in the template, ``new_tags``, isn't strictly necessary "
 "in this case because ``for`` returns the value of the last top_expression in"
@@ -765,46 +777,55 @@ msgid ""
 "``new_tags``."
 msgstr "Poznámka: poslední řádek v šabloně, ``new_tags``, není v tomto případě nezbytně nutný, protože ``for`` vrací hodnotu posledního výrazu top_expression v seznamu výrazů. Hodnotou přiřazení je hodnota jeho výrazu, takže hodnota příkazu ``for`` je to, co bylo přiřazeno do ``new_tags``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:385
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:386
 msgid "**with expressions**"
 msgstr "**Výrazy with**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:387
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:388
 msgid "The ``with`` expression:"
 msgstr "Výraz ``with``:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:389
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:390
 msgid ""
 "changes the current book to the book with calibre book id (an integer) "
 "produced by evaluating the ``top_expression``."
 msgstr "změní aktuální knihu na knihu s ID knihy v calibre (celé číslo) získaným vyhodnocením ``top_expression``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:390
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:391
 msgid "runs the ``expression_list``."
 msgstr "provede ``expression_list``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:391
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:392
 msgid "then resets the current book back to what it was."
 msgstr "potom znovu nastaví jako aktuální původní knihu."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:393
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:394
 msgid ""
 "The ``with`` expression returns the result of the last ``top_expression`` in"
 " the evaluated ``expression_list``, or the empty string if no expression "
 "list was evaluated."
 msgstr "Výraz ``with`` vrátí výsledek posledního ``top_expression`` ve vyhodnoceném ``expression_list`` nebo prázdný řetězec, pokud nebyl vyhodnocen žádný seznam výrazů."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:396
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:397
+msgid ""
+"The ``with`` expression does not check that a book with the id exists. If it"
+" doesn't, the ``expression_list`` is still evaluated and the fields have "
+"default values, for example the title is ``Unknown``. If the id might refer "
+"to a deleted book, check that it exists first, for example with "
+"``book_count('id:' & id, 0)``."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:401
 msgid ""
 "For example, this template returns a list of the titles of each book "
 "selected in the GUI::"
 msgstr "Například tato šablona vrátí seznam názvů všech knih vybraných v GUI::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:408
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:413
 msgid "**Return stmt**"
 msgstr "**Příkaz return**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:410
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:415
 msgid ""
 "Return the value of the ``expression``. If executed in a function then it "
 "returns the value of the expression to the caller. If executed in the "
@@ -812,11 +833,11 @@ msgid ""
 "the value of the expression and exits the template."
 msgstr "Vrátí hodnotu výrazu ``expression``. Pokud se provede ve funkci, vrátí hodnotu výrazu volajícímu. Pokud se provede v nejvnějším kontextu (v šabloně), nastaví hodnotu šablony na hodnotu výrazu a šablonu ukončí."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:412
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:417
 msgid "**Function definition**"
 msgstr "**Definice funkce**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:414
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:419
 msgid ""
 "If you have repeated code in a template then you can put that code into a "
 "local function. The ``def`` keyword starts the definition. It is followed by"
@@ -824,48 +845,49 @@ msgid ""
 "function definition ends with the ``fed`` keyword."
 msgstr "Pokud máte v šabloně opakovaný kód, můžete tento kód vložit do lokální funkce. Klíčové slovo ``def`` zahajuje definici. Za ním následuje název funkce, seznam argumentů a potom kód funkce. Definice funkce končí klíčovým slovem ``fed``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:416
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:421
 msgid ""
 "Arguments are positional. When a function is called the supplied arguments "
 "are matched left to right against the defined parameters, with the value of "
 "the argument assigned to the parameter. It is an error to provide more "
 "arguments than defined parameters. Parameters can have default values, such "
-"as ``a = 25``. If an argument is not supplied for that parameter then the "
-"default value is used, otherwise the parameter is set to the empty string."
-msgstr "Argumenty jsou poziční. Při volání funkce se dodané argumenty párují zleva doprava s definovanými parametry a hodnota argumentu se přiřadí parametru. Zadání většího počtu argumentů, než je definovaných parametrů, je chyba. Parametry mohou mít výchozí hodnoty, například ``a = 25``. Pokud pro daný parametr není argument zadán, použije se výchozí hodnota; pokud žádná výchozí hodnota není, parametr se nastaví na prázdný řetězec."
+"as ``a = 25``. If an argument is not supplied for a parameter then the "
+"parameter is set to its default value, or to the empty string if it has no "
+"default value."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:418
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:423
 msgid "The ``return`` statement can be used in a local function."
 msgstr "Příkaz ``return`` lze použít v lokální funkci."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:420
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:425
 msgid "A function must be defined before it can be used."
 msgstr "Funkce musí být definována předtím, než ji lze použít."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:422
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:427
 msgid ""
 "Example: This template computes an approximate duration in years, months, "
 "and days from a number of days. The function ``to_plural()`` formats the "
 "computed values. Note that the example also uses the ``&`` operator::"
 msgstr "Příklad: Tato šablona vypočítá z počtu dnů přibližnou dobu trvání v letech, měsících a dnech. Funkce ``to_plural()`` formátuje vypočtené hodnoty. Všimněte si, že příklad používá také operátor ``&``::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:437
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:442
 msgid "**Relational operators**"
 msgstr "**Relační operátory**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:439
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:444
 msgid ""
 "Relational operators return ``'1'`` if the comparison is true, otherwise the"
 " empty string (``''``)."
 msgstr "Relační operátory vracejí ``'1'``, pokud je porovnání pravdivé, jinak vracejí prázdný řetězec (``''``)."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:441
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:446
 msgid ""
 "There are two forms of relational operators: string comparisons and numeric "
 "comparisons."
 msgstr "Existují dvě formy relačních operátorů: řetězcová porovnání a číselná porovnání."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:443
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:448
 msgid ""
 "String comparisons do case-insensitive string comparison using lexical "
 "order. The supported string comparison operators are ``==``, ``!=``, ``<``, "
@@ -876,7 +898,7 @@ msgid ""
 "right hand expression. The regular expressions are case-insensitive."
 msgstr "Řetězcová porovnání porovnávají řetězce v lexikálním pořadí bez rozlišení velikosti písmen. Podporované operátory řetězcového porovnání jsou ``==``, ``!=``, ``<``, ``<=``, ``>``, ``>=``, ``in``, ``inlist`` a ``inlist_field``. U operátorů ``in``, ``inlist`` a ``inlist_field`` se výsledek levého výrazu interpretuje jako vzor regulárního výrazu. Tyto operátory jsou pravdivé, pokud regulární výraz z levé strany odpovídá hodnotě pravého výrazu. Regulární výrazy nerozlišují velikost písmen."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:446
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:451
 msgid ""
 "The ``inlist`` operator is true if the left hand regular expression matches "
 "any one of the items in the right hand list where the items in the list are "
@@ -890,7 +912,7 @@ msgid ""
 "``inlist`` because no string conversions or list constructions are done."
 msgstr "Operátor ``inlist`` je pravdivý, pokud regulární výraz na levé straně odpovídá kterékoli položce v seznamu na pravé straně, kde jsou položky seznamu odděleny čárkami. Operátor ``inlist_field`` je pravdivý, pokud regulární výraz na levé straně odpovídá kterékoli položce v poli (sloupci) pojmenovaném pravým výrazem, přičemž se použije oddělovač definovaný pro dané pole. Poznámka: operátor ``inlist_field`` vyžaduje, aby se pravý výraz vyhodnotil na název pole, zatímco operátor ``inlist`` vyžaduje, aby se pravý výraz vyhodnotil na řetězec obsahující seznam oddělený čárkami. Kvůli tomuto rozdílu je ``inlist_field`` podstatně rychlejší než ``inlist``, protože se neprovádějí žádné převody na řetězce ani vytváření seznamů."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:448
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:453
 msgid ""
 "The numeric comparison operators are ``==#``, ``!=#``, ``<#``, ``<=#``, "
 "``>#``, ``>=#``. The left and right expressions must evaluate to numeric "
@@ -898,24 +920,24 @@ msgid ""
 " and the empty string evaluate to the value zero."
 msgstr "Operátory číselného porovnání jsou ``==#``, ``!=#``, ``<#``, ``<=#``, ``>#`` a ``>=#``. Levý a pravý výraz se musí vyhodnotit na číselné hodnoty se dvěma výjimkami: řetězcová hodnota \"None\" (nedefinované pole) i prázdný řetězec se vyhodnotí na hodnotu nula."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:450
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:455
 msgid "Examples:"
 msgstr "Příklady:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:452
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:457
 msgid ""
 "``program: field('series') == 'foo'`` returns ``'1'`` if the book's series "
 "is `foo`, otherwise ``''``."
 msgstr "``program: field('series') == 'foo'`` vrátí ``'1'``, pokud je série knihy `foo`, jinak ``''``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:453
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:458
 msgid ""
 "``program: 'f.o' in field('series')`` returns ``'1'`` if the book's series "
 "matches the regular expression ``f.o`` (e.g., `foo`, `Off Onyx`, etc.), "
 "otherwise ``''``."
 msgstr "``program: 'f.o' in field('series')`` vrátí ``'1'``, pokud série knihy odpovídá regulárnímu výrazu ``f.o`` (např. `foo`, `Off Onyx` atd.), jinak ``''``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:454
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:459
 msgid ""
 "``program: 'science' inlist $#genre`` returns ``'1'`` if any of the values "
 "retrieved from the book's genres match the regular expression ``science``, "
@@ -923,7 +945,7 @@ msgid ""
 "``''``."
 msgstr "``program: 'science' inlist $#genre`` vrátí ``'1'``, pokud některá z hodnot získaných ze žánrů knihy odpovídá regulárnímu výrazu ``science``, např. `Science`, `History of Science`, `Science Fiction` atd., jinak ``''``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:455
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:460
 msgid ""
 "``program: '^science$' inlist $#genre`` returns ``'1'`` if any of the book's"
 " genres exactly match the regular expression ``^science$``, e.g., `Science`,"
@@ -931,21 +953,21 @@ msgid ""
 "don't match."
 msgstr "``program: '^science$' inlist $#genre`` vrátí ``'1'``, pokud některý ze žánrů knihy přesně odpovídá regulárnímu výrazu ``^science$``, např. `Science`, jinak ``''``. Žánry `History of Science` a `Science Fiction` neodpovídají."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:456
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:461
 msgid ""
 "``program: 'asimov' inlist $authors`` returns ``'1'`` if any author matches "
 "the regular expression ``asimov``, e.g., `Asimov, Isaac` or `Isaac Asimov`, "
 "otherwise ``''``."
 msgstr "``program: 'asimov' inlist $authors`` vrátí ``'1'``, pokud některý autor odpovídá regulárnímu výrazu ``asimov``, např. `Asimov, Isaac` nebo `Isaac Asimov`, jinak ``''``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:457
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:462
 msgid ""
 "``program: 'asimov' inlist_field 'authors'`` returns ``'1'`` if any author "
 "matches the regular expression ``asimov``, e.g., `Asimov, Isaac` or `Isaac "
 "Asimov`, otherwise ``''``."
 msgstr "``program: 'asimov' inlist_field 'authors'`` vrátí ``'1'``, pokud některý autor odpovídá regulárnímu výrazu ``asimov``, např. `Asimov, Isaac` nebo `Isaac Asimov`, jinak ``''``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:458
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:463
 msgid ""
 "``program: 'asimov$' inlist_field 'authors'`` returns ``'1'`` if any author "
 "matches the regular expression ``asimov$``, e.g., `Isaac Asimov`, otherwise "
@@ -953,63 +975,63 @@ msgid ""
 "regular expression."
 msgstr "``program: 'asimov$' inlist_field 'authors'`` vrátí ``'1'``, pokud některý autor odpovídá regulárnímu výrazu ``asimov$``, např. `Isaac Asimov`, jinak ``''``. Hodnota `Asimov, Isaac` neodpovídá kvůli kotvě ``$`` v regulárním výrazu."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:459
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:464
 msgid ""
 "``program: if field('series') != 'foo' then 'bar' else 'mumble' fi`` returns"
 " ``'bar'`` if the book's series is not `foo`. Otherwise it returns "
 "``'mumble'``."
 msgstr "``program: if field('series') != 'foo' then 'bar' else 'mumble' fi`` vrátí ``'bar'``, pokud série knihy není `foo`. Jinak vrátí ``'mumble'``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:460
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:465
 msgid ""
 "``program: if field('series') == 'foo' || field('series') == '1632' then "
 "'yes' else 'no' fi`` returns ``'yes'`` if series is either `foo` or `1632`, "
 "otherwise ``'no'``."
 msgstr "``program: if field('series') == 'foo' || field('series') == '1632' then 'yes' else 'no' fi`` vrátí ``'yes'``, pokud je série buď `foo`, nebo `1632`, jinak ``'no'``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:461
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:466
 msgid ""
 "``program: if '^(foo|1632)$' in field('series') then 'yes' else 'no' fi`` "
 "returns ``'yes'`` if series is either `foo` or `1632`, otherwise ``'no'``."
 msgstr "``program: if '^(foo|1632)$' in field('series') then 'yes' else 'no' fi`` vrátí ``'yes'``, pokud je série buď `foo`, nebo `1632`, jinak ``'no'``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:462
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:467
 msgid ""
 "``program: if 11 > 2 then 'yes' else 'no' fi`` returns ``'no'`` because the "
 "``>`` operator does a lexical comparison."
 msgstr "``program: if 11 > 2 then 'yes' else 'no' fi`` vrátí ``'no'``, protože operátor ``>`` provádí lexikální porovnání."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:463
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:468
 msgid ""
 "``program: if 11 ># 2 then 'yes' else 'no' fi`` returns ``'yes'`` because "
 "the ``>#`` operator does a numeric comparison."
 msgstr "``program: if 11 ># 2 then 'yes' else 'no' fi`` vrátí ``'yes'``, protože operátor ``>#`` provádí číselné porovnání."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:465
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:470
 msgid "**Functions in General Program Mode**"
 msgstr "**Funkce v obecném režimu programu**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:467
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:472
 msgid ""
 "See :ref:`template_functions_reference` for the list of functions built into"
 " the template language."
 msgstr "Seznam funkcí zabudovaných do jazyka šablon najdete v sekci :ref:`template_functions_reference`."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:471
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:476
 msgid ""
 "As opposed to :ref:`Single Function Mode <single_mode>`, in General Program "
 "Mode you must specify the first parameter ``value``."
 msgstr "Na rozdíl od :ref:`režimu jedné funkce <single_mode>` musíte v obecném režimu programu zadat první parametr ``value``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:472
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:477
 msgid "All parameters are expression_lists (see the grammar above)."
 msgstr "Všechny parametry jsou seznamy výrazů (``expression_lists``; viz gramatika výše)."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:477
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:482
 msgid "More complex programs in template expressions - Template Program Mode"
 msgstr "Složitější programy ve výrazech šablony - Režim programu šablony"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:479
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:484
 msgid ""
 "`Template Program Mode` (`TPM`) is a blend of :ref:`General Program Mode "
 "<general_mode>` and :ref:`Single Function Mode <single_mode>`. `TPM` differs"
@@ -1021,7 +1043,7 @@ msgid ""
 " Program Mode expression list."
 msgstr "`Režim programu šablony` (`TPM`) je kombinací :ref:`obecného režimu programu <general_mode>` a :ref:`režimu jedné funkce <single_mode>`. `TPM` se od režimu jedné funkce liší tím, že umožňuje psát výrazy šablony, které odkazují na jiná pole metadat, používají vnořené funkce, mění proměnné a provádějí aritmetiku. Od `obecného režimu programu` se liší tím, že šablona je uzavřena mezi znaky ``{`` a ``}`` a nezačíná slovem ``program:``. Programová část šablony je seznam výrazů obecného režimu programu."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:482
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:487
 msgid ""
 "Example: assume you want a template to show the series for a book if it has "
 "one, otherwise show the value of a custom field #genre. You cannot do this "
@@ -1030,44 +1052,44 @@ msgid ""
 "you can, as the following expression demonstrates::"
 msgstr "Příklad: předpokládejme, že chcete, aby šablona zobrazila sérii knihy, pokud ji kniha má, jinak aby zobrazila hodnotu vlastního pole ``#genre``. V :ref:`režimu jedné funkce <single_mode>` to nemůžete udělat, protože ve výrazu šablony nelze odkazovat na jiné pole metadat. V `TPM` to možné je, jak ukazuje následující výraz::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:487
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:492
 msgid "The example shows several things:"
 msgstr "Příklad ukazuje několik věcí:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:489
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:494
 msgid ""
 "`TPM` is used if the expression begins with ``:'`` and ends with ``'}``. "
 "Anything else is assumed to be in :ref:`Single Function Mode <single_mode>`."
 msgstr "`TPM` se použije, pokud výraz začíná ``:'`` a končí ``'}``. U všeho ostatního se předpokládá, že jde o :ref:`režim jedné funkce <single_mode>`."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:491
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:496
 msgid ""
 "If the template contains a prefix and suffix, the expression ends with "
 "``'|`` where the ``|`` is the delimiter for the prefix. Example::"
 msgstr "Pokud šablona obsahuje předponu a příponu, výraz končí ``'|``, kde ``|`` je oddělovač předpony. Příklad::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:495
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:500
 msgid ""
 "Functions must be given all their arguments. For example, the standard "
 "built-in functions must be given the initial parameter ``value``."
 msgstr "Funkcím musí být předány všechny jejich argumenty. Například standardním vestavěným funkcím musí být předán první parametr ``value``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:496
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:501
 msgid ""
 "The variable ``$`` is usable as the ``value`` argument and stands for the "
 "value of the field named in the template, ``series`` in this case."
 msgstr "Proměnnou ``$`` lze použít jako argument ``value`` a představuje hodnotu pole pojmenovaného v šabloně, v tomto případě ``series``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:497
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:502
 msgid "white space is ignored and can be used anywhere within the expression."
 msgstr "bílé znaky jsou ignorovány a lze je použít kdekoli uvnitř výrazu."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:498
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:503
 msgid ""
 "constant strings are enclosed in matching quotes, either ``'`` or ``\"``."
 msgstr "konstantní řetězce se uzavírají do párových uvozovek, buď ``'``, nebo ``\"``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:500
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:505
 msgid ""
 "In `TPM`, using ``{`` and ``}`` characters in string literals can lead to "
 "errors or unexpected results because they confuse the template processor. It"
@@ -1077,11 +1099,11 @@ msgid ""
 "should use `General Program Mode`."
 msgstr "V `TPM` může použití znaků ``{`` a ``}`` v řetězcových literálech vést k chybám nebo neočekávaným výsledkům, protože matou zpracovatele šablon. Ten se je pokouší vykládat jako hranice výrazů šablony, ne jako samotné znaky. V některých případech, ale ne ve všech, můžete ``{`` nahradit ``[[`` a ``}`` nahradit `]]`. Doporučení: pokud váš program obsahuje znaky ``{`` a ``}``, měli byste použít `obecný režim programu`."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:505
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:510
 msgid "Python Template Mode"
 msgstr "Režim pythonové šablony"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:507
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:512
 msgid ""
 "Python Template Mode (PTM) lets you write templates using native Python and "
 "the `calibre API <https://manual.calibre-ebook.com/develop.html#api-"
@@ -1091,25 +1113,25 @@ msgid ""
 "know how to write code in Python using the calibre API."
 msgstr "Režim pythonové šablony (PTM) umožňuje psát šablony pomocí nativního Pythonu a `API calibre <https://manual.calibre-ebook.com/develop.html#api-documentation-for-various-parts-of-calibre>`_. Nejvíce se uplatní databázové API; další výklad je mimo rozsah této příručky. Šablony PTM jsou rychlejší a zvládnou složitější operace, ale musíte umět psát kód v Pythonu s využitím API calibre."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:509
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:514
 msgid "A PTM template begins with:"
 msgstr "Šablona PTM začíná takto:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:527
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:532
 msgid ""
 "You can add the above text to your template using the context menu, usually "
 "accessed with a right click. The comments are not significant and can be "
 "removed. You must use python indenting."
 msgstr "Výše uvedený text můžete do šablony přidat pomocí místní nabídky, která se obvykle otevře kliknutím pravým tlačítkem myši. Komentáře nejsou pro funkci šablony podstatné a lze je odstranit. Musíte používat odsazení podle pravidel Pythonu."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:529
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:534
 msgid ""
 "The context object supports ``str(context)`` that returns a string of the "
 "context's contents, and ``context.attributes`` that returns a list of the "
 "attribute names in the context."
 msgstr "Objekt ``context`` podporuje volání ``str(context)``, které vrací řetězec s obsahem objektu ``context``, a vlastnost ``context.attributes``, která vrací seznam názvů atributů v objektu ``context``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:531
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:536
 msgid ""
 "The ``context.funcs`` attribute allows calling Built-in and User template "
 "functions, and Stored GPM/Python templates, so that you can execute them "
@@ -1118,7 +1140,7 @@ msgid ""
 "name. Examples:"
 msgstr "Atribut ``context.funcs`` umožňuje volat vestavěné a uživatelské funkce šablon a uložené šablony GPM/Python, takže je můžete spouštět přímo ve svém kódu. Funkce se získávají podle svého názvu. Pokud je název v konfliktu s klíčovým slovem Pythonu, přidejte na konec názvu podtržítko. Příklady:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:538
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:543
 msgid ""
 "Here is an example of a PTM template that produces a list of all the authors"
 " for a series. The list is stored in a `Column built from other columns, "
@@ -1130,35 +1152,35 @@ msgid ""
 "then sorted, which is why the template uses author_sort."
 msgstr "Zde je příklad šablony PTM, která vytvoří seznam všech autorů pro danou sérii. Seznam je uložen ve sloupci `Sloupec sestavený z jiných sloupců, chová se jako štítky`. Tento sloupec se zobrazuje v :guilabel:`Podrobnosti o knize` a má zaškrtnutou volbu :guilabel:`na oddělených řádcích` (v :guilabel:`Předvolby->Vzhled a chování->Podrobnosti o knize`). Tato volba vyžaduje, aby byl seznam oddělený čárkami. Aby šablona tento požadavek splnila, převádí čárky ve jménech autorů na středníky a potom vytvoří seznam autorů oddělený čárkami. Autoři se potom seřadí, proto šablona používá ``author_sort``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:559
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:565
 msgid "The output in :guilabel:`Book details` looks like this:"
 msgstr "Výstup v :guilabel:`Podrobnosti o knize` vypadá takto:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:561
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:567
 msgid "E-book conversion dialog"
 msgstr "Dialogové okno převodu e-knihy"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:569
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:575
 msgid "Templates and URLs"
 msgstr "Šablony a URL"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:571
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:577
 msgid "You can use templates to construct URLs. Two cases are described here:"
 msgstr "Šablony můžete použít k sestavování adres URL. Zde jsou popsány dva případy:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:573
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:579
 msgid "Custom column :guilabel:`Book details` search URLs"
 msgstr "Vyhledávací URL vlastního sloupce v :guilabel:`Podrobnosti o knize`"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:574
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:580
 msgid "The calibre URL scheme"
 msgstr "Schéma URL calibre"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:576
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:582
 msgid "**Custom column book details search URLs**"
 msgstr "**Vyhledávací URL vlastního sloupce v Podrobnostech o knize**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:578
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:584
 msgid ""
 "When you create a custom column you can provide a URL to be used in "
 ":guilabel:`Book details` using a template. For example, if you have a custom"
@@ -1167,48 +1189,48 @@ msgid ""
 "`Enumerated`, `Series`, and `Column built from other column` column types."
 msgstr "Při vytváření vlastního sloupce můžete pomocí šablony zadat adresu URL, která se použije v :guilabel:`Podrobnosti o knize`. Pokud máte například vlastní sloupec `Překladatelé`, můžete definovat adresu URL, která otevře web pro překladatele. Vyhledávací URL v Podrobnostech o knize lze zadat pro typy sloupců `Text`, `Text s pevnou sadou povolených hodnot`, `Série` a `Sloupec sestavený z jiných sloupců`."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:580
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:586
 msgid ""
 "When an item with a `search template` is clicked in :guilabel:`Book details`"
 " the template is evaluated. It is provided the normal book metadata. It is "
 "also provided three additional fields:"
 msgstr "Když v :guilabel:`Podrobnosti o knize` kliknete na položku s `vyhledávací šablonou`, šablona se vyhodnotí. Šabloně se předají běžná metadata knihy a také tři další pole:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:582
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:588
 msgid "``item_value``: the value of the clicked item."
 msgstr "``item_value``: hodnota položky, na kterou bylo kliknuto."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:583
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:589
 msgid ""
 "``item_value_quoted``: the value of clicked item, URL-encoded. Special "
 "characters are escaped to make them valid in URLs and spaces are replaced by"
 " ``'+'`` (plus) signs."
 msgstr "``item_value_quoted``: hodnota položky, na kterou bylo kliknuto, zakódovaná pro URL. Speciální znaky jsou zakódovány tak, aby byly v URL platné, a mezery jsou nahrazeny znaky ``'+'`` (znaménko plus)."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:584
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:590
 msgid ""
 "``item_value_no_plus``: the value of clicked item, URL-encoded. Special "
 "characters are escaped to make them valid in URLs and spaces are replaced by"
 " the ``%20``, not plus."
 msgstr "``item_value_no_plus``: hodnota položky, na kterou bylo kliknuto, zakódovaná pro URL. Speciální znaky jsou zakódovány tak, aby byly v URL platné, a mezery jsou nahrazeny hodnotou ``%20``, nikoli znaménkem plus."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:586
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:592
 msgid ""
 "There are several ways to construct the URL. The following use Wikipedia as "
 "an example."
 msgstr "URL lze sestavit několika způsoby. Následující příklady používají Wikipedii."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:588
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:594
 msgid "The simplest is a basic template::"
 msgstr "Nejjednodušší je základní šablona::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:592
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:598
 msgid ""
 "In some cases you might want to do more processing. There are four template "
 "functions you can use, depending on the complexity of the processing."
 msgstr "V některých případech můžete chtít provést další zpracování. Podle složitosti zpracování můžete použít čtyři funkce šablon."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:599
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:605
 msgid ""
 "For example, assume you have a custom column `Translators` "
 "(``#translators``) where the names are `Last name, First name`. You might "
@@ -1216,41 +1238,41 @@ msgid ""
 "You can use the :ref:`ff_make_url` function to do this::"
 msgstr "Předpokládejme například, že máte vlastní sloupec `Překladatelé` (``#translators``), ve kterém jsou jména ve tvaru `Příjmení, jméno`. Při vytváření URL možná budete potřebovat převést jméno do tvaru `Jméno Příjmení`. K tomu můžete použít funkci :ref:`ff_make_url`::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:603
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:609
 msgid ""
 "If we assume that the translator's name is `Boy-Żeleński, Tadeusz` then the "
 "above template produces the link::"
 msgstr "Pokud předpokládáme, že jméno překladatele je `Boy-Żeleński, Tadeusz`, pak výše uvedená šablona vytvoří odkaz::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:607
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:613
 msgid ""
 "Note that the person's first name is now first, the space is now a plus, and"
 " that the non-English characters in the last name are URL-encoded."
 msgstr "Všimněte si, že křestní jméno osoby je nyní na prvním místě, mezera je nyní znaménkem plus a znaky mimo angličtinu v příjmení jsou zakódované pro URL."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:609
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:615
 msgid ""
 "The functions :ref:`ff_make_url_extended`, :ref:`ff_query_string`, and "
 ":ref:`ff_encode_for_url` might be useful depending upon any additional "
 "processing complexity."
 msgstr "Funkce :ref:`ff_make_url_extended`, :ref:`ff_query_string` a :ref:`ff_encode_for_url` mohou být užitečné podle toho, jak složité další zpracování potřebujete."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:611
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:617
 msgid "**The calibre URL scheme**"
 msgstr "**Schéma URL calibre**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:613
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:619
 msgid ""
 "Calibre supports several different URLs to navigate your calibre libraries. "
 "This section shows how to use templates to construct some of the URLs. See "
 ":doc:`url_scheme` for details on the URLs available."
 msgstr "Calibre podporuje několik různých adres URL pro navigaci v knihovnách calibre. Tato část ukazuje, jak pomocí šablon sestavit některé z těchto adres URL. Podrobnosti o dostupných adresách URL najdete v :doc:`url_scheme`."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:616
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:622
 msgid "Switch to a specific library. The syntax of this URL is::"
 msgstr "Přepnutí na konkrétní knihovnu. Syntaxe této URL je::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:620
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:626
 msgid ""
 "``Library_Name`` must be replaced with the name of the calibre library you "
 "wish to open. The library name is shown in the title bar of the window. It "
@@ -1261,40 +1283,40 @@ msgid ""
 ":ref:`ff_to_hex` function, as in the following example::"
 msgstr "``Library_Name`` je třeba nahradit názvem knihovny calibre, kterou chcete otevřít. Název knihovny je zobrazen v záhlaví okna. Jde o jednoduchý název, nikoli o cestu ke knihovně. Musíte ho zapsat tak, jak je zobrazen v záhlaví okna, včetně velikosti písmen. Znak ``_`` (podtržítko) označuje aktuální knihovnu. Pokud název obsahuje mezery nebo speciální znaky, musí být hexadecimálně zakódován pomocí funkce :ref:`ff_to_hex`, jako v následujícím příkladu::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:628
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:634
 msgid "The template generates the URL::"
 msgstr "Šablona vygeneruje URL::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:632
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:638
 msgid ""
 "You can replace the ``current_library_name()`` function with the actual name"
 " of the library, as in::"
 msgstr "Funkci ``current_library_name()`` můžete nahradit skutečným názvem knihovny, například::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:636
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:642
 msgid ""
 "Links to show books. These links select a book in the calibre library. The "
 "syntax for this URL is::"
 msgstr "Odkazy pro zobrazení knih. Tyto odkazy vyberou knihu v knihovně calibre. Syntaxe této URL je::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:640
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:646
 msgid ""
 "The ``book id`` is the numeric calibre id for the book, available to "
 "templates as ``$id``. As above, the library name might need to be hex "
 "encoded. Here is an example::"
 msgstr "``book id`` je číselné ID knihy v calibre, dostupné šablonám jako ``$id``. Stejně jako výše může být nutné název knihovny hexadecimálně zakódovat. Zde je příklad::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:645
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:651
 msgid "It produces the URL::"
 msgstr "Vytvoří URL::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:649
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:655
 msgid ""
 "Searching for books. These links search for books in the specified calibre "
 "library. The syntax for this URL is::"
 msgstr "Vyhledávání knih. Tyto odkazy vyhledají knihy v zadané knihovně calibre. Syntaxe této URL je::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:654
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:660
 msgid ""
 "where `query` is any valid calibre search expression. You must hex encode "
 "any query containing spaces or special characters, which generally means all"
@@ -1303,38 +1325,38 @@ msgid ""
 "constructs a search URL for that expression::"
 msgstr "kde `query` je libovolný platný vyhledávací výraz calibre. Každý dotaz obsahující mezery nebo speciální znaky musíte hexadecimálně zakódovat, což obecně znamená všechny dotazy. Například vyhledávací výraz calibre pro hledání hierarchického štítku začínajícího na 'AA' je ``tags:\"=.AA\"``. Tato šablona sestaví vyhledávací URL pro tento výraz::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:660
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:666
 msgid "The resulting URL is::"
 msgstr "Výsledná URL je::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:664
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:670
 msgid ""
 "Here is an example of the same URL built using the "
-":ref:``ff_make_url_extended`` function instead of :ref:`ff_strcat`::"
-msgstr "Zde je příklad stejné URL sestavené pomocí funkce :ref:`ff_make_url_extended` místo :ref:`ff_strcat`::"
+":ref:`ff_make_url_extended` function instead of :ref:`ff_strcat`::"
+msgstr "Zde je příklad stejné adresy URL sestavené pomocí funkce :ref:`ff_make_url_extended` namísto funkce :ref:`ff_strcat`::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:669
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:675
 msgid ""
 "Open a book details window on a book in some library. The syntax for this "
 "URL is::"
 msgstr "Otevření okna Podrobnosti o knize pro knihu v některé knihovně. Syntaxe této URL je::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:673
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:679
 msgid "An example template is::"
 msgstr "Ukázková šablona je::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:677
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:694
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:683
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:700
 msgid "which produces the URL::"
 msgstr "která vytvoří URL::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:681
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:687
 msgid ""
 "Open the notes associated with an author/series/etc. The syntax of the URL "
 "is::"
 msgstr "Otevření poznámek přidružených k autorovi, sérii atd. Syntaxe URL je::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:686
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:692
 msgid ""
 "``Field_Name`` is the lookup name of the field. If the field is a custom "
 "column then replace the ``#`` character with an underscore (``_``). "
@@ -1345,11 +1367,11 @@ msgid ""
 " field ``#authtest``::"
 msgstr "``Field_Name`` je název vyhledávání daného pole. Pokud je pole vlastním sloupcem, nahraďte znak ``#`` podtržítkem (``_``). ``Item_Id`` je interní číselné ID hodnoty v poli. Neexistuje funkce šablony, která by vracela ``Item_Id``, takže šablony obvykle použijí druhou podobu, ``Hex_Encoded_Item_Name``. Zde je ukázková šablona, která otevře poznámku pro osobu ``Boy-Żeleński, Tadeusz`` v poli ``#authtest``::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:700
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:706
 msgid "Stored templates"
 msgstr "Uložené šablony"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:702
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:708
 msgid ""
 "Both :ref:`General Program Mode <general_mode>` and :ref:`Python Template "
 "Mode <python_mode>` support saving templates and calling those templates "
@@ -1361,24 +1383,24 @@ msgid ""
 "template is named ``foo``:"
 msgstr "Jak :ref:`obecný režim programu <general_mode>`, tak :ref:`režim pythonové šablony <python_mode>` podporují ukládání šablon a volání těchto šablon z jiné šablony, podobně jako při volání uložených funkcí. Šablony ukládáte pomocí :guilabel:`Předvolby->Rozšířené->Funkce šablony`. Další informace jsou uvedeny v tomto dialogu. Šablonu voláte stejně jako funkci a podle potřeby jí předáváte poziční argumenty. Argumentem může být libovolný výraz. Příklady volání šablony za předpokladu, že uložená šablona se jmenuje ``foo``:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:704
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:710
 msgid "``foo()`` -- call the template passing no arguments."
 msgstr "``foo()`` -- zavolá šablonu bez předání argumentů."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:705
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:711
 msgid ""
 "``foo(a, b)`` call the template passing the values of the two variables "
 "``a`` and ``b``."
 msgstr "``foo(a, b)`` zavolá šablonu a předá jí hodnoty dvou proměnných ``a`` a ``b``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:706
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:712
 msgid ""
 "``foo(if field('series') then field('series_index') else 0 fi)`` -- if the "
 "book has a ``series`` then pass the ``series_index``, otherwise pass the "
 "value ``0``."
 msgstr "``foo(if field('series') then field('series_index') else 0 fi)`` -- pokud má kniha hodnotu v poli ``series``, předá se ``series_index``, jinak se předá hodnota ``0``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:708
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:714
 msgid ""
 "In GPM you retrieve the arguments passed in the call to the stored template "
 "using the ``arguments`` function. It both declares and initializes local "
@@ -1391,31 +1413,31 @@ msgid ""
 "``alternate``::"
 msgstr "V GPM načtete argumenty předané při volání uložené šablony pomocí funkce ``arguments``. Ta zároveň deklaruje a inicializuje lokální proměnné, fakticky tedy parametry. Proměnné jsou poziční; získají hodnotu argumentu zadaného ve volání na stejné pozici. Pokud odpovídající argument ve volání zadán není, funkce ``arguments`` přiřadí této proměnné zadanou výchozí hodnotu. Pokud výchozí hodnota neexistuje, proměnná se nastaví na prázdný řetězec. Například následující funkce ``arguments`` deklaruje dvě proměnné, ``key`` a ``alternate``::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:712
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:718
 msgid "Examples, again assuming the stored template is named ``foo``:"
 msgstr "Příklady, opět za předpokladu, že uložená šablona se jmenuje ``foo``:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:714
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:720
 msgid ""
 "``foo('#myseries')`` -- argument ``key`` is assigned the value "
 "``'myseries'`` and the argument ``alternate`` is assigned the default value "
 "``'series'``."
 msgstr "``foo('#myseries')`` -- proměnné ``key`` se přiřadí hodnota ``'#myseries'`` a proměnné ``alternate`` výchozí hodnota ``'series'``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:715
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:721
 msgid ""
 "``foo('series', '#genre')`` the variable ``key`` is assigned the value "
 "``'series'`` and the variable ``alternate`` is assigned the value "
 "``'#genre'``."
 msgstr "``foo('series', '#genre')`` proměnné ``key`` se přiřadí hodnota ``'series'`` a proměnné ``alternate`` hodnota ``'#genre'``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:716
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:722
 msgid ""
 "``foo()`` -- the variable ``key`` is assigned the empty string and the "
 "variable ``alternate`` is assigned the value ``'series'``."
 msgstr "``foo()`` -- proměnné ``key`` se přiřadí prázdný řetězec a proměnné ``alternate`` hodnota ``'series'``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:718
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:724
 msgid ""
 "In PTM the arguments are passed in the ``arguments`` parameter, which is a "
 "list of strings. There isn't any way to specify default values. You must "
@@ -1423,7 +1445,7 @@ msgid ""
 "arguments is what you expect."
 msgstr "V PTM se argumenty předávají v atributu ``arguments``, což je seznam řetězců. Výchozí hodnoty nelze nijak zadat. Musíte zkontrolovat délku seznamu ``arguments``, abyste měli jistotu, že počet argumentů odpovídá tomu, co očekáváte."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:720
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:726
 msgid ""
 "An easy way to test stored templates is using the ``Template tester`` "
 "dialog. For ease of access give it a keyboard shortcut in "
@@ -1432,11 +1454,11 @@ msgid ""
 "rapidly between the tester and editing the stored template's source code."
 msgstr "Uložené šablony lze snadno testovat pomocí dialogu ``Testovač šablon``. Pro snadný přístup mu přiřaďte klávesovou zkratku v :guilabel:`Předvolby->Rozšířené->Klávesové zkratky->Testovač šablon`. Přiřazení zkratky dialogu ``Uložené šablony`` vám pomůže rychleji přepínat mezi testovačem a úpravami zdrojového kódu uložené šablony."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:723
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:729
 msgid "Providing additional information to templates"
 msgstr "Předávání dodatečných informací šablonám"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:725
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:731
 msgid ""
 "A developer can choose to pass additional information to the template "
 "processor, such as application-specific book metadata or information about "
@@ -1444,11 +1466,11 @@ msgid ""
 "information and use it during the evaluation."
 msgstr "Vývojář může zpracovateli šablon předat dodatečné informace, například metadata knih specifická pro aplikaci nebo informace o tom, co je po zpracovateli požadováno. Šablona k těmto informacím může přistupovat a použít je během vyhodnocování."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:727
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:733
 msgid "**Developer: how to pass additional information**"
 msgstr "**Vývojář: jak předat dodatečné informace**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:729
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:735
 msgid ""
 "The additional information is a Python dictionary containing pairs "
 "``variable_name: variable_value`` where the values must be strings. The "
@@ -1459,24 +1481,24 @@ msgid ""
 "underscore."
 msgstr "Dodatečné informace jsou slovník Pythonu obsahující dvojice ``variable_name: variable_value``, kde hodnoty musí být řetězce. Šablona může ke slovníku přistupovat tak, že vytvoří lokální proměnné šablony s názvem ``variable_name`` obsahující hodnotu ``variable_value``. Uživatel název nemůže změnit, proto je nejlepší použít názvy, které nebudou kolidovat s jinými lokálními proměnnými šablony, například přidáním podtržítka na začátek názvu."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:731
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:737
 msgid ""
 "This dictionary is passed to the template processor (the ``formatter``) "
 "using the named parameter ``global_vars=your_dict``. The full method "
 "signature is::"
 msgstr "Tento slovník se předává zpracovateli šablon (``formatter``) pomocí pojmenovaného parametru ``global_vars=your_dict``. Úplná signatura metody je::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:739
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:745
 msgid "**Template writer: how to access the additional information**"
 msgstr "**Autor šablony: jak přistupovat k dodatečným informacím**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:741
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:747
 msgid ""
 "You access the additional information (the ``globals`` dictionary) in a "
 "template using the template function::"
 msgstr "K dodatečným informacím (slovníku ``globals``) v šabloně přistupujete pomocí funkce šablony::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:745
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:751
 msgid ""
 "where ``id`` is any legal variable name. This function checks whether the "
 "additional information provided by the developer contains the name. If it "
@@ -1488,13 +1510,13 @@ msgid ""
 "the local variable."
 msgstr "kde ``id`` je libovolný platný název proměnné. Tato funkce zkontroluje, zda dodatečné informace poskytnuté vývojářem obsahují daný název. Pokud ano, funkce přiřadí poskytnutou hodnotu lokální proměnné šablony s tímto názvem. Pokud název v dodatečných informacích není a je zadán ``expression``, vyhodnotí se ``expression`` a výsledek se přiřadí lokální proměnné. Pokud není zadána ani hodnota, ani výraz, funkce přiřadí lokální proměnné prázdný řetězec (``''``)."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:747
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:753
 msgid ""
 "A template can set a value in the ``globals`` dictionary using the template "
 "function::"
 msgstr "Šablona může nastavit hodnotu ve slovníku ``globals`` pomocí funkce šablony::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:751
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:757
 msgid ""
 "This function sets the ``globals`` dictionary key:value pair ``id:value`` "
 "where ``value`` is the value of the template local variable ``id``. If that "
@@ -1502,11 +1524,11 @@ msgid ""
 "evaluating ``expression``."
 msgstr "Tato funkce nastaví ve slovníku ``globals`` dvojici klíč:hodnota ``id:value``, kde ``value`` je hodnota lokální proměnné šablony ``id``. Pokud tato lokální proměnná neexistuje, nastaví se ``value`` na výsledek vyhodnocení ``expression``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:754
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:760
 msgid "Notes on the difference between modes"
 msgstr "Poznámky k rozdílům mezi režimy"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:756
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:762
 msgid ""
 "The three program modes, :ref:`Single Function Mode <single_mode>` (SFM), "
 ":ref:`Template Program Mode <template_mode>` (`TPM`), and :ref:`General "
@@ -1514,51 +1536,51 @@ msgid ""
 "be 'simple' so it hides a lot of programming language bits."
 msgstr "Tři režimy programu, :ref:`režim jedné funkce <single_mode>` (SFM), :ref:`režim programu šablony <template_mode>` (`TPM`) a :ref:`obecný režim programu <general_mode>` (`GPM`), fungují odlišně. SFM má být „jednoduchý“, proto skrývá mnoho částí programovacího jazyka."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:758
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:764
 msgid "Differences:"
 msgstr "Rozdíly:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:760
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:766
 msgid ""
 "In SFM the value of the column is always passed as an 'invisible' first "
 "argument to a function included in the template."
 msgstr "V SFM se hodnota sloupce vždy předává jako „neviditelný“ první argument funkci obsažené v šabloně."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:761
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:767
 msgid ""
 "SFM doesn't support the difference between variables and strings; all values"
 " are strings."
 msgstr "SFM nerozlišuje mezi proměnnými a řetězci; všechny hodnoty jsou řetězce."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:762
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:768
 msgid ""
 "The following SFM template returns either the series name or the string \"no"
 " series\"::"
 msgstr "Následující šablona SFM vrátí buď název série, nebo řetězec „no series“::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:766
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:772
 msgid "The equivalent template in `TPM` is ::"
 msgstr "Ekvivalentní šablona v `TPM` je ::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:770
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:776
 msgid "The equivalent template in `GPM` is::"
 msgstr "V `GPM` by to vypadalo takto::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:774
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:780
 msgid ""
 "The first argument to ``ifempty`` is the value of the field ``series``. The "
 "second argument is the string ``no series``. In SFM the first argument, the "
 "value of the field, is automatically passed (the invisible argument)."
 msgstr "První argument funkce ``ifempty`` je hodnota pole ``series``. Druhý argument je řetězec ``no series``. V SFM se první argument, hodnota pole, předává automaticky (neviditelný argument)."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:775
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:781
 msgid ""
 "Several template functions, for example ``booksize()`` and "
 "``current_library_name()``, take no arguments. Because of the 'invisible "
 "argument' you cannot use these functions in SFM."
 msgstr "Několik funkcí šablony, například ``booksize()`` a ``current_library_name()``, nepřijímá žádné argumenty. Kvůli „neviditelnému argumentu“ tyto funkce nelze v SFM použít."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:776
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:782
 msgid ""
 "Nested functions, where a function calls another function to compute an "
 "argument, cannot be used in SFM. For example this template, intended to "
@@ -1566,17 +1588,17 @@ msgid ""
 "SFM::"
 msgstr "Vnořené funkce, kdy funkce volá jinou funkci pro výpočet argumentu, nelze v SFM použít. Například tato šablona, která má vrátit prvních 5 znaků hodnoty série převedených na velká písmena, nebude v SFM fungovat::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:780
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:786
 msgid ""
 "`TPM` and `GPM` support nested functions. The above template in `TPM` would "
 "be::"
 msgstr "`TPM` a `GPM` podporují vnořené funkce. Výše uvedená šablona v `TPM` by vypadala takto::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:784
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:790
 msgid "In `GPM` it would be::"
 msgstr "V `GPM` by to vypadalo takto::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:788
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:794
 msgid ""
 "As noted in the above :ref:`Template Program Mode <template_mode>` section, "
 "using ``{`` and ``}`` characters in `TPM` string literals can lead to errors"
@@ -1587,11 +1609,11 @@ msgid ""
 "`General Program Mode`."
 msgstr "Jak je uvedeno výše v části :ref:`režim programu šablony <template_mode>`, použití znaků ``{`` a ``}`` v řetězcových literálech `TPM` může vést k chybám nebo neočekávaným výsledkům, protože matou zpracovatele šablon. Ten se je pokouší zpracovat jako hranice šablony, ne jako znaky. V některých případech, ale ne ve všech, můžete ``{`` nahradit ``[[`` a ``}`` nahradit `]]`. Obecně platí, že pokud váš program obsahuje znaky ``{`` a ``}``, měli byste použít `obecný režim programu`."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:792
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:798
 msgid "User-defined Python template functions"
 msgstr "Uživatelsky definované pythonové funkce šablon"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:794
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:800
 msgid ""
 "You can add your own Python functions to the template processor. Such "
 "functions can be used in any of the three template programming modes. The "
@@ -1603,98 +1625,102 @@ msgid ""
 "template does."
 msgstr "Do zpracovatele šablon můžete přidat vlastní pythonové funkce. Takové funkce lze použít v kterémkoliv ze tří programovacích režimů šablon. Funkce se přidávají v :guilabel:`Předvolby -> Rozšířené -> Funkce šablony`. Pokyny jsou uvedeny v tomto dialogu. Všimněte si, že k podobnému účelu můžete použít také `pythonové šablony`. Protože volání uživatelsky definovaných funkcí je rychlejší než volání pythonové šablony, mohou být uživatelsky definované funkce efektivnější v závislosti na složitosti toho, co funkce nebo šablona dělá."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:797
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:803
 msgid "Special notes for using templates in different contexts"
 msgstr "Speciální poznámky k používání šablon v různých kontextech"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:799
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:805
 msgid ""
 "In the GUI (:guilabel:`Columns made from other columns` and "
 ":guilabel:`Template searches`):"
 msgstr "V GUI (:guilabel:`Sloupce sestavené z jiných sloupců` a :guilabel:`Vyhledávání pomocí šablon`):"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:801
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:807
 msgid "GPM templates work as before."
 msgstr "Šablony GPM fungují stejně jako dříve."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:802
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:808
 msgid "Python templates have full access to the calibre database."
 msgstr "Pythonové šablony mají plný přístup k databázi calibre."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:804
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:810
 msgid "In icon rules:"
 msgstr "V pravidlech ikon:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:806
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:812
 msgid ""
 "icon rule templates have no book data so field-based functions such as "
 ":ref:`ff_format_date_field`, :ref:`ff_list_count_field`, and "
 ":ref:`ff_check_yes_no` won't work."
 msgstr "Šablony pravidel ikon nemají k dispozici data knihy, takže funkce založené na polích, jako jsou :ref:`ff_format_date_field`, :ref:`ff_list_count_field` a :ref:`ff_check_yes_no`, nebudou fungovat."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:808
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:814
 msgid "In the Content server:"
 msgstr "V Serveru s obsahem:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:810
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:816
 msgid ""
 "Templates have access to the new API but not the old API (LibraryDatabase)."
 msgstr "Šablony mají přístup k novému API, ale ne ke starému API (LibraryDatabase)."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:811
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:817
 msgid ""
 "Because of the above, the following formatter functions are not guaranteed "
 "to work in GPM templates (composite columns, icon rules, etc) and should be "
 "avoided if you use the content server:"
 msgstr "Z výše uvedeného důvodu není zaručeno, že následující funkce formatteru budou fungovat v šablonách GPM (složené sloupce, pravidla ikon atd.), a pokud používáte server s obsahem, měli byste se jim vyhnout:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:813
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:819
 msgid ":ref:`ff_connected_device_name`"
 msgstr ":ref:`ff_connected_device_name`"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:814
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:820
 msgid ":ref:`ff_connected_device_uuid`"
 msgstr ":ref:`ff_connected_device_uuid`"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:815
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:821
 msgid ":ref:`ff_current_virtual_library_name`"
 msgstr ":ref:`ff_current_virtual_library_name`"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:816
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:822
 msgid ":ref:`ff_is_marked`"
 msgstr ":ref:`ff_is_marked`"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:817
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:823
 msgid ":ref:`ff_virtual_libraries`"
 msgstr ":ref:`ff_virtual_libraries`"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:820
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:826
 msgid "Special notes for save/send templates"
 msgstr "Speciální poznámky k šablonám pro uložení/odeslání"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:822
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:828
 msgid ""
 "Special processing is applied when a template is used in a :guilabel:`Save "
 "to disk` or :guilabel:`Send to device` template. The values of the fields "
 "are cleaned, replacing characters that are special to file systems with "
 "underscores, including slashes. This means that field text cannot be used to"
-" create folders. However, slashes are not changed in prefix or suffix "
-"strings, so slashes in these strings will cause folders to be created. "
-"Because of this, you can create variable-depth folder structure."
-msgstr "Při použití šablony jako šablony pro :guilabel:`Uložit na disk` nebo :guilabel:`Odeslat do zařízení` se použije speciální zpracování. Hodnoty polí se vyčistí tak, že znaky se speciálním významem pro systémy souborů, včetně lomítek, se nahradí podtržítky. To znamená, že text pole nelze použít k vytváření složek. Lomítka se však nemění v řetězcích předpony nebo přípony, takže lomítka v těchto řetězcích způsobí vytvoření složek. Díky tomu můžete vytvořit strukturu složek s proměnlivou hloubkou."
+" create folders. This cleaning is not done for values obtained with "
+":ref:`ff_raw_field` or its ``$$`` shorthand, so slashes in those values will"
+" cause folders to be created. To prevent this, replace the slashes, for "
+"example with ``re(raw_field('title'), '/', '_')``. However, slashes are not "
+"changed in prefix or suffix strings, so slashes in these strings will cause "
+"folders to be created. Because of this, you can create variable-depth folder"
+" structure."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:824
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:830
 msgid ""
 "For example, assume we want the folder structure `series/series_index - "
 "title`, with the caveat that if series does not exist, then the title should"
 " be in the top folder. The template to do this is::"
 msgstr "Předpokládejme například, že chceme strukturu složek `series/series_index - title`, s tím omezením, že pokud série neexistuje, má být název knihy v nejvyšší složce. Šablona pro tento účel je::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:828
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:834
 msgid "The slash and the hyphen appear only if series is not empty."
 msgstr "Lomítko a spojovník se zobrazí pouze v případě, že pole series není prázdné."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:830
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:836
 msgid ""
 "The lookup function lets us do even fancier processing. For example, assume "
 "that if a book has a series, then we want the folder structure "
@@ -1704,25 +1730,25 @@ msgid ""
 "paths, depending on the value of series."
 msgstr "Funkce lookup umožňuje ještě propracovanější zpracování. Předpokládejme například, že pokud má kniha sérii, chceme strukturu složek `series/series index - title.fmt`. Pokud kniha sérii nemá, chceme strukturu složek `genre/author_sort/title.fmt`. Pokud kniha nemá žánr, chceme použít hodnotu 'Unknown'. Chceme dvě zcela odlišné cesty v závislosti na hodnotě pole series."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:832
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:838
 msgid "To accomplish this, we:"
 msgstr "Abychom toho dosáhli, provedeme toto:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:834
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:840
 msgid ""
 "Create a composite field (give it lookup name #aa) containing "
 "``{series}/{series_index} - {title}``. If the series is not empty, then this"
 " template will produce `series/series_index - title`."
 msgstr "Vytvořte složené pole (dejte mu název vyhledávání #aa) obsahující ``{series}/{series_index} - {title}``. Pokud série není prázdná, tato šablona vytvoří `series/series_index - title`."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:835
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:841
 msgid ""
 "Create a composite field (give it lookup name #bb) containing "
 "``{#genre:ifempty(Unknown)}/{author_sort}/{title}``. This template produces "
 "`genre/author_sort/title`, where an empty genre is replaced with `Unknown`."
 msgstr "Vytvořte složené pole (dejte mu název vyhledávání #bb) obsahující ``{#genre:ifempty(Unknown)}/{author_sort}/{title}``. Tato šablona vytvoří `genre/author_sort/title`, kde se prázdný žánr nahradí hodnotou `Unknown`."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:836
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:842
 msgid ""
 "Set the save template to ``{series:lookup(.,#aa,#bb)}``. This template "
 "chooses composite field ``#aa`` if series is not empty and composite field "
@@ -1730,35 +1756,35 @@ msgid ""
 "paths, depending on whether or not `series` is empty."
 msgstr "Nastavte šablonu pro uložení na ``{series:lookup(.,#aa,#bb)}``. Tato šablona vybere složené pole ``#aa``, pokud pole series není prázdné, a složené pole ``#bb``, pokud je pole series prázdné. Máme tedy dvě zcela odlišné cesty pro uložení podle toho, zda je pole `series` prázdné."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:839
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:845
 msgid "Tips"
 msgstr "Rady"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:841
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:847
 msgid ""
 "Use the Template Tester to test templates. Add the tester to the context "
 "menu for books in the library and/or give it a keyboard shortcut."
 msgstr "K testování šablon použijte Testovač šablon. Přidejte testovač do místní nabídky knih v knihovně nebo mu přiřaďte klávesovou zkratku, případně obojí."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:842
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:848
 msgid ""
 "Templates can use other templates by referencing composite columns built "
 "with the desired template. Alternatively, you can use Stored Templates."
 msgstr "Šablony mohou používat jiné šablony prostřednictvím odkazů na složené sloupce sestavené požadovanou šablonou. Případně můžete použít uložené šablony."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:843
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:849
 msgid ""
 "In a plugboard, you can set a field to empty (or whatever is equivalent to "
 "empty) by using the special template ``{}``. This template will always "
 "evaluate to an empty string."
 msgstr "V zásuvném panelu můžete pole nastavit na prázdnou hodnotu (nebo na ekvivalent prázdné hodnoty) pomocí speciální šablony ``{}``. Tato šablona se vždy vyhodnotí jako prázdný řetězec."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:844
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:850
 msgid ""
 "The technique described above to show numbers even if they have a zero value"
 " works with the standard field series_index."
 msgstr "Výše popsaná technika pro zobrazení čísel i tehdy, když mají nulovou hodnotu, funguje se standardním polem series_index."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:849
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:855
 msgid "Template function reference"
 msgstr "Referenční příručka funkcí šablon"

@@ -43,7 +43,9 @@ Examples:
 
 Example::
 
-    <[^<>]+> to select an HTML tag
+    <[^<>]+> to select a simple HTML tag, with no angle brackets inside quoted attribute values
+
+    <(?:[^<>"']|"[^"]*"|'[^']*')+> to select an HTML tag, even if a quoted attribute value contains angle brackets
 
 Shorthand character classes
 ---------------------------
@@ -52,18 +54,23 @@ Shorthand character classes
 | **Representation**  | **Class**                                                                     |
 |                     |                                                                               |
 +---------------------+-------------------------------------------------------------------------------+
-| ``\d``              | A digit (same as ``[0-9]``)                                                   |
+| ``\d``              | A Unicode decimal digit. Use ``[0-9]`` to match only ASCII digits             |
 +---------------------+-------------------------------------------------------------------------------+
-| ``\D``              | Any non-numeric character (same as ``[^0-9]``)                                |
+| ``\D``              | Any character that is not a Unicode decimal digit                             |
 +---------------------+-------------------------------------------------------------------------------+
-| ``\w``              | An alphanumeric character (``[a-zA-Z0-9]``) including characters with accent  |
-|                     | mark and ligatures                                                            |
+| ``\w``              | A Unicode word character, including letters, decimal digits, combining marks  |
+|                     | and connector punctuation such as the underscore. Use ``[a-zA-Z0-9_]`` to     |
+|                     | match only ASCII word characters                                              |
 +---------------------+-------------------------------------------------------------------------------+
 | ``\W``              | Any “non-word” character                                                      |
 +---------------------+-------------------------------------------------------------------------------+
-| ``\s``              | Space, non-breaking space, tab, carriage return                               |
+| ``\s``              | Any whitespace character, including space, non-breaking space, tab, carriage  |
+|                     | return and line feed (newline)                                                |
 +---------------------+-------------------------------------------------------------------------------+
 | ``\S``              | Any “non-whitespace” character                                                |
++---------------------+-------------------------------------------------------------------------------+
+| ``\h``              | Horizontal whitespace, such as space, non-breaking space and tab, but not     |
+|                     | line breaks. Useful to replace spaces while preserving line breaks            |
 +---------------------+-------------------------------------------------------------------------------+
 | ``.``               | Any character except newline. Use the “dot all” checkbox or the ``(?s)``      |
 |                     | regexp modifier to include the newline character.                             |
@@ -129,7 +136,13 @@ Method 2
 
 ``"Blabla"\K|(Blabla)``
 
-selects Blabla, in the strings Blabla or "Blabla or Blabla", but not in "Blabla".
+captures Blabla, in the strings Blabla or "Blabla or Blabla", but not in "Blabla".
+Note that, unlike Method 1, the first alternative still produces a match: ``\K``
+resets the start of the match to its end, leaving an empty match right after
+the excluded text. So this method is not suitable for replacing text. For
+example, using :guilabel:`Replace all` with ``X`` on the text ``"Blabla" Blabla``
+gives ``"Blabla"X X`` rather than ``"Blabla" X``. Use Method 1 to exclude text
+from replacement.
 
 Anchors
 -------
@@ -138,9 +151,11 @@ An anchor is a way to match a logical location in a string, rather than a
 character. The most useful anchors for text processing are:
 
   ``\b``
-     Designates a word boundary, i.e. a transition from space to non-space
-     character. For example, you can use ``\bsurd`` to match ``the surd`` but
-     not ``absurd``.
+     Designates a word boundary, i.e. a transition between a word character
+     (see ``\w`` above) and a non-word character such as a space or
+     punctuation, without consuming any character. For example, you can use
+     ``\bsurd`` to match ``the surd`` or ``(surd)`` but not ``absurd``. To
+     require a preceding whitespace character, use ``(?<=\s)surd``.
 
   ``^``
      Matches the start of a line (in multi-line mode, which is the
@@ -214,9 +229,13 @@ position. Therefore, on the string 123, the pattern ``(?<=\d)\d`` (a digit prece
 by a digit) should, in theory, select 2 and 3. On the other hand, ``\d\K\d`` can
 only select 2, because the starting position after the first selection is
 immediately before 3, and there are not enough digits for a second match.
-Similarly, ``\d(\d)`` only captures 2. In calibre's regexp engine practice, the
-positive lookbehind behaves in the same way, and selects only 2, contrary to
-theory.
+Similarly, ``\d(\d)`` only captures 2. In practice, in the calibre editor,
+successive forward :guilabel:`Find` operations with the positive lookbehind
+select only 2.
+However, when the full text is searched at once, as with :guilabel:`Count` or
+:guilabel:`Replace all`, the lookbehind matches both 2 and 3, as in theory. For
+example, replacing all matches of ``(?<=\d)\d`` with X gives 1XX, while doing
+the same with ``\d\K\d`` gives 1X3.
 
 Groups can be placed inside lookarounds, but capture is rarely useful.
 Nevertheless, if it is useful, it will be necessary to be very careful in the
@@ -229,7 +248,12 @@ Example of negative lookahead:
 
 ``(?![^<>{}]*[>}])``
 
-Placed at the end of the pattern prevents selecting within a tag or a style embedded in the file.
+Placed at the end of the pattern, it tries to prevent selecting within a tag or a style embedded in the file.
+Note that this is only a heuristic: an opening curly brace stops the lookahead before it reaches the closing
+delimiter. For example, with ``red(?![^<>{}]*[>}])``, the word ``red`` is still matched in the CSS selector
+``.red { font-weight: bold; }`` and in the attribute of ``<p title="red {sample}">``. So check the matches
+before using :guilabel:`Replace all` on a whole file. To replace words only in prose, you can mark the text
+to search in, and search only within the :guilabel:`Marked text`.
 
 Whenever possible, it is always better to "anchor" the lookarounds, to reduce
 the number of steps necessary to obtain the result.
@@ -258,7 +282,7 @@ do, and we call ourselves. Then we have a pattern like::
 
 To select a string between double quotation marks without stopping on an embedded string::
 
-    “((?>[^“”]+|(?R))*[^“”]+)”
+    “(?>[^“”]+|(?R))*”
 
 This template can also be used to modify pairs of tags that can be
 embedded, such as ``<div>`` tags.
@@ -297,6 +321,10 @@ Seven other meta-characters do not need to be preceded by a backslash (but can
 be without any other consequence)::
 
     { } ! < > = :
+
+The exception is when curly braces form a repetition count. In ``x{2}``, the
+braces specify a repetition count and the pattern matches ``xx``. To search for
+the literal text ``x{2}``, use ``x\{2\}``.
 
 
 Special characters lose their status if they are used inside a class (between

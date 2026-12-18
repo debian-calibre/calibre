@@ -32,10 +32,11 @@ from calibre.prints import debug_print
 from calibre.ptempfile import PersistentTemporaryFile, TemporaryDirectory, better_mktemp
 from calibre.utils.config_base import prefs
 from calibre.utils.date import parse_date
+from calibre.utils.filenames import is_path_inside
 from calibre.utils.localization import _
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Sequence
+    from collections.abc import Callable, Iterable, Iterator, Sequence
 
     import apsw
     import bs4
@@ -144,11 +145,43 @@ def imageid_keep_ext_dot(ImageID: str) -> str:
     return stem.replace('.', '_') + sep + ext if sep else ImageID
 
 
+def device_db_rows[T](cursor: Iterable[T]) -> Iterator[T]:
+    """
+    Iterate over the rows of cursor, reporting text that is not valid UTF-8,
+    which only a corrupted device database has, to the user
+    """
+    rows = iter(cursor)
+    while True:
+        try:
+            row = next(rows)
+        except StopIteration:
+            return
+        except UnicodeDecodeError as e:
+            from calibre.devices.errors import UserFeedback
+
+            raise UserFeedback(
+                _('The Kobo database is corrupted - See details'),
+                _(
+                    'The database on your Kobo has text that is not valid, which means it is corrupted.'
+                    ' Log out of the Kobo and log in again to make it rebuild its database.'
+                )
+                + f'\n\n{e}',
+                UserFeedback.ERROR,
+            ) from e
+        yield row
+
+
 def any_in(haystack: str, *needles: str) -> bool:
     return any(n in haystack for n in needles)
 
 
 GENERIC_GUI_NAME = 'Kobo eReader'
+
+
+def safe_image_id(image_id: str) -> str:
+    "The ImageId comes from the database on the device, make sure it is a single path component"
+    ans = image_id.replace('/', '_').replace('\\', '_')
+    return '_' if ans in ('', '.', '..') else ans
 
 
 class KOBO(USBMS):
@@ -237,7 +270,7 @@ class KOBO(USBMS):
     ]
 
     EXTRA_CUSTOMIZATION_DEFAULT = [
-        ', '.join(['tags']),  # ruff: ignore[static-join-to-f-string]
+        ', '.join(['tags']),  # ruff: ignore[unnecessary-str-join]
         True,
         True,
         True,
@@ -543,12 +576,15 @@ class KOBO(USBMS):
                 cursor.execute(query)
 
             changed = False
-            for row in cursor:
+            for row in device_db_rows(cursor):
                 # self.report_progress((i+1) / float(numrows), _('Getting list of books on device...'))
                 if not hasattr(row['ContentID'], 'startswith') or row['ContentID'].startswith('file:///usr/local/Kobo/help/'):
                     # These are internal to the Kobo device and do not exist
                     continue
                 path = self.path_from_contentid(row['ContentID'], row['ContentType'], row['MimeType'], oncard)
+                if not self.is_path_on_device(path):
+                    debug_print('Ignoring book with a path outside the device:', path)
+                    continue
                 mime = mime_type_ext(path_to_ext(path)) if path.find('kepub') == -1 else 'application/epub+zip'
                 # debug_print("mime:", mime)
                 if oncard not in {'carda', 'cardb'} and not row['ContentID'].startswith('file:///mnt/sd/'):
@@ -684,7 +720,7 @@ class KOBO(USBMS):
         if ImageID is not None:
             path_prefix = KOBO_ROOT_DIR_NAME + '/images/'
             assert self._main_prefix is not None
-            path = self._main_prefix + path_prefix + ImageID
+            path = self._main_prefix + path_prefix + safe_image_id(ImageID)
 
             file_endings = (
                 ' - iPhoneThumbnail.parsed',
@@ -712,6 +748,9 @@ class KOBO(USBMS):
         for i, path in enumerate(paths):
             self.report_progress((i + 1) / float(len(paths)), _('Removing books from device...'))
             path = self.normalize_path(path)
+            if not self.is_path_on_device(path):
+                debug_print('Not deleting book with a path outside the device:', path)
+                continue
             # print('Delete file normalized path: ' + path)
             extension = os.path.splitext(path)[1]
             ContentType = self.get_content_type_from_extension(extension) if extension else self.get_content_type_from_path(path)
@@ -854,6 +893,10 @@ class KOBO(USBMS):
 
     def isTolinoDevice(self) -> bool:
         return False
+
+    def is_path_on_device(self, path: str) -> bool:
+        "Paths are created from the ContentID in the database on the device, make sure they cannot point outside it"
+        return any(prefix and is_path_inside(prefix, path) for prefix in (self._main_prefix, self._card_a_prefix))
 
     def path_from_contentid(self, ContentID: str, ContentType: str, MimeType: str, oncard: str | None) -> str:
         path = ContentID
@@ -1276,7 +1319,7 @@ class KOBO(USBMS):
                 if ImageID is not None:
                     path_prefix = KOBO_ROOT_DIR_NAME + '/images/'
                     assert self._main_prefix is not None
-                    path = self._main_prefix + path_prefix + ImageID
+                    path = self._main_prefix + path_prefix + safe_image_id(ImageID)
 
                     file_endings = {
                         ' - iPhoneThumbnail.parsed': (103, 150),
@@ -2517,7 +2560,7 @@ class KOBOTOUCH(KOBO):
 
             changed = False
             i = 0
-            for row in cursor:
+            for row in device_db_rows(cursor):
                 i += 1
                 # self.report_progress((i) / float(books_on_device), _('Getting list of books on device...'))
                 show_debug = self.is_debugging_title(row['Title'])
@@ -2534,6 +2577,9 @@ class KOBOTOUCH(KOBO):
                     continue
                 externalId = None if row['ExternalId'] and len(row['ExternalId']) == 0 else row['ExternalId']
                 path = self.path_from_contentid(row['ContentID'], row['ContentType'], row['MimeType'], oncard, externalId)
+                if not self.is_path_on_device(path):
+                    debug_print('KoboTouch:books - ignoring book with a path outside the device:', path)
+                    continue
                 if show_debug:
                     debug_print(
                         f"KoboTouch:books - path='{path}'",
@@ -2778,7 +2824,6 @@ class KOBOTOUCH(KOBO):
                 if kepubify and kepubify.lower() not in ('false', '0', 'no'):
                     kepubifiable.add(mi.uuid)
                     return True
-                return False
             return modify_css
 
         self.extra_css, self.extra_sheet = self.get_extra_css()
@@ -3186,7 +3231,12 @@ class KOBOTOUCH(KOBO):
                     # Process any collections that exist
                     for category, books in collections.items():
                         debug_print(f"KoboTouch:update_device_database_collections - category='{category}' books={len(books)}")
-                        if create_collections and not (category in supportedcategories or category in readstatuslist or category in accessibilitylist):
+                        if create_collections and not (
+                            category in supportedcategories
+                            or category in readstatuslist
+                            or category in accessibilitylist
+                            or category in self.ignore_collections_names
+                        ):
                             self.check_for_bookshelf(connection, category)
                         # if category in self.bookshelvelist:
                         #     debug_print("Category: ", category, " id = ", readstatuslist.get(category))
@@ -3396,7 +3446,7 @@ class KOBOTOUCH(KOBO):
             path = os.path.join(path, f'{dir1}', f'{dir2}')
 
         if imageId:
-            path = os.path.join(path, imageId)
+            path = os.path.join(path, safe_image_id(imageId))
         return path
 
     def _calculate_kobo_cover_size(

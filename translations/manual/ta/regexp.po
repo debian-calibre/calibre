@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-17 16:44+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:35+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Tamil (http://app.transifex.com/calibre/calibre/language/ta/)\n"
@@ -226,33 +226,39 @@ msgid "``\\d``"
 msgstr "`` \\ d``"
 
 #: ../../../__w/calibre/calibre/manual/regexp.rst:70
-msgid "is equivalent to ``[0-9]``"
-msgstr "`` [0-9] `` க்கு சமம்"
+msgid ""
+"matches any Unicode decimal digit, such as ``0`` or ``٣``. Use ``[0-9]`` if "
+"you want to match only the ASCII digits."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:72
+#: ../../../__w/calibre/calibre/manual/regexp.rst:73
 msgid "``\\w``"
 msgstr "`` \\ w``"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:73
-msgid "is equivalent to ``[a-zA-Z0-9_]``"
-msgstr "`` [a-za-z0-9_] `` க்கு சமம்"
+#: ../../../__w/calibre/calibre/manual/regexp.rst:74
+msgid ""
+"matches any Unicode word character, including letters, decimal digits, "
+"combining marks and connector punctuation such as the underscore, in any "
+"script, for example ``a``, ``å`` or ``_``. Use ``[a-zA-Z0-9_]`` if you want "
+"to match only ASCII word characters."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:76
+#: ../../../__w/calibre/calibre/manual/regexp.rst:80
 msgid "``\\s``"
 msgstr "`` \\ s``"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:77
+#: ../../../__w/calibre/calibre/manual/regexp.rst:81
 msgid "is equivalent to any whitespace"
 msgstr "எந்த இடைவெளிக்கும் சமம்"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:80
+#: ../../../__w/calibre/calibre/manual/regexp.rst:84
 msgid ""
 "\"Whitespace\" is a term for anything that won't be printed. These "
 "characters include space, tabulator, line feed, form feed, carriage return, "
 "non-breaking spaces, etc."
 msgstr "\"வைட்ச்பேச்\" என்பது அச்சிடப்படாத எதற்கும் ஒரு சொல். இந்த எழுத்துக்களில் இடம், தாவல், வரி தீவனம், படிவ ஊட்டம், வண்டி திரும்ப, உடைக்கும் இடங்கள் போன்றவை அடங்கும்."
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:83
+#: ../../../__w/calibre/calibre/manual/regexp.rst:87
 msgid ""
 "The upper and lower case sets may match both upper and lowercase if the "
 "setting to make searches case insensitive is enabled. Such settings are "
@@ -261,28 +267,29 @@ msgid ""
 " :guilabel:`Edit book` tool."
 msgstr "தேடல் வழக்கை உணர்வற்றதாக மாற்றுவதற்கான அமைப்பு இயக்கப்பட்டிருந்தால், மேல் மற்றும் கீழ் வழக்கு தொகுப்புகள் மேல் மற்றும் சிறிய எழுத்துக்களுடன் பொருந்தக்கூடும். இத்தகைய அமைப்புகள் காணப்படுகின்றன, உதாரணமாக விருப்பத்தேர்வுகள்-> காலிபர் மற்றும் காலிபரில் உள்ள தேடல் குழுவில் தேடுவது: கிலாபெல்: `மின் புத்தக பார்வையாளர்` மற்றும் திறமை: கிலாபெல்:` புத்தகத்தை திருத்து புத்தக` கருவி."
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:89
+#: ../../../__w/calibre/calibre/manual/regexp.rst:93
 msgid ""
 "As a last note on sets, you can also define a set as any character *but* "
 "those in the set. You do that by including the character ``\"^\"`` as the "
 "*very first character in the set*. Thus, ``[^a]`` would match any character "
 "excluding \"a\". That's called complementing the set. Those escape sequence "
 "shorthands we saw earlier can also be complemented: ``\"\\D\"`` means any "
-"non-number character, thus being equivalent to ``[^0-9]``. The other "
-"shorthands can be complemented by, you guessed it, using the respective "
-"uppercase letter instead of the lowercase one. So, going back to the example"
-" ``<p[^>]*>`` from the previous section, now you can see that the character "
-"set it's using tries to match any character except for a closing angle "
-"bracket."
-msgstr "செட்களின் கடைசி குறிப்பாக, நீங்கள் ஒரு தொகுப்பை எந்த கதாபாத்திரமாகவும் வரையறுக்கலாம் * ஆனால் * தொகுப்பில் உள்ளவர்கள். `` \"^\" `` என்ற கதாபாத்திரத்தை தொகுப்பின் முதல் எழுத்தாக *சேர்ப்பதன் மூலம் நீங்கள் அதைச் செய்கிறீர்கள் *. எனவே, `` [^a] `` \"a\" ஐத் தவிர வேறு எந்த பாத்திரத்தையும் பொருத்தும். அது தொகுப்பை நிறைவு செய்வது என்று அழைக்கப்படுகிறது. நாம் முன்னர் பார்த்த அந்த தப்பிக்கும் வரிசை சுருக்கெழுத்து ஆகியவற்றை நிறைவு செய்யலாம்: `` \"\\ d\" `` `என்பது எந்தவொரு எண் அல்லாத தன்மையையும் குறிக்கிறது, இதனால்` `[^0-9]` `க்கு சமம். மற்ற சுருக்கெழுத்து ஆகியவற்றால் நிறைவு செய்யப்படலாம், நீங்கள் அதை யூகித்தீர்கள், சிறிய எழுத்துக்கு பதிலாக அந்தந்த பெரிய எழுத்துக்களைப் பயன்படுத்தி. எனவே, முந்தைய பிரிவில் இருந்து `` <p [^>]*> `` எடுத்துக்காட்டுக்குச் செல்வது, ஒரு இறுதி கோண அடைப்புக்குறியைத் தவிர வேறு எந்த கதாபாத்திரத்தையும் பொருத்த முயற்சிகளைப் பயன்படுத்தும் எழுத்து அமைக்கப்பட்டிருப்பதை இப்போது நீங்கள் காணலாம்."
+"character that is not a Unicode decimal digit. Note that it is not "
+"equivalent to ``[^0-9]``, which also matches digits from other scripts, such"
+" as ``٣``. The other shorthands can be complemented by, you guessed it, "
+"using the respective uppercase letter instead of the lowercase one. So, "
+"going back to the example ``<p[^>]*>`` from the previous section, now you "
+"can see that the character set it's using tries to match any character "
+"except for a closing angle bracket."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:94
+#: ../../../__w/calibre/calibre/manual/regexp.rst:98
 msgid ""
 "But if I had a few varying strings I wanted to match, things get "
 "complicated?"
 msgstr "ஆனால் நான் பொருந்த விரும்பிய சில மாறுபட்ட சரங்களை என்னிடம் வைத்திருந்தால், விசயங்கள் சிக்கலானதா?"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:96
+#: ../../../__w/calibre/calibre/manual/regexp.rst:100
 msgid ""
 "Fear not, life still is good and easy. Consider this example: The book "
 "you're converting has \"Title\" written on every odd page and \"Author\" "
@@ -298,7 +305,7 @@ msgid ""
 "the even pages). Well, wasn't that easy?"
 msgstr "பயப்பட வேண்டாம், வாழ்க்கை இன்னும் நல்லது மற்றும் எளிதானது. இந்த எடுத்துக்காட்டைக் கவனியுங்கள்: நீங்கள் மாற்றும் புத்தகத்தில் ஒவ்வொரு ஒற்றைப்படை பக்கத்திலும் எழுதப்பட்ட \"தலைப்பு\" மற்றும் ஒவ்வொரு பக்கத்திலும் \"ஆசிரியர்\" எழுதப்பட்டுள்ளது. அச்சில் அழகாக இருக்கிறது, இல்லையா? ஆனால் மின் புத்தகங்களில், இது எரிச்சலூட்டும். நீங்கள் முழு வெளிப்பாடுகளையும் சாதாரண அடைப்புக்குறிக்குள் தொகுக்கலாம், மேலும் `` \"| அவற்றை இணைக்கவும், நீங்கள் முடித்துவிட்டீர்கள். உங்களுக்கு மிக வேகமாக? சரி, முதலில், நாங்கள் ஒற்றைப்படை மற்றும் பக்கங்களுக்கான வெளிப்பாடுகளை தொகுக்கிறோம், இதனால் `` (தலைப்பு) (ஆசிரியர்) `` எங்கள் இரண்டு தேவையான வெளிப்பாடுகளாகப் பெறுகிறோம். இப்போது செங்குத்து பட்டியைப் பயன்படுத்துவதன் மூலம் விசயங்களை எளிமையாக்குகிறோம் (`` \"| \"(ஒற்றைப்படை பக்கங்களில்) அல்லது நீங்கள்\" எழுத்தாளர் \"(கூட பக்கங்களில்) பொருந்துவீர்கள். சரி, அது எளிதானதல்லவா?"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:98
+#: ../../../__w/calibre/calibre/manual/regexp.rst:102
 msgid ""
 "You can, of course, use the vertical bar without using grouping parentheses,"
 " as well. Remember when I said that quantifiers repeat the element preceding"
@@ -314,11 +321,11 @@ msgid ""
 "short: If in doubt, use grouping together with the vertical bar."
 msgstr "குழுவில் அடைப்புக்குறிப்புகளைப் பயன்படுத்தாமல் செங்குத்து பட்டியைப் பயன்படுத்தலாம். அளவுகோல்கள் அவர்களுக்கு முந்தைய உறுப்பை மீண்டும் என்று நான் சொன்னபோது நினைவிருக்கிறதா? சரி, செங்குத்து பட்டி சற்று வித்தியாசமாக செயல்படுகிறது: \"தலைப்பு | ஆசிரியர்\" என்ற வெளிப்பாடு \"தலைப்பு\" என்ற சரம் அல்லது \"ஆசிரியர்\" என்ற சரம் பொருந்தும், மேலே உள்ள எடுத்துக்காட்டு குழுமத்தைப் பயன்படுத்துகிறது. *செங்குத்துப் பட்டி அதற்கு முந்தைய மற்றும் பின்பற்றும் முழு வெளிப்பாட்டிற்கும் இடையில் தேர்வு செய்கிறது*. எனவே, நீங்கள் \"காலிபர்\" மற்றும் \"காலிபர்\" சரங்களை பொருத்த விரும்பினால், மேல் மற்றும் சிறிய \"சி\" க்கு இடையில் மட்டுமே தேர்ந்தெடுக்க விரும்பினால், நீங்கள் `` (சி | சி) அலிப்ரே`` என்ற வெளிப்பாட்டைப் பயன்படுத்த வேண்டும் \"சி\" மட்டுமே தேர்ந்தெடுக்கப்படும் என்பதை குழுமம் உறுதி செய்கிறது. நீங்கள் `` சி | காலிபிரே`` ஐப் பயன்படுத்தினால், நீங்கள் \"சி\" என்ற சரத்தில் அல்லது \"காலிபர்\" என்ற சரத்தில் ஒரு பொருத்தத்தைப் பெறுவீர்கள், இது நாங்கள் விரும்பியதல்ல. சுருக்கமாக: ஐயம் இருந்தால், செங்குத்து பட்டியுடன் குழுவை பயன்படுத்தவும்."
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:101
+#: ../../../__w/calibre/calibre/manual/regexp.rst:105
 msgid "You missed..."
 msgstr "நீ தவற விட்டாய்..."
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:103
+#: ../../../__w/calibre/calibre/manual/regexp.rst:107
 msgid ""
 "... wait just a minute, there's one last, really neat thing you can do with "
 "groups. If you have a group that you previously matched, you can use "
@@ -329,13 +336,13 @@ msgid ""
 "match the whole string!"
 msgstr "... ஒரு மணித்துளி காத்திருங்கள், நீங்கள் குழுக்களுடன் செய்யக்கூடிய கடைசி, மிகவும் சுத்தமாக ஒன்று இருக்கிறது. நீங்கள் முன்பு பொருந்திய ஒரு குழு உங்களிடம் இருந்தால், அந்தக் குழுவைப் பற்றிய குறிப்புகளை பின்னர் வெளிப்பாட்டில் பயன்படுத்தலாம்: குழுக்கள் 1 உடன் தொடங்கி எண்ணப்படுகின்றன, மேலும் நீங்கள் குறிப்பிட விரும்பும் குழுவின் எண்ணிக்கையிலிருந்து தப்பிப்பதன் மூலம் அவற்றைக் குறிப்பிடுகிறீர்கள், இதனால், ஐந்தாவது குழு `` \\ 5`` என குறிப்பிடப்படும். எனவே, நீங்கள் \"சோதனை சோதனை\" என்ற சரத்தில் `` ([^]+) \\ 1`` தேடியால், நீங்கள் முழு சரத்தையும் பொருத்துவீர்கள்!"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:107
+#: ../../../__w/calibre/calibre/manual/regexp.rst:111
 msgid ""
 "In the beginning, you said there was a way to make a regular expression case"
 " insensitive?"
 msgstr "ஆரம்பத்தில், ஒரு வழக்கமான வெளிப்பாடு வழக்கை உணர்ச்சியற்றதாக மாற்ற ஒரு வழி இருப்பதாக நீங்கள் சொன்னீர்கள்?"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:109
+#: ../../../__w/calibre/calibre/manual/regexp.rst:113
 msgid ""
 "Yes, I did, thanks for paying attention and reminding me. You can tell "
 "calibre how you want certain things handled by using something called flags."
@@ -346,7 +353,7 @@ msgid ""
 "\"Test\", \"tEst\", \"TEst\" and any case variation you could think of."
 msgstr "ஆமாம், நான் செய்தேன், கவனம் செலுத்தி எனக்கு நினைவூட்டியதற்கு நன்றி. கொடிகள் என்று அழைக்கப்படும் ஒன்றைப் பயன்படுத்துவதன் மூலம் சில விசயங்களை எவ்வாறு கையாள விரும்புகிறீர்கள் என்பதை நீங்கள் காலிபருக்குச் சொல்லலாம். சிறப்பு கட்டமைப்பைப் பயன்படுத்துவதன் மூலம் உங்கள் வெளிப்பாட்டில் கொடிகளைச் சேர்க்கிறீர்கள் `` (? கொடிகள் இங்கே செல்கின்றன) `` எங்கே, வெளிப்படையாக, நீங்கள் விரும்பும் குறிப்பிட்ட கொடிகளுடன் \"கொடிகள் இங்கே செல்கின்றன\". வழக்கைப் புறக்கணிக்க, கொடி `` நான்``, இதனால் உங்கள் வெளிப்பாட்டில் `` (? i) `` சேர்க்கவும். எனவே, `` (? நான்) சோதனை`` \"சோதனை\", \"சோதனை\", \"சோதனை\" மற்றும் நீங்கள் நினைக்கும் எந்த வழக்கு மாறுபாட்டையும் பொருத்துகிறது."
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:111
+#: ../../../__w/calibre/calibre/manual/regexp.rst:115
 msgid ""
 "Another useful flag lets the dot match any character at all, *including* the"
 " newline, the flag ``s``. If you want to use multiple flags in an "
@@ -355,17 +362,17 @@ msgid ""
 "``(?si)`` would be equivalent to the above."
 msgstr "மற்றொரு பயனுள்ள கொடி dot எந்தவொரு கதாபாத்திரத்தையும் பொருத்த அனுமதிக்கிறது, * புதிய வரி, கொடி `` s`` உட்பட. நீங்கள் ஒரு வெளிப்பாட்டில் பல கொடிகளைப் பயன்படுத்த விரும்பினால், அவற்றை ஒரே அறிக்கையில் வைக்கவும்: `` (? is) `` வழக்கை புறக்கணித்து, புள்ளி அனைத்தையும் பொருத்தமாக்கும். நீங்கள் முதலில் எந்தக் கொடியைக் கூறினாலும் பரவாயில்லை, `` (? எச்) `` மேற்கூறியவற்றுக்கு சமமாக இருக்கும்."
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:114
+#: ../../../__w/calibre/calibre/manual/regexp.rst:118
 msgid ""
 "I think I'm beginning to understand these regular expressions now... how do "
 "I use them in calibre?"
 msgstr "இந்த வழக்கமான வெளிப்பாடுகளை நான் இப்போது புரிந்து கொள்ளத் தொடங்கினேன் என்று நினைக்கிறேன் ... அவற்றை காலிபரில் எவ்வாறு பயன்படுத்துவது?"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:117
+#: ../../../__w/calibre/calibre/manual/regexp.rst:121
 msgid "Conversions"
 msgstr "மாற்றங்கள்"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:119
+#: ../../../__w/calibre/calibre/manual/regexp.rst:123
 msgid ""
 "Let's begin with the conversion settings, which is really neat. In the "
 ":guilabel:`Search & replace` part, you can input a regexp (short for regular"
@@ -381,7 +388,7 @@ msgid ""
 "convert. Be careful if your conversion source has tags like this example::"
 msgstr "மாற்று அமைப்புகளுடன் ஆரம்பிக்கலாம், இது மிகவும் சுத்தமாக இருக்கிறது. இல்: கிலாபெல்: `தேடல் மற்றும் மாற்றுதல்` பகுதியை, மாற்றத்தின் போது மாற்றப்படும் சரத்தை விவரிக்கும் ஒரு regexp (வழக்கமான வெளிப்பாட்டிற்கு குறுகிய) உள்ளிடலாம். சுத்தமாக பகுதி வழிகாட்டி. வழிகாட்டி ஊழியர்களைக் சொடுக்கு செய்து, மாற்று செயல்பாட்டின் போது காலிபர் \"பார்க்கும்\" என்ன முன்னோட்டத்தைப் பெறுவீர்கள். நீங்கள் அகற்ற விரும்பும் சரத்திற்கு கீழே உருட்டவும், தேர்ந்தெடுத்து நகலெடுக்கவும், சாளரத்தின் மேல் உள்ள regexp புலத்தில் ஒட்டவும். பக்க எண்கள் அல்லது அதற்கு மேற்பட்ட மாறி பாகங்கள் இருந்தால், அவற்றை மறைக்க செட் மற்றும் அளவுகோல்களைப் பயன்படுத்தவும், நீங்கள் அதில் இருக்கும்போது, சில இருந்தால் சிறப்பு எழுத்துக்களில் இருந்து தப்பிக்க நினைவில் கொள்ளுங்கள். பெயரிடப்பட்ட பொத்தானை அழுத்தவும்: கிலாபெல்: `டெச்ட்` மற்றும் காலிபர் நீங்கள் regexp ஐப் பயன்படுத்தினால் அது மாற்றக்கூடிய பகுதிகளை எடுத்துக்காட்டுகிறது. நீங்கள் நிறைவு அடைந்ததும், சரி, மாற்றவும். உங்கள் மாற்று மூலத்தில் இந்த எடுத்துக்காட்டு போன்ற குறிச்சொற்கள் இருந்தால் கவனமாக இருங்கள் ::"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:129
+#: ../../../__w/calibre/calibre/manual/regexp.rst:133
 msgid ""
 "(shamelessly ripped out of `this thread "
 "<https://www.mobileread.com/forums/showthread.php?t=75594\">`_). You'd have "
@@ -397,22 +404,25 @@ msgid ""
 "enclosed text in bold print), and it's a fair bet that we'll remove portions"
 " of the book in this way. Instead, include the beginning of the enclosed "
 "string as well, making the regular expression "
-"``<b.*?>\\s*Generated\\s+by\\s+ABC\\s+Amber\\s+LIT.*?</b>`` The ``\\s`` with"
-" quantifiers are included here instead of explicitly using the spaces as "
-"seen in the string to catch any variations of the string that might occur. "
-"Remember to check what calibre will remove to make sure you don't remove any"
-" portions you want to keep if you test a new expression. If you only check "
-"one occurrence, you might miss a mismatch somewhere else in the text. Also "
-"note that should you accidentally remove more or fewer tags than you "
-"actually wanted to, calibre tries to repair the damaged code after doing the"
-" removal."
-msgstr ". . /குறிச்சொல்> ``), இது வெறுமனே அடுத்த `` </b> `` `இந்த விசயத்தில். (ஒரு நல்ல html கையேட்டைப் பார்க்கவும் அல்லது இந்த கட்டத்தில் நீங்கள் தெளிவாக தெரியாவிட்டால் மன்றத்தில் கேளுங்கள்). திறப்பு குறிச்சொல் இருக்கலாம் `` <b.*? ``. ஆனால் இந்த வெளிப்பாட்டைப் பயன்படுத்துவது ஒரு மோசமான யோசனையாக இருக்கும், ஏனென்றால் இது <b>- குறிச்சொற்களால் இணைக்கப்பட்ட அனைத்தையும் நீக்குகிறது (இது, மூடப்பட்ட உரையை தைரியமான அச்சில் வழங்குகிறது), மேலும் இது ஒரு நியாயமான பந்தயம், நாங்கள் அகற்றுவோம் புத்தகத்தின் பகுதிகள் இந்த வழியில். அதற்கு பதிலாக, மூடப்பட்ட சரத்தின் தொடக்கத்தையும் சேர்க்கவும், வழக்கமான வெளிப்பாட்டை `` <b.*? +லிட்.*? நீங்கள் ஒரு புதிய வெளிப்பாட்டை சோதித்தால் நீங்கள் வைத்திருக்க விரும்பும் எந்த பகுதிகளையும் அகற்றவில்லை என்பதை உறுதிப்படுத்த என்ன காலிபர் நீக்கப்படும் என்பதைச் சரிபார்க்க நினைவில் கொள்ளுங்கள். நீங்கள் ஒரு நிகழ்வை மட்டுமே சரிபார்த்தால், உரையில் வேறு எங்காவது பொருந்தாத தன்மையை நீங்கள் இழக்க நேரிடும். நீங்கள் உண்மையில் விரும்பியதை விட அதிகமாக அல்லது குறைவான குறிச்சொற்களை தற்செயலாக அகற்றினால், காலிபர் அகற்றப்பட்ட பிறகு சேதமடைந்த குறியீட்டை சரிசெய்ய முயற்சிக்கிறார்."
+"``(?s)<b\\b[^>]*>\\s*Generated\\s+by\\s+ABC\\s+Amber\\s+LIT.*?</b>`` The "
+"``\\s`` with quantifiers are included here instead of explicitly using the "
+"spaces as seen in the string to catch any variations of the string that "
+"might occur. The ``(?s)`` flag at the start allows ``.`` to match line "
+"breaks as well, which is needed because the text being removed spans "
+"multiple lines, and ``[^>]*`` ensures the match for the opening tag stays "
+"within a single tag. Remember to check what calibre will remove to make sure"
+" you don't remove any portions you want to keep if you test a new "
+"expression. If you only check one occurrence, you might miss a mismatch "
+"somewhere else in the text. Also note that should you accidentally remove "
+"more or fewer tags than you actually wanted to, calibre tries to repair the "
+"damaged code after doing the removal."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:132
+#: ../../../__w/calibre/calibre/manual/regexp.rst:136
 msgid "Adding books"
 msgstr "புத்தகங்களைச் சேர்ப்பது"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:134
+#: ../../../__w/calibre/calibre/manual/regexp.rst:138
 msgid ""
 "Another thing you can use regular expressions for is to extract metadata "
 "from filenames. You can find this feature in the \"Adding books\" part of "
@@ -432,14 +442,19 @@ msgid ""
 "the field actually matches. And also note that, when using the test field "
 "calibre provides, you need to add the file extension to your testing "
 "filename, otherwise you won't get any matches at all, despite using a "
-"working expression."
+"working expression. Note that when actually adding books, if your expression"
+" does not match a filename, calibre tries the expression ``^(?P<title>.+) - "
+"(?P<author>[^-]+)$``, which matches the filenames calibre itself creates "
+"when saving books, so a file named ``Notes - Ada Reader.txt`` will still get"
+" the title ``Notes`` and the author ``Ada Reader``. The test field does not "
+"use this fallback expression."
 msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:138
+#: ../../../__w/calibre/calibre/manual/regexp.rst:147
 msgid "Bulk editing metadata"
 msgstr "மொத்த திருத்துதல் மேனிலை தரவு"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:140
+#: ../../../__w/calibre/calibre/manual/regexp.rst:149
 msgid ""
 "The last part is regular expression :guilabel:`Search and replace` in "
 "metadata fields. You can access this by selecting multiple books in the "
@@ -455,9 +470,12 @@ msgid ""
 "\\d+ - .*`` in the title field and replacing it with ``\\1`` in the series "
 "field. See what I did there? That's a reference to the first group you're "
 "replacing the series field with. Now that you have the series all set, you "
-"only need to do another search for ``.*? -`` in the title field and replace "
-"it with ``\"\"`` (an empty string), again in the title field, and your "
-"metadata is all neat and tidy. Isn't that great? By the way, instead of "
+"only need to do another search for ``^Dune\\s+\\d+\\s+-\\s+`` in the title "
+"field and replace it with ``\"\"`` (an empty string), again in the title "
+"field, and your metadata is all neat and tidy. Anchoring the expression to "
+"the start of the title with ``^`` ensures that only the numbered series "
+"prefix is removed, so a title such as ``Dune 2 - Dune Messiah - Illustrated "
+"Edition`` keeps its subtitle. Isn't that great? By the way, instead of "
 "replacing the entire field, you can also append or prepend to the field, so,"
 " if you *wanted* the book title to be prepended with series info, you could "
 "do that as well. As you by now have undoubtedly noticed, there's a checkbox "
@@ -465,7 +483,7 @@ msgid ""
 " behaviour here."
 msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:142
+#: ../../../__w/calibre/calibre/manual/regexp.rst:151
 msgid ""
 "Well, that just about concludes the very short introduction to regular "
 "expressions. Hopefully I'll have shown you enough to at least get you "
@@ -474,7 +492,7 @@ msgid ""
 "<https://docs.python.org/library/re.html>`_."
 msgstr "சரி, இது வழக்கமான வெளிப்பாடுகளுக்கு மிகக் குறுகிய அறிமுகத்தை முடிக்கிறது. குறைந்தபட்சம் உங்களைத் தொடங்குவதற்கும், நீங்களே கற்றுக்கொள்வதற்கும் உங்களுக்கு உதவ நான் உங்களுக்கு போதுமான அளவு காண்பித்திருப்பேன் என்று நம்புகிறேன்- ஒரு நல்ல தொடக்கப் புள்ளி `` பைதான் ஆவணங்கள் regexps <https://docs.python.org/library/re .html> `_."
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:144
+#: ../../../__w/calibre/calibre/manual/regexp.rst:153
 msgid ""
 "One last word of warning, though: Regexps are powerful, but also really easy"
 " to get wrong. calibre provides really great testing possibilities to see if"
@@ -484,47 +502,47 @@ msgid ""
 "learn from it."
 msgstr "ஒரு கடைசி எச்சரிக்கை சொல், இருப்பினும்: ரீசெக்ச்ப்கள் சக்திவாய்ந்தவை, ஆனால் தவறாகப் புரிந்துகொள்வது மிகவும் எளிதானது. உங்கள் வெளிப்பாடுகள் நீங்கள் எதிர்பார்ப்பது போல நடந்து கொண்டதா என்பதைப் பார்க்க காலிபர் மிகச் சிறந்த சோதனை சாத்தியங்களை வழங்குகிறது. அவற்றை பயன்படுத்த. உங்களை காலில் சுட முயற்சி செய்யுங்கள். (கடவுளே, நான் அந்த வெளிப்பாட்டை விரும்புகிறேன் ...). ஆனால் நீங்கள், எச்சரிக்கை இருந்தபோதிலும், உங்கள் பாதத்தை (அல்லது வேறு ஏதேனும் உடல் பாகங்கள்) காயப்படுத்தினால், அதிலிருந்து கற்றுக்கொள்ள முயற்சி செய்யுங்கள்."
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:148
+#: ../../../__w/calibre/calibre/manual/regexp.rst:157
 msgid "Quick reference"
 msgstr "விரைவான குறிப்பு"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:156
+#: ../../../__w/calibre/calibre/manual/regexp.rst:165
 msgid "Credits"
 msgstr "வரவு"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:158
+#: ../../../__w/calibre/calibre/manual/regexp.rst:167
 msgid "Thanks for helping with tips, corrections and such:"
 msgstr "உதவிக்குறிப்புகள், திருத்தங்கள் மற்றும் பலவற்றிற்கு உதவியதற்கு நன்றி:"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:160
+#: ../../../__w/calibre/calibre/manual/regexp.rst:169
 msgid "ldolse"
 msgstr "ldolse"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:161
+#: ../../../__w/calibre/calibre/manual/regexp.rst:170
 msgid "kovidgoyal"
 msgstr "கோவிட்கோயல்"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:162
+#: ../../../__w/calibre/calibre/manual/regexp.rst:171
 msgid "chaley"
 msgstr "சேலி"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:163
+#: ../../../__w/calibre/calibre/manual/regexp.rst:172
 msgid "dwanthny"
 msgstr "டுவந்தி"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:164
+#: ../../../__w/calibre/calibre/manual/regexp.rst:173
 msgid "kacir"
 msgstr "kacir"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:165
+#: ../../../__w/calibre/calibre/manual/regexp.rst:174
 msgid "Starson17"
 msgstr "ச்டார்சன் 17"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:166
+#: ../../../__w/calibre/calibre/manual/regexp.rst:175
 msgid "Orpheu"
 msgstr "ஆர்ஃபியூ"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:168
+#: ../../../__w/calibre/calibre/manual/regexp.rst:177
 msgid ""
 "For more about regexps see `The Python User Manual "
 "<https://docs.python.org/library/re.html>`_. The actual regular expression "

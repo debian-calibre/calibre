@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "WEB2DISK" "1" "грудня 04, 2026" "9.20.0" "calibre"
+.TH "WEB2DISK" "1" "грудня 18, 2026" "9.21.0" "calibre"
 .SH NAME
 web2disk \- web2disk
 .INDENT 0.0
@@ -67,7 +67,7 @@ web2disk адреса
 .INDENT 0.0
 .TP
 .B \-\-filter\-regexp
-Всі посилання, які відповідають цьому формальному виразу, буде проігноровано. Цей параметр можна вказувати декілька разів. У такому разі кожного разу, коли формальний вираз відповідатиме посиланню, посилання буде проігноровано. За типових умов не ігноруватиметься жодне посилання. Якщо буде вказано формальний вираз фільтрування і формальний вираз відповідності, першим буде застосовано формальний вираз фільтрування.
+Any link that matches this regular expression will be ignored. This option can be specified multiple times, in which case as long as any regexp matches a link, it will be ignored. By default, no links are ignored. If both filter regexp and match regexp are specified, then filter regexp is applied first. Relative links are resolved to full URLs before matching, the regexp can match anywhere in the URL and matching is case insensitive. The starting URL is always downloaded.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -77,12 +77,12 @@ web2disk адреса
 .INDENT 0.0
 .TP
 .B \-\-match\-regexp
-Тільки посилання, які відповідають цьому формальному виразу будуть залишатись. Цей параметр може бути заданий кілька разів, і в цьому випадку, якщо посилання відповідає будь\-якому з формальних виразів, воно залишиться. Типово всі посилання залишаються.
+Only links that match this regular expression will be followed. This option can be specified multiple times, in which case as long as a link matches any one regexp, it will be followed. By default all links are followed. Relative links are resolved to full URLs before matching, the regexp can match anywhere in the URL and matching is case insensitive. The starting URL is always downloaded.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-files, \-n
-Максимальна кількість файлів для отримання. Застосовується лише до файлів з міток <a href>. Типово 9223372036854775807
+Максимальна кількість файлів для отримання. Застосовується лише до файлів з міток <a href>, початкову адресу не буде включено до обліку. Типово 9223372036854775807
 .UNINDENT
 .INDENT 0.0
 .TP

@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-CONVERT" "1" "decembris 04, 2026" "9.20.0" "calibre"
+.TH "EBOOK-CONVERT" "1" "decembris 18, 2026" "9.21.0" "calibre"
 .SH NAME
 ebook-convert \- ebook-convert
 .INDENT 0.0
@@ -68,10 +68,6 @@ Zemāk ir papildiespējas, kas kopīgas visām pārveidošanām, kam seko
 specifiskas papildiespējas katram ievades un izvades formātam.
 .INDENT 0.0
 .IP \(bu 2
-IEVADES IESTATĪJUMI
-.IP \(bu 2
-IZVADES IESTATĪJUMI
-.IP \(bu 2
 IZSKATS
 .IP \(bu 2
 HEURISTISKĀ APSTRĀDE
@@ -85,6 +81,90 @@ SATURA RĀDĪITĀJS
 METADATI
 .IP \(bu 2
 ATKĻŪDOŠANA
+.IP \(bu 2
+AZW4 Input Options
+.IP \(bu 2
+CHM Input Options
+.IP \(bu 2
+Comic Input Options
+.IP \(bu 2
+DJVU Input Options
+.IP \(bu 2
+DOCX Input Options
+.IP \(bu 2
+EPUB Input Options
+.IP \(bu 2
+FB2 Input Options
+.IP \(bu 2
+HTLZ Input Options
+.IP \(bu 2
+HTML Input Options
+.IP \(bu 2
+LIT Input Options
+.IP \(bu 2
+LRF Input Options
+.IP \(bu 2
+MOBI Input Options
+.IP \(bu 2
+ODT Input Options
+.IP \(bu 2
+PDB Input Options
+.IP \(bu 2
+PDF Input Options
+.IP \(bu 2
+PML Input Options
+.IP \(bu 2
+RB Input Options
+.IP \(bu 2
+RTF Input Options
+.IP \(bu 2
+Recipe Input Options
+.IP \(bu 2
+SNB Input Options
+.IP \(bu 2
+TCR Input Options
+.IP \(bu 2
+TXT Input Options
+.IP \(bu 2
+AZW3 Output Options
+.IP \(bu 2
+DOCX Output Options
+.IP \(bu 2
+EPUB Output Options
+.IP \(bu 2
+FB2 Output Options
+.IP \(bu 2
+HTML Output Options
+.IP \(bu 2
+HTMLZ Output Options
+.IP \(bu 2
+KEPUB Output Options
+.IP \(bu 2
+LIT Output Options
+.IP \(bu 2
+LRF Output Options
+.IP \(bu 2
+MOBI Output Options
+.IP \(bu 2
+OEB Output Options
+.IP \(bu 2
+PDB Output Options
+.IP \(bu 2
+PDF Output Options
+.IP \(bu 2
+PML Output Options
+.IP \(bu 2
+RB Output Options
+.IP \(bu 2
+RTF Output Options
+.IP \(bu 2
+SNB Output Options
+.IP \(bu 2
+TCR Output Options
+.IP \(bu 2
+TXT Output Options
+.IP \(bu 2
+TXTZ Output Options
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -111,89 +191,13 @@ Norādiet izvades profilu. Izvades profils nodrošina pārvēršanas sistēmu ar
 .B \-\-version
 parādīt programmas versijas numuru un iziet
 .UNINDENT
-.SH IEVADES IESTATĪJUMI
-.sp
-Papildiestatījumi, kas pārvalda ievaddatnes mobi apstrādi
-.INDENT 0.0
-.TP
-.B \-\-input\-encoding
-Norāda sākotnējā dokumenta rakstzīmju kodējumu. Ja šī papildiespēja ir norādīta, tad dokumentā norādītais kodējums tiks ignorēts. Īpaši noder dokumentiem kuros nav norādīts kodējums, vai arī tas ir norādīts nepareizi.
-.UNINDENT
-.SH IZVADES IESTATĪJUMI
-.sp
-Papildiestatījumi, kas pārvalda izvaddatnes epub apstrādi
-.INDENT 0.0
-.TP
-.B \-\-dont\-split\-on\-page\-breaks
-Izslēdziet lapu pārtraukumu sadalīšanu. Parasti ievades faili tiek automātiski sadalīti katrā lappusē divos failos. Tas nodrošina izvades e\-grāmatu, kuru var analizēt ātrāk un ar mazākiem resursiem. Tomēr sadalīšana ir lēna, un, ja jūsu avota fails satur ļoti lielu lappušu pārtraukumu skaitu, lapas izslēgšana jāizslēdz.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-flatten
-Šis iestatījums ir nepieciešams tikai tad, ja esat iecerējuši lietot EPUB ar FBReaderJ. Tas izlīdzinās datņu sistēmu EBUB iekšienē, pārvietojot visas datnes uz augšējo līmeni.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-inline\-toc
-Ievietot iekļautu satura rādītāju, kas parādīsies kā galvenās grāmatas daļa.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-max\-image\-size
-The maximum image size (width x height). A value of profile means use the screen size from the output profile. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-toc\-at\-end
-Novietot pievienoto iekļauto satura rādītāju grāmatas beigās, nevis sākumā.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-version
-Ģenerēt EPUB faila versiju. EPUB 2 ir visizplatītākais, izmantojiet EPUB 3 tikai tad, ja zināt, ka jums tas tiešām ir vajadzīgs.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-extract\-to
-Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-flow\-size
-Sadalīt visus HTML failus, kas lielāki par šo lielumu (KB). Tas ir nepieciešams, jo vairums EPUB lasītāju nevar apstrādāt lielus failu izmērus. Noklusējuma izmērs ir 260KB, kas nepieciešams Adobe Digital Editions. Iestatīt 0, lai atspējotu sadalījumu pēc lieluma.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-no\-default\-epub\-cover
-Parasti, ja oriģinālās datne nesatur vāku un Jūs to nenorādāt, noklusētais vāks tiek veidots no nosaukuma, autora utt. Šis iestatījums atslēdz vāka veidošanu.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-no\-svg\-cover
-Neizmantot SVG grāmatas vākam. Izmantojiet šo iestatījumu, ja Jūs EPUB datni paredzēts izmantot ierīcē, kas neuztur SVG, piemēram \- iPhone vai JetBook Life. Bez šī iestatījuma šādas ierīces rādīt tukšu lapu vāka vietā.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-preserve\-cover\-aspect\-ratio
-Ja tiek izmantots SVG vāks, šis iestatījums liks vākam ieņemt visu pieejamo ekrāna laukumu, vienlaikus saglabājot attēla malu attiecības. Tas nozīmē, ka ir iespējamas baltas malas attēla sānos vai augšā un apakšā, taču pats attēls netiks kropļots. Bez šī iestatījuma balto malu nebūs, taču attēls var tik nedaudz kropļots.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-pretty\-print
-Ja norādīts, tad izvades spraudnis centīsies izveidot pēc iespējas cilvēkam lasāmāku rezultātu. Var nestrādāt atsevišķiem izvades spraudņiem.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-toc\-title
-Title for any generated inline table of contents.
-.UNINDENT
 .SH IZSKATS
 .sp
 Papildiestatījumi, kas pārvalda rezultāta izskatu
 .INDENT 0.0
 .TP
 .B \-\-asciiize
-Transliterējiet unikoda rakstzīmes uz ASCII. Izmantojiet uzmanīgi, jo tas aizstās Unikoda rakstzīmes ar ASCII. Piemēram, tas aizstās \fB\(dq\fPPelé\fB\(dq\fP ar \fB\(dq\fPPele\fB\(dq\fP\&. Ņemiet vērā arī to, ka gadījumos, kad ir vairāki rakstzīmes attēlojumi (piemēram, ķīniešu un japāņu rakstzīmes), tiks izmantots attēlojums, kura pamatā ir pašreizējā calibre saskarnes valoda.
+Transliterate Unicode characters to an ASCII representation. Use with care because this will replace Unicode characters with ASCII. For instance it will replace \fB\(dq\fPPelé\fB\(dq\fP with \fB\(dq\fPPele\fB\(dq\fP\&. Only text is transliterated, attribute values such as link targets and IDs are left unchanged. Also, note that in cases where there are multiple representations of a character (characters shared by Chinese and Japanese for instance) the representation based on the current calibre interface language will be used.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -203,7 +207,7 @@ The base font size in pts. All font sizes in the produced book will be rescaled 
 .INDENT 0.0
 .TP
 .B \-\-change\-justification
-Mainīt teksta izlīdzināšanu. Vērtība \fB\(dq\fPpa kreisi\fB\(dq\fP līdzinās visu tekstu pret kreiso malu. Vērtība \fB\(dq\fPizlīdzināt\fB\(dq\fP izlīdzinās visu tekstu pret abām malām. Vērtība \fB\(dq\fPsākotnējā\fB\(dq\fP (noklusētā) nemainīs izejas datnē atrodamo teksta līdzināšanu. Ņemiet vērā, ka tikai daži formāti atbalsta līdzināšanu.
+Change text justification. A value of \fB\(dq\fPleft\fB\(dq\fP converts all justified text in the source to left aligned (i.e. unjustified) text. A value of \fB\(dq\fPjustify\fB\(dq\fP converts all left aligned text to justified. Text with other alignments, such as centered or right aligned text, is not changed. A value of \fB\(dq\fPoriginal\fB\(dq\fP (the default) does not change justification in the source file. Note that only some output formats support justification.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -243,12 +247,12 @@ Kartēšana no CSS fonta nosaukumiem uz fonta izmēriem pts. Piemēra uzstādīj
 .INDENT 0.0
 .TP
 .B \-\-insert\-blank\-line
-Ievietot tukšu rindu starp rindkopām. Nedarbosies, ja sākotnējā datnē netiek izmantotas rindkopas (<p> vai <div> birkas).
+Insert a blank line between paragraphs. The top and bottom padding and borders of paragraphs are removed. Will not work if the source file does not use paragraphs (<p> or <div> tags).
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-insert\-blank\-line\-size
-Nosakiet pievienoto tukšo rindu augstumu (em vienībās). Rindu augstums starp rindkopām būs divreiz lielāks par šeit norādīto lielumu.
+Set the height of the inserted blank lines (in em). This is used as the top and bottom margins of every paragraph. As the margins of adjacent paragraphs normally overlap, the space between paragraphs will usually be the value set here.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -263,7 +267,7 @@ Rindas augstums punktos. Nosaka attālumu starp teksta rindām. Attiecas tikai u
 .INDENT 0.0
 .TP
 .B \-\-linearize\-tables
-Dažos nemākulīgi veidotos dokumentos teksta izkārtošanai tiek izmantotas tabulas. Pēc šādu dokumentu pārvēršanas bieži vien ir novērojams, ka teksts turpinās pāri lapas malai un dažādas citādas problēmas. Ar šo iestatījumu teksts tiks izvilkts no tabulām un parādīts lineārā manierē.
+Some badly designed documents use tables to control the layout of text on the page. When converted these documents often have text that runs off the page and other artifacts. This option will extract the content from the tables and present it in a linear fashion. Note that for MOBI output, this only affects the old MOBI 6 part of the file, tables are kept in the newer KF8 part. Use AZW3 output to linearize tables in KF8 books.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -273,12 +277,12 @@ Iestatīt apakšējās piemales pst. Noklusējums ir 5.0. Ja iestatīsit to maz�
 .INDENT 0.0
 .TP
 .B \-\-margin\-left
-Iestatīt kreisās piemales pts. Noklusējums ir 5.0. Ja iestatīsit to mazāk par nulli, netiks iestatīta piemales vērtība (oriģinālā dokumenta piemales iestatījums tiks saglabāts). Piezīme. Orientējošiem formātiem, piemēram, PDF un DOCX, ir savi prioritātes iestatījumi.
+Set the left margin in pts. Default is 5.0. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: Page oriented formats such as PDF and DOCX have their own margin settings that take precedence. However, for PDF output, this margin is still applied to the text, in addition to the PDF page margin.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-margin\-right
-Iestatīt labās piemales pts. Noklusējums ir 5.0. Ja iestatīsit to mazāk par nulli, netiks iestatīta piemales vērtība (oriģinālā dokumenta piemales iestatījums tiks saglabāts). Piezīme. Orientējošiem formātiem, piemēram, PDF un DOCX, ir savi prioritātes iestatījumi.
+Set the right margin in pts. Default is 5.0. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: Page oriented formats such as PDF and DOCX have their own margin settings that take precedence. However, for PDF output, this margin is still applied to the text, in addition to the PDF page margin.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -293,12 +297,12 @@ Minimālais rindas augstums procentos no elementa fonta lieluma. Calibre nodroš
 .INDENT 0.0
 .TP
 .B \-\-remove\-paragraph\-spacing
-Aizvāc atstarpes starp rindkopām, vienlaikus pievienojot pirmās rindas atkāpi 1,5em. Atstarpju aizvākšana nedarbosies, ja izejas datnē netiek izmantotas rindkopas  (<p> vai <div> birkas).
+Remove spacing between paragraphs. Also sets an indent on paragraphs of 1.5em, except for centered and right aligned paragraphs. The top and bottom padding and borders of paragraphs are also removed. Spacing removal will not work if the source file does not use paragraphs (<p> or <div> tags).
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-remove\-paragraph\-spacing\-indent\-size
-calibre aizvācot tukšās rindas starp rindkopām automātiski pievieno rindkopas pirmās rindas atkāpes, lai nodrošinātu rindkopu atpazīstamību. Šī papildiespēja nosaka atkāpes lielumu (em vienībās). Ja norādīsiet šo lielumu mazāku par 0, tiks izmantota izejas dokumentā norādītā atkāpe, kuru calibre nemainīs.
+When calibre removes blank lines between paragraphs, it automatically sets a paragraph indent, to ensure that paragraphs can be easily distinguished. This option controls the width of that indent (in em). If you set this value negative, then the indent specified in the input document is used, that is, calibre does not change the indentation. For plain TXT output, paragraphs are always indented with a tab, regardless of this setting.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -327,51 +331,51 @@ Pārvērst jocīgās pēdiņas, domuzīmes un daudzpunktus tiem atbilstošajās 
 .UNINDENT
 .SH HEURISTISKĀ APSTRĀDE
 .sp
-Mainīt dokumenta tekstu un struktūru, izmantojot vispārējas pazīmes. Pēc noklusēšanas \- atspējots. Iespējošanai lietojiet \-\-enable\-heuristics.  Atsevišķas darbības var atspējot izmantojot  \-\-disable\-* iestatījumus.
+Mainīt dokumenta tekstu un struktūru, izmantojot vispārējas pazīmes. Pēc noklusēšanas \- atspējots. Iespējošanai lietojiet \fB\-\-enable\-heuristics\fP\&.  Atsevišķas darbības var atspējot izmantojot  \fB\-\-disable\-*\fP iestatījumus.
 .INDENT 0.0
 .TP
 .B \-\-disable\-dehyphenate
-Analizēt vārdu pārnesumus dokumentā. Pats dokuments kalpos kā vārdnīca, lai noteiktu, kuras pārnesuma zīmes saglabājamas un kuras \- nē.
+Disable the following action: Analizēt vārdu pārnesumus dokumentā. Pats dokuments kalpos kā vārdnīca, lai noteiktu, kuras pārnesuma zīmes saglabājamas un kuras \- nē.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-delete\-blank\-paragraphs
-Aizvākt no dokumenta tukšās rindkopas, ja tās ir atrodamas starp rindkopām ar tekstu
+Disable the following action: Aizvākt no dokumenta tukšās rindkopas, ja tās ir atrodamas starp rindkopām ar tekstu
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-fix\-indents
-Pārveidot no vairākām tukšām vietām veidotas atkāpes par CSS atkāpēm.
+Disable the following action: Pārveidot no vairākām tukšām vietām veidotas atkāpes par CSS atkāpēm.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-format\-scene\-breaks
-Līdzinātie pa kreisi ainas pārtraukumu marķieri ir līdzināti uz centru. Nomainiet mīkstos ainas pārtraukumus, kas izmanto vairākas tukšas rindiņas ar horizontāliem noteikumiem.
+Disable the following action: Līdzinātie pa kreisi ainas pārtraukumu marķieri ir līdzināti uz centru. Nomainiet mīkstos ainas pārtraukumus, kas izmanto vairākas tukšas rindiņas ar horizontāliem noteikumiem.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-italicize\-common\-cases
-Meklēt kopīgos vārdus un pazīmes, kas apzīmē kursīvu, un veikt atbilstošu formatēšanu.
+Disable the following action: Meklēt kopīgos vārdus un pazīmes, kas apzīmē kursīvu, un veikt atbilstošu formatēšanu.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-markup\-chapter\-headings
-Noteikt neformatētus nodaļu virsrakstus un apakšvirsrakstus, nomainīt tos ar h2 un h3 birkām. Šis iestatījums neizveidos satura rādītāju, taču ir izmantojams kopā ar struktūras noteicēju, lai tādu radītu.
+Disable the following action: Noteikt neformatētus nodaļu virsrakstus un apakšvirsrakstus, nomainīt tos ar h2 un h3 birkām. Šis iestatījums neizveidos satura rādītāju, taču ir izmantojams kopā ar struktūras noteicēju, lai tādu radītu.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-renumber\-headings
-Meklē secīgas <h1> vai <h2> birkas. Birkas tiek pārnumurētas, lai izvairītos no sadalīšanas nodaļu virsrakstu vidū.
+Disable the following action: Meklē secīgas <h1> vai <h2> birkas. Birkas tiek pārnumurētas, lai izvairītos no sadalīšanas nodaļu virsrakstu vidū.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-unwrap\-lines
-Izvērst rindas balstoties un interpunkciju un citām formatēšanas pazīmēm.
+Disable the following action: Izvērst rindas balstoties un interpunkciju un citām formatēšanas pazīmēm.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-enable\-heuristics
-Iespējot heiristisko apstrādi. Šim iestatījuma jābūt iespējotam, lai būtu veicama jelkāda heiristiskā apstrāde.
+Enable heuristic processing. This option must be set for any heuristic processing to take place. Note that each HTML file in the book is checked separately and heuristic processing is skipped for files with fewer than 50 words, even in a longer book.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -385,11 +389,11 @@ Aizvietot ainu beigas ar norādīto tekstu. Pēc noklusējuma tiek izmantots tek
 .UNINDENT
 .SH MEKLĒT UN AIZVIETOT
 .sp
-Izmaina dokumenta tekstu un struktūru, izmantojot lietotāja definētus šablonus.
+Modify the document text and structure using user defined patterns. The rules from \fB\-\-search\-replace\fP are run first, in the order they appear in the file. Then the numbered rules are run in the order 3, 2, 1, regardless of their position on the command line. Each rule acts on the result of the preceding rules.
 .INDENT 0.0
 .TP
 .B \-\-search\-replace
-Ceļš uz failu, kas satur meklēšanu, un aizstāj regulāras izteiksmes. Fails satur regulāras izteiksmes maiņas rindas, kam seko rezerves modelis (kas var būt tukša rinda). Regulārajai izteiksmei jābūt Python regex sintaksē, un failam jābūt kodētā UTF\-8 formātā.
+Path to a file containing search and replace regular expressions. The file must contain alternating lines of regular expression followed by replacement pattern (which can be an empty line). Empty lines where a regular expression is expected are ignored. The regular expression must be in the Python regex syntax and the file must be UTF\-8 encoded.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -432,7 +436,7 @@ When an <img> tag has no alt attribute, check the associated image file for meta
 .INDENT 0.0
 .TP
 .B \-\-chapter
-XPath izteiksme, lai noteiktu nodaļu virsrakstus. Pēc noklusējuma ir jāņem vērā <h1>vai <h2>birkas, kas satur vārdu \fB\(dq\fPchapter\fB\(dq\fP, \fB\(dq\fPbook\fB\(dq\fP, \fB\(dq\fPsection\fB\(dq\fP, \fB\(dq\fPprologue\fB\(dq\fP, \fB\(dq\fPepilogue\fB\(dq\fP vai \fB\(dq\fPpart\fB\(dq\fP, kā nodaļu virsraksts arī kā visas birkas kas ir klase = \fB\(dq\fPchapter\fB\(dq\fP\&. Izteiksme, ko izmanto, jāizvērtē elementu saraksts. Lai atspējotu nodaļas noteikšanu, izmantojiet izteiksmi \fB\(dq\fP/\fB\(dq\fP\&. Skatiet calibre \fB\(dq\fPXPath Tutorial\fB\(dq\fP lietotāja rokasgrāmatu, par turpmāku palīdzību šīs funkcijas izmantošanai.
+An XPath expression to detect chapter titles. The default is to consider <h1> or <h2> tags that contain the whole words \fB\(dq\fPchapter\fB\(dq\fP, \fB\(dq\fPbook\fB\(dq\fP, \fB\(dq\fPsection\fB\(dq\fP, \fB\(dq\fPprolog\fB\(dq\fP, \fB\(dq\fPprologue\fB\(dq\fP, \fB\(dq\fPepilogue\fB\(dq\fP or \fB\(dq\fPpart\fB\(dq\fP as chapter titles as well as any tags that have class=\fB\(dq\fPchapter\fB\(dq\fP\&. The expression used must evaluate to a list of elements. To disable chapter detection, use the expression \fB\(dq\fP/\fB\(dq\fP\&. See the XPath Tutorial in the calibre User Manual for further help on using this feature.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -442,7 +446,7 @@ Norādiet, kā izcelt noteiktās nodaļas. Vērtība \fB\(dq\fPpagebreak\fB\(dq\
 .INDENT 0.0
 .TP
 .B \-\-disable\-remove\-fake\-margins
-Dažos dokumentos lapas malu informācija tiek pievienota katrai rindkopai. Calibre mēģinās sameklēt un aizvākt šādas lapu malas. Dažreiz var tikt aizvākta arī nepieciešamā malu informācija; šajā gadījumā aizvākšana ir jāatspējo.
+Disable the following action: Dažos dokumentos lapas malu informācija tiek pievienota katrai rindkopai. Calibre mēģinās sameklēt un aizvākt šādas lapu malas. Dažreiz var tikt aizvākta arī nepieciešamā malu informācija; šajā gadījumā aizvākšana ir jāatspējo.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -452,7 +456,7 @@ Grāmatas sākumā ievietot grāmatas metadatus. Tas ir noderīgi, ja jūsu e\-g
 .INDENT 0.0
 .TP
 .B \-\-page\-breaks\-before
-XPath izteiksme. Pirms norādītajiem elementiem tiek ievietoti lappušu pārtraukumi. Lai to atslēgtu, izmantojiet izteiksmi: /
+An XPath expression. Page breaks are inserted before the specified elements. Note that no page break is inserted before an <h1> or <h2> tag that immediately follows another <h1> or <h2> tag with only whitespace between them. To disable use the expression: /
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -495,7 +499,7 @@ XPath izteiksme, kas nosaka visu birku pievienošanu satura rādītāja trešaja
 .INDENT 0.0
 .TP
 .B \-\-max\-toc\-links
-Maksimālais satura rādītājam pievienojamo saišu skaits. Norādiet 0, lai atspējotu. Noklusētais: 50. Saites satura rādītājam tiks pievienotas vienīgi tad, ja atrasto nodaļu skaits būs mazāks par norādīto robežu.
+Maximum number of links to insert into the TOC. A positive value limits how many links are added. Zero allows any number of links. To skip link collection, set the chapter threshold to zero. Default is: 50. Links are only added to the TOC if less than the threshold number of chapters were detected.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -510,12 +514,12 @@ Dzēst satura rādītāja ierakstus, kuru nosaukumi atbilst norādītajai regul�
 .INDENT 0.0
 .TP
 .B \-\-toc\-threshold
-Ja atrasto nodaļu skaits ir mazāks par norādīto, tad saites tiks pievienotas satura rādītājam. Noklusētais: 6
+If fewer than this number of chapters is added to the Table of Contents, then links are added to the Table of Contents. Note that if detected chapters are not added to the Table of Contents, this count is zero. Default: 6
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-use\-auto\-toc
-Parasti, ja sākotnējā dokumentā ir satura rādītājs, tam tiek dota priekšroka pret automātiski veidoto. Ar šo iestatījumu vienmēr tiks lietots automātiski veidotais.
+Normally, if the source file already has a Table of Contents, it is used in preference to the auto\-generated one. With this option, the auto\-generated one is used instead, unless it has fewer than two entries and the original one has more than two entries.
 .UNINDENT
 .SH METADATI
 .sp
@@ -593,7 +597,7 @@ Ievadiet grāmatas birkas kā ar komatiem atdalītu sarakstu.
 .INDENT 0.0
 .TP
 .B \-\-timestamp
-Uzstādīt grāmatas laika zīmogu (virs netiek lietots nekur)
+Set the book timestamp. For MOBI and AZW3 output, this is used as the publication date if no publication date is available. Use \fB\-\-pubdate\fP to specify the publication date explicitly.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -611,12 +615,1144 @@ Iestatījumi, kas palīdz atkļūdot pārveidošanu
 .INDENT 0.0
 .TP
 .B \-\-debug\-pipeline, \-d
-Saglabājiet izvadi no dažādiem konvertēšanas posmiem norādītajā mapē. Noderīgi, ja neesat pārliecināts, kurā konvertēšanas procesa posmā ir radusies kļūda.
+Save the output from different stages of the conversion pipeline to the specified folder. Useful if you are unsure at which stage of the conversion process a bug is occurring. Use a new, empty folder, as any existing input, parsed, structure and processed sub\-folders in it will be deleted and any existing README.txt file will be overwritten.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-verbose, \-v
 Detalizācijas līmenis. Norādiet atkārtoti vairākkārt, lai to paaugstinātu. Atkārtojot to divreiz tiks iegūta pilna detalizācija, vienreiz \- vidēja, ne reizi \- viszemākā.
+.UNINDENT
+.SH AZW4 INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH CHM INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH COMIC INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-colors
+Samazināt attēlā izmantoto krāsu skaitu. Tas darbojas tikai tad, ja izvēlaties PNG izvades formātu. Ir lietderīgi samazināt failu izmērus. Iestatiet nulli, lai izslēgtu. Maksimālā vērtība ir 256. Pēc noklusējuma ir izslēgts.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-comic\-image\-size
+Specify the image size as width x height pixels, for example: 123x321. Normally, an image size is automatically calculated from the output profile, this option overrides it. Note that images are not resized if either dimension of the resized image would be 3000 pixels or larger.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-despeckle
+Iespējot attraipošanu. Samazina traipu troksni. Var būtiski palielināt apstrādes laiku.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-disable\-trim
+Atslēgt komiksu lapu apgriešanu. Dažos gadījumos apgriešana var novest pie daļēja satura vai lapu malu zaudēšanas.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-add\-comic\-pages\-to\-toc
+Pārveidojot uz CBC nepievienot satura rādītājam saites uz katru lapu. Ņemiet vērā, ka tas attiecas tikai uz satur rādītāju ar vairāk kā vienu sadaļu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-grayscale
+Nepārvērst attēlu pelēktoņu attēlā (melnbaltā)
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-normalize
+Atslēgt attēlu krāsu paletes normalizēšanu (kontrasta palielināšanu). Noklusētais: nepatiess.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-sharpen
+Atslēgt saasināšanu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-aspect\-ratio
+Saglabāt attēla malu attiecības. Noklusētais ir aizpildīt ekrānu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-landscape
+Don\fB\(aq\fPt split landscape images into two portrait images. Instead, rotate them 90 degrees counterclockwise.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-process
+Neapstrādāt attēlu
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-sort
+Don\fB\(aq\fPt sort the files found in the comic alphabetically by name. Instead sort them by their modification time as stored in the comic archive, oldest first.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-output\-format
+Formāts, kas pārveido e\-grāmatu attēlus. Varat eksperimentēt, lai redzētu, kurš formāts sniedz optimālo lielumu un izskatās jūsu ierīcē.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-right2left
+Izmanto \fB\(dq\fPno labās uz kreiso\fB\(dq\fP publikācijās, piemēram, manga. Liek ainavas formāta lappusēm tikt sadalītām portreta lapās no labās puses uz kreiso.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-wide
+Keep aspect ratio and scale image using screen height as image width for viewing in landscape mode. Note that 25 pixels are added to the screen height when calculating the image width, to account for the status bar on some devices. Ignored if \fB\-\-keep\-aspect\-ratio\fP is also set.
+.UNINDENT
+.SH DJVU INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH DOCX INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-docx\-inline\-subsup
+Renderējiet augšējos un apakšējos indeksus tā, lai tie neietekmētu rindiņas augstumu
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-cover
+Parasti, ja dokumenta sākumā, kas izskatās kā pārsegs, ir liels attēls, tas tiks noņemts no dokumenta un izmantots kā izveidotās e\-grāmatas vāks. Šī iespēja izslēdz šo rīcību.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-pagebreaks\-between\-notes
+Do not insert a page break after every footnote or endnote.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH EPUB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH FB2 INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-fb2\-toc
+Neievietot satura rādītāju grāmatas sākumā
+.UNINDENT
+.SH HTLZ INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH HTML INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-allow\-local\-files\-outside\-root
+Normally, resources linked to by the HTML file or its children will only be allowed if they are in a sub\-folder of the original HTML file. This option allows including local files from any location on your computer. This can be a security risk if you are converting untrusted HTML and expecting to distribute the result of the conversion.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-breadth\-first
+Vispirms pārvietoties pa HTML datnēs esošajām saitēm plašumā. Parasti tas tiek darīts dziļumā.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-package
+Normally this input plugin re\-arranges all the input files into a standard folder hierarchy. Only use this option if you know what you are doing as it can result in various nasty side effects in the rest of the conversion pipeline. This option is only supported when the input is an OPF file, not an HTML file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-levels
+Maksimālais HTML saišu rekursivitātes līmenis sekojot tām HTML datnēs. Jābūt lielākam par 0. 0 nozīmē, ka saites galvenajā HTML datnē tiks ignorētas. Noklusētais ir 5.
+.UNINDENT
+.SH LIT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH LRF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH MOBI INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH ODT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH PDB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH PDF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-images
+Neizvilkt attēlus no dokumenta
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-engine
+The PDF engine to use, the \fB\(dq\fPcalibre\fB\(dq\fP engine is recommended as it has automatic header and footer removal. The \fB\(dq\fPimages\fB\(dq\fP engine does not extract any text, instead it turns every page into an image, as it looks in the PDF. Use it for scanned books that have no text, or whose layout should not change. Choices: calibre, pdftohtml, images
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-regex
+Regular expression to remove lines at the bottom of a page. This tests the last line of a page. If it matches and is removed, the previous line is also tested, so up to two lines at the bottom of a page can be removed. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-skip
+Skip text whose top edge is below the specified vertical position, in pixels, measured from the top of a page. Images are not removed. Negative numbers mean auto\-detect and remove footers, zero means do not remove footers and positive numbers mean remove footers that start below that many pixels from the top of the page. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-regex
+Regular expression to remove lines at the top of a page. This tests the first line of a page. If it matches and is removed, the next line is also tested, so up to two lines at the top of a page can be removed. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-skip
+Skip text whose top edge is above the specified position, in pixels, measured from the top of a page. Images are not removed. Negative numbers mean auto\-detect and remove headers, zero means do not remove headers and positive numbers mean remove headers that appear above that many pixels from the top of the page. Works only with the new PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-image\-size
+The size, in pixels, of the longer side of the images of the pages. Zero means that the size of the images depends on the size of the pages in the PDF, at 150 pixels per inch. Works only with the images engine. Default: 1600
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-unwrap\-factor
+Scale used to determine the length at which a line should be unwrapped. Valid values are a decimal between 0 and 1. With the calibre engine, it is a fraction of the page width, or of the column width on pages split into columns, a line must be longer than this to be joined to the next line. With the pdftohtml engine, it is a position in the distribution of line lengths, with 0.5 being the median. The default is 0.45. Lower it to unwrap shorter lines.
+.UNINDENT
+.SH PML INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH RB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH RTF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-ignore\-wmf
+Neņemt vērā WMF attēlus un neaizvietot tos ar viettura attēlu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH RECIPE INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-download\-recipe
+Nelejupielādēt jaunākās iebūvētās receptes no Calibre servera
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-lrf
+Optimize fetching for subsequent conversion to LRF.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-password
+Parole vietnēm, kur nepieciešams autentificēties, lai piekļūtu saturam.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-recipe\-specific\-option
+Recipe specific options. Syntax is option_name:value. For example: \fB\-\-recipe\-specific\-option\fP\fB=date:2030\-11\-30\fP\&. Can be specified multiple times to set different options. To see a list of all available options for a recipe, use \fB\-\-recipe\-specific\-option\fP\fB=list\fP\&.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-test
+Useful for recipe development. Forces max_articles_per_feed to 2 and downloads at most 2 feeds. You can change the number of feeds and articles by supplying optional arguments. For example: \fB\-\-test\fP 3 1 will download at most 3 feeds and only 1 article per feed. Note that the feed limit only restricts which feeds articles are downloaded from. For recipes that specify a list of RSS feeds, every feed in the list is still fetched and parsed.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-username
+Lietotāja vārds vietnēm, kur nepieciešams autentificēties, lai piekļūtu saturam.
+.UNINDENT
+.SH SNB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH TCR INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH TXT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-formatting\-type
+Formatting used within the document. * auto: Izlemt automātiski, kuru formatēšanas procesoru izmantot * plain: Bez formatējuma * heuristic: Izmantot heiristiku, lai noteiktu nodaļu virsrakstus, slīprakstu utt. * textile: Izmantot Textile iezīmēšanas valodu * markdown: Izmantot Markdown iezīmēšanas valodu Note that for input files with the extensions .md, .markdown and .textile, the formatting type associated with the extension is always used, regardless of this setting. To treat such a file as plain text, rename it to have the .txt extension. To learn more about Markdown see \%<https://\:daringfireball\:.net/\:projects/\:markdown/>
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-markdown\-extensions
+Enable extensions to Markdown syntax. Extensions are formatting that is not part of the standard Markdown format. The extensions enabled by default: footnotes, tables, toc. The meta extension is always enabled, to read book metadata such as the title and authors from the start of the document. If your document starts with a line such as \fB\(dq\fPNote: Read this first\fB\(dq\fP, put a blank line before it to keep it in the text of the book. To learn more about Markdown extensions, see \%<https://\:python-markdown\:.github\:.io/\:extensions/> This should be a comma separated list of extensions to enable: * abbr: Saīsinājumi * admonition: Atbalsta piezīmes * attr_list: Pievienot atribūtu HTML birkām * codehilite: Pievienot koda izcelšanu ar Pygments * def_list: Definīciju saraksti * extra: Iespējo dažādus izplatītus paplašinājumus * fenced_code: Alternatīvā koda bloka sintakse * footnotes: Zemsvītras piezīmes * legacy_attrs: Izmantot mantoto elementu atribūtus * legacy_em: Pievienotajiem vārdiem izmantot mantoto pasvītrojumu * meta: Metadati dokumentā * nl2br: Uztvert jaunas līnijas kā stingrus pārtraukumus * sane_lists: Nejaukt sarakstu tipus * smarty: Izmantot Markdown iekšējo smartypants parseri * tables: Atbalstīt tabulas * toc: Veidot satura rādītāju * wikilinks: Wiki stila saites
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-paragraph\-type
+Pieņemtā rindkopas struktūra. \fB\(dq\fPIzslēgta\fB\(dq\fP vērtība ir noderīga formatētiem dokumentiem, piemēram, Markdown vai Textile. Izvēle ir: * auto: Mēģiniet automātiski noteikt rindkopas tipu * block: Apstrādāt tukšu rindu kā rindkopas pārtraukumu * single: Pieņemsim, ka katra rinda ir rindkopa * print:  Pieņemsim, ka katra rinda sākas ar 2+ atstarpēm vai ar atkāpi sākas rindkopa * unformatted: Lielākajai daļai līniju ir stingri rindiņu pārtraukumi, dažas/nav tukšas rindiņas vai atkāpes * off: Nemodificēt rindkopas struktūru
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-spaces
+Normally extra spaces are condensed into a single space. With this option all spaces will be displayed. Do not use this with Markdown that has indented code blocks, as they will no longer be recognized as code.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-in\-remove\-indents
+Parasti papildus atstarpes rindu sākumā tiek saglabātas. Ieslēdzot šo, tās tiks dzēstas.
+.UNINDENT
+.SH AZW3 OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-compress
+Izslēgt datnes satura saspiešanu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Izvelciet ģenerētā AZW3 faila saturu norādītajā mapē. Vispirms tiek izdzēsts mapes saturs, tāpēc esiet piesardzīgs.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-toc\-at\-start
+Pievienojot grāmatai satura rādītāju, pievienot to grāmatas sākumā, nevis beigās. Nav ieteicams.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-toc
+Nepievienot satura rādītāju grāmatai. Noder, ja grāmata jau satur satura rādītāju.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefer\-author\-sort
+When present, generate a sort name from the name of each author, such as Doe, Jane for Jane Doe, and use it as the author. The value of the author sort field is not used.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ja norādīts, tad izvades spraudnis centīsies izveidot pēc iespējas cilvēkam lasāmāku rezultātu. Var nestrādāt atsevišķiem izvades spraudņiem.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-share\-not\-sync
+Iespējot grāmatas koplietošanu caur Facebook utml. uz Kindle. UZMANĪBU: izmantojot šo iespēju zaudēsiet automātisku pēdējās lasītās vietas sinhronizāciju ar vairākām ierīcēm. Visas pretenzijas adresējiet Amazon.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Title for any generated inline table of contents.
+.UNINDENT
+.SH DOCX OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-docx\-custom\-page\-size
+Pielāgots dokumenta izmērs. Izmantojiet formu platums x augstums, piemēram: \fB\(dq\fP123x321\fB\(dq\fP, lai norādītu platumu un augstumu (pts). Tas ignorē jebkuru norādīto lapas izmēru.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-cover
+Neievietot grāmatas vāku kā attēlu dokumenta sākumā. Ja izmantosiet šo papildiespēju, grāmatas vāks tiks atmests.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-toc
+Neievietot satura rādītāju kā lapu dokumenta sākumā.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-notes
+How to output footnotes and endnotes. With footnotes they are converted into native Word footnotes, with endnotes into native Word endnotes and with links they are left as hyperlinks to the notes text. Notes are detected using semantic markup, if present, or else superscripted links whose destination links back to them. Default is footnotes.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-bottom
+Apakšējās lapas malas lielums pts. Noklusējums ir 72 pt. Maino kopējo apakšējās lapas malas iestatījumu, ja vien tas nav iestatīts uz nulli.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-left
+The size of the left page margin, in pts. Default is 72pt. Overrides the common left page margin setting, unless set to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-right
+Labās lapas malas lielums pts. Noklusējums ir 72 pt. Aizstāj kopējo labās puses malas iestatījumu, ja vien nav iestatīts uz nulli.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-top
+Augšējā lapas malas lielums pts. Noklusējums ir 72 pt. Maina kopējo augšējās lapas malas iestatījumu, ja vien tas nav iestatīts uz nulli.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-size
+Lapas izmērs. Noklusētais ir vēstules formāts. Citas iespējas ir [\fB\(aq\fPa0\fB\(aq\fP, \fB\(aq\fPa1\fB\(aq\fP, \fB\(aq\fPa2\fB\(aq\fP, \fB\(aq\fPa3\fB\(aq\fP, \fB\(aq\fPa4\fB\(aq\fP, \fB\(aq\fPa5\fB\(aq\fP, \fB\(aq\fPa6\fB\(aq\fP, \fB\(aq\fPb0\fB\(aq\fP, \fB\(aq\fPb1\fB\(aq\fP, \fB\(aq\fPb2\fB\(aq\fP, \fB\(aq\fPb3\fB\(aq\fP, \fB\(aq\fPb4\fB\(aq\fP, \fB\(aq\fPb5\fB\(aq\fP, \fB\(aq\fPb6\fB\(aq\fP, \fB\(aq\fPlegal\fB\(aq\fP, \fB\(aq\fPletter\fB\(aq\fP]
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Izvelciet ģenerētā DOCX faila saturu norādītajā mapē. Vispirms tiek izdzēsts mapes saturs, tāpēc esiet piesardzīgs.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+Saglabāt vāka attēla malu attiecību, nevis izstiept to, lai aptvertu visu lappusi.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ja norādīts, tad izvades spraudnis centīsies izveidot pēc iespējas cilvēkam lasāmāku rezultātu. Var nestrādāt atsevišķiem izvades spraudņiem.
+.UNINDENT
+.SH EPUB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-split\-on\-page\-breaks
+Izslēdziet lapu pārtraukumu sadalīšanu. Parasti ievades faili tiek automātiski sadalīti katrā lappusē divos failos. Tas nodrošina izvades e\-grāmatu, kuru var analizēt ātrāk un ar mazākiem resursiem. Tomēr sadalīšana ir lēna, un, ja jūsu avota fails satur ļoti lielu lappušu pārtraukumu skaitu, lapas izslēgšana jāizslēdz.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-flatten
+Šis iestatījums ir nepieciešams tikai tad, ja esat iecerējuši lietot EPUB ar FBReaderJ. Tas izlīdzinās datņu sistēmu EBUB iekšienē, pārvietojot visas datnes uz augšējo līmeni.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-inline\-toc
+Insert an inline Table of Contents that will appear as part of the main book content. It is only inserted if the Table of Contents has at least two entries, counting entries at all levels.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-max\-image\-size
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-toc\-at\-end
+Novietot pievienoto iekļauto satura rādītāju grāmatas beigās, nevis sākumā.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-version
+Ģenerēt EPUB faila versiju. EPUB 2 ir visizplatītākais, izmantojiet EPUB 3 tikai tad, ja zināt, ka jums tas tiešām ir vajadzīgs.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful. If the path points to a file, the conversion fails without changing the file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-flow\-size
+Sadalīt visus HTML failus, kas lielāki par šo lielumu (KB). Tas ir nepieciešams, jo vairums EPUB lasītāju nevar apstrādāt lielus failu izmērus. Noklusējuma izmērs ir 260KB, kas nepieciešams Adobe Digital Editions. Iestatīt 0, lai atspējotu sadalījumu pēc lieluma.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-default\-epub\-cover
+Parasti, ja oriģinālās datne nesatur vāku un Jūs to nenorādāt, noklusētais vāks tiek veidots no nosaukuma, autora utt. Šis iestatījums atslēdz vāka veidošanu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-svg\-cover
+Neizmantot SVG grāmatas vākam. Izmantojiet šo iestatījumu, ja Jūs EPUB datni paredzēts izmantot ierīcē, kas neuztur SVG, piemēram \- iPhone vai JetBook Life. Bez šī iestatījuma šādas ierīces rādīt tukšu lapu vāka vietā.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+Ja tiek izmantots SVG vāks, šis iestatījums liks vākam ieņemt visu pieejamo ekrāna laukumu, vienlaikus saglabājot attēla malu attiecības. Tas nozīmē, ka ir iespējamas baltas malas attēla sānos vai augšā un apakšā, taču pats attēls netiks kropļots. Bez šī iestatījuma balto malu nebūs, taču attēls var tik nedaudz kropļots.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ja norādīts, tad izvades spraudnis centīsies izveidot pēc iespējas cilvēkam lasāmāku rezultātu. Var nestrādāt atsevišķiem izvades spraudņiem.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Title for any generated inline table of contents.
+.UNINDENT
+.SH FB2 OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-fb2\-genre
+Grāmatas žanrs. Varianti: sf_history, sf_action, sf_epic, sf_heroic, sf_detective, sf_cyberpunk, sf_space, sf_social, sf_horror, sf_humor, sf_fantasy, sf, det_classic, det_police, det_action, det_irony, det_history, det_espionage, det_crime, det_political, det_maniac, det_hard, thriller, detective, prose_classic, prose_history, prose_contemporary, prose_counter, prose_rus_classic, prose_su_classics, love_contemporary, love_history, love_detective, love_short, love_erotica, adv_western, adv_history, adv_indian, adv_maritime, adv_geo, adv_animal, adventure, child_tale, child_verse, child_prose, child_sf, child_det, child_adv, child_education, children, poetry, dramaturgy, antique_ant, antique_european, antique_russian, antique_east, antique_myths, antique, sci_history, sci_psychology, sci_culture, sci_religion, sci_philosophy, sci_politics, sci_business, sci_juris, sci_linguistic, sci_medicine, sci_phys, sci_math, sci_chem, sci_biology, sci_tech, science, comp_www, comp_programming, comp_hard, comp_soft, comp_db, comp_osnet, computers, ref_encyc, ref_dict, ref_ref, ref_guide, reference, nonf_biography, nonf_publicism, nonf_criticism, design, nonfiction, religion_rel, religion_esoterics, religion_self, religion, humor_anecdote, humor_prose, humor_verse, humor, home_cooking, home_pets, home_crafts, home_entertain, home_health, home_garden, home_diy, home_sport, home_sex, home   Skatīt: \%<http://\:www\:.fictionbook\:.org/\:index\:.php/\:Eng:FictionBook_2\:.1_genres> pilnam sarakstam ar aprakstiem.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ja norādīts, tad izvades spraudnis centīsies izveidot pēc iespējas cilvēkam lasāmāku rezultātu. Var nestrādāt atsevišķiem izvades spraudņiem.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sectionize
+Norādiet, kā tiek veidotas sekcijas:  * nothing: Vienā sekcijā  * files: Sekciju katram failam  * toc: Sekciju katram satura rādītāja ierakstam Ja satura rādītāja izveide neizdodas, pielāgojiet iestatījumus \fB\(dq\fPStruktūras noteikšana\fB\(dq\fP un/vai \fB\(dq\fPSatura rādītājs\fB\(dq\fP (ieslēdziet “Automātiski ģenerēt satura rādītāja piespiedu izmantošanu”).
+.UNINDENT
+.SH HTML OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Izvilkt ģenerētā ZIP faila saturu norādītajā mapē. BRĪDINĀJUMS: Mapes saturs tiks izdzēsts.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ja norādīts, tad izvades spraudnis centīsies izveidot pēc iespējas cilvēkam lasāmāku rezultātu. Var nestrādāt atsevišķiem izvades spraudņiem.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-css
+CSS file used for the output instead of the default CSS.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-html
+Template used for the generation of the HTML contents of the book instead of the default template. In Mustache format.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-html\-index
+Template used for generation of the HTML index file instead of the default template. In Mustache format.
+.UNINDENT
+.SH HTMLZ OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-class\-style
+Kā rīkoties ar CSS, izmantojot css\-type = \fB\(aq\fPclass\fB\(aq\fP\&. Noklusējums ir ārējs. external: Izmantot ārēju CSS failu inline: HTML failā izmantot birku <style>
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-css\-type
+Norādiet CSS apstrādi. Noklusējums ir klase. class: Izmantot CSS klases inline: Izmantot stila atribūtus tag: Izmantot HTML birkas, kur iespējams
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-title\-filename
+Ja šī opcija ir iestatīta, HTML faila nosaukums HTMLZ arhīvā, pamatā ir grāmatas nosaukums.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ja norādīts, tad izvades spraudnis centīsies izveidot pēc iespējas cilvēkam lasāmāku rezultātu. Var nestrādāt atsevišķiem izvades spraudņiem.
+.UNINDENT
+.SH KEPUB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-split\-on\-page\-breaks
+Izslēdziet lapu pārtraukumu sadalīšanu. Parasti ievades faili tiek automātiski sadalīti katrā lappusē divos failos. Tas nodrošina izvades e\-grāmatu, kuru var analizēt ātrāk un ar mazākiem resursiem. Tomēr sadalīšana ir lēna, un, ja jūsu avota fails satur ļoti lielu lappušu pārtraukumu skaitu, lapas izslēgšana jāizslēdz.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful. If the path points to a file, the conversion fails without changing the file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-flow\-size
+Split all HTML files larger than this size (in KB). This is necessary as some devices cannot handle large file sizes. Set to 0 to disable size based splitting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-affect\-hyphenation
+Modify how hyphenation is performed for this book. Note that hyphenation does not perform well for all languages, as it depends on the dictionaries present on the device, which are not always of the highest quality. Without this option, the other hyphenation options have no effect.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-disable\-hyphenation
+Override all hyphenation settings in book, forcefully disabling hyphenation completely. Only works if the option to modify hyphenation is also enabled.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-limit\-lines
+Maximum consecutive hyphenated lines.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars
+Minimum word length to hyphenate, in characters. Only works if the option to modify hyphenation is also enabled.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars\-after
+Minimum characters after hyphens.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars\-before
+Minimum characters before hyphens.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-max\-image\-size
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-prefer\-justification
+The KEPUB renderer on the Kobo has a bug when text justification is turned on. It will either not justify text properly or when highlighting there will be gaps between neighboring highlighted parts of text. By default, calibre generates KEPUB that avoid the highlighting gaps at the expense of worse text justification. This option reverses that tradeoff. Use this option if you use justification when reading on your Kobo device.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ja norādīts, tad izvades spraudnis centīsies izveidot pēc iespējas cilvēkam lasāmāku rezultātu. Var nestrādāt atsevišķiem izvades spraudņiem.
+.UNINDENT
+.SH LIT OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ja norādīts, tad izvades spraudnis centīsies izveidot pēc iespējas cilvēkam lasāmāku rezultātu. Var nestrādāt atsevišķiem izvades spraudņiem.
+.UNINDENT
+.SH LRF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-enable\-autorotation
+Rotate landscape images 90 degrees counterclockwise if they are wider than the available text area.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header
+Visām lapām pievienot galveni ar nosaukumu un autoru.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header\-format
+Iestatiet galvenes formātu. %a tiek aizvietots ar autoru, %t \- ar nosaukumu. Noklusētais ir %t by %a
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header\-separation
+Pievienot papildu atstarpi zem galvenes. Noklusētā ir 0 punkti.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-minimum\-indent
+Minimālā pirmā rindkopas rindas atkāpe punktos. Noklusētā: 0
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mono\-family
+Ieguļamā fiksēta platuma fontu saime
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ja norādīts, tad izvades spraudnis centīsies izveidot pēc iespējas cilvēkam lasāmāku rezultātu. Var nestrādāt atsevišķiem izvades spraudņiem.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-render\-tables\-as\-images
+Šai opcijai nav ietekmes
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sans\-family
+Ieguļamā sans\-serif fontu saime
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-serif\-family
+Ieguļamā serif fontu saime
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-text\-size\-multiplier\-for\-rendered\-tables
+Šai opcijai nav ietekmes
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-wordspace
+Set the space between words in pts. For text larger than 12pt, one quarter of the font size is used instead. Default is 2.5
+.UNINDENT
+.SH MOBI OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-compress
+Izslēgt datnes satura saspiešanu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Izvelciet ģenerētā MOBI faila saturu norādītajā mapē. Vispirms tiek izdzēsts mapes saturs, tāpēc esiet piesardzīgs.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-file\-type
+Pēc noklusējuma calibre ģenerē MOBI failus, kas satur veco MOBI 6 formātu. Šis formāts ir saderīgs ar visām ierīcēm. Tomēr, mainot šo iestatījumu, jūs varat norādīt, ka ir jāveido MOBI faili, kas satur gan MOBI 6, gan jauno KF8 formātu vai tikai jauno KF8 formātu. KF8 ir vairāk funkciju, nekā MOBI 6, taču darbojas tikai ar jaunākām Kindles. Atļautās vērtības: old, both, new
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-ignore\-margins
+Prevent left margins in the input document from being converted to blockquote indentation in the MOBI 6 output. Vertical spacing is still preserved. This option has no effect on the KF8 part of the book.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-keep\-original\-images
+By default calibre converts all images to JPEG format in the output MOBI file. This is for maximum compatibility as some older MOBI viewers have problems with other image formats. This option tells calibre not to do this. Useful if your document contains lots of GIF/PNG images that become very large when converted to JPEG. Note that PNG images are still converted to GIF for Kindle compatibility, which can reduce the number of colors in them to 256 or fewer.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-toc\-at\-start
+Pievienojot grāmatai satura rādītāju, pievienot to grāmatas sākumā, nevis beigās. Nav ieteicams.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-toc
+Nepievienot satura rādītāju grāmatai. Noder, ja grāmata jau satur satura rādītāju.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-personal\-doc
+Tag for MOBI files to be marked as personal documents. This option has no effect on the conversion. It is used only when sending MOBI files to a device. If the file being sent has the specified tag, it will be marked as a personal document when sent to the Kindle. Use the value * to match all books.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefer\-author\-sort
+When present, generate a sort name from the name of each author, such as Doe, Jane for Jane Doe, and use it as the author. The value of the author sort field is not used.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ja norādīts, tad izvades spraudnis centīsies izveidot pēc iespējas cilvēkam lasāmāku rezultātu. Var nestrādāt atsevišķiem izvades spraudņiem.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-share\-not\-sync
+Iespējot grāmatas koplietošanu caur Facebook utml. uz Kindle. UZMANĪBU: izmantojot šo iespēju zaudēsiet automātisku pēdējās lasītās vietas sinhronizāciju ar vairākām ierīcēm. Visas pretenzijas adresējiet Amazon.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Title for any generated inline table of contents.
+.UNINDENT
+.SH OEB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ja norādīts, tad izvades spraudnis centīsies izveidot pēc iespējas cilvēkam lasāmāku rezultātu. Var nestrādāt atsevišķiem izvades spraudņiem.
+.UNINDENT
+.SH PDB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-format, \-f
+Format to use inside the PDB container. Choices are: doc, ereader, ztxt
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Pievienot satura rādītāju grāmatas sākumā.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdb\-output\-encoding
+Norāda rezultāta rakstzīmju kodējumu (pēc noklusējuma ir cp1252). Piezīme: Ne visi formāti ievēro šo iestatījumu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ja norādīts, tad izvades spraudnis centīsies izveidot pēc iespējas cilvēkam lasāmāku rezultātu. Var nestrādāt atsevišķiem izvades spraudņiem.
+.UNINDENT
+.SH PDF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-custom\-size
+Pielāgots dokumenta izmērs. Izmantojiet formu platums x augstums, piem. \fB\(dq\fP123x321\fB\(dq\fP, lai norādītu platumu un augstumu. Tas ignorē jebkuru norādīto papīra izmēru.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-paper\-size
+The size of the paper. This size will be overridden by a valid custom size or, when the option to use the page size of the output profile is enabled, by the size of a non default output profile. Default is letter. Choices are a0, a1, a2, a3, a4, a5, a6, b0, b1, b2, b3, b4, b5, b6, legal, letter
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-add\-toc
+Pievienot PDF datnes beigās satura rādītāju ar lapu numuriem. Noder, ja vēlaties izdrukāt PDF. Ja šī PDF datne ir domāta elektroniskai lietošanai, izmantojiet PDF Formu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-default\-font\-size
+The default font size (in pixels). When the base font size in the Look & feel section is zero, this is used as the base font size, i.e. the size of the bulk of the text in the document. When the base font size is set, it is used for the text instead.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-template
+An HTML template used to generate kājenes on every page. The strings _PAGENUM_, _TITLE_, _AUTHOR_ and _SECTION_ will be replaced by their current values. The cover page, if any, is skipped and not counted, so the first page after it is page 1.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-template
+An HTML template used to generate galvenes on every page. The strings _PAGENUM_, _TITLE_, _AUTHOR_ and _SECTION_ will be replaced by their current values. The cover page, if any, is skipped and not counted, so the first page after it is page 1.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-hyphenate
+Pārnesiet garus vārdus rindu beigās. Tas var dot tekstam labajā malā vienmērīgāku izskatu. Ņemiet vērā, ka atkarībā no izmantotajiem fontiem šī opcija var pārtraukt teksta kopēšanu no PDF faila.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mark\-links
+Ierāmēt visas saites sarkanos rāmjos, noder atkļūdošanai.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mono\-family
+Fontu saime izmantošanai monospace fontu atveidošanai. Darbojas, ja fonts ir pieejams visas sistēmas mērogā.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mono\-font\-size
+Noklusējuma fonta lielums tekstam ar vienu atstarpi (pikseļos)
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-no\-cover
+Neievietot grāmatas vāku kā attēlu dokumenta sākumā. Ja izmantosiet šo papildiespēju, grāmatas vāks tiks atmests.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-odd\-even\-offset
+Pārbīdīt tekstu horizontāli pēc norādītās nobīdes (PTS). Nepāra lappusēs tas tiek pārbīdīts pa labi un pāra numurētās lappusēs pa kreisi. Izmantojot negatīvos skaitļus pretējs efekts. Ņemiet vērā, ka šis iestatījums tiek ignorēts lappusēs, kurās piemales ir mazākas par norādīto nobīdi. Novirze tiek veikta, nosakot PDF CropBox, ne visas programmas respektē CropBox.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-bottom
+Apakšējās lapas malas lielums pts. Noklusējums ir 72 pt. Maino kopējo apakšējās lapas malas iestatījumu, ja vien tas nav iestatīts uz nulli.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-left
+The size of the left page margin, in pts. Default is 72pt. Overrides the common left page margin setting, unless set to zero. Note that the common left margin is still applied to the body of the text, in addition to this page margin. To have only this page margin, set the common left margin to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-right
+The size of the right page margin, in pts. Default is 72pt. Overrides the common right page margin setting, unless set to zero. Note that the common right margin is still applied to the body of the text, in addition to this page margin. To have only this page margin, set the common right margin to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-top
+Augšējā lapas malas lielums pts. Noklusējums ir 72 pt. Maina kopējo augšējās lapas malas iestatījumu, ja vien tas nav iestatīts uz nulli.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-number\-map
+Pielāgot lappušu numurus pēc vajadzības. Sintakse ir lappuses numura JavaScript izteiksme. Piemēram, \fB\(dq\fPJa (n < 3) 0; Else n\-3; \fB\(dq\fP, kur n ir pašreizējās lappuses numurs.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-numbers
+Add page numbers to the bottom of every page in the generated PDF file, except the cover. If you specify a footer template, it will take precedence over this option.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-sans\-family
+Fontu saime izmantošanai sans\-serif fontu atveidošanai. Darbojas, ja fonts ir pieejams visas sistēmas mērogā.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-serif\-family
+Serifu fontu atveidošanai izmantotā fontu saime. Darbojas, ja fonts ir pieejams visas sistēmas mērogā.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-standard\-font
+Šriftu saimes veids, kas tiek izmantots, lai atveidotu fontu, kuram nav norādīta fontu saime.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-use\-document\-margins
+Izmantot ievades dokumentā norādītās lappuses, izmantojot @page CSS kārtulas. Tas izraisīs pārvēršanas iestatījumos norādīto robežu ignorēšanu. Ja dokumentā nav norādītas lappuses piemales, konvertēšanas iestatījumi tiks izmantoti kā alternatīva.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+Saglabājiet vāka malu attiecību, nevis izstiepiet to, lai aizpildītu pilnu ģenerētā PDF pirmo lapu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ja norādīts, tad izvades spraudnis centīsies izveidot pēc iespējas cilvēkam lasāmāku rezultātu. Var nestrādāt atsevišķiem izvades spraudņiem.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Veidojamā satura rādītāja nosaukums.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-uncompressed\-pdf
+Ģenerēt nesaspiestu PDF failu, kas noder atkļūdošanai.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-unit, \-u
+Lapu izmēru mērvienība. Noklusējums ir collas. Izvēle ir millimeter, centimeter, point, inch, pica, didot, cicero, devicepixel. Piezīme: Tas nepārsniedz piemales robežas!
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-profile\-size
+Tā vietā, lai izmantotu papīra izmēru, kas norādīts PDF izejas opcijās, izmantojiet papīra izmēru, kas atbilst pašreizējam izvades profilam. Noderīgi, ja vēlaties izveidot PDF failu, lai to skatītu konkrētā ierīcē.
+.UNINDENT
+.SH PML OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-full\-image\-depth
+Nesamazināt attēlu izmēri vai dziļumu bitos. Attēlu izmērs un dziļums tiek samazināti automātiski, lai pieskaņotos lietotnēm, kas nespēj to paveikt pastāvīgi, kā piemēram Dropbook.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Pievienot satura rādītāju grāmatas sākumā.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pml\-output\-encoding
+Norāda rezultāta rakstzīmju kodējum. Pēc noklusējuma ir cp1252.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ja norādīts, tad izvades spraudnis centīsies izveidot pēc iespējas cilvēkam lasāmāku rezultātu. Var nestrādāt atsevišķiem izvades spraudņiem.
+.UNINDENT
+.SH RB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Pievienot satura rādītāju grāmatas sākumā.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ja norādīts, tad izvades spraudnis centīsies izveidot pēc iespējas cilvēkam lasāmāku rezultātu. Var nestrādāt atsevišķiem izvades spraudņiem.
+.UNINDENT
+.SH RTF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ja norādīts, tad izvades spraudnis centīsies izveidot pēc iespējas cilvēkam lasāmāku rezultātu. Var nestrādāt atsevišķiem izvades spraudņiem.
+.UNINDENT
+.SH SNB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ja norādīts, tad izvades spraudnis centīsies izveidot pēc iespējas cilvēkam lasāmāku rezultātu. Var nestrādāt atsevišķiem izvades spraudņiem.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-dont\-indent\-first\-line
+Norādiet vai ievietot vai neievietot divus atstarpes simbolus kā atkāpi rindkopas pirmajā rindā.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-full\-screen
+Use the full screen size of the output profile instead of the comic screen size as the maximum size of images. Only images larger than the maximum size are shrunk, so depending on the output profile, this can result in smaller images.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-hide\-chapter\-name
+Norādiet, vai slēpt vai rādīt nodaļu virsrakstus katrā nodaļā. Noderīgs tikai attēlu izvades gadījumā (piem. komiksiem).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-insert\-empty\-line
+Norādiet ievietot vai neievietot tukšu rindu starp divām rindkopām.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-max\-line\-length
+Maksimālais rakstzīmju skaits vienā rindā. Rinda tiek aplauzta pie pirmās atstarpes pirms norādītās vērtības. Ja atstarpe nav atrasta, rinda tiks aplauzta pie atstarpes, kas pārsniedz norādīto vērtību. Rindas garumu mazāku par 25 zīmēm nav iespējams norādīt. Ievadiet 0, lai atceltu rindu aplaušanu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-output\-encoding
+This option is ignored. SNB files are always encoded in UTF\-8.
+.UNINDENT
+.SH TCR OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ja norādīts, tad izvades spraudnis centīsies izveidot pēc iespējas cilvēkam lasāmāku rezultātu. Var nestrādāt atsevišķiem izvades spraudņiem.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-tcr\-output\-encoding
+Norādiet rezultāta rakstzīmju kodējumu. Pēc noklusējuma ir utf\-8.
+.UNINDENT
+.SH TXT OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-force\-max\-line\-length
+Force splitting on the max\-line\-length value when no space is present. Also allows max\-line\-length to be below the minimum. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Add Table of Contents to beginning of the book. Only works with plain formatting, it is ignored for Markdown and Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-color
+Neizņemt no izvades fonta krāsu. Tas ir noderīgi tikai tad, ja TXT izvades formatēšana ir iestatīta uz textile. Textile ir vienīgais formatējums, kas atbalsta iestatījumu fonta krāsu. Ja šī opcija nav norādīta fonta krāsa netiks iestatīta un noklusējuma krāsu rādīs lasītājs (parasti melns).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-image\-references
+Keep image references in Markdown or Textile output. For example, Markdown output can include a reference to an embedded image. Use TXTZ output to package the image files with the text. Plain text does not support image references.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-links
+Do not remove links within the document. This is only useful with Markdown or Textile output because links are always removed with plain text output. With Markdown formatting, only links to external URLs and email addresses are kept, as links to locations inside the document cannot be preserved.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-line\-length
+The maximum number of characters per line. This splits on the first space before the specified value. If no space is found the line will be broken at the space after and will exceed the specified value. Also, there is a minimum of 25 characters. Use 0 to disable line splitting. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-newline, \-n
+Izmantot jaunu lietošanas veidu. Opcija ir [\fB\(aq\fPold_mac\fB\(aq\fP, \fB\(aq\fPsystem\fB\(aq\fP, \fB\(aq\fPunix\fB\(aq\fP, \fB\(aq\fPwindows\fB\(aq\fP]. Noklusējums ir \fB\(dq\fPsistēma\fB\(dq\fP\&. Izmantot \fB\(dq\fPold_mac\fB\(dq\fP saderību ar Mac OS 9 un vecākām versijām. MacOS lietošanai izmantot \fB\(dq\fPunix\fB\(dq\fP\&. \fB\(dq\fPsistēma\fB\(dq\fP noklusējuma jauno lietošanas veidu, ko izmanto šī operētājsistēma.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ja norādīts, tad izvades spraudnis centīsies izveidot pēc iespējas cilvēkam lasāmāku rezultātu. Var nestrādāt atsevišķiem izvades spraudņiem.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-encoding
+Specify the character encoding of the output document. The default is utf\-8. Note that calibre always reads TXTZ files as utf\-8, so use the default for TXTZ files that you want to convert with calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-formatting
+Dokumentā lietotais formatējums. * plain: Vienkāršs teksts * markdown: Markdown formatēts teksts * textile: Tekstila formatēts teksts
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-alt\-text\-for\-images
+Replace images with the text from the alt attribute, if any. With Markdown or Textile output, this is ignored if the option to keep image references is specified. With plain text output, which does not support image references, it always applies.
+.UNINDENT
+.SH TXTZ OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-force\-max\-line\-length
+Force splitting on the max\-line\-length value when no space is present. Also allows max\-line\-length to be below the minimum. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Add Table of Contents to beginning of the book. Only works with plain formatting, it is ignored for Markdown and Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-color
+Neizņemt no izvades fonta krāsu. Tas ir noderīgi tikai tad, ja TXT izvades formatēšana ir iestatīta uz textile. Textile ir vienīgais formatējums, kas atbalsta iestatījumu fonta krāsu. Ja šī opcija nav norādīta fonta krāsa netiks iestatīta un noklusējuma krāsu rādīs lasītājs (parasti melns).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-image\-references
+Keep image references in Markdown or Textile output. For example, Markdown output can include a reference to an embedded image. Use TXTZ output to package the image files with the text. Plain text does not support image references.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-links
+Do not remove links within the document. This is only useful with Markdown or Textile output because links are always removed with plain text output. With Markdown formatting, only links to external URLs and email addresses are kept, as links to locations inside the document cannot be preserved.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-line\-length
+The maximum number of characters per line. This splits on the first space before the specified value. If no space is found the line will be broken at the space after and will exceed the specified value. Also, there is a minimum of 25 characters. Use 0 to disable line splitting. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-newline, \-n
+Izmantot jaunu lietošanas veidu. Opcija ir [\fB\(aq\fPold_mac\fB\(aq\fP, \fB\(aq\fPsystem\fB\(aq\fP, \fB\(aq\fPunix\fB\(aq\fP, \fB\(aq\fPwindows\fB\(aq\fP]. Noklusējums ir \fB\(dq\fPsistēma\fB\(dq\fP\&. Izmantot \fB\(dq\fPold_mac\fB\(dq\fP saderību ar Mac OS 9 un vecākām versijām. MacOS lietošanai izmantot \fB\(dq\fPunix\fB\(dq\fP\&. \fB\(dq\fPsistēma\fB\(dq\fP noklusējuma jauno lietošanas veidu, ko izmanto šī operētājsistēma.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ja norādīts, tad izvades spraudnis centīsies izveidot pēc iespējas cilvēkam lasāmāku rezultātu. Var nestrādāt atsevišķiem izvades spraudņiem.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-encoding
+Specify the character encoding of the output document. The default is utf\-8. Note that calibre always reads TXTZ files as utf\-8, so use the default for TXTZ files that you want to convert with calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-formatting
+Dokumentā lietotais formatējums. * plain: Vienkāršs teksts * markdown: Markdown formatēts teksts * textile: Tekstila formatēts teksts
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-alt\-text\-for\-images
+Replace images with the text from the alt attribute, if any. With Markdown or Textile output, this is ignored if the option to keep image references is specified. With plain text output, which does not support image references, it always applies.
 .UNINDENT
 .SH Author
 Kovid Goyal

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-08 02:41+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:34+0000\n"
 "Last-Translator: Patrik Špaňo <pa4k.xyon@gmail.com>, 2022\n"
 "Language-Team: Slovak (http://app.transifex.com/calibre/calibre/language/sk/)\n"
@@ -40,8 +40,8 @@ msgid ""
 "criteria in the main window. With a single book selected, all books in your "
 "library will be candidates for inclusion in the generated catalog. "
 "Individual books may be excluded by various criteria; see the "
-":ref:`excluded_genres` section below for more information."
-msgstr "Ak chcete katalogizovať *celú* svoju knižnicu, odstráňte všetky vyhľadávacie alebo filtrovacie kritériá v hlavnom okne. Ak je vybraná jedna kniha, všetky knihy vo vašej knižnici budú kandidátmi na zaradenie do vygenerovaného katalógu. Jednotlivé knihy môžu byť vylúčené na základe rôznych kritérií; viac informácií nájdete v sekcii :ref:`excluded_genres` nižšie."
+":ref:`excluded_books` section below for more information."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:17
 msgid ""
@@ -88,9 +88,12 @@ msgstr "Možnosť katalógu: automaticky odoslať do zariadenia"
 
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:34
 msgid ""
-"Enabling :guilabel:`Send catalog to device automatically` will download the "
-"generated catalog to a connected device upon completion."
-msgstr "Povolenie :guilabel:`Automaticky odoslať katalóg do zariadenia` spôsobí, že sa vygenerovaný katalóg po dokončení stiahne do pripojeného zariadenia."
+"Enabling :guilabel:`Send catalog to device automatically` will send the "
+"generated catalog to a connected device upon completion, or the next time "
+"you connect a device. This requires :guilabel:`Add catalog to library` to "
+"also be enabled. If :guilabel:`Add catalog to library` is disabled, calibre "
+"asks where to save the catalog and does not send it to the device."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:37
 msgid "Included sections"
@@ -130,10 +133,11 @@ msgstr ":guilabel:`Žánre` - jednotlivé žánre zobrazené v zozname, zoraden�
 
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:49
 msgid ""
-":guilabel:`Recently Added` - all books, sorted in reverse chronological "
-"order. List includes books added in the last 30 days, then a month-by-month "
-"listing of added books."
-msgstr ":guilabel:`Nedávno pridané` - všetky knihy, zoradené v opačnom chronologickom poradí. Zoznam obsahuje knihy pridané za posledných 30 dní, potom zoznam pridaných kníh po mesiacoch."
+":guilabel:`Recently Added` - a list of books added in the last 30 days, "
+"newest first, followed by a month-by-month listing of all books, starting "
+"with the most recent month. Within each month, books are grouped by author. "
+"Recently added books appear in both lists."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:50
 msgid ""
@@ -195,19 +199,19 @@ msgid ""
 "are ignored."
 msgstr "Predponu poskytne prvé zodpovedajúce pravidlo. Zakázané alebo neúplné pravidlá sa ignorujú."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:72
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:74
 msgid "Excluded books"
 msgstr "Vylúčené knihy"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:74
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:76
 msgid "Excluded books in catalog"
 msgstr "Vylúčené knihy v katalógu"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:78
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:80
 msgid "Exclusion rules allow you to specify books that will not be cataloged."
 msgstr "Pravidlá vylúčenia vám umožňujú určiť knihy, ktoré nebudú katalogizované."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:80
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:82
 msgid ""
 "The checkbox in the first column enables the rule. :guilabel:`Name` is a "
 "rule name that you provide. :guilabel:`Field` is either :guilabel:`Tags` or "
@@ -216,38 +220,47 @@ msgid ""
 "will be excluded from the generated catalog."
 msgstr "Zaškrtávacie políčko v prvom stĺpci povoľuje pravidlo. :guilabel:`Názov` je názov pravidla, ktorý zadáte. :guilabel:`Pole` je buď :guilabel:`Značky`, alebo vlastný stĺpec vo vašej knižnici. :guilabel:`Hodnota` je obsah :guilabel:`Pole`, ktorý sa má porovnať. Keď je pravidlo vylúčenia splnené, kniha bude z vygenerovaného katalógu vylúčená."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:82
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:84
 msgid "Two exclusion rules have been specified in the example above:"
 msgstr "Vo vyššie uvedenom príklade boli zadané dve pravidlá vylúčenia:"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:84
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:86
 msgid ""
 "The :guilabel:`Catalogs` rule specifies that any book with a "
 ":guilabel:`Catalog` tag will be excluded from the generated catalog."
 msgstr "Pravidlo :guilabel:`Katalógy` určuje, že každá kniha so značkou :guilabel:`Katalóg` bude z vygenerovaného katalógu vylúčená."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:85
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:87
 msgid ""
 "The :guilabel:`Archived` Books rule specifies that any book with a value of "
 ":guilabel:`Archived` in the custom column :guilabel:`Status` will be "
 "excluded from the generated catalog."
 msgstr "Pravidlo :guilabel:`Archivované` určuje, že každá kniha s hodnotou :guilabel:`Archivované` vo vlastnom stĺpci :guilabel:`Stav` bude z vygenerovaného katalógu vylúčená."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:87
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:89
+msgid ""
+"For a custom column, :guilabel:`Value` is a case-insensitive regular "
+"expression that can match part of the value. For example, the pattern "
+"``Archived`` also matches ``Not archived``. To exclude only books whose "
+":guilabel:`Status` is exactly ``Archived``, use ``^Archived$`` as the "
+"pattern."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:91
 msgid ""
 "All rules are evaluated for every book. Disabled or incomplete rules are "
 "ignored."
 msgstr "Všetky pravidlá sa vyhodnocujú pre každú knihu. Zakázané alebo neúplné pravidlá sa ignorujú."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:92
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:96
 msgid "Excluded genres"
 msgstr "Vylúčené žánre"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:94
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:98
 msgid "Excluded genres in catalog"
 msgstr "Vylúčené žánre v katalógu"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:98
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:102
 msgid ""
 "When the catalog is generated, tags in your database are used as genres. For"
 " example, you may use the tags ``Fiction`` and ``Nonfiction``. These tags "
@@ -256,41 +269,45 @@ msgid ""
 "in every genre section for which it has a corresponding tag."
 msgstr "Pri generovaní katalógu sa značky vo vašej databáze použijú ako žánre. Môžete napríklad používať značky ``Fiction`` a ``Nonfiction``. Tieto značky sa vo vygenerovanom katalógu stanú žánrami a knihy sa zobrazia v príslušných zoznamoch žánrov na základe priradených značiek. Kniha bude uvedená v každej sekcii žánru, pre ktorý má zodpovedajúcu značku."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:100
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:104
 msgid ""
 "You may be using certain tags for other purposes, perhaps a + to indicate a "
 "read book, or a bracketed tag like ``[Amazon Freebie]`` to indicate a book's"
 " source. The :guilabel:`Excluded genres` regex allows you to specify tags "
 "that you don't want used as genres in the generated catalog. The default "
-"exclusion regex pattern ``\\[.+\\]\\+`` excludes any tags of the form "
-"``[tag]``, as well as excluding ``+``, the default tag for read books, from "
-"being used as genres in the generated catalog."
-msgstr "Niektoré značky možno používate na iné účely, napríklad ``+`` na označenie prečítanej knihy alebo značku v hranatých zátvorkách ako ``[Amazon Freebie]`` na označenie zdroja knihy. Regulárny výraz :guilabel:`Vylúčené žánre` vám umožňuje určiť značky, ktoré nechcete používať ako žánre vo vygenerovanom katalógu. Predvolený vzor regulárneho výrazu na vylúčenie ``\\[.+\\]\\+`` vylučuje všetky značky v tvare ``[tag]`` a tiež vylučuje ``+``, predvolenú značku pre prečítané knihy, z používania ako žánre vo vygenerovanom katalógu."
+"exclusion regex pattern ``\\[.+\\]|^\\+$`` excludes any tags containing text"
+" in square brackets, such as ``[tag]``, as well as excluding ``+``, the "
+"default tag for read books, from being used as genres in the generated "
+"catalog."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:102
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:106
 msgid ""
-"You can also use an exact tag name in a regex. For example, ``[Amazon "
-"Freebie]`` or ``[Project Gutenberg]``. If you want to list multiple exact "
-"tags for exclusion, put a pipe (vertical bar) character between them: "
-"``[Amazon Freebie]|[Project Gutenberg]``."
-msgstr "V regulárnom výraze môžete použiť aj presný názov značky. Napríklad ``[Amazon Freebie]`` alebo ``[Project Gutenberg]``. Ak chcete uviesť viacero presných značiek na vylúčenie, vložte medzi ne znak zvislej čiary: ``[Amazon Freebie]|[Project Gutenberg]``."
+"You can also use an exact tag name in a regex. Note that the regex matches "
+"anywhere in a tag, so to match only the exact tag, anchor the pattern with "
+"``^`` and ``$``. Also, characters that have a special meaning in regular "
+"expressions, such as square brackets, must be escaped with a backslash. For "
+"example, ``^\\[Amazon Freebie\\]$`` or ``^\\[Project Gutenberg\\]$``. If you"
+" want to list multiple exact tags for exclusion, put a pipe (vertical bar) "
+"character between them: ``^\\[(?:Amazon Freebie|Project Gutenberg)\\]$``."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:104
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:108
 msgid ""
 ":guilabel:`Results of regex` shows you which tags will be excluded when the "
 "catalog is built, based on the tags in your database and the regex pattern "
 "you enter. The results are updated as you modify the regex pattern."
 msgstr ":guilabel:`Výsledky regulárneho výrazu` zobrazujú, ktoré značky budú vylúčené pri zostavení katalógu, na základe značiek vo vašej databáze a vzorca regulárneho výrazu, ktorý zadáte. Výsledky sa aktualizujú pri každej zmene vzorca regulárneho výrazu."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:107
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:111
 msgid "Other options"
 msgstr "Ďalšie možnosti"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:109
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:113
 msgid "Other options for catalog"
 msgstr "Ďalšie možnosti pre katalóg"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:113
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:117
 msgid ""
 ":guilabel:`Catalog cover` specifies whether to generate a new cover or use "
 "an existing cover. It is possible to create a custom cover for your catalogs"
@@ -299,7 +316,7 @@ msgid ""
 "existing cover`. Otherwise, select :guilabel:`Generate new cover`."
 msgstr ":guilabel:`Obálka katalógu` určuje, či sa má vygenerovať nová obálka alebo použiť existujúca obálka. Pre svoje katalógy môžete vytvoriť vlastnú obálku - viac informácií nájdete v :ref:`custom_catalog_covers`. Ak ste vytvorili vlastnú obálku, ktorú chcete znova použiť, vyberte :guilabel:`Použiť existujúcu obálku`. V opačnom prípade vyberte :guilabel:`Vygenerovať novú obálku`."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:115
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:119
 msgid ""
 ":guilabel:`Extra Description note` specifies a custom column's contents to "
 "be inserted into the Description page, next to the cover thumbnail. For "
@@ -309,7 +326,7 @@ msgid ""
 "<https://www.mobileread.com/forums/showpost.php?p=1335767&postcount=395>`_."
 msgstr ":guilabel:`Dodatočná poznámka k popisu` určuje obsah vlastného stĺpca, ktorý sa vloží na stránku Popis vedľa náhľadu obálky. Môžete napríklad chcieť zobraziť dátum, kedy ste naposledy čítali knihu, pomocou vlastného stĺpca :guilabel:`Naposledy prečítané`. Pokročilé použitie funkcie dodatočnej poznámky k popisu nájdete v `tomto príspevku na fóre calibre <https://www.mobileread.com/forums/showpost.php?p=1335767&postcount=395>`_."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:117
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:121
 msgid ""
 ":guilabel:`Thumb width` specifies a width preference for cover thumbnails "
 "included with Descriptions pages. Thumbnails are cached to improve "
@@ -320,7 +337,7 @@ msgid ""
 "catalog will take advantage of the thumbnail cache."
 msgstr ":guilabel:`Šírka náhľadu` určuje preferovanú šírku náhľadov obálok zahrnutých na stránkach Popis. Náhľady sa ukladajú do vyrovnávacej pamäte na zlepšenie výkonu. Ak chcete experimentovať s rôznymi šírkami, skúste vygenerovať katalóg len s niekoľkými knihami, kým nezistíte preferovanú šírku, a potom vygenerujte celý katalóg. Pri prvom vygenerovaní katalógu s novou šírkou náhľadu bude výkon pomalší, ale pri ďalších zostaveniach katalógu sa využije vyrovnávacia pamäť náhľadov."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:119
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:123
 msgid ""
 ":guilabel:`Merge with comments` specifies a custom column whose content will"
 " be non-destructively merged with the comments metadata during catalog "
@@ -332,11 +349,11 @@ msgid ""
 "composite``."
 msgstr ":guilabel:`Zlúčiť s komentármi` určuje vlastný stĺpec, ktorého obsah sa počas generovania katalógu nedestruktívne zlúči s metadátami komentárov. Môžete napríklad mať vlastný stĺpec :guilabel:`Profil autora`, ktorý chcete pripojiť k metadátam komentárov. Môžete zvoliť, či sa obsah vlastného stĺpca vloží *pred alebo za* sekciu komentárov, a voliteľne oddeliť pripojený obsah oddeľovačom v podobe vodorovnej čiary. Medzi vhodné typy vlastných stĺpcov patria ``text, comments, and composite``."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:124
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:128
 msgid "Custom catalog covers"
 msgstr "Vlastné obálky katalógov"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:128
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:132
 msgid ""
 "|cc| With the `Generate Cover plugin "
 "<https://www.mobileread.com/forums/showthread.php?t=124219>`_ installed, you"
@@ -344,15 +361,15 @@ msgid ""
 ":guilabel:`Preferences > Advanced > Plugins > Get new plugins`."
 msgstr "|cc| S nainštalovaným `zásuvným modulom Generate Cover <https://www.mobileread.com/forums/showthread.php?t=124219>`_ môžete vytvárať vlastné obálky pre svoj katalóg. Ak chcete modul nainštalovať, prejdite na :guilabel:`Nastavenia > Pokročilé > Zásuvné moduly > Získať nové zásuvné moduly`."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:126
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:130
 msgid "cc"
 msgstr "cc"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:132
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:136
 msgid "Additional help resources"
 msgstr "Ďalšie zdroje pomoci"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:134
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:138
 msgid ""
 "For more information on calibre's Catalog feature, see the MobileRead forum "
 "sticky `Creating Catalogs - Start here "
@@ -361,7 +378,7 @@ msgid ""
 "submit a bug report."
 msgstr "Viac informácií o funkcii Katalóg v calibre nájdete v pripnutom vlákne fóra MobileRead `Creating Catalogs - Start here <https://www.mobileread.com/forums/showthread.php?t=118556>`_, kde nájdete informácie o tom, ako prispôsobiť šablóny katalógu a ako odoslať hlásenie o chybe."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:136
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:140
 msgid ""
 "To ask questions or discuss calibre's Catalog feature with other users, "
 "visit the MobileRead forum `Library Management "

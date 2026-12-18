@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SERVER" "1" "декабря 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SERVER" "1" "декабря 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-server \- calibre-server
 .INDENT 0.0
@@ -100,7 +100,7 @@ calibre через интернет. Вы можете указать пути �
 .INDENT 0.0
 .TP
 .B \-\-displayed\-fields
-Ограничить отображаемые пользовательские поля.      Список разделенных пользователем полей метаданных, которые будут отображаться контент\-сервером в представлениях /opds и /mobile. Если вы укажете этот параметр, любые поля, не входящие в этот список, не будут отображаться. Напр.: my_rating,my_tags
+Ограничить отображаемые пользовательские поля.      Список разделенных пользователем полей метаданных, которые будут отображаться контент\-сервером в представлениях /opds и /mobile. Если вы укажете этот параметр, любые поля, не входящие в этот список, не будут отображаться. Напр.: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -115,7 +115,7 @@ calibre через интернет. Вы можете указать пути �
 .INDENT 0.0
 .TP
 .B \-\-enable\-fallback\-to\-detected\-interface, \-\-disable\-fallback\-to\-detected\-interface
-Откат к автоматически определяемому интерфейсу.     Если по какой\-то причине сервер неспособен присоединиться к интерфейсу, заданному в настройке listen_on, он попробует определить интерфейс, который подключён к внешнему миру, и присоединиться к нему. По умолчанию эта опция включена.
+Откат к автоматически определяемому интерфейсу.     If for some reason the server is unable to bind to the interface specified in the listen_on option, then it will try to detect an interface that connects to the outside world and bind to that. Note that this can expose the server on interfaces you did not intend, for example, when you set listen_on to 127.0.0.1 to restrict access to the local machine. Has no effect when listen_on is not set. По умолчанию эта опция отключена.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -145,7 +145,7 @@ Zero\-copy передача файлов для увеличения произ�
 .INDENT 0.0
 .TP
 .B \-\-ignored\-fields
-Игнорировать определённые пользователем поля метаданных.    Список разделенных запятой пользовательских полей метаданных, не отображаемые контент\-сервером в представлениях /opds и /mobile. Напр.: my_rating,my_tags
+Игнорировать определённые пользователем поля метаданных.    Список разделенных запятой пользовательских полей метаданных, не отображаемые контент\-сервером в представлениях /opds и /mobile. Напр.: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -185,12 +185,12 @@ Zero\-copy передача файлов для увеличения произ�
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-items
-Максимальное число книг в фиде OPDS.        Максимальное число книг, которое сервер вернёт в одном принимающем фиде OPDS.
+Максимальное число книг в фиде OPDS.        The maximum number of books that the server will return in a single OPDS acquisition feed. This also limits the number of entries, such as authors, tags or first letter groups, in a single page of category feeds.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-ungrouped\-items
-Максимальное число несгрупированных элементов в фидах OPDS.         Группировать элементы по категориям, таким как автор/теги по первой букве, когда элементов больше, чем это число. Установите в 0 для отключения.
+Максимальное число несгрупированных элементов в фидах OPDS.         Group items in categories such as author/tags by first letter when there are more than this number of items. Set to zero to disable grouping.
 .UNINDENT
 .INDENT 0.0
 .TP

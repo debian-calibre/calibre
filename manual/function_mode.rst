@@ -28,7 +28,7 @@ Automatically fixing the case of headings in the document
 Here, we will leverage one of the builtin functions in the editor to
 automatically change the case of all text inside heading tags to title case::
 
-    Find expression: <([Hh][1-6])[^>]*>.+?</\1>
+    Find expression: (?s)<([Hh][1-6])[^>]*>.*?</\1>
 
 For the function, simply choose the :guilabel:`Title-case text (ignore tags)` builtin
 function. This will change titles that look like: ``<h1>some titLE</h1>`` to
@@ -69,6 +69,13 @@ Use this function with the find regular expression::
 And it will replace all hyphens with em-dashes, but only in actual text and not
 inside HTML tag definitions.
 
+Note that this expression selects all text between markup delimiters, which
+includes the contents of ``<style>`` and ``<script>`` elements. Replacing
+hyphens in embedded CSS, for example changing ``text-align`` to
+``text—align``, will break the styling. For files with embedded styles or
+scripts, select the body markup, use :guilabel:`Search->Mark selected text`
+and then run the replacement with :guilabel:`Marked text` as the search scope.
+
 
 The power of function mode - using a spelling dictionary to fix mis-hyphenated words
 ------------------------------------------------------------------------------------
@@ -84,6 +91,9 @@ write a simple function to automatically find and fix such words.
     from calibre import prepare_string_for_xml
 
     def replace(match, number, file_name, metadata, dictionaries, data, functions, *args, **kwargs):
+        # Do nothing if no spelling dictionary is installed for the book's language
+        if dictionaries.dictionary_for_locale(dictionaries.default_locale) is None:
+            return match.group()
 
         def replace_word(wmatch):
             # Try to remove the hyphen and replace the words if the resulting
@@ -112,7 +122,10 @@ free composite word.
 
 Note that one limitation of this technique is it will only work for
 mono-lingual books, because, by default, ``dictionaries.recognized()`` uses the
-main language of the book.
+main language of the book. Also, it requires a spelling dictionary for the
+book's language to be installed, since ``dictionaries.recognized()`` accepts
+all words when no dictionary is available. The check at the start of the
+function ensures that nothing is changed in that case.
 
 
 Auto numbering sections
@@ -136,7 +149,10 @@ they look like :code:`<h2>1. Some text</h2>`.
 
 Use it with the find expression::
 
-    (?s)(<h2[^<>]*>)(.+?</h2>)
+    (?s)(<h2[^<>]*>)(?!\s*</h2>)(.+?</h2>)
+
+The ``(?!\s*</h2>)`` part ensures that empty headings are skipped, rather than
+the match running on past them to the next heading.
 
 Place the cursor at the top of the file and click :guilabel:`Replace all`.
 
@@ -176,7 +192,7 @@ Contents based on these headings. Create the custom function below:
                     parent = root.children[-1] if tag_name == 'h2' and root.children else root
                     parent.add(text, file_name, anchor)
                 toc = toc_to_html(root, current_container(), 'toc.html', 'Table of Contents for ' + metadata.title, metadata.language)
-                print(xml2str(toc))
+                print(xml2str(toc).decode('utf-8'))
             else:
                 print('No headings to build ToC from found')
         else:
@@ -198,7 +214,7 @@ Contents based on these headings. Create the custom function below:
 
 And use it with the find expression::
 
-    <(h[12]) [^<>]* id=['"]([^'"]+)['"][^<>]*>([^<>]+)
+    <(h[12])\b[^<>]*?\s+id\s*=\s*(?|"([^"]+)"|'([^']+)')[^<>]*>([^<>]+)
 
 Run the search on :guilabel:`All text files` and at the end of the search, a
 window will popup with "Debug output from your function" which will have the
@@ -273,7 +289,8 @@ The ``dictionaries`` argument
 This represents the collection of dictionaries used for spell checking the
 current book. Its most useful method is ``dictionaries.recognized(word)``
 which will return ``True`` if the passed in word is recognized by the dictionary
-for the current book's language.
+for the current book's language. Note that if no spelling dictionary is
+available for the book's language, all words are treated as recognized.
 
 The ``data`` argument
 ^^^^^^^^^^^^^^^^^^^^^
@@ -383,7 +400,11 @@ also need to set ``call_after_last_match``), like this:
 .. code-block:: python
 
     def replace(match, number, file_name, metadata, dictionaries, data, functions, *args, **kwargs):
-        ...
+        if match is not None:
+            # Leave each match unchanged
+            return match.group()
+        # This is the final call after the last match, the value returned
+        # here is appended to the marked text
         return 'some text to append'
 
     replace.call_after_last_match = True

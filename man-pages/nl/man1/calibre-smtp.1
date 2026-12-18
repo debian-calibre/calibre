@@ -28,28 +28,30 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SMTP" "1" "december 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SMTP" "1" "december 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-smtp \- calibre-smtp
 .INDENT 0.0
 .INDENT 3.5
 .sp
 .EX
-calibre\-smtp [opties] [van naar tekst]
+calibre\-smtp [options] [from to text]
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Verzend een email met het SMTP protocol. \fBcalibre\-smtp\fP heeft 2 manieren van werken, in de
-schrijf modus kan u een van / to en text specifieren en deze zullen dan gebruikt worden voor het opstellen en
-verzenden van een email boodschap. In de filter modus, zal \fBcalibre\-smtp\fP een complete email inlezen uit
-STDIN en het dan verzenden
+Send mail using the SMTP protocol. \fBcalibre\-smtp\fP has two modes of operation. In the
+compose mode you specify from to and text and these are used to build and
+send an email message. In the filter mode, \fBcalibre\-smtp\fP reads a complete email
+message from STDIN and sends it.
 .sp
-tekst is de tekst in het email bericht
-Als tekst niet is gespecifieerd, dan zal een complete email uitgelezen worden vanuit STDIN
-van is het email adres van de verzender en to die van de ontvanger
-Wanneer een complete email is uitgeleden vanuit STDIN,  worden van en naar
-enkel gebruikt bij het SMTP onderhandeling, de bericht headers worden niet aangepast.
+text is the body of the email message.
+If text is not specified, a complete email message is read from STDIN.
+from is the email address of the sender and to is the email address
+of the recipient. When a complete email is read from STDIN, from and to
+are optional and are only used in the SMTP negotiation, the message headers
+are not modified. If they are not specified, the sender is read from the
+From header and the recipients from the To, Cc and Bcc headers of the message.
 .sp
 Als u aan \fBcalibre\-smtp\fP parameters met spaties mee wilt geven, moet u deze met aanhalingstekens omsluiten. Bv.: \(dq/some path/with spaces\(dq
 .SH [OPTIES]
@@ -76,7 +78,7 @@ Pad naar mail\-map om mislukte e\-mails in op te slaan.
 .INDENT 0.0
 .TP
 .B \-\-timeout, \-t
-Time\-out voor verbinding
+Timeout for connection, in seconds. Default is to wait indefinitely.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -103,7 +105,7 @@ Onderwerp van de email
 .UNINDENT
 .SS SMTP RELAY
 .sp
-Opties om een SMTP relay server te gebruiken om mail te verzenden. calibre zal proberen om rechtstreeks een email te versturen, tenzij \-\-relay wordt meegegeven.
+Opties om een SMTP relay server te gebruiken om mail te verzenden. calibre zal proberen om rechtstreeks een email te versturen, tenzij \fB\-\-relay\fP wordt meegegeven.
 .INDENT 0.0
 .TP
 .B \-\-cafile

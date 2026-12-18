@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-17 16:44+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:37+0000\n"
 "Last-Translator: un_pogaz, 2026\n"
 "Language-Team: French (http://app.transifex.com/calibre/calibre/language/fr/)\n"
@@ -95,8 +95,11 @@ msgid ""
 "``CALIBRE_OVERRIDE_DATABASE_PATH`` - allows you to specify the full path to "
 "metadata.db. Using this variable you can have metadata.db be in a location "
 "other than the library folder. Useful if your library folder is on a "
-"networked drive that does not support file locking."
-msgstr "``CALIBRE_OVERRIDE_DATABASE_PATH`` - vous permet de spécifier le chemin de fichier complet vers metadata.db. En utilisant cette variable vous pouvez avoir metadata.db dans un autre emplacement que le répertoire de la bibliothèque. Utile si votre répertoire de bibliothèque est sur un lecteur réseau qui ne supporte pas le verrouillage de fichier."
+"networked drive that does not support file locking. Note that the existing "
+"metadata.db is not moved or copied, you must do that yourself, otherwise a "
+"new, empty database is created. Switching libraries is disabled while this "
+"variable is set."
+msgstr "``CALIBRE_OVERRIDE_DATABASE_PATH`` - vous permet de spécifier le chemin de fichier complet vers metadata.db. En utilisant cette variable vous pouvez avoir metadata.db dans un autre emplacement que le répertoire de la bibliothèque. Utile si votre répertoire de bibliothèque est sur un lecteur réseau qui ne supporte pas le verrouillage de fichier. Notez que le fichier metadata.db existant n'est ni déplacé ni copié, vous devez vous en charger vous-même, sinon une nouvelle base de données vide sera créée. Le changement de bibliothèque est désactivé tant que cette variable est définie."
 
 #: ../../../__w/calibre/calibre/manual/customize.rst:42
 msgid ""
@@ -147,9 +150,11 @@ msgstr "``CALIBRE_USE_SYSTEM_THEME`` - par défaut, sous Linux, calibre utilise 
 
 #: ../../../__w/calibre/calibre/manual/customize.rst:54
 msgid ""
-"``CALIBRE_SHOW_DEPRECATION_WARNINGS`` - causes calibre to print deprecation "
-"warnings to stdout. Useful for calibre developers."
-msgstr "``CALIBRE_SHOW_DEPRECATION_WARNINGS`` - entraîne l'impression par calibre d'avertissements de dépréciation vers stdout. Utile pour les développeurs calibre."
+"``CALIBRE_SHOW_DEPRECATION_WARNINGS`` - leaves the handling of deprecation "
+"warnings to Python's warning filters, instead of calibre ignoring them. "
+"Warnings that are displayed normally go to stderr. Useful for calibre "
+"developers."
+msgstr "``CALIBRE_SHOW_DEPRECATION_WARNINGS`` - confie la gestion des avertissements de dépréciation aux filtres d'avertissements de Python, au lieu que Calibre les ignore. Les avertissements qui s'affichent sont normalement redirigés vers stderr. Utile pour les développeurs de Calibre."
 
 #: ../../../__w/calibre/calibre/manual/customize.rst:55
 msgid ""

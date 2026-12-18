@@ -2,7 +2,7 @@
 
 import os
 from io import BytesIO
-from typing import IO, TYPE_CHECKING
+from typing import IO, TYPE_CHECKING, cast
 
 from calibre.customize.conversion import InputFormatPlugin
 from calibre.utils.localization import _
@@ -25,17 +25,17 @@ class DJVUInput(InputFormatPlugin):
         from calibre.ebooks.txt.processor import convert_basic
 
         stdout = BytesIO()
-        from calibre.ebooks.djvu.djvu import DJVUFile
+        from calibre.ebooks.djvu.djvu import DJVUFile, text_to_paragraphs
 
         x = DJVUFile(stream)
         x.get_text(stdout)
-        raw_text = stdout.getvalue()
-        if not raw_text:
+        text = text_to_paragraphs(stdout.getvalue())
+        if not text.strip():
             raise ValueError(
                 'The DJVU file contains no text, only images, probably page scans. calibre only supports conversion of DJVU files with actual text in them.'
             )
 
-        html = convert_basic(raw_text.replace(b'\n', b' ').replace(b'\037', b'\n\n'))
+        html = convert_basic(text)
         # Run the HTMLized text through the html processing plugin.
         from calibre.customize.ui import plugin_for_input_format
 
@@ -62,10 +62,24 @@ class DJVUInput(InputFormatPlugin):
         os.remove(htmlfile)
 
         # Set metadata from file.
-        from calibre.customize.ui import get_file_type_metadata
+        from contextlib import nullcontext
+
+        from calibre.customize.ui import get_file_type_metadata, quick_metadata
         from calibre.ebooks.oeb.transforms.metadata import meta_info_to_oeb_metadata
 
-        mi = get_file_type_metadata(stream, file_ext)
+        # A cover given to the conversion replaces the first page, which then
+        # need not be rendered, unless the cover of the file is preferred
+        given_cover = getattr(options, 'cover', None) and not getattr(options, 'prefer_metadata_cover', False)
+        with quick_metadata if given_cover else nullcontext():
+            mi = get_file_type_metadata(stream, file_ext)
         meta_info_to_oeb_metadata(mi, oeb.metadata, log)
+        fmt, cdata = mi.cover_data
+        if cdata:
+            from calibre import guess_type
+
+            cover_name = f'cover.{fmt}'
+            id, href = oeb.manifest.generate('cover', cover_name)
+            oeb.manifest.add(id, href, cast('str', guess_type(cover_name)[0]), data=cdata)
+            oeb.guide.add('cover', 'Cover', href)
 
         return oeb

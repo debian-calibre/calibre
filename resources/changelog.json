@@ -1,5 +1,169 @@
 [
     {
+        "version": "9.21.0",
+        "date": "2026-12-18",
+        "new features": [
+            {
+                "type": "major",
+                "title": "calibre now has native builds for Windows on ARM64"
+            },
+            {
+                "title": "Cover grid: Add an option to render covers so they look more book like with a spine rounding and shadows in Preferences->Look & feel->Cover grid"
+            },
+            {
+                "tickets": [
+                    2190925
+                ],
+                "title": "Allow choosing the separator between the levels of hierarchical categories, for example \" / \" for values such as BISAC subject headings",
+                "description": "The separator can be chosen per category in Preferences->Look & feel->Tag browser->Hierarchy and searching."
+            },
+            {
+                "tickets": [
+                    1986618
+                ],
+                "title": "E-book viewer: Re-anchor highlights whose text has moved after the book was edited, and flag highlights whose text can no longer be found"
+            },
+            {
+                "tickets": [
+                    1859313
+                ],
+                "title": "Bulk metadata edit: Search & replace: Allow running a sequence of saved search/replaces in one go, with a preview"
+            },
+            {
+                "title": "DjVu: Read covers from DjVu files, without needing any external tools. DJVU Input now joins paragraphs split by page breaks and hyphenated words"
+            },
+            {
+                "tickets": [
+                    2191512
+                ],
+                "title": "Content server: Virtual libraries in the sidebar now act as real virtual libraries, so the Tag browser and searching stay restricted to them"
+            },
+            {
+                "tickets": [
+                    2190831
+                ],
+                "title": "Comments editor and Book details popup: Add a find bar"
+            },
+            {
+                "title": "AI: Add a backend for the free NVIDIA hosted models API"
+            },
+            {
+                "title": "PDF Input: Put headings found by the reflow into the Table of Contents and do not put page breaks between adjacent headings"
+            },
+            {
+                "tickets": [
+                    1049878
+                ],
+                "title": "FB2 Output: Convert internal links, such as links to footnotes, and tables, instead of dropping them"
+            },
+            {
+                "tickets": [
+                    2051304
+                ],
+                "title": "DOCX Input: Support restarting footnote numbering in every section and number endnotes independently of footnotes"
+            },
+            {
+                "tickets": [
+                    2191718
+                ],
+                "title": "Edit book: Compare books: Add an option to ignore whitespace differences"
+            },
+            {
+                "tickets": [
+                    2191722
+                ],
+                "title": "Add a tweak to sort and group authors by name in the Tag browser"
+            },
+            {
+                "tickets": [
+                    1982653
+                ],
+                "title": "Cover generation: Shrink the text to fit"
+            },
+            {
+                "tickets": [
+                    1902971
+                ],
+                "title": "Match books dialog: Search the whole library instead of only the current Virtual library"
+            },
+            {
+                "tickets": [
+                    1965788
+                ],
+                "title": "Book list: When editing a date cell, Tab and Shift+Tab move between the parts of the date"
+            },
+            {
+                "title": "Content server: Keep cover thumbnails across server restarts and generate them concurrently for faster browsing"
+            },
+            {
+                "title": "Get books: Add the Fireside Folio store"
+            },
+            {
+                "title": "macOS: calibre now requires macOS 15 (Sequoia) or newer"
+            }
+        ],
+        "bug fixes": [
+            {
+                "title": "Fix several path traversal vulnerabilities, including DOCX files with linked images being able to read arbitrary files"
+            },
+            {
+                "title": "E-book viewer: Read aloud: Recover when the audio device is lost, for example when a Bluetooth headset goes to sleep, and fix some Piper voices being mispronounced"
+            },
+            {
+                "title": "macOS: Fix the font selection dialog being broken on macOS 27"
+            },
+            {
+                "title": "E-book viewer: Fix long taps not working on some touchscreens"
+            },
+            {
+                "title": "Embedding metadata: Remove fields that were cleared in calibre from the book file for DOCX, ODT, MOBI, RTF, PDF, HTMLZ and TXTZ files"
+            },
+            {
+                "title": "Edit book: Many fixes for the Compress images, Remove unused CSS, Manage fonts, Check spelling and Accessibility tools"
+            },
+            {
+                "title": "Edit book: Update links in media overlays and srcset attributes when renaming files"
+            },
+            {
+                "title": "Conversion: Fix EXIF orientation of JPEG images being lost when rescaling them and animated images losing their animation when resized"
+            },
+            {
+                "title": "EPUB Output: Keep the original format of images when rescaling them, fixing WebP images being saved as JPEG"
+            },
+            {
+                "tickets": [
+                    1936010
+                ],
+                "title": "Kobo driver: Show a helpful error when the device database is corrupted instead of a UnicodeDecodeError"
+            },
+            {
+                "title": "MTP driver: Delete the .sdr sidecar folder when deleting books from Kindles"
+            },
+            {
+                "title": "Tag mapper: Fix rules not being applied to some of the tags produced by Split or Replace rules"
+            },
+            {
+                "title": "Searching: Fix various issues with searches for values containing quotes, regular expressions and identifiers"
+            },
+            {
+                "title": "News download: Fix a repeated or duplicate article causing all later articles in a section to be dropped"
+            },
+            {
+                "title": "Template language: Fix various bugs in template functions"
+            },
+            {
+                "title": "calibredb: Fix various bugs and improve validation of input in many commands"
+            },
+            {
+                "title": "CHM Input: Use a new pure Python CHM reader instead of the unmaintained chmlib"
+            }
+        ],
+        "improved recipes": [
+            "The Hindu"
+        ],
+        "new recipes": []
+    },
+    {
         "version": "9.20.0",
         "date": "2026-12-04",
         "new features": [
@@ -22,7 +186,7 @@
                 "title": "The version of Qt shipped with calibre is now 6.12.1"
             },
             {
-                "title": "calibre now uses a new CSS library that is upto one hundred times faster and has support for modern CSS features like nested rules, level 4 selectors, etc."
+                "title": "calibre now uses a new CSS library that is up to one hundred times faster and has support for modern CSS features like nested rules, level 4 selectors, etc."
             },
             {
                 "tickets": [

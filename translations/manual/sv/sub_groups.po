@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-16 15:05+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:37+0000\n"
 "Last-Translator: Jonatan Nyberg, 2026\n"
 "Language-Team: Swedish (http://app.transifex.com/calibre/calibre/language/sv/)\n"
@@ -27,7 +27,7 @@ msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/sub_groups.rst:4
 msgid "Managing subgroups of books, for example \"genre\""
-msgstr "Hantera undergrupper av böcker, till exempel \"genre\""
+msgstr "Ordna böcker i undergrupper, till exempel efter genre"
 
 #: ../../../__w/calibre/calibre/manual/sub_groups.rst:6
 msgid ""
@@ -37,7 +37,7 @@ msgid ""
 " textbooks by subject and course number. Another wanted to keep track of "
 "gifts by subject and recipient. This tutorial will use the genre example for"
 " the rest of this post."
-msgstr "Vissa personer vill organisera böckerna i sitt bibliotek i undergrupper, liknande undermappar. Den vanligaste anledningen är att skapa genrehierarkier, men det finns många andra. En användare bad om ett sätt att organisera läroböcker efter ämne och kursnummer. En annan ville hålla reda på gåvor efter ämne och mottagare. Den här handledningen kommer att använda genreexemplet för resten av det här inlägget."
+msgstr "Du kan ordna böckerna i biblioteket i undergrupper ungefär som du ordnar filer i undermappar. Vanligast är att dela in böckerna i genrer och undergenrer, men det finns andra användningsområden. En användare ville ordna läroböcker efter ämne och kursnummer. En annan ville hålla reda på gåvor efter ämne och mottagare. I den här handledningen använder vi genrer som exempel."
 
 #: ../../../__w/calibre/calibre/manual/sub_groups.rst:8
 msgid ""
@@ -46,17 +46,17 @@ msgid ""
 "anywhere. calibre's library file structure is not affected. Instead, we are "
 "presenting a way to organize and display subgroups of books within a calibre"
 " library."
-msgstr "Innan vi går vidare bör du observera att vi inte talar om mappar på hårddisken. Undergrupper är inte filmappar. Böcker kopieras inte någonstans. Filstrukturen i calibres bibliotek påverkas inte. I stället presenterar vi ett sätt att organisera och visa undergrupper av böcker inom ett calibre-bibliotek."
+msgstr "Undergrupperna styr hur böckerna ordnas och visas i calibre-biblioteket. De motsvarar inga mappar på hårddisken. Inga böcker kopieras och bibliotekets filstruktur påverkas inte."
 
 #: ../../../__w/calibre/calibre/manual/sub_groups.rst:18
 msgid "The commonly-provided requirements for subgroups such as genres are:"
-msgstr "De vanligt förekommande kraven för undergrupper som genrer är:"
+msgstr "Det här är vanliga krav på undergrupper som genrer:"
 
 #: ../../../__w/calibre/calibre/manual/sub_groups.rst:20
 msgid ""
 "A subgroup (e.g., a genre) must contain (point to) books, not categories of "
 "books. This is what distinguishes subgroups from calibre user categories."
-msgstr "En undergrupp (t.ex. en genre) måste innehålla (hänvisa till) böcker, inte kategorier av böcker. Detta är vad som skiljer undergrupper från calibre-användarkategorier."
+msgstr "En undergrupp (till exempel en genre) ska hänvisa direkt till böcker, inte till kategorier av böcker. Det är det som skiljer undergrupper från användarkategorier i calibre."
 
 #: ../../../__w/calibre/calibre/manual/sub_groups.rst:21
 msgid ""
@@ -67,7 +67,7 @@ msgstr "En bok kan tillhöra flera undergrupper (genrer). Detta skiljer undergru
 #: ../../../__w/calibre/calibre/manual/sub_groups.rst:22
 msgid ""
 "Subgroups (genres) must form a hierarchy; subgroups can contain subgroups."
-msgstr "Undergrupper (genrer) måste bilda en hierarki; undergrupper kan innehålla undergrupper."
+msgstr "Undergrupperna (genrerna) ska bilda en hierarki. En undergrupp ska alltså kunna innehålla egna undergrupper."
 
 #: ../../../__w/calibre/calibre/manual/sub_groups.rst:24
 msgid ""
@@ -76,7 +76,7 @@ msgid ""
 "you the first. Many books can have the same tag(s), giving you the second. "
 "The problem is that tags don't satisfy the third requirement. They don't "
 "provide a hierarchy."
-msgstr "Taggar ger dig de två första. Om du taggar en bok med genren kan du använda taggbläddraren (eller sök) för att hitta böckerna med den genren, vilket ger dig den första. Många böcker kan ha samma tagg eller taggar, vilket ger dig den andra. Problemet är att taggar inte uppfyller det tredje kravet. De ger ingen hierarki."
+msgstr "Taggar uppfyller de två första kraven. Om du märker böckerna med deras genrer kan du hitta böckerna i en viss genre med hjälp av taggbläddraren eller sökfunktionen. Flera böcker kan ha samma taggar och en bok kan ha flera genretaggar. Det tredje kravet återstår eftersom vanliga taggar saknar hierarki."
 
 #: ../../../__w/calibre/calibre/manual/sub_groups.rst:26
 msgid ""
@@ -84,7 +84,7 @@ msgid ""
 " see the genres in a 'tree' and the ability to easily search for books in "
 "genre or sub-genre. For example, assume that your genre structure is similar"
 " to the following::"
-msgstr "|sgtree| Hierarkifunktionen i calibre ger dig det tredje – möjligheten att se genrerna i ett träd och enkelt söka efter böcker i en genre eller undergenre. Anta till exempel att din genrestruktur liknar följande::"
+msgstr "|sgtree| Med hierarkifunktionen i calibre kan du också uppfylla det tredje kravet. Du kan se genrerna i en trädvy och enkelt söka efter böcker i en genre eller undergenre. Anta att du har följande genreindelning::"
 
 #: ../../../__w/calibre/calibre/manual/sub_groups.rst:14
 msgid "sgtree"
@@ -98,7 +98,7 @@ msgid ""
 " sub-genres appear with a small triangle next to them. Clicking on that "
 "triangle will open the item and show the sub-genres, as you can see with "
 "History and Science Fiction."
-msgstr "Med hierarkifunktionen kan du visa genrerna som ett träd i taggbläddraren, vilket framgår av skärmbilden. I exemplet är den yttersta nivån (Genre) en anpassad kolumn som innehåller genrerna. Genrer med undergenrer visas med en liten triangel bredvid sig. Klicka på triangeln för att öppna posten och visa undergenrerna, som i exemplen Historia och Science fiction."
+msgstr "Med hierarkifunktionen visas genrerna i ett träd i taggbläddraren, som på bilden. Den yttersta nivån (Genre) är en anpassad kolumn som innehåller genrerna. En liten triangel bredvid en genre visar att den har undergenrer. Klicka på triangeln för att visa dem, som för History och Science Fiction på bilden."
 
 #: ../../../__w/calibre/calibre/manual/sub_groups.rst:47
 msgid ""
@@ -129,18 +129,18 @@ msgid ""
 "easily apply it to other books by dragging the books from the library view "
 "onto the genre you want the books to have. You can also apply genres in the "
 "metadata editors; more on this below."
-msgstr "När en genre finns, det vill säga när minst en bok har den genren, kan du enkelt tilldela den till andra böcker genom att dra dem från biblioteksvyn till önskad genre. Du kan också tilldela genrer i metadataredigerarna; mer om detta nedan."
+msgstr "När minst en bok har en viss genre kan du tilldela andra böcker samma genre genom att dra dem från biblioteksvyn till genren. Du kan också tilldela genrer när du redigerar metadata, vilket beskrivs längre ned."
 
 #: ../../../__w/calibre/calibre/manual/sub_groups.rst:54
 msgid "Setup"
-msgstr "Anpassa"
+msgstr "Konfiguration"
 
 #: ../../../__w/calibre/calibre/manual/sub_groups.rst:56
 msgid ""
 "By now, your question might be \"How was all of this set up?\" There are "
 "three steps: 1) create the custom column, 2) tell calibre that the new "
 "column is to be treated as a hierarchy, and 3) add genres."
-msgstr "Vid det här laget kanske din fråga är \"Hur konfigurerades allt detta?\" Det finns tre steg: 1) skapa den anpassade kolumnen, 2) ange för calibre att den nya kolumnen ska behandlas som en hierarki och 3) lägg till genrer."
+msgstr "Du ställer in detta i tre steg. Skapa först en anpassad kolumn, ange att den ska behandlas som en hierarki och lägg till de genrer du behöver."
 
 #: ../../../__w/calibre/calibre/manual/sub_groups.rst:58
 msgid ""
@@ -148,7 +148,7 @@ msgid ""
 " own columns. This example uses \"#genre\" as the lookup name and \"Genre\" "
 "as the column heading. It is important that the column type is set to "
 ":guilabel:`Comma-separated text, like tags, shown in the Tag browser`."
-msgstr "Du skapar den anpassade kolumnen på vanligt sätt, med hjälp av Inställningar -> Lägg till dina egna kolumner. Det här exemplet använder \"#genre\" som söknamn och \"Genre\" som kolumnrubrik. Det är viktigt att kolumntypen är inställd på :guilabel:`Kommaseparerad text, som taggar, som visas i taggbläddraren`."
+msgstr "Skapa en anpassad kolumn som vanligt under Inställningar → Lägg till dina egna kolumner. I exemplet är uppslagsnamnet ”#genre” och kolumnrubriken ”Genre”. Välj kolumntypen :guilabel:`Kommaseparerad text, som taggar, visas i taggbläddraren`."
 
 #: ../../../__w/calibre/calibre/manual/sub_groups.rst:63
 msgid ""
@@ -156,7 +156,7 @@ msgid ""
 "be treated as a hierarchy. Go to :guilabel:`Preferences -> Look & feel -> "
 "Tag browser -> Hierarchy and searching` and choose the new Genre column as "
 "having hierarchical items."
-msgstr "När du har startat om calibre måste du ange att kolumnen ska behandlas som en hierarki. Gå till :guilabel:`Inställningar -> Utseende och känsla -> Taggbläddrare -> Hierarki och sökning` och markera den nya kolumnen Genre som en kolumn med hierarkiska poster."
+msgstr "Starta om calibre och ange att kolumnen ska behandlas som en hierarki. Gå till :guilabel:`Inställningar → Utseende & känsla → Taggbläddrare → Hierarki och sökning` och markera den nya kolumnen Genre i listan över kategorier med hierarkiska poster."
 
 #: ../../../__w/calibre/calibre/manual/sub_groups.rst:67
 msgid ""
@@ -165,7 +165,7 @@ msgid ""
 "until it appears on at least one book. To learn how to apply a genre for the"
 " first time, we must go into some detail about what a genre looks like in "
 "the metadata for a book."
-msgstr "Vid det här laget finns inga genrer i kolumnen. Vi har kvar det sista steget: hur man tillämpar en genre på en bok. En genre existerar inte i calibre förrän den förekommer i minst en bok. För att lära sig hur man tillämpar en genre för första gången måste vi gå in på detaljer om hur en genre ser ut i metadata för en bok."
+msgstr "Än så länge är genrekolumnen tom. Det sista steget är att ge en bok en genre. I calibre finns en genre först när minst en bok har den. Vi ska därför se hur du anger en genre i bokens metadata."
 
 #: ../../../__w/calibre/calibre/manual/sub_groups.rst:69
 msgid ""
@@ -182,39 +182,52 @@ msgid ""
 msgstr "En hierarki byggs genom att skapa en post som består av fraser åtskilda av punkter. I genreexemplet skulle posterna vara \"History.Military\", \"Mysteries.Vampire\", \"Science Fiction.Space Opera\" och så vidare. För att skapa en ny genre väljer du en bok som ska ha den genren, redigerar dess metadata och anger den nya genren i kolumnen du skapade. Om du exempelvis vill tilldela en bok den nya genren \"Comics\" med undergenren \"Superheroes\", väljer du att redigera metadata för boken (serietidningen), öppnar fliken Anpassade metadata och anger \"Comics.Superheroes\" enligt följande bild (ignorera de andra anpassade kolumnerna):"
 
 #: ../../../__w/calibre/calibre/manual/sub_groups.rst:74
-msgid "After doing the above, you see in the Tag browser:"
-msgstr "Efter att ha gjort ovanstående, ser du i taggbläddraren:"
+msgid ""
+"The period is the default separator between the levels of a hierarchy. If "
+"the names of your genres contain periods, for example "
+"\"Biography.Leaders.U.S.A.\", or you use a hierarchy that is written with "
+"another separator, such as the BISAC subject headings \"FICTION / Fantasy / "
+"Urban\", you can choose a different separator for the column in "
+":guilabel:`Preferences -> Look & feel -> Tag browser -> Hierarchy and "
+"searching`, below the list of hierarchical categories. The separator is used"
+" everywhere the hierarchy matters: in the Tag browser, the completion of "
+"values when editing metadata, hierarchical searches and the Content server."
+msgstr "Som standard skiljer en punkt nivåerna i en hierarki åt. Om genrenamnen innehåller punkter, som i ”Biography.Leaders.U.S.A.”, eller om hierarkin använder en annan avgränsare, som i BISAC-ämnesrubriken ”FICTION / Fantasy / Urban”, kan du välja avgränsare för kolumnen. Inställningen finns under listan över hierarkiska kategorier i :guilabel:`Inställningar → Utseende & känsla → Taggbläddrare → Hierarki och sökning`. Avgränsaren används överallt där hierarkin har betydelse: i taggbläddraren, i kompletteringsförslagen när du redigerar metadata, vid hierarkiska sökningar och i innehållsservern."
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:79
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:84
+msgid "After doing the above, you see in the Tag browser:"
+msgstr "Nu ser det ut så här i taggbläddraren:"
+
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:89
 msgid ""
 "From here on, to apply this new genre to a book (a comic book, presumably), "
 "you can either drag the book onto the genre, or add it to the book using "
 "edit metadata in exactly the same way as done above."
-msgstr "Från och med nu kan du antingen dra boken till genren eller lägga till den i boken med hjälp av redigera metadata på exakt samma sätt som gjorts ovan för att tillämpa den nya genren på en bok (en serietidning, förmodligen)."
+msgstr "Om du vill ge en annan bok den nya genren (till exempel ytterligare en serietidning) kan du antingen dra boken till genren eller redigera bokens metadata på samma sätt som ovan."
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:83
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:93
 msgid ""
 "Hierarchical display only works if the Tag browser is set to sort items by "
 "name. This is the default and can be checked by clicking the "
 ":guilabel:`Configure` button at the bottom of the Tag browser."
 msgstr "Hierarkisk visning fungerar bara om taggbläddraren är inställd på att sortera poster efter namn. Detta är standardinställningen och kan kontrolleras genom att klicka på knappen :guilabel:`Anpassa` längst ner i taggbläddraren."
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:88
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:98
 msgid "Searching"
-msgstr "Söka"
+msgstr "Sökning"
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:93
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:103
 msgid ""
 "The easiest way to search for genres is using the Tag browser, clicking on "
-"the genre you wish to see. Clicking on a genre with children will show you "
-"books with that genre and all child genres. However, this might bring up a "
-"question. Just because a genre has children doesn't mean that it isn't a "
+"the genre you wish to see. With the default search order, clicking a genre "
+"name once finds books assigned that exact genre. Clicking it again includes "
+"all its sub-genres. If books are assigned only to sub-genres, the first "
+"click can find no books. This is because a genre with children is still a "
 "genre in its own right. For example, a book can have the genre \"History\" "
-"but not \"History.Military\". How do you search for books with only "
-"\"History\"?"
-msgstr "Det enklaste sättet att söka efter genrer är att klicka på önskad genre i taggbläddraren. Om du klickar på en genre med undergenrer kan du visa böcker i genren och alla dess undergenrer. Detta kan dock väcka en fråga: bara för att en genre har undergenrer betyder det inte att den saknar egna böcker. En bok kan till exempel ha genren \"History\" men inte \"History.Military\". Hur söker du efter böcker som bara har \"History\"?"
+"but not \"History.Military\"."
+msgstr "Det enklaste sättet att söka efter en genre är att klicka på den i taggbläddraren. Med den förvalda sökordningen ger ett klick på genrenamnet bara träffar på böcker som tilldelats exakt den genren. Klicka en gång till för att även ta med alla undergenrer. Om böckerna bara har tilldelats undergenrer kan det hända att det första klicket inte ger några träffar. Det beror på att en genre med undergenrer också är en egen genre. En bok kan till exempel ha genren ”History” utan att ha genren ”History.Military”."
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:95
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:105
 msgid ""
 "The Tag browser search mechanism knows if an item has children. If it does, "
 "clicking on the item cycles through 5 searches instead of the normal three. "
@@ -227,50 +240,75 @@ msgid ""
 "no mark, meaning no search."
 msgstr "Taggbläddrarens sökfunktion känner av om en post har underposter. I så fall växlar upprepade klick på posten mellan fem söklägen i stället för de vanliga tre. Det första är det vanliga gröna pluset, som bara visar böcker med exakt den genren (t.ex. History). Det andra är ett dubbelt plus (visas ovan), som visar böcker med genren och alla dess undergenrer (t.ex. History och History.Military). Det tredje är det vanliga röda minuset, som visar böcker utan exakt den genren. Det fjärde är ett dubbelt minus, som visar böcker utan vare sig genren eller dess undergenrer. Det femte återgår till utgångsläget utan markering, vilket innebär att ingen sökning görs."
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:98
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:108
 msgid "Restrictions"
 msgstr "Begränsningar"
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:100
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:110
 msgid ""
-"If you search for a genre then create a saved search for it, you can use the"
-" 'restrict to' box to create a Virtual library of books with that genre. "
-"This is useful if you want to do other searches within the genre or to "
-"manage/update metadata for books in the genre. Continuing our example, you "
-"can create a Saved search named 'History.Japanese' by first clicking on the "
-"genre Japanese in the Tag browser to get a search into the search field, "
-"entering History.Japanese into the saved search field, then pushing the "
-"\"Save search\" button (the green box with the white plus, on the right-hand"
-" side)."
-msgstr "Om du söker efter en genre och sedan sparar sökningen kan du använda rutan \"begränsa till\" för att skapa ett virtuellt bibliotek med böcker i den genren. Detta är användbart om du vill göra andra sökningar inom genren eller hantera och uppdatera metadata för dess böcker. I vårt exempel kan du skapa en sparad sökning med namnet \"History.Japanese\" genom att först klicka på genren Japanese i taggbläddraren så att sökningen visas i sökfältet. Ange sedan History.Japanese i fältet för sparade sökningar och klicka på knappen \"Spara sökning\" (den gröna rutan med det vita pluset på höger sida)."
+"If you search for a genre then create a saved search for it, you can use it "
+"as an additional restriction on the current Virtual library. This is useful "
+"if you want to do other searches within the genre or to manage/update "
+"metadata for books in the genre. Continuing our example, you can create a "
+"Saved search named 'History.Japanese' as follows:"
+msgstr "Om du söker efter en genre och sparar sökningen kan du använda den som en ytterligare begränsning i det aktuella virtuella biblioteket. Det är praktiskt om du vill söka vidare inom genren eller hantera och uppdatera metadata för böckerna i den. I vårt exempel kan du skapa en sparad sökning med namnet ”History.Japanese” så här:"
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:105
-msgid "After creating the saved search, you can use it as a restriction."
-msgstr "När du har skapat den sparade sökningen kan du använda den som en begränsning."
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:116
+msgid ""
+"Click on the genre Japanese in the Tag browser to get a search into the "
+"search field."
+msgstr "Klicka på genren Japanese i taggbläddraren så att sökningen visas i sökfältet."
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:111
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:117
+msgid ""
+"Click the :guilabel:`Saved searches` button next to the Search bar and "
+"choose :guilabel:`Add Saved search`."
+msgstr "Klicka på :guilabel:`Sparade sökningar` bredvid sökfältet och välj :guilabel:`Lägg till sparad sökning`."
+
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:118
+msgid ""
+"Enter History.Japanese as the name, check the search expression and click "
+":guilabel:`OK`."
+msgstr "Ange History.Japanese som namn, kontrollera sökuttrycket och klicka på :guilabel:`OK`."
+
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:120
+msgid ""
+"After creating the saved search, you can use it as a restriction by clicking"
+" the :guilabel:`Virtual library` button, choosing :guilabel:`Additional "
+"restriction` and then the saved search. See :ref:`virtual_libraries` for "
+"details."
+msgstr "När du har sparat sökningen kan du använda den som begränsning. Klicka på :guilabel:`Virtuellt bibliotek`, välj :guilabel:`Ytterligare begränsning` och välj sedan den sparade sökningen. Mer information finns i :ref:`virtual_libraries`."
+
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:125
 msgid "Useful template functions"
 msgstr "Användbara mallfunktioner"
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:113
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:127
 msgid ""
 "You might want to use the genre information in a template, such as with save"
 " to disk or send to device. The question might then be \"How do I get the "
 "outermost genre name or names?\" A calibre template function, subitems, is "
 "provided to make doing this easier."
-msgstr "Du kanske vill använda genreinformationen i en mall, till exempel för att spara till disk eller överföra till enhet. Frågan kan då vara: \"Hur får jag fram det yttersta genrenamnet eller de yttersta genrenamnen?\" Mallfunktionen subitems i calibre gör detta enklare."
+msgstr "Du kan använda genren i en mall, till exempel när du sparar böcker till disk eller skickar dem till en enhet. Om du behöver namnen på genrerna på den översta nivån kan du hämta dem med mallfunktionen subitems."
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:115
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:129
 msgid ""
 "For example, assume you want to add the outermost genre level to the save-"
 "to-disk template to make genre folders, as in \"History/The Gathering Storm "
 "- Churchill, Winston\". To do this, you must extract the first level of the "
 "hierarchy and add it to the front along with a slash to indicate that it "
 "should make a folder. The template below accomplishes this::"
-msgstr "Anta till exempel att du vill lägga till den yttersta genrenivån i mallen för att spara till disk och på så sätt skapa genremappar, som i \"Historia/The Gathering Storm - Churchill, Winston\". Då måste du hämta hierarkins första nivå och lägga den först, följd av ett snedstreck som anger att en mapp ska skapas. Mallen nedan gör detta::"
+msgstr "Anta att du vill använda den översta genrenivån i mallen för att spara till disk, så att böckerna hamnar i genremappar, som i ”History/The Gathering Storm - Churchill, Winston”. Hämta då den första nivån i hierarkin och sätt den först i sökvägen, följd av ett snedstreck som anger att en mapp ska skapas. Det gör du med följande mall::"
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:119
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:133
+msgid ""
+"If the column uses a separator other than the period, give it as the fourth "
+"argument, as in ``{#genre:subitems(0,1, / )||/}`` or, in General Program "
+"Mode, ``subitems($#genre, 0, 1, ' / ')``."
+msgstr "Om kolumnen använder en annan avgränsare än punkt anger du den som fjärde argument, som i ``{#genre:subitems(0,1, / )||/}`` eller, i allmänt programläge, ``subitems($#genre, 0, 1, ' / ')``."
+
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:137
 msgid ""
 "See :ref:`The template language <templatelangcalibre>` for more information "
-"about templates and the :func:`subitems` function."
-msgstr "Se :ref:`mallspråket <templatelangcalibre>` för mer information om mallar och funktionen :func:`subitems`."
+"about templates and the :ref:`ff_subitems` function."
+msgstr "Läs mer om mallar och funktionen :ref:`ff_subitems` i avsnittet om :ref:`mallspråket <templatelangcalibre>`."

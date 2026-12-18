@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE" "1" "joulukuuta 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE" "1" "joulukuuta 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre \- calibre
 .INDENT 0.0
@@ -40,26 +40,14 @@ calibre [options] [path_to_ebook tai calibre url ...]
 .UNINDENT
 .UNINDENT
 .sp
-Käynnistetään :command:
-.nf
-\(ga
-.fi
-calibre\(gan graafinen pääkäyttöliittymä ja lisätään e\-kirja valinnaisesti
-path_to_ebook tietokantaan. Voit myös määrittää :command:
-.nf
-\(ga
-.fi
-calibre\(gan URL\-osoitteet erilaisten tehtävien suorittamiseksi,
+Käynnistetään calibren graafinen pääkäyttöliittymä ja lisätään e\-kirja valinnaisesti
+path_to_ebook tietokantaan. Voit myös määrittää calibren URL\-osoitteet erilaisten tehtävien suorittamiseksi,
 kuin vain kirjojen lisääminen. Esim:
 .sp
 \fBcalibre\fP://view\-book/test_library/1842/epub
 .sp
 Avaa kirjaston EPUB\-muodossa olevan kirjan, jonka tunniste on 1842
-\(dqtest_library\(dq :command:
-.nf
-\(ga
-.fi
-calibre\(gan E\-kirjojen katseluohjelmassa. Kirjastojen nimet ovat kansioiden nimiä
+\(dqtest_library\(dq calibren E\-kirjojen katseluohjelmassa. Kirjastojen nimet ovat kansioiden nimiä
 kirjastossa, joissa välilyönnit on korvattu alleviivauksilla. Täydellinen kuvaus
 URL\-osoitteisiin perustuvista eri toiminnoista löytyy käyttöoppaasta.
 .sp
@@ -68,7 +56,7 @@ Aina kun annat \fBcalibre\fP:lle argumentteja, joissa on välilyöntejä, sulje 
 .INDENT 0.0
 .TP
 .B \-\-add\-and\-delete
-Add the book at the specified path to the library and then delete it. Works only for files inside the temporary folder of the system.
+Add the book at the specified path to the library and then delete it. The file is deleted even if adding it fails or is canceled. Works only for files inside the temporary folder of the system.
 .UNINDENT
 .INDENT 0.0
 .TP

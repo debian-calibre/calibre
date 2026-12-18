@@ -40,6 +40,26 @@ if TYPE_CHECKING:
 # A parse tree is a nested list of the form [op, arg1, arg2] or ['token', location, query]
 type ParseTree = list[Any]
 
+
+def escape_search_value(val: str) -> str:
+    "Escape val for use inside a double quoted search value"
+    return val.replace('\\', '\\\\').replace('"', '\\"')
+
+
+def exact_match_search(location: str, val: str) -> str:
+    "Return a search expression that matches val exactly in location"
+    if val.startswith('.'):
+        try:
+            float(val)
+        except ValueError:
+            # A leading period in an equality search means a hierarchical
+            # search, so use an anchored regular expression to match val
+            # literally. Numbers such as .5 are left as equality searches,
+            # since numeric columns do not support regular expressions.
+            return f'{location}:"~{escape_search_value("^" + re.escape(val) + "$")}"'
+    return f'{location}:"={escape_search_value(val)}"'
+
+
 '''
 This class manages access to the preference holding the saved search queries.
 It exists to ensure that unicode is used throughout, and also to permit

@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-12 02:31+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:37+0000\n"
 "Last-Translator: RERBIN MA, 2025-2026\n"
 "Language-Team: Chinese (China) (http://app.transifex.com/calibre/calibre/language/zh_CN/)\n"
@@ -91,8 +91,11 @@ msgid ""
 "``CALIBRE_OVERRIDE_DATABASE_PATH`` - allows you to specify the full path to "
 "metadata.db. Using this variable you can have metadata.db be in a location "
 "other than the library folder. Useful if your library folder is on a "
-"networked drive that does not support file locking."
-msgstr "``CALIBRE_OVERRIDE_DATABASE_PATH`` -允许您指定 metadata.db的完整路径。使用此变量可以使metadata.db位于库文件夹以外的位置。如果库文件夹位于不支持文件锁定的网络驱动器上，则此选项非常有用。"
+"networked drive that does not support file locking. Note that the existing "
+"metadata.db is not moved or copied, you must do that yourself, otherwise a "
+"new, empty database is created. Switching libraries is disabled while this "
+"variable is set."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/customize.rst:42
 msgid ""
@@ -143,9 +146,11 @@ msgstr "``CALIBRE_USE_SYSTEM_THEME`` - 默认情况下，在Linux上，Calibre�
 
 #: ../../../__w/calibre/calibre/manual/customize.rst:54
 msgid ""
-"``CALIBRE_SHOW_DEPRECATION_WARNINGS`` - causes calibre to print deprecation "
-"warnings to stdout. Useful for calibre developers."
-msgstr "``CALIBRE_SHOW_DEPRECATION_WARNINGS`` - 使Calibre将弃用警告打印到标准输出。\n对Calibre开发人员非常有用。"
+"``CALIBRE_SHOW_DEPRECATION_WARNINGS`` - leaves the handling of deprecation "
+"warnings to Python's warning filters, instead of calibre ignoring them. "
+"Warnings that are displayed normally go to stderr. Useful for calibre "
+"developers."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/customize.rst:55
 msgid ""

@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-DEBUG" "1" "december 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-DEBUG" "1" "december 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-debug \- calibre-debug
 .INDENT 0.0
@@ -59,7 +59,7 @@ Alles na de  \fB\-\-\fP wordt doorgegeven aan het script. U kan ook calibre fout
 als een shebang in scripts, zo:
 .INDENT 0.0
 .INDENT 3.5
-#!/usr/bin/env \-S \fBcalibre\-debug\fP \-e \fB\-\-\fP \-\-
+#!/usr/bin/env \-S \fBcalibre\-debug\fP \-e \fB\-\-\fP \fB\-\-\fP
 .UNINDENT
 .UNINDENT
 .sp
@@ -88,7 +88,7 @@ Fouten in toesteldetectie zoeken
 .INDENT 0.0
 .TP
 .B \-\-default\-programs
-calibre (af)melden als Windows standaard programma. \fB\-\-default\-programs\fP = \fB(register|unregister)\fP
+calibre (af)melden als Windows standaard programma. \fB\-\-default\-programs\fP\fB=(register|unregister)\fP
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -108,7 +108,7 @@ Python code in het bestand uitvoeren.
 .INDENT 0.0
 .TP
 .B \-\-explode\-book, \-x
-Explodeer het boek in de gespecificeerde map. Gebruik: \-x file.epub output_dir Exporteert het boek als een verzameling HTML\-bestanden en metagegevens die u kan bewerken met standaard HTML\-gereedschappen. Werkt met EPUB\-, AZW3\-, HTMLZ\- en DOCX\-bestanden.
+Explode the book into the specified folder. Usage: \-x file.epub output_dir Unpacks the book into the specified folder for editing. The files depend on the input format. For EPUB, AZW3 and HTMLZ files, these are HTML files and metadata, which you can edit using standard HTML editing tools. For DOCX files, edit the WordprocessingML in word/document.xml. Use an empty folder, as when imploding, all files in the folder are included in the book, even ones the book does not reference.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -133,7 +133,7 @@ toon dit helpbericht en stop
 .INDENT 0.0
 .TP
 .B \-\-implode\-book, \-i
-Implodeer een eerder geëxplodeerd boek. Gebruik: \-i output_dir file.epub Importeert het boek vanuit bestanden in output_dir die gecreëerd werden bij een vorige aanroep van \fB\-\-explode\-book\fP\&. Zorg ervoor hetzelfde bestandstype op te geven als bij het exploderen.
+Implode a previously exploded book. Usage: \-i output_dir file.epub Imports the book from the files in output_dir which must have been created by a previous call to \fB\-\-explode\-book\fP\&. Be sure to specify the same file type as was used when exploding. Note that all files in output_dir are included in the book.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -148,7 +148,7 @@ Inspecteer MOBI\-bestand(en) in opgegeven pad(en)
 .INDENT 0.0
 .TP
 .B \-\-kepubify
-Converteer het opgegeven EPUB\-bestand naar KEPUB zonder een volledige conversie uit te voeren. Dit is wat het Kobo stuurprogramma doet als het bestanden naar het apparaat stuurt.
+Convert the specified EPUB file to KEPUB without doing a full conversion. This is what the Kobo driver does when sending files to the device. The output is saved next to the input, for example, book.epub is converted to book.kepub.epub. An existing output file is replaced.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -188,7 +188,7 @@ Test binaire modules in build
 .INDENT 0.0
 .TP
 .B \-\-un\-kepubify
-Converteer het opgegeven KEPUB\-bestand naar EPUB zonder een volledige conversie uit te voeren. Dit is wat het Kobo stuurprogramma doet bij het importeren van bestanden van het apparaat.
+Convert the specified KEPUB file to EPUB without doing a full conversion. This is what the Kobo driver does when importing files from the device. The output is saved next to the input, for example, book.kepub.epub is converted to book.epub. An existing output file is replaced.
 .UNINDENT
 .INDENT 0.0
 .TP

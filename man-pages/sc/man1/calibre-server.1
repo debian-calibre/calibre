@@ -1,0 +1,269 @@
+.\" Man page generated from reStructuredText
+.\" by the Docutils 0.22.4 manpage writer.
+.
+.
+.nr rst2man-indent-level 0
+.
+.de1 rstReportMargin
+\\$1 \\n[an-margin]
+level \\n[rst2man-indent-level]
+level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
+-
+\\n[rst2man-indent0]
+\\n[rst2man-indent1]
+\\n[rst2man-indent2]
+..
+.de1 INDENT
+.\" .rstReportMargin pre:
+. RS \\$1
+. nr rst2man-indent\\n[rst2man-indent-level] \\n[an-margin]
+. nr rst2man-indent-level +1
+.\" .rstReportMargin post:
+..
+.de UNINDENT
+. RE
+.\" indent \\n[an-margin]
+.\" old: \\n[rst2man-indent\\n[rst2man-indent-level]]
+.nr rst2man-indent-level -1
+.\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
+.in \\n[rst2man-indent\\n[rst2man-indent-level]]u
+..
+.TH "CALIBRE-SERVER" "1" "nadale 18, 2026" "9.21.0" "calibre"
+.SH NAME
+calibre-server \- calibre-server
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibre\-server [optziones] [percursu de sa cartella de sa biblioteca...]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Avia su serbidore de cuntenutos de calibre, chi rendet disponìbiles in internet
+sas bibliotecas de calibre tuas. Podes indicare su percursu de sas cartellas de
+sas bibliotecas comente argumentos de \fBcalibre\-server\fP\&. Si no indicas perunu percursu, s\(aqant
+a impreare totu sas bibliotecas chi su programma printzipale de calibre connoschet.
+.sp
+Cando colas a \fBcalibre\-server\fP argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.SH [OPTZIONES]
+.INDENT 0.0
+.TP
+.B \-\-access\-log
+Percursu de su documentu de registru de sos atzessos. Custu registru cuntenet informatziones subra de sos clientes chi si connetent a su serbidore e faghent rechestas. In manera predefinida sos atzessos non sunt registrados.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-ajax\-timeout
+Tempus (in segundos) de isetare una risposta dae su serbidore cando si faghent rechestas.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-auth\-mode
+Issèbera su tipu de autenticatzione de impreare.    Imposta sa modalidade de autenticatzione HTTP impreada dae su serbidore. Imposta·la a \fB\(dq\fPbasic\fB\(dq\fP si ses ponende custu serbidore in palas de unu serbidore intermediàriu SSL. Si nono, lassa \fB\(dq\fPauto\fB\(dq\fP, chi at a impreare \fB\(dq\fPbasic\fB\(dq\fP si s\fB\(aq\fPSSL est cunfiguradu, e \fB\(dq\fPdigest\fB\(dq\fP in casu contràriu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-auto\-reload
+Torra a carrigare in automàticu su serbidore cando càmbiat su còdighe de orìgine. Ùtile pro s\fB\(aq\fPisvilupu. Dias dèpere indicare fintzas unu valore piticu pro su tempus de isetu de sa serrada.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-ban\-after
+Nùmeru de tentativos fallidos pro su blocu.         Su nùmeru de tentativos de atzessu fallidos a pustis de su cale un\fB\(aq\fPindiritzu IP est blocadu
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-ban\-for
+Bloca sos indiritzos IP cun tentativos de atzessu fallidos repìtidos.       Bloca in manera temporànea, pro su nùmeru de minutos indicadu, s\fB\(aq\fPatzessu de sos indiritzos IP cun tentativos de atzessu fallidos repìtidos. Est ùtile pro impedire sos tentativos de intzertare sas craes. Si est impostadu a zero, non si blocat perunu indiritzu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-book\-list\-mode
+Issèbera sa modalidade predefinida de sa lista de libros.   Imposta sa modalidade predefinida de sa lista de libros chi at a èssere impreada pro sos utentes noos. Cada utente podet cambiare su valore predefinidu in sas impostatziones suas. In manera predefinida s\fB\(aq\fPimpreat una grìllia de coberteddas.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-compress\-min\-size
+Mannària mìnima a partire dae sa cale sas rispostas impreant sa cumpressione de sos datos (in bytes).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-custom\-list\-template
+Percursu de un\fB\(aq\fParchìviu JSON chi cuntenet unu modellu pro sa modalidade de lista personalizada de sos libros. Sa manera prus fàtzile pro creare un\fB\(aq\fParchìviu de modellu gasi est de andare a Preferèntzias\-> Cumpartzidura in sa rete\-> Modellu de sa lista de sos libros in calibre, creare su modellu e l\fB\(aq\fPesportare.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-daemonize
+Esecuta su protzessu in s\fB\(aq\fPisfundu comente servìtziu (petzi Linux).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-displayed\-fields
+Lìmita sos campos definidos dae s\fB\(aq\fPutente de ammustrare.     Lista separada dae vìrgulas de campos de metadatos definidos dae s\fB\(aq\fPutente chi su serbidore de cuntenutos at a ammustrare in sas interfaches /opds e /mobile. Si indicas custa optzione, sos campos chi non sunt in custa lista no ant a èssere ammustrados. Pro esèmpiu: #my_rating,#my_tags
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-enable\-allow\-socket\-preallocation, \-\-disable\-allow\-socket\-preallocation
+Assignatzione antitzipada de su socket, pro esèmpiu cun s\fB\(aq\fPativatzione de sos socket de systemd. In manera predefinida, custa optzione est abilitada.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-enable\-auth, \-\-disable\-auth
+Autenticatzione cun crae pro atzèdere a su serbidore.       De sòlitu, su serbidore non tenet lìmites e chie si siat bi podet atzèdere. Cun custa optzione podes limitare s\fB\(aq\fPatzessu a utentes definidos in antis. In manera predefinida, custa optzione est disabilitada.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-enable\-fallback\-to\-detected\-interface, \-\-disable\-fallback\-to\-detected\-interface
+Imprea un\fB\(aq\fPinterfache individuada in automàticu comente alternativa.         Si pro calicunu motivu su serbidore non resesset a si collegare a s\fB\(aq\fPinterfache indicada in s\fB\(aq\fPoptzione listen_on, at a proare a individuare un\fB\(aq\fPinterfache connètida cun su mundu de fora e a si collegare a cussa. Tene contu chi custu podet espònnere su serbidore in interfaches chi non cheres, pro esèmpiu cando impostas listen_on a 127.0.0.1 pro limitare s\fB\(aq\fPatzessu a sa màchina locale. No at efetu cando listen_on no est impostadu. In manera predefinida, custa optzione est disabilitada.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-enable\-local\-write, \-\-disable\-local\-write
+Permite modìficas dae connessiones locales chene autenticatzione.   De sòlitu, si no ativas s\fB\(aq\fPautenticatzione, su serbidore funtzionat in modalidade de petzi letura, pro non permìtere a utentes anònimos de fàghere modìficas a sas bibliotecas de calibre tuas. Custa optzione permitit de fàghere modìficas a chie si siat chi si connetat dae su matessi elaboradore in ue est funtzionende su serbidore. Est ùtile si cheres fàghere funtzionare su serbidore chene autenticatzione, ma cheres sighire a impreare calibredb pro modificare sas bibliotecas de calibre tuas. Tene contu chi, si ativas custa optzione, cale si siat programma in funtzione in s\fB\(aq\fPelaboradore at a pòdere modificare sas bibliotecas de calibre tuas. In particulare, su navigadore web Firefox lu permitit fintzas a sitos web cale si siant. In manera predefinida, custa optzione est disabilitada.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-enable\-log\-not\-found, \-\-disable\-log\-not\-found
+Registra sas rechestas HTTP 404 (No agatadu).       De sòlitu, su serbidore registrat totu sas rechestas HTTP de resursas chi non s\fB\(aq\fPagatant. Custu podet prodùere unu muntone de messàgios inùtiles in su registru, si su serbidore tuo est atacadu dae bots. Imprea custa optzione pro lu disativare. In manera predefinida, custa optzione est abilitada.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-enable\-use\-bonjour, \-\-disable\-use\-bonjour
+Annùntzia sos flussos OPDS cun BonJour.     Annùntzia sos flussos OPDS cun su servìtziu BonJour, in manera chi sas aplicatziones de letura basadas in OPDS potzant reconnòschere su serbidore e si connètere in automàticu. In manera predefinida, custa optzione est abilitada.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-enable\-use\-sendfile, \-\-disable\-use\-sendfile
+Tramudos de documentos chene còpias pro megiorare sas prestatziones.        Custa optzione impreat tramudos chene còpias in intro de su nùcleu cando si imbiant documentos in sa rete, e gasi megiorat sas prestatziones. Però, in calicunu sistema de archìvios difetosu, podet dannare sos documentos tramudados. Si sos documentos tramudados ti arribant dannados, disativa·la. In manera predefinida, custa optzione est abilitada.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-help, \-h
+ammustra custu messàgiu de agiudu e essi
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-ignored\-fields
+Campos de metadatos definidos dae s\fB\(aq\fPutente de lassare a banda.      Lista separada dae vìrgulas de campos de metadatos definidos dae s\fB\(aq\fPutente chi su serbidore de cuntenutos no at a ammustrare in sas interfaches /opds e /mobile. Pro esèmpiu: #my_rating,#my_tags
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-listen\-on
+S\fB\(aq\fPinterfache in ue ascurtare sas connessiones.      In manera predefinida, su serbidore ascurtat in totu sas interfaches IPv6 e IPv4 disponìbiles. Podes impostare, pro esèmpiu, \fB\(dq\fP127.0.0.1\fB\(dq\fP pro ascurtare petzi sas connessiones IPv4 dae custu elaboradore, o \fB\(dq\fP0.0.0.0\fB\(dq\fP pro ascurtare totu sas connessiones IPv4 in intrada.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-log
+Percursu de su documentu de registru de su serbidore. Custu registru cuntenet sas informatziones e sos errores de su serbidore, non sos registros de sos atzessos. In manera predefinida est iscritu in s\fB\(aq\fPessida istandard (stdout).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-manage\-users
+Gesti sa base de datos de sos utentes autorizados a si connètere a custu serbidore. La podes impreare in modalidade automàtica annanghende unu \-\-. Abbàida calibre\-server \fB\-\-manage\-users\fP \fB\-\-\fP help pro sos detàllios. Abbàida fintzas s\fB\(aq\fPoptzione \fB\-\-userdb\fP\&.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-header\-line\-size
+Mannària màssima de un\fB\(aq\fPintestatzione HTTP sola (in KB).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-job\-time
+Tempus màssimu pro sos protzessos de traballu.      Tempus màssimu chi sos protzessos de traballu podent funtzionare (in minutos). Imposta·lu a zero pro non tènnere lìmites.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-jobs
+Nùmeru màssimu de protzessos de traballu.   Sos protzessos de traballu sunt aviados cando bisòngiat e sunt impreados pro traballos mannos, comente ammaniare unu libru pro lu lèghere, annànghere libros, cunvertire, etc. De sòlitu, su nùmeru màssimu de custos protzessos dipendet dae su nùmeru de nùcleos de sa CPU. Lu podes controllare cun custa impostatzione.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-log\-size
+Mannària màssima de sos documentos de registru (in MB).     Sa mannària màssima de sos documentos de registru generados dae su serbidore. Cando su registru superat custa mannària, si faghet in automàticu sa rotatzione de su registru. Imposta·lu a zero pro disabilitare sa rotatzione de sos registros.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-opds\-items
+Nùmeru màssimu de libros in sos flussos OPDS.       The maximum number of books that the server will return in a single OPDS acquisition feed. This also limits the number of entries, such as authors, tags or first letter groups, in a single page of category feeds.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-opds\-ungrouped\-items
+Nùmeru màssimu de elementos no agrupados in sos flussos OPDS.       Group items in categories such as author/tags by first letter when there are more than this number of items. Set to zero to disable grouping.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-request\-body\-size
+Mannària màssima permìtida pro sos documentos carrigados in su serbidore (in MB).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-num\-per\-page
+Nùmeru de libros de ammustrare in una pàgina sola.  Su nùmeru de libros de ammustrare in una pàgina sola in su navigadore.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pidfile
+Iscrie su PID de su protzessu in s\fB\(aq\fParchìviu indicadu
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-port
+Sa ghenna in ue ascurtare sas connessiones.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-search\-the\-net\-urls
+Percursu de un\fB\(aq\fParchìviu JSON chi cuntenet sos URL pro sa funtzione \fB\(dq\fPChirca in internet\fB\(dq\fP\&. Sa manera prus fàtzile pro creare un\fB\(aq\fParchìviu gasi est de andare a Preferèntzias\-> Cumpartzidura in sa rete\-> Chirca in internet in calibre, creare sos URL e los esportare.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-shutdown\-timeout
+Tempus totale in segundos de isetare pro una serrada curreta.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-ssl\-certfile
+Percursu de s\fB\(aq\fParchìviu de su tzertificadu SSL.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-ssl\-keyfile
+Percursu de s\fB\(aq\fParchìviu de sa crae privada SSL.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-timeout
+Tempus (in segundos) a pustis de su cale una connessione chene atividade est serrada.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-trusted\-ips
+Permite modìficas dae connessiones chene autenticatzione de indiritzos IP ispetzìficos.     De sòlitu, si no ativas s\fB\(aq\fPautenticatzione, su serbidore funtzionat in modalidade de petzi letura, pro non permìtere a utentes anònimos de fàghere modìficas a sas bibliotecas de calibre tuas. Custa optzione permitit de fàghere modìficas a chie si siat chi si connetat dae sos indiritzos IP indicados. Depet èssere una lista, separada dae vìrgulas, de indiritzos o de retes. Est ùtile si cheres fàghere funtzionare su serbidore chene autenticatzione, ma cheres sighire a impreare calibredb pro modificare sas bibliotecas de calibre tuas. Tene contu chi, si ativas custa optzione, chie si siat chi si connetat dae sos indiritzos IP indicados at a pòdere modificare sas bibliotecas de calibre tuas.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-url\-prefix
+Unu prefissu de pònnere in antis de totu sos URL.   Ùtile si cheres fàghere funtzionare custu serbidore in palas de unu serbidore intermediàriu (reverse proxy). Pro esèmpiu, imprea /calibre comente prefissu de s\fB\(aq\fPURL.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-userdb
+Percursu de sa base de datos de sos utentes de impreare pro s\fB\(aq\fPautenticatzione. Sa base de datos est un\fB\(aq\fParchìviu SQLite. Pro la creare, imprea \fB\-\-manage\-users\fP\&. Podes lèghere àteras informatziones subra de sa gestione de sos utentes in: \%<https://\:manual\:.calibre-ebook\:.com/\:server\:.html#\:managing-user-accounts-from-the-command-line-only>
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-version
+ammustra su nùmeru de versione de su programma e essi
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-worker\-count
+Nùmeru de filos de esecutzione impreados pro elaborare sas rechestas.
+.UNINDENT
+.SH Author
+Kovid Goyal
+.SH Copyright
+Kovid Goyal
+.\" End of generated man page.

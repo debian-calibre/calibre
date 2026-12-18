@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-25 10:21+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:34+0000\n"
 "Last-Translator: RERBIN MA, 2025-2026\n"
 "Language-Team: Chinese (China) (http://app.transifex.com/calibre/calibre/language/zh_CN/)\n"
@@ -72,8 +72,8 @@ msgid ""
 "``template expression`` consists of text and names in curly brackets "
 "(``{}``) that is replaced by the corresponding metadata from the book being "
 "processed. For example, the default template in calibre used for saving "
-"books to device has 4 ``template expressions``::"
-msgstr "基本模板由一个或多个“模板表达式”组成。一个“模板表达式”包含文本以及花括号（{}）中的名称。在处理书籍时，花括号中的内容会被替换为对应的书籍元数据。例如，Calibre 中用于将书籍保存到设备的默认模板包含 4 个“模板表达式”::"
+"books to disk has 4 ``template expressions``::"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:23
 msgid "For the book \"The Foundation\" by \"Isaac Asimov\" the template will become::"
@@ -190,10 +190,10 @@ msgstr "``{field:|prefix_text|suffix_text}``"
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:73
 msgid ""
 "This ``template expression`` says that if ``field`` has the value `XXXX` "
-"then the result will be `prefix_textXXXXXsuffix_text`. If ``field`` is empty"
-" (has no value) then the result will be the empty string (nothing) because "
+"then the result will be `prefix_textXXXXsuffix_text`. If ``field`` is empty "
+"(has no value) then the result will be the empty string (nothing) because "
 "the prefix and suffix are ignored. The prefix and suffix can contain blanks."
-msgstr "这个“模板表达式”表示，如果“field”的值为“XXXX”，那么结果将为“prefix_textXXXXXsuffix_text”。 如果“field”为空（没有值），那么结果将是空字符串（什么也没有），因为前缀和后缀被忽略。 前缀和后缀可以包含空格。"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:75
 msgid ""
@@ -215,8 +215,8 @@ msgid ""
 msgstr "仅当该书具有系列索引时才会包含连字符，而该索引仅当它具有系列时才包含。 再次继续 Foundation 示例，模板将生成“Foundation - 1 - Second Foundation”。"
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:83
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:293
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:469
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:294
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:474
 msgid "Notes:"
 msgstr "注意:"
 
@@ -331,10 +331,10 @@ msgid ""
 "send-to-device and save-to-disk operations. A plugboard permits you to "
 "specify a template to provide the data to write into the book's metadata. "
 "You can use plugboards to modify the following fields: authors, author_sort,"
-" language, publisher, tags, title, title_sort. This feature helps people who"
-" want to use different metadata in books on devices to solve sorting or "
-"display issues."
-msgstr "插件板用于在发送到设备和保存到磁盘操作期间更改写入书籍的元数据。 插件板允许您指定一个模板来提供要写入书籍元数据的数据。 您可以使用插件板修改以下字段：作者、author_sort、语言、出版商、标签、书名、title_sort。 此功能可以帮助想要在设备上使用图书中的不同元数据的人们解决排序或显示问题。"
+" comments, language, publisher, series, series_index, tags, title, "
+"title_sort. This feature helps people who want to use different metadata in "
+"books on devices to solve sorting or display issues."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:125
 msgid ""
@@ -350,8 +350,9 @@ msgstr "创建插接板时，您可以指定插接板要使用的格式和设备
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:127
 msgid ""
 "Plugboards are quite flexible and can be written in Single Function Mode, "
-"Template Program Mode, General Program Mode, or Python Template mode."
-msgstr "处理规则功能非常灵活，可以使用“单函数模式”、“模板程序模式”、“通用程序模式”或“Python 模板模式”进行编写。"
+"Template Program Mode or General Program Mode. Python Template Mode cannot "
+"be used in plugboards."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:129
 msgid ""
@@ -446,9 +447,13 @@ msgid ""
 "Function names must always be followed by opening and closing parentheses. "
 "Some functions require extra values (arguments), and these go inside the "
 "parentheses. Arguments are separated by commas. Literal commas (commas as "
-"text, not argument separators) must be preceded by a backslash (``\\``) . "
-"The last (or only) argument cannot contain a textual closing parenthesis."
-msgstr "函数名称后面必须始终跟有左括号和右括号。 有些函数需要额外的值（参数），这些值位于括号内。 参数之间用逗号分隔。 文字逗号（逗号作为文本，而不是参数分隔符）前面必须有反斜杠 (``\\``) 。 最后一个（或唯一的）参数不能包含文本右括号。"
+"text, not argument separators) must be preceded by a backslash (``\\``), as "
+"in ``{tags:list_item(1,\\,)}``. The last argument cannot contain a textual "
+"closing parenthesis. The exception is functions that take only one argument "
+"in addition to the field value, such as ``list_count`` and ``ifempty``. For "
+"these the text between the parentheses is used unchanged, so commas and "
+"closing parentheses must not be escaped, as in ``{tags:list_count(,)}``."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:163
 msgid ""
@@ -534,12 +539,14 @@ msgstr "在同一个模板中同时使用函数和格式化"
 msgid ""
 "Suppose you have an integer custom column ``#myint`` that you want displayed"
 " with leading zeros, as in ``003``. One way to do this is to use a format of"
-" ``0>3s``. However, by default if a number (integer or float) equals zero "
-"then the value is displayed as the empty string so zero values will produce "
-"the empty string, not ``000``. If you want to see ``000`` values then you "
-"use both the format string and the ``ifempty`` function to change the empty "
-"value back to a zero. The template would be::"
-msgstr "假设您有一个整数自定义列“#myint”，您希望显示前导零，如“003”。 实现此目的的一种方法是使用“0>3s”的格式。 但是，默认情况下，如果数字（整数或浮点数）等于零，则该值将显示为空字符串，因此零值将生成空字符串，而不是“000”。 如果您想查看“000”值，则可以使用格式字符串和“ifempty”函数将空值更改回零。 模板将是："
+" ``0>3s``, as in ``{#myint:0>3s}``. This displays a zero value as ``000`` "
+"and leaves books with no value empty. However, when saving to disk or "
+"sending to device, a number (integer or float) that equals zero is converted"
+" to the empty string before formatting, so zero values will produce the "
+"empty string, not ``000``. If you want to see ``000`` in that case, or for "
+"books with no value, then use both the format string and the ``ifempty`` "
+"function to change the empty value to a zero. The template would be::"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:233
 msgid ""
@@ -558,83 +565,83 @@ msgid ""
 "defined by the following grammar::"
 msgstr "“通用程序模式 (GPM)”会将“模板表达式”替换为一段使用“模板语言”编写的程序。该语言的语法由以下文法定义："
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:295
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:296
 msgid ""
 "a ``top_expression`` always has a value. The value of an ``expression_list``"
 " is the value of the last ``top_expression`` in the list. For example, the "
 "value of the expression list ``1;2;'foobar';3`` is ``3``."
 msgstr "top_expression（顶层表达式）始终具有一个值。expression_list（表达式列表）的值是列表中最后一个 top_expression 的值。例如，表达式列表 1;2;'foobar';3 的值是 3。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:296
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:297
 msgid "In a logical context, any non-empty value is ``True``"
 msgstr "在逻辑语境中，任何非空值（non-empty value）均被视为 True（真）。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:297
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:298
 msgid "In a logical context, the empty value is ``False``"
 msgstr "在逻辑语境中，空值（empty value）被视为 False（假）。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:298
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:299
 msgid ""
 "Strings and numbers can be used interchangeably. For example, ``10`` and "
 "``'10'`` are the same thing."
 msgstr "字符串和数字可以互换使用。例如，10 和 '10' 是完全相同的。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:299
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:300
 msgid ""
 "Comments are lines starting with a '#' character, possibly preceded by "
 "blanks or tabs."
 msgstr "注释是以 # 字符开头的行，其前面可以包含空格或制表符（tabs）。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:301
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:302
 msgid "**Operator precedence**"
 msgstr "运算符优先级"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:303
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:304
 msgid ""
 "The operator precedence (order of evaluation) from highest (evaluated first)"
 " to lowest (evaluated last) is:"
 msgstr "运算符优先级（求值顺序）从最高（最先求值）到最低（最后求值）依次为："
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:305
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:306
 msgid ""
 "Function calls, constants, parenthesized expressions, statement expressions,"
 " assignment expressions, field references."
 msgstr "函数调用、常量、括号表达式、语句表达式、赋值表达式、字段引用。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:306
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:307
 msgid ""
 "Unary plus (``+``) and minus (``-``). These operators evaluate right to "
 "left."
 msgstr "一元正号 (+) 和一元负号 (-)。这些运算符按从右至左的顺序求值。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:308
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:309
 msgid ""
 "These and all the other arithmetic operators return integers if the "
 "expression results in a fractional part equal to zero. For example, if an "
 "expression returns ``3.0`` it is changed to ``3``."
 msgstr "这些运算符以及所有其他算术运算符，在表达式结果的小数部分为零时，都会返回整数。例如，如果表达式的结果为 3.0，它将被转换为 3。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:309
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:310
 msgid ""
 "Multiply (``*``) and divide (``/``). These operators are associative and "
 "evaluate left to right. Use parentheses if you want to change the order of "
 "evaluation."
 msgstr "乘法 (*) 和除法 (/)。这些运算符具有结合性，且按从左至右的顺序求值。如果您想改变求值顺序，请使用括号。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:310
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:311
 msgid ""
 "Add (``+``) and subtract (``-``). These operators are associative and "
 "evaluate left to right."
 msgstr "加法 (+) 和减法 (-)。这些运算符具有结合性，且按从左至右的顺序求值。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:311
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:312
 msgid ""
 "Numeric and string comparisons. These operators return ``'1'`` if the "
 "comparison succeeds, otherwise the empty string (``''``). Comparisons are "
 "not associative: ``a < b < c`` is a syntax error."
 msgstr "数值与字符串比较。如果比较成功，这些运算符返回 '1'，否则返回空字符串 ('')。比较运算符不具备结合性：例如 a < b < c 是语法错误。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:312
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:313
 msgid ""
 "String concatenation (``&``). The ``&`` operator returns a string formed by "
 "concatenating the left-hand and right-hand expressions. Example: ``'aaa' & "
@@ -642,13 +649,13 @@ msgid ""
 " to right."
 msgstr "字符串拼接 (&)。& 运算符返回由左侧表达式和右侧表达式连接而成的字符串。例如：'aaa' & 'bbb' 返回 'aaabbb'。该运算符具有结合性，且按从左至右的顺序求值。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:313
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:314
 msgid ""
 "Unary logical not (``!``). This operator returns ``'1'`` if the expression "
 "is False (evaluates to the empty string), otherwise ``''``."
 msgstr "一元逻辑非 (!)。如果表达式为“假”（求值为空字符串），则此运算符返回 '1'；否则返回 ''（空字符串）。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:314
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:315
 msgid ""
 "Logical and (``&&``). This operator returns '1' if both the left-hand and "
 "right-hand expressions are True, or the empty string ``''`` if either is "
@@ -656,7 +663,7 @@ msgid ""
 "circuiting <https://chortle.ccsu.edu/java5/Notes/chap40/ch40_2.html>`_."
 msgstr "逻辑与 (&&)。如果左侧和右侧表达式均为“真”（True），则此运算符返回 '1'；如果其中任何一个为“假”（False），则返回空字符串 ''。该运算符具有结合性，按从左至右的顺序求值，并支持`短路计算 (short-circuiting) <https://chortle.ccsu.edu/java5/Notes/chap40/ch40_2.html>`_。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:315
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:316
 msgid ""
 "Logical or (``||``). This operator returns ``'1'`` if either the left-hand "
 "or right-hand expression is True, or ``''`` if both are False. It is "
@@ -666,11 +673,11 @@ msgid ""
 "expressions are True."
 msgstr "逻辑或 (``||``)。 如果左侧表达式或右侧表达式为 True，则此运算符返回 ``'1'``；如果均为 False，则返回 ``''``。 它是关联的，从左到右求值，并进行“短路”<https://chortle.ccsu.edu/java5/Notes/chap40/ch40_2.html>`_。 它是一个“包含或”，如果左侧和右侧表达式都为 True，则返回“'1””。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:317
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:318
 msgid "**Field references**"
 msgstr "**字段引用**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:319
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:320
 msgid ""
 "A ``field_reference`` evaluates to the value of the metadata field named by "
 "lookup name that follows the ``$`` or ``$$``. Using ``$`` is equivalent to "
@@ -678,11 +685,11 @@ msgid ""
 ":ref:`ff_raw_field` function. Examples::"
 msgstr "field_reference（字段引用）的求值结果是 $ 或 $$ 之后所接“查找名称”（lookup name）对应的元数据字段值。使用 $ 等同于使用 :ref:`ff_field`  函数；使用 $$ 则等同于使用 :ref:`ff_raw_field` 函数。示例如下::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:326
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:327
 msgid "**If expressions**"
 msgstr "**If 表达式**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:328
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:329
 msgid ""
 "``If`` expressions first evaluate the ``condition``. If the ``condition`` is"
 " True (a non-empty value) then the ``expression_list`` in the ``then`` "
@@ -698,55 +705,60 @@ msgid ""
 " if no expression list was evaluated."
 msgstr "``If`` 表达式首先评估``condition``。 如果“condition”为 True（非空值），则评估“then”子句中的“expression_list”。 如果为 False，则评估“elif”或“else”子句中的“expression_list”。 ``elif`` 和 ``else`` 部分是可选的。 单词“if”、“then”、“elif”、“else”和“fi”被保留； 您不能将它们用作标识符名称。 您可以在任何有意义的地方放置换行符和空格。 “condition”是“top_expression”，而不是“expression_list”； 不允许使用分号。 “表达式列表”是以分号分隔的“top_表达式”序列。 ``if`` 表达式返回已计算的 ``expression_list`` 中最后一个 ``top_expression`` 的结果，如果没有计算表达式列表，则返回空字符串。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:330
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:331
 msgid "Examples::"
 msgstr "示例::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:343
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:344
 msgid "Nested ``if`` example::"
 msgstr "嵌套 if 示例::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:356
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:357
 msgid ""
 "As said above, an ``if`` produces a value. This means that all the following"
 " are equivalent::"
 msgstr "如上所述，if 语句会产生一个值。这意味着以下所有写法都是等效的::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:362
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:363
 msgid ""
 "For example, this program returns the value of the ``series`` column if the "
 "book has a series, otherwise the value of the ``title`` column::"
 msgstr "例如，如果书籍有关联的丛书，此程序将返回 series（丛书）列的值，否则返回 title（书名）列的值::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:366
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:367
 msgid "**For expressions**"
 msgstr "**For表达式**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:368
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:369
 msgid ""
 "The ``for`` expression iterates over a list of values, processing them one "
 "at a time. The ``list_expression`` must evaluate either to a metadata field "
 "``lookup name`` e.g., ``tags`` or ``#genre``, or to a list of values. The "
 ":ref:`ff_range` generates a list of numbers. If the result is a valid "
 "``lookup name`` then the field's value is fetched and the separator "
-"specified for that field type is used. If the result isn't a valid lookup "
-"name then it is assumed to be a list of values. The list is assumed to be "
-"separated by commas unless the optional keyword ``separator`` is supplied, "
-"in which case the list values must be separated by the result of evaluating "
-"the ``separator_expr``. A separator cannot be used if the list is generated "
-"by ``range()``. Each value in the list is assigned to the specified variable"
-" then the ``expression_list`` is evaluated. You can use ``break`` to jump "
-"out of the loop, and ``continue`` to jump to the beginning of the loop for "
-"the next iteration."
-msgstr "for 表达式会迭代一个值列表，并逐个处理这些值。其中 list_expression（列表表达式）必须求值为元数据字段的“查找名称”（如 tags 或 #genre），或者求值为一个值列表。:ref:ff_range 函数可用于生成数字列表。如果求值结果是一个有效的“查找名称”，系统将获取该字段的值，并使用该字段类型指定的默认分隔符。如果结果不是有效的查找名称，则将其视为普通的值列表。除非提供了可选关键字 separator（分隔符），否则默认列表以逗号分隔；若提供了该关键字，则列表值必须以 separator_expr 的求值结果进行分隔。注意，如果列表是由 range() 生成的，则不能使用自定义分隔符。列表中的每个值都会被分配给指定的变量，然后执行 expression_list（表达式列表）。你可以使用 break 跳出循环，或使用 continue 跳回循环开头进行下一次迭代。"
+"specified for that field type is used. For ``identifiers`` the values are "
+"the identifier types such as ``isbn``, without the identifiers themselves. "
+"Use ``$identifiers`` as the ``list_expression`` to get ``type:value`` pairs."
+" If the result isn't a valid lookup name then it is assumed to be a list of "
+"values. The list is assumed to be separated by commas unless the optional "
+"keyword ``separator`` is supplied, in which case the list values must be "
+"separated by the result of evaluating the ``separator_expr``. The "
+"``separator_expr`` is a single expression, so an expression using operators "
+"must be enclosed in parentheses, as in ``separator (':' & ':')``. A "
+"separator cannot be used if the list is generated by ``range()``. Each value"
+" in the list is assigned to the specified variable then the "
+"``expression_list`` is evaluated. You can use ``break`` to jump out of the "
+"loop, and ``continue`` to jump to the beginning of the loop for the next "
+"iteration."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:370
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:371
 msgid ""
 "Example: This template removes the first hierarchical name for each value in"
 " Genre (``#genre``), constructing a list with the new names::"
 msgstr "示例：此模板会移除“类型 (#genre)”字段中每个值的第一个层级名称，并用处理后的新名称构建一个列表："
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:380
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:381
 msgid ""
 "If the original Genre is `History.Military, Science Fiction.Alternate "
 "History, ReadMe` then the template returns `Military, Alternate History, "
@@ -756,7 +768,7 @@ msgid ""
 "value to Genre."
 msgstr "如果原始类型是“History.Military, Science Fiction.Alternate History, ReadMe”，则模板将返回“Military, Alternate History, ReadMe”。 您可以在 calibre 的“批量编辑元数据 -> 搜索和替换”中使用此模板，并将“搜索”设置为“模板”，以剥离层次结构的第一级并将结果值分配给类型。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:383
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:384
 msgid ""
 "Note: the last line in the template, ``new_tags``, isn't strictly necessary "
 "in this case because ``for`` returns the value of the last top_expression in"
@@ -765,46 +777,55 @@ msgid ""
 "``new_tags``."
 msgstr "注意：在这种情况下，模板中的最后一行“new_tags”并不是绝对必要的，因为“for”返回表达式列表中最后一个 top_expression 的值。 赋值的值是其表达式的值，因此“for”语句的值就是分配给“new_tags”的值。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:385
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:386
 msgid "**with expressions**"
 msgstr "**with表达式**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:387
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:388
 msgid "The ``with`` expression:"
 msgstr " ``with`` 表达式:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:389
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:390
 msgid ""
 "changes the current book to the book with calibre book id (an integer) "
 "produced by evaluating the ``top_expression``."
 msgstr "将当前书籍切换为由 top_expression 求值生成的 Calibre 书籍 ID（整数）所对应的书籍。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:390
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:391
 msgid "runs the ``expression_list``."
 msgstr "运行 ``expression_list``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:391
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:392
 msgid "then resets the current book back to what it was."
 msgstr "随后将当前书籍重置回其原本的状态。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:393
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:394
 msgid ""
 "The ``with`` expression returns the result of the last ``top_expression`` in"
 " the evaluated ``expression_list``, or the empty string if no expression "
 "list was evaluated."
 msgstr "with 表达式返回所执行的 expression_list 中最后一个 top_expression 的计算结果；如果没有执行任何表达式列表，则返回空字符串。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:396
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:397
+msgid ""
+"The ``with`` expression does not check that a book with the id exists. If it"
+" doesn't, the ``expression_list`` is still evaluated and the fields have "
+"default values, for example the title is ``Unknown``. If the id might refer "
+"to a deleted book, check that it exists first, for example with "
+"``book_count('id:' & id, 0)``."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:401
 msgid ""
 "For example, this template returns a list of the titles of each book "
 "selected in the GUI::"
 msgstr "示例：此模板会返回一个列表，其中包含当前在GUI中所选中的每本书的书名："
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:408
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:413
 msgid "**Return stmt**"
 msgstr "**Return 语句**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:410
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:415
 msgid ""
 "Return the value of the ``expression``. If executed in a function then it "
 "returns the value of the expression to the caller. If executed in the "
@@ -812,11 +833,11 @@ msgid ""
 "the value of the expression and exits the template."
 msgstr "返回 expression（表达式）的值。如果在函数内部执行，它会将该值返回给调用者。如果在最外层上下文（即模板本身）中执行，它会将模板的最终值设定为该表达式的值并退出模板。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:412
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:417
 msgid "**Function definition**"
 msgstr "**函数定义**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:414
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:419
 msgid ""
 "If you have repeated code in a template then you can put that code into a "
 "local function. The ``def`` keyword starts the definition. It is followed by"
@@ -824,48 +845,49 @@ msgid ""
 "function definition ends with the ``fed`` keyword."
 msgstr "如果你在模板中有重复的代码，可以将其放入一个局部函数中。def 关键字标志着定义的开始，其后依次是函数名、参数列表以及函数体内的代码。函数定义以 fed 关键字结束。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:416
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:421
 msgid ""
 "Arguments are positional. When a function is called the supplied arguments "
 "are matched left to right against the defined parameters, with the value of "
 "the argument assigned to the parameter. It is an error to provide more "
 "arguments than defined parameters. Parameters can have default values, such "
-"as ``a = 25``. If an argument is not supplied for that parameter then the "
-"default value is used, otherwise the parameter is set to the empty string."
-msgstr "参数是立场性的。 调用函数时，提供的参数会从左到右与定义的参数进行匹配，并将参数的值分配给参数。 提供的参数多于定义的参数是错误的。 参数可以有默认值，例如“a = 25”。 如果没有为该参数提供参数，则使用默认值，否则该参数将设置为空字符串。"
+"as ``a = 25``. If an argument is not supplied for a parameter then the "
+"parameter is set to its default value, or to the empty string if it has no "
+"default value."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:418
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:423
 msgid "The ``return`` statement can be used in a local function."
 msgstr "return 语句可以在局部函数中使用。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:420
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:425
 msgid "A function must be defined before it can be used."
 msgstr "函数必须先定义才能使用。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:422
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:427
 msgid ""
 "Example: This template computes an approximate duration in years, months, "
 "and days from a number of days. The function ``to_plural()`` formats the "
 "computed values. Note that the example also uses the ``&`` operator::"
 msgstr "示例：此模板根据总天数计算出大概的年、月、日时长。其中 to_plural() 函数用于格式化计算出的数值（处理复数形式）。请注意，此示例还使用了字符串连接符 &::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:437
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:442
 msgid "**Relational operators**"
 msgstr "**关系运算符**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:439
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:444
 msgid ""
 "Relational operators return ``'1'`` if the comparison is true, otherwise the"
 " empty string (``''``)."
 msgstr "如果比较结果为真（true），关系运算符将返回 '1'；否则返回空字符串（''）。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:441
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:446
 msgid ""
 "There are two forms of relational operators: string comparisons and numeric "
 "comparisons."
 msgstr "关系运算符有两种形式：字符串比较和数值比较。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:443
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:448
 msgid ""
 "String comparisons do case-insensitive string comparison using lexical "
 "order. The supported string comparison operators are ``==``, ``!=``, ``<``, "
@@ -876,7 +898,7 @@ msgid ""
 "right hand expression. The regular expressions are case-insensitive."
 msgstr "字符串比较使用词典顺序进行不区分大小写的比较。支持的字符串比较运算符包括 ==、!=、<、<=、>、>=、in、inlist 以及 inlist_field。对于 in、inlist 和 inlist_field 运算符，左侧表达式的结果被视为正则表达式模式；如果左侧的正则表达式与右侧表达式的值匹配，则结果为真。这些正则表达式同样不区分大小写。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:446
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:451
 msgid ""
 "The ``inlist`` operator is true if the left hand regular expression matches "
 "any one of the items in the right hand list where the items in the list are "
@@ -890,7 +912,7 @@ msgid ""
 "``inlist`` because no string conversions or list constructions are done."
 msgstr "如果左侧的正则表达式匹配右侧列表中的任何一项（列表项以逗号分隔），则 inlist 运算符为真。如果左侧的正则表达式匹配由右侧表达式命名的字段（列）中的任何一项，则 inlist_field 运算符为真，匹配时使用该字段定义的专用分隔符。注意：inlist_field 要求右侧表达式的计算结果为一个“字段名”，而 inlist 要求右侧表达式的结果为一个“包含逗号分隔列表的字符串”。由于这种差异，inlist_field 的执行速度明显快于 inlist，因为它不需要进行字符串转换或列表构建。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:448
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:453
 msgid ""
 "The numeric comparison operators are ``==#``, ``!=#``, ``<#``, ``<=#``, "
 "``>#``, ``>=#``. The left and right expressions must evaluate to numeric "
@@ -898,24 +920,24 @@ msgid ""
 " and the empty string evaluate to the value zero."
 msgstr "数值比较运算符包括 ==#、!=#、<#、<=#、># 和 >=#。左侧和右侧的表达式必须计算为数值，但有两个例外：字符串值 \"None\"（未定义字段）和空字符串都会被视为数值 0。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:450
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:455
 msgid "Examples:"
 msgstr "例如："
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:452
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:457
 msgid ""
 "``program: field('series') == 'foo'`` returns ``'1'`` if the book's series "
 "is `foo`, otherwise ``''``."
 msgstr "program: field('series') == 'foo' 如果书籍的丛书名为 foo，则返回 '1'，否则返回空字符串（''）。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:453
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:458
 msgid ""
 "``program: 'f.o' in field('series')`` returns ``'1'`` if the book's series "
 "matches the regular expression ``f.o`` (e.g., `foo`, `Off Onyx`, etc.), "
 "otherwise ``''``."
 msgstr "program: 'f.o' in field('series') 如果书籍的丛书名匹配正则表达式 f.o（例如：foo、Off Onyx 等），则返回 '1'，否则返回空字符串（''）。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:454
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:459
 msgid ""
 "``program: 'science' inlist $#genre`` returns ``'1'`` if any of the values "
 "retrieved from the book's genres match the regular expression ``science``, "
@@ -923,7 +945,7 @@ msgid ""
 "``''``."
 msgstr "program: 'science' inlist $#genre 如果从书籍的“类型（genre）”列中获取的任何一个值匹配正则表达式 science，则返回 '1'，否则返回空字符串（''）。例如，它能匹配 Science、History of Science、Science Fiction等。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:455
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:460
 msgid ""
 "``program: '^science$' inlist $#genre`` returns ``'1'`` if any of the book's"
 " genres exactly match the regular expression ``^science$``, e.g., `Science`,"
@@ -931,21 +953,21 @@ msgid ""
 "don't match."
 msgstr "program: '^science$' inlist $#genre 如果书籍的“类型（genre）”列中有任何一项与正则表达式 ^science$ 完全匹配（例如 Science），则返回 '1'，否则返回空字符串（''）。这种情况下，History of Science 和 Science Fiction 将不会匹配。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:456
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:461
 msgid ""
 "``program: 'asimov' inlist $authors`` returns ``'1'`` if any author matches "
 "the regular expression ``asimov``, e.g., `Asimov, Isaac` or `Isaac Asimov`, "
 "otherwise ``''``."
 msgstr "program: 'asimov' inlist $authors 如果作者列表中的任何一位作者匹配正则表达式 asimov（例如 Asimov, Isaac 或 Isaac Asimov），则返回 '1'，否则返回空字符串（''）。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:457
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:462
 msgid ""
 "``program: 'asimov' inlist_field 'authors'`` returns ``'1'`` if any author "
 "matches the regular expression ``asimov``, e.g., `Asimov, Isaac` or `Isaac "
 "Asimov`, otherwise ``''``."
 msgstr "program: 'asimov' inlist_field 'authors' 如果作者列中的任何一位作者匹配正则表达式 asimov（例如 Asimov, Isaac 或 Isaac Asimov），则返回 '1'，否则返回空字符串（''）。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:458
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:463
 msgid ""
 "``program: 'asimov$' inlist_field 'authors'`` returns ``'1'`` if any author "
 "matches the regular expression ``asimov$``, e.g., `Isaac Asimov`, otherwise "
@@ -953,63 +975,63 @@ msgid ""
 "regular expression."
 msgstr "program: 'asimov$' inlist_field 'authors' 如果作者列中的任何一位作者匹配正则表达式 asimov$（例如 Isaac Asimov），则返回 '1'，否则返回空字符串（''）。由于正则表达式中使用了 $ 锚点，它不会匹配 Asimov, Isaac。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:459
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:464
 msgid ""
 "``program: if field('series') != 'foo' then 'bar' else 'mumble' fi`` returns"
 " ``'bar'`` if the book's series is not `foo`. Otherwise it returns "
 "``'mumble'``."
 msgstr "program: if field('series') != 'foo' then 'bar' else 'mumble' fi 如果书籍的丛书名不是 foo，则返回 'bar'；否则返回 'mumble'。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:460
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:465
 msgid ""
 "``program: if field('series') == 'foo' || field('series') == '1632' then "
 "'yes' else 'no' fi`` returns ``'yes'`` if series is either `foo` or `1632`, "
 "otherwise ``'no'``."
 msgstr "program: if field('series') == 'foo' || field('series') == '1632' then 'yes' else 'no' fi 如果丛书名是 foo 或 1632，则返回 'yes'，否则返回 'no'。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:461
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:466
 msgid ""
 "``program: if '^(foo|1632)$' in field('series') then 'yes' else 'no' fi`` "
 "returns ``'yes'`` if series is either `foo` or `1632`, otherwise ``'no'``."
 msgstr "program: if '^(foo|1632)$' in field('series') then 'yes' else 'no' fi 如果丛书名是 foo 或 1632，则返回 'yes'，否则返回 'no'。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:462
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:467
 msgid ""
 "``program: if 11 > 2 then 'yes' else 'no' fi`` returns ``'no'`` because the "
 "``>`` operator does a lexical comparison."
 msgstr "program: if 11 > 2 then 'yes' else 'no' fi 返回 'no'，因为 > 运算符执行的是词典顺序（字符串）比较。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:463
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:468
 msgid ""
 "``program: if 11 ># 2 then 'yes' else 'no' fi`` returns ``'yes'`` because "
 "the ``>#`` operator does a numeric comparison."
 msgstr "program: if 11 ># 2 then 'yes' else 'no' fi 返回 'yes'，因为 ># 运算符执行的是数值比较。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:465
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:470
 msgid "**Functions in General Program Mode**"
 msgstr "**通用程序模式中的函数**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:467
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:472
 msgid ""
 "See :ref:`template_functions_reference` for the list of functions built into"
 " the template language."
 msgstr "关于模板语言内置的函数列表，请参阅:ref:`template_functions_reference` 。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:471
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:476
 msgid ""
 "As opposed to :ref:`Single Function Mode <single_mode>`, in General Program "
 "Mode you must specify the first parameter ``value``."
 msgstr "与 :ref:`Single Function Mode<single_mode>不同，在通用程序模式下，你必须指定第一个参数 value。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:472
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:477
 msgid "All parameters are expression_lists (see the grammar above)."
 msgstr "所有参数均为 expression_lists（表达式列表，参见上文的语法说明）。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:477
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:482
 msgid "More complex programs in template expressions - Template Program Mode"
 msgstr "模板表达式中的复杂程序 —— 模板程序模式"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:479
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:484
 msgid ""
 "`Template Program Mode` (`TPM`) is a blend of :ref:`General Program Mode "
 "<general_mode>` and :ref:`Single Function Mode <single_mode>`. `TPM` differs"
@@ -1021,7 +1043,7 @@ msgid ""
 " Program Mode expression list."
 msgstr "“模板程序模式”(“TPM”) 是“通用程序模式 <general_mode>”和“单功能模式 <single_mode>”的混合。 “TPM”与单函数模式的不同之处在于它允许编写引用其他元数据字段的模板表达式、使用嵌套函数、修改变量和进行算术。 它与“通用程序模式”的不同之处在于，模板包含在“{”和“}”字符之间，并且不以单词“program:”开头。 模板的程序部分是通用程序模式表达式列表。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:482
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:487
 msgid ""
 "Example: assume you want a template to show the series for a book if it has "
 "one, otherwise show the value of a custom field #genre. You cannot do this "
@@ -1030,44 +1052,44 @@ msgid ""
 "you can, as the following expression demonstrates::"
 msgstr "示例：假设您希望模板显示一本书的系列，如果有，否则显示自定义字段 #genre 的值。 您无法在“单函数模式 <single_mode>”中执行此操作，因为您无法引用模板表达式中的另一个元数据字段。 在“TPM”中，您可以，如以下表达式所示："
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:487
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:492
 msgid "The example shows several things:"
 msgstr "该示例展示了以下几点："
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:489
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:494
 msgid ""
 "`TPM` is used if the expression begins with ``:'`` and ends with ``'}``. "
 "Anything else is assumed to be in :ref:`Single Function Mode <single_mode>`."
 msgstr "如果表达式以 :' 开头并以 '} 结尾，则使用 TPM（模板程序模式）。除此之外的任何内容都将被视为处于 :ref:`Single Function Mode<single_mode>`下"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:491
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:496
 msgid ""
 "If the template contains a prefix and suffix, the expression ends with "
 "``'|`` where the ``|`` is the delimiter for the prefix. Example::"
 msgstr "如果模板包含前缀和后缀，则表达式以 '| 结尾，其中 | 是前缀的分隔符。示例如下::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:495
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:500
 msgid ""
 "Functions must be given all their arguments. For example, the standard "
 "built-in functions must be given the initial parameter ``value``."
 msgstr "调用函数时必须提供其所有参数。例如，标准内置函数必须被赋予初始参数 value。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:496
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:501
 msgid ""
 "The variable ``$`` is usable as the ``value`` argument and stands for the "
 "value of the field named in the template, ``series`` in this case."
 msgstr "变量 $ 可作为 value 参数使用，它代表模板中所指定字段的值（在本例中为 series 丛书字段）。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:497
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:502
 msgid "white space is ignored and can be used anywhere within the expression."
 msgstr "空格将被忽略，并可以用于表达式中的任何位置。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:498
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:503
 msgid ""
 "constant strings are enclosed in matching quotes, either ``'`` or ``\"``."
 msgstr "常量字符串需封闭在成对的引号中，使用单引号 ' 或双引号 \" 均可。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:500
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:505
 msgid ""
 "In `TPM`, using ``{`` and ``}`` characters in string literals can lead to "
 "errors or unexpected results because they confuse the template processor. It"
@@ -1077,11 +1099,11 @@ msgid ""
 "should use `General Program Mode`."
 msgstr "在 TPM（模板程序模式）中，在字符串字面量中使用 { 和 } 字符可能会导致错误或意外结果，因为它们会干扰模板解析器。解析器会尝试将它们视为模板表达式的分隔边界，而不是普通字符。在某些（但非所有）情况下，你可以用 [[ 替换 {，用 ]] 替换 }。建议：如果你的程序包含 { 和 } 字符，则应使用通用程序模式。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:505
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:510
 msgid "Python Template Mode"
 msgstr "Python 模板模式"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:507
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:512
 msgid ""
 "Python Template Mode (PTM) lets you write templates using native Python and "
 "the `calibre API <https://manual.calibre-ebook.com/develop.html#api-"
@@ -1091,25 +1113,25 @@ msgid ""
 "know how to write code in Python using the calibre API."
 msgstr "Python 模板模式 (PTM) 允许你使用原生 Python 语言和 `calibre API <https://manual.calibre-ebook.com/develop.html#api-documentation-for-various-parts-of-calibre>`_来编写模板。其中数据库 API（database API）最为常用；更深入的讨论超出了本手册的范围。PTM 模板运行速度更快，且能执行更复杂的逻辑操作，但前提是你必须了解如何使用 calibre API 编写 Python 代码。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:509
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:514
 msgid "A PTM template begins with:"
 msgstr "PTM 模板以以下内容开头："
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:527
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:532
 msgid ""
 "You can add the above text to your template using the context menu, usually "
 "accessed with a right click. The comments are not significant and can be "
 "removed. You must use python indenting."
 msgstr "你可以通过右键点击调出的上下文菜单（右键菜单）将上述文本添加到模板中。其中的注释并不重要，可以删除。但你必须使用 Python 缩进规范。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:529
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:534
 msgid ""
 "The context object supports ``str(context)`` that returns a string of the "
 "context's contents, and ``context.attributes`` that returns a list of the "
 "attribute names in the context."
 msgstr "context 对象支持使用 str(context) 来返回其包含内容的字符串，同时也支持使用 context.attributes 来返回该上下文中所有属性名称的列表。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:531
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:536
 msgid ""
 "The ``context.funcs`` attribute allows calling Built-in and User template "
 "functions, and Stored GPM/Python templates, so that you can execute them "
@@ -1118,7 +1140,7 @@ msgid ""
 "name. Examples:"
 msgstr "``context.funcs`` 属性允许调用内置和用户模板函数以及存储的 GPM/Python 模板，以便您可以直接在代码中执行它们。 使用函数的名称来检索函数。 如果名称与 Python 关键字冲突，请在名称末尾添加下划线。 例子："
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:538
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:543
 msgid ""
 "Here is an example of a PTM template that produces a list of all the authors"
 " for a series. The list is stored in a `Column built from other columns, "
@@ -1130,35 +1152,35 @@ msgid ""
 "then sorted, which is why the template uses author_sort."
 msgstr "以下是 PTM 模板的示例，该模板生成一个系列的所有作者的列表。 该列表存储在“从其他列构建的列，行为类似于标签”中。 它显示在“书籍详细信息”中，并选中“在单独的行上”（在“首选项->外观->书籍详细信息”中）。 该选项要求列表以逗号分隔。 为了满足该要求，模板将作者姓名中的逗号转换为分号，然后构建以逗号分隔的作者列表。 然后对作者进行排序，这就是模板使用author_sort的原因。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:559
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:565
 msgid "The output in :guilabel:`Book details` looks like this:"
 msgstr "“:guilabel:图书详情”面板中的输出效果如下："
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:561
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:567
 msgid "E-book conversion dialog"
 msgstr "电子书转换对话"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:569
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:575
 msgid "Templates and URLs"
 msgstr "模板与 URL"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:571
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:577
 msgid "You can use templates to construct URLs. Two cases are described here:"
 msgstr "你可以使用模板来构建 URL。这里描述了两种情况："
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:573
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:579
 msgid "Custom column :guilabel:`Book details` search URLs"
 msgstr "自定义列：“:guilabel:图书详情”搜索 URL"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:574
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:580
 msgid "The calibre URL scheme"
 msgstr "calibre URL协议"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:576
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:582
 msgid "**Custom column book details search URLs**"
 msgstr "**自定义列：图书详情搜索 URL**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:578
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:584
 msgid ""
 "When you create a custom column you can provide a URL to be used in "
 ":guilabel:`Book details` using a template. For example, if you have a custom"
@@ -1167,48 +1189,48 @@ msgid ""
 "`Enumerated`, `Series`, and `Column built from other column` column types."
 msgstr "当你创建自定义列时，可以使用模板提供一个用于“:guilabel:图书详情”面板的 URL。例如，如果你有一个名为“译者”（Translators）的自定义列，你可以定义一个 URL，点击后跳转到某个译者相关的网站。图书详情搜索 URL 适用于“文本”（Text）、“枚举”（Enumerated）、“丛书”（Series）以及“从其他列构建的列”（Column built from other column）等列类型。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:580
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:586
 msgid ""
 "When an item with a `search template` is clicked in :guilabel:`Book details`"
 " the template is evaluated. It is provided the normal book metadata. It is "
 "also provided three additional fields:"
 msgstr "当在“:guilabel:图书详情”面板中点击一个带有“搜索模板”的项目时，该模板将被执行。系统会为其提供常规的书籍元数据，此外还会额外提供三个字段："
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:582
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:588
 msgid "``item_value``: the value of the clicked item."
 msgstr "item_value：被点击项目的具体内容。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:583
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:589
 msgid ""
 "``item_value_quoted``: the value of clicked item, URL-encoded. Special "
 "characters are escaped to make them valid in URLs and spaces are replaced by"
 " ``'+'`` (plus) signs."
 msgstr "item_value_quoted：被点击项目的 URL 编码值。特殊字符将被转义以确保在 URL 中有效，空格则会被替换为 '+'（加号）。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:584
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:590
 msgid ""
 "``item_value_no_plus``: the value of clicked item, URL-encoded. Special "
 "characters are escaped to make them valid in URLs and spaces are replaced by"
 " the ``%20``, not plus."
 msgstr "item_value_no_plus：被点击项目的 URL 编码值。特殊字符将被转义以确保在 URL 中有效，空格将被替换为 %20，而不是加号。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:586
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:592
 msgid ""
 "There are several ways to construct the URL. The following use Wikipedia as "
 "an example."
 msgstr "构建 URL 有多种方式。以下以维基百科（Wikipedia）为例。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:588
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:594
 msgid "The simplest is a basic template::"
 msgstr "最简单的是基础模板::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:592
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:598
 msgid ""
 "In some cases you might want to do more processing. There are four template "
 "functions you can use, depending on the complexity of the processing."
 msgstr "在某些情况下，你可能希望进行更多的处理。根据处理过程的复杂程度，有四种模板函数可供使用。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:599
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:605
 msgid ""
 "For example, assume you have a custom column `Translators` "
 "(``#translators``) where the names are `Last name, First name`. You might "
@@ -1216,41 +1238,41 @@ msgid ""
 "You can use the :ref:`ff_make_url` function to do this::"
 msgstr "例如，假设你有一个名为‘译者’（#translators）的自定义列，其中的姓名格式为‘姓, 名’。在创建 URL 时，你可能需要将姓名转换为‘名 姓’。你可以使用 :ref:ff_make_url 函数来实现这一点::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:603
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:609
 msgid ""
 "If we assume that the translator's name is `Boy-Żeleński, Tadeusz` then the "
 "above template produces the link::"
 msgstr "假设译者的姓名是 Boy-Żeleński, Tadeusz，那么上述模板将生成如下链接::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:607
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:613
 msgid ""
 "Note that the person's first name is now first, the space is now a plus, and"
 " that the non-English characters in the last name are URL-encoded."
 msgstr "请注意，现在名字（First name）排在了前面，空格被替换成了加号（+），并且姓氏中的非英语字符已进行了 URL 编码。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:609
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:615
 msgid ""
 "The functions :ref:`ff_make_url_extended`, :ref:`ff_query_string`, and "
 ":ref:`ff_encode_for_url` might be useful depending upon any additional "
 "processing complexity."
 msgstr "根据后续处理的复杂程度， :ref:`ff_make_url_extended`, :ref:`ff_query_string`, 以及 :ref:`ff_encode_for_url` 这些函数可能也会非常有用。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:611
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:617
 msgid "**The calibre URL scheme**"
 msgstr "**calibre URL协议**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:613
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:619
 msgid ""
 "Calibre supports several different URLs to navigate your calibre libraries. "
 "This section shows how to use templates to construct some of the URLs. See "
 ":doc:`url_scheme` for details on the URLs available."
 msgstr "Calibre 支持多种不同的 URL 用于导航你的 Calibre 书库。本节将展示如何使用模板来构建其中的部分 URL。有关可用 URL 的详细信息，请参阅 :doc:`url_scheme` 。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:616
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:622
 msgid "Switch to a specific library. The syntax of this URL is::"
 msgstr "切换到特定的书库。此 URL 的语法如下::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:620
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:626
 msgid ""
 "``Library_Name`` must be replaced with the name of the calibre library you "
 "wish to open. The library name is shown in the title bar of the window. It "
@@ -1261,40 +1283,40 @@ msgid ""
 ":ref:`ff_to_hex` function, as in the following example::"
 msgstr "Library_Name 必须替换为你希望打开的 Calibre 书库的名称。书库名称显示在窗口的标题栏中。它是一个简单的名称，而不是书库的文件路径。你必须按照标题栏中显示的名称书写，包括字母的大小写。字符 _（下划线）代表当前书库。如果名称包含任何空格或特殊字符，则必须使用 :ref:ff_to_hex 函数进行十六进制编码，如下例所示::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:628
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:634
 msgid "The template generates the URL::"
 msgstr "该模板将生成 URL::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:632
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:638
 msgid ""
 "You can replace the ``current_library_name()`` function with the actual name"
 " of the library, as in::"
 msgstr "你可以将 current_library_name() 函数替换为书库的实际名称，例如::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:636
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:642
 msgid ""
 "Links to show books. These links select a book in the calibre library. The "
 "syntax for this URL is::"
 msgstr "显示书籍的链接。这些链接用于在 Calibre 书库中选中某本书。此 URL 的语法如下::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:640
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:646
 msgid ""
 "The ``book id`` is the numeric calibre id for the book, available to "
 "templates as ``$id``. As above, the library name might need to be hex "
 "encoded. Here is an example::"
 msgstr "book id 是 Calibre 为书籍分配的数字 ID，在模板中可以通过 $id 获取。与前文相同，书库名称可能需要进行十六进制编码。示例如下::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:645
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:651
 msgid "It produces the URL::"
 msgstr "它生成如下的 URL::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:649
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:655
 msgid ""
 "Searching for books. These links search for books in the specified calibre "
 "library. The syntax for this URL is::"
 msgstr "搜索书籍。这些链接用于在指定的 Calibre 书库中搜索书籍。此 URL 的语法如下::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:654
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:660
 msgid ""
 "where `query` is any valid calibre search expression. You must hex encode "
 "any query containing spaces or special characters, which generally means all"
@@ -1303,38 +1325,38 @@ msgid ""
 "constructs a search URL for that expression::"
 msgstr "其中 query 是任何有效的 Calibre 搜索表达式。如果查询内容包含空格或特殊字符（通常所有查询都包含），则必须进行十六进制编码。例如，搜索以‘AA’开头的层级标签，其 Calibre 搜索表达式为 tags:\"=.AA\"。以下模板为该表达式构建了一个搜索 URL::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:660
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:666
 msgid "The resulting URL is::"
 msgstr "生成的 URL 如下::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:664
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:670
 msgid ""
 "Here is an example of the same URL built using the "
-":ref:``ff_make_url_extended`` function instead of :ref:`ff_strcat`::"
-msgstr "以下是使用:ref:``ff_make_url_extended``  函数代替 :ref:`ff_strcat` 构建相同 URL 的示例::"
+":ref:`ff_make_url_extended` function instead of :ref:`ff_strcat`::"
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:669
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:675
 msgid ""
 "Open a book details window on a book in some library. The syntax for this "
 "URL is::"
 msgstr "在某个书库中打开书籍详情窗口。此 URL 的语法如下::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:673
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:679
 msgid "An example template is::"
 msgstr "示例模板如下::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:677
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:694
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:683
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:700
 msgid "which produces the URL::"
 msgstr "生成如下的 URL::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:681
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:687
 msgid ""
 "Open the notes associated with an author/series/etc. The syntax of the URL "
 "is::"
 msgstr "打开与作者、丛书等相关联的备注。此 URL 的语法如下::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:686
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:692
 msgid ""
 "``Field_Name`` is the lookup name of the field. If the field is a custom "
 "column then replace the ``#`` character with an underscore (``_``). "
@@ -1345,11 +1367,11 @@ msgid ""
 " field ``#authtest``::"
 msgstr "Field_Name 是该字段的查找名称（Lookup name）。如果该字段是自定义列，请将 # 字符替换为下划线（_）。Item_Id 是该字段值在内部的数字 ID。由于目前没有返回 Item_Id 的模板函数，因此模板通常使用第二种形式，即 Hex_Encoded_Item_Name（经十六进制编码的项目名称）。以下是一个示例模板，用于打开 #authtest 字段中名为 Boy-Żeleński, Tadeusz 这一作者的备注::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:700
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:706
 msgid "Stored templates"
 msgstr "保存的模板"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:702
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:708
 msgid ""
 "Both :ref:`General Program Mode <general_mode>` and :ref:`Python Template "
 "Mode <python_mode>` support saving templates and calling those templates "
@@ -1361,24 +1383,24 @@ msgid ""
 "template is named ``foo``:"
 msgstr "“通用程序模式 <general_mode>”和“Python 模板模式 <python_mode>”都支持保存模板并从另一个模板调用这些模板，就像调用存储的函数一样。 您可以使用“首选项->高级->模板功能”保存模板。 该对话框中提供了更多信息。 您可以像调用函数一样调用模板，并根据需要传递位置参数。 参数可以是任何表达式。 调用模板的示例，假设存储的模板名为“foo”："
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:704
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:710
 msgid "``foo()`` -- call the template passing no arguments."
 msgstr "foo() —— 调用该模板函数且不传递任何参数。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:705
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:711
 msgid ""
 "``foo(a, b)`` call the template passing the values of the two variables "
 "``a`` and ``b``."
 msgstr "foo(a, b) —— 调用该模板函数并传递变量 a 和 b 的值。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:706
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:712
 msgid ""
 "``foo(if field('series') then field('series_index') else 0 fi)`` -- if the "
 "book has a ``series`` then pass the ``series_index``, otherwise pass the "
 "value ``0``."
 msgstr "foo(if field('series') then field('series_index') else 0 fi) —— 如果书籍有“丛书，则传递其“丛书编号”（series_index）；否则传递值 0。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:708
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:714
 msgid ""
 "In GPM you retrieve the arguments passed in the call to the stored template "
 "using the ``arguments`` function. It both declares and initializes local "
@@ -1391,31 +1413,31 @@ msgid ""
 "``alternate``::"
 msgstr "在 GPM 中，您可以使用“arguments”函数检索在调用存储模板时传递的参数。 它声明并初始化局部变量，即有效的参数。 变量是位置变量； 他们在同一位置获取调用中给出的参数值。 如果调用中未提供相应的参数，则“arguments”会为该变量分配提供的默认值。 如果没有默认值，则该变量将设置为空字符串。 例如，以下“arguments”函数声明 2 个变量“key”、“alternate”："
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:712
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:718
 msgid "Examples, again assuming the stored template is named ``foo``:"
 msgstr "示例（同样假设存档模板名称为 foo）:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:714
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:720
 msgid ""
 "``foo('#myseries')`` -- argument ``key`` is assigned the value "
 "``'myseries'`` and the argument ``alternate`` is assigned the default value "
 "``'series'``."
 msgstr "foo('#myseries') —— 参数 key 被赋值为 'myseries'，而参数 alternate 则被赋予默认值 'series'。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:715
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:721
 msgid ""
 "``foo('series', '#genre')`` the variable ``key`` is assigned the value "
 "``'series'`` and the variable ``alternate`` is assigned the value "
 "``'#genre'``."
 msgstr "foo('series', '#genre') —— 变量 key 被赋值为 'series'，变量 alternate 被赋值为 '#genre'。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:716
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:722
 msgid ""
 "``foo()`` -- the variable ``key`` is assigned the empty string and the "
 "variable ``alternate`` is assigned the value ``'series'``."
 msgstr "foo() —— 变量 key 被赋值为空字符串，而变量 alternate 则被赋予值 'series'。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:718
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:724
 msgid ""
 "In PTM the arguments are passed in the ``arguments`` parameter, which is a "
 "list of strings. There isn't any way to specify default values. You must "
@@ -1423,7 +1445,7 @@ msgid ""
 "arguments is what you expect."
 msgstr "在PTM中，参数在“arguments”参数中传递，该参数是字符串列表。没有任何方法可以指定默认值。您必须检查“参数”列表的长度，以确保参数的数量符合您的期望。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:720
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:726
 msgid ""
 "An easy way to test stored templates is using the ``Template tester`` "
 "dialog. For ease of access give it a keyboard shortcut in "
@@ -1432,11 +1454,11 @@ msgid ""
 "rapidly between the tester and editing the stored template's source code."
 msgstr "测试存储模板的一种简单方法是使用“模板测试器”对话框。 为了便于访问，请在“首选项->高级->键盘快捷键->模板测试器”中为其提供键盘快捷键。 为“存储的模板”对话框提供快捷方式将有助于在测试器和编辑存储的模板的源代码之间更快地切换。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:723
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:729
 msgid "Providing additional information to templates"
 msgstr "为模板提供额外信息"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:725
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:731
 msgid ""
 "A developer can choose to pass additional information to the template "
 "processor, such as application-specific book metadata or information about "
@@ -1444,11 +1466,11 @@ msgid ""
 "information and use it during the evaluation."
 msgstr "开发人员可以选择将附加信息传递给模板处理器，例如应用程序特定的书籍元数据或有关处理器被要求执行什么的信息。模板可以访问此信息并在评估期间使用它。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:727
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:733
 msgid "**Developer: how to pass additional information**"
 msgstr "**开发者：如何传递额外信息**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:729
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:735
 msgid ""
 "The additional information is a Python dictionary containing pairs "
 "``variable_name: variable_value`` where the values must be strings. The "
@@ -1459,24 +1481,24 @@ msgid ""
 "underscore."
 msgstr "附加信息是一个包含“变量名：变量值”对的 Python 字典，其中值必须是字符串。 模板可以访问字典，创建名为“variable_name”的模板局部变量，其中包含值“variable_value”。 用户无法更改名称，因此最好使用不会与其他模板局部变量冲突的名称，例如在名称前添加下划线。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:731
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:737
 msgid ""
 "This dictionary is passed to the template processor (the ``formatter``) "
 "using the named parameter ``global_vars=your_dict``. The full method "
 "signature is::"
 msgstr "该字典通过命名参数 global_vars=your_dict 传递给模板处理器（即 formatter）。完整的方法签名如下::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:739
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:745
 msgid "**Template writer: how to access the additional information**"
 msgstr "**模板编写者：如何访问额外信息**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:741
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:747
 msgid ""
 "You access the additional information (the ``globals`` dictionary) in a "
 "template using the template function::"
 msgstr "您可以在模板中使用以下模板函数来访问额外信息（即 globals 字典）::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:745
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:751
 msgid ""
 "where ``id`` is any legal variable name. This function checks whether the "
 "additional information provided by the developer contains the name. If it "
@@ -1488,13 +1510,13 @@ msgid ""
 "the local variable."
 msgstr "其中“id”是任何合法的变量名称。 该函数检查开发者提供的附加信息中是否包含该名称。 如果是，则该函数将提供的值分配给具有该名称的模板局部变量。 如果附加信息中没有该名称，并且提供了“表达式”，则计算“表达式”并将结果分配给局部变量。 如果既没有提供值也没有提供表达式，函数会将空字符串 (``''``) 分配给局部变量。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:747
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:753
 msgid ""
 "A template can set a value in the ``globals`` dictionary using the template "
 "function::"
 msgstr "模板可以使用以下模板函数在 globals 字典中设置值::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:751
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:757
 msgid ""
 "This function sets the ``globals`` dictionary key:value pair ``id:value`` "
 "where ``value`` is the value of the template local variable ``id``. If that "
@@ -1502,11 +1524,11 @@ msgid ""
 "evaluating ``expression``."
 msgstr "此函数用于设置“全局范围”词典，key:value配对``id:value`` ，其中“value”是模板局部变量“id”的值。如果该局部变量不存在，则将“value”设置为“表达式”的求值结果。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:754
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:760
 msgid "Notes on the difference between modes"
 msgstr "关于不同模式之间差异的注释"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:756
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:762
 msgid ""
 "The three program modes, :ref:`Single Function Mode <single_mode>` (SFM), "
 ":ref:`Template Program Mode <template_mode>` (`TPM`), and :ref:`General "
@@ -1514,51 +1536,51 @@ msgid ""
 "be 'simple' so it hides a lot of programming language bits."
 msgstr "三种程序模式：:ref:`Single Function Mode <single_mode>` (SFM), :ref:`Template Program Mode<template_mode> ` (`TPM`), 以及 :ref:`General Program Mode<general_mode> ` (`GPM`),的工作方式各不相同。SFM 旨在保持‘简单’，因此它隐藏了许多编程语言的细节。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:758
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:764
 msgid "Differences:"
 msgstr "差异:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:760
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:766
 msgid ""
 "In SFM the value of the column is always passed as an 'invisible' first "
 "argument to a function included in the template."
 msgstr "在单函数模式（SFM）中，列的值总是作为‘不可见’的第一个参数，传递给模板中所包含的函数。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:761
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:767
 msgid ""
 "SFM doesn't support the difference between variables and strings; all values"
 " are strings."
 msgstr "SFM 不支持变量与字符串之间的区别；所有值都被视为字符串。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:762
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:768
 msgid ""
 "The following SFM template returns either the series name or the string \"no"
 " series\"::"
 msgstr "以下 SFM 模板会返回丛书名称，或者返回字符串“no series”::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:766
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:772
 msgid "The equivalent template in `TPM` is ::"
 msgstr "在 TPM（模板程序模式）中，等效的模板为::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:770
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:776
 msgid "The equivalent template in `GPM` is::"
 msgstr "在 GPM（通用程序模式）中，等效的模板为::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:774
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:780
 msgid ""
 "The first argument to ``ifempty`` is the value of the field ``series``. The "
 "second argument is the string ``no series``. In SFM the first argument, the "
 "value of the field, is automatically passed (the invisible argument)."
 msgstr "ifempty 的第一个参数是 series 字段的值。第二个参数是字符串 no series。在单函数模式（SFM）中，第一个参数（即字段的值）是自动传递的（即不可见参数）。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:775
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:781
 msgid ""
 "Several template functions, for example ``booksize()`` and "
 "``current_library_name()``, take no arguments. Because of the 'invisible "
 "argument' you cannot use these functions in SFM."
 msgstr "一些模板函数（例如 booksize() 和 current_library_name()）不接受任何参数。由于存在‘不可见参数’，您无法在单函数模式（SFM）中使用这些函数。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:776
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:782
 msgid ""
 "Nested functions, where a function calls another function to compute an "
 "argument, cannot be used in SFM. For example this template, intended to "
@@ -1566,17 +1588,17 @@ msgid ""
 "SFM::"
 msgstr "嵌套函数，指其中一个函数调用另一个函数来计算参数，不能在SFM中使用。例如，此模板旨在返回升级后的系列值的前5个字符，在SFM中不起作用："
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:780
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:786
 msgid ""
 "`TPM` and `GPM` support nested functions. The above template in `TPM` would "
 "be::"
 msgstr "TPM 和 GPM 支持嵌套函数。上述模板在 TPM（模板程序模式）中应为::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:784
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:790
 msgid "In `GPM` it would be::"
 msgstr "在 GPM（通用程序模式）中，它应为::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:788
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:794
 msgid ""
 "As noted in the above :ref:`Template Program Mode <template_mode>` section, "
 "using ``{`` and ``}`` characters in `TPM` string literals can lead to errors"
@@ -1587,11 +1609,11 @@ msgid ""
 "`General Program Mode`."
 msgstr "如上面“模板程序模式 1”部分所述，在“TPM”字符串文字中使用“{”和“}”字符可能会导致错误或意外结果，因为它们会混淆模板处理器。 它尝试将它们视为模板边界，而不是字符。 在某些情况下，但不是所有情况下，您可以将 ``{`` 替换为 ``[[`` ，将 ``}`` 替换为 `]]` 。 一般来说，如果您的程序包含“{”和“}”字符，那么您应该使用“通用程序模式”。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:792
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:798
 msgid "User-defined Python template functions"
 msgstr "用户自定义 Python 模板函数"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:794
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:800
 msgid ""
 "You can add your own Python functions to the template processor. Such "
 "functions can be used in any of the three template programming modes. The "
@@ -1603,98 +1625,102 @@ msgid ""
 "template does."
 msgstr "您可以向模板处理器添加自定义的 Python 函数。此类函数可用于三种模板编程模式中的任何一种。通过进入 :guilabel:首选项 -> 高级 -> 模板函数 即可添加这些函数。该对话框中会显示具体的说明。请注意，您也可以出于类似目的使用 Python 模板。由于调用用户自定义函数的执行速度比调用 Python 模板更快，因此根据函数或模板逻辑的复杂程度，用户自定义函数可能会更加高效。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:797
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:803
 msgid "Special notes for using templates in different contexts"
 msgstr "在不同语境下使用模板的特别说明"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:799
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:805
 msgid ""
 "In the GUI (:guilabel:`Columns made from other columns` and "
 ":guilabel:`Template searches`):"
 msgstr "在GUI中 (:guilabel:`Columns made from other columns` 和 :guilabel:`Template searches`)："
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:801
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:807
 msgid "GPM templates work as before."
 msgstr "GPM（通用程序模式）模板的工作方式与之前相同。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:802
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:808
 msgid "Python templates have full access to the calibre database."
 msgstr "Python 模板拥有访问 calibre 数据库的完整权限。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:804
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:810
 msgid "In icon rules:"
 msgstr "在图标规则中："
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:806
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:812
 msgid ""
 "icon rule templates have no book data so field-based functions such as "
 ":ref:`ff_format_date_field`, :ref:`ff_list_count_field`, and "
 ":ref:`ff_check_yes_no` won't work."
 msgstr "图标规则模板不包含书籍数据，因此基于字段的函数，如 :ref:`ff_format_date_field`, :ref:`ff_list_count_field`, 和 :ref:`ff_check_yes_no` 将无法工作。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:808
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:814
 msgid "In the Content server:"
 msgstr "在内容服务器中："
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:810
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:816
 msgid ""
 "Templates have access to the new API but not the old API (LibraryDatabase)."
 msgstr "模板可以访问新的 API，但无法访问旧的 API（LibraryDatabase）。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:811
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:817
 msgid ""
 "Because of the above, the following formatter functions are not guaranteed "
 "to work in GPM templates (composite columns, icon rules, etc) and should be "
 "avoided if you use the content server:"
 msgstr "由于上述原因，以下格式化函数在 GPM 模板（复合列、图标规则等）中无法保证正常运行；如果您使用内容服务器，应当避免使用这些函数："
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:813
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:819
 msgid ":ref:`ff_connected_device_name`"
 msgstr ":ref:`ff_connected_device_name`"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:814
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:820
 msgid ":ref:`ff_connected_device_uuid`"
 msgstr ":ref:`ff_connected_device_uuid`"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:815
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:821
 msgid ":ref:`ff_current_virtual_library_name`"
 msgstr ":ref:`ff_current_virtual_library_name`"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:816
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:822
 msgid ":ref:`ff_is_marked`"
 msgstr ":ref:`ff_is_marked`"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:817
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:823
 msgid ":ref:`ff_virtual_libraries`"
 msgstr ":ref:`ff_virtual_libraries`"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:820
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:826
 msgid "Special notes for save/send templates"
 msgstr "关于保存/发送模板的特别说明"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:822
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:828
 msgid ""
 "Special processing is applied when a template is used in a :guilabel:`Save "
 "to disk` or :guilabel:`Send to device` template. The values of the fields "
 "are cleaned, replacing characters that are special to file systems with "
 "underscores, including slashes. This means that field text cannot be used to"
-" create folders. However, slashes are not changed in prefix or suffix "
-"strings, so slashes in these strings will cause folders to be created. "
-"Because of this, you can create variable-depth folder structure."
-msgstr "当模板用于 :guilabe :guilabel:`Save to disk` 或 :guilabel:`Send to device` 时，系统会进行特殊处理。字段的值会被‘清洗’，即文件系统中的特殊字符（包括斜杠）都会被替换为下划线。这意味着字段内的文本不能直接用于创建文件夹。然而，前缀或后缀字符串中的斜杠不会被更改，因此这些字符串中的斜杠会导致文件夹的创建。利用这一特性，您可以创建深度可变的文件夹结构。"
+" create folders. This cleaning is not done for values obtained with "
+":ref:`ff_raw_field` or its ``$$`` shorthand, so slashes in those values will"
+" cause folders to be created. To prevent this, replace the slashes, for "
+"example with ``re(raw_field('title'), '/', '_')``. However, slashes are not "
+"changed in prefix or suffix strings, so slashes in these strings will cause "
+"folders to be created. Because of this, you can create variable-depth folder"
+" structure."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:824
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:830
 msgid ""
 "For example, assume we want the folder structure `series/series_index - "
 "title`, with the caveat that if series does not exist, then the title should"
 " be in the top folder. The template to do this is::"
 msgstr "例如，假设我们想要构建 `series/series_index - title` 这样的文件夹结构，但有一个前提条件：如果‘丛书’（series）不存在，则书名应直接放在根目录（最顶层文件夹）下。实现这一点的模板为::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:828
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:834
 msgid "The slash and the hyphen appear only if series is not empty."
 msgstr "斜杠和连字符仅在‘丛书’（series）不为空时才会出现。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:830
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:836
 msgid ""
 "The lookup function lets us do even fancier processing. For example, assume "
 "that if a book has a series, then we want the folder structure "
@@ -1704,25 +1730,25 @@ msgid ""
 "paths, depending on the value of series."
 msgstr "查找功能让我们可以进行更高级的处理。 例如，假设一本书有一个系列，那么我们需要文件夹结构“系列/系列索引 - title.fmt”。 如果这本书没有系列，那么我们需要文件夹结构“genre/author_sort/title.fmt”。 如果这本书没有类型，那么我们想使用“未知”。 我们想要两条完全不同的路径，具体取决于系列的值。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:832
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:838
 msgid "To accomplish this, we:"
 msgstr "为了实现这一目标，我们需要："
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:834
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:840
 msgid ""
 "Create a composite field (give it lookup name #aa) containing "
 "``{series}/{series_index} - {title}``. If the series is not empty, then this"
 " template will produce `series/series_index - title`."
 msgstr "创建一个复合列（其搜索代号设为 #aa），内容为 {series}/{series_index} - {title}。如果‘丛书’（series）不为空，该模板将生成 series/series_index - title。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:835
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:841
 msgid ""
 "Create a composite field (give it lookup name #bb) containing "
 "``{#genre:ifempty(Unknown)}/{author_sort}/{title}``. This template produces "
 "`genre/author_sort/title`, where an empty genre is replaced with `Unknown`."
 msgstr "创建一个包含“{#genre：ifempty（Unknown）}/{Author_sort}/{title}'的复合字段（为其查找名称#bb）。此模板生成“genre/Author_sort/title”，其中空的genre被“Unknown”替换。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:836
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:842
 msgid ""
 "Set the save template to ``{series:lookup(.,#aa,#bb)}``. This template "
 "chooses composite field ``#aa`` if series is not empty and composite field "
@@ -1730,35 +1756,35 @@ msgid ""
 "paths, depending on whether or not `series` is empty."
 msgstr "将保存模板设置为“{series:lookup（.，#aa，#bb）}`”。如果系列不为空，则此模板选择复合字段“#aa”，如果系列为空，请选择复合字段。因此，根据“系列”是否为空，我们有两个完全不同的保存路径。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:839
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:845
 msgid "Tips"
 msgstr "技巧与建议"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:841
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:847
 msgid ""
 "Use the Template Tester to test templates. Add the tester to the context "
 "menu for books in the library and/or give it a keyboard shortcut."
 msgstr "使用‘模板测试器’来测试模板。您可以将测试器添加到书籍的右键上下文菜单中，或者为其设置键盘快捷键。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:842
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:848
 msgid ""
 "Templates can use other templates by referencing composite columns built "
 "with the desired template. Alternatively, you can use Stored Templates."
 msgstr "模板可以通过引用基于所需模板构建的‘复合列’来调用其他模板。或者，您也可以使用‘存档模板’。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:843
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:849
 msgid ""
 "In a plugboard, you can set a field to empty (or whatever is equivalent to "
 "empty) by using the special template ``{}``. This template will always "
 "evaluate to an empty string."
 msgstr "在元数据处理规则中，您可以使用特殊模板 {} 将某个字段设置为空（或等同于空的值）。该模板的结果始终为一个空字符串。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:844
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:850
 msgid ""
 "The technique described above to show numbers even if they have a zero value"
 " works with the standard field series_index."
 msgstr "上述用于即使数值为零也显示数字的技巧，同样适用于标准字段 series_index（丛书编号）。"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:849
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:855
 msgid "Template function reference"
 msgstr "模板函数参考"

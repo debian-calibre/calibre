@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SMTP" "1" "12月 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SMTP" "1" "12月 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-smtp \- calibre-smtp
 .INDENT 0.0
@@ -50,8 +50,9 @@ filter モードでは \fBcalibre\-smtp\fP は標準入力から完全な電子�
 text は電子メールメッセージの本体です。
 text が指定されなかった場合、電子メールメッセージは標準入力から読み込まれます。
 from は送信者のメールアドレスで、to は電子メールの受取人のアドレスです。
-text が標準入力から読み込まれた場合、from と to はSMTP のネゴシエーション
-でのみ使用され、メッセージのヘッダは変更されません。
+text が標準入力から読み込まれた場合、from と to は省略可能で、SMTP のネゴシエーション
+でのみ使用され、メッセージのヘッダは変更されません。指定しない場合、送信者は
+メッセージの From ヘッダから、受取人は To、Cc、Bcc ヘッダから読み込まれます。
 .sp
 スペースを含む引数を \fBcalibre\-smtp\fP に渡す場合には、クォーテーションマークでくくってください。例: \(dq/some path/with spaces\(dq
 .SH [OPTIONS]
@@ -82,7 +83,7 @@ localhostのホスト名。SMTPサーバとの接続時に使用します。
 .INDENT 0.0
 .TP
 .B \-\-timeout, \-t
-接続タイムアウト
+接続のタイムアウト (秒)。デフォルトでは無期限に待ちます。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -109,7 +110,11 @@ localhostのホスト名。SMTPサーバとの接続時に使用します。
 .UNINDENT
 .SS SMTP RELAY
 .sp
-メールの送信にSMTPリレーサーバを使う場合のオプション。\-\-relayが指定されていなかった場合、calibreは電子メールを直接送信するよう試みます。
+メールの送信にSMTPリレーサーバを使う場合のオプション。
+.nf
+\(ga\(ga
+.fi
+\-\-relay\(ga\(gaが指定されていなかった場合、calibreは電子メールを直接送信するよう試みます。
 .INDENT 0.0
 .TP
 .B \-\-cafile

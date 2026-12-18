@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-06-18 13:55+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:34+0000\n"
 "Last-Translator: Usama Khalil, 2025\n"
 "Language-Team: Arabic (http://app.transifex.com/calibre/calibre/language/ar/)\n"
@@ -39,8 +39,8 @@ msgid ""
 "criteria in the main window. With a single book selected, all books in your "
 "library will be candidates for inclusion in the generated catalog. "
 "Individual books may be excluded by various criteria; see the "
-":ref:`excluded_genres` section below for more information."
-msgstr "إذا كنت تريد فهرسة *جميع* مكتبتك، فأزل أي معايير بحث أو تصفية في النافذة الرئيسية. مع تحديد كتاب واحد، ستكون جميع الكتب في مكتبتك مرشحة للإدراج في الفهرس الذي تم إنشاؤه. يمكن استبعاد الكتب الفردية بمعايير مختلفة؛ راجع قسم :ref:`excluded_genres` أدناه لمزيد من المعلومات."
+":ref:`excluded_books` section below for more information."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:17
 msgid ""
@@ -87,9 +87,12 @@ msgstr "الفهرس: خيار الإرسال إلى الجهاز تلقائيً
 
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:34
 msgid ""
-"Enabling :guilabel:`Send catalog to device automatically` will download the "
-"generated catalog to a connected device upon completion."
-msgstr "سيؤدي تمكين :guilabel:`إرسال الفهرس إلى الجهاز تلقائيًا` إلى تنزيل الفهرس الذي تم إنشاؤه إلى جهاز متصل عند الانتهاء."
+"Enabling :guilabel:`Send catalog to device automatically` will send the "
+"generated catalog to a connected device upon completion, or the next time "
+"you connect a device. This requires :guilabel:`Add catalog to library` to "
+"also be enabled. If :guilabel:`Add catalog to library` is disabled, calibre "
+"asks where to save the catalog and does not send it to the device."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:37
 msgid "Included sections"
@@ -129,10 +132,11 @@ msgstr ":guilabel:`الأنواع` - الأنواع الفردية المعرو�
 
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:49
 msgid ""
-":guilabel:`Recently Added` - all books, sorted in reverse chronological "
-"order. List includes books added in the last 30 days, then a month-by-month "
-"listing of added books."
-msgstr ":guilabel:`المضافة مؤخرًا` - جميع الكتب، مرتبة بترتيب زمني عكسي. تتضمن القائمة الكتب المضافة في آخر 30 يومًا، ثم قائمة شهرية بالكتب المضافة."
+":guilabel:`Recently Added` - a list of books added in the last 30 days, "
+"newest first, followed by a month-by-month listing of all books, starting "
+"with the most recent month. Within each month, books are grouped by author. "
+"Recently added books appear in both lists."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:50
 msgid ""
@@ -194,19 +198,19 @@ msgid ""
 "are ignored."
 msgstr "القاعدة المطابقة الأولى توفر البادئة. يتم تجاهل القواعد المعطلة أو غير المكتملة."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:72
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:74
 msgid "Excluded books"
 msgstr "الكتب المستبعدة"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:74
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:76
 msgid "Excluded books in catalog"
 msgstr "الكتب المستبعدة في الفهرس"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:78
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:80
 msgid "Exclusion rules allow you to specify books that will not be cataloged."
 msgstr "تسمح لك قواعد الاستبعاد بتحديد الكتب التي لن يتم فهرستها."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:80
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:82
 msgid ""
 "The checkbox in the first column enables the rule. :guilabel:`Name` is a "
 "rule name that you provide. :guilabel:`Field` is either :guilabel:`Tags` or "
@@ -215,38 +219,47 @@ msgid ""
 "will be excluded from the generated catalog."
 msgstr "مربع الاختيار في العمود الأول يمكّن القاعدة. :guilabel:`الاسم` هو اسم قاعدة تقوم بتوفيره. :guilabel:`الحقل` هو إما :guilabel:`الوسوم` أو عمود مخصص في مكتبتك. :guilabel:`القيمة` هي محتوى :guilabel:`الحقل` للمطابقة. عندما يتم استيفاء قاعدة استبعاد، سيتم استبعاد الكتاب من الفهرس الذي تم إنشاؤه."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:82
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:84
 msgid "Two exclusion rules have been specified in the example above:"
 msgstr "تم تحديد قاعدتي استبعاد في المثال أعلاه:"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:84
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:86
 msgid ""
 "The :guilabel:`Catalogs` rule specifies that any book with a "
 ":guilabel:`Catalog` tag will be excluded from the generated catalog."
 msgstr "تحدد قاعدة :guilabel:`الفهارس` أن أي كتاب يحمل وسم :guilabel:`فهرس` سيتم استبعاده من الفهرس الذي تم إنشاؤه."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:85
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:87
 msgid ""
 "The :guilabel:`Archived` Books rule specifies that any book with a value of "
 ":guilabel:`Archived` in the custom column :guilabel:`Status` will be "
 "excluded from the generated catalog."
 msgstr "تحدد قاعدة :guilabel:`الكتب المؤرشفة` أن أي كتاب بقيمة :guilabel:`مؤرشف` في العمود المخصص :guilabel:`الحالة` سيتم استبعاده من الفهرس الذي تم إنشاؤه."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:87
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:89
+msgid ""
+"For a custom column, :guilabel:`Value` is a case-insensitive regular "
+"expression that can match part of the value. For example, the pattern "
+"``Archived`` also matches ``Not archived``. To exclude only books whose "
+":guilabel:`Status` is exactly ``Archived``, use ``^Archived$`` as the "
+"pattern."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:91
 msgid ""
 "All rules are evaluated for every book. Disabled or incomplete rules are "
 "ignored."
 msgstr "يتم تقييم جميع القواعد لكل كتاب. يتم تجاهل القواعد المعطلة أو غير المكتملة."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:92
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:96
 msgid "Excluded genres"
 msgstr "الأنواع المستبعدة"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:94
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:98
 msgid "Excluded genres in catalog"
 msgstr "الأنواع المستبعدة في الفهرس"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:98
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:102
 msgid ""
 "When the catalog is generated, tags in your database are used as genres. For"
 " example, you may use the tags ``Fiction`` and ``Nonfiction``. These tags "
@@ -255,41 +268,45 @@ msgid ""
 "in every genre section for which it has a corresponding tag."
 msgstr "عند إنشاء الفهرس، تُستخدم الوسوم في قاعدة بياناتك كأنواع. على سبيل المثال، قد تستخدم الوسوم ``Fiction`` و ``Nonfiction``. تصبح هذه الوسوم أنواعًا في الفهرس الذي تم إنشاؤه، مع إدراج الكتب ضمن قوائم الأنواع الخاصة بها بناءً على الوسوم المخصصة لها. سيتم إدراج الكتاب في كل قسم نوع لديه وسم مطابق له."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:100
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:104
 msgid ""
 "You may be using certain tags for other purposes, perhaps a + to indicate a "
 "read book, or a bracketed tag like ``[Amazon Freebie]`` to indicate a book's"
 " source. The :guilabel:`Excluded genres` regex allows you to specify tags "
 "that you don't want used as genres in the generated catalog. The default "
-"exclusion regex pattern ``\\[.+\\]\\+`` excludes any tags of the form "
-"``[tag]``, as well as excluding ``+``, the default tag for read books, from "
-"being used as genres in the generated catalog."
-msgstr "قد تستخدم بعض الوسوم لأغراض أخرى، ربما علامة + للإشارة إلى كتاب مقروء، أو وسم بين قوسين مثل ``[Amazon Freebie]`` للإشارة إلى مصدر الكتاب. يسمح لك تعبير :guilabel:`الأنواع المستبعدة` بتحديد الوسوم التي لا تريد استخدامها كأنواع في الفهرس الذي تم إنشاؤه. نمط التعبير العادي الافتراضي للاستبعاد ``\\[.+\\]\\+`` يستبعد أي وسوم من الشكل ``[tag]``، بالإضافة إلى استبعاد ``+``، الوسم الافتراضي للكتب المقروءة، من الاستخدام كأنواع في الفهرس الذي تم إنشاؤه."
+"exclusion regex pattern ``\\[.+\\]|^\\+$`` excludes any tags containing text"
+" in square brackets, such as ``[tag]``, as well as excluding ``+``, the "
+"default tag for read books, from being used as genres in the generated "
+"catalog."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:102
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:106
 msgid ""
-"You can also use an exact tag name in a regex. For example, ``[Amazon "
-"Freebie]`` or ``[Project Gutenberg]``. If you want to list multiple exact "
-"tags for exclusion, put a pipe (vertical bar) character between them: "
-"``[Amazon Freebie]|[Project Gutenberg]``."
-msgstr "يمكنك أيضًا استخدام اسم وسم دقيق في تعبير نمطي. على سبيل المثال، ``[Amazon Freebie]`` أو ``[Project Gutenberg]``. إذا كنت تريد إدراج عدة وسوم دقيقة للاستبعاد، ضع حرف أنبوب (خط عمودي) بينها: ``[Amazon Freebie]|[Project Gutenberg]``."
+"You can also use an exact tag name in a regex. Note that the regex matches "
+"anywhere in a tag, so to match only the exact tag, anchor the pattern with "
+"``^`` and ``$``. Also, characters that have a special meaning in regular "
+"expressions, such as square brackets, must be escaped with a backslash. For "
+"example, ``^\\[Amazon Freebie\\]$`` or ``^\\[Project Gutenberg\\]$``. If you"
+" want to list multiple exact tags for exclusion, put a pipe (vertical bar) "
+"character between them: ``^\\[(?:Amazon Freebie|Project Gutenberg)\\]$``."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:104
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:108
 msgid ""
 ":guilabel:`Results of regex` shows you which tags will be excluded when the "
 "catalog is built, based on the tags in your database and the regex pattern "
 "you enter. The results are updated as you modify the regex pattern."
 msgstr ":guilabel:`نتائج التعبير النمطي` تعرض لك الوسوم التي سيتم استبعادها عند إنشاء الفهرس، بناءً على الوسوم في قاعدة بياناتك ونمط التعبير النمطي الذي تدخله. يتم تحديث النتائج عند تعديل نمط التعبير النمطي."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:107
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:111
 msgid "Other options"
 msgstr "خيارات أخرى"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:109
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:113
 msgid "Other options for catalog"
 msgstr "خيارات أخرى للفهرس"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:113
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:117
 msgid ""
 ":guilabel:`Catalog cover` specifies whether to generate a new cover or use "
 "an existing cover. It is possible to create a custom cover for your catalogs"
@@ -298,7 +315,7 @@ msgid ""
 "existing cover`. Otherwise, select :guilabel:`Generate new cover`."
 msgstr ":guilabel:`غلاف الفهرس` يحدد ما إذا كان سيتم إنشاء غلاف جديد أو استخدام غلاف موجود. من الممكن إنشاء غلاف مخصص لفهارسك - انظر :ref:`custom_catalog_covers` لمزيد من المعلومات. إذا كنت قد أنشأت غلافًا مخصصًا وتريد إعادة استخدامه، فحدد :guilabel:`استخدام غلاف موجود`. وإلا، فحدد :guilabel:`إنشاء غلاف جديد`."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:115
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:119
 msgid ""
 ":guilabel:`Extra Description note` specifies a custom column's contents to "
 "be inserted into the Description page, next to the cover thumbnail. For "
@@ -308,7 +325,7 @@ msgid ""
 "<https://www.mobileread.com/forums/showpost.php?p=1335767&postcount=395>`_."
 msgstr ":guilabel:`ملاحظة وصف إضافية` تحدد محتويات عمود مخصص ليتم إدراجها في صفحة الوصف، بجوار الصورة المصغرة للغلاف. على سبيل المثال، قد ترغب في عرض تاريخ آخر قراءة لكتاب باستخدام عمود مخصص :guilabel:`آخر قراءة`. للاستخدام المتقدم لميزة ملاحظة الوصف، راجع `هذا المنشور في منتدى calibre <https://www.mobileread.com/forums/showpost.php?p=1335767&postcount=395>`_."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:117
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:121
 msgid ""
 ":guilabel:`Thumb width` specifies a width preference for cover thumbnails "
 "included with Descriptions pages. Thumbnails are cached to improve "
@@ -319,7 +336,7 @@ msgid ""
 "catalog will take advantage of the thumbnail cache."
 msgstr ":guilabel:`عرض الصورة المصغرة` يحدد تفضيل العرض للصور المصغرة للغلاف المضمنة في صفحات الوصف. يتم تخزين الصور المصغرة مؤقتًا لتحسين الأداء. لتجربة عروض مختلفة، حاول إنشاء فهرس بعدد قليل من الكتب حتى تحدد العرض المفضل لديك، ثم أنشئ فهرسك الكامل. في المرة الأولى التي يتم فيها إنشاء فهرس بعرض صورة مصغرة جديد، سيكون الأداء أبطأ، ولكن الإنشاءات اللاحقة للفهرس ستستفيد من ذاكرة التخزين المؤقت للصور المصغرة."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:119
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:123
 msgid ""
 ":guilabel:`Merge with comments` specifies a custom column whose content will"
 " be non-destructively merged with the comments metadata during catalog "
@@ -331,11 +348,11 @@ msgid ""
 "composite``."
 msgstr ":guilabel:`الدمج مع التعليقات` يحدد عمودًا مخصصًا سيتم دمج محتواه بشكل غير مدمر مع بيانات التعليقات الوصفية أثناء إنشاء الفهرس. على سبيل المثال، قد يكون لديك عمود مخصص :guilabel:`سيرة المؤلف` ترغب في إلحاقه ببيانات التعليقات الوصفية. يمكنك اختيار إدراج محتويات العمود المخصص *قبل أو بعد* قسم التعليقات، ويمكنك اختياريًا فصل المحتوى الملحق بفاصل خط أفقي. أنواع الأعمدة المخصصة المؤهلة تشمل ``نص، تعليقات، ومركب``."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:124
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:128
 msgid "Custom catalog covers"
 msgstr "أغلفة الفهرس المخصصة"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:128
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:132
 msgid ""
 "|cc| With the `Generate Cover plugin "
 "<https://www.mobileread.com/forums/showthread.php?t=124219>`_ installed, you"
@@ -343,15 +360,15 @@ msgid ""
 ":guilabel:`Preferences > Advanced > Plugins > Get new plugins`."
 msgstr "|cc| مع تثبيت `إضافة إنشاء الغلاف <https://www.mobileread.com/forums/showthread.php?t=124219>`_، يمكنك إنشاء أغلفة مخصصة لفهرسك. لتثبيت الإضافة، انتقل إلى :guilabel:`التفضيلات > متقدم > الإضافات > الحصول على إضافات جديدة`."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:126
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:130
 msgid "cc"
 msgstr "cc"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:132
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:136
 msgid "Additional help resources"
 msgstr "مصادر مساعدة إضافية"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:134
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:138
 msgid ""
 "For more information on calibre's Catalog feature, see the MobileRead forum "
 "sticky `Creating Catalogs - Start here "
@@ -360,7 +377,7 @@ msgid ""
 "submit a bug report."
 msgstr "لمزيد من المعلومات حول ميزة الفهرسة في calibre، راجع الموضوع المثبت في منتدى MobileRead `إنشاء الفهارس - ابدأ من هنا <https://www.mobileread.com/forums/showthread.php?t=118556>`_، حيث يمكنك العثور على معلومات حول كيفية تخصيص قوالب الفهرس، وكيفية إرسال تقرير خطأ."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:136
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:140
 msgid ""
 "To ask questions or discuss calibre's Catalog feature with other users, "
 "visit the MobileRead forum `Library Management "

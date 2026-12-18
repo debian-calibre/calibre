@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-08 02:41+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:36+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Serbian (Latin) (http://app.transifex.com/calibre/calibre/language/sr@latin/)\n"
@@ -85,105 +85,126 @@ msgid ""
 "matched by that search. First, type in the search you want to use in the "
 "Search bar or build a search using the :guilabel:`Tag browser`. When you are"
 " happy with the returned results, click the :guilabel:`Virtual library` "
-"button, choose :guilabel:`Create library` and enter a name for the new "
-"Virtual library. The Virtual library will then be created based on the "
-"search you just typed in. Searches are very powerful, for examples of the "
+"button, choose :guilabel:`Create Virtual library` and enter a name for the "
+"new Virtual library. Check the :guilabel:`Search expression` before saving. "
+"It combines the currently selected Virtual library, any additional "
+"restriction and the contents of the Search bar with ``and``. If you want the"
+" Virtual library to be based only on the search you typed, edit the "
+"expression accordingly. Searches are very powerful, for examples of the "
 "kinds of things you can do with them, see :ref:`search_interface`."
-msgstr "Virtuelne biblioteke zasnivaju se na *pretragama*. Kao osnovu možete koristiti bilo koju pretragu; biblioteka će sadržati samo knjige koje ona pronalazi. Najpre unesite upit u polje za pretragu ili ga sastavite pomoću :guilabel:`Tag browser`. Kada dobijete željene rezultate, kliknite na :guilabel:`Virtual library`, izaberite :guilabel:`Create library` i unesite ime nove virtuelne biblioteke. Ona će biti napravljena na osnovu upravo unesene pretrage. Za primere mogućnosti pretrage pogledajte :ref:`search_interface`."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:58
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:60
 msgid "Examples of useful Virtual libraries"
 msgstr "Primeri korisnih virtuelnih biblioteka"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:60
-msgid "Books added to calibre in the last day::"
-msgstr "Knjige dodate u calibre tokom poslednjeg dana::"
-
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:61
-msgid "date:>1daysago"
-msgstr "date:>1daysago"
-
 #: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:62
-msgid "Books added to calibre in the last month::"
-msgstr "Knjige dodate u calibre tokom poslednjeg meseca::"
+msgid "Books added to calibre today::"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:63
+msgid "date:today"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:64
+msgid "Books added to calibre in the last 30 days, including today::"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:65
 msgid "date:>30daysago"
 msgstr "date:>30daysago"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:64
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:66
+msgid "Books added to calibre in the previous calendar month::"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:67
+msgid "date:lastmonth"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:68
 msgid "Books with a rating of 5 stars::"
 msgstr "Knjige ocenjene sa pet zvezdica::"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:65
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:69
 msgid "rating:5"
 msgstr "rating:5"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:66
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:70
 msgid "Books with a rating of at least 4 stars::"
 msgstr "Knjige ocenjene sa najmanje četiri zvezdice::"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:67
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:71
 msgid "rating:>=4"
 msgstr "rating:>=4"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:68
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:72
 msgid "Books with no rating::"
 msgstr "Knjige bez ocene::"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:69
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:73
 msgid "rating:false"
 msgstr "rating:false"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:70
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:74
 msgid "Periodicals downloaded by the Fetch News function in calibre::"
 msgstr "Periodična izdanja preuzeta pomoću funkcije Fetch News u programu calibre::"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:71
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:75
 msgid "tags:=News and author:=calibre"
 msgstr "tags:=News and author:=calibre"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:72
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:77
+msgid ""
+"``News`` is the tag assigned when the news is downloaded with the English "
+"user interface. With other interface languages, the tag is translated, so "
+"substitute the tag actually shown in your library. If you downloaded news "
+"using different interface languages, combine the tags with ``or`` inside "
+"parentheses, for example: ``(tags:=News or tags:=Nyheter) and "
+"author:=calibre``"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:82
 msgid "Books with no tags::"
 msgstr "Knjige bez oznaka::"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:73
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:83
 msgid "tags:false"
 msgstr "tags:false"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:74
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:84
 msgid "Books with no covers::"
 msgstr "Knjige bez korica::"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:75
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:85
 msgid "cover:false"
 msgstr "cover:false"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:78
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:88
 msgid "Working with Virtual libraries"
 msgstr "Rad s virtuelnim bibliotekama"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:80
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:90
 msgid ""
 "You can edit a previously created Virtual library or remove it, by clicking "
 "the :guilabel:`Virtual library` and choosing the appropriate action."
 msgstr "Ranije napravljenu virtuelnu biblioteku možete izmeniti ili ukloniti tako što ćete kliknuti na :guilabel:`Virtual library` i izabrati odgovarajuću radnju."
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:83
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:93
 msgid ""
 "You can tell calibre that you always want to apply a particular Virtual "
 "library when the current library is opened, by going to "
 ":guilabel:`Preferences->Interface->Behavior`."
 msgstr "Možete podesiti calibre da uvek primeni određenu virtuelnu biblioteku pri otvaranju te obične biblioteke. Otvorite :guilabel:`Preferences->Interface->Behavior`."
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:87
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:97
 msgid ""
 "You can quickly use the current search as a temporary Virtual library by "
 "clicking the :guilabel:`Virtual library` button and choosing the "
 ":guilabel:`*current search` entry."
 msgstr "Trenutnu pretragu možete brzo upotrebiti kao privremenu virtuelnu biblioteku: kliknite na dugme :guilabel:`Virtual library` i izaberite :guilabel:`*current search`."
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:91
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:101
 msgid ""
 "You can display all available Virtual libraries as tabs above the book list."
 " This is particularly handy if you like switching between Virtual libraries "
@@ -193,11 +214,11 @@ msgid ""
 "restored by right-clicking on the tab bar."
 msgstr "Sve dostupne virtuelne biblioteke možete prikazati kao kartice iznad spiska knjiga. To je naročito zgodno ako često prelazite iz jedne u drugu. Kliknite na :guilabel:`Virtual library` i izaberite :guilabel:`Show Virtual libraries as tabs`. Kartice možete preurediti prevlačenjem, a one koje ne želite da vidite možete zatvoriti. Zatvorene kartice vraćate desnim klikom na traku kartica."
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:99
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:109
 msgid "Using Virtual libraries in searches"
 msgstr "Korišćenje virtuelnih biblioteka u pretragama"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:101
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:111
 msgid ""
 "You can search for books that are in a Virtual library using the ``vl:`` "
 "prefix. For example, ``vl:Read`` will find all the books in the *Read* "
@@ -206,13 +227,13 @@ msgid ""
 "libraries."
 msgstr "Knjige iz virtuelne biblioteke možete tražiti pomoću prefiksa ``vl:``. Na primer, ``vl:Read`` pronalazi sve knjige u virtuelnoj biblioteci *Read*. Upit ``vl:Read and vl:\"Science Fiction\"`` pronalazi knjige koje pripadaju i biblioteci *Read* i biblioteci *Science Fiction*."
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:106
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:116
 msgid ""
 "The value following ``vl:`` must be the name of a Virtual library. If the "
 "Virtual library name contains spaces then surround it with quotes."
 msgstr "Iza prefiksa ``vl:`` mora stajati ime virtuelne biblioteke. Ako ime sadrži razmake, stavite ga pod navodnike."
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:109
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:119
 msgid ""
 "One use for a Virtual library search is in the Content server. In "
 ":guilabel:`Preferences->Sharing over the net->Require username and password`"
@@ -222,11 +243,11 @@ msgid ""
 "Virtual library."
 msgstr "Pretraga virtuelne biblioteke korisna je i na serveru sadržaja. U podešavanju :guilabel:`Preferences->Sharing over the net->Require username and password` možete ograničiti calibre biblioteke koje korisnik vidi. Za svaku vidljivu biblioteku možete zadati i izraz za pretragu koji dodatno ograničava prikazane knjige. Upotrebite ``vl:\"Virtual library name\"`` da biste prikaz ograničili na knjige iz određene virtuelne biblioteke."
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:116
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:126
 msgid "Using additional restrictions"
 msgstr "Korišćenje dodatnih ograničenja"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:118
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:128
 msgid ""
 "You can further restrict the books shown in a Virtual library by using "
 ":guilabel:`Additional restrictions`. An additional restriction is a saved "
@@ -238,3 +259,15 @@ msgid ""
 ":guilabel:`Additional restriction` option to show only unread Historical "
 "Fiction books. To learn about saved searches, see :ref:`saved_searches`."
 msgstr "Knjige prikazane u virtuelnoj biblioteci možete dodatno ograničiti pomoću :guilabel:`Additional restrictions`. Dodatno ograničenje je ranije sačuvana pretraga koja se primenjuje na trenutno izabranu virtuelnu biblioteku. Na primer, ako imate biblioteku knjiga označenih kao :guilabel:`Historical Fiction` i sačuvanu pretragu nepročitanih knjiga, kliknite na :guilabel:`Virtual Library` i izaberite :guilabel:`Additional restriction` da biste prikazali samo nepročitane knjige tog žanra. Više o sačuvanim pretragama potražite u :ref:`saved_searches`."
+
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:138
+msgid ""
+"You can also use a search without saving it first. Type the search into the "
+"Search bar, then click the :guilabel:`Virtual library` button and choose "
+":guilabel:`Additional restriction->*current search`. Note that this is "
+"different from the :guilabel:`*current search` entry directly in the "
+":guilabel:`Virtual library` menu, which replaces the current Virtual library"
+" with a temporary one. To remove just the additional restriction, while "
+"keeping the current Virtual library, choose :guilabel:`Additional "
+"restriction-><None>`."
+msgstr ""

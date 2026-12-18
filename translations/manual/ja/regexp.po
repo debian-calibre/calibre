@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-12 07:53+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:35+0000\n"
 "Last-Translator: akihiko tanae (tanaeakihiko), 2025-2026\n"
 "Language-Team: Japanese (http://app.transifex.com/calibre/calibre/language/ja/)\n"
@@ -227,33 +227,39 @@ msgid "``\\d``"
 msgstr "``\\d``"
 
 #: ../../../__w/calibre/calibre/manual/regexp.rst:70
-msgid "is equivalent to ``[0-9]``"
-msgstr "``[0-9]`` と同等"
+msgid ""
+"matches any Unicode decimal digit, such as ``0`` or ``٣``. Use ``[0-9]`` if "
+"you want to match only the ASCII digits."
+msgstr "``0`` や ``٣`` など、Unicode の 10 進数字にマッチします。ASCII の数字だけにマッチさせたい場合は ``[0-9]`` を使います。"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:72
+#: ../../../__w/calibre/calibre/manual/regexp.rst:73
 msgid "``\\w``"
 msgstr "``\\w``"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:73
-msgid "is equivalent to ``[a-zA-Z0-9_]``"
-msgstr "``[a-zA-Z0-9_]`` と同等"
+#: ../../../__w/calibre/calibre/manual/regexp.rst:74
+msgid ""
+"matches any Unicode word character, including letters, decimal digits, "
+"combining marks and connector punctuation such as the underscore, in any "
+"script, for example ``a``, ``å`` or ``_``. Use ``[a-zA-Z0-9_]`` if you want "
+"to match only ASCII word characters."
+msgstr "``a``、``å``、``_`` など、あらゆる文字体系の Unicode の単語構成文字 (文字、10 進数字、結合文字、アンダースコアなどの連結句読点を含む) にマッチします。ASCII の単語構成文字だけにマッチさせたい場合は ``[a-zA-Z0-9_]`` を使います。"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:76
+#: ../../../__w/calibre/calibre/manual/regexp.rst:80
 msgid "``\\s``"
 msgstr "``\\s``"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:77
+#: ../../../__w/calibre/calibre/manual/regexp.rst:81
 msgid "is equivalent to any whitespace"
 msgstr "空白と同等"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:80
+#: ../../../__w/calibre/calibre/manual/regexp.rst:84
 msgid ""
 "\"Whitespace\" is a term for anything that won't be printed. These "
 "characters include space, tabulator, line feed, form feed, carriage return, "
 "non-breaking spaces, etc."
 msgstr "\"空白\" とは印刷されないものすべてを表す用語です。空白にはスペース、タブ文字、改行、改ページ、行頭復帰、ノーブレークスペースなどが含まれます。"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:83
+#: ../../../__w/calibre/calibre/manual/regexp.rst:87
 msgid ""
 "The upper and lower case sets may match both upper and lowercase if the "
 "setting to make searches case insensitive is enabled. Such settings are "
@@ -262,28 +268,29 @@ msgid ""
 " :guilabel:`Edit book` tool."
 msgstr "検索で大文字と小文字を区別しない設定が有効になっていると、大文字と小文字のセットは大文字と小文字の両方にマッチします。そのような設定は、たとえば calibre 自身の 環境設定->検索 や calibre :guilabel:`電子書籍ビューア` の検索パネル、そして calibre :guilabel:`書籍編集` ツールにあります。"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:89
+#: ../../../__w/calibre/calibre/manual/regexp.rst:93
 msgid ""
 "As a last note on sets, you can also define a set as any character *but* "
 "those in the set. You do that by including the character ``\"^\"`` as the "
 "*very first character in the set*. Thus, ``[^a]`` would match any character "
 "excluding \"a\". That's called complementing the set. Those escape sequence "
 "shorthands we saw earlier can also be complemented: ``\"\\D\"`` means any "
-"non-number character, thus being equivalent to ``[^0-9]``. The other "
-"shorthands can be complemented by, you guessed it, using the respective "
-"uppercase letter instead of the lowercase one. So, going back to the example"
-" ``<p[^>]*>`` from the previous section, now you can see that the character "
-"set it's using tries to match any character except for a closing angle "
-"bracket."
-msgstr "セットに関する最後の注意点として、セットはある文字を *除く* すべての文字と定義することが可能です。そのためには、文字 ``\"^\"`` をセットの *一番最初の文字として* 指定します。したがって ``[^a]`` は a 以外のどの文字ともマッチします。これをセットの補集合を取ると言います。前述したエスケープシーケンスの略記法も、同じように補集合にできます。``\"\\D\"`` は数字以外のどの文字にもマッチし、``[^0-9]`` と同等です。その他の略記法も、ご想像のとおり、それぞれ小文字の代わりに大文字を使うと補集合になります。では、前の章で例として挙げた ``<p[^>]*>`` に戻ってみると、ここで使われている文字セットは閉じ山カッコを除く文字すべてにマッチさせようとしていることがわかります。"
+"character that is not a Unicode decimal digit. Note that it is not "
+"equivalent to ``[^0-9]``, which also matches digits from other scripts, such"
+" as ``٣``. The other shorthands can be complemented by, you guessed it, "
+"using the respective uppercase letter instead of the lowercase one. So, "
+"going back to the example ``<p[^>]*>`` from the previous section, now you "
+"can see that the character set it's using tries to match any character "
+"except for a closing angle bracket."
+msgstr "セットに関する最後の注意点として、セットはある文字を *除く* すべての文字と定義することが可能です。そのためには、文字 ``\"^\"`` をセットの *一番最初の文字として* 指定します。したがって ``[^a]`` は a 以外のどの文字ともマッチします。これをセットの補集合を取ると言います。前述したエスケープシーケンスの略記法も、同じように補集合にできます。``\"\\D\"`` は Unicode の 10 進数字以外のどの文字にもマッチします。これは ``[^0-9]`` と同等ではないことに注意してください。``[^0-9]`` は ``٣`` のようなほかの文字体系の数字にもマッチします。その他の略記法も、ご想像のとおり、それぞれ小文字の代わりに大文字を使うと補集合になります。では、前の章で例として挙げた ``<p[^>]*>`` に戻ってみると、ここで使われている文字セットは閉じ山カッコを除く文字すべてにマッチさせようとしていることがわかります。"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:94
+#: ../../../__w/calibre/calibre/manual/regexp.rst:98
 msgid ""
 "But if I had a few varying strings I wanted to match, things get "
 "complicated?"
 msgstr "マッチさせたい文字列がいろいろあると、複雑になりますか？"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:96
+#: ../../../__w/calibre/calibre/manual/regexp.rst:100
 msgid ""
 "Fear not, life still is good and easy. Consider this example: The book "
 "you're converting has \"Title\" written on every odd page and \"Author\" "
@@ -299,7 +306,7 @@ msgid ""
 "the even pages). Well, wasn't that easy?"
 msgstr "心配いりません。まだまだ人生は楽勝です。次の例を考えてみましょう: 変換しようとしている本に、奇数ページごとに \"タイトル\" が、偶数ページごとに \"著者名\" が書かれているとします。印刷では見栄えがしますよね？ しかし電子書籍では邪魔なだけです。表現全体を普通のカッコで囲むとグループ化できます。そして文字 ``\"|\"`` を使うと右側の表現 *または* 左側の表現の *いずれか* にマッチします。これをつなげれば、おしまいです。速すぎましたか？ いいでしょう、まず最初に、奇数ページ用と偶数ページ用に表現をグループ化します。そうすると必要となる 2 つの表現として ``(タイトル)(著者名)`` が得られます。さて、これを縦線 (``\"|\"`` は縦線と呼ばれます) を使って簡単にします。正規表現 ``(タイトル|著者名)`` を使うと、\"タイトル\" (奇数ページ) または \"著者名\" (偶数ページ) のいずれかにマッチするようになります。ほら、簡単でしょう？"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:98
+#: ../../../__w/calibre/calibre/manual/regexp.rst:102
 msgid ""
 "You can, of course, use the vertical bar without using grouping parentheses,"
 " as well. Remember when I said that quantifiers repeat the element preceding"
@@ -315,11 +322,11 @@ msgid ""
 "short: If in doubt, use grouping together with the vertical bar."
 msgstr "もちろん縦線をグループ化するカッコなしで使用することも可能です。ところで量指定子はその前の要素を繰り返すと説明したときのことを覚えていますか？ 縦線の作用は少し異なります。正規表現 \"タイトル|著者名\" は、上でグループを使った例とまったく同じように、文字列 \"タイトル\" または文字列 \"著者名\" のいずれかに一致します。*縦線は、その前の表現全部と、その後ろの表現全部のうちから選択します*。したがって、もし文字列 \"Calibre\" と \"calibre\" にマッチさせたくて、大文字と小文字の違いは \"c\" だけにしたい時は、使用する正規表現は ``(c|C)alibre`` としなくてはなりません。こうすると \"c\" だけが選択されることが保証されます。もし ``c|Calibre`` とすると、文字列 \"c\" または文字列 \"Calibre\" にマッチするため、望んだ結果となりません。要するに、迷ったときには、縦線と一緒にグループ化を使いましょう。"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:101
+#: ../../../__w/calibre/calibre/manual/regexp.rst:105
 msgid "You missed..."
 msgstr "見落としがあります..."
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:103
+#: ../../../__w/calibre/calibre/manual/regexp.rst:107
 msgid ""
 "... wait just a minute, there's one last, really neat thing you can do with "
 "groups. If you have a group that you previously matched, you can use "
@@ -330,13 +337,13 @@ msgid ""
 "match the whole string!"
 msgstr "…ちょっと待ってください。最後にひとつ、グループ化でできるすばらしいことがあります。前にマッチしたグループがあれば、そのグループをその正規表現の中で後で利用できるのです。グループには 1 から始まる番号がつけられ、参照したいグループの番号をエスケープすると参照できます。ですから 5 番目のグループを参照するには ``\\5`` とします。したがって文字列 \"Test Test\" に対して ``([^ ]+) \\1`` で検索すると、文字列全体にマッチします。"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:107
+#: ../../../__w/calibre/calibre/manual/regexp.rst:111
 msgid ""
 "In the beginning, you said there was a way to make a regular expression case"
 " insensitive?"
 msgstr "最初の方で、正規表現に大文字と小文字を区別させない方法があると言いましたよね？"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:109
+#: ../../../__w/calibre/calibre/manual/regexp.rst:113
 msgid ""
 "Yes, I did, thanks for paying attention and reminding me. You can tell "
 "calibre how you want certain things handled by using something called flags."
@@ -347,7 +354,7 @@ msgid ""
 "\"Test\", \"tEst\", \"TEst\" and any case variation you could think of."
 msgstr "はい、そのとおりです。傾聴とご指摘をありがとうございます。フラグと呼ばれるものを使用すると、calibre にある物事をどのように処理して欲しいのか伝えることができます。フラグを正規表現に含めるには、特殊な構文 ``(?指定フラグ)`` を使用し、「指定フラグ」 の部分を指定したいフラグで置き換えます。大文字と小文字を区別しないようにするフラグは ``i`` なので、正規表現の中に ``(?i)`` を含めます。ですから ``(?i)test`` は \"Test\", \"tEst\", \"TEst\" など思いつく限りすべてのバリエーションとマッチします。"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:111
+#: ../../../__w/calibre/calibre/manual/regexp.rst:115
 msgid ""
 "Another useful flag lets the dot match any character at all, *including* the"
 " newline, the flag ``s``. If you want to use multiple flags in an "
@@ -356,17 +363,17 @@ msgid ""
 "``(?si)`` would be equivalent to the above."
 msgstr "もうひとつの便利なフラグ ``s`` を使用すると、ドットを改行を *含めて* すべての文字にマッチさせることができます。正規表現の中で使用したいフラグが複数ある場合には、同じ記述の中に含めてかまいません。``(?is)`` とすると大文字と小文字を区別せず、ドットがすべての文字にマッチします。どちらのフラグを先に記述しても同じです。``(?si)`` は上のものと同等です。"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:114
+#: ../../../__w/calibre/calibre/manual/regexp.rst:118
 msgid ""
 "I think I'm beginning to understand these regular expressions now... how do "
 "I use them in calibre?"
 msgstr "だんだん正規表現がわかってきた気がします。calibre ではどう使いますか？"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:117
+#: ../../../__w/calibre/calibre/manual/regexp.rst:121
 msgid "Conversions"
 msgstr "変換"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:119
+#: ../../../__w/calibre/calibre/manual/regexp.rst:123
 msgid ""
 "Let's begin with the conversion settings, which is really neat. In the "
 ":guilabel:`Search & replace` part, you can input a regexp (short for regular"
@@ -382,7 +389,7 @@ msgid ""
 "convert. Be careful if your conversion source has tags like this example::"
 msgstr "変換の設定から始めましょう。非常によくできています。:guilabel:`検索と置換` の部分に、変換中に置き換えたい文字列を記述する regexp (正規表現の略称) を入力できます。よくできている部分はウィザードです。ウィザードの杖ボタンをクリックすると、変換処理中に calibre に \"見える\" もののプレビューが表示されます。削除したい文字列のところまで下へスクロールして、選択してコピーし、ウィンドウの上部にある正規表現フィールドに貼り付けます。もしページ番号のような可変な部分があればセットと量指定子を使用してそれらを表現し、ついでに特殊文字があれば忘れずにエスケープします。:guilabel:`テスト` とラベルのついたボタンを押すと、calibre は正規表現で置換する部分をハイライト表示します。満足できたら OK を押して変換します。もし変換ソースに次の例のようなタグがある場合には、注意してください::"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:129
+#: ../../../__w/calibre/calibre/manual/regexp.rst:133
 msgid ""
 "(shamelessly ripped out of `this thread "
 "<https://www.mobileread.com/forums/showthread.php?t=75594\">`_). You'd have "
@@ -398,22 +405,25 @@ msgid ""
 "enclosed text in bold print), and it's a fair bet that we'll remove portions"
 " of the book in this way. Instead, include the beginning of the enclosed "
 "string as well, making the regular expression "
-"``<b.*?>\\s*Generated\\s+by\\s+ABC\\s+Amber\\s+LIT.*?</b>`` The ``\\s`` with"
-" quantifiers are included here instead of explicitly using the spaces as "
-"seen in the string to catch any variations of the string that might occur. "
-"Remember to check what calibre will remove to make sure you don't remove any"
-" portions you want to keep if you test a new expression. If you only check "
-"one occurrence, you might miss a mismatch somewhere else in the text. Also "
-"note that should you accidentally remove more or fewer tags than you "
-"actually wanted to, calibre tries to repair the damaged code after doing the"
-" removal."
-msgstr "(図々しくも `このスレッド <https://www.mobileread.com/forums/showthread.php?t=75594\">`_ からパクってきました) 一部のタグも削除する必要があります。この例では、タグ ``<b class=\"calibre2\">`` で開始することをお勧めします。次に、対応する終了タグ (開始タグは ``<tag>`` で、終了タグは ``</tag>``) で終了する必要があります。このケースでは単純に次の ``</b>`` です。(これに関して不明な点があれば、優れた HTML マニュアルを参照するか、フォーラムで質問してください。) 開始タグは ``<b.*?>`` と表すことができ、終了タグは ``</b>`` で表せます。したがって ``<b.*?>.*?</b>`` を使用すると、このタグの間にあるものすべてを削除できます。しかしこの正規表現の使用はお勧めできません。なぜなら <b> タグで囲まれたもの (これは囲まれたテキストを太字にします) すべてを削除してしまうため、まず間違いなく本の一部が消えてしまうでしょう。代わりに囲まれた文字列の先頭部分も含めて、正規表現を ``<b.*?>\\s*Generated\\s+by\\s+ABC\\s+Amber\\s+LIT.*?</b>`` とします。見えているとおりにスペースを含める代わりに、どのような文字列の組み合わせになっていてもキャッチできるよう量指定子つきの ``\\s`` が使われています。新しい正規表現をテストするときには、削除したくないものが削除されることのないよう、calibre が何を削除するかを忘れずに確認してください。1 回の出現しか確認しないと、テキストの他の場所での食い違いを見逃す可能性があります。さらに、実際に望んだよりも多いまたは少ないタグを削除してしまうことがありますが、calibre は削除を行った後に破損したコードの修復を試みます。"
+"``(?s)<b\\b[^>]*>\\s*Generated\\s+by\\s+ABC\\s+Amber\\s+LIT.*?</b>`` The "
+"``\\s`` with quantifiers are included here instead of explicitly using the "
+"spaces as seen in the string to catch any variations of the string that "
+"might occur. The ``(?s)`` flag at the start allows ``.`` to match line "
+"breaks as well, which is needed because the text being removed spans "
+"multiple lines, and ``[^>]*`` ensures the match for the opening tag stays "
+"within a single tag. Remember to check what calibre will remove to make sure"
+" you don't remove any portions you want to keep if you test a new "
+"expression. If you only check one occurrence, you might miss a mismatch "
+"somewhere else in the text. Also note that should you accidentally remove "
+"more or fewer tags than you actually wanted to, calibre tries to repair the "
+"damaged code after doing the removal."
+msgstr "(図々しくも `このスレッド <https://www.mobileread.com/forums/showthread.php?t=75594\">`_ からパクってきました) 一部のタグも削除する必要があります。この例では、タグ ``<b class=\"calibre2\">`` で開始することをお勧めします。次に、対応する終了タグ (開始タグは ``<tag>`` で、終了タグは ``</tag>``) で終了する必要があります。このケースでは単純に次の ``</b>`` です。(これに関して不明な点があれば、優れた HTML マニュアルを参照するか、フォーラムで質問してください。) 開始タグは ``<b.*?>`` と表すことができ、終了タグは ``</b>`` で表せます。したがって ``<b.*?>.*?</b>`` を使用すると、このタグの間にあるものすべてを削除できます。しかしこの正規表現の使用はお勧めできません。なぜなら <b> タグで囲まれたもの (これは囲まれたテキストを太字にします) すべてを削除してしまうため、まず間違いなく本の一部が消えてしまうでしょう。代わりに囲まれた文字列の先頭部分も含めて、正規表現を ``(?s)<b\\b[^>]*>\\s*Generated\\s+by\\s+ABC\\s+Amber\\s+LIT.*?</b>`` とします。見えているとおりにスペースを含める代わりに、どのような文字列の組み合わせになっていてもキャッチできるよう量指定子つきの ``\\s`` が使われています。先頭の ``(?s)`` フラグにより ``.`` が改行にもマッチするようになります。削除するテキストが複数行にわたるため、これが必要です。また ``[^>]*`` によって、開始タグのマッチが 1 つのタグの中に収まるようにしています。新しい正規表現をテストするときには、削除したくないものが削除されることのないよう、calibre が何を削除するかを忘れずに確認してください。1 回の出現しか確認しないと、テキストの他の場所での食い違いを見逃す可能性があります。さらに、実際に望んだよりも多いまたは少ないタグを削除してしまうことがありますが、calibre は削除を行った後に破損したコードの修復を試みます。"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:132
+#: ../../../__w/calibre/calibre/manual/regexp.rst:136
 msgid "Adding books"
 msgstr "本の追加"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:134
+#: ../../../__w/calibre/calibre/manual/regexp.rst:138
 msgid ""
 "Another thing you can use regular expressions for is to extract metadata "
 "from filenames. You can find this feature in the \"Adding books\" part of "
@@ -433,14 +443,19 @@ msgid ""
 "the field actually matches. And also note that, when using the test field "
 "calibre provides, you need to add the file extension to your testing "
 "filename, otherwise you won't get any matches at all, despite using a "
-"working expression."
-msgstr "正規表現を使う別の用途は、ファイル名から書誌を抽出することです。この機能は環境設定の *本の追加* タブにあります。ここには特別な機能があります: 書誌フィールドにフィールド名を使用できるのです。例えば、 ``(?P<title>)`` と指定すると、calibreはこの文字列の部分を本のタイトルとして扱います。使用可能なフィールド名は、便利なテストフィールドと共にウィンドウに表示されます。例えば、 ``Classical Texts: The Divine Comedy by Dante Alighieri.mobi`` といった名前のファイルを大量にインポートするとします。（私たちは皆イタリア古典詩が大好きなので、もちろんこれは既にライブラリに入っているでしょう。）あるいは ``Science Fiction epics: The Foundation Trilogy by Isaac Asimov.epub`` といった名前のファイルをインポートするとします。書誌抽出の標準表現は ``(?P<title>.+) - (?P<author>[^_]+)`` ですので、このままでは明らかに、calibreが意味のあるデータを抽出できません。そのため、ここで有効な正規表現は ``[a-zA-Z]+: (?P<title>.+) by (?P<author>.+)`` となります。書誌フィールドのグループ内では、フィールドが実際に何に一致するかを表す正規表現を使用する必要があることに注意してください。また、calibreが提供するテストフィールドを使用する場合は、テストファイル名にファイル拡張子を追加する必要があります。そうしないと、有効な正規表現を使用しても、一致する結果が全く得られません。"
+"working expression. Note that when actually adding books, if your expression"
+" does not match a filename, calibre tries the expression ``^(?P<title>.+) - "
+"(?P<author>[^-]+)$``, which matches the filenames calibre itself creates "
+"when saving books, so a file named ``Notes - Ada Reader.txt`` will still get"
+" the title ``Notes`` and the author ``Ada Reader``. The test field does not "
+"use this fallback expression."
+msgstr "正規表現を使う別の用途は、ファイル名から書誌を抽出することです。この機能は環境設定の *本の追加* タブにあります。ここには特別な機能があります: 書誌フィールドにフィールド名を使用できるのです。例えば、 ``(?P<title>)`` と指定すると、calibreはこの文字列の部分を本のタイトルとして扱います。使用可能なフィールド名は、便利なテストフィールドと共にウィンドウに表示されます。例えば、 ``Classical Texts: The Divine Comedy by Dante Alighieri.mobi`` といった名前のファイルを大量にインポートするとします。（私たちは皆イタリア古典詩が大好きなので、もちろんこれは既にライブラリに入っているでしょう。）あるいは ``Science Fiction epics: The Foundation Trilogy by Isaac Asimov.epub`` といった名前のファイルをインポートするとします。書誌抽出の標準表現は ``(?P<title>.+) - (?P<author>[^_]+)`` ですので、このままでは明らかに、calibreが意味のあるデータを抽出できません。そのため、ここで有効な正規表現は ``[a-zA-Z]+: (?P<title>.+) by (?P<author>.+)`` となります。書誌フィールドのグループ内では、フィールドが実際に何に一致するかを表す正規表現を使用する必要があることに注意してください。また、calibreが提供するテストフィールドを使用する場合は、テストファイル名にファイル拡張子を追加する必要があります。そうしないと、有効な正規表現を使用しても、一致する結果が全く得られません。なお、実際に本を追加するとき、正規表現がファイル名に一致しない場合、calibre は ``^(?P<title>.+) - (?P<author>[^-]+)$`` という正規表現を試します。これは、calibre 自身が本を保存するときに作成するファイル名に一致します。そのため、``Notes - Ada Reader.txt`` という名前のファイルは、この場合でもタイトルが ``Notes``、著者が ``Ada Reader`` になります。テストフィールドでは、この代替の正規表現は使用されません。"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:138
+#: ../../../__w/calibre/calibre/manual/regexp.rst:147
 msgid "Bulk editing metadata"
 msgstr "書誌を一括編集"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:140
+#: ../../../__w/calibre/calibre/manual/regexp.rst:149
 msgid ""
 "The last part is regular expression :guilabel:`Search and replace` in "
 "metadata fields. You can access this by selecting multiple books in the "
@@ -456,17 +471,20 @@ msgid ""
 "\\d+ - .*`` in the title field and replacing it with ``\\1`` in the series "
 "field. See what I did there? That's a reference to the first group you're "
 "replacing the series field with. Now that you have the series all set, you "
-"only need to do another search for ``.*? -`` in the title field and replace "
-"it with ``\"\"`` (an empty string), again in the title field, and your "
-"metadata is all neat and tidy. Isn't that great? By the way, instead of "
+"only need to do another search for ``^Dune\\s+\\d+\\s+-\\s+`` in the title "
+"field and replace it with ``\"\"`` (an empty string), again in the title "
+"field, and your metadata is all neat and tidy. Anchoring the expression to "
+"the start of the title with ``^`` ensures that only the numbered series "
+"prefix is removed, so a title such as ``Dune 2 - Dune Messiah - Illustrated "
+"Edition`` keeps its subtitle. Isn't that great? By the way, instead of "
 "replacing the entire field, you can also append or prepend to the field, so,"
 " if you *wanted* the book title to be prepended with series info, you could "
 "do that as well. As you by now have undoubtedly noticed, there's a checkbox "
 "labeled :guilabel:`Case sensitive`, so you won't have to use flags to select"
 " behaviour here."
-msgstr "最後の部分は、書誌フィールドでの正規表現による :guilabel:`検索と置換` です。ライブラリで複数の本を選択し、書誌の一括編集を使用することで、この機能にアクセスできます。この機能は、ライブラリに **非常に悪い影響** を与える可能性があるため、使用する際は十分に注意してください。テストフィールドを使用して、式が意図したとおりに機能することを再確認し、本当に変更したい本のみにマークを付けてください。正規表現検索モードでは、1つのフィールドで検索し、テキストを何かに置き換え、結果を別のフィールドに書き込むことができます。実用的な例: ライブラリに、Frank Herbert の Dune シリーズの書籍があり、``Dune 1 - Dune``、``Dune 2 - Dune Messiah`` のような名前が付けられているとします。ここで、シリーズフィールドに ``Dune`` を入れたいとします。タイトルフィールドで ``(.*?) \\d+ - .*`` を検索し、シリーズフィールドで ``\\1`` に置き換えることで実行できます。何をしたかお分かりですか?これは、シリーズフィールドを置き換える最初のグループへの参照です。これでシリーズの設定がすべて完了したので、タイトルフィールドでもう一度 ``.*? -`` を検索し、 ``\"\"`` （空の文字列）に置き換えるだけで、書誌データがすべて整頓されます。素晴らしいと思いませんか？ちなみに、フィールド全体を置き換える代わりに、フィールドの先頭または末尾に追加することもできます。つまり、本のタイトルの先頭にシリーズ情報を *追加したい* 場合は、それも可能です。もうお気づきだと思いますが、 :guilabel:`大/小文字を区別` というチェックボックスがあるので、ここでフラグを使って動作を選択する必要はありません。"
+msgstr "最後の部分は、書誌フィールドでの正規表現による :guilabel:`検索と置換` です。ライブラリで複数の本を選択し、書誌の一括編集を使用することで、この機能にアクセスできます。この機能は、ライブラリに **非常に悪い影響** を与える可能性があるため、使用する際は十分に注意してください。テストフィールドを使用して、式が意図したとおりに機能することを再確認し、本当に変更したい本のみにマークを付けてください。正規表現検索モードでは、1つのフィールドで検索し、テキストを何かに置き換え、結果を別のフィールドに書き込むことができます。実用的な例: ライブラリに、Frank Herbert の Dune シリーズの書籍があり、``Dune 1 - Dune``、``Dune 2 - Dune Messiah`` のような名前が付けられているとします。ここで、シリーズフィールドに ``Dune`` を入れたいとします。タイトルフィールドで ``(.*?) \\d+ - .*`` を検索し、シリーズフィールドで ``\\1`` に置き換えることで実行できます。何をしたかお分かりですか?これは、シリーズフィールドを置き換える最初のグループへの参照です。これでシリーズの設定がすべて完了したので、タイトルフィールドでもう一度 ``^Dune\\s+\\d+\\s+-\\s+`` を検索し、 ``\"\"`` （空の文字列）に置き換えるだけで、書誌データがすべて整頓されます。``^`` で式をタイトルの先頭に固定することで、番号付きのシリーズのプレフィックスだけが削除されるため、``Dune 2 - Dune Messiah - Illustrated Edition`` のようなタイトルではサブタイトルが残ります。素晴らしいと思いませんか？ちなみに、フィールド全体を置き換える代わりに、フィールドの先頭または末尾に追加することもできます。つまり、本のタイトルの先頭にシリーズ情報を *追加したい* 場合は、それも可能です。もうお気づきだと思いますが、 :guilabel:`大/小文字を区別` というチェックボックスがあるので、ここでフラグを使って動作を選択する必要はありません。"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:142
+#: ../../../__w/calibre/calibre/manual/regexp.rst:151
 msgid ""
 "Well, that just about concludes the very short introduction to regular "
 "expressions. Hopefully I'll have shown you enough to at least get you "
@@ -475,7 +493,7 @@ msgid ""
 "<https://docs.python.org/library/re.html>`_."
 msgstr "さて、これで正規表現のごく簡単な紹介は終わりです。願わくば紹介した内容が、少なくとも自分で学び続けることができるに足るものでありますように。 `Python documentation for regexps <https://docs.python.org/library/re.html>`_ から始めるとよいでしょう。"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:144
+#: ../../../__w/calibre/calibre/manual/regexp.rst:153
 msgid ""
 "One last word of warning, though: Regexps are powerful, but also really easy"
 " to get wrong. calibre provides really great testing possibilities to see if"
@@ -485,47 +503,47 @@ msgid ""
 "learn from it."
 msgstr "ただし最後にひとつだけ警告しておきます。正規表現は強力ですが、同時にまた非常に簡単に間違いを引き起こすものでもあります。calibre は正規表現が期待どおりに動くかどうか確認するために、すばらしいテストツールを用意しています。それを利用してください。自分の足を撃ち抜くような真似はしないでください。(この表現、素敵でしょう…) けれどももし、警告があったにもかかわらず足 (または身体のどこか他の部分) にケガを負ってしまった場合には、そこから学ぶよう努めてください。"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:148
+#: ../../../__w/calibre/calibre/manual/regexp.rst:157
 msgid "Quick reference"
 msgstr "クイックリファレンス"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:156
+#: ../../../__w/calibre/calibre/manual/regexp.rst:165
 msgid "Credits"
 msgstr "謝辞"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:158
+#: ../../../__w/calibre/calibre/manual/regexp.rst:167
 msgid "Thanks for helping with tips, corrections and such:"
 msgstr "ヒントや修正などの助力に感謝します。"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:160
+#: ../../../__w/calibre/calibre/manual/regexp.rst:169
 msgid "ldolse"
 msgstr "ldolse"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:161
+#: ../../../__w/calibre/calibre/manual/regexp.rst:170
 msgid "kovidgoyal"
 msgstr "kovidgoyal"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:162
+#: ../../../__w/calibre/calibre/manual/regexp.rst:171
 msgid "chaley"
 msgstr "chaley"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:163
+#: ../../../__w/calibre/calibre/manual/regexp.rst:172
 msgid "dwanthny"
 msgstr "dwanthny"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:164
+#: ../../../__w/calibre/calibre/manual/regexp.rst:173
 msgid "kacir"
 msgstr "kacir"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:165
+#: ../../../__w/calibre/calibre/manual/regexp.rst:174
 msgid "Starson17"
 msgstr "Starson17"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:166
+#: ../../../__w/calibre/calibre/manual/regexp.rst:175
 msgid "Orpheu"
 msgstr "Orpheu"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:168
+#: ../../../__w/calibre/calibre/manual/regexp.rst:177
 msgid ""
 "For more about regexps see `The Python User Manual "
 "<https://docs.python.org/library/re.html>`_. The actual regular expression "

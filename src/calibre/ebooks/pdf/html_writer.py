@@ -989,18 +989,6 @@ def all_glyph_ids_in_w_arrays(arrays: Iterable[WArray], as_set: bool = False) ->
     return ans if as_set else sorted(ans)
 
 
-def fonts_are_identical(fonts: Iterable[PDFFont]) -> bool:
-    sentinel = object()
-    for key in ('ToUnicode', 'Data', 'W', 'W2'):
-        prev_val = sentinel
-        for f in fonts:
-            val = f[key]
-            if prev_val is not sentinel and prev_val != val:
-                return False
-            prev_val = val
-    return True
-
-
 def merge_font_files(fonts: list[PDFFont], log: Log) -> tuple[bytes, tuple[tuple[int, int], ...]]:
     # As of Qt 5.15.1 Chromium has switched to harfbuzz and dropped sfntly. It
     # now produces font descriptors whose W arrays don't match the glyph width
@@ -1155,7 +1143,8 @@ def add_header_footer(
         pagenums: list[int] = []
         for level, child in iterator:
             pdf_loc = getattr(child, 'pdf_loc', None)
-            if pdf_loc is not None and pdf_loc.pagenum > 0:
+            # Multiple sections starting on the same page count as one
+            if pdf_loc is not None and pdf_loc.pagenum > 0 and (not pagenums or pagenums[-1] != pdf_loc.pagenum):
                 pagenums.append(pdf_loc.pagenum)
         stack: list[tuple[int, int]] = []
         for i, pagenum in enumerate(pagenums):
@@ -1233,7 +1222,13 @@ def add_header_footer(
         template = template.replace('_WIDTH_PIXELS_', str(div_width_px))
         template = template.replace('_HEIGHT_PIXELS_', str(pt_to_px(height)))
         troot = parse(template, namespace_elements=True)
-        ans = last_tag(troot)[0]
+        tbody = last_tag(troot)
+        if len(tbody) == 1 and not (tbody.text or '').strip() and not (tbody[0].tail or '').strip():
+            ans = tbody[0]
+        else:
+            # Wrap multiple top level elements or bare text so that nothing is lost
+            ans = m('div', tbody.text)
+            ans.extend(list(tbody))
         style = ans.get('style') or ''
         style = (
             f'margin: 0; padding: 0; height: {height}pt; border-width: 0;display: flex; align-items: center; overflow: hidden; background-color: unset;'
@@ -1387,6 +1382,8 @@ def convert(
             tocdoc = data_as_pdf_doc(data)
             page_margins_map.extend(repeat(resolve_margins(None, page_layout), tocdoc.page_count()))
             pdf_doc.append(tocdoc)
+            if pdf_doc.page_count() > len(page_number_display_map):
+                page_number_display_map = get_page_number_display_map(manager, opts, pdf_doc.page_count(), log)
 
     report_progress(0.7, _('Rendered all HTML as PDF'))
 

@@ -22,19 +22,19 @@ The simplest form of selection is to select tags by name. For example,
 suppose you want to select all the ``<h2>`` tags in a document. The XPath
 query for this is simply::
 
-    //h:h2        (Selects all <h2> tags)
+    //h:h2
 
 The prefix `//` means *search at any level of the document*. Now suppose you
 want to search for ``<span>`` tags that are inside ``<a>`` tags. That can be
 achieved with::
 
-    //h:a/h:span    (Selects <span> tags inside <a> tags)
+    //h:a/h:span
 
 If you want to search for tags at a particular level in the document, change
-the prefix::
+the prefix. For example, to select ``<p>`` tags that are children of ``<div>`` tags
+that are children of the ``<body>`` tag::
 
-    /h:body/h:div/h:p (Selects <p> tags that are children of <div> tags that are
-                 children of the <body> tag)
+    /h:html/h:body/h:div/h:p
 
 This will match only ``<p>A very short e-book to demonstrate the use of XPath.</p>``
 in the :ref:`sample_ebook` but not any of the other ``<p>`` tags. The ``h:`` prefix
@@ -48,27 +48,38 @@ a test that is used to select tags. Tests can be arbitrarily powerful and as
 this tutorial progresses, you will see more powerful examples. A predicate
 is created by enclosing the test expression in square brackets::
 
-//*[name()='h1' or name()='h2']
+    //*[self::h:h1 or self::h:h2]
 
 There are several new features in this XPath expression. The first is the use
 of the wildcard ``*``. It means *match any tag*. Now look at the test expression
-``name()='h1' or name()='h2'``. :term:`name()` is an example of a *built-in function*.
-It simply evaluates to the name of the tag. So by using it, we can select tags
-whose names are either `h1` or `h2`. Note that the :term:`name()` function
-ignores namespaces so that there is no need for the ``h:`` prefix.
-XPath has several useful built-in functions. A few more will be introduced in this tutorial.
+``self::h:h1 or self::h:h2``. ``self::h:h1`` is true when the tag being tested is
+itself an ``<h1>`` tag, so the predicate selects tags that are either `h1` or `h2`.
+Note that the ``h:`` prefix is needed here, just as in the earlier examples.
+
+You might be tempted to use the built-in function :term:`name()` for this
+instead, as in ``name()='h1'``. However, :term:`name()` evaluates to the name of
+the tag *as written in the document*, which can include a namespace prefix, such
+as ``x:h1``, so such tests can miss tags. XPath has several useful built-in
+functions. A few more will be introduced in this tutorial.
 
 Selecting by attributes
 -----------------------
 
-To select tags based on their attributes, the use of predicates is required::
+To select tags based on their attributes, the use of predicates is required.
+To select all tags that have a ``style`` attribute::
 
-    //*[@style]              (Select all tags that have a style attribute)
-    //*[@class="chapter"]    (Select all tags that have class="chapter")
-    //h:h1[@class="bookTitle"] (Select all h1 tags that have class="bookTitle")
+    //*[@style]
+
+To select all tags that have ``class="chapter"``::
+
+    //*[@class="chapter"]
+
+To select all ``<h1>`` tags that have ``class="bookTitle"``::
+
+    //h:h1[@class="bookTitle"]
 
 Here, the ``@`` operator refers to the attributes of the tag. You can use some
-of the `XPath built-in functions`_ to perform more sophisticated
+of the :ref:`XPath built-in functions <xpath-built-in-functions>` to perform more sophisticated
 matching on attribute values.
 
 .. note::
@@ -86,10 +97,10 @@ Selecting by tag content
 ------------------------
 
 Using XPath, you can even select tags based on the text they contain. The best way to do this is
-to use the power of *regular expressions* via the built-in function :term:`re:test()`::
+to use the power of *regular expressions* via the built-in function :term:`re:test()`.
+For example, to select ``<h2>`` tags that contain the words chapter or section::
 
-    //h:h2[re:test(., 'chapter|section', 'i')] (Selects <h2> tags that contain the words chapter or
-                                              section)
+    //h:h2[re:test(., '\b(chapter|section)\b', 'i')]
 
 Here the ``.`` operator refers to the contents of the tag, just as the ``@`` operator referred
 to its attributes.
@@ -102,13 +113,16 @@ Sample e-book
 .. literalinclude:: xpath.xhtml
     :language: html
 
+.. _xpath-built-in-functions:
+
 XPath built-in functions
 ------------------------
 
 .. glossary::
 
     name()
-        The name of the current tag.
+        The name of the current tag, as written in the document. Note that this
+        can include a namespace prefix, for example: ``x:h1``.
 
     contains()
         ``contains(s1, s2)`` returns `true` if s1 contains s2.

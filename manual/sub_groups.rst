@@ -71,6 +71,16 @@ A hierarchy of 'things' is built by creating an item consisting of phrases separ
 .. image:: images/sg_genre.jpg
     :align: center
 
+The period is the default separator between the levels of a hierarchy. If the
+names of your genres contain periods, for example "Biography.Leaders.U.S.A.",
+or you use a hierarchy that is written with another separator, such as the
+BISAC subject headings "FICTION / Fantasy / Urban", you can choose a different
+separator for the column in :guilabel:`Preferences -> Look & feel -> Tag browser
+-> Hierarchy and searching`, below the list of hierarchical categories. The
+separator is used everywhere the hierarchy matters: in the Tag browser, the
+completion of values when editing metadata, hierarchical searches and the
+Content server.
+
 After doing the above, you see in the Tag browser:
 
 .. image:: images/sg_tb.jpg
@@ -90,22 +100,26 @@ Searching
 .. image:: images/sg_search.jpg
     :align: center
 
-The easiest way to search for genres is using the Tag browser, clicking on the genre you wish to see. Clicking on a genre with children will show you books with that genre and all child genres. However, this might bring up a question. Just because a genre has children doesn't mean that it isn't a genre in its own right. For example, a book can have the genre "History" but not "History.Military". How do you search for books with only "History"?
+The easiest way to search for genres is using the Tag browser, clicking on the genre you wish to see. With the default search order, clicking a genre name once finds books assigned that exact genre. Clicking it again includes all its sub-genres. If books are assigned only to sub-genres, the first click can find no books. This is because a genre with children is still a genre in its own right. For example, a book can have the genre "History" but not "History.Military".
 
 The Tag browser search mechanism knows if an item has children. If it does, clicking on the item cycles through 5 searches instead of the normal three. The first is the normal green plus, which shows you books with that genre only (e.g., History). The second is a doubled plus (shown above), which shows you books with that genre and all sub-genres (e.g., History and History.Military). The third is the normal red minus, which shows you books without that exact genre. The fourth is a doubled minus, which shows you books without that genre or sub-genres. The fifth is back to the beginning, no mark, meaning no search.
 
 Restrictions
 ---------------
 
-If you search for a genre then create a saved search for it, you can use the 'restrict to' box to create a Virtual library of books with that genre. This is useful if you want to do other searches within the genre or to manage/update metadata for books in the genre. Continuing our example, you can create a Saved search named 'History.Japanese' by first clicking on the genre Japanese in the Tag browser to get a search into the search field, entering History.Japanese into the saved search field, then pushing the "Save search" button (the green box with the white plus, on the right-hand side).
+If you search for a genre then create a saved search for it, you can use it as
+an additional restriction on the current Virtual library. This is useful if you
+want to do other searches within the genre or to manage/update metadata for
+books in the genre. Continuing our example, you can create a Saved search named
+'History.Japanese' as follows:
 
-.. image:: images/sg_restrict.jpg
-    :align: center
+    #. Click on the genre Japanese in the Tag browser to get a search into the search field.
+    #. Click the :guilabel:`Saved searches` button next to the Search bar and choose :guilabel:`Add Saved search`.
+    #. Enter History.Japanese as the name, check the search expression and click :guilabel:`OK`.
 
-After creating the saved search, you can use it as a restriction.
-
-.. image:: images/sg_restrict2.jpg
-    :align: center
+After creating the saved search, you can use it as a restriction by clicking the
+:guilabel:`Virtual library` button, choosing :guilabel:`Additional restriction`
+and then the saved search. See :ref:`virtual_libraries` for details.
 
 Useful template functions
 -------------------------
@@ -116,4 +130,8 @@ Useful template functions
 
     {#genre:subitems(0,1)||/}{title} - {authors}
 
-See :ref:`The template language <templatelangcalibre>` for more information about templates and the :func:`subitems` function.
+If the column uses a separator other than the period, give it as the fourth
+argument, as in ``{#genre:subitems(0,1, / )||/}`` or, in General Program Mode,
+``subitems($#genre, 0, 1, ' / ')``.
+
+See :ref:`The template language <templatelangcalibre>` for more information about templates and the :ref:`ff_subitems` function.

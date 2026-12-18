@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     type Rule = tuple[re.Pattern[str], str | Callable[[re.Match[str]], str]]
 
 XMLDECL_RE = re.compile(r'^\s*<[?]xml.*?[?]>')
+TAG_RE = re.compile(r'(<[^>]*>)')
 SVG_NS = 'http://www.w3.org/2000/svg'
 XLINK_NS = 'http://www.w3.org/1999/xlink'
 
@@ -50,26 +51,39 @@ LIGATURES = {
     'ﬂ': 'fl',
     'ﬃ': 'ffi',
     'ﬄ': 'ffl',
-    'ﬅ': 'ft',
+    'ﬅ': 'st',
     'ﬆ': 'st',
 }
 
-_ligpat = re.compile('|'.join(LIGATURES))
+LIGATURE_ENTITIES = {
+    'fflig': 'ﬀ',
+    'filig': 'ﬁ',
+    'fllig': 'ﬂ',
+    'ffilig': 'ﬃ',
+    'ffllig': 'ﬄ',
+}
+# Match ligatures as literal characters as well as numeric and named character references
+_ligpat = re.compile(
+    '|'.join(LIGATURES)
+    + '|&#(?:0*(?P<dec>{})|[xX]0*(?P<hex>(?i:{})));'.format('|'.join(str(ord(x)) for x in LIGATURES), '|'.join(f'{ord(x):x}' for x in LIGATURES))
+    + '|&(?P<name>{});'.format('|'.join(LIGATURE_ENTITIES))
+)
+
+
+def expand_ligature(m: re.Match[str]) -> str:
+    if (dec := m.group('dec')) is not None:
+        return LIGATURES[chr(int(dec))]
+    if (hx := m.group('hex')) is not None:
+        return LIGATURES[chr(int(hx, 16))]
+    if (name := m.group('name')) is not None:
+        return LIGATURES[LIGATURE_ENTITIES[name]]
+    return LIGATURES[m.group()]
 
 
 def sanitize_head(match: re.Match[str]) -> str:
     x = match.group(1).strip()
     x = _span_pat.sub('', x)
     return f'<head>\n{x}\n</head>'
-
-
-def chap_head(match: re.Match[str]) -> str:
-    chap = match.group('chap')
-    title = match.group('title')
-    if not title:
-        return '<h1>' + chap + '</h1><br/>\n'
-    else:
-        return '<h1>' + chap + '</h1>\n<h3>' + title + '</h3>\n'
 
 
 def wrap_lines(match: re.Match[str]) -> str:
@@ -635,7 +649,7 @@ class HTMLPreProcessor:
         start_rules = []
 
         if not getattr(self.extra_opts, 'keep_ligatures', False):
-            html = _ligpat.sub(lambda m: LIGATURES[m.group()], html)
+            html = _ligpat.sub(expand_ligature, html)
 
         user_sr_rules = {}
         # Function for processing search and replace
@@ -771,8 +785,13 @@ class HTMLPreProcessor:
 
             unihandecoder = get_udc()
             mr = MReplace(data={'«': '&lt;' * 3, '»': '&gt;' * 3})
-            html = mr.mreplace(html)
-            html = unihandecoder.decode(html)
+            # Only transliterate text outside of tags so that link targets,
+            # ids and other attribute values are not changed, which could make
+            # distinct values identical
+            parts = TAG_RE.split(html)
+            for i in range(0, len(parts), 2):
+                parts[i] = unihandecoder.decode(mr.mreplace(parts[i]))
+            html = ''.join(parts)
 
         if getattr(self.extra_opts, 'enable_heuristics', False):
             from calibre.ebooks.conversion.utils import HeuristicProcessor

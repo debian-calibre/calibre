@@ -9,11 +9,10 @@ from calibre.ebooks.metadata import title_sort
 from calibre.ebooks.metadata.book.base import Metadata
 from calibre.ebooks.metadata.book.json_codec import JsonCodec
 from calibre.utils.date import utcnow
-from calibre.utils.icu import lower as icu_lower
 from calibre.utils.localization import _
 
 if TYPE_CHECKING:
-    from calibre.devices.mtp.filesystem_cache import FileOrFolder, ObjectId
+    from calibre.devices.mtp.filesystem_cache import ObjectId
 
 
 class BookList(BL):
@@ -45,12 +44,11 @@ class Book(Metadata):
         Metadata.__init__(self, _('Unknown'), other=other)
         self.storage_id, self.lpath = storage_id, lpath
         self.lpath = self.path = self.lpath.replace(os.sep, '/')
-        self.mtp_relpath = tuple(icu_lower(x) for x in self.lpath.split('/'))
+        # Must be lower cased exactly as FileOrFolder.mtp_relpath is, not with
+        # the locale dependent icu_lower, so that matching works in all locales
+        self.mtp_relpath = tuple(x.lower() for x in self.lpath.split('/'))
         self.datetime = utcnow().timetuple()
         self.thumbail = None
-
-    def matches_file(self, mtp_file: FileOrFolder) -> bool:
-        return self.storage_id == mtp_file.storage_id and self.mtp_relpath == mtp_file.mtp_relpath
 
     def __eq__(self, other: object) -> bool:
         return isinstance(other, self.__class__) and (self.storage_id == other.storage_id and self.mtp_relpath == other.mtp_relpath)

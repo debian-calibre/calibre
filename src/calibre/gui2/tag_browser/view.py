@@ -15,7 +15,6 @@ from qt.core import (
     QApplication,
     QBrush,
     QColor,
-    QCursor,
     QDialog,
     QDrag,
     QFont,
@@ -34,7 +33,6 @@ from qt.core import (
     QStyleOptionViewItem,
     Qt,
     QTimer,
-    QToolTip,
     QTreeView,
     QWidget,
     pyqtSignal,
@@ -759,10 +757,12 @@ class TagsView(QTreeView):  # {{{
                 assert index is None or isinstance(index, QModelIndex)
                 if category is None:
                     if index is not None:
-                        tag = self._model.get_node(index).tag
-                        current_item = tag.original_name
-                        count = tag.count
-                        avg_rating = tag.avg_rating
+                        node = self._model.get_node(index)
+                        current_item = node.tag.original_name
+                        count = node.item_count
+                        avg_rating = node.average_rating
+                        if avg_rating is None:
+                            avg_rating = ''
                     else:
                         current_item = _('No value available')
                         count = ''
@@ -1788,12 +1788,6 @@ class TagsView(QTreeView):  # {{{
                     return True
                 return self.has_unexpanded_children(dex)
         return False
-
-    def collapse_menu_hovered(self, action: QAction) -> None:
-        tip = action.toolTip()
-        if tip == '*':
-            tip = ''
-        QToolTip.showText(QCursor.pos(), tip)
 
     def dragMoveEvent(self, event: QDragMoveEvent | None) -> None:
         QTreeView.dragMoveEvent(self, event)

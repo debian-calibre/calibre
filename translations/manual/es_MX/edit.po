@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-17 16:44+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2016-02-29 11:58+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Spanish (Mexico) (http://app.transifex.com/calibre/calibre/language/es_MX/)\n"
@@ -509,10 +509,20 @@ msgid ""
 msgstr "Cualquier problema que se encuentre se mostrará en una lista clara y fácil de usar. Al pulsar sobre cualquier entrada de la lista se mostrará más información sobre el error y se le dará la opción de corregirlo automáticamente si es posible. También puede pulsar dos veces sobre un error para abrir la ubicación del error en un editor, para que pueda corregirlo a mano."
 
 #: ../../../__w/calibre/calibre/manual/edit.rst:339
+msgid ""
+"If there is a type of problem you do not care about, click the "
+":guilabel:`Skip problems of this type` link in the help for that error. All "
+"problems of that type will no longer be reported. When some types of "
+"problems are being skipped, an entry at the bottom of the list says so. "
+"Click it to see the list of skipped problem types and un-skip any of them. "
+"Errors that prevent the book from being parsed cannot be skipped."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:346
 msgid "Some of the checks performed are:"
 msgstr "Algunas de las comprobaciones realizadas son:"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:341
+#: ../../../__w/calibre/calibre/manual/edit.rst:348
 msgid ""
 "Malformed HTML markup. Any HTML markup that does not parse as well-formed "
 "XML is reported. Correcting it will ensure that your markup works as "
@@ -523,7 +533,7 @@ msgid ""
 "which is highly fault tolerant and then converting to well formed XML."
 msgstr "Código HTML defectuoso. Todo código HTML que no puede procesarse como XML correcto se muestra en un informe. Al corregirlo se asegurará de que funciona como se pretende en todos los contextos. calibre puede también corregir automáticamente estos errores, pero la corrección automática puede tener efectos inesperados en ocasiones, así que úsela con precaución. Como siempre, se creará un hito antes de la corrección automática, por lo que es fácil deshacer los cambios. La corrección automática funciona procesando el código con el algoritmo HTML5, que tolera muchos errores, y convirtiéndolo luego a XML correcto."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:350
+#: ../../../__w/calibre/calibre/manual/edit.rst:357
 msgid ""
 "Malformed or unknown CSS styles. Any CSS that is not valid or that has "
 "properties not defined in the CSS 2.1 standard (plus a few from CSS 3) are "
@@ -531,36 +541,52 @@ msgid ""
 "<style> tags in HTML files."
 msgstr "Estilos CSS defectuosos o desconocidos. Cualquier CSS que no sea válido o que tenga propiedades no definidas según el estándar CSS 2.1 (más algunas de CSS 3) aparece en el informe. Se comprueba el código CSS de todas las hojas de estilo, atributos de ``style`` en línea y las etiquetas ``<style>`` en los archivos HTML."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:355
+#: ../../../__w/calibre/calibre/manual/edit.rst:362
 msgid ""
 "Broken links. Links that point to files inside the book that are missing are"
 " reported."
 msgstr "Enlaces rotos. Se informa de los enlaces que apuntan a archivos en el libro que no existen."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:358
+#: ../../../__w/calibre/calibre/manual/edit.rst:365
 msgid ""
 "Unreferenced files. Files in the book that are not referenced by any other "
 "file or are not in the spine are reported."
 msgstr "Archivos sin referencias. Se muestran los archivos en el libro que no están referenciados por ningún otro archivo o no están en el lomo."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:361
+#: ../../../__w/calibre/calibre/manual/edit.rst:368
 msgid ""
 "Various common problems in OPF files such as duplicate spine or manifest "
 "items, broken idrefs or meta cover tags, missing required sections and so "
 "on."
 msgstr "Varios problemas comunes en archivos OPF tales como elementos del manifiesto o lomo duplicados, idrefs o etiquetas meta de portadas rotos, secciones requeridas ausentes, etc."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:365
+#: ../../../__w/calibre/calibre/manual/edit.rst:372
 msgid ""
 "Various compatibility checks for known problems that can cause the book to "
 "malfunction on reader devices."
 msgstr "Se ralizan distintas comprobaciones de compatibilidad relativas a problemas conocidos que pueden provocar un mal funcionamiento del libro electrónico en dispositivos de lectura."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:369
+#: ../../../__w/calibre/calibre/manual/edit.rst:375
+msgid ""
+"Accessibility problems, based on the `EPUB Accessibility "
+"<https://www.w3.org/TR/epub-a11y-11/>`_ specification. Images, including SVG"
+" images, without alternative text, HTML files that do not specify their "
+"language and headings that skip levels are reported. For EPUB 3 books, "
+"missing accessibility metadata and elements whose ``epub:type`` has a "
+"corresponding ARIA role, such as ``doc-noteref`` for ``noteref``, but that "
+"do not have a ``role`` attribute, are also reported. Screen readers rely on "
+"the ``role`` attribute, not ``epub:type``. The language of the HTML files "
+"can be set automatically to the language of the book and the missing roles "
+"can be added automatically. These checks are only run if you turn on the "
+":guilabel:`Check for accessibility problems` option below the list of "
+"problems."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:390
 msgid "Adding a cover"
 msgstr "Añadir una portada"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:371
+#: ../../../__w/calibre/calibre/manual/edit.rst:392
 msgid ""
 "You can easily add a cover to the book via :guilabel:`Tools->Add cover`. "
 "This allows you to either choose an existing image in the book as the cover "
@@ -571,11 +597,11 @@ msgid ""
 "the OPF."
 msgstr "Puede añadir fácilmente una portada al libro por medio de :guilabel:`Herramientas > Añadir portada`. Esto le permite elegir una imagen existente en el libro como la portada o importar una nueva imagen al libro y hace que sea la portada. Al modificar archivos EPUB, el contenedor HTML para la portada se genera de forma automática. Si se encuentra una portada existente en el libro, se sustituye. La herramienta también se encarga automáticamente de marcar correctamente los archivos de la portada como portadas en el OPF."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:380
+#: ../../../__w/calibre/calibre/manual/edit.rst:401
 msgid "Embedding referenced fonts"
 msgstr "Incrustar tipos de letra referenciados"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:382
+#: ../../../__w/calibre/calibre/manual/edit.rst:403
 msgid ""
 "Accessed via :guilabel:`Tools->Embed reference fonts`, this tool finds all "
 "fonts referenced in the book and if they are not already embedded, searches "
@@ -584,11 +610,11 @@ msgid ""
 "licensed fonts, before doing this."
 msgstr "Se accede a través de :guilabel:`Herramientas > Incrustar tipos de letra referenciados`, esta herramienta busca todos los tipos de letra referenciados en el libro y si no están ya incrustados, los busca en el equipo y los incrusta en el el libro, si los encuentra. Haga el favor de asegurarse de que tiene los permisos necesarios para incrustar tipos de letra con licencia comercial antes de hacerlo."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:389
+#: ../../../__w/calibre/calibre/manual/edit.rst:410
 msgid "Subsetting embedded fonts"
 msgstr "Reducir tipos de letra incrustados"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:391
+#: ../../../__w/calibre/calibre/manual/edit.rst:412
 msgid ""
 "Accessed via :guilabel:`Tools->Subset embedded fonts`, this tool reduces all"
 " the fonts in the book to only contain glyphs for the text actually present "
@@ -598,11 +624,11 @@ msgid ""
 "work for the new text. So do this only as the last step in your workflow."
 msgstr "Se accede a través de :guilabel:`Herramientas > Reducir tipos de letra`, esta herramienta reduce todos los tipos de letra incrustados en el libro para que contengan sólo los glifos necesarios para el texto realmente presente en el libro. Normalmente esto reduce el tamaño de los archivos de tipo de letra en alrededor del 50%. Sin embargo, tenga en cuenta que una vez reducidos los tipos de letra, si añade nuevo texto cuyos caracteres no estaban previamente presentes en el tipo de letra reducido, el tipo de letra no funcionará para el nuevo texto. Así que realice esta acción solamente en el último paso del trabajo."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:399
+#: ../../../__w/calibre/calibre/manual/edit.rst:420
 msgid "Smartening punctuation"
 msgstr "Corregir puntuación"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:401
+#: ../../../__w/calibre/calibre/manual/edit.rst:422
 msgid ""
 "Convert plain text dashes, ellipsis, quotes, multiple hyphens, etc. into "
 "their typographically correct equivalents. Note that the algorithm can "
@@ -611,40 +637,40 @@ msgid ""
 "punctuation`."
 msgstr "Convertir guiones sencillos, puntos suspensivos, comillas, guiones múltiples, etc. en sus equivalentes tipográficos correctos. Tenga en cuenta que el algoritmo a veces puede generar resultados incorrectos, especialmente cuando se encuentran comillas simples al inicio de las contracciones. Se accede a través de :guilabel: `Herramientas > Mejorar puntuación`."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:408
+#: ../../../__w/calibre/calibre/manual/edit.rst:429
 msgid "Transforming CSS properties"
 msgstr "Transformar propiedades CSS"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:410
+#: ../../../__w/calibre/calibre/manual/edit.rst:431
 msgid ""
 "Create rules to transform the styling of the book. For example, create a "
 "rule to convert all red text to green or to double the font size of all text"
 " in the book or make text of a certain font family italic, etc."
 msgstr "Crear reglas para transformar el estilo del libro. Por ejemplo, crear una regla que convierta todo el texto rojo a verde, o duplicar el tamaño de letra de todo el texto del libro, o poner en cursiva todo el texto en determinado tipo de letra, etc."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:414
+#: ../../../__w/calibre/calibre/manual/edit.rst:435
 msgid ""
 "Creating the rules is simple, the rules follow a natural language format, "
 "that looks like:"
 msgstr "Crear las reglas es sencillo, las reglas tienen un formato de idioma natural, de esta manera:"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:417
+#: ../../../__w/calibre/calibre/manual/edit.rst:438
 msgid "If the property *color* is *red* *change* it to *green*"
 msgstr "Si la propiedad *color* es *red* *cambiar* a *verde*"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:418
+#: ../../../__w/calibre/calibre/manual/edit.rst:439
 msgid "If the property *font-size* is *any value* *multiply* the value by *2*"
 msgstr "Si la propiedad *font-size* es *cualquier valor* *multiplicar* el valor por *2*"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:420
+#: ../../../__w/calibre/calibre/manual/edit.rst:441
 msgid "Accessed via :guilabel:`Tools->Transform styles`."
 msgstr "Se accede a través de :guilabel:`Herramientas > Transformar estilos`."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:423
+#: ../../../__w/calibre/calibre/manual/edit.rst:444
 msgid "Removing unused CSS rules"
 msgstr "Eliminar reglas CSS sin usar"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:425
+#: ../../../__w/calibre/calibre/manual/edit.rst:446
 msgid ""
 "Remove all unused CSS rules from stylesheets and <style> tags. Some books "
 "created from production templates can have a large number of extra CSS rules"
@@ -653,11 +679,11 @@ msgid ""
 " unused CSS`."
 msgstr "Eliminar todas las reglas sin usar de las hojas de estilo y etiquetas <style>. Algunos libros creados a partir de plantillas de producción pueden contener un gran número de reglas CSS innecesarias que no afectan a ningún contenido del libro. Estas reglas adicionales pueden ralentizar los lectores, que necesitan procesarlas todas. Accesible en :guilabel:`Herramientas > Eliminar CSS sin usar`."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:432
+#: ../../../__w/calibre/calibre/manual/edit.rst:453
 msgid "Fixing HTML"
 msgstr "Corregir HTML"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:434
+#: ../../../__w/calibre/calibre/manual/edit.rst:455
 msgid ""
 "This tool simply converts HTML that cannot be parsed as XML into well-formed"
 " XML. It is very common in e-books to have non-well-formed XML, so this tool"
@@ -669,11 +695,11 @@ msgid ""
 " the HTML. Accessed via :guilabel:`Tools->Fix HTML`."
 msgstr "Esta herramienta no hace más que convertir un HTML que no puede procesarse como XML a XML correcto. Es muy frecuente que los libros electrónicos contengan XML defectuoso, por lo que que esta herramienta automatiza la corrección de dicho código. La herramienta funciona procesando el HTML con el algoritmo HTML5 (el algoritmo usado en todos los navegadores modernos) y convirtiendo el resultado en XML. Tenga en cuenta que la corrección automática puede tener a veces resultados contraintuitivos. Si lo prefiere, puede usar la herramienta :guilable:`Comprobar libro`, discutida anteriormente, para buscar y corregir manualmente problemas en el HTML. Se activa en :guilabel:`Herramientas > Corregir HTML`."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:444
+#: ../../../__w/calibre/calibre/manual/edit.rst:465
 msgid "Beautifying files"
 msgstr "Embellecer archivos"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:446
+#: ../../../__w/calibre/calibre/manual/edit.rst:467
 msgid ""
 "This tool is used to auto-format all HTML and CSS files so that they \"look "
 "pretty\". The code is auto-indented so that it lines up nicely, blank lines "
@@ -683,7 +709,7 @@ msgid ""
 "then run beautify.  Accessed via :guilabel:`Tools->Beautify all files`."
 msgstr "Esta herramienta se utiliza para dar formato automático a todos los archivos HTML y CSS para que «se vean atractivos». El código se sangra automáticamente para que esté bien alineado, se insertan líneas en blanco donde sea apropiado, etc. Tenga en cuenta que este embellecimiento también corrige automáticamente código HTML o CSS incorrecto. Por lo tanto, si no quiere que se lleve a cabo ninguna corrección automática, utilice primero la herramienta :guilabel:`Comprobar libro` para corregir todos los problemas y sólo entonces ejecute esta acción. Se accede a través de :guilabel:`Herramientas > Embellecer todos los archivos`."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:454
+#: ../../../__w/calibre/calibre/manual/edit.rst:475
 msgid ""
 "In HTML any text can have significant whitespace, via the CSS white-space "
 "directive. Therefore, beautification could potentially change the rendering "
@@ -697,11 +723,11 @@ msgid ""
 "Tidy <https://infohound.net/tidy/>`_."
 msgstr "En HTML, cualquier texto puede tener espacios significativos por medio de la directriz CSS «white-space». Por lo tanto, el embellecimiento puede alterar potencialmente cómo se muestra el HTML. Para evitarlo tanto como sea posible, el algoritmo de embellecimiento sólo modifica etiquetas de bloque que contienen otras etiquetas de bloque. Por ejemplo, el texto dentro de una etiqueta <p> no verá sus espacios alterados. Pero una etiqueta <body> que contiene sólo etiquetas <p> y <div> será embellecida. Esto significa que a veces un archivo concreto no se verá afectado por el embellecimiento al no tener etiquetas de bloque que cumplan las condiciones. En tales casos puede probar otras herramientas de embellecimiento que toman menos precauciones, como: `HTML Tidy <https://infohound.net/tidy/>`_."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:467
+#: ../../../__w/calibre/calibre/manual/edit.rst:488
 msgid "Inserting an inline Table of Contents"
 msgstr "Insertar un índice en línea"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:469
+#: ../../../__w/calibre/calibre/manual/edit.rst:490
 msgid ""
 "Normally in e-books, the Table of Contents is separate from the main text "
 "and is typically accessed via a special Table of Contents button/menu in the"
@@ -710,7 +736,7 @@ msgid ""
 "generated based on the currently defined Table of Contents."
 msgstr "Normalmente en los libros electrónicos, el índice es independiente del texto principal y por lo general se accede a través de un botón o menú de índice en el dispositivo de lectura. También puede hacer que calibre genere automáticamente un índice que sea parte del texto del libro. Éste se genera de acuerdo al índice actualmente ya definido."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:475
+#: ../../../__w/calibre/calibre/manual/edit.rst:496
 msgid ""
 "If you use this tool multiple times, each invocation will cause the "
 "previously created inline Table of Contents to be replaced. The tool can be "
@@ -718,11 +744,11 @@ msgid ""
 "Contents`."
 msgstr "Si utiliza esta herramienta varias veces, en cada ocasión se sustituirá el Índice creado previamente. La herramienta está accesible en :guilabel:`Herramientas > Índice > Insertar un Índice explícito`."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:480
+#: ../../../__w/calibre/calibre/manual/edit.rst:501
 msgid "Setting Semantics"
 msgstr "Establecer conceptos"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:482
+#: ../../../__w/calibre/calibre/manual/edit.rst:503
 msgid ""
 "This tool is used to set *semantics* in EPUB files. Semantics are simply, "
 "links in the OPF file that identify certain locations in the book as having "
@@ -733,11 +759,79 @@ msgid ""
 "semantics`."
 msgstr "Esta herramienta se usa para establecer *conceptos* en archivos EPUB. Los conceptos son simplemente enlaces en el archivo OPF que identifican ciertas ubicaciones en el archivo con ciertos significados. Puede usarlos para identificar el prefacio, dedicatoria, portada, índice, etc. Elija el tipo de concepto que quiere especificar y luego seleccione la ubicación del libro adonde debe apuntar el enlace. A esta herramienta se accede a través de :guilabel:`Herramientas > Establecer concepto`."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:490
+#: ../../../__w/calibre/calibre/manual/edit.rst:511
+msgid "Making the book accessible"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:513
+msgid ""
+"This tool helps make the book accessible to readers with disabilities, such "
+"as people using screen readers. It can be accessed via "
+":guilabel:`Tools->Accessibility` and has three tabs:"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:517
+msgid ":guilabel:`Language`"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:518
+msgid ""
+"Set the languages of the book. Screen readers and text-to-speech engines use"
+" the language to pronounce the text correctly. You can also set the language"
+" of the HTML files in the book to the main language of the book, either only"
+" for the files that do not specify a language or for all files."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:523
+msgid ":guilabel:`Image descriptions`"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:524
+msgid ""
+"Images should have a description, called *alternative text*, for readers who"
+" cannot see them. This lists every image in the book, in reading order, "
+"including SVG images inside the HTML files, along with its current "
+"description, so you can add or change descriptions for all of them in one "
+"place. The description of an SVG image is stored in its ``<title>`` element,"
+" or its ``aria-label`` attribute if it already has one. Selecting an image "
+"shows a larger preview along with the text near the image in the book, to "
+"help you describe it. Images that are purely decorative, such as ornaments "
+"and scene separators, should be marked as :guilabel:`Decorative` so that "
+"screen readers skip them. If the same image is used in several places, you "
+"can use the :guilabel:`Use for all uses of this image` button to copy its "
+"description to all of them."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:537
+msgid ":guilabel:`Accessibility metadata`"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:538
+msgid ""
+"EPUB 3 books can describe how accessible they are with accessibility "
+"metadata, as required by the `EPUB Accessibility "
+"<https://www.w3.org/TR/epub-a11y-11/>`_ specification. Reading systems and "
+"online stores show this information to readers. Here you can set a short "
+"summary of the accessibility of the book, the ways the content is presented "
+"(text, images, audio, etc.), which of these are enough to understand all of "
+"the content, accessibility features such as alternative text for images or a"
+" page list, whether the book contains hazards such as flashing content, and "
+"the accessibility standard the book conforms to. Only claim what is actually"
+" true of the book."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:549
+msgid ""
+"Only the things you actually change are written to the book, and all the "
+"changes can be undone together with the :guilabel:`Revert to` checkpoint "
+"that is created."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:554
 msgid "Filtering style information"
 msgstr "Filtrar información de estilo"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:492
+#: ../../../__w/calibre/calibre/manual/edit.rst:556
 msgid ""
 "This tool can be used to easily remove specified CSS style properties from "
 "the entire book. You can tell it what properties you want removed, for "
@@ -748,22 +842,22 @@ msgid ""
 "tool can be accessed via :guilabel:`Tools->Filter style information`."
 msgstr "Esta herramienta puede usarse para eliminar determinadas propiedades de estilo CSS de todo el libro. Puede indicarle qué propiedades quiere eliminar, por ejemplo: ``color, background-color, line-height``, y las eliminará de cualquier lugar donde apararezcan: hojas de estilo, etiquetas ``<style>`` y atributos ``style``. Una vez eliminada la información de estilo se mostrará un resumen de todos los cambios realizados, para que pueda ver qué ha cambiado exactamente. Se puede acceder a la herramienta en :guilabel:`Herramientas > Filtrar información de estilo`."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:502
+#: ../../../__w/calibre/calibre/manual/edit.rst:566
 msgid "Upgrading the book's internals"
 msgstr "Actualizar el código interno del libro"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:504
+#: ../../../__w/calibre/calibre/manual/edit.rst:568
 msgid ""
 "This tool can be used to upgrade the book's internals, if possible. For "
 "instance it will upgrade EPUB 2 books to EPUB 3 books. The tool can be "
 "accessed via :guilabel:`Upgrade book internals`."
 msgstr "Esta herramienta puede usarse para actualizar el código interno del libro, si es posible. Por ejemplo, actualizará libros EPUB 2 a EPUB 3. Puede accederse a esta herramienta en :guilabel:`Actualizar código del libro`."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:511
+#: ../../../__w/calibre/calibre/manual/edit.rst:575
 msgid "Checkpoints"
 msgstr "Hitos"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:513
+#: ../../../__w/calibre/calibre/manual/edit.rst:577
 msgid ""
 ":guilabel:`Checkpoints` are a way to mark the current state of the book as "
 "\"special\". You can then go on to do whatever changes you want to the book "
@@ -772,13 +866,13 @@ msgid ""
 "automated tools described in the previous section."
 msgstr "Los :guilabel:`Hitos` son una forma de marcar el estado actual del libro como «especial». Después hacer todos los cambios que quiera en el libro, y si no está satisfecho con el resultado, puede volver al estado marcado. Los hitos se crean automáticamente cada vez que ejecuta alguna de las herramientas automáticas descritas en la sección anterior."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:519
+#: ../../../__w/calibre/calibre/manual/edit.rst:583
 msgid ""
 "You can create a checkpoint via :guilabel:`Edit->Create checkpoint`. And go "
 "back to a previous checkpoint with :guilabel:`Edit->Revert to ...`"
 msgstr "Puede crear un hito en :guilabel:`Editar > Crear hito`. Y volver a un hito anterior con :guilabel:`Editar > Revertir a...`"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:522
+#: ../../../__w/calibre/calibre/manual/edit.rst:586
 msgid ""
 "The check pointing functionality is in addition to the normal Undo/redo "
 "mechanism when editing individual files. Checkpoints are needed for when "
@@ -786,7 +880,7 @@ msgid ""
 "able to revert a large group of related changes as a whole."
 msgstr "El uso de hitos es adicional al mecanismo normal de deshacer y rehacer al modificar archivos individuales. Los hitos son necesarios cuando los cambios se extienden por varios archivos del libro o cuando quiere poder revertir un grupo de modificaciones de una vez."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:527
+#: ../../../__w/calibre/calibre/manual/edit.rst:591
 msgid ""
 "You can see a list of available checkpoints via "
 ":guilabel:`View->Checkpoints`. You can compare the current state of the book"
@@ -796,15 +890,27 @@ msgid ""
 "undoing all changes since that checkpoint was created."
 msgstr "Puede ver una lista de los hitos disponibles en :guilabel:`Ver > Hitos`. Puede comparar el estado actual del libro con un hito específico con la herramienta :ref:`diff`, seleccionando el hito de interés y pulsando el botón :guilabel:`Comparar`. El botón :guilabel:`Revertir a` restaura el libro al hito seleccionado, deshaciendo todos los cambios desde que se creó el hito."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:535
+#: ../../../__w/calibre/calibre/manual/edit.rst:598
+msgid ""
+"Note that checkpoints are temporary. They are not saved with the book, so "
+"when you close the book and open it again, you start with a new, empty list "
+"of checkpoints. The editor keeps at most 100 states in the list, including "
+"the current state, older checkpoints, whether created by you or "
+"automatically, are discarded once this limit is reached. Also, if you revert"
+" to a checkpoint and then create a new checkpoint, all checkpoints that came"
+" after the one you reverted to are discarded. To keep a version of the book "
+"for later use, save a copy of it with :guilabel:`File->Save a copy`."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:608
 msgid "The Live preview panel"
 msgstr "El panel de previsualización en vivo"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:537
+#: ../../../__w/calibre/calibre/manual/edit.rst:610
 msgid "The Live preview panel showing a rendering of the current file"
 msgstr "El panel de vista previa en vivo mostrando el archivo actual"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:541
+#: ../../../__w/calibre/calibre/manual/edit.rst:614
 msgid ""
 "The live preview panel shows you the changes you are making live (with a "
 "second or two of delay). As you edit HTML or CSS files, the preview panel is"
@@ -816,7 +922,7 @@ msgid ""
 " will be opened in the edit and the preview panel, automatically."
 msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:550
+#: ../../../__w/calibre/calibre/manual/edit.rst:623
 msgid ""
 "You can turn off the automatic syncing of position and live preview of "
 "changes -- by buttons under the preview panel. The live update of the "
@@ -825,7 +931,7 @@ msgid ""
 "render."
 msgstr "Puede desactivar la sincronización automática de la posición y vista previa en vivo de los cambios, por medio de los botones bajo el panel de vista previa. La actualización en vivo del panel de vista previa sólo ocurre cuando no se está escribiendo activamente en el editor, a fin de no crear una distracción o reducir la velocidad mientras se espera a que se genere la vista previa."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:555
+#: ../../../__w/calibre/calibre/manual/edit.rst:628
 msgid ""
 "The preview panel shows you how the text will look when viewed. However, the"
 " preview panel is not a substitute for actually testing your book on an "
@@ -837,18 +943,18 @@ msgid ""
 "reader device or software emulator."
 msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:564
+#: ../../../__w/calibre/calibre/manual/edit.rst:637
 msgid ""
 "The preview panel does not support embedded fonts if the name of the font "
 "inside the font file does not match the name in the CSS @font-face rule. You"
 " can use the Check Book tool to quickly find and fix any such problem fonts."
 msgstr "El panel de vista previa no admite fuentes incrustadas si el nombre de la fuente dentro del código del archivo no coincide con el nombre de la regla CSS @font-face. Puede utilizar la herramienta Comprobar libro para encontrar y corregir rápidamente cualquier fuente con dichos problemas."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:570
+#: ../../../__w/calibre/calibre/manual/edit.rst:643
 msgid "Splitting HTML files"
 msgstr "Dividir archivos HTML"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:574
+#: ../../../__w/calibre/calibre/manual/edit.rst:647
 msgid ""
 "One, perhaps non-obvious, use of the preview panel is to split long HTML "
 "files. While viewing the file you want to split, click the :guilabel:`Split "
@@ -859,18 +965,18 @@ msgid ""
 "be performed."
 msgstr "Un uso quizá no evidente del panel de vista previa es dividir archivos HTML largos. Mientras visualiza el archivo que quiere dividir, pulse el botón :guilabel:`modo de división`, bajo el panel de vista previa |spmb|. Luego mueva el ratón al lugar donde quiere dividir el archivo y pulse. Aparecerá una línea verde gruesa en el lugar exacto donde ocurrirá la división según mueva el ratón. Una vez que haya encontrado la ubicación que desee, pulse y se efectuará la división."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:572
+#: ../../../__w/calibre/calibre/manual/edit.rst:645
 msgid "spmb"
 msgstr "botón de modo de división"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:581
+#: ../../../__w/calibre/calibre/manual/edit.rst:654
 msgid ""
 "Splitting the file will automatically update all links and references that "
 "pointed into the bottom half of the file and will open the newly split file "
 "in an editor."
 msgstr "Al dividir automáticamente el archivo se actualizarán todos los enlaces y referencias que apuntaban a la segunda porción del archivo y se abrirá el archivo recién dividido en un editor."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:585
+#: ../../../__w/calibre/calibre/manual/edit.rst:658
 msgid ""
 "You can also split a single HTML file at multiple locations automatically, "
 "by right clicking inside the file in the editor and choosing "
@@ -879,15 +985,15 @@ msgid ""
 "on."
 msgstr "También puede dividir un único archivo HTML en múltiples ubicaciones de manera automática, pulsando con el botón derecho en el editor y eligiendo :guilabel:`Dividir en múltiples ubicaciones`. Esto le permite dividir un archvo grande en todas las etiquetas de encabezado, o todas las etiquetas que tienen una determinada clase, o alguna otra condición."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:595
+#: ../../../__w/calibre/calibre/manual/edit.rst:668
 msgid "The Live CSS panel"
 msgstr "El panel de CSS en vivo"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:597
+#: ../../../__w/calibre/calibre/manual/edit.rst:670
 msgid "The Live CSS panel showing the styles for the current element"
 msgstr "El panel de CSS en vivo mostrando los estilos del elemento actual"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:602
+#: ../../../__w/calibre/calibre/manual/edit.rst:675
 msgid ""
 "The :guilabel:`Live CSS` panel shows you all the style rules that apply to "
 "the tag you are currently editing. The name of tag, along with its line "
@@ -895,7 +1001,7 @@ msgid ""
 "rules."
 msgstr "El panel :guilabel:`CSS en vivo` muestra todas las reglas de estilo que se aplican a la etiqueta que está editando actualmente. Se muestra el nombre de la etiqueta, junto con su número de línea, seguido de una lista de reglas de estilo coincidentes."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:606
+#: ../../../__w/calibre/calibre/manual/edit.rst:679
 msgid ""
 "It is a great way to quickly see which style rules apply to any tag. The "
 "view also has clickable links (in blue), which take you directly to the "
@@ -904,30 +1010,30 @@ msgid ""
 "rules that are inherited from parent tags are shown."
 msgstr "Es una manera excelente de ver rápidamente qué reglas de estilo se aplican a cualquier etiqueta. La vista también posee enlaces activos (en azul), que llevan directamente a la ubicación donde se define el estilo, en caso de que desee realizar algún cambio en las reglas de estilo. Se muestran las reglas de estilo que se aplican directamente a la etiqueta, así como las reglas que se heredan de las etiquetas superiores."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:612
+#: ../../../__w/calibre/calibre/manual/edit.rst:685
 msgid ""
 "The panel also shows you what the finally calculated styles for the tag are."
 " Properties in the list that are superseded by higher priority rules are "
 "shown with a line through them."
 msgstr "El panel también muestra los estilos calculados finales para la etiqueta. Las propiedades en la lista que son reemplazadas por reglas de mayor prioridad se muestran tachadas."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:616
+#: ../../../__w/calibre/calibre/manual/edit.rst:689
 msgid "You can enable the Live CSS panel via :guilabel:`View->Live CSS`."
 msgstr "Puede habilitar el panel de CSS en vivo en :guilabel:`Ver > CSS en vivo`."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:623
+#: ../../../__w/calibre/calibre/manual/edit.rst:696
 msgid "Miscellaneous tools"
 msgstr "Herramientas variadas"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:625
+#: ../../../__w/calibre/calibre/manual/edit.rst:698
 msgid "There are a few more tools that can be useful while you edit the book."
 msgstr "Existen algunas herramientas más que pueden ser útiles mientras se modifica un libro."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:628
+#: ../../../__w/calibre/calibre/manual/edit.rst:701
 msgid "The Table of Contents view"
 msgstr "La vista del Índice"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:630
+#: ../../../__w/calibre/calibre/manual/edit.rst:703
 msgid ""
 "The Table of Contents view shows you the current table of contents in the "
 "book. Double clicking on any entry opens the place that entry points to in "
@@ -936,19 +1042,19 @@ msgid ""
 ":guilabel:`View->Table of Contents`."
 msgstr "La vista de Índice le muestra el índice actual del libro. Pulsando dos veces sobre una entrada se abre la ubicación a la que apunta la entrada en un editor. Puede pulsar con el botón derecho para modificar el Índice, refrescar la vista o expandir o contraer todos los elementos. Acceda a esta vista en :guilabel:`Vista -> Índice`."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:637
+#: ../../../__w/calibre/calibre/manual/edit.rst:710
 msgid "Checking the spelling of words in the book"
 msgstr "Comprobar la ortografía en el libro"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:639
+#: ../../../__w/calibre/calibre/manual/edit.rst:712
 msgid "You can run a spelling checker via :guilabel:`Tools->Check spelling`."
 msgstr "Puede ejecutar un corrector ortográfico en :guilabel:`Herramientas > Comprobar ortografía`."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:641
+#: ../../../__w/calibre/calibre/manual/edit.rst:714
 msgid "The Check spelling tool"
 msgstr "La herramienta de comprobación de ortografía"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:646
+#: ../../../__w/calibre/calibre/manual/edit.rst:719
 msgid ""
 "Words are shown with the number of times they occur in the book and the "
 "language the word belongs to. Language information is taken from the books "
@@ -959,14 +1065,14 @@ msgid ""
 "English::"
 msgstr "Las palabras se muestran con el número de veces que aparecen en el libro y el idioma al que pertenecen. La información del idioma se extrae de los metadatos del libro y de los atributos ``lang`` en los archivos HTML. Esto permite que la comprobación de ortografía funcione incluso con libros que contienen texto en varios idiomas. Por ejemplo, en el siguiente fragmento HTML la palabra «color» se comprobará como inglés americano, y «colour» como inglés británico."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:656
+#: ../../../__w/calibre/calibre/manual/edit.rst:729
 msgid ""
 "You can double click a word to highlight the next occurrence of that word in"
 " the editor. This is useful if you wish to manually edit the word, or see "
 "what context it is in."
 msgstr "Puede pulsar dos veces sobre una palabra para resaltar la siguiente aparición de esta palabra en el editor. Esto es útil si desea modificar la palabra manualmente, o ver en qué contexto se encuentra."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:660
+#: ../../../__w/calibre/calibre/manual/edit.rst:733
 msgid ""
 "To change a word, simply double click one of the suggested alternative "
 "spellings on the right, or type in your own corrected spelling and click the"
@@ -976,7 +1082,7 @@ msgid ""
 "menu."
 msgstr "Para cambiar una palabra, simplemente pulse dos veces en una de las alternativas sugeridas a la derecha, o escriba su propia sugerencia correcta y pulse en el botón :guilabel:`Cambiar la palabra seleccionada a`. Esto sustituirá todas las apariciones de esta palabra en el libro. También puede pulsar con el botón derecho sobre una palabra en la lista principal de palabras para cambiar la palabra directamente desde el menú emergente."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:666
+#: ../../../__w/calibre/calibre/manual/edit.rst:739
 msgid ""
 "You can have the spelling checker ignore a word for the current session by "
 "clicking the :guilabel:`Ignore` button. You can also add a word to the user "
@@ -985,7 +1091,7 @@ msgid ""
 "dictionary you want the word added to."
 msgstr "Puede hacer que la comprobación de ortografía ignore una palabra durante la sesión actual pulsando en el botón :guilabel:`Ignorar`. También puede añadir una palabra al diccionario de usuario pulsando en el botón :guilabel:`Añadir palabra al diccionario`. La comprobación de ortografía permite usar varos diccionarios de usuario, por lo que puede elegir a qué diccionario quiere añadir la palabra."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:672
+#: ../../../__w/calibre/calibre/manual/edit.rst:745
 msgid ""
 "You can also have the spelling checker display all the words in your book, "
 "not just the incorrectly spelled ones. This is useful to see what words are "
@@ -993,7 +1099,7 @@ msgid ""
 "individual words."
 msgstr "También puede hacer que el corrector ortográfico muestre todas las palabras del libro, no sólo las escritas incorrectamente. Esto es útil para ver qué palabras son las más frecuentes en el libro y ejecutar una simple búsqueda y sustitución de ciertas palabras."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:677
+#: ../../../__w/calibre/calibre/manual/edit.rst:750
 msgid ""
 "If you make any changes to the book by editing files while the spell check "
 "tool is open, you should click the :guilabel:`Refresh` button in the Spell "
@@ -1001,18 +1107,18 @@ msgid ""
 "you could lose the changes you have made in the editor."
 msgstr "Si realiza cambios en el libro modificando los archivos mientras la herramienta de corrección ortográfica está abierta, debe pulsar en el botón :guilabel:`Actualizar` en la herramienta de corrección ortográfica. Si no lo hace y continúa utilizando la herramienta de corrección ortográfica, podría perder los cambios realizados en el editor."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:683
+#: ../../../__w/calibre/calibre/manual/edit.rst:756
 msgid ""
 "To exclude an individual file from being spell checked when running the "
 "spell check tool, you can use the :guilabel:`Exclude files` button or add "
 "the following comment just under the opening tag in the file::"
 msgstr "Para excluir un archivo individual de la revisión ortográfica al ejecutar la herramienta, puede usar el botón :guilabel:`Excluir archivos` o añadir el siguiente comentario justo debajo de la etiqueta de apertura en el archivo::"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:691
+#: ../../../__w/calibre/calibre/manual/edit.rst:764
 msgid "Adding new dictionaries"
 msgstr "Añadir nuevos diccionarios"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:693
+#: ../../../__w/calibre/calibre/manual/edit.rst:766
 msgid ""
 "The spelling checker comes with builtin dictionaries for the English and "
 "Spanish languages. You can install your own dictionaries via "
@@ -1022,11 +1128,88 @@ msgid ""
 "Extensions repository <https://extensions.libreoffice.org/?Tags%5B%5D=50>`_."
 msgstr "El corrector ortográfico viene con diccionarios predefinidos para los idiomas inglés y español. Puede instalar sus propios diccionarios mediante :guilabel:`Preferencias > Editor > Administrar diccionarios de ortografía`. El corrector ortográfico puede utilizar diccionarios del programa LibreOffice (con el formato .oxt). Puede descargar estos diccionarios desde el `repositorio de extensiones de LibreOffice <https://extensions.libreoffice.org/?Tags%5B%5D=50>`_."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:702
+#: ../../../__w/calibre/calibre/manual/edit.rst:775
+msgid "Checking the grammar of the book"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:777
+msgid ""
+"As you edit HTML files, grammar, style and typography issues are underlined "
+"in the code view. Right click on an underlined issue to replace its text "
+"with one of the suggested corrections, ignore the issue for the current "
+"session, stop checking for that kind of issue altogether, or see an "
+"explanation of it. Hovering the mouse over an issue shows a description of "
+"it, and pressing :kbd:`Shift+F8` jumps to the next issue in the current "
+"file. Corrections are made only to the text, so formatting such as bold and "
+"italics is preserved. You can turn off the underlining in "
+":guilabel:`Preferences->Editor settings`."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:786
+msgid ""
+"You can see all the issues in the book with :guilabel:`Tools->Check grammar`"
+" (:kbd:`Shift+F7`). Select an issue to see an explanation of it and the "
+"suggested replacements, then click :guilabel:`Change` to correct it, or "
+":guilabel:`Show in editor` to edit the text yourself. The list of issues can"
+" be filtered by text and by the type of issue. Issues can be ignored for the"
+" current session, and rules that find issues you are not interested in can "
+"be disabled, and enabled again with the :guilabel:`Manage disabled rules` "
+"button. The :guilabel:`Picky` option also checks for stylistic issues that "
+"are not errors, such as wordiness."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:796
+msgid ""
+"Grammar checking works for many languages. As with spell checking, the "
+"language of the text comes from the book's metadata and ``lang`` attributes "
+"in the HTML files, so books with text in multiple languages are checked "
+"correctly. The data needed to check a language is downloaded the first time "
+"it is needed, either by right clicking in the editor and choosing to "
+"download it, or with the :guilabel:`Check grammar` tool."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:803
+msgid ""
+"For English, there is also a :guilabel:`Deep check` option, which checks "
+"every sentence with a neural network as well. This finds errors that the "
+"rules miss, but is slower and needs the neural network to be downloaded. "
+"Very long sentences are not checked by the neural network. Once downloaded, "
+"the neural network is also used to put the best suggestions for corrections "
+"first."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:810
+msgid "Suggestions for rewriting sentences"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:812
+msgid ""
+"For English text, a neural network can suggest rewrites of sentences, to fix"
+" grammar, make them more fluent or clearer, simpler or more formal, or to "
+"paraphrase them. Right click on a sentence and choose :guilabel:`Suggest "
+"rewrites for the sentence` (:kbd:`Ctrl+Shift+F8`) to see suggestions for it,"
+" or open the :guilabel:`View->Rewrite suggestions` panel to see suggestions "
+"for the sentence the cursor is in as you move around the text. The changes "
+"each suggestion makes are highlighted, click :guilabel:`Apply` to rewrite "
+"the sentence, preserving its formatting. You can choose which kinds of "
+"suggestions to show. Suggestions are also available in the :guilabel:`Check "
+"grammar` tool, for the sentence containing the selected issue."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:823
+msgid ""
+"The neural network is downloaded the first time it is needed, it is large, "
+"about a gigabyte. Generating suggestions is faster on a GPU. By default the "
+"GPU is used if it is supported and faster than the CPU, in which case "
+"versions of the neural network for both are downloaded, you can change this "
+"in :guilabel:`Preferences->Editor settings`."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:831
 msgid "Inserting special characters"
 msgstr "Insertar caracteres especiales"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:704
+#: ../../../__w/calibre/calibre/manual/edit.rst:833
 msgid ""
 "You can insert characters that are difficult to type by using the "
 ":guilabel:`Edit->Insert special character` tool. This shows you all Unicode "
@@ -1037,7 +1220,7 @@ msgid ""
 "Search and replace tool."
 msgstr "Puede insertar caracteres que son difíciles de teclear mediante la herramienta :guilabel: `Edición > Insertar carácter especial`. Esto muestra todos los caracteres Unicode, simplemente pulse en el carácter que desea escribir. Si mantiene pulsada la tecla :kbd:`Ctrl` mientras pulsa, la ventana se cerrará después de insertar el carácter seleccionado. Esta herramienta se puede utilizar para insertar caracteres especiales en el texto principal o en cualquier otra área de la interfaz de usuario, como la herramienta de búsqueda y sustitución."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:712
+#: ../../../__w/calibre/calibre/manual/edit.rst:841
 msgid ""
 "Because there are a lot of characters, you can define your own "
 ":guilabel:`Favorite` characters, that will be shown first. Simply right "
@@ -1048,7 +1231,7 @@ msgid ""
 "favorites around."
 msgstr "Debido a que hay una gran cantidad de caracteres, puede definir sus propios caracteres :guilabel:`Favoritos`, que se mostrarán en primer lugar. Pulse con el botón derecho sobre un carácter para marcarlo como favorito. También puede pulsar con el botón derecho sobre un carácter en los favoritos para quitarlo de la lista. Por último, se puede volver modificar el orden de los caracteres favoritos pulsando en el botón :guilabel:`Reordenar los favoritos` y luego arrastrando y soltando los caracteres en favoritos."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:719
+#: ../../../__w/calibre/calibre/manual/edit.rst:848
 msgid ""
 "You can also directly type in special characters using the keyboard. To do "
 "this, you type the Unicode code for the character (in hexadecimal) and then "
@@ -1056,10 +1239,14 @@ msgid ""
 " the corresponding character. For example, to type ÿ you would type ff and "
 "then :kbd:`Alt+X`. To type a non-breaking space you would use a0 and then "
 ":kbd:`Alt+X`, to type the horizontal ellipsis you would use 2026 and "
-":kbd:`Alt+X` and so on."
-msgstr "También puede escribir directamente caracteres especiales mediante el teclado. Para ello, escriba el código Unicode para el carácter (en hexadecimal) y luego presione :kbd:`Alt+X`, lo que convertirá el código previamente escrito en el carácter correspondiente. Por ejemplo, para escribir «ÿ» debería escribir «ff» y luego pulsar :kbd:`Alt+X`. Para escribir un espacio duro debería usar «a0» y luego :kbd:`Alt+X`, para escribir puntos suspensivos horizontales debería usar «2026» y :kbd:`Alt+X`, y así sucesivamente."
+":kbd:`Alt+X` and so on. Note that if the character before the code is itself"
+" a hexadecimal digit (0-9 or a letter from A to F), it may be treated as "
+"part of the code. In that case, select just the code before pressing "
+":kbd:`Alt+X`. For example, to insert a non-breaking space after the number "
+"1, type 1a0, select just the a0 and then press :kbd:`Alt+X`."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:727
+#: ../../../__w/calibre/calibre/manual/edit.rst:860
 msgid ""
 "Finally, you can type in special characters by using HTML named entities. "
 "For example, typing &nbsp; will be replaced by a non breaking space when you"
@@ -1067,11 +1254,11 @@ msgid ""
 "colon."
 msgstr "Por último, puede escribir caracteres especiales mediante el uso de las entidades con nombr HTML. Por ejemplo, si escribe «&nbsp;» sustituido por un espacio duro al introducir el punto y coma. La sustitución ocurre sólo cuando se escribe el punto y coma."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:732
+#: ../../../__w/calibre/calibre/manual/edit.rst:865
 msgid "The code inspector view"
 msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:734
+#: ../../../__w/calibre/calibre/manual/edit.rst:867
 msgid ""
 "This view shows you the HTML coding and CSS that applies to the current "
 "element of interest. You open it by right clicking a location in the preview"
@@ -1083,11 +1270,11 @@ msgid ""
 "ability to live edit inside the Inspector is under development."
 msgstr "Esta vista muestra el código HTML y CSS que se aplica al actual elemento de interés. Se abre pulsando con el botón derecho sobre una ubicación en el panel de vista previa y seleccionando :guilabel:`Inspeccionar`. Le permite ver el código HTML para ese elemento y lo más importante, los estilos CSS que se aplican al mismo. Incluso puede editar dinámicamente los estilos y ver qué efecto tienen los cambios al instante. Tenga en cuenta que la edición de los estilos en realidad no realiza cambios en el contenido del libro, sólo permite una experimentación rápida. La capacidad de modificación en tiempo real del inspector está en desarrollo."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:744
+#: ../../../__w/calibre/calibre/manual/edit.rst:877
 msgid "Checking external links"
 msgstr "Comprobar enlaces externos"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:746
+#: ../../../__w/calibre/calibre/manual/edit.rst:879
 msgid ""
 "You can use this tool to check all links in your book that point to external"
 " websites. The tool will try to visit every externally linked website, and "
@@ -1095,11 +1282,11 @@ msgid ""
 "for you to fix."
 msgstr "Puede usar esta herramienta para comprobar todos los enlaces del libro que apuntan a sitios externos. La herramienta intentará visitar todos los enlaces y, si falla, informará de todos los enlaces rotos de manera que sea sencillo corregirlos."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:753
+#: ../../../__w/calibre/calibre/manual/edit.rst:886
 msgid "Downloading external resources"
 msgstr "Descargar recursos externos"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:755
+#: ../../../__w/calibre/calibre/manual/edit.rst:888
 msgid ""
 "You can use this tool to automatically download any images/stylesheets/etc. "
 "in the book that are not bundled with the book (i.e. they have URLs pointing"
@@ -1108,11 +1295,11 @@ msgid ""
 " to them to use the downloaded files."
 msgstr "Puede utilizar esta herramienta para descargar automáticamente cualquier imagen, hoja de estilo, etc. del libro que no esté incluida en él (es decir, que tenga un URL referido a una ubicación en Internet). La herramienta encontrará todos estos recursos, los descargará automáticamente, los añadirá al libro y sustituirá todas las referencias para que se utilicen los archivos descargados."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:763
+#: ../../../__w/calibre/calibre/manual/edit.rst:896
 msgid "Arranging files into folders by type"
 msgstr "Organizar archivos en carpetas por tipo"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:765
+#: ../../../__w/calibre/calibre/manual/edit.rst:898
 msgid ""
 "Often when editing EPUB files that you get from somewhere, you will find "
 "that the files inside the EPUB are arranged haphazardly, in different sub-"
@@ -1122,11 +1309,11 @@ msgid ""
 " the EPUB, it does not change how they are displayed in the File browser."
 msgstr "A menudo, al modificar archivos EPUB obtenidos de alguna parte, verá que los archivos dentro del EPUB están organizados arbitrariamente en diferentes subcarpetas. Esta herramienta le permite mover automáticamente todos los archivos a carpetas según su tipo. Se accede en :guilabel:`Herramientas > Disponer en carpetas`. Tenga en cuenta que esta herramienta sólo cambia la organización de los archivos dentro del EPUB, no cambia la forma en que se muestran en el Explorador de archivos."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:773
+#: ../../../__w/calibre/calibre/manual/edit.rst:906
 msgid "Importing files in other e-book formats as EPUB"
 msgstr "Importar archivos en otros formatos de libro electrónico como EPUB"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:775
+#: ../../../__w/calibre/calibre/manual/edit.rst:908
 msgid ""
 "The editor includes the ability to import files in some other e-book formats"
 " directly as a new EPUB, without going through a full conversion. This is "
@@ -1135,11 +1322,11 @@ msgid ""
 " as a new book`."
 msgstr "El editor incluye la habilidad de importar archivos en otros formatos de libro electrónico directamente como un nuevo EPUB, sin requerir una conversión total. Esto es particularmente útil para crear archivos EPUB a partir de archivos HTML editados a mano. Puede hacer esto por medio de :guilabel:`Archivo > Importar un archivo HTML o DOCX como un libro nuevo`."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:788
+#: ../../../__w/calibre/calibre/manual/edit.rst:921
 msgid "The Reports tool"
 msgstr "La herramienta de Informes"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:790
+#: ../../../__w/calibre/calibre/manual/edit.rst:923
 msgid ""
 "The editor includes a nice *Reports* tool (via :guilabel:`Tools->Reports`) "
 "that shows summaries of the files, images, links, words, characters and "
@@ -1151,35 +1338,35 @@ msgid ""
 "where the link points."
 msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:798
+#: ../../../__w/calibre/calibre/manual/edit.rst:931
 msgid "The Reports tool with information and statistics about the book"
 msgstr "La herramienta de informes con información y estadísticas sobre el libro"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:805
+#: ../../../__w/calibre/calibre/manual/edit.rst:938
 msgid "Special features in the code editor"
 msgstr "Características especiales del editor de código"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:807
+#: ../../../__w/calibre/calibre/manual/edit.rst:940
 msgid ""
 "The calibre HTML editor is very powerful. It has many features that make "
 "editing of HTML (and CSS) easier."
 msgstr "El editor de HTML de calibre es muy potente. Tiene muchas funciones que facilitan la modificación de HTML (y CSS)."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:811
+#: ../../../__w/calibre/calibre/manual/edit.rst:944
 msgid "Syntax highlighting"
 msgstr "Resaltado de sintaxis"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:813
+#: ../../../__w/calibre/calibre/manual/edit.rst:946
 msgid ""
 "The HTML editor has very sophisticated syntax highlighting. Features "
 "include:"
 msgstr "El editor HTML tiene un resaltado de sintaxis muy sofisticado. Sus características incluyen:"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:815
+#: ../../../__w/calibre/calibre/manual/edit.rst:948
 msgid "The text inside bold, italic and heading tags is made bold/italic"
 msgstr "El texto dentro de etiquetas de negrita, cursiva o cabeceras se muestra en negrita o cursiva"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:816
+#: ../../../__w/calibre/calibre/manual/edit.rst:949
 msgid ""
 "As you move your cursor through the HTML, the matching HTML tags are "
 "highlighted, and you can jump to the opening or closing tag with the "
@@ -1187,45 +1374,45 @@ msgid ""
 "select the contents of a tag with :kbd:`Ctrl+Alt+T` or :kbd:`Ctrl+Shift+T`."
 msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:821
+#: ../../../__w/calibre/calibre/manual/edit.rst:954
 msgid "Invalid HTML is highlighted with a red underline"
 msgstr "El código HTML no válido se subraya en rojo"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:822
+#: ../../../__w/calibre/calibre/manual/edit.rst:955
 msgid ""
 "Spelling errors in the text inside HTML tags and attributes such as title "
 "are highlighted. The spell checking is language aware, based on the value of"
 " the ``lang`` attribute of the current tag and the overall book language."
 msgstr "Los problemas de ortografía en el texto dentro de las etiquetas HTML y en atributos como «title» se resaltan. La comprobación de ortografía detecta el idioma especificado en el atributo ``lang`` de la etiqueta actual y el idioma global del libro."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:825
+#: ../../../__w/calibre/calibre/manual/edit.rst:958
 msgid "CSS embedded inside ``<style>`` tags is highlighted"
 msgstr "El código CSS dentro de etiquetas ``<style>`` también se resalta"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:826
+#: ../../../__w/calibre/calibre/manual/edit.rst:959
 msgid ""
 "Special characters that can be hard to distinguish such as non-breaking "
 "spaces, different types of hyphens, etc. are highlighted."
 msgstr "Los caracteres especiales que pueden ser indistinguibles, como espacios duros, diferentes tipos de guiones y rayas, etc., se resaltan"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:828
+#: ../../../__w/calibre/calibre/manual/edit.rst:961
 msgid ""
 "Links to other files in ``<a>`` tags, ``<img>`` and ``<link>`` tags all have"
 " the filenames highlighted. If the filename they point to does not exist, "
 "the filename is marked with a red underline."
 msgstr "Los enlaces a otros archivos en etiquetas ``<a>``, ``<img>`` y ``<link>`` tienen el nombre de archivo resaltado. Si el archivo al que apuntan no existe, el nombre se subraya en rojo."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:833
+#: ../../../__w/calibre/calibre/manual/edit.rst:966
 msgid "Context sensitive help"
 msgstr "Ayuda sensible al contexto"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:835
+#: ../../../__w/calibre/calibre/manual/edit.rst:968
 msgid ""
 "You can right click on an HTML tag name or a CSS property name to get help "
 "for that tag or property."
 msgstr "Puede pulsar con el botón derecho sobre cualquier nombre de etiqueta o de propiedad CSS para obtener ayuda para esa etiqueta o propiedad."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:837
+#: ../../../__w/calibre/calibre/manual/edit.rst:970
 msgid ""
 "You can also hold down the :kbd:`Ctrl` key and click on any filename inside "
 "a link tag to open that file in the editor automatically. Similarly, "
@@ -1233,18 +1420,18 @@ msgid ""
 " matches the tag and class."
 msgstr "También puede mantener pulsada la tecla :kbd:`Ctrl` y pulsar sobre cualquier nombre de archivo en una etiqueta de enlace para abrir dicho archivo automáticamente en el editor. Análogamente, si pulsa en un nombre de clase con :kbd:`Ctrl` irá a la primera regla de estilo que coincida con la etiqueta y la clase."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:841
+#: ../../../__w/calibre/calibre/manual/edit.rst:974
 msgid ""
 "Right clicking a class name in an HTML file will allow you to rename the "
 "class, changing all occurrences of the class throughout the book and all its"
 " stylesheets."
 msgstr "Si pulsa con el botón derecho sobre un nombre de clase en un archivo HTML podrá cambiar el nombre de la clase, cambiando todas las apariciones de la clase en el libro y sus hojas de estilo."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:848
+#: ../../../__w/calibre/calibre/manual/edit.rst:981
 msgid "Auto-complete"
 msgstr "Completado automático"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:850
+#: ../../../__w/calibre/calibre/manual/edit.rst:983
 msgid ""
 "When editing an e-book, one of the most tedious tasks is creating links to "
 "other files inside the book, or to CSS stylesheets, or images. You have to "
@@ -1252,7 +1439,7 @@ msgid ""
 "has auto-complete to make that easier."
 msgstr "Al modificar un libro, una de las tareas más engorrosas es crear enlaces a otros archivos dentro del libro, a hojas de estilo CSS o a imágenes. Debe encontrar el nombre y ubicación relativa correctos para el archivo. El editor tiene una función de completado automático para hacerlo más sencillo."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:855
+#: ../../../__w/calibre/calibre/manual/edit.rst:988
 msgid ""
 "As you type a filename, the editor automatically pops up suggestions. Simply"
 " use the :kbd:`Tab` key to select the correct file name. The editor even "
@@ -1262,7 +1449,7 @@ msgid ""
 "the right anchor."
 msgstr "Según teclea un nombr de archivo, el editor muestra sugerencias automáticas. Use la tecla :kbd:`Tab` para seleccionar el nombre correcto. El editor también ofrece sugerencias para enlaces que apuntan a un punto de anclaje dentre de otro archivo HTML. Después de introducir el carácter ``#``, el editor mostrará una lista de todos los puntos de anclaje en el archivo de destino, con un pequeño fragmento de texto para ayudarle a elegir el punto de anclaje correcto."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:861
+#: ../../../__w/calibre/calibre/manual/edit.rst:994
 msgid ""
 "Note that unlike most other completion systems, the editor's completion "
 "system uses subsequence matching. This means that you can type just two or "
@@ -1274,11 +1461,11 @@ msgid ""
 " system, you will find it saves you a lot of time and effort."
 msgstr "Tenga en cuenta que, a diferencia de la mayoría de sistemas de completado, el sistema usa una correspondencia de subsecuencias. Esto significa que puede teclear sólo dos o tres letras de cualquier parte del nombre de archivo para completarlo. Por ejemplo, supongamos que quiere el nombre de archivo ``../imagenes/flecha1.png``, puede teclear simplemente ``if1`` y pulsar :kbd:`Tab` para completar el nombre de archivo. Al buscar coincidencias, el sistema de completado da prioridad a las letras que están al inicio de una palabra, o justo detras de un separador de ruta. Cuando se acostumbre a este sistema, notará que ahorra mucho tiempo y esfuerzo."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:871
+#: ../../../__w/calibre/calibre/manual/edit.rst:1004
 msgid "Snippets"
 msgstr "Fragmentos"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:873
+#: ../../../__w/calibre/calibre/manual/edit.rst:1006
 msgid ""
 "The calibre E-book editor supports *snippets*. A snippet is a piece of text "
 "that is either re-used often or contains a lot of redundant text. The editor"
