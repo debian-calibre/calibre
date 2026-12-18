@@ -14,10 +14,10 @@ This reverts commit d01f57527db17c7e784ee39d6b846ad8c98f399e.
  2 files changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pyproject.toml b/pyproject.toml
-index de04d68..bef2d5c 100644
+index f984612..7c9385d 100644
 --- a/pyproject.toml
 +++ b/pyproject.toml
-@@ -16,8 +16,8 @@ dependencies = [
+@@ -15,8 +15,8 @@ dependencies = [
  	"jeepney == 0.9.0",
  	"dnspython == 2.9.2",
  	"mechanize == 0.4.11",
@@ -29,10 +29,10 @@ index de04d68..bef2d5c 100644
  	"html2text == 2025.4.15",
  	"soupsieve == 4.1.3",
 diff --git a/src/calibre/test_build.py b/src/calibre/test_build.py
-index 6661445..ad76e07 100644
+index a71f498..d860f18 100644
 --- a/src/calibre/test_build.py
 +++ b/src/calibre/test_build.py
-@@ -561,7 +561,9 @@ class BuildTest(unittest.TestCase):
+@@ -556,7 +556,9 @@ class BuildTest(unittest.TestCase):
  
      def test_feedparser(self) -> None:
          # sgmllib is needed for feedparser parsing malformed feeds

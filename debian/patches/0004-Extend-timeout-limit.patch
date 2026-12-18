@@ -96,10 +96,10 @@ index b4fa993..f407f69 100644
      # }}}
  
 diff --git a/src/calibre/srv/tests/loop.py b/src/calibre/srv/tests/loop.py
-index 80ddedc..e1a9acb 100644
+index 431e62b..a126c76 100644
 --- a/src/calibre/srv/tests/loop.py
 +++ b/src/calibre/srv/tests/loop.py
-@@ -118,7 +118,7 @@ class LoopTest(BaseTest):
+@@ -136,7 +136,7 @@ class LoopTest(BaseTest):
  
          b = BonJour(wait_for_stop=False)
          with TestServer(lambda data: data.path[0] + data.read(), plugins=(b,), shutdown_timeout=5) as server:
@@ -109,10 +109,10 @@ index 80ddedc..e1a9acb 100644
              service = b.services[0]
              self.ae(service.type, '_calibre._tcp.local.')
 diff --git a/src/calibre/test_build.py b/src/calibre/test_build.py
-index 79641ae..626d0d6 100644
+index 14591c9..26d1f2a 100644
 --- a/src/calibre/test_build.py
 +++ b/src/calibre/test_build.py
-@@ -755,7 +755,7 @@ def test_webengine_worker_main() -> None:
+@@ -750,7 +750,7 @@ def test_webengine_worker_main() -> None:
      p.titleChanged.connect(do_webengine_test)
      p.renderProcessTerminated.connect(render_process_crashed)
      p.runJavaScript(f'document.title = "test-run-{os.getpid()}";')
