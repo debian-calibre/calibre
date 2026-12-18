@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-CONVERT" "1" "12월 04, 2026" "9.20.0" "calibre"
+.TH "EBOOK-CONVERT" "1" "12월 18, 2026" "9.21.0" "calibre"
 .SH NAME
 ebook-convert \- ebook-convert
 .INDENT 0.0
@@ -51,11 +51,7 @@ input_file은 입력 파일이고 output_file은 출력 파일입니다. 둘 다
 변환 시스템의 전체 문서는 다음을 참조하기
 전자책 변환 \%<#\:conversion>
 .sp
-:command:
-.nf
-\(ga
-.fi
-ebook\-convert\(ga에 공백이 포함된 인수를 전달할 때는 항상 인수를 따옴표로 묶으십시오. 예: \(dq/some path/with spaces\(dq
+ebook\-convert에 공백이 포함된 인수를 전달할 때는 항상 인수를 따옴표로 묶으십시오. 예: \(dq/some path/with spaces\(dq
 .sp
 옵션과 옵션의 기본값은 입력 형식과 출력 형식에 따라 모두 달라지므로 항상 다음 명령으로 확인해야 합니다:
 .INDENT 0.0
@@ -70,10 +66,6 @@ ebook\-convert myfile.input_format myfile.output_format \-h
 아래에는 모든 변환에 공통으로 적용되는 옵션이 먼저 나오고, 이어서 각 입력 및 출력 형식별 옵션이 나옵니다.
 .INDENT 0.0
 .IP \(bu 2
-입력 옵션
-.IP \(bu 2
-출력 옵션
-.IP \(bu 2
 모양새
 .IP \(bu 2
 합리적 추측에 의한(Heuristic) 처리
@@ -87,6 +79,90 @@ ebook\-convert myfile.input_format myfile.output_format \-h
 메타데이터
 .IP \(bu 2
 디버그
+.IP \(bu 2
+AZW4 Input Options
+.IP \(bu 2
+CHM Input Options
+.IP \(bu 2
+Comic Input Options
+.IP \(bu 2
+DJVU Input Options
+.IP \(bu 2
+DOCX Input Options
+.IP \(bu 2
+EPUB Input Options
+.IP \(bu 2
+FB2 Input Options
+.IP \(bu 2
+HTLZ Input Options
+.IP \(bu 2
+HTML Input Options
+.IP \(bu 2
+LIT Input Options
+.IP \(bu 2
+LRF Input Options
+.IP \(bu 2
+MOBI Input Options
+.IP \(bu 2
+ODT Input Options
+.IP \(bu 2
+PDB Input Options
+.IP \(bu 2
+PDF Input Options
+.IP \(bu 2
+PML Input Options
+.IP \(bu 2
+RB Input Options
+.IP \(bu 2
+RTF Input Options
+.IP \(bu 2
+Recipe Input Options
+.IP \(bu 2
+SNB Input Options
+.IP \(bu 2
+TCR Input Options
+.IP \(bu 2
+TXT Input Options
+.IP \(bu 2
+AZW3 Output Options
+.IP \(bu 2
+DOCX Output Options
+.IP \(bu 2
+EPUB Output Options
+.IP \(bu 2
+FB2 Output Options
+.IP \(bu 2
+HTML Output Options
+.IP \(bu 2
+HTMLZ Output Options
+.IP \(bu 2
+KEPUB Output Options
+.IP \(bu 2
+LIT Output Options
+.IP \(bu 2
+LRF Output Options
+.IP \(bu 2
+MOBI Output Options
+.IP \(bu 2
+OEB Output Options
+.IP \(bu 2
+PDB Output Options
+.IP \(bu 2
+PDF Output Options
+.IP \(bu 2
+PML Output Options
+.IP \(bu 2
+RB Output Options
+.IP \(bu 2
+RTF Output Options
+.IP \(bu 2
+SNB Output Options
+.IP \(bu 2
+TCR Output Options
+.IP \(bu 2
+TXT Output Options
+.IP \(bu 2
+TXTZ Output Options
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -113,89 +189,13 @@ ebook\-convert myfile.input_format myfile.output_format \-h
 .B \-\-version
 프로그램의 버전을 표시한 후 종료함
 .UNINDENT
-.SH 입력 옵션
-.sp
-mobi 파일 입력의 처리를 제어하는 옵션
-.INDENT 0.0
-.TP
-.B \-\-input\-encoding
-입력 문서의 문자 인코딩을 지정합니다. 이 옵션이 설정되면 문서 자체에 선언된 인코딩은 무시됩니다. 인코딩 선언이 없거나 인코딩 선언에 오류가 있는 문서에서 특히 유용합니다.
-.UNINDENT
-.SH 출력 옵션
-.sp
-epub 출력의 처리를 제어하는 옵션
-.INDENT 0.0
-.TP
-.B \-\-dont\-split\-on\-page\-breaks
-쪽 넘김에서 분할하기 기능을 끕니다. 보통은 입력 파일은 두 개의 파일 내의 쪽 넘김마다 자동으로 분할합니다. 이것은 출력하는 책에 더 빠르게 분석하고 적은 자원을 사용할 수 있게 합니다. 하지만, 분할하기는 느리며 원본 파일이 매우 큰 쪽 넘김 번호를 담고 있다면 쪽 넘김시 분할하기를 꺼야 합니다.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-flatten
-이 옵션은 EPUB을 FBReaderJ에서 사용하기 원하는 경우에만 필요합니다. 이 옵션은 EPUB 내부의 파일 시스템 구조를 단순화시켜, 모든 파일을 최상위 레벨에 위치시킵니다.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-inline\-toc
-책 내용의 일부분으로 나타나게 될 인라인 목차를 삽입합니다.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-max\-image\-size
-최대 이미지 크기(너비 x 높이)입니다. 값 profile은 출력 프로필의 화면 크기를 사용한다는 뜻입니다. 값 none은 최대 크기를 지정하지 않는다는 뜻입니다. 예를 들어 값 100x200를 지정하면 모든 이미지의 너비가 100픽셀, 높이가 200픽셀을 넘지 않도록 조정됩니다. 이는 실제 이미지 파일 자체의 크기에만 영향을 줍니다. 문서에 적용된 스타일에 따라 렌더링 크기는 달라질 수 있습니다.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-toc\-at\-end
-삽입된 인라인 목차를 책의 첫 부분 대신 끝 부분에 넣습니다.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-version
-생성할 EPUB 파일의 버전입니다. EPUB 2가 가장 호환성이 높으므로, 실제로 필요하다는 것을 아는 경우에만 EPUB 3를 사용하십시오.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-extract\-to
-이미지에 사용되는 색 수를 줄입니다. PNG 출력 형식을 선택했을 때만 동작합니다. 파일 크기를 줄이는 데 유용합니다. 끄려면 0으로 설정하십시오. 최대값은 256이며 기본적으로 꺼져 있습니다.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-flow\-size
-이 크기(KB)보다 큰 모든 HTML 파일을 분할합니다. 대부분의 EPUB 리더는 큰 파일 크기를 처리하지 못하므로 필요합니다. 기본값 260KB 는 Adobe Digital Editions 에 필요한 크기입니다. 크기 기준 분할을 비활성화하려면 0으로 설정하십시오.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-no\-default\-epub\-cover
-보통은, 입력 파일에 표지가 없고 이 옵션을 선택하지 않을 경우, 기본 표지는 제목, 저자 등과 함께 생성됩니다. 이 옵션을 비활성화하면 표지를 생성하지 않습니다.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-no\-svg\-cover
-책 표지에 SVG를 사용하지 않습니다. EPUB가 iPhone이나 JetBook Lite처럼 SVG를 지원하지 않는 장치에 사용할 예정이면 이 옵션을 사용하세요. 이 옵션을 사용하지 않으면, 앞에서 명시한 장치들은 표지를 빈 면으로 표시하게 됩니다.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-preserve\-cover\-aspect\-ratio
-SVG 표지를 사용할 때 이 옵션을 사용하면 표지가 사용 가능한 화면 영역을 덮도록 크기가 조정되지만 종횡비(너비 대 높이 비율)은 유지됩니다. 즉, 이미지의 측면 또는 상단과 하단에 흰색 테두리가 있을 수 있지만 이미지는 왜곡되지 않습니다. 이 옵션이 없으면 이미지가 약간 왜곡될 수 있지만 테두리는 없습니다.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-pretty\-print
-지정된 경우, 출력 플러그인은 사람이 읽을 수 있는 출력을 최대한 생성하려고 시도합니다. 일부 출력 플러그인에 대해서는 영향을 미치지 않을 수 있습니다.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-toc\-title
-생성된 인라인 목차의 제목.
-.UNINDENT
 .SH 모양새
 .sp
 출력물의 모양과 느낌을 제어하는 ​​옵션
 .INDENT 0.0
 .TP
 .B \-\-asciiize
-유니코드 문자를 ASCII 표기로 변환합니다. 이 작업은 유니코드 문자를 ASCII 로 바꾸므로 주의해서 사용하십시오. 예를 들어 \fB\(dq\fPPelé\fB\(dq\fP 는 \fB\(dq\fPPele\fB\(dq\fP 로 바뀝니다. 또한 하나의 문자를 여러 방식으로 표기할 수 있는 경우(예: 중국어와 일본어가 공유하는 문자) 현재 calibre 인터페이스 언어를 기준으로 한 표기가 사용됩니다.
+Transliterate Unicode characters to an ASCII representation. Use with care because this will replace Unicode characters with ASCII. For instance it will replace \fB\(dq\fPPelé\fB\(dq\fP with \fB\(dq\fPPele\fB\(dq\fP\&. Only text is transliterated, attribute values such as link targets and IDs are left unchanged. Also, note that in cases where there are multiple representations of a character (characters shared by Chinese and Japanese for instance) the representation based on the current calibre interface language will be used.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -205,7 +205,7 @@ The base font size in pts. All font sizes in the produced book will be rescaled 
 .INDENT 0.0
 .TP
 .B \-\-change\-justification
-텍스트 자리 맞춤을 변경합니다. \fB\(dq\fP왼쪽\fB\(dq\fP 값은 원본의 모든 정렬된 텍스트를 왼쪽 정렬된(즉, 정렬되지 않은) 텍스트로 변환합니다. \fB\(dq\fP양쪽 정렬\fB\(dq\fP 값은 모든 정렬이 안된 본문을 양쪽 정렬하도록 변환합니다. \fB\(dq\fP원본\fB\(dq\fP(기본값) 값은 원본 파일의 자리 맞춤을 바꾸지 않습니다. 일부 출력 형식만 자리 맞춤을 지원합니다.
+Change text justification. A value of \fB\(dq\fPleft\fB\(dq\fP converts all justified text in the source to left aligned (i.e. unjustified) text. A value of \fB\(dq\fPjustify\fB\(dq\fP converts all left aligned text to justified. Text with other alignments, such as centered or right aligned text, is not changed. A value of \fB\(dq\fPoriginal\fB\(dq\fP (the default) does not change justification in the source file. Note that only some output formats support justification.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -245,12 +245,12 @@ CSS 글꼴 크기 이름을 pts 단위의 글꼴 크기에 매핑합니다. 예:
 .INDENT 0.0
 .TP
 .B \-\-insert\-blank\-line
-문단 사이에 빈 줄을 삽입합니다. 원본 파일이 문단(<p>, <div> 태그)을 사용하지 않으면 작동하지 않습니다.
+Insert a blank line between paragraphs. The top and bottom padding and borders of paragraphs are removed. Will not work if the source file does not use paragraphs (<p> or <div> tags).
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-insert\-blank\-line\-size
-삽입된 빈 줄의 높이를 (em 단위로) 지정합니다. 문단 사이의 줄 높이는 여기에 설정된 값의 두 배가 됩니다.
+Set the height of the inserted blank lines (in em). This is used as the top and bottom margins of every paragraph. As the margins of adjacent paragraphs normally overlap, the space between paragraphs will usually be the value set here.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -265,7 +265,7 @@ pt 단위의 줄 높이입니다. 연속적인 텍스트 줄 간의 간격을 �
 .INDENT 0.0
 .TP
 .B \-\-linearize\-tables
-몇몇 잘못 디자인된 문서들은 페이지 안의 텍스트 배치를 조정하기 위하여 표를 사용합니다. 이러한 문서들을 변환하였을 때, 때때로 텍스트가 페이지를 벗어나거나 다른 영역을 침범하기도 합니다. 이 옵션은 표 안의 내용들을 추출한 뒤 일직선으로 늘어 놓아져 있는 형태로 만듭니다.
+Some badly designed documents use tables to control the layout of text on the page. When converted these documents often have text that runs off the page and other artifacts. This option will extract the content from the tables and present it in a linear fashion. Note that for MOBI output, this only affects the old MOBI 6 part of the file, tables are kept in the newer KF8 part. Use AZW3 output to linearize tables in KF8 books.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -275,12 +275,12 @@ pt 단위의 줄 높이입니다. 연속적인 텍스트 줄 간의 간격을 �
 .INDENT 0.0
 .TP
 .B \-\-margin\-left
-왼쪽 여백을 pt 단위로 설정합니다. 기본값은 5.0입니다. 0보다 작게 설정하면 여백이 아예 지정되지 않습니다(원본 문서의 여백 설정이 보존됨). 참고: PDF나 DOCX와 같은 페이지 기반 양식들은 자신들이 갖고 있는 여백 설정이 우선합니다.
+Set the left margin in pts. Default is 5.0. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: Page oriented formats such as PDF and DOCX have their own margin settings that take precedence. However, for PDF output, this margin is still applied to the text, in addition to the PDF page margin.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-margin\-right
-오른쪽 여백을 pt 단위로 설정합니다. 기본값은 5.0입니다. 0보다 작게 설정하면 여백이 아예 지정되지 않습니다(원본 문서의 여백 설정이 보존됨). 참고: PDF나 DOCX와 같은 페이지 기반 양식들은 자신들이 갖고 있는 여백 설정이 우선합니다.
+Set the right margin in pts. Default is 5.0. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: Page oriented formats such as PDF and DOCX have their own margin settings that take precedence. However, for PDF output, this margin is still applied to the text, in addition to the PDF page margin.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -295,12 +295,12 @@ pt 단위의 줄 높이입니다. 연속적인 텍스트 줄 간의 간격을 �
 .INDENT 0.0
 .TP
 .B \-\-remove\-paragraph\-spacing
-문단 사이에 공백을 지웁니다. 또한 문단에 1.5em의 들여쓰기를 지정합니다. 공백 지우기는 원본 파일이 문단(<p>, <div> 태그)을 사용하지 않으면 작동하지 않습니다.
+Remove spacing between paragraphs. Also sets an indent on paragraphs of 1.5em, except for centered and right aligned paragraphs. The top and bottom padding and borders of paragraphs are also removed. Spacing removal will not work if the source file does not use paragraphs (<p> or <div> tags).
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-remove\-paragraph\-spacing\-indent\-size
-calibre가 문단 사이의 빈 줄들을 제거할 때, 문단끼리 쉽게 구분되도록 하기 위하여 자동으로 단락에 들여쓰기를 지정합니다. 이 옵션은 그 들여쓰기의 너비를 (em 단위로) 조정합니다. 이 값을 음수로 지정하게 되면, 입력 문서에서 지정된 들여쓰기가 사용됩니다(즉, calibre가 들여쓰기를 변경하지 않음).
+When calibre removes blank lines between paragraphs, it automatically sets a paragraph indent, to ensure that paragraphs can be easily distinguished. This option controls the width of that indent (in em). If you set this value negative, then the indent specified in the input document is used, that is, calibre does not change the indentation. For plain TXT output, paragraphs are always indented with a tab, regardless of this setting.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -329,51 +329,51 @@ calibre가 문단 사이의 빈 줄들을 제거할 때, 문단끼리 쉽게 구
 .UNINDENT
 .SH 합리적 추측에 의한(HEURISTIC) 처리
 .sp
-문서의 텍스트와 구조를 일반 패턴을 사용하여 변경합니다. 기본값으로 꺼져있습니다. 활성화하려면 \-\-enable\-heuristics 를 사용하세요. 개별 동작은 \-\-disable\-* 를 사용하여 비활성화할 수 있습니다.
+문서의 텍스트와 구조를 일반 패턴을 사용하여 변경합니다. 기본값으로 꺼져있습니다. 활성화하려면 \fB\-\-enable\-heuristics\fP 를 사용하세요. 개별 동작은 \fB\-\-disable\-*\fP 를 사용하여 비활성화할 수 있습니다.
 .INDENT 0.0
 .TP
 .B \-\-disable\-dehyphenate
-문서 전반에 걸쳐 하이픈 처리된 단어들을 분석합니다. 하이픈이 유지되어야 할지 제거되어야 할지를 결정하기 위한 사전으로 문서 그 자체를 사용합니다.
+Disable the following action: 문서 전반에 걸쳐 하이픈 처리된 단어들을 분석합니다. 하이픈이 유지되어야 할지 제거되어야 할지를 결정하기 위한 사전으로 문서 그 자체를 사용합니다.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-delete\-blank\-paragraphs
-다른 단락들 사이에 빈 단락이 있는 경우 문서에서 이 빈 단락들을 삭제
+Disable the following action: 다른 단락들 사이에 빈 단락이 있는 경우 문서에서 이 빈 단락들을 삭제
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-fix\-indents
-여러 개의 공란으로 처리된 들여쓰기를 CSS 들여쓰기로 바꾸어 처리합니다.
+Disable the following action: 여러 개의 공란으로 처리된 들여쓰기를 CSS 들여쓰기로 바꾸어 처리합니다.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-format\-scene\-breaks
-왼쪽 정렬된 장면 구분 표식을 중앙 정렬합니다. 여러 행의 빈 줄을 사용한 약식의 장면 구분 표시를 가로 구분선으로 대체합니다.
+Disable the following action: 왼쪽 정렬된 장면 구분 표식을 중앙 정렬합니다. 여러 행의 빈 줄을 사용한 약식의 장면 구분 표시를 가로 구분선으로 대체합니다.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-italicize\-common\-cases
-기울임체를 나타내는 패턴과 일반 용어를 찾아 기울임체 처리를 합니다.
+Disable the following action: 기울임체를 나타내는 패턴과 일반 용어를 찾아 기울임체 처리를 합니다.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-markup\-chapter\-headings
-형식이 지정되지 않은 장(章) 제목과 부제목을 감지합니다. h2 및 h3 태그로 변경합니다. 이 설정은 목차를 만들지 않지만 구조 감지 옵션과 함께 사용하여 목차를 만들 수 있습니다.
+Disable the following action: 형식이 지정되지 않은 장(章) 제목과 부제목을 감지합니다. h2 및 h3 태그로 변경합니다. 이 설정은 목차를 만들지 않지만 구조 감지 옵션과 함께 사용하여 목차를 만들 수 있습니다.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-renumber\-headings
-연달아 있는 <h1> 또는 <h2> 태그를 찾습니다. 이러한 태그들은 장 제목의 중간에서 분리되는 것을 막기 위하여 다시 번호 매겨집니다.
+Disable the following action: 연달아 있는 <h1> 또는 <h2> 태그를 찾습니다. 이러한 태그들은 장 제목의 중간에서 분리되는 것을 막기 위하여 다시 번호 매겨집니다.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-unwrap\-lines
-구두점과 다른 형식요소들을 근거로 줄바꿈을 합칩니다.
+Disable the following action: 구두점과 다른 형식요소들을 근거로 줄바꿈을 합칩니다.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-enable\-heuristics
-합리적 추측에 의한 처리를 활성화합니다. 어떤 합리적 추측에 의한 처리가 발생하려면 반드시 이 옵션이 켜져 있어야 합니다.
+Enable heuristic processing. This option must be set for any heuristic processing to take place. Note that each HTML file in the book is checked separately and heuristic processing is skipped for files with fewer than 50 words, even in a longer book.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -387,11 +387,11 @@ calibre가 문단 사이의 빈 줄들을 제거할 때, 문단끼리 쉽게 구
 .UNINDENT
 .SH 검색 및 교체
 .sp
-문서의 텍스트와 구조를 사용자 지정 패턴을 사용하여 변경합니다.
+Modify the document text and structure using user defined patterns. The rules from \fB\-\-search\-replace\fP are run first, in the order they appear in the file. Then the numbered rules are run in the order 3, 2, 1, regardless of their position on the command line. Each rule acts on the result of the preceding rules.
 .INDENT 0.0
 .TP
 .B \-\-search\-replace
-검색 및 바꾸기 정규식을 담은 파일의 경로입니다. 파일에는 정규식 줄과 치환 패턴 줄이 번갈아 있어야 하며(치환 패턴 줄은 빈 줄일 수 있음), 정규식은 Python 정규식 문법이어야 하고 파일은 UTF\-8로 인코딩되어 있어야 합니다.
+Path to a file containing search and replace regular expressions. The file must contain alternating lines of regular expression followed by replacement pattern (which can be an empty line). Empty lines where a regular expression is expected are ignored. The regular expression must be in the Python regex syntax and the file must be UTF\-8 encoded.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -434,7 +434,7 @@ sr3\-replace로 바꿀 검색 패턴(정규식)입니다.
 .INDENT 0.0
 .TP
 .B \-\-chapter
-장(章)제목을 탐지하기 위한 XPath 표현식. 기본값은 \fB\(dq\fPchapter\fB\(dq\fP, \fB\(dq\fPbook\fB\(dq\fP, \fB\(dq\fPsection\fB\(dq\fP, \fB\(dq\fPprologue\fB\(dq\fP, \fB\(dq\fPepilogue\fB\(dq\fP, 또는 \fB\(dq\fPpart\fB\(dq\fP란 단어를 장 제목으로 포함하는 <h1> 또는 <h2> 태그와 class=\fB\(dq\fPchapter\fB\(dq\fP 속성을 가지고 있는 태그들입니다. 사용된 표현식은 요소들의 목록을 평가할 수 있어야 합니다. 장 탐지를 비활성화 하려면 표현식 \fB\(dq\fP/\fB\(dq\fP을 사용하세요. 이 특정 기능에 대한 더 자세한 도움말을 보려면 calibre 사용자 설명서의 XPath 튜토리얼을 참조하세요.
+An XPath expression to detect chapter titles. The default is to consider <h1> or <h2> tags that contain the whole words \fB\(dq\fPchapter\fB\(dq\fP, \fB\(dq\fPbook\fB\(dq\fP, \fB\(dq\fPsection\fB\(dq\fP, \fB\(dq\fPprolog\fB\(dq\fP, \fB\(dq\fPprologue\fB\(dq\fP, \fB\(dq\fPepilogue\fB\(dq\fP or \fB\(dq\fPpart\fB\(dq\fP as chapter titles as well as any tags that have class=\fB\(dq\fPchapter\fB\(dq\fP\&. The expression used must evaluate to a list of elements. To disable chapter detection, use the expression \fB\(dq\fP/\fB\(dq\fP\&. See the XPath Tutorial in the calibre User Manual for further help on using this feature.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -444,7 +444,7 @@ sr3\-replace로 바꿀 검색 패턴(정규식)입니다.
 .INDENT 0.0
 .TP
 .B \-\-disable\-remove\-fake\-margins
-어떤 문서들은 쪽 여백을 지정하기 위해 각 단락마다 매번 좌우 여백을 지정하는 경우가 있습니다. calibre는 이러한 여백을 탐지하여 제거하려고 시도합니다. 어떤 경우에는 제거되지 말아야할 여백이 제거되는 경우가 있습니다. 그런 경우에는 이 옵션을 비활성화 하세요.
+Disable the following action: 어떤 문서들은 쪽 여백을 지정하기 위해 각 단락마다 매번 좌우 여백을 지정하는 경우가 있습니다. calibre는 이러한 여백을 탐지하여 제거하려고 시도합니다. 어떤 경우에는 제거되지 말아야할 여백이 제거되는 경우가 있습니다. 그런 경우에는 이 옵션을 비활성화 하세요.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -454,7 +454,7 @@ sr3\-replace로 바꿀 검색 패턴(정규식)입니다.
 .INDENT 0.0
 .TP
 .B \-\-page\-breaks\-before
-XPath 표현식. 지정된 요소의 앞에 쪽 넘김이 삽입됩니다. 비활성화하려면 다음 표현식을 사용하세요: /
+An XPath expression. Page breaks are inserted before the specified elements. Note that no page break is inserted before an <h1> or <h2> tag that immediately follows another <h1> or <h2> tag with only whitespace between them. To disable use the expression: /
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -497,7 +497,7 @@ XPath 표현식. 지정된 요소의 앞에 쪽 넘김이 삽입됩니다. 비�
 .INDENT 0.0
 .TP
 .B \-\-max\-toc\-links
-목차에 삽입할 링크의 최대 개수입니다. 비활성화하려면 0을 지정합니다. 기본값: 50. 챕터의 한계치보다 적게 발견할 경우만 링크들을 목차에 추가합니다.
+Maximum number of links to insert into the TOC. A positive value limits how many links are added. Zero allows any number of links. To skip link collection, set the chapter threshold to zero. Default is: 50. Links are only added to the TOC if less than the threshold number of chapters were detected.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -512,12 +512,12 @@ XPath 표현식. 지정된 요소의 앞에 쪽 넘김이 삽입됩니다. 비�
 .INDENT 0.0
 .TP
 .B \-\-toc\-threshold
-발견된 장(章)의 갯수가 이 숫자보다 적으면, 링크들을 목차에 추가합니다. 기본값: 6
+If fewer than this number of chapters is added to the Table of Contents, then links are added to the Table of Contents. Note that if detected chapters are not added to the Table of Contents, this count is zero. Default: 6
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-use\-auto\-toc
-일반적으로 원본 파일이 이미 목차를 가지고 있다면, 자동으로 생성된 것보다 우선적으로 사용합니다. 이 옵션을 사용하면, 자동 생성된 항목이 항상 사용됩니다.
+Normally, if the source file already has a Table of Contents, it is used in preference to the auto\-generated one. With this option, the auto\-generated one is used instead, unless it has fewer than two entries and the original one has more than two entries.
 .UNINDENT
 .SH 메타데이터
 .sp
@@ -595,7 +595,7 @@ Set the rating as a number of stars between 0.5 and 5.
 .INDENT 0.0
 .TP
 .B \-\-timestamp
-책 타임스탬프 지정하기(더 이상 어디에도 사용되지 않음)
+Set the book timestamp. For MOBI and AZW3 output, this is used as the publication date if no publication date is available. Use \fB\-\-pubdate\fP to specify the publication date explicitly.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -613,12 +613,1148 @@ Set the rating as a number of stars between 0.5 and 5.
 .INDENT 0.0
 .TP
 .B \-\-debug\-pipeline, \-d
-변환 파이프라인의 각 단계 출력을 지정한 폴더에 저장합니다. 변환 과정의 어느 단계에서 버그가 발생하는지 확실하지 않을 때 유용합니다.
+Save the output from different stages of the conversion pipeline to the specified folder. Useful if you are unsure at which stage of the conversion process a bug is occurring. Use a new, empty folder, as any existing input, parsed, structure and processed sub\-folders in it will be deleted and any existing README.txt file will be overwritten.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-verbose, \-v
 자세한 출력 수준입니다. 더 자세한 출력을 원하면 여러 번 지정하십시오. 두 번 지정하면 전체 상세 출력, 한 번 지정하면 중간 상세 출력, 지정하지 않으면 최소 상세 출력이 됩니다.
+.UNINDENT
+.SH AZW4 INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH CHM INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH COMIC INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-colors
+이미지에 사용되는 색상 수를 줄입니다. PNG 출력 형식을 선택한 경우에만 작동합니다. 파일 크기를 줄이는 데 유용합니다. 끄려면 0으로 설정하십시오. 최대값은 256이며 기본값은 꺼짐입니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-comic\-image\-size
+Specify the image size as width x height pixels, for example: 123x321. Normally, an image size is automatically calculated from the output profile, this option overrides it. Note that images are not resized if either dimension of the resized image would be 3000 pixels or larger.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-despeckle
+얼룩 제거를 사용합니다. 처리 시간이 매우 늘어날지도 모릅니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-disable\-trim
+만화책 페이지의 불필요한 부분 잘라내기를 사용하지 않습니다. 몇몇 만화책에선, 외곽선뿐만 아니라 내용물까지 지우게 될지도 모릅니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-add\-comic\-pages\-to\-toc
+CBC 파일 변환시, 목차에 각 페이지로의 링크를 추가하지 않습니다. 이 옵션은 목차가 하나 이상의 섹션을 가지고 있는 경우에만 적용됨
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-grayscale
+이미지를 흑백으로 변환하지 않음
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-normalize
+사진의 색상 범위를 정규화(대비 개선하기)하지 않습니다. 기본값: 거짓
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-sharpen
+날카롭게 하기를 끕니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-aspect\-ratio
+이미지의 종횡비를 유지합니다. 기본값은 화면 채움입니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-landscape
+Don\fB\(aq\fPt split landscape images into two portrait images. Instead, rotate them 90 degrees counterclockwise.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-process
+이미지에 처리 안 함
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-sort
+Don\fB\(aq\fPt sort the files found in the comic alphabetically by name. Instead sort them by their modification time as stored in the comic archive, oldest first.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-output\-format
+작성된 전자책의 이미지가 변환되는 형식입니다. 어떤 형식이 사용자의 장치에 최적의 크기와 모양을 제공하는지 실험해 볼 수 있습니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-right2left
+만화책과 같은 오른쪽\-왼쪽 출판물에 사용합니다. 때문에 가로 페이지가 오른쪽\-왼쪽의 세로 페이지로 분할되어 있어야 합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-wide
+Keep aspect ratio and scale image using screen height as image width for viewing in landscape mode. Note that 25 pixels are added to the screen height when calculating the image width, to account for the status bar on some devices. Ignored if \fB\-\-keep\-aspect\-ratio\fP is also set.
+.UNINDENT
+.SH DJVU INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH DOCX INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-docx\-inline\-subsup
+위 첨자와 아래 첨자가 줄 높이에 영향을 주지 않도록 렌더링
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-cover
+일반적으로 문서 시작 부분에 표지처럼 보이는 큰 이미지가 있으면 해당 이미지가 문서에서 제거되어 만들어진 전자책의 표지로 사용됩니다. 이 옵션은 해당 작동 방식을 해제합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-pagebreaks\-between\-notes
+Do not insert a page break after every footnote or endnote.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH EPUB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH FB2 INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-fb2\-toc
+책 앞부분에 목차를 삽입하지 않음
+.UNINDENT
+.SH HTLZ INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH HTML INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-allow\-local\-files\-outside\-root
+기본적으로 HTML 파일이나 그 하위 파일에서 링크된 리소스는 원본 HTML 파일의 하위 폴더에 있는 경우에만 허용됩니다. 이 옵션을 사용하면 컴퓨터의 어느 위치에 있는 로컬 파일이든 포함할 수 있습니다. 신뢰할 수 없는 HTML을 변환한 뒤 그 결과를 배포하려는 경우에는 보안 위험이 될 수 있습니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-breadth\-first
+HTML 파일의 링크를 너비 우선으로 탐색합니다. 기본값은 깊이 우선 탐색입니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-package
+Normally this input plugin re\-arranges all the input files into a standard folder hierarchy. Only use this option if you know what you are doing as it can result in various nasty side effects in the rest of the conversion pipeline. This option is only supported when the input is an OPF file, not an HTML file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-levels
+HTML 파일의 링크를 따라갈 때의 최대 재귀 단계 수입니다. 음수가 아니어야 합니다. 0이면 루트 HTML 파일의 링크를 전혀 따라가지 않습니다. 기본값은 5입니다.
+.UNINDENT
+.SH LIT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH LRF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH MOBI INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH ODT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH PDB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH PDF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-images
+문서에서 이미지 추출 안 함
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-engine
+The PDF engine to use, the \fB\(dq\fPcalibre\fB\(dq\fP engine is recommended as it has automatic header and footer removal. The \fB\(dq\fPimages\fB\(dq\fP engine does not extract any text, instead it turns every page into an image, as it looks in the PDF. Use it for scanned books that have no text, or whose layout should not change. Choices: calibre, pdftohtml, images
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-regex
+Regular expression to remove lines at the bottom of a page. This tests the last line of a page. If it matches and is removed, the previous line is also tested, so up to two lines at the bottom of a page can be removed. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-skip
+Skip text whose top edge is below the specified vertical position, in pixels, measured from the top of a page. Images are not removed. Negative numbers mean auto\-detect and remove footers, zero means do not remove footers and positive numbers mean remove footers that start below that many pixels from the top of the page. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-regex
+Regular expression to remove lines at the top of a page. This tests the first line of a page. If it matches and is removed, the next line is also tested, so up to two lines at the top of a page can be removed. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-skip
+Skip text whose top edge is above the specified position, in pixels, measured from the top of a page. Images are not removed. Negative numbers mean auto\-detect and remove headers, zero means do not remove headers and positive numbers mean remove headers that appear above that many pixels from the top of the page. Works only with the new PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-image\-size
+The size, in pixels, of the longer side of the images of the pages. Zero means that the size of the images depends on the size of the pages in the PDF, at 150 pixels per inch. Works only with the images engine. Default: 1600
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-unwrap\-factor
+Scale used to determine the length at which a line should be unwrapped. Valid values are a decimal between 0 and 1. With the calibre engine, it is a fraction of the page width, or of the column width on pages split into columns, a line must be longer than this to be joined to the next line. With the pdftohtml engine, it is a position in the distribution of line lengths, with 0.5 being the median. The default is 0.45. Lower it to unwrap shorter lines.
+.UNINDENT
+.SH PML INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH RB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH RTF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-ignore\-wmf
+WMF 이미지를 자리확보용 이미지로 대체하는 대신 무시합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH RECIPE INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-download\-recipe
+calibre 서버에서 내장된 레시피의 최신 버전을 다운로드하지 않음
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-lrf
+Optimize fetching for subsequent conversion to LRF.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-password
+콘텐츠에 액세스하기 위해 로그인이 필요한 사이트의 비밀번호입니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-recipe\-specific\-option
+레시피별 옵션입니다. 구문은 option_name:value 입니다. 예: \fB\-\-recipe\-specific\-option\fP\fB=date:2030\-11\-30\fP\&. 다른 옵션을 설정하려면 이 옵션을 여러 번 지정할 수 있습니다. 레시피에서 사용할 수 있는 모든 옵션 목록을 보려면 \fB\-\-recipe\-specific\-option\fP\fB=list\fP 를 사용하십시오.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-test
+Useful for recipe development. Forces max_articles_per_feed to 2 and downloads at most 2 feeds. You can change the number of feeds and articles by supplying optional arguments. For example: \fB\-\-test\fP 3 1 will download at most 3 feeds and only 1 article per feed. Note that the feed limit only restricts which feeds articles are downloaded from. For recipes that specify a list of RSS feeds, every feed in the list is still fetched and parsed.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-username
+콘텐츠에 액세스하기 위해 로그인이 필요한 사이트의 사용자 이름입니다.
+.UNINDENT
+.SH SNB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH TCR INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH TXT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-formatting\-type
+Formatting used within the document. * auto: 사용할 서식 처리기를 자동으로 결정 * plain: 서식 없음 * heuristic: 휴리스틱을 사용해 장 제목, 이탤릭체 등을 판별. * textile: Textile 마크업 언어 사용 * markdown: Markdown 마크업 언어 사용 Note that for input files with the extensions .md, .markdown and .textile, the formatting type associated with the extension is always used, regardless of this setting. To treat such a file as plain text, rename it to have the .txt extension. To learn more about Markdown see \%<https://\:daringfireball\:.net/\:projects/\:markdown/>
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-markdown\-extensions
+Enable extensions to Markdown syntax. Extensions are formatting that is not part of the standard Markdown format. The extensions enabled by default: footnotes, tables, toc. The meta extension is always enabled, to read book metadata such as the title and authors from the start of the document. If your document starts with a line such as \fB\(dq\fPNote: Read this first\fB\(dq\fP, put a blank line before it to keep it in the text of the book. To learn more about Markdown extensions, see \%<https://\:python-markdown\:.github\:.io/\:extensions/> This should be a comma separated list of extensions to enable: * abbr: 축약어 * admonition: 훈계 지원하기 * attr_list: HTML 태그에 속성 추가하기 * codehilite: Pygments를 통한 코드 강조 추가 * def_list: 정의 목록 * extra: 다양한 공통 확장 프로그램 사용하기 * fenced_code: 또다른 형태의 code 블록 문법 * footnotes: 각주 * legacy_attrs: 기존 요소 속성 사용 * legacy_em: 연결된 단어에 기존 밑줄 처리 사용 * meta: 문서의 메타데이터 * nl2br: 줄바꿈을 강제 줄바꿈으로 처리 * sane_lists: 목록 유형 혼합 허용 안 함 * smarty: Markdown 내부 smartypants 파서 사용 * tables: 표 지원하기 * toc: 목차 생성 * wikilinks: 위키 스타일 링크
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-paragraph\-type
+가정할 문단 구조입니다. \fB\(dq\fPoff\fB\(dq\fP 값은 Markdown이나 Textile 같은 서식 문서에 유용합니다. 선택지는 다음과 같습니다: * auto: 문단 유형 자동 감지 시도 * block: 빈 줄을 문단 구분으로 처리 * single: 모든 줄을 문단으로 간주 * print:  공백 2개 이상 또는 탭으로 시작하는 모든 줄을 문단 시작으로 간주 * unformatted: 대부분의 줄에 강제 줄바꿈이 있으며 빈 줄이나 들여쓰기가 거의 없거나 전혀 없음 * off: 문단 구조를 수정하지 않음
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-spaces
+Normally extra spaces are condensed into a single space. With this option all spaces will be displayed. Do not use this with Markdown that has indented code blocks, as they will no longer be recognized as code.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-in\-remove\-indents
+일반적으로 행 첫부분에 있는 여분의 공백은 유지가 됩니다. 이 옵션은 그것들이 제거되도록 합니다.
+.UNINDENT
+.SH AZW3 OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-compress
+파일 내용에 압축을 하지 않습니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+옵션과 그 기본값은 입력 형식과 출력 형식에 따라 모두 달라지므로, 항상 다음으로 확인해야 합니다::      AZW3  아래에는 모든 변환에 공통인 옵션이 먼저 나오고, 그 다음 각 입력 형식과 출력 형식에 특화된 옵션이 나옵니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-toc\-at\-start
+책에 목차를 추가할 때 책의 끝이 아닌 시작 부분에 추가합니다. 권장하지 않습니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-toc
+책에 목차를 추가하지 않습니다. 책이 자신의 목차를 가지고 있는 경우 유용합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefer\-author\-sort
+When present, generate a sort name from the name of each author, such as Doe, Jane for Jane Doe, and use it as the author. The value of the author sort field is not used.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+지정된 경우, 출력 플러그인은 사람이 읽을 수 있는 출력을 최대한 생성하려고 시도합니다. 일부 출력 플러그인에 대해서는 영향을 미치지 않을 수 있습니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-share\-not\-sync
+Kindle에서 Facebook 등을 통해 책 내용을 공유할 수 있습니다. 주의: 이 특정 기능을 사용하면 책이 여러 장치에서 마지막 읽기 위치를 자동으로 동기화하지 않습니다. 불평은 Amazon에 해주세요.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+생성된 인라인 목차의 제목.
+.UNINDENT
+.SH DOCX OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-docx\-custom\-page\-size
+문서의 사용자 지정 크기입니다. 너비와 높이(pts 단위)를 지정하려면 
+.nf
+\(ga
+.fi
+123x321\(ga처럼 너비 x 높이 형식을 사용하십시오. 지정된 페이지 크기를 덮어씁니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-cover
+문서의 첫 부분에 책 표지 이미지를 삽입하지 않습니다. 이 옵션을 사용하면 책 표지는 버립니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-toc
+문서의 첫 부분에 목차 페이지를 삽입하지 않습니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-notes
+How to output footnotes and endnotes. With footnotes they are converted into native Word footnotes, with endnotes into native Word endnotes and with links they are left as hyperlinks to the notes text. Notes are detected using semantic markup, if present, or else superscripted links whose destination links back to them. Default is footnotes.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-bottom
+하단 페이지 여백의 크기(pts)입니다. 기본값은 72pt입니다. 0으로 설정하지 않으면 공통 하단 페이지 여백 설정을 무시합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-left
+The size of the left page margin, in pts. Default is 72pt. Overrides the common left page margin setting, unless set to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-right
+페이지 오른쪽 여백(margin) (단위: pt). 기본값은 72pt입니다. 0으로 설정된 경우가 아니라면, 일반 페이지 오른쪽 여백 설정을 덮어씁니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-top
+상단 페이지 여백의 크기(pts)입니다. 기본값은 72pt입니다. 0으로 설정하지 않는 한 일반적인 상단 페이지 여백 설정을 재정의합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-size
+페이지의 크기. 기본값은 letter입니다. 선택 가능한 값: [\fB\(aq\fPa0\fB\(aq\fP, \fB\(aq\fPa1\fB\(aq\fP, \fB\(aq\fPa2\fB\(aq\fP, \fB\(aq\fPa3\fB\(aq\fP, \fB\(aq\fPa4\fB\(aq\fP, \fB\(aq\fPa5\fB\(aq\fP, \fB\(aq\fPa6\fB\(aq\fP, \fB\(aq\fPb0\fB\(aq\fP, \fB\(aq\fPb1\fB\(aq\fP, \fB\(aq\fPb2\fB\(aq\fP, \fB\(aq\fPb3\fB\(aq\fP, \fB\(aq\fPb4\fB\(aq\fP, \fB\(aq\fPb5\fB\(aq\fP, \fB\(aq\fPb6\fB\(aq\fP, \fB\(aq\fPlegal\fB\(aq\fP, \fB\(aq\fPletter\fB\(aq\fP]
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+옵션과 그 기본값은 입력 형식과 출력 형식에 따라 모두 달라지므로, 항상 다음으로 확인해야 합니다::      DOCX  아래에는 모든 변환에 공통인 옵션이 먼저 나오고, 그 다음 각 입력 형식과 출력 형식에 특화된 옵션이 나옵니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+표지 이미지의 화면 비율을 전체 페이지를 덮도록 늘리지 말고 그대로 유지하기.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+지정된 경우, 출력 플러그인은 사람이 읽을 수 있는 출력을 최대한 생성하려고 시도합니다. 일부 출력 플러그인에 대해서는 영향을 미치지 않을 수 있습니다.
+.UNINDENT
+.SH EPUB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-split\-on\-page\-breaks
+쪽 넘김에서 분할하기 기능을 끕니다. 보통은 입력 파일은 두 개의 파일 내의 쪽 넘김마다 자동으로 분할합니다. 이것은 출력하는 책에 더 빠르게 분석하고 적은 자원을 사용할 수 있게 합니다. 하지만, 분할하기는 느리며 원본 파일이 매우 큰 쪽 넘김 번호를 담고 있다면 쪽 넘김시 분할하기를 꺼야 합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-flatten
+이 옵션은 EPUB을 FBReaderJ에서 사용하기 원하는 경우에만 필요합니다. 이 옵션은 EPUB 내부의 파일 시스템 구조를 단순화시켜, 모든 파일을 최상위 레벨에 위치시킵니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-inline\-toc
+Insert an inline Table of Contents that will appear as part of the main book content. It is only inserted if the Table of Contents has at least two entries, counting entries at all levels.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-max\-image\-size
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-toc\-at\-end
+삽입된 인라인 목차를 책의 첫 부분 대신 끝 부분에 넣습니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-version
+생성할 EPUB 파일의 버전입니다. EPUB 2가 가장 호환성이 높으므로, 실제로 필요하다는 것을 아는 경우에만 EPUB 3를 사용하십시오.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful. If the path points to a file, the conversion fails without changing the file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-flow\-size
+이 크기(KB)보다 큰 모든 HTML 파일을 분할합니다. 대부분의 EPUB 리더는 큰 파일 크기를 처리하지 못하므로 필요합니다. 기본값 260KB 는 Adobe Digital Editions 에 필요한 크기입니다. 크기 기준 분할을 비활성화하려면 0으로 설정하십시오.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-default\-epub\-cover
+보통은, 입력 파일에 표지가 없고 이 옵션을 선택하지 않을 경우, 기본 표지는 제목, 저자 등과 함께 생성됩니다. 이 옵션을 비활성화하면 표지를 생성하지 않습니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-svg\-cover
+책 표지에 SVG를 사용하지 않습니다. EPUB가 iPhone이나 JetBook Lite처럼 SVG를 지원하지 않는 장치에 사용할 예정이면 이 옵션을 사용하세요. 이 옵션을 사용하지 않으면, 앞에서 명시한 장치들은 표지를 빈 면으로 표시하게 됩니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+SVG 표지를 사용할 때 이 옵션을 사용하면 표지가 사용 가능한 화면 영역을 덮도록 크기가 조정되지만 종횡비(너비 대 높이 비율)은 유지됩니다. 즉, 이미지의 측면 또는 상단과 하단에 흰색 테두리가 있을 수 있지만 이미지는 왜곡되지 않습니다. 이 옵션이 없으면 이미지가 약간 왜곡될 수 있지만 테두리는 없습니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+지정된 경우, 출력 플러그인은 사람이 읽을 수 있는 출력을 최대한 생성하려고 시도합니다. 일부 출력 플러그인에 대해서는 영향을 미치지 않을 수 있습니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+생성된 인라인 목차의 제목.
+.UNINDENT
+.SH FB2 OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-fb2\-genre
+책의 장르. 선택 가능한 값: sf_history, sf_action, sf_epic, sf_heroic, sf_detective, sf_cyberpunk, sf_space, sf_social, sf_horror, sf_humor, sf_fantasy, sf, det_classic, det_police, det_action, det_irony, det_history, det_espionage, det_crime, det_political, det_maniac, det_hard, thriller, detective, prose_classic, prose_history, prose_contemporary, prose_counter, prose_rus_classic, prose_su_classics, love_contemporary, love_history, love_detective, love_short, love_erotica, adv_western, adv_history, adv_indian, adv_maritime, adv_geo, adv_animal, adventure, child_tale, child_verse, child_prose, child_sf, child_det, child_adv, child_education, children, poetry, dramaturgy, antique_ant, antique_european, antique_russian, antique_east, antique_myths, antique, sci_history, sci_psychology, sci_culture, sci_religion, sci_philosophy, sci_politics, sci_business, sci_juris, sci_linguistic, sci_medicine, sci_phys, sci_math, sci_chem, sci_biology, sci_tech, science, comp_www, comp_programming, comp_hard, comp_soft, comp_db, comp_osnet, computers, ref_encyc, ref_dict, ref_ref, ref_guide, reference, nonf_biography, nonf_publicism, nonf_criticism, design, nonfiction, religion_rel, religion_esoterics, religion_self, religion, humor_anecdote, humor_prose, humor_verse, humor, home_cooking, home_pets, home_crafts, home_entertain, home_health, home_garden, home_diy, home_sport, home_sex, home  참조: \%<http://\:www\:.fictionbook\:.org/\:index\:.php/\:Eng:FictionBook_2\:.1_genres> 설명과 함께  전체 목록을 보려면 앞 링크를 참조하세요.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+지정된 경우, 출력 플러그인은 사람이 읽을 수 있는 출력을 최대한 생성하려고 시도합니다. 일부 출력 플러그인에 대해서는 영향을 미치지 않을 수 있습니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sectionize
+섹션을 만드는 방법을 지정합니다:  * nothing: 단일 섹션  * files: 파일당 섹션  * toc: 목차 항목별 섹션 목차 기반 생성이 실패하면 \fB\(dq\fP구조 감지\fB\(dq\fP 및/또는 \fB\(dq\fP목차\fB\(dq\fP 설정을 조정하십시오(\fB\(dq\fP자동 생성된 목차 강제 사용\fB\(dq\fP 옵션 켜기).
+.UNINDENT
+.SH HTML OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+생성된 ZIP 파일의 내용을 지정한 폴더에 추출합니다. 경고: 해당 폴더의 내용은 삭제됩니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+지정된 경우, 출력 플러그인은 사람이 읽을 수 있는 출력을 최대한 생성하려고 시도합니다. 일부 출력 플러그인에 대해서는 영향을 미치지 않을 수 있습니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-css
+기본 CSS 대신 출력에 사용할 CSS 파일입니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-html
+기본 템플릿 대신 책의 HTML 본문 생성에 사용할 템플릿입니다. Mustache 형식입니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-html\-index
+기본 템플릿 대신 HTML 색인 파일 생성에 사용할 템플릿입니다. Mustache 형식입니다.
+.UNINDENT
+.SH HTMLZ OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-class\-style
+css\-type = \fB\(aq\fPclass\fB\(aq\fP를 사용할 때 CSS 처리 방식입니다. 기본값은 external입니다. external: 외부 CSS 파일 사용 inline: HTML 파일에서 <style> 태그 사용
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-css\-type
+CSS 처리 방식을 지정합니다. 기본값은 class입니다. class: CSS 클래스 사용 inline: style 속성 사용 tag: 가능한 경우 HTML 태그 사용
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-title\-filename
+이 옵션이 설정되면 HTMLZ 압축파일 안의 HTML 파일명은 책 제목에 기반하게 됩니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+지정된 경우, 출력 플러그인은 사람이 읽을 수 있는 출력을 최대한 생성하려고 시도합니다. 일부 출력 플러그인에 대해서는 영향을 미치지 않을 수 있습니다.
+.UNINDENT
+.SH KEPUB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-split\-on\-page\-breaks
+쪽 넘김에서 분할하기 기능을 끕니다. 보통은 입력 파일은 두 개의 파일 내의 쪽 넘김마다 자동으로 분할합니다. 이것은 출력하는 책에 더 빠르게 분석하고 적은 자원을 사용할 수 있게 합니다. 하지만, 분할하기는 느리며 원본 파일이 매우 큰 쪽 넘김 번호를 담고 있다면 쪽 넘김시 분할하기를 꺼야 합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful. If the path points to a file, the conversion fails without changing the file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-flow\-size
+이 크기(KB)보다 큰 HTML 파일은 모두 분할합니다. 일부 장치는 큰 파일 크기를 처리하지 못하므로 필요합니다. 크기 기준 분할을 끄려면 0으로 설정하십시오.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-affect\-hyphenation
+Modify how hyphenation is performed for this book. Note that hyphenation does not perform well for all languages, as it depends on the dictionaries present on the device, which are not always of the highest quality. Without this option, the other hyphenation options have no effect.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-disable\-hyphenation
+Override all hyphenation settings in book, forcefully disabling hyphenation completely. Only works if the option to modify hyphenation is also enabled.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-limit\-lines
+연속 하이픈 줄 최대 개수.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars
+Minimum word length to hyphenate, in characters. Only works if the option to modify hyphenation is also enabled.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars\-after
+하이픈 뒤 최소 문자 수.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars\-before
+하이픈 앞 최소 문자 수.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-max\-image\-size
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-prefer\-justification
+Kobo의 KEPUB 렌더러는 양쪽 맞춤을 켜면 버그가 있습니다. 텍스트를 제대로 양쪽 맞춤하지 못하거나, 강조 표시 시 인접한 강조 부분 사이에 틈이 생길 수 있습니다. 기본적으로 calibre는 양쪽 맞춤 품질을 다소 희생하는 대신 강조 표시 틈을 피하는 KEPUB을 생성합니다. 이 옵션은 그 절충을 반대로 적용합니다. Kobo 장치에서 양쪽 맞춤을 사용해 읽는 경우 이 옵션을 사용하십시오.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+지정된 경우, 출력 플러그인은 사람이 읽을 수 있는 출력을 최대한 생성하려고 시도합니다. 일부 출력 플러그인에 대해서는 영향을 미치지 않을 수 있습니다.
+.UNINDENT
+.SH LIT OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+지정된 경우, 출력 플러그인은 사람이 읽을 수 있는 출력을 최대한 생성하려고 시도합니다. 일부 출력 플러그인에 대해서는 영향을 미치지 않을 수 있습니다.
+.UNINDENT
+.SH LRF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-enable\-autorotation
+Rotate landscape images 90 degrees counterclockwise if they are wider than the available text area.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header
+모든 페이지에 제목과 저자를 포함하는 머리말을 추가합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header\-format
+머리말 형식을 설정합니다. %a는 저자로, %t는 제목으로 바뀝니다. 기본값은 %t by %a임
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header\-separation
+머리말의 아래에 여분의 공백을 추가합니다.기본값은 0 pt입니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-minimum\-indent
+문단 들여쓰기(문단 첫번째 줄의 들여쓰기)의 최소값입니다. pts 단위, 기본값: 0
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mono\-family
+포함할 고정폭(monospace) 글꼴 모음
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+지정된 경우, 출력 플러그인은 사람이 읽을 수 있는 출력을 최대한 생성하려고 시도합니다. 일부 출력 플러그인에 대해서는 영향을 미치지 않을 수 있습니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-render\-tables\-as\-images
+이 옵션은 효과가 없음
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sans\-family
+포함할 고딕체(sans\-serif) 글꼴 모음
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-serif\-family
+포함할 명조체(serif) 글꼴 모음
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-text\-size\-multiplier\-for\-rendered\-tables
+이 옵션은 효과가 없음
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-wordspace
+Set the space between words in pts. For text larger than 12pt, one quarter of the font size is used instead. Default is 2.5
+.UNINDENT
+.SH MOBI OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-compress
+파일 내용에 압축을 하지 않습니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+옵션과 그 기본값은 입력 형식과 출력 형식에 따라 모두 달라지므로, 항상 다음으로 확인해야 합니다::      MOBI  아래에는 모든 변환에 공통인 옵션이 먼저 나오고, 그 다음 각 입력 형식과 출력 형식에 특화된 옵션이 나옵니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-file\-type
+기본적으로 calibre는 이전 MOBI 6 형식이 포함된 MOBI 파일을 생성합니다. 이 형식은 모든 장치와 호환됩니다. 하지만 이 설정을 변경하면 calibre가 MOBI 6과 새로운 KF8 형식을 모두 포함한 MOBI 파일이나 새로운 KF8 형식만 포함한 MOBI 파일을 생성하도록 지정할 수 있습니다. KF8은 MOBI 6보다 기능이 더 많지만 최신 Kindle에서만 동작합니다. 허용되는 값: old, both, new
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-ignore\-margins
+Prevent left margins in the input document from being converted to blockquote indentation in the MOBI 6 output. Vertical spacing is still preserved. This option has no effect on the KF8 part of the book.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-keep\-original\-images
+By default calibre converts all images to JPEG format in the output MOBI file. This is for maximum compatibility as some older MOBI viewers have problems with other image formats. This option tells calibre not to do this. Useful if your document contains lots of GIF/PNG images that become very large when converted to JPEG. Note that PNG images are still converted to GIF for Kindle compatibility, which can reduce the number of colors in them to 256 or fewer.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-toc\-at\-start
+책에 목차를 추가할 때 책의 끝이 아닌 시작 부분에 추가합니다. 권장하지 않습니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-toc
+책에 목차를 추가하지 않습니다. 책이 자신의 목차를 가지고 있는 경우 유용합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-personal\-doc
+MOBI 파일을 개인 문서로 표시할 때 사용할 태그입니다. 이 옵션은 변환 자체에는 영향을 주지 않습니다. MOBI 파일을 장치로 보낼 때만 사용됩니다. 보내는 파일에 지정한 태그가 있으면 Kindle로 보낼 때 개인 문서로 표시됩니다. 모든 책과 일치시키려면 * 값을 사용하십시오.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefer\-author\-sort
+When present, generate a sort name from the name of each author, such as Doe, Jane for Jane Doe, and use it as the author. The value of the author sort field is not used.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+지정된 경우, 출력 플러그인은 사람이 읽을 수 있는 출력을 최대한 생성하려고 시도합니다. 일부 출력 플러그인에 대해서는 영향을 미치지 않을 수 있습니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-share\-not\-sync
+Kindle에서 Facebook 등을 통해 책 내용을 공유할 수 있습니다. 주의: 이 특정 기능을 사용하면 책이 여러 장치에서 마지막 읽기 위치를 자동으로 동기화하지 않습니다. 불평은 Amazon에 해주세요.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+생성된 인라인 목차의 제목.
+.UNINDENT
+.SH OEB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+지정된 경우, 출력 플러그인은 사람이 읽을 수 있는 출력을 최대한 생성하려고 시도합니다. 일부 출력 플러그인에 대해서는 영향을 미치지 않을 수 있습니다.
+.UNINDENT
+.SH PDB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-format, \-f
+PDB 컨테이너 안에서 사용할 형식입니다. 선택 가능 값: doc, ereader, ztxt
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+책의 시작 부분에 목차를 추가합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdb\-output\-encoding
+출력 문서의 문자 인코딩을 지정합니다. 기본값은 cp1252입니다. 주: 이 옵션은 모든 형식에 적용되지는 않습니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+지정된 경우, 출력 플러그인은 사람이 읽을 수 있는 출력을 최대한 생성하려고 시도합니다. 일부 출력 플러그인에 대해서는 영향을 미치지 않을 수 있습니다.
+.UNINDENT
+.SH PDF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-custom\-size
+페이지 하단에서 지정한 픽셀 수까지의 모든 내용을 건너뜁니다. 음수는 바닥글을 자동 감지하여 제거, 0은 바닥글을 제거하지 않음, 양수는 페이지 하단에서 해당 픽셀 수보다 아래에 나타나는 바닥글을 제거함을 의미합니다. calibre PDF 엔진에서만 동작합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-paper\-size
+The size of the paper. This size will be overridden by a valid custom size or, when the option to use the page size of the output profile is enabled, by the size of a non default output profile. Default is letter. Choices are a0, a1, a2, a3, a4, a5, a6, b0, b1, b2, b3, b4, b5, b6, legal, letter
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-add\-toc
+PDF의 마지막에 페이지 번호를 표시하는 목차를 추가합니다. PDF를 인쇄하기를 원할 경우 유용합니다. PDF를 디지털 문서 형태로 사용하기를 원한다면, 대신 PDF Outline을 사용하세요.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-default\-font\-size
+The default font size (in pixels). When the base font size in the Look & feel section is zero, this is used as the base font size, i.e. the size of the bulk of the text in the document. When the base font size is set, it is used for the text instead.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-template
+An HTML template used to generate 꼬리말 on every page. The strings _PAGENUM_, _TITLE_, _AUTHOR_ and _SECTION_ will be replaced by their current values. The cover page, if any, is skipped and not counted, so the first page after it is page 1.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-template
+An HTML template used to generate 머리말 on every page. The strings _PAGENUM_, _TITLE_, _AUTHOR_ and _SECTION_ will be replaced by their current values. The cover page, if any, is skipped and not counted, so the first page after it is page 1.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-hyphenate
+행 끝에서 긴 단어를 나눕니다. 이렇게 하면 오른쪽 여백의 텍스트가 더 고르게 보일 수 있습니다. 사용하는 글꼴에 따라 이 옵션은 PDF 파일에서 텍스트 복사를 망가뜨릴 수 있습니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mark\-links
+모든 링크를 빨간색 상자로 둘러쌉니다. 디버깅 시 유용합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mono\-family
+고정폭 글꼴을 렌더링하는 데 사용되는 글꼴 모음입니다. 시스템 전체에서 글꼴을 사용할 수 있는 경우에만 작동합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mono\-font\-size
+고정폭 텍스트의 기본 글꼴 크기(픽셀)
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-no\-cover
+문서의 첫 부분에 책 표지 이미지를 삽입하지 않습니다. 이 옵션을 사용하면 책 표지는 버립니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-odd\-even\-offset
+지정한 오프셋(pts 단위)만큼 텍스트를 가로로 이동합니다. 홀수 페이지에서는 오른쪽으로, 짝수 페이지에서는 왼쪽으로 이동합니다. 반대 효과를 내려면 음수를 사용하십시오. 여백이 지정한 오프셋보다 작은 페이지에서는 이 설정이 무시됩니다. 이동은 PDF CropBox를 설정해 이루어지며, 모든 소프트웨어가 CropBox를 존중하는 것은 아닙니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-bottom
+하단 페이지 여백의 크기(pts)입니다. 기본값은 72pt입니다. 0으로 설정하지 않으면 공통 하단 페이지 여백 설정을 무시합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-left
+The size of the left page margin, in pts. Default is 72pt. Overrides the common left page margin setting, unless set to zero. Note that the common left margin is still applied to the body of the text, in addition to this page margin. To have only this page margin, set the common left margin to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-right
+The size of the right page margin, in pts. Default is 72pt. Overrides the common right page margin setting, unless set to zero. Note that the common right margin is still applied to the body of the text, in addition to this page margin. To have only this page margin, set the common right margin to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-top
+상단 페이지 여백의 크기(pts)입니다. 기본값은 72pt입니다. 0으로 설정하지 않는 한 일반적인 상단 페이지 여백 설정을 재정의합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-number\-map
+필요에 따라 페이지 번호를 조정합니다. 문법은 페이지 번호를 위한 JavaScript 식입니다. 예: 현재 페이지 번호가 n일 때 \fB\(dq\fPif (n < 3) 0; else n \- 3;\fB\(dq\fP\&.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-numbers
+Add page numbers to the bottom of every page in the generated PDF file, except the cover. If you specify a footer template, it will take precedence over this option.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-sans\-family
+산세리프 글꼴을 렌더링하는 데 사용되는 글꼴 모음입니다. 시스템 전체에서 글꼴을 사용할 수 있는 경우에만 작동합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-serif\-family
+세리프 글꼴을 렌더링하는 데 사용되는 글꼴 모음입니다. 시스템 전체에서 글꼴을 사용할 수 있는 경우에만 작동합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-standard\-font
+글꼴 모음이 지정되지 않은 글꼴을 렌더링하는 데 사용되는 글꼴 모음 유형입니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-use\-document\-margins
+CSS @page 규칙을 통하여 입력 문서 내부에 지정한 페이지 여백 정보를 사용합니다. 이 옵션을 사용하면 변환 설정에 지정한 여백 정보를 무시하게 됩니다. 페이지 여백이 입력 문서 안에 지정되어 있지 않은 경우에는 대안으로 변환 설정에 지정한 여백을 사용하게 됩니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+생성된 PDF의 첫 페이지 전체를 채우도록 표지를 늘이지 않고 종횡비를 유지합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+지정된 경우, 출력 플러그인은 사람이 읽을 수 있는 출력을 최대한 생성하려고 시도합니다. 일부 출력 플러그인에 대해서는 영향을 미치지 않을 수 있습니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+생성된 목차에 대한 제목.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-uncompressed\-pdf
+디버깅에 유용한 비압축 PDF 생성.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-unit, \-u
+페이지 크기에 사용할 단위입니다. 기본값은 inch입니다. 선택 가능 값: millimeter, centimeter, point, inch, pica, didot, cicero, devicepixel 참고: 여백 단위에는 적용되지 않습니다!
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-profile\-size
+PDF 출력 옵션에 지정된 용지 크기를 사용하는 대신, 현재 출력 프로필에 해당하는 용지 크기를 사용합니다. 특정 장치에서 볼 PDF를 만들 때 유용합니다.
+.UNINDENT
+.SH PML OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-full\-image\-depth
+이미지의 크기와 비트 수준을 줄이지 않습니다. 기본값은, Dropbook처럼 스스로 이미지를 변환하지 못하는 응용 프로그램과의 호환를 위해 이미지의 크기와 비트 수준을 줄이도록 되어 있습니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+책의 시작 부분에 목차를 추가합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pml\-output\-encoding
+출력 문서의 문자 인코딩을 지정합니다. 기본값은 cp1252입니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+지정된 경우, 출력 플러그인은 사람이 읽을 수 있는 출력을 최대한 생성하려고 시도합니다. 일부 출력 플러그인에 대해서는 영향을 미치지 않을 수 있습니다.
+.UNINDENT
+.SH RB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+책의 시작 부분에 목차를 추가합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+지정된 경우, 출력 플러그인은 사람이 읽을 수 있는 출력을 최대한 생성하려고 시도합니다. 일부 출력 플러그인에 대해서는 영향을 미치지 않을 수 있습니다.
+.UNINDENT
+.SH RTF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+지정된 경우, 출력 플러그인은 사람이 읽을 수 있는 출력을 최대한 생성하려고 시도합니다. 일부 출력 플러그인에 대해서는 영향을 미치지 않을 수 있습니다.
+.UNINDENT
+.SH SNB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+지정된 경우, 출력 플러그인은 사람이 읽을 수 있는 출력을 최대한 생성하려고 시도합니다. 일부 출력 플러그인에 대해서는 영향을 미치지 않을 수 있습니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-dont\-indent\-first\-line
+각 문단의  첫 번째 줄을 들여쓰기 위하여 두 개의 공백문자를 삽입할지 말지를 결정합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-full\-screen
+Use the full screen size of the output profile instead of the comic screen size as the maximum size of images. Only images larger than the maximum size are shrunk, so depending on the output profile, this can result in smaller images.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-hide\-chapter\-name
+각 장(章)에 대한 장 제목을 숨길지 말지를 지정합니다. (만화책 같은) 이미지만 들어있는 출력인 경우 유용합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-insert\-empty\-line
+두 문단 사이에 빈 줄을 삽입할지 말지를 지정합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-max\-line\-length
+줄마다 최대 문자 개수입니다. 지정한 값 바로전 공백을 나눕니다. 만약 줄에 발견된 공백이 없으면 지정한 값을 넘긴 직후의 공백을 나누게 됩니다. 또한, 최소 문자 개수는 25자입니다. 줄 나누기를 사용하지 않으려면 0을 사용하세요.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-output\-encoding
+This option is ignored. SNB files are always encoded in UTF\-8.
+.UNINDENT
+.SH TCR OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+지정된 경우, 출력 플러그인은 사람이 읽을 수 있는 출력을 최대한 생성하려고 시도합니다. 일부 출력 플러그인에 대해서는 영향을 미치지 않을 수 있습니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-tcr\-output\-encoding
+출력 문서의 문자 인코딩을 지정합니다. 기본값은 utf\-8입니다.
+.UNINDENT
+.SH TXT OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-force\-max\-line\-length
+Force splitting on the max\-line\-length value when no space is present. Also allows max\-line\-length to be below the minimum. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Add Table of Contents to beginning of the book. Only works with plain formatting, it is ignored for Markdown and Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-color
+출력에서 글꼴 색상을 제거하지 않습니다. TXT 출력 형식이 textile로 설정된 경우에만 유용합니다. 글꼴 색상 설정을 지원하는 형식은 textile뿐입니다. 이 옵션을 지정하지 않으면 글꼴 색상이 설정되지 않으며, 리더가 표시하는 기본 색상(일반적으로 검정색)이 사용됩니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-image\-references
+Keep image references in Markdown or Textile output. For example, Markdown output can include a reference to an embedded image. Use TXTZ output to package the image files with the text. Plain text does not support image references.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-links
+Do not remove links within the document. This is only useful with Markdown or Textile output because links are always removed with plain text output. With Markdown formatting, only links to external URLs and email addresses are kept, as links to locations inside the document cannot be preserved.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-line\-length
+The maximum number of characters per line. This splits on the first space before the specified value. If no space is found the line will be broken at the space after and will exceed the specified value. Also, there is a minimum of 25 characters. Use 0 to disable line splitting. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-newline, \-n
+사용할 줄바꿈 종류입니다. 가능한 값은 [\fB\(aq\fPold_mac\fB\(aq\fP, \fB\(aq\fPsystem\fB\(aq\fP, \fB\(aq\fPunix\fB\(aq\fP, \fB\(aq\fPwindows\fB\(aq\fP] 입니다. 기본값은 \fB\(aq\fPsystem\fB\(aq\fP 입니다. Mac OS 9 이하와의 호환성을 위해서는 \fB\(aq\fPold_mac\fB\(aq\fP 을 사용하십시오. macOS 에서는 \fB\(aq\fPunix\fB\(aq\fP 를 사용하십시오. \fB\(aq\fPsystem\fB\(aq\fP 은 이 운영 체제에서 사용하는 줄바꿈 형식을 기본값으로 사용합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+지정된 경우, 출력 플러그인은 사람이 읽을 수 있는 출력을 최대한 생성하려고 시도합니다. 일부 출력 플러그인에 대해서는 영향을 미치지 않을 수 있습니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-encoding
+Specify the character encoding of the output document. The default is utf\-8. Note that calibre always reads TXTZ files as utf\-8, so use the default for TXTZ files that you want to convert with calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-formatting
+문서 내부에서 사용할 서식입니다. * plain: 일반 텍스트 * markdown: Markdown 형식의 텍스트 * textile: Textile 형식 텍스트
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-alt\-text\-for\-images
+Replace images with the text from the alt attribute, if any. With Markdown or Textile output, this is ignored if the option to keep image references is specified. With plain text output, which does not support image references, it always applies.
+.UNINDENT
+.SH TXTZ OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-force\-max\-line\-length
+Force splitting on the max\-line\-length value when no space is present. Also allows max\-line\-length to be below the minimum. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Add Table of Contents to beginning of the book. Only works with plain formatting, it is ignored for Markdown and Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-color
+출력에서 글꼴 색상을 제거하지 않습니다. TXT 출력 형식이 textile로 설정된 경우에만 유용합니다. 글꼴 색상 설정을 지원하는 형식은 textile뿐입니다. 이 옵션을 지정하지 않으면 글꼴 색상이 설정되지 않으며, 리더가 표시하는 기본 색상(일반적으로 검정색)이 사용됩니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-image\-references
+Keep image references in Markdown or Textile output. For example, Markdown output can include a reference to an embedded image. Use TXTZ output to package the image files with the text. Plain text does not support image references.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-links
+Do not remove links within the document. This is only useful with Markdown or Textile output because links are always removed with plain text output. With Markdown formatting, only links to external URLs and email addresses are kept, as links to locations inside the document cannot be preserved.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-line\-length
+The maximum number of characters per line. This splits on the first space before the specified value. If no space is found the line will be broken at the space after and will exceed the specified value. Also, there is a minimum of 25 characters. Use 0 to disable line splitting. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-newline, \-n
+사용할 줄바꿈 종류입니다. 가능한 값은 [\fB\(aq\fPold_mac\fB\(aq\fP, \fB\(aq\fPsystem\fB\(aq\fP, \fB\(aq\fPunix\fB\(aq\fP, \fB\(aq\fPwindows\fB\(aq\fP] 입니다. 기본값은 \fB\(aq\fPsystem\fB\(aq\fP 입니다. Mac OS 9 이하와의 호환성을 위해서는 \fB\(aq\fPold_mac\fB\(aq\fP 을 사용하십시오. macOS 에서는 \fB\(aq\fPunix\fB\(aq\fP 를 사용하십시오. \fB\(aq\fPsystem\fB\(aq\fP 은 이 운영 체제에서 사용하는 줄바꿈 형식을 기본값으로 사용합니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+지정된 경우, 출력 플러그인은 사람이 읽을 수 있는 출력을 최대한 생성하려고 시도합니다. 일부 출력 플러그인에 대해서는 영향을 미치지 않을 수 있습니다.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-encoding
+Specify the character encoding of the output document. The default is utf\-8. Note that calibre always reads TXTZ files as utf\-8, so use the default for TXTZ files that you want to convert with calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-formatting
+문서 내부에서 사용할 서식입니다. * plain: 일반 텍스트 * markdown: Markdown 형식의 텍스트 * textile: Textile 형식 텍스트
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-alt\-text\-for\-images
+Replace images with the text from the alt attribute, if any. With Markdown or Textile output, this is ignored if the option to keep image references is specified. With plain text output, which does not support image references, it always applies.
 .UNINDENT
 .SH Author
 Kovid Goyal

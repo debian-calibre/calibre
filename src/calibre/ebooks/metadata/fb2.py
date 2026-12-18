@@ -5,6 +5,7 @@
 
 import os
 import random
+from datetime import date
 from functools import partial
 from string import ascii_letters, digits
 from typing import IO, TYPE_CHECKING
@@ -13,16 +14,17 @@ from lxml import etree
 
 from calibre import force_unicode, guess_all_extensions, guess_type, prints, strftime
 from calibre.ebooks.chardet import xml_to_unicode
-from calibre.ebooks.metadata import MetaInformation, check_isbn
+from calibre.ebooks.metadata import MetaInformation, check_isbn, null_remover
 from calibre.utils.date import parse_only_date
 from calibre.utils.img import save_cover_data_to
 from calibre.utils.imghdr import identify
-from calibre.utils.localization import _
+from calibre.utils.localization import _, canonicalize_lang, lang_as_iso639_1
 from calibre.utils.xml_parse import safe_xml_fromstring
 from polyglot.binary import as_base64_unicode
 
 if TYPE_CHECKING:
     import unittest
+    from collections.abc import Collection
 
     from lxml.etree import _Element
 
@@ -39,6 +41,15 @@ tostring = partial(etree.tostring, method='text', encoding='unicode')
 
 def XLINK(tag: str) -> str:
     return '{{{}}}{}'.format(NAMESPACES['xlink'], tag)
+
+
+# The order of child elements required by the FB2 schema
+SCHEMA_ORDER: dict[str, tuple[str, ...]] = {
+    'FictionBook': ('stylesheet', 'description', 'body', 'binary'),
+    'description': ('title-info', 'src-title-info', 'document-info', 'publish-info', 'custom-info', 'output'),
+    'title-info': ('genre', 'author', 'book-title', 'annotation', 'keywords', 'date', 'coverpage', 'lang', 'src-lang', 'translator', 'sequence'),
+    'publish-info': ('book-name', 'publisher', 'city', 'year', 'isbn', 'sequence'),
+}
 
 
 class Context:
@@ -75,6 +86,25 @@ class Context:
         else:
             parent.append(ans)
         return ans
+
+    def create_ordered_tag(self, parent: _Element, tag: str) -> _Element:
+        # Insert tag after any existing tags of the same name and before the
+        # first tag that must follow it, as required by the FB2 schema
+        order = SCHEMA_ORDER.get(etree.QName(parent).localname, ())
+        following = order[order.index(tag) + 1 :] if tag in order else ()
+        ans = parent.makeelement(f'{{{self.fb_ns}}}{tag}')
+        names = {f'{{{self.fb_ns}}}{x}' for x in following}
+        for i, child in enumerate(parent):
+            if child.tag in names:
+                parent.insert(i, ans)
+                break
+        else:
+            parent.append(ans)
+        return ans
+
+    def get_or_create_ordered(self, parent: _Element, tag: str) -> _Element:
+        existing = self.XPath(f'./fb:{tag}')(parent)
+        return existing[0] if existing else self.create_ordered_tag(parent, tag)
 
     def clear_meta_tags(self, doc: _Element, tag: str) -> None:
         for parent in ('title-info', 'src-title-info', 'publish-info'):
@@ -306,9 +336,11 @@ def _parse_publisher(root: _Element, mi: Metadata, ctx: Context) -> None:
 
 def _parse_pubdate(root: _Element, mi: Metadata, ctx: Context) -> None:
     year = ctx.XPath('number(//fb:publish-info/fb:year/text())')(root)
-    if float.is_integer(year):
+    # Ignore years below 102 as they are either two digit years or would be
+    # treated as an undefined date (year 101) by calibre
+    if float.is_integer(year) and 102 <= year <= 9999:
         # only year is available, so use 2nd of June
-        mi.pubdate = parse_only_date(str(int(year)))
+        mi.pubdate = parse_only_date(str(date(int(year), 6, 2)))
 
 
 def _parse_language(root: _Element, mi: Metadata, ctx: Context) -> None:
@@ -327,7 +359,7 @@ def _get_fbroot(raw: bytes) -> _Element:
 def _set_title(title_info: _Element, mi: Metadata, ctx: Context) -> None:
     if not mi.is_null('title'):
         ctx.clear_meta_tags(title_info, 'book-title')
-        title = ctx.get_or_create(title_info, 'book-title')
+        title = ctx.get_or_create_ordered(title_info, 'book-title')
         title.text = mi.title
 
 
@@ -339,7 +371,7 @@ def _set_comments(title_info: _Element, mi: Metadata, ctx: Context, apply_null: 
         from calibre.utils.html2text import html2text
 
         ctx.clear_meta_tags(title_info, 'annotation')
-        title = ctx.get_or_create(title_info, 'annotation')
+        title = ctx.get_or_create_ordered(title_info, 'annotation')
         assert mi.comments is not None  # not null, checked above
         ctx.text2fb2(title, html2text(mi.comments))
 
@@ -347,11 +379,11 @@ def _set_comments(title_info: _Element, mi: Metadata, ctx: Context, apply_null: 
 def _set_authors(title_info: _Element, mi: Metadata, ctx: Context) -> None:
     if not mi.is_null('authors'):
         ctx.clear_meta_tags(title_info, 'author')
-        for author in reversed(mi.authors):
+        for author in mi.authors:
             author_parts = author.split()
             if not author_parts:
                 continue
-            atag = ctx.create_tag(title_info, 'author')
+            atag = ctx.create_ordered_tag(title_info, 'author')
             if len(author_parts) == 1:
                 ctx.create_tag(atag, 'nickname').text = author
             else:
@@ -370,7 +402,7 @@ def _set_publisher(publish_info: _Element, mi: Metadata, ctx: Context, apply_nul
             ctx.clear_meta_tags(publish_info, 'publisher')
         return
     ctx.clear_meta_tags(publish_info, 'publisher')
-    tag = ctx.create_tag(publish_info, 'publisher')
+    tag = ctx.create_ordered_tag(publish_info, 'publisher')
     tag.text = mi.publisher
 
 
@@ -380,8 +412,29 @@ def _set_pubdate(publish_info: _Element, mi: Metadata, ctx: Context, apply_null:
             ctx.clear_meta_tags(publish_info, 'year')
         return
     ctx.clear_meta_tags(publish_info, 'year')
-    tag = ctx.create_tag(publish_info, 'year')
+    tag = ctx.create_ordered_tag(publish_info, 'year')
     tag.text = strftime('%Y', mi.pubdate)
+
+
+def _set_isbn(publish_info: _Element, mi: Metadata, ctx: Context, apply_null: bool = False) -> None:
+    # Invalid ISBNs are treated as null as they would be ignored when reading
+    isbn = None if mi.is_null('isbn') else check_isbn(mi.isbn)
+    if isbn is None:
+        if apply_null:
+            ctx.clear_meta_tags(publish_info, 'isbn')
+        return
+    ctx.clear_meta_tags(publish_info, 'isbn')
+    tag = ctx.create_ordered_tag(publish_info, 'isbn')
+    tag.text = isbn
+
+
+def _set_language(title_info: _Element, mi: Metadata, ctx: Context) -> None:
+    # lang is a required element so it is only ever updated, never removed.
+    # FB2 uses two letter language codes where they exist.
+    langs = [x for x in map(canonicalize_lang, mi.languages or ()) if x and x not in ('und', 'mul', 'zxx')]
+    if langs:
+        tag = ctx.get_or_create_ordered(title_info, 'lang')
+        tag.text = lang_as_iso639_1(langs[0]) or langs[0]
 
 
 def _set_tags(title_info: _Element, mi: Metadata, ctx: Context, apply_null: bool = False) -> None:
@@ -391,7 +444,7 @@ def _set_tags(title_info: _Element, mi: Metadata, ctx: Context, apply_null: bool
     else:
         ctx.clear_meta_tags(title_info, 'genre')
         for t in mi.tags:
-            tag = ctx.create_tag(title_info, 'genre')
+            tag = ctx.create_ordered_tag(title_info, 'genre')
             tag.text = t
 
 
@@ -402,8 +455,13 @@ def _set_series(title_info: _Element, mi: Metadata, ctx: Context, apply_null: bo
         if apply_null or mi.series is not None:
             ctx.clear_meta_tags(title_info, 'sequence')
     else:
-        ctx.clear_meta_tags(title_info, 'sequence')
-        seq = ctx.get_or_create(title_info, 'sequence')
+        # Only replace the book's own series, a publisher's series in
+        # publish-info is kept as the title-info series takes precedence when
+        # reading. It is removed above when clearing, as it would otherwise be
+        # read back as the series.
+        for x in ctx.XPath('./fb:sequence')(title_info):
+            title_info.remove(x)
+        seq = ctx.create_ordered_tag(title_info, 'sequence')
         assert mi.series is not None  # not null, checked above
         seq.set('name', mi.series)
         try:
@@ -427,7 +485,7 @@ def _encode_into_jpeg(data: bytes) -> str:
 
 def _set_cover(title_info: _Element, mi: Metadata, ctx: Context) -> None:
     if not mi.is_null('cover_data') and mi.cover_data[1]:
-        coverpage = ctx.get_or_create(title_info, 'coverpage')
+        coverpage = ctx.get_or_create_ordered(title_info, 'coverpage')
         cim_tag = ctx.get_or_create(coverpage, 'image')
         if XLINK('href') in cim_tag.attrib:
             cim_filename = cim_tag.attrib[XLINK('href')][1:]
@@ -440,24 +498,27 @@ def _set_cover(title_info: _Element, mi: Metadata, ctx: Context) -> None:
         cim_binary.text = _encode_into_jpeg(mi.cover_data[1])
 
 
-def set_metadata(stream: IO[bytes], mi: Metadata, apply_null: bool = False, update_timestamp: bool = False) -> None:
+def set_metadata(stream: IO[bytes], mi: Metadata, apply_null: bool = False, update_timestamp: bool = False, null_fields: Collection[str] = ()) -> None:
     stream.seek(0)
+    remove_null = null_remover(apply_null, null_fields)
     raw, zip_file_name = get_fb2_data(stream)
     root = _get_fbroot(raw)
     ctx = Context(root)
-    desc = ctx.get_or_create(root, 'description')
-    ti = ctx.get_or_create(desc, 'title-info')
-    pi = ctx.get_or_create(desc, 'publish-info')
+    desc = ctx.get_or_create_ordered(root, 'description')
+    ti = ctx.get_or_create_ordered(desc, 'title-info')
+    pi = ctx.get_or_create_ordered(desc, 'publish-info')
 
     indent = ti.text
 
-    _set_comments(ti, mi, ctx, apply_null)
-    _set_series(ti, mi, ctx, apply_null)
-    _set_tags(ti, mi, ctx, apply_null)
+    _set_comments(ti, mi, ctx, remove_null('comments'))
+    _set_series(ti, mi, ctx, remove_null('series'))
+    _set_tags(ti, mi, ctx, remove_null('tags'))
     _set_authors(ti, mi, ctx)
     _set_title(ti, mi, ctx)
-    _set_publisher(pi, mi, ctx, apply_null)
-    _set_pubdate(pi, mi, ctx, apply_null)
+    _set_language(ti, mi, ctx)
+    _set_isbn(pi, mi, ctx, remove_null('isbn'))
+    _set_publisher(pi, mi, ctx, remove_null('publisher'))
+    _set_pubdate(pi, mi, ctx, remove_null('pubdate'))
     _set_cover(ti, mi, ctx)
 
     for child in ti:
@@ -512,11 +573,17 @@ def find_tests() -> unittest.TestSuite:
 </description><body><section><p>x</p></section></body></FictionBook>'''
 
     class Test(unittest.TestCase):
-        def roundtrip(self, mi: Metadata, apply_null: bool = False) -> Metadata:
+        def roundtrip(self, mi: Metadata, apply_null: bool = False, null_fields: Collection[str] = ()) -> Metadata:
             stream = BytesIO(raw)
-            set_metadata(stream, mi, apply_null=apply_null)
+            set_metadata(stream, mi, apply_null=apply_null, null_fields=null_fields)
             stream.seek(0)
             return get_metadata(stream)
+
+        def test_fb2_metadata_clear_fields(self) -> None:
+            # Only the null fields in null_fields are removed
+            o = self.roundtrip(MetaInformation('New', ['A B']), null_fields=('tags', 'publisher'))
+            self.assertEqual((o.tags, o.publisher), ([], None))
+            self.assertEqual((o.comments, o.series), ('c\n', 'S'))
 
         def test_fb2_metadata_clear(self) -> None:
             mi = get_metadata(BytesIO(raw))
@@ -535,5 +602,93 @@ def find_tests() -> unittest.TestSuite:
             self.assertIsNone(o.publisher)
             self.assertIsNone(o.comments)
             self.assertEqual((o.title, o.authors), ('T', ['A B']))
+
+        def test_fb2_pubdate_from_year(self) -> None:
+            # only the year is stored, the date must not depend on when the file is read
+            d = get_metadata(BytesIO(raw)).pubdate
+            assert d is not None
+            self.assertEqual((d.year, d.month, d.day), (2001, 6, 2))
+            for y in (b'99', b'101'):
+                self.assertIsNone(get_metadata(BytesIO(raw.replace(b'<year>2001<', b'<year>' + y + b'<'))).pubdate)
+
+        def test_fb2_language_and_isbn(self) -> None:
+            def write(data: bytes, mi: Metadata, apply_null: bool = False) -> bytes:
+                stream = BytesIO(data)
+                set_metadata(stream, mi, apply_null=apply_null)
+                return stream.getvalue()
+
+            mi = get_metadata(BytesIO(raw))
+            mi.languages, mi.isbn = ['fra'], '9780306406157'
+            o = get_metadata(BytesIO(write(raw, mi)))
+            self.assertEqual((o.languages, o.isbn), (['fr'], '9780306406157'))
+            # an existing lang is updated, not duplicated, and src-title-info is left alone
+            src = raw.replace(b'</title-info>', b'<lang>ru</lang></title-info><src-title-info><lang>de</lang></src-title-info>')
+            out = write(src, mi)
+            self.assertEqual(out.count(b'<lang>'), 2)
+            self.assertIn(b'<lang>fr</lang>', out)
+            self.assertIn(b'<lang>de</lang>', out)
+            # languages without a two letter code are written as three letter codes
+            mi.languages = ['haw']
+            self.assertIn(b'<lang>haw</lang>', write(src, mi))
+            # values that are not languages leave the existing lang alone
+            for langs in (['und', 'not a language'], ['mul'], ['zxx']):
+                mi.languages = langs
+                self.assertIn(b'<lang>ru</lang>', write(src, mi))
+            # new tags are placed in the order required by the FB2 schema
+            mi.languages, mi.isbn, mi.series = ['fra'], '978-0-306-40615-7', None
+            src = raw.replace(b'<publish-info>', b'<publish-info><book-name>N</book-name><city>C</city>')
+            out = write(src, mi)
+            self.assertIn(b'</annotation>\n<lang>fr</lang>\n<sequence name="S"', out)
+            self.assertIn(b'<city>C</city><year>2001</year><isbn>9780306406157</isbn><sequence name="PS"', out)
+            # invalid ISBNs are not written and do not replace a valid one
+            mi.isbn = '123'
+            self.assertIn(b'<isbn>9780306406157</isbn>', write(out, mi))
+            self.assertNotIn(b'<isbn>', write(raw, mi))
+            # apply_null removes the ISBN but keeps the required lang
+            mi.languages, mi.isbn = [], ''
+            o = get_metadata(BytesIO(write(out, mi, apply_null=True)))
+            self.assertEqual((o.languages, o.isbn), (['fr'], None))
+
+        def test_fb2_schema_order(self) -> None:
+            def children(parent: _Element) -> list[str]:
+                return [etree.QName(x).localname for x in parent if isinstance(x.tag, str)]
+
+            src = b'''<?xml version="1.0" encoding="UTF-8"?>
+<FictionBook xmlns="http://www.gribuser.ru/xml/fictionbook/2.0"><stylesheet type="text/css"/><description>
+<title-info><date>2001</date><translator><nickname>X</nickname></translator></title-info>
+<document-info><id>1</id></document-info><custom-info info-type="x">y</custom-info></description>
+<body><section><p>x</p></section></body></FictionBook>'''
+            mi = MetaInformation('T', ['A B', 'C'])
+            mi.tags, mi.comments, mi.languages = ['sf', 'adv'], 'c', ['eng']
+            mi.series, mi.series_index, mi.publisher, mi.isbn = 'S', 2, 'P', '9780306406157'
+            mi.pubdate = parse_only_date('2001-06-02')
+            stream = BytesIO(src)
+            set_metadata(stream, mi)
+            root = safe_xml_fromstring(stream.getvalue())
+            desc = root[1]
+            self.assertEqual(children(root), ['stylesheet', 'description', 'body'])
+            self.assertEqual(children(desc), ['title-info', 'document-info', 'publish-info', 'custom-info'])
+            self.assertEqual(children(desc[0]), ['genre', 'genre', 'author', 'author', 'book-title', 'annotation', 'date', 'lang', 'translator', 'sequence'])
+            self.assertEqual(children(desc[2]), ['publisher', 'year', 'isbn'])
+            o = get_metadata(BytesIO(stream.getvalue()))
+            self.assertEqual((o.tags, o.authors), (['sf', 'adv'], ['A B', 'C']))
+
+            # setting the series keeps the publisher series, clearing it removes it
+            src = raw.replace(b'<publish-info>', b'<publish-info><book-name>N</book-name><city>C</city>')
+            mi = get_metadata(BytesIO(src))
+            mi.series, mi.isbn = 'S2', '9780306406157'
+            stream = BytesIO(src)
+            set_metadata(stream, mi)
+            out = stream.getvalue()
+            self.assertIn(b'<sequence name="S2" number="2"/>', out)
+            self.assertIn(
+                b'<book-name>N</book-name><publisher>P</publisher><city>C</city><year>2001</year><isbn>9780306406157</isbn><sequence name="PS" number="3"/>',
+                out,
+            )
+            mi.series = ''
+            stream = BytesIO(out)
+            set_metadata(stream, mi)
+            self.assertNotIn(b'<sequence', stream.getvalue())
+            self.assertIsNone(get_metadata(BytesIO(stream.getvalue())).series)
 
     return unittest.defaultTestLoader.loadTestsFromTestCase(Test)

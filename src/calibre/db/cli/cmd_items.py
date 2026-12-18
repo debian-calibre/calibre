@@ -104,16 +104,21 @@ books, the same as the Manage authors, tags, etc. actions in the calibre
 interface. FIELD is the lookup name of the field, for example: authors, tags,
 series, publisher or #mycolumn. Items are matched case insensitively.
 
+%prog items rename FIELD ITEM NEW_NAME
+
 Rename an item. If an item named NEW_NAME already exists, the two items are
 merged. For fields that contain multiple values, NEW_NAME can contain more
 than one value, separated by the separator for the field, for example a comma
-for tags. The item is then replaced by all the values:
-
-%prog items rename FIELD ITEM NEW_NAME
-
-Remove one or more items from all books. Authors cannot be removed:
+for tags. The item is then replaced by all the values. When renaming a series
+to the name of an existing series, the books being moved into the existing
+series may get new series numbers, depending on the series_index_auto_increment
+tweak. By default, they are numbered after the highest existing number in the
+series. When renaming an author, the author sort of the affected books is
+recalculated, replacing any custom author sort values.
 
 %prog items remove FIELD ITEM [ITEM ...]
+
+Remove one or more items from all books. Authors cannot be removed.
 '''
         )
     )
@@ -121,7 +126,11 @@ Remove one or more items from all books. Authors cannot be removed:
         '-s',
         '--search',
         default=None,
-        help=_('Only change books that match the specified search expression, for example: {}').format('tags:"=Fiction"'),
+        help=_(
+            'Only change books that match the specified search expression, for example: {}. Note that an item has'
+            ' a single spelling across the library, so if the new name differs only in case from an existing item,'
+            ' the case is changed for all books that have that item and they are included in the count of changed books.'
+        ).format('tags:"=Fiction"'),
     )
     return parser
 

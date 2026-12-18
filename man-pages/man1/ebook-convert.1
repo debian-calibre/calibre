@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-CONVERT" "1" "December 04, 2026" "9.20.0" "calibre"
+.TH "EBOOK-CONVERT" "1" "December 18, 2026" "9.21.0" "calibre"
 .SH NAME
 ebook-convert \- ebook-convert
 .INDENT 0.0
@@ -197,7 +197,7 @@ Options to control the look and feel of the output
 .INDENT 0.0
 .TP
 .B \-\-asciiize
-Transliterate Unicode characters to an ASCII representation. Use with care because this will replace Unicode characters with ASCII. For instance it will replace \fB\(dq\fPPelé\fB\(dq\fP with \fB\(dq\fPPele\fB\(dq\fP\&. Also, note that in cases where there are multiple representations of a character (characters shared by Chinese and Japanese for instance) the representation based on the current calibre interface language will be used.
+Transliterate Unicode characters to an ASCII representation. Use with care because this will replace Unicode characters with ASCII. For instance it will replace \fB\(dq\fPPelé\fB\(dq\fP with \fB\(dq\fPPele\fB\(dq\fP\&. Only text is transliterated, attribute values such as link targets and IDs are left unchanged. Also, note that in cases where there are multiple representations of a character (characters shared by Chinese and Japanese for instance) the representation based on the current calibre interface language will be used.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -207,7 +207,7 @@ The base font size in pts. All font sizes in the produced book will be rescaled 
 .INDENT 0.0
 .TP
 .B \-\-change\-justification
-Change text justification. A value of \fB\(dq\fPleft\fB\(dq\fP converts all justified text in the source to left aligned (i.e. unjustified) text. A value of \fB\(dq\fPjustify\fB\(dq\fP converts all unjustified text to justified. A value of \fB\(dq\fPoriginal\fB\(dq\fP (the default) does not change justification in the source file. Note that only some output formats support justification.
+Change text justification. A value of \fB\(dq\fPleft\fB\(dq\fP converts all justified text in the source to left aligned (i.e. unjustified) text. A value of \fB\(dq\fPjustify\fB\(dq\fP converts all left aligned text to justified. Text with other alignments, such as centered or right aligned text, is not changed. A value of \fB\(dq\fPoriginal\fB\(dq\fP (the default) does not change justification in the source file. Note that only some output formats support justification.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -247,12 +247,12 @@ Mapping from CSS font names to font sizes in pts. An example setting is 12,12,14
 .INDENT 0.0
 .TP
 .B \-\-insert\-blank\-line
-Insert a blank line between paragraphs. Will not work if the source file does not use paragraphs (<p> or <div> tags).
+Insert a blank line between paragraphs. The top and bottom padding and borders of paragraphs are removed. Will not work if the source file does not use paragraphs (<p> or <div> tags).
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-insert\-blank\-line\-size
-Set the height of the inserted blank lines (in em). The height of the lines between paragraphs will be twice the value set here.
+Set the height of the inserted blank lines (in em). This is used as the top and bottom margins of every paragraph. As the margins of adjacent paragraphs normally overlap, the space between paragraphs will usually be the value set here.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -267,7 +267,7 @@ The line height in pts. Controls spacing between consecutive lines of text. Only
 .INDENT 0.0
 .TP
 .B \-\-linearize\-tables
-Some badly designed documents use tables to control the layout of text on the page. When converted these documents often have text that runs off the page and other artifacts. This option will extract the content from the tables and present it in a linear fashion.
+Some badly designed documents use tables to control the layout of text on the page. When converted these documents often have text that runs off the page and other artifacts. This option will extract the content from the tables and present it in a linear fashion. Note that for MOBI output, this only affects the old MOBI 6 part of the file, tables are kept in the newer KF8 part. Use AZW3 output to linearize tables in KF8 books.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -277,12 +277,12 @@ Set the bottom margin in pts. Default is 5.0. Setting this to less than zero wil
 .INDENT 0.0
 .TP
 .B \-\-margin\-left
-Set the left margin in pts. Default is 5.0. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: Page oriented formats such as PDF and DOCX have their own margin settings that take precedence.
+Set the left margin in pts. Default is 5.0. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: Page oriented formats such as PDF and DOCX have their own margin settings that take precedence. However, for PDF output, this margin is still applied to the text, in addition to the PDF page margin.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-margin\-right
-Set the right margin in pts. Default is 5.0. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: Page oriented formats such as PDF and DOCX have their own margin settings that take precedence.
+Set the right margin in pts. Default is 5.0. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: Page oriented formats such as PDF and DOCX have their own margin settings that take precedence. However, for PDF output, this margin is still applied to the text, in addition to the PDF page margin.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -297,12 +297,12 @@ The minimum line height, as a percentage of the element\fB\(aq\fPs calculated fo
 .INDENT 0.0
 .TP
 .B \-\-remove\-paragraph\-spacing
-Remove spacing between paragraphs. Also sets an indent on paragraphs of 1.5em. Spacing removal will not work if the source file does not use paragraphs (<p> or <div> tags).
+Remove spacing between paragraphs. Also sets an indent on paragraphs of 1.5em, except for centered and right aligned paragraphs. The top and bottom padding and borders of paragraphs are also removed. Spacing removal will not work if the source file does not use paragraphs (<p> or <div> tags).
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-remove\-paragraph\-spacing\-indent\-size
-When calibre removes blank lines between paragraphs, it automatically sets a paragraph indent, to ensure that paragraphs can be easily distinguished. This option controls the width of that indent (in em). If you set this value negative, then the indent specified in the input document is used, that is, calibre does not change the indentation.
+When calibre removes blank lines between paragraphs, it automatically sets a paragraph indent, to ensure that paragraphs can be easily distinguished. This option controls the width of that indent (in em). If you set this value negative, then the indent specified in the input document is used, that is, calibre does not change the indentation. For plain TXT output, paragraphs are always indented with a tab, regardless of this setting.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -331,51 +331,51 @@ Convert fancy quotes, dashes and ellipsis to their plain equivalents.
 .UNINDENT
 .SH HEURISTIC PROCESSING
 .sp
-Modify the document text and structure using common patterns. Disabled by default. Use \-\-enable\-heuristics to enable.  Individual actions can be disabled with the \-\-disable\-* options.
+Modify the document text and structure using common patterns. Disabled by default. Use \fB\-\-enable\-heuristics\fP to enable.  Individual actions can be disabled with the \fB\-\-disable\-*\fP options.
 .INDENT 0.0
 .TP
 .B \-\-disable\-dehyphenate
-Analyze hyphenated words throughout the document.  The document itself is used as a dictionary to determine whether hyphens should be retained or removed.
+Disable the following action: Analyze hyphenated words throughout the document.  The document itself is used as a dictionary to determine whether hyphens should be retained or removed.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-delete\-blank\-paragraphs
-Remove empty paragraphs from the document when they exist between every other paragraph
+Disable the following action: Remove empty paragraphs from the document when they exist between every other paragraph
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-fix\-indents
-Turn indentation created from multiple non\-breaking space entities into CSS indents.
+Disable the following action: Turn indentation created from multiple non\-breaking space entities into CSS indents.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-format\-scene\-breaks
-Left aligned scene break markers are center aligned. Replace soft scene breaks that use multiple blank lines with horizontal rules.
+Disable the following action: Left aligned scene break markers are center aligned. Replace soft scene breaks that use multiple blank lines with horizontal rules.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-italicize\-common\-cases
-Look for common words and patterns that denote italics and italicize them.
+Disable the following action: Look for common words and patterns that denote italics and italicize them.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-markup\-chapter\-headings
-Detect unformatted chapter headings and sub headings. Change them to h2 and h3 tags.  This setting will not create a TOC, but can be used in conjunction with structure detection to create one.
+Disable the following action: Detect unformatted chapter headings and sub headings. Change them to h2 and h3 tags.  This setting will not create a TOC, but can be used in conjunction with structure detection to create one.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-renumber\-headings
-Looks for occurrences of sequential <h1> or <h2> tags. The tags are renumbered to prevent splitting in the middle of chapter headings.
+Disable the following action: Looks for occurrences of sequential <h1> or <h2> tags. The tags are renumbered to prevent splitting in the middle of chapter headings.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-unwrap\-lines
-Unwrap lines using punctuation and other formatting clues.
+Disable the following action: Unwrap lines using punctuation and other formatting clues.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-enable\-heuristics
-Enable heuristic processing. This option must be set for any heuristic processing to take place.
+Enable heuristic processing. This option must be set for any heuristic processing to take place. Note that each HTML file in the book is checked separately and heuristic processing is skipped for files with fewer than 50 words, even in a longer book.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -389,11 +389,11 @@ Replace scene breaks with the specified text. By default, the text from the inpu
 .UNINDENT
 .SH SEARCH AND REPLACE
 .sp
-Modify the document text and structure using user defined patterns.
+Modify the document text and structure using user defined patterns. The rules from \fB\-\-search\-replace\fP are run first, in the order they appear in the file. Then the numbered rules are run in the order 3, 2, 1, regardless of their position on the command line. Each rule acts on the result of the preceding rules.
 .INDENT 0.0
 .TP
 .B \-\-search\-replace
-Path to a file containing search and replace regular expressions. The file must contain alternating lines of regular expression followed by replacement pattern (which can be an empty line). The regular expression must be in the Python regex syntax and the file must be UTF\-8 encoded.
+Path to a file containing search and replace regular expressions. The file must contain alternating lines of regular expression followed by replacement pattern (which can be an empty line). Empty lines where a regular expression is expected are ignored. The regular expression must be in the Python regex syntax and the file must be UTF\-8 encoded.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -436,7 +436,7 @@ When an <img> tag has no alt attribute, check the associated image file for meta
 .INDENT 0.0
 .TP
 .B \-\-chapter
-An XPath expression to detect chapter titles. The default is to consider <h1> or <h2> tags that contain the words \fB\(dq\fPchapter\fB\(dq\fP, \fB\(dq\fPbook\fB\(dq\fP, \fB\(dq\fPsection\fB\(dq\fP, \fB\(dq\fPprologue\fB\(dq\fP, \fB\(dq\fPepilogue\fB\(dq\fP or \fB\(dq\fPpart\fB\(dq\fP as chapter titles as well as any tags that have class=\fB\(dq\fPchapter\fB\(dq\fP\&. The expression used must evaluate to a list of elements. To disable chapter detection, use the expression \fB\(dq\fP/\fB\(dq\fP\&. See the XPath Tutorial in the calibre User Manual for further help on using this feature.
+An XPath expression to detect chapter titles. The default is to consider <h1> or <h2> tags that contain the whole words \fB\(dq\fPchapter\fB\(dq\fP, \fB\(dq\fPbook\fB\(dq\fP, \fB\(dq\fPsection\fB\(dq\fP, \fB\(dq\fPprolog\fB\(dq\fP, \fB\(dq\fPprologue\fB\(dq\fP, \fB\(dq\fPepilogue\fB\(dq\fP or \fB\(dq\fPpart\fB\(dq\fP as chapter titles as well as any tags that have class=\fB\(dq\fPchapter\fB\(dq\fP\&. The expression used must evaluate to a list of elements. To disable chapter detection, use the expression \fB\(dq\fP/\fB\(dq\fP\&. See the XPath Tutorial in the calibre User Manual for further help on using this feature.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -446,7 +446,7 @@ Specify how to mark detected chapters. A value of \fB\(dq\fPpagebreak\fB\(dq\fP 
 .INDENT 0.0
 .TP
 .B \-\-disable\-remove\-fake\-margins
-Some documents specify page margins by specifying a left and right margin on each individual paragraph. calibre will try to detect and remove these margins. Sometimes, this can cause the removal of margins that should not have been removed. In this case you can disable the removal.
+Disable the following action: Some documents specify page margins by specifying a left and right margin on each individual paragraph. calibre will try to detect and remove these margins. Sometimes, this can cause the removal of margins that should not have been removed. In this case you can disable the removal.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -456,7 +456,7 @@ Insert the book metadata at the start of the book. This is useful if your e\-boo
 .INDENT 0.0
 .TP
 .B \-\-page\-breaks\-before
-An XPath expression. Page breaks are inserted before the specified elements. To disable use the expression: /
+An XPath expression. Page breaks are inserted before the specified elements. Note that no page break is inserted before an <h1> or <h2> tag that immediately follows another <h1> or <h2> tag with only whitespace between them. To disable use the expression: /
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -499,7 +499,7 @@ XPath expression that specifies all tags that should be added to the Table of Co
 .INDENT 0.0
 .TP
 .B \-\-max\-toc\-links
-Maximum number of links to insert into the TOC. Set to 0 to disable. Default is: 50. Links are only added to the TOC if less than the threshold number of chapters were detected.
+Maximum number of links to insert into the TOC. A positive value limits how many links are added. Zero allows any number of links. To skip link collection, set the chapter threshold to zero. Default is: 50. Links are only added to the TOC if less than the threshold number of chapters were detected.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -514,12 +514,12 @@ Remove entries from the Table of Contents whose titles match the specified regul
 .INDENT 0.0
 .TP
 .B \-\-toc\-threshold
-If fewer than this number of chapters is detected, then links are added to the Table of Contents. Default: 6
+If fewer than this number of chapters is added to the Table of Contents, then links are added to the Table of Contents. Note that if detected chapters are not added to the Table of Contents, this count is zero. Default: 6
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-use\-auto\-toc
-Normally, if the source file already has a Table of Contents, it is used in preference to the auto\-generated one. With this option, the auto\-generated one is always used.
+Normally, if the source file already has a Table of Contents, it is used in preference to the auto\-generated one. With this option, the auto\-generated one is used instead, unless it has fewer than two entries and the original one has more than two entries.
 .UNINDENT
 .SH METADATA
 .sp
@@ -597,7 +597,7 @@ Set the tags for the book. Should be a comma separated list.
 .INDENT 0.0
 .TP
 .B \-\-timestamp
-Set the book timestamp (no longer used anywhere)
+Set the book timestamp. For MOBI and AZW3 output, this is used as the publication date if no publication date is available. Use \fB\-\-pubdate\fP to specify the publication date explicitly.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -615,7 +615,7 @@ Options to help with debugging the conversion
 .INDENT 0.0
 .TP
 .B \-\-debug\-pipeline, \-d
-Save the output from different stages of the conversion pipeline to the specified folder. Useful if you are unsure at which stage of the conversion process a bug is occurring.
+Save the output from different stages of the conversion pipeline to the specified folder. Useful if you are unsure at which stage of the conversion process a bug is occurring. Use a new, empty folder, as any existing input, parsed, structure and processed sub\-folders in it will be deleted and any existing README.txt file will be overwritten.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -626,13 +626,13 @@ Level of verbosity. Specify multiple times for greater verbosity. Specifying it 
 .INDENT 0.0
 .TP
 .B \-\-input\-encoding
-Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations.
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
 .UNINDENT
 .SH CHM INPUT OPTIONS
 .INDENT 0.0
 .TP
 .B \-\-input\-encoding
-Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations.
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
 .UNINDENT
 .SH COMIC INPUT OPTIONS
 .INDENT 0.0
@@ -643,7 +643,7 @@ Reduce the number of colors used in the image. This works only if you choose the
 .INDENT 0.0
 .TP
 .B \-\-comic\-image\-size
-Specify the image size as width x height pixels, for example: 123x321. Normally, an image size is automatically calculated from the output profile, this option overrides it.
+Specify the image size as width x height pixels, for example: 123x321. Normally, an image size is automatically calculated from the output profile, this option overrides it. Note that images are not resized if either dimension of the resized image would be 3000 pixels or larger.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -678,7 +678,7 @@ Disable sharpening.
 .INDENT 0.0
 .TP
 .B \-\-input\-encoding
-Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations.
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -688,7 +688,7 @@ Maintain picture aspect ratio. Default is to fill the screen.
 .INDENT 0.0
 .TP
 .B \-\-landscape
-Don\fB\(aq\fPt split landscape images into two portrait images
+Don\fB\(aq\fPt split landscape images into two portrait images. Instead, rotate them 90 degrees counterclockwise.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -698,7 +698,7 @@ Apply no processing to the image
 .INDENT 0.0
 .TP
 .B \-\-no\-sort
-Don\fB\(aq\fPt sort the files found in the comic alphabetically by name. Instead use the order they were added to the comic.
+Don\fB\(aq\fPt sort the files found in the comic alphabetically by name. Instead sort them by their modification time as stored in the comic archive, oldest first.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -713,13 +713,13 @@ Used for right\-to\-left publications like manga. Causes landscape pages to be s
 .INDENT 0.0
 .TP
 .B \-\-wide
-Keep aspect ratio and scale image using screen height as image width for viewing in landscape mode.
+Keep aspect ratio and scale image using screen height as image width for viewing in landscape mode. Note that 25 pixels are added to the screen height when calculating the image width, to account for the status bar on some devices. Ignored if \fB\-\-keep\-aspect\-ratio\fP is also set.
 .UNINDENT
 .SH DJVU INPUT OPTIONS
 .INDENT 0.0
 .TP
 .B \-\-input\-encoding
-Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations.
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
 .UNINDENT
 .SH DOCX INPUT OPTIONS
 .INDENT 0.0
@@ -735,24 +735,24 @@ Normally, if a large image is present at the start of the document that looks li
 .INDENT 0.0
 .TP
 .B \-\-docx\-no\-pagebreaks\-between\-notes
-Do not insert a page break after every endnote.
+Do not insert a page break after every footnote or endnote.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-input\-encoding
-Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations.
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
 .UNINDENT
 .SH EPUB INPUT OPTIONS
 .INDENT 0.0
 .TP
 .B \-\-input\-encoding
-Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations.
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
 .UNINDENT
 .SH FB2 INPUT OPTIONS
 .INDENT 0.0
 .TP
 .B \-\-input\-encoding
-Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations.
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -763,7 +763,7 @@ Do not insert a Table of Contents at the beginning of the book
 .INDENT 0.0
 .TP
 .B \-\-input\-encoding
-Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations.
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
 .UNINDENT
 .SH HTML INPUT OPTIONS
 .INDENT 0.0
@@ -779,12 +779,12 @@ Traverse links in HTML files breadth first. Normally, they are traversed depth f
 .INDENT 0.0
 .TP
 .B \-\-dont\-package
-Normally this input plugin re\-arranges all the input files into a standard folder hierarchy. Only use this option if you know what you are doing as it can result in various nasty side effects in the rest of the conversion pipeline.
+Normally this input plugin re\-arranges all the input files into a standard folder hierarchy. Only use this option if you know what you are doing as it can result in various nasty side effects in the rest of the conversion pipeline. This option is only supported when the input is an OPF file, not an HTML file.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-input\-encoding
-Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations.
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -795,37 +795,37 @@ Maximum levels of recursion when following links in HTML files. Must be non\-neg
 .INDENT 0.0
 .TP
 .B \-\-input\-encoding
-Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations.
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
 .UNINDENT
 .SH LRF INPUT OPTIONS
 .INDENT 0.0
 .TP
 .B \-\-input\-encoding
-Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations.
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
 .UNINDENT
 .SH MOBI INPUT OPTIONS
 .INDENT 0.0
 .TP
 .B \-\-input\-encoding
-Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations.
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
 .UNINDENT
 .SH ODT INPUT OPTIONS
 .INDENT 0.0
 .TP
 .B \-\-input\-encoding
-Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations.
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
 .UNINDENT
 .SH PDB INPUT OPTIONS
 .INDENT 0.0
 .TP
 .B \-\-input\-encoding
-Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations.
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
 .UNINDENT
 .SH PDF INPUT OPTIONS
 .INDENT 0.0
 .TP
 .B \-\-input\-encoding
-Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations.
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -840,22 +840,22 @@ The PDF engine to use, the \fB\(dq\fPcalibre\fB\(dq\fP engine is recommended as 
 .INDENT 0.0
 .TP
 .B \-\-pdf\-footer\-regex
-Regular expression to remove lines at the bottom of a page. This only looks at the last line of a page and works only with the calibre PDF engine.
+Regular expression to remove lines at the bottom of a page. This tests the last line of a page. If it matches and is removed, the previous line is also tested, so up to two lines at the bottom of a page can be removed. Works only with the calibre PDF engine.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-pdf\-footer\-skip
-Skip everything to the specified number of pixels at the bottom of a page. Negative numbers mean auto\-detect and remove footers, zero means do not remove footers and positive numbers mean remove footers that appear below that many pixels from the bottom of the page. Works only with the calibre PDF engine.
+Skip text whose top edge is below the specified vertical position, in pixels, measured from the top of a page. Images are not removed. Negative numbers mean auto\-detect and remove footers, zero means do not remove footers and positive numbers mean remove footers that start below that many pixels from the top of the page. Works only with the calibre PDF engine.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-pdf\-header\-regex
-Regular expression to remove lines at the top of a page. This only looks at the first line of a page and works only with the calibre PDF engine.
+Regular expression to remove lines at the top of a page. This tests the first line of a page. If it matches and is removed, the next line is also tested, so up to two lines at the top of a page can be removed. Works only with the calibre PDF engine.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-pdf\-header\-skip
-Skip everything to the specified number of pixels at the top of a page. Negative numbers mean auto\-detect and remove headers, zero means do not remove headers and positive numbers mean remove headers that appear above that many pixels from the top of the page. Works only with the new PDF engine.
+Skip text whose top edge is above the specified position, in pixels, measured from the top of a page. Images are not removed. Negative numbers mean auto\-detect and remove headers, zero means do not remove headers and positive numbers mean remove headers that appear above that many pixels from the top of the page. Works only with the new PDF engine.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -865,19 +865,19 @@ The size, in pixels, of the longer side of the images of the pages. Zero means t
 .INDENT 0.0
 .TP
 .B \-\-unwrap\-factor
-Scale used to determine the length at which a line should be unwrapped. Valid values are a decimal between 0 and 1. The default is 0.45, just below the median line length.
+Scale used to determine the length at which a line should be unwrapped. Valid values are a decimal between 0 and 1. With the calibre engine, it is a fraction of the page width, or of the column width on pages split into columns, a line must be longer than this to be joined to the next line. With the pdftohtml engine, it is a position in the distribution of line lengths, with 0.5 being the median. The default is 0.45. Lower it to unwrap shorter lines.
 .UNINDENT
 .SH PML INPUT OPTIONS
 .INDENT 0.0
 .TP
 .B \-\-input\-encoding
-Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations.
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
 .UNINDENT
 .SH RB INPUT OPTIONS
 .INDENT 0.0
 .TP
 .B \-\-input\-encoding
-Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations.
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
 .UNINDENT
 .SH RTF INPUT OPTIONS
 .INDENT 0.0
@@ -888,7 +888,7 @@ Ignore WMF images instead of replacing them with a placeholder image.
 .INDENT 0.0
 .TP
 .B \-\-input\-encoding
-Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations.
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
 .UNINDENT
 .SH RECIPE INPUT OPTIONS
 .INDENT 0.0
@@ -899,7 +899,7 @@ Do not download latest version of builtin recipes from the calibre server
 .INDENT 0.0
 .TP
 .B \-\-input\-encoding
-Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations.
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -914,12 +914,12 @@ Password for sites that require a login to access content.
 .INDENT 0.0
 .TP
 .B \-\-recipe\-specific\-option
-Recipe specific options. Syntax is option_name:value. For example: \fB\-\-recipe\-specific\-option\fP = \fBdate\fP:2030\-11\-31. Can be specified multiple times to set different options. To see a list of all available options for a recipe, use \fB\-\-recipe\-specific\-option\fP = \fBlist\fP\&.
+Recipe specific options. Syntax is option_name:value. For example: \fB\-\-recipe\-specific\-option\fP\fB=date:2030\-11\-30\fP\&. Can be specified multiple times to set different options. To see a list of all available options for a recipe, use \fB\-\-recipe\-specific\-option\fP\fB=list\fP\&.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-test
-Useful for recipe development. Forces max_articles_per_feed to 2 and downloads at most 2 feeds. You can change the number of feeds and articles by supplying optional arguments. For example: \fB\-\-test\fP 3 1 will download at most 3 feeds and only 1 article per feed.
+Useful for recipe development. Forces max_articles_per_feed to 2 and downloads at most 2 feeds. You can change the number of feeds and articles by supplying optional arguments. For example: \fB\-\-test\fP 3 1 will download at most 3 feeds and only 1 article per feed. Note that the feed limit only restricts which feeds articles are downloaded from. For recipes that specify a list of RSS feeds, every feed in the list is still fetched and parsed.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -930,29 +930,29 @@ Username for sites that require a login to access content.
 .INDENT 0.0
 .TP
 .B \-\-input\-encoding
-Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations.
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
 .UNINDENT
 .SH TCR INPUT OPTIONS
 .INDENT 0.0
 .TP
 .B \-\-input\-encoding
-Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations.
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
 .UNINDENT
 .SH TXT INPUT OPTIONS
 .INDENT 0.0
 .TP
 .B \-\-formatting\-type
-Formatting used within the document. * auto: Automatically decide which formatting processor to use * plain: No formatting * heuristic: Use heuristics to determine chapter headings, italics, etc. * textile: Use the Textile markup language * markdown: Use the Markdown markup language To learn more about Markdown see \%<https://\:daringfireball\:.net/\:projects/\:markdown/>
+Formatting used within the document. * auto: Automatically decide which formatting processor to use * plain: No formatting * heuristic: Use heuristics to determine chapter headings, italics, etc. * textile: Use the Textile markup language * markdown: Use the Markdown markup language Note that for input files with the extensions .md, .markdown and .textile, the formatting type associated with the extension is always used, regardless of this setting. To treat such a file as plain text, rename it to have the .txt extension. To learn more about Markdown see \%<https://\:daringfireball\:.net/\:projects/\:markdown/>
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-input\-encoding
-Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations.
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-markdown\-extensions
-Enable extensions to Markdown syntax. Extensions are formatting that is not part of the standard Markdown format. The extensions enabled by default: footnotes, tables, toc. To learn more about Markdown extensions, see \%<https://\:python-markdown\:.github\:.io/\:extensions/> This should be a comma separated list of extensions to enable: * abbr: Abbreviations * admonition: Support admonitions * attr_list: Add attribute to HTML tags * codehilite: Add code highlighting via Pygments * def_list: Definition lists * extra: Enables various common extensions * fenced_code: Alternative code block syntax * footnotes: Footnotes * legacy_attrs: Use legacy element attributes * legacy_em: Use legacy underscore handling for connected words * meta: Metadata in the document * nl2br: Treat newlines as hard breaks * sane_lists: Do not allow mixing list types * smarty: Use Markdown\fB\(aq\fPs internal smartypants parser * tables: Support tables * toc: Generate a table of contents * wikilinks: Wiki style links
+Enable extensions to Markdown syntax. Extensions are formatting that is not part of the standard Markdown format. The extensions enabled by default: footnotes, tables, toc. The meta extension is always enabled, to read book metadata such as the title and authors from the start of the document. If your document starts with a line such as \fB\(dq\fPNote: Read this first\fB\(dq\fP, put a blank line before it to keep it in the text of the book. To learn more about Markdown extensions, see \%<https://\:python-markdown\:.github\:.io/\:extensions/> This should be a comma separated list of extensions to enable: * abbr: Abbreviations * admonition: Support admonitions * attr_list: Add attribute to HTML tags * codehilite: Add code highlighting via Pygments * def_list: Definition lists * extra: Enables various common extensions * fenced_code: Alternative code block syntax * footnotes: Footnotes * legacy_attrs: Use legacy element attributes * legacy_em: Use legacy underscore handling for connected words * meta: Metadata in the document * nl2br: Treat newlines as hard breaks * sane_lists: Do not allow mixing list types * smarty: Use Markdown\fB\(aq\fPs internal smartypants parser * tables: Support tables * toc: Generate a table of contents * wikilinks: Wiki style links
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -962,7 +962,7 @@ Paragraph structure to assume. The value of \fB\(dq\fPoff\fB\(dq\fP is useful fo
 .INDENT 0.0
 .TP
 .B \-\-preserve\-spaces
-Normally extra spaces are condensed into a single space. With this option all spaces will be displayed.
+Normally extra spaces are condensed into a single space. With this option all spaces will be displayed. Do not use this with Markdown that has indented code blocks, as they will no longer be recognized as code.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -993,7 +993,7 @@ Don\fB\(aq\fPt add Table of Contents to the book. Useful if the book has its own
 .INDENT 0.0
 .TP
 .B \-\-prefer\-author\-sort
-When present, use author sort field as author.
+When present, generate a sort name from the name of each author, such as Doe, Jane for Jane Doe, and use it as the author. The value of the author sort field is not used.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1039,7 +1039,7 @@ The size of the bottom page margin, in pts. Default is 72pt. Overrides the commo
 .INDENT 0.0
 .TP
 .B \-\-docx\-page\-margin\-left
-The size of the left page margin, in pts. Default is 72pt. Overrides the common left page margin setting.
+The size of the left page margin, in pts. Default is 72pt. Overrides the common left page margin setting, unless set to zero.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1085,12 +1085,12 @@ This option is needed only if you intend to use the EPUB with FBReaderJ. It will
 .INDENT 0.0
 .TP
 .B \-\-epub\-inline\-toc
-Insert an inline Table of Contents that will appear as part of the main book content.
+Insert an inline Table of Contents that will appear as part of the main book content. It is only inserted if the Table of Contents has at least two entries, counting entries at all levels.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-epub\-max\-image\-size
-The maximum image size (width x height). A value of profile means use the screen size from the output profile. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1105,7 +1105,7 @@ The version of the EPUB file to generate. EPUB 2 is the most widely compatible, 
 .INDENT 0.0
 .TP
 .B \-\-extract\-to
-Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful.
+Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful. If the path points to a file, the conversion fails without changing the file.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1209,7 +1209,7 @@ Turn off splitting at page breaks. Normally, input files are automatically split
 .INDENT 0.0
 .TP
 .B \-\-extract\-to
-Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful.
+Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful. If the path points to a file, the conversion fails without changing the file.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1219,12 +1219,12 @@ Split all HTML files larger than this size (in KB). This is necessary as some de
 .INDENT 0.0
 .TP
 .B \-\-kepub\-affect\-hyphenation
-Modify how hyphenation is performed for this book. Note that hyphenation does not perform well for all languages, as it depends on the dictionaries present on the device, which are not always of the highest quality.
+Modify how hyphenation is performed for this book. Note that hyphenation does not perform well for all languages, as it depends on the dictionaries present on the device, which are not always of the highest quality. Without this option, the other hyphenation options have no effect.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-kepub\-disable\-hyphenation
-Override all hyphenation settings in book, forcefully disabling hyphenation completely.
+Override all hyphenation settings in book, forcefully disabling hyphenation completely. Only works if the option to modify hyphenation is also enabled.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1234,7 +1234,7 @@ Maximum consecutive hyphenated lines.
 .INDENT 0.0
 .TP
 .B \-\-kepub\-hyphenation\-min\-chars
-Minimum word length to hyphenate, in characters.
+Minimum word length to hyphenate, in characters. Only works if the option to modify hyphenation is also enabled.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1249,7 +1249,7 @@ Minimum characters before hyphens.
 .INDENT 0.0
 .TP
 .B \-\-kepub\-max\-image\-size
-The maximum image size (width x height). A value of profile means use the screen size from the output profile. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1271,7 +1271,7 @@ If specified, the output plugin will try to create output that is as human reada
 .INDENT 0.0
 .TP
 .B \-\-enable\-autorotation
-Enable auto\-rotation of images that are wider than the screen width.
+Rotate landscape images 90 degrees counterclockwise if they are wider than the available text area.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1321,12 +1321,12 @@ The serif family of fonts to embed
 .INDENT 0.0
 .TP
 .B \-\-text\-size\-multiplier\-for\-rendered\-tables
-Multiply the size of text in rendered tables by this factor. Default is 1.0
+This option has no effect
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-wordspace
-Set the space between words in pts. Default is 2.5
+Set the space between words in pts. For text larger than 12pt, one quarter of the font size is used instead. Default is 2.5
 .UNINDENT
 .SH MOBI OUTPUT OPTIONS
 .INDENT 0.0
@@ -1347,12 +1347,12 @@ By default calibre generates MOBI files that contain the old MOBI 6 format. This
 .INDENT 0.0
 .TP
 .B \-\-mobi\-ignore\-margins
-Ignore margins in the input document. If False, then the MOBI output plugin will try to convert margins specified in the input document, otherwise it will ignore them.
+Prevent left margins in the input document from being converted to blockquote indentation in the MOBI 6 output. Vertical spacing is still preserved. This option has no effect on the KF8 part of the book.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-mobi\-keep\-original\-images
-By default calibre converts all images to JPEG format in the output MOBI file. This is for maximum compatibility as some older MOBI viewers have problems with other image formats. This option tells calibre not to do this. Useful if your document contains lots of GIF/PNG images that become very large when converted to JPEG.
+By default calibre converts all images to JPEG format in the output MOBI file. This is for maximum compatibility as some older MOBI viewers have problems with other image formats. This option tells calibre not to do this. Useful if your document contains lots of GIF/PNG images that become very large when converted to JPEG. Note that PNG images are still converted to GIF for Kindle compatibility, which can reduce the number of colors in them to 256 or fewer.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1372,7 +1372,7 @@ Tag for MOBI files to be marked as personal documents. This option has no effect
 .INDENT 0.0
 .TP
 .B \-\-prefer\-author\-sort
-When present, use author sort field as author.
+When present, generate a sort name from the name of each author, such as Doe, Jane for Jane Doe, and use it as the author. The value of the author sort field is not used.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1425,7 +1425,7 @@ Custom size of the document. Use the form width x height e.g. \fI123x321\fP to s
 .INDENT 0.0
 .TP
 .B \-\-paper\-size
-The size of the paper. This size will be overridden when a non default output profile is used. Default is letter. Choices are a0, a1, a2, a3, a4, a5, a6, b0, b1, b2, b3, b4, b5, b6, legal, letter
+The size of the paper. This size will be overridden by a valid custom size or, when the option to use the page size of the output profile is enabled, by the size of a non default output profile. Default is letter. Choices are a0, a1, a2, a3, a4, a5, a6, b0, b1, b2, b3, b4, b5, b6, legal, letter
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1440,12 +1440,12 @@ The default font size (in pixels). When the base font size in the Look & feel se
 .INDENT 0.0
 .TP
 .B \-\-pdf\-footer\-template
-An HTML template used to generate footers on every page. The strings _PAGENUM_, _TITLE_, _AUTHOR_ and _SECTION_ will be replaced by their current values.
+An HTML template used to generate footers on every page. The strings _PAGENUM_, _TITLE_, _AUTHOR_ and _SECTION_ will be replaced by their current values. The cover page, if any, is skipped and not counted, so the first page after it is page 1.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-pdf\-header\-template
-An HTML template used to generate headers on every page. The strings _PAGENUM_, _TITLE_, _AUTHOR_ and _SECTION_ will be replaced by their current values.
+An HTML template used to generate headers on every page. The strings _PAGENUM_, _TITLE_, _AUTHOR_ and _SECTION_ will be replaced by their current values. The cover page, if any, is skipped and not counted, so the first page after it is page 1.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1485,12 +1485,12 @@ The size of the bottom page margin, in pts. Default is 72pt. Overrides the commo
 .INDENT 0.0
 .TP
 .B \-\-pdf\-page\-margin\-left
-The size of the left page margin, in pts. Default is 72pt. Overrides the common left page margin setting.
+The size of the left page margin, in pts. Default is 72pt. Overrides the common left page margin setting, unless set to zero. Note that the common left margin is still applied to the body of the text, in addition to this page margin. To have only this page margin, set the common left margin to zero.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-pdf\-page\-margin\-right
-The size of the right page margin, in pts. Default is 72pt. Overrides the common right page margin setting, unless set to zero.
+The size of the right page margin, in pts. Default is 72pt. Overrides the common right page margin setting, unless set to zero. Note that the common right margin is still applied to the body of the text, in addition to this page margin. To have only this page margin, set the common right margin to zero.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1505,7 +1505,7 @@ Adjust page numbers, as needed. Syntax is a JavaScript expression for the page n
 .INDENT 0.0
 .TP
 .B \-\-pdf\-page\-numbers
-Add page numbers to the bottom of every page in the generated PDF file. If you specify a footer template, it will take precedence over this option.
+Add page numbers to the bottom of every page in the generated PDF file, except the cover. If you specify a footer template, it will take precedence over this option.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1609,7 +1609,7 @@ Specify whether or not to insert two space characters to indent the first line o
 .INDENT 0.0
 .TP
 .B \-\-snb\-full\-screen
-Resize all the images for full screen mode.
+Use the full screen size of the output profile instead of the comic screen size as the maximum size of images. Only images larger than the maximum size are shrunk, so depending on the output profile, this can result in smaller images.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1629,7 +1629,7 @@ The maximum number of characters per line. This splits on the first space before
 .INDENT 0.0
 .TP
 .B \-\-snb\-output\-encoding
-Specify the character encoding of the output document. The default is utf\-8.
+This option is ignored. SNB files are always encoded in UTF\-8.
 .UNINDENT
 .SH TCR OUTPUT OPTIONS
 .INDENT 0.0
@@ -1646,12 +1646,12 @@ Specify the character encoding of the output document. The default is utf\-8.
 .INDENT 0.0
 .TP
 .B \-\-force\-max\-line\-length
-Force splitting on the max\-line\-length value when no space is present. Also allows max\-line\-length to be below the minimum
+Force splitting on the max\-line\-length value when no space is present. Also allows max\-line\-length to be below the minimum. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-inline\-toc
-Add Table of Contents to beginning of the book.
+Add Table of Contents to beginning of the book. Only works with plain formatting, it is ignored for Markdown and Textile.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1661,17 +1661,17 @@ Do not remove font color from output. This is only useful when TXT output format
 .INDENT 0.0
 .TP
 .B \-\-keep\-image\-references
-Do not remove image references within the document. This is only useful when paired with a TXT output formatting option that is not none because links are always removed with plain text output.
+Keep image references in Markdown or Textile output. For example, Markdown output can include a reference to an embedded image. Use TXTZ output to package the image files with the text. Plain text does not support image references.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-keep\-links
-Do not remove links within the document. This is only useful when paired with a TXT output formatting option that is not none because links are always removed with plain text output.
+Do not remove links within the document. This is only useful with Markdown or Textile output because links are always removed with plain text output. With Markdown formatting, only links to external URLs and email addresses are kept, as links to locations inside the document cannot be preserved.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-line\-length
-The maximum number of characters per line. This splits on the first space before the specified value. If no space is found the line will be broken at the space after and will exceed the specified value. Also, there is a minimum of 25 characters. Use 0 to disable line splitting.
+The maximum number of characters per line. This splits on the first space before the specified value. If no space is found the line will be broken at the space after and will exceed the specified value. Also, there is a minimum of 25 characters. Use 0 to disable line splitting. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1686,7 +1686,7 @@ If specified, the output plugin will try to create output that is as human reada
 .INDENT 0.0
 .TP
 .B \-\-txt\-output\-encoding
-Specify the character encoding of the output document. The default is utf\-8.
+Specify the character encoding of the output document. The default is utf\-8. Note that calibre always reads TXTZ files as utf\-8, so use the default for TXTZ files that you want to convert with calibre.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1696,18 +1696,18 @@ Formatting used within the document. * plain: Plain text * markdown: Markdown fo
 .INDENT 0.0
 .TP
 .B \-\-use\-alt\-text\-for\-images
-Replace images with the text from the alt attribute, if any. Ignored if the option to keep image references is specified.
+Replace images with the text from the alt attribute, if any. With Markdown or Textile output, this is ignored if the option to keep image references is specified. With plain text output, which does not support image references, it always applies.
 .UNINDENT
 .SH TXTZ OUTPUT OPTIONS
 .INDENT 0.0
 .TP
 .B \-\-force\-max\-line\-length
-Force splitting on the max\-line\-length value when no space is present. Also allows max\-line\-length to be below the minimum
+Force splitting on the max\-line\-length value when no space is present. Also allows max\-line\-length to be below the minimum. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-inline\-toc
-Add Table of Contents to beginning of the book.
+Add Table of Contents to beginning of the book. Only works with plain formatting, it is ignored for Markdown and Textile.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1717,17 +1717,17 @@ Do not remove font color from output. This is only useful when TXT output format
 .INDENT 0.0
 .TP
 .B \-\-keep\-image\-references
-Do not remove image references within the document. This is only useful when paired with a TXT output formatting option that is not none because links are always removed with plain text output.
+Keep image references in Markdown or Textile output. For example, Markdown output can include a reference to an embedded image. Use TXTZ output to package the image files with the text. Plain text does not support image references.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-keep\-links
-Do not remove links within the document. This is only useful when paired with a TXT output formatting option that is not none because links are always removed with plain text output.
+Do not remove links within the document. This is only useful with Markdown or Textile output because links are always removed with plain text output. With Markdown formatting, only links to external URLs and email addresses are kept, as links to locations inside the document cannot be preserved.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-line\-length
-The maximum number of characters per line. This splits on the first space before the specified value. If no space is found the line will be broken at the space after and will exceed the specified value. Also, there is a minimum of 25 characters. Use 0 to disable line splitting.
+The maximum number of characters per line. This splits on the first space before the specified value. If no space is found the line will be broken at the space after and will exceed the specified value. Also, there is a minimum of 25 characters. Use 0 to disable line splitting. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1742,7 +1742,7 @@ If specified, the output plugin will try to create output that is as human reada
 .INDENT 0.0
 .TP
 .B \-\-txt\-output\-encoding
-Specify the character encoding of the output document. The default is utf\-8.
+Specify the character encoding of the output document. The default is utf\-8. Note that calibre always reads TXTZ files as utf\-8, so use the default for TXTZ files that you want to convert with calibre.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1752,7 +1752,7 @@ Formatting used within the document. * plain: Plain text * markdown: Markdown fo
 .INDENT 0.0
 .TP
 .B \-\-use\-alt\-text\-for\-images
-Replace images with the text from the alt attribute, if any. Ignored if the option to keep image references is specified.
+Replace images with the text from the alt attribute, if any. With Markdown or Textile output, this is ignored if the option to keep image references is specified. With plain text output, which does not support image references, it always applies.
 .UNINDENT
 .SH Author
 Kovid Goyal

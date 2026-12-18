@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "WEB2DISK" "1" "december 04, 2026" "9.20.0" "calibre"
+.TH "WEB2DISK" "1" "december 18, 2026" "9.21.0" "calibre"
 .SH NAME
 web2disk \- web2disk
 .INDENT 0.0
@@ -42,7 +42,7 @@ web2disk URL
 .sp
 Where URL is for example: \%<https://\:google\:.com>
 .sp
-Amikor olyan argumentumokat ad át \fBweb2disk\fP\-nak, amelyekben szóköz van, tegye idézőjelek közé az argumentumokat. Például: \(dq/some path/with spaces\(dq
+Amikor olyan argumentumokat ad át web2disk\-nak, amelyekben szóköz van, tegye idézőjelek közé az argumentumokat. Például: \(dq/some path/with spaces\(dq
 .SH [BEÁLLÍTÁSOK]
 .INDENT 0.0
 .TP
@@ -67,7 +67,7 @@ A letölteni kívánt weboldal karakterkódolása. Alapbeállításként automat
 .INDENT 0.0
 .TP
 .B \-\-filter\-regexp
-Minden, erre a reguláris kifejezésre találatot adó link át lesz ugorva. Ezt az opciót többször is megadhatja, ebben az esetben bármelyik reguláris kifejezésre találatot kap a link, akkor az át lesz ugorva. Alapesetben egyetlen link sincs kihagyva. Ha mind a „filter” (szűrő), mind pedig a „match” (egyezési) reguláris kifejezés meg van adva, akkor a „filter” lesz először alkalmazva.
+Any link that matches this regular expression will be ignored. This option can be specified multiple times, in which case as long as any regexp matches a link, it will be ignored. By default, no links are ignored. If both filter regexp and match regexp are specified, then filter regexp is applied first. Relative links are resolved to full URLs before matching, the regexp can match anywhere in the URL and matching is case insensitive. The starting URL is always downloaded.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -77,12 +77,12 @@ súgó megjelenítése és kilépés
 .INDENT 0.0
 .TP
 .B \-\-match\-regexp
-Csak azok a linkek kerülnek feldolgozásra, amelyek megfelelnek a reguláris kifejezésnek. Ezt többször is meg lehet adni, amikor is ha a link megfelel bármelyiknek, feldolgozásra kerül. Alapesetben minden link feldolgozásra kerül.
+Only links that match this regular expression will be followed. This option can be specified multiple times, in which case as long as a link matches any one regexp, it will be followed. By default all links are followed. Relative links are resolved to full URLs before matching, the regexp can match anywhere in the URL and matching is case insensitive. The starting URL is always downloaded.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-files, \-n
-A letöltendő fájlok maximális száma.Ez csak a <a href> HTML tag\-ekben lévő fájlokra érvényes. Alapértelmezett: 9223372036854775807
+The maximum number of files to download. This only applies to files from <a href> tags, the starting URL is not counted. Default is 9223372036854775807
 .UNINDENT
 .INDENT 0.0
 .TP

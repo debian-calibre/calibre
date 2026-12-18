@@ -21,6 +21,10 @@ if TYPE_CHECKING:
     from calibre.db.legacy import LibraryDatabase
     from calibre.ebooks.conversion.plumber import ProgressReporter
 
+SECTIONS_NOTE = _(
+    'If none of the section switches are specified, all sections are included. To include only some sections, specify the switches for the sections you want.'
+)
+
 
 class EPUB_MOBI(CatalogPlugin):
     "EPUB catalog generator"
@@ -88,8 +92,10 @@ class EPUB_MOBI(CatalogPlugin):
                 "The model for an exclusion rule is either\n('<rule name>','Tags','<comma-separated list of tags>') or\n"
                 "('<rule name>','<custom column>','<pattern>').\n"
                 "For example:\n"
-                "(('Archived books','#status','Archived'),)\n"
+                "(('Archived books','#status','^Archived$'),)\n"
                 "will exclude a book with a value of 'Archived' in the custom column 'status'.\n"
+                "For custom columns, the pattern is a case-insensitive regular expression that can match\n"
+                "part of the value, so the pattern 'Archived' would also match 'Not archived'.\n"
                 "When multiple rules are defined, all rules will be applied.\n"
                 "Default: \n" + '"' + '%default' + '"' + '\n'
                 'Applies to: AZW3, EPUB, MOBI output formats'
@@ -100,42 +106,42 @@ class EPUB_MOBI(CatalogPlugin):
             default=False,
             dest='generate_authors',
             action='store_true',
-            help=_("Include 'Authors' section in catalog.\nDefault: '%default'\nApplies to: AZW3, EPUB, MOBI output formats"),
+            help=_("Include 'Authors' section in catalog.\n{0}\nDefault: '%default'\nApplies to: AZW3, EPUB, MOBI output formats").format(SECTIONS_NOTE),
         ),
         Option(
             '--generate-descriptions',
             default=False,
             dest='generate_descriptions',
             action='store_true',
-            help=_("Include 'Descriptions' section in catalog.\nDefault: '%default'\nApplies to: AZW3, EPUB, MOBI output formats"),
+            help=_("Include 'Descriptions' section in catalog.\n{0}\nDefault: '%default'\nApplies to: AZW3, EPUB, MOBI output formats").format(SECTIONS_NOTE),
         ),
         Option(
             '--generate-genres',
             default=False,
             dest='generate_genres',
             action='store_true',
-            help=_("Include 'Genres' section in catalog.\nDefault: '%default'\nApplies to: AZW3, EPUB, MOBI output formats"),
+            help=_("Include 'Genres' section in catalog.\n{0}\nDefault: '%default'\nApplies to: AZW3, EPUB, MOBI output formats").format(SECTIONS_NOTE),
         ),
         Option(
             '--generate-titles',
             default=False,
             dest='generate_titles',
             action='store_true',
-            help=_("Include 'Titles' section in catalog.\nDefault: '%default'\nApplies to: AZW3, EPUB, MOBI output formats"),
+            help=_("Include 'Titles' section in catalog.\n{0}\nDefault: '%default'\nApplies to: AZW3, EPUB, MOBI output formats").format(SECTIONS_NOTE),
         ),
         Option(
             '--generate-series',
             default=False,
             dest='generate_series',
             action='store_true',
-            help=_("Include 'Series' section in catalog.\nDefault: '%default'\nApplies to: AZW3, EPUB, MOBI output formats"),
+            help=_("Include 'Series' section in catalog.\n{0}\nDefault: '%default'\nApplies to: AZW3, EPUB, MOBI output formats").format(SECTIONS_NOTE),
         ),
         Option(
             '--generate-recently-added',
             default=False,
             dest='generate_recently_added',
             action='store_true',
-            help=_("Include 'Recently Added' section in catalog.\nDefault: '%default'\nApplies to: AZW3, EPUB, MOBI output formats"),
+            help=_("Include 'Recently Added' section in catalog.\n{0}\nDefault: '%default'\nApplies to: AZW3, EPUB, MOBI output formats").format(SECTIONS_NOTE),
         ),
         Option(
             '--genre-source-field',
@@ -208,14 +214,19 @@ class EPUB_MOBI(CatalogPlugin):
             default=False,
             dest='use_existing_cover',
             action='store_true',
-            help=_("Replace existing cover when generating the catalog.\nDefault: '%default'\nApplies to: AZW3, EPUB, MOBI output formats"),
+            help=_(
+                "Reuse the cover of a matching catalog in the library. Generate a new cover if no existing cover is found.\n"
+                "Default: '%default'\nApplies to: AZW3, EPUB, MOBI output formats"
+            ),
         ),
         Option(
             '--thumb-width',
             default='1.0',
             dest='thumb_width',
             action=None,
-            help=_("Size hint (in inches) for book covers in catalog.\nRange: 1.0 - 2.0\nDefault: '%default'\nApplies to: AZW3, EPUB, MOBI output formats"),
+            help=_(
+                "Size hint (in inches) for book covers in catalog.\nRange: {0} - {1}\nDefault: '%default'\nApplies to: AZW3, EPUB, MOBI output formats"
+            ).format(THUMB_SMALLEST, THUMB_LARGEST),
         ),
     ]
     # }}}
@@ -387,7 +398,7 @@ class EPUB_MOBI(CatalogPlugin):
         opts.log(' Sections: {}'.format(', '.join(sections_list)))
         opts.section_list = sections_list
 
-        # Limit thumb_width to 1.0" - 2.0"
+        # Limit thumb_width to THUMB_SMALLEST - THUMB_LARGEST
         try:
             if float(opts.thumb_width) < float(self.THUMB_SMALLEST):
                 log.warning(f"coercing thumb_width from '{opts.thumb_width}' to '{self.THUMB_SMALLEST}'")

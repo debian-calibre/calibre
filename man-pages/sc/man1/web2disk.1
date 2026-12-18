@@ -1,0 +1,111 @@
+.\" Man page generated from reStructuredText
+.\" by the Docutils 0.22.4 manpage writer.
+.
+.
+.nr rst2man-indent-level 0
+.
+.de1 rstReportMargin
+\\$1 \\n[an-margin]
+level \\n[rst2man-indent-level]
+level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
+-
+\\n[rst2man-indent0]
+\\n[rst2man-indent1]
+\\n[rst2man-indent2]
+..
+.de1 INDENT
+.\" .rstReportMargin pre:
+. RS \\$1
+. nr rst2man-indent\\n[rst2man-indent-level] \\n[an-margin]
+. nr rst2man-indent-level +1
+.\" .rstReportMargin post:
+..
+.de UNINDENT
+. RE
+.\" indent \\n[an-margin]
+.\" old: \\n[rst2man-indent\\n[rst2man-indent-level]]
+.nr rst2man-indent-level -1
+.\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
+.in \\n[rst2man-indent\\n[rst2man-indent-level]]u
+..
+.TH "WEB2DISK" "1" "nadale 18, 2026" "9.21.0" "calibre"
+.SH NAME
+web2disk \- web2disk
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+web2disk URL
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Pro esèmpiu, URL podet èssere: \%<https://\:google\:.com>
+.sp
+Cando colas a \fBweb2disk\fP argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.SH [OPTZIONES]
+.INDENT 0.0
+.TP
+.B \-\-base\-dir, \-d
+Cartella de base in ue est sarvadu s\fB\(aq\fPURL. Su valore predefinidu est .
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-delay
+Intervallu mìnimu, in segundos, intre duos iscarrigamentos consecutivos. Su valore predefinidu est 0 s
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-download\-stylesheets
+No iscàrrighes sos fògios de istile CSS.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-encoding
+Sa codìfica de caràteres de sos sitos web chi ses proende a iscarrigare. In manera predefinida si proat a individuare sa codìfica.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-filter\-regexp
+Any link that matches this regular expression will be ignored. This option can be specified multiple times, in which case as long as any regexp matches a link, it will be ignored. By default, no links are ignored. If both filter regexp and match regexp are specified, then filter regexp is applied first. Relative links are resolved to full URLs before matching, the regexp can match anywhere in the URL and matching is case insensitive. The starting URL is always downloaded.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-help, \-h
+ammustra custu messàgiu de agiudu e essi
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-match\-regexp
+Only links that match this regular expression will be followed. This option can be specified multiple times, in which case as long as a link matches any one regexp, it will be followed. By default all links are followed. Relative links are resolved to full URLs before matching, the regexp can match anywhere in the URL and matching is case insensitive. The starting URL is always downloaded.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-files, \-n
+The maximum number of files to download. This only applies to files from <a href> tags, the starting URL is not counted. Default is 9223372036854775807
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-recursions, \-r
+Nùmeru màssimu de livellos, est a nàrrere sa profundidade de sos ligàmenes de sighire. Valore predefinidu: 1
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-timeout, \-t
+Tempus de isetu, in segundos, de una risposta dae su serbidore. Valore predefinidu: 10.0 s
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-verbose
+Ammustra informatziones de essida in detàlliu. Ùtile pro sa depuratzione
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-version
+ammustra su nùmeru de versione de su programma e essi
+.UNINDENT
+.SH Author
+Kovid Goyal
+.SH Copyright
+Kovid Goyal
+.\" End of generated man page.

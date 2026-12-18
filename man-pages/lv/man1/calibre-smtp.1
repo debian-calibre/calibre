@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SMTP" "1" "decembris 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SMTP" "1" "decembris 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-smtp \- calibre-smtp
 .INDENT 0.0
@@ -40,23 +40,25 @@ calibre\-smtp [options] [from to text]
 .UNINDENT
 .UNINDENT
 .sp
-Nosūtīt pastu, izmantojot SMTP protokolu. % prog ir divi režīmi. Programmā
-norādiet uz režīmu un teksta sastādīšanu un tie tiek izmantoti, lai izveidotu un
-nosūtītu e\-pasta ziņojumu. Filtrēšanas režīms \fBcalibre\-smtp\fP nolasa pilnu e\-pasta
-ziņu no STDIN un nosūta to.
+Send mail using the SMTP protocol. \fBcalibre\-smtp\fP has two modes of operation. In the
+compose mode you specify from to and text and these are used to build and
+send an email message. In the filter mode, \fBcalibre\-smtp\fP reads a complete email
+message from STDIN and sends it.
 .sp
-teksts ir e\-pasta ziņojuma pamattekstā.
-Ja teksts nav norādīts, no STDIN tiek lasīta pilna e\-pasta ziņa.
-No ir sūtītāja e\-pasta adrese un kam ir saņēmēja e\-pasta adrese.
-Kad tiek lasīts pilnīgs e\-pasts no STDIN, no un uz
-tiek izmantots vienīgi SMTP protokols, ziņu galvenes netiek modificētas.
+text is the body of the email message.
+If text is not specified, a complete email message is read from STDIN.
+from is the email address of the sender and to is the email address
+of the recipient. When a complete email is read from STDIN, from and to
+are optional and are only used in the SMTP negotiation, the message headers
+are not modified. If they are not specified, the sender is read from the
+From header and the recipients from the To, Cc and Bcc headers of the message.
 .sp
 Katru reizi, kad jūs nododat argumentus \fBcalibre\-smtp\fP, kam ir atstarpes, pievienojiet argumentus pēdiņās. Piemēram: \(dq/some path/with spaces\(dq
 .SH [OPCIJAS]
 .INDENT 0.0
 .TP
 .B \-\-fork, \-f
-Atdalīšana un ziņojuma piegāde fonā. Ja izmantojat šo opciju, jums arī jāizmanto \fB\-\-outbox,\fP lai apstrādātu piegādes kļūmes.
+Atdalīšana un ziņojuma piegāde fonā. Ja izmantojat šo opciju, jums arī jāizmanto \fB\-\-outbox\fP, lai apstrādātu piegādes kļūmes.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -76,7 +78,7 @@ Ceļš uz pasta mapi, kur glabāt nesaņemtos e\-pasta ziņojumus.
 .INDENT 0.0
 .TP
 .B \-\-timeout, \-t
-Savienojuma noilgums
+Timeout for connection, in seconds. Default is to wait indefinitely.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -103,7 +105,7 @@ E\-pasta temats
 .UNINDENT
 .SS SMTP RELAY
 .sp
-Opcijas nosūtīt pastu lietojot SMTP pārraides serveri. calibre mēģinās nosūtīt e\-pastu tieši, ja nav norādīts \-\-relay.
+Opcijas nosūtīt pastu lietojot SMTP pārraides serveri. calibre mēģinās nosūtīt e\-pastu tieši, ja nav norādīts \fB\-\-relay\fP\&.
 .INDENT 0.0
 .TP
 .B \-\-cafile

@@ -138,9 +138,12 @@ def option_recommendation_to_cli_option(add_option: Callable[[Option], object], 
             ' {example}. Can be specified multiple'
             ' times to set different options. To see a list of all available options'
             ' for a recipe, use {list}.'
-        ).format(example='--recipe-specific-option=date:2030-11-31', list='--recipe-specific-option=list')
+        ).format(example='--recipe-specific-option=date:2030-11-30', list='--recipe-specific-option=list')
     if opt.name in DEFAULT_TRUE_OPTIONS and rec.recommended_value is True:
         switches = ['--disable-' + opt.long_switch]
+        if opt.help:
+            # The help describes the action that this switch turns off
+            attrs['help'] = _('Disable the following action:') + ' ' + opt.help
     # attrs holds heterogeneous keyword arguments for Option
     add_option(Option(*switches, **attrs))  # ty: ignore[invalid-argument-type]
 
@@ -189,7 +192,7 @@ def add_input_output_options(parser: OptionParser, plumber: Plumber) -> None:
     def add_options(group: Callable[[Option], object], options: Iterable[OptionRecommendation]) -> None:
         for opt in options:
             if plumber.input_fmt == 'recipe' and opt.option.long_switch == 'test':
-                group(Option('--test', dest='test', action='callback', callback=recipe_test))
+                group(Option('--test', dest='test', action='callback', callback=recipe_test, help=opt.help))
             else:
                 option_recommendation_to_cli_option(group, opt)
 
@@ -268,7 +271,13 @@ def add_pipeline_options(parser: OptionParser, plumber: Plumber) -> None:
         (
             _('SEARCH AND REPLACE'),
             (
-                _('Modify the document text and structure using user defined patterns.'),
+                _(
+                    'Modify the document text and structure using user defined patterns.'
+                    ' The rules from %(file)s are run first, in the order they appear in the file.'
+                    ' Then the numbered rules are run in the order 3, 2, 1, regardless of their'
+                    ' position on the command line. Each rule acts on the result of the preceding rules.'
+                )
+                % dict(file='--search-replace'),
                 [
                     'sr1_search',
                     'sr1_replace',
@@ -430,11 +439,11 @@ def read_sr_patterns(path: str, log: Log | None = None) -> str:
 
     pats = []
     with open(path, 'rb') as f:
-        lines = f.read().decode('utf-8').splitlines()
+        lines = f.read().decode('utf-8-sig').splitlines()
     pat = None
     for line in lines:
         if pat is None:
-            if not line.strip():
+            if not line:
                 continue
             line = line.replace('\ue123', '\n')
             try:
@@ -450,6 +459,8 @@ def read_sr_patterns(path: str, log: Log | None = None) -> str:
         else:
             pats.append((pat, line))
             pat = None
+    if pat is not None and log is not None:
+        log.warn(f'Ignoring regular expression with no replacement: {pat!r} from file: {path!r}')
     return json.dumps(pats)
 
 

@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 11:20+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:36+0000\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>, 2017-2021,2024,2026\n"
 "Language-Team: Ukrainian (http://app.transifex.com/calibre/calibre/language/uk/)\n"
@@ -161,19 +161,21 @@ msgid ""
 " if it is causing issues. Some e-ink devices have browsers that do not "
 "handle authentication. You can sometimes workaround this by including the "
 "username and password in the URL, for example: "
-"``http://username:password@192.168.1.2:8080``."
-msgstr "Якщо у вашій конфігурації для доступу потрібно вказати ім'я користувача і пароль, спочатку спробуйте з'єднатися без них, щоб переконатися, що саме ім'я і пароль спричиняють проблеми. На деяких пристроях з електронним чорнилом у програмах для перегляду інтернету просто не передбачено можливість обробки розпізнавання за іменем і паролем. Іноді, можна скористатися обхідним маневром, включивши ім'я і пароль до самої адреси. Приклад: ``http://користувач:пароль@192.168.1.2:8080``."
+"``http://username:password@192.168.1.2:8080``. If you put your password in "
+"the address, anyone you share that address with can see the password."
+msgstr "Якщо у вашій конфігурації для доступу потрібно вказати ім'я користувача і пароль, спочатку спробуйте з'єднатися без них, щоб переконатися, що саме ім'я і пароль спричиняють проблеми. На деяких пристроях з електронним чорнилом у програмах для перегляду інтернету просто не передбачено можливість обробки розпізнавання за іменем і паролем. Іноді, можна скористатися обхідним маневром, включивши ім'я і пароль до самої адреси. Приклад: ``http://користувач:пароль@192.168.1.2:8080``. Якщо ви вкажете пароль в адресі, будь-хто, кому ви надасте цю адресу, зможе побачити пароль."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:103
+#: ../../../__w/calibre/calibre/manual/server.rst:105
 msgid ""
-"If you are stuck, you can always ask for help in the `calibre user forums`_."
-msgstr "Якщо у вас нічого не виходить, ви завжди можете попросити про допомогу на `форумі користувачів calibre`_."
+"If you are stuck, you can always ask for help in the `calibre user forums "
+"<https://www.mobileread.com/forums/forumdisplay.php?f=166>`__."
+msgstr "Якщо проблему не вдається вирішити, ви завжди можете попросити про допомогу на `форумі користувачів calibre <https://www.mobileread.com/forums/forumdisplay.php?f=166>`__."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:107
+#: ../../../__w/calibre/calibre/manual/server.rst:109
 msgid "Accessing the server from anywhere on the internet"
 msgstr "Доступ до сервера з довільного комп’ютера у інтернеті"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:111
+#: ../../../__w/calibre/calibre/manual/server.rst:113
 msgid ""
 "Before doing this you should turn on username/password protection in the "
 "server, otherwise anyone in the world will be able to access your books. Go "
@@ -182,34 +184,34 @@ msgid ""
 "server`."
 msgstr "Перш ніж це робити, вам слід увімкнути захист розпізнаванням користувача з паролем на сервері. Якщо ви цього не зробите, доступ до ваших книг отримає будь-хто. Відкрийте сторінку :guilabel:`Налаштування -> Спільний доступ -> Обмін мережею` і позначте пункт :guilabel:`Вимагати введення імені користувача і пароля для доступу до сервера даних`."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:117
+#: ../../../__w/calibre/calibre/manual/server.rst:119
 msgid ""
 "While the particular details on setting up internet access vary depending on"
 " the network configuration and type of computer you are using, the basic "
 "schema is as follows."
 msgstr "Хоча окремі речі у налаштовуванні доступу до інтернету залежать від налаштувань мережі і типу використаного комп’ютера, загальну схему можна знайти нижче."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:121
+#: ../../../__w/calibre/calibre/manual/server.rst:123
 msgid ""
 "Find out the external IP address of the computer you are going to run the "
 "server on. You can do that by visiting the site `What is my IP address "
 "<https://www.whatismyip.com/>`_ in a browser running on the computer."
 msgstr "Визначте зовнішню IP-адресу комп’ютера, на якому ви збираєтеся запустити сервер. Зробити це можна за допомогою сайта `What is my IP address <https://www.whatismyip.com/>`_, відкривши його сторінку у програмі для перегляду інтернету на відповідному комп’ютері."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:125
+#: ../../../__w/calibre/calibre/manual/server.rst:127
 msgid ""
 "If the computer is behind a router, enable port forwarding on the router to "
 "forward the port ``8080`` (or whatever port you choose to run the calibre "
 "Content server on) to the computer."
 msgstr "Якщо комп’ютер працює з інтернетом за допомогою маршрутизатора, увімкніть на маршрутизаторі переспрямовування портів, щоб переспрямувати порт ``8080`` (або інший вибраний вами порт для запуску сервера даних calibre) на комп’ютер."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:129
+#: ../../../__w/calibre/calibre/manual/server.rst:131
 msgid ""
 "Make sure the calibre server is allowed through any firewalls/anti-virus "
 "programs on your computer."
 msgstr "Переконайтеся, що доступ до сервера calibre уможливлено у налаштуваннях брандмауерів та антивірусних програм, які працюють на вашому комп’ютері."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:132
+#: ../../../__w/calibre/calibre/manual/server.rst:134
 msgid ""
 "Now you should be able to access the server on any internet-connected device"
 " using the IP address you found in the first step. For example, if the IP "
@@ -218,14 +220,14 @@ msgid ""
 "``http://123.123.123.123:8080``."
 msgstr "Тепер ви повинні мати змогу отримати доступ до сервера з будь-якого пристрою, з’єднаного з інтернетом, вказавши IP-адресу, яку ви визначили на першому кроці. Наприклад, якщо визначена вами IP-адреса — ``123.123.123.123``, а порт, яким ви користуєтеся на сервері calibre — ``8080``, адресою, яку слід ввести на пристрої, буде така: ``http://123.123.123.123:8080``."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:138
+#: ../../../__w/calibre/calibre/manual/server.rst:140
 msgid ""
 "Optionally, use a service like `no-ip <https://www.noip.com/free>`_ to setup"
 " an easy to remember address to use instead of the IP address you found in "
 "the first step."
 msgstr "Ви також можете скористатися службою, подібною до `no-ip <https://www.noip.com/free>`_, для визначення простої для запам’ятовування адреси замість цифрової IP-адреси, яку ви визначити на першому кроці."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:146
+#: ../../../__w/calibre/calibre/manual/server.rst:148
 msgid ""
 "For maximum security, you should also enable HTTPS on the Content server. "
 "You can either do so directly in the server by providing the path to the "
@@ -234,11 +236,11 @@ msgid ""
 "existing HTTPS setup."
 msgstr "Щоб забезпечити максимальний захист, вам слід також увімкнути на сервері даних HTTPS. Зробити це можна або на самому сервері, вказавши шлях до сертифіката HTTPS, яким слід користуватися, у параметрах додаткового налаштовування для сервера, або за допомогою зворотного проксі, налаштовування якого описано нижче, якщо ви хочете скористатися наявним налаштуванням HTTPS."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:154
+#: ../../../__w/calibre/calibre/manual/server.rst:156
 msgid "The server interface"
 msgstr "Інтерфейс сервера"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:156
+#: ../../../__w/calibre/calibre/manual/server.rst:158
 msgid ""
 "The server interface is a simplified version of the main calibre interface, "
 "optimised for use with touch screens. The home screen shows you books you "
@@ -247,11 +249,11 @@ msgid ""
 "libraries, not just a single one, as before."
 msgstr "Інтерфейс сервера є спрощеною версією основного інтерфейсу calibre, яку оптимізовано для сенсорних екранів. На домашній сторінці вам буде показано книги, які ви читаєте, а також запропоновано вибрати бібліотеку calibre, книги у якій ви хочете переглянути. Сервер у calibre надає вам доступу до усіх ваших бібліотек, а не лише однієї, як це було у попередніх версіях."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:163
+#: ../../../__w/calibre/calibre/manual/server.rst:165
 msgid "The book list"
 msgstr "Список книг"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:165
+#: ../../../__w/calibre/calibre/manual/server.rst:167
 msgid ""
 "The server book list is a simple grid of covers. Tap on a cover to see the "
 "detailed metadata for a book, or to read the book. If you prefer a more "
@@ -259,28 +261,28 @@ msgid ""
 "vertical dots in the top right corner."
 msgstr "Список книг на сторінці сервера це проста таблиця із зображеннями обкладинок. Натисніть обкладинку, щоб переглянути докладні метадані щодо книги або щоб розпочати читання книги. Якщо вам потрібен список із докладнішими даними, ви можете змінити типовий режим перегляду, натиснувши кнопку із трьома вертикальними крапками, яку розташовано у правому верхньому куті екрана."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:170
+#: ../../../__w/calibre/calibre/manual/server.rst:172
 msgid ""
 "Sorting and searching of the book list should be familiar to calibre users. "
 "They can be accessed by clicking their icons in the top right area. They "
-"both work exactly the same as in the main calibre program. The search page "
-"even allows you to construct search queries by clicking on "
-"authors/tags/etc., just as you can using the Tag browser in the main "
-"program."
-msgstr "Прийоми упорядковування та пошуку книг мають бути знайомими користувачам calibre. Доступ до відповідних можливостей можна здійснювати за допомогою натискання піктограм у верхній правій частині екрана. Обидві можливості працюють абсолютно так само, як і у основній програмі calibre. На сторінці пошуку ви навіть можете будувати запити, натискаючи пункти авторів, міток тощо, зовсім так само, як ви це робите на панелі перегляду міток у вікні основної програми."
+"both work the same as in the main calibre program, except that template "
+"searches (``template:``) are not allowed, for security. The search page even"
+" allows you to construct search queries by clicking on authors/tags/etc., "
+"just as you can using the Tag browser in the main program."
+msgstr "Прийоми упорядковування та пошуку книг мають бути знайомими користувачам calibre. Доступ до відповідних можливостей можна здійснювати за допомогою натискання піктограм у верхній правій частині екрана. Обидві можливості працюють абсолютно так само, як і у основній програмі calibre, окрім того, що у шаблонних пошуках не можна використовувати (``template:``). На сторінці пошуку ви навіть можете будувати запити, натискаючи пункти авторів, міток тощо, зовсім так само, як ви це робите на панелі перегляду міток у вікні основної програми."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:176
+#: ../../../__w/calibre/calibre/manual/server.rst:179
 msgid ""
 "A much loved feature of the main program, :guilabel:`Virtual libraries` is "
 "present in the server interface as well. Click the three vertical dots in "
 "the top right corner to choose a Virtual library."
 msgstr "Одна із найулюбленіших можливостей основної програми, :guilabel:`Віртуальні бібліотеки`, також є частиною інтерфейсу сервера. Натисніть кнопку із трьома вертикальними крапками у верхній правій частині екрана, щоб вибрати віртуальну бібліотеку."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:181
+#: ../../../__w/calibre/calibre/manual/server.rst:184
 msgid "The book viewer"
 msgstr "Переглядач книжок"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:183
+#: ../../../__w/calibre/calibre/manual/server.rst:186
 msgid ""
 "You can read any book in your calibre library by simply tapping on it and "
 "then tapping the :guilabel:`Read` button. The book viewer is very simple to "
@@ -289,7 +291,7 @@ msgid ""
 "detailed controls and viewer preferences."
 msgstr "Ви можете почати читати будь-яку книгу із вашої бібліотеки calibre простим натисканням її пункту з наступним натисканням кнопки :guilabel:`Читати`. Працювати із засобом перегляду книг дуже просто. Гортати сторінки можна як натисканням, так і рухом пальця. Рухами пальцем вгору-вниз можна переходити між розділами книги. Натисканням у верхній чверті екрана ви можете отримати доступу до засобів керування програмою та параметрів перегляду."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:189
+#: ../../../__w/calibre/calibre/manual/server.rst:192
 msgid ""
 "If you leave the Content server running, you can even open the same book on "
 "multiple devices and it will remember your last read position. If it does "
@@ -297,24 +299,25 @@ msgid ""
 ":guilabel:`Sync`."
 msgstr "Якщо сервер даних постійно працюватиме, ви можете навіть відкривати книгу на різних пристроях, зберігаючи при цьому місце, на якому ви закінчили читання попереднього разу. Якщо синхронізація місця читання не відбувається, ви можете виконати її у примусовому режимі. Для цього натисніть на екран у верхній чверті і виберіть у меню пункт :guilabel:`Синхронізувати`."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:194
+#: ../../../__w/calibre/calibre/manual/server.rst:197
 msgid ""
-"You can also sync your highlights, bookmarks and last read position between "
-"the browser viewer and the calibre desktop :ref:`E-book viewer <viewer>`. In"
-" the desktop viewer, go to :guilabel:`Preferences->Miscellaneous` and enter "
-"the username of the Content server user you use in the browser in the "
-":guilabel:`Sync bookmarks/highlights with Content server user` field. Use "
-"the special value ``*`` if you access the Content server without logging in,"
-" as an anonymous user. Note that syncing only works for books opened in the "
-"desktop viewer from within the calibre program, as the data is synced via "
-"the calibre library, not for standalone files opened directly in the viewer."
-msgstr "Ви також можете синхронізувати підсвічування, закладки і останню позицію читання між засобом перегляду у браузері та програмою перегляду електронних книг у стільничній версії calibre :ref:`засобу для читання електронних книг<viewer>`. У стільничній програмі перегляду перейдіть до розділу :guilabel:`Налаштування -> Різне` і у полі :guilabel:`Синхронізувати закладки/підсвічування з користувачем сервера даних` введіть ім’я користувача, яке ви використовуєте для доступу до сервера даних у браузері. Якщо ви отримуєте доступ до сервера даних без входу до системи, як анонімний користувач, скористайтеся спеціальним значенням ``*``. Зауважте, що синхронізація працює лише для книг, відкритих у стільничній програмі перегляду через інтерфейс calibre, оскільки дані синхронізуються через бібліотеку calibre; вона не діє для окремих файлів, відкритих безпосередньо в програмі для перегляду."
+"You can also sync your highlights, bookmarks, last read position and any "
+"data saved by scripts in interactive books between the browser viewer and "
+"the calibre desktop :ref:`E-book viewer <viewer>`. In the desktop viewer, go"
+" to :guilabel:`Preferences->Miscellaneous` and enter the username of the "
+"Content server user you use in the browser in the :guilabel:`Sync "
+"bookmarks/highlights with Content server user` field. Use the special value "
+"``*`` if you access the Content server without logging in, as an anonymous "
+"user. Note that syncing only works for books opened in the desktop viewer "
+"from within the calibre program, as the data is synced via the calibre "
+"library, not for standalone files opened directly in the viewer."
+msgstr "Ви також можете синхронізувати підсвічування, закладки, останню позицію читання і усі дані, які збережено скриптами в інтерактивних книгах, між засобом перегляду у браузері та програмою перегляду електронних книг у стільничній версії calibre :ref:`засобу для читання електронних книг<viewer>`. У стільничній програмі перегляду перейдіть до розділу :guilabel:`Налаштування -> Різне` і у полі :guilabel:`Синхронізувати закладки/підсвічування з користувачем сервера даних` введіть ім’я користувача, яке ви використовуєте для доступу до сервера даних у браузері. Якщо ви отримуєте доступ до сервера даних без входу до системи, як анонімний користувач, скористайтеся спеціальним значенням ``*``. Зауважте, що синхронізація працює лише для книг, відкритих у стільничній програмі перегляду через інтерфейс calibre, оскільки дані синхронізуються через бібліотеку calibre; вона не діє для окремих файлів, відкритих безпосередньо в програмі для перегляду."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:205
+#: ../../../__w/calibre/calibre/manual/server.rst:209
 msgid "Searching book contents in OPDS applications"
 msgstr "Пошук у вмісті книг у програмах OPDS"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:207
+#: ../../../__w/calibre/calibre/manual/server.rst:211
 msgid ""
 "When full text indexing is enabled for a library, its OPDS catalog offers a "
 "catalog entry titled :guilabel:`Search book contents`. Open this entry and "
@@ -326,7 +329,7 @@ msgid ""
 " available to the current user are searched."
 msgstr "Якщо для бібліотеки увімкнено повнотекстове індексування, у її каталозі OPDS з’являється пункт під назвою «Пошук у вмісті книг». Відкрийте цей пункт і скористайтеся засобом пошуку програми, щоб знаходити книги за словами та фразами, які містяться в їхньому тексті, спираючись на наявний у calibre індекс для повнотекстового пошуку. Кожна подача містить лише одне посилання для пошуку, тому клієнтським програмам не доводиться обирати між кількома варіантами. Результати пошуку містять стандартну інформацію про книги та посилання для їхнього отримання. Книгу буде показано у списку лише один раз, навіть якщо їй відповідає кілька доступних форматів. Пошук здійснюється лише серед тих книг, які доступні поточному користувачеві."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:216
+#: ../../../__w/calibre/calibre/manual/server.rst:220
 msgid ""
 "The original search continues to search book metadata. Content search uses "
 "the same SQLite full text query syntax as calibre's full text search window."
@@ -336,11 +339,11 @@ msgid ""
 "the normal search URL with ``full_text=y`` added to its query parameters."
 msgstr "Звичайний пошук, як і раніше, здійснюється за метаданими книг. Пошук у вмісті використовує той самий синтаксис запитів SQLite для повнотекстового пошуку, що і вікно повнотекстового пошуку у програмі calibre. Пошук виконується серед уже проіндексованих текстів; книги, які ще очікують на індексацію, у результатах поки що не відображатимуться. Якщо індексування вимкнено, поле для пошуку у вмісті показано не буде. Підтримку пошуку у вмісті передбачено у каталогах стандартів OPDS 1 та OPDS 2 — для пошуку використовується звичайна адреса пошуку, до параметрів запиту якої додано аргумент ``full_text=y``."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:225
+#: ../../../__w/calibre/calibre/manual/server.rst:229
 msgid "Reading comics in OPDS applications"
 msgstr "Читанні коміксів у програмах OPDS"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:227
+#: ../../../__w/calibre/calibre/manual/server.rst:231
 msgid ""
 "Applications that support OPDS 2.0 and the `Readium Divina format "
 "<https://readium.org/webpub-manifest/profiles/divina>`_ can read CBZ comics "
@@ -349,7 +352,7 @@ msgid ""
 " the JSON catalog using ``Accept: application/opds+json``."
 msgstr "Програми, у яких передбачено підтримку OPDS 2.0 і формату `Readium Divina <https://readium.org/webpub-manifest/profiles/divina>`_, можуть показувати комікси у форматі CBZ посторінково, не завантажуючи весь архів цілком. З'єднайте цю програму із каталогом ``/opds`` на сервері. Програми, що працюють з OPDS 2.0, надсилають запити щодо каталогів JSON, використовуючи заголовок ``Accept: application/opds+json``."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:233
+#: ../../../__w/calibre/calibre/manual/server.rst:237
 msgid ""
 "Comic entries link to a Divina manifest. The server lists pages only when "
 "the application opens that manifest, using the same page order as calibre's "
@@ -360,7 +363,7 @@ msgid ""
 "the default for AVIF and JPEG XL pages when conversion is available."
 msgstr "Записи коміксів містять посилання на маніфест Divina. Сервер показує сторінки лише тоді, коли програма відкриває цей маніфест, дотримуючись того ж порядку сторінок, що і під час перетворення коміксів у програмі Calibre. Для кожної сторінки доступне як початкове зображення (зокрема у форматах AVIF і JPEG XL), так і альтернативні формати, які може згенерувати сервер. Сторінки у форматі GIF (які можуть бути анімованими) доступні лише у початковому форматі. Програма вибирає з доступних варіантів той формат зображення, підтримку якого у ній передбачено. Якщо можливе перетворення, то для сторінок у форматах AVIF і JPEG XL типово буде запропоновано формат JPEG."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:241
+#: ../../../__w/calibre/calibre/manual/server.rst:245
 msgid ""
 "For manga, a ``ComicInfo.xml`` file with ``Manga`` set to "
 "``YesAndRightToLeft`` tells the application to use right-to-left reading "
@@ -370,7 +373,7 @@ msgid ""
 " finding it requires opening the archive."
 msgstr "Для манґи файл ``ComicInfo.xml``, у якому для параметра ``Manga`` встановлено значення ``YesAndRightToLeft``, наказує програмі використовувати напрямок читання справа наліво. Цей файл може розміщуватися в корені архіву або у теці, що містить зображення сторінок. Зображення сторінок залишаються у своєму початковому порядку. Напрямок читання зазначається лише в маніфесті коміксу, а не у подачах OPDS, оскільки для його визначення необхідно відкрити архів."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:248
+#: ../../../__w/calibre/calibre/manual/server.rst:252
 msgid ""
 "The normal username/password and library restrictions apply to manifests and"
 " page images. Complete archive downloads remain available. This feature "
@@ -378,11 +381,11 @@ msgid ""
 "complete files."
 msgstr "Звичайні обмеження щодо імені користувача/пароля та бібліотеки застосовуються і до маніфестів та зображень сторінок. Завантаження повних архівів залишається доступним. Для цієї можливості передбачено підтримку архівів CBZ; комікси CBR та CB7 все ще можна завантажити як повні файли."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:254
+#: ../../../__w/calibre/calibre/manual/server.rst:258
 msgid "Browser support"
 msgstr "Підтримка з боку програм для перегляду інтернету"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:256
+#: ../../../__w/calibre/calibre/manual/server.rst:260
 msgid ""
 "The new calibre server makes lots of use of advanced HTML 5 and CSS 3 "
 "features. As such it requires an up-to-date browser to use. It has been "
@@ -390,7 +393,7 @@ msgid ""
 " desktop."
 msgstr "У новому сервері calibre широко використано додаткові можливості HTML 5 і CSS 3. Через це, для його роботи потрібна сучасна програма для перегляду інтернету. Тестування виконувалося на Android Chrome та iOS Safari, а також на Chrome і Firefox на комп’ютері."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:260
+#: ../../../__w/calibre/calibre/manual/server.rst:264
 msgid ""
 "The server is careful to use functionality that has either been already "
 "standardised or is on the standards track. As such if it does not currently "
@@ -398,14 +401,14 @@ msgid ""
 "caught up."
 msgstr "У сервері використовуються лише ті можливості, які вже стандартизовано, або ті, які буде стандартизовано найближчим часом. Тому, якщо сервер не працює із вашою улюбленою програмою для перегляду інтернету, він запрацює у якійсь найближчій версії вашої програми."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:265
+#: ../../../__w/calibre/calibre/manual/server.rst:269
 msgid ""
 "If you are using a particularly old or limited browser or you don't like to "
 "run JavaScript, you can use the *mobile* view, by simply adding ``/mobile`` "
 "to the server address."
 msgstr "Якщо ви користуєтеся застарілою програмою для перегляду інтернету, програмою із обмеженими можливостями або не хочете користуватися JavaScript, ви можете скористатися *мобільним* режимом перегляду, просто додавши ``/mobile`` до адреси сервера."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:270
+#: ../../../__w/calibre/calibre/manual/server.rst:274
 msgid ""
 "On iOS, Apple allows only a single browser engine, so Firefox, Chrome and "
 "Safari are all actually the same browser under the hood. The new server "
@@ -413,11 +416,11 @@ msgid ""
 "tested with Chrome version 58 and newer."
 msgstr "У iOS Apple надає змогу використовувати лише один рушій роботи браузера. Отже, Firefox, Chrome і Safari насправді є одним і тим самим браузером. Для роботи нового інтерфейсу сервера потрібна iOS 10.3.2 або новіша версія. На Android сервер працює з Chrome версії 58 або новішої."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:276
+#: ../../../__w/calibre/calibre/manual/server.rst:280
 msgid "Enabling offline support"
 msgstr "Вмикання підтримки автономної роботи"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:278
+#: ../../../__w/calibre/calibre/manual/server.rst:282
 msgid ""
 "The server has full support for offline mode, you can open a book and once "
 "it is loaded, continue reading it offline. However, typical browsers require"
@@ -427,17 +430,17 @@ msgid ""
 "offline mode."
 msgstr "На сервері передбачено повну підтримку автономного режиму: ви можете відкрити книгу, і щойно її буде завантажено, продовжити читання без потреби в інтернет-зв'язку. Втім, для типових браузерів потрібне використання HTTPS-з'єднань для уможливлення автономного режиму (обробників служб). Тому :ref:`налаштуйте підтримку HTTPS <cs_https_mode>`, як це описано вище. Якщо погортати домашню сторінку до нижньої її частини, можна побачити повідомлення щодо стану роботи в автономному режимі."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:285
+#: ../../../__w/calibre/calibre/manual/server.rst:289
 msgid ""
 "Alternately, you can open a book and keep the browser tab open. As long as "
 "the tab stays open you can continue reading the book, even when offline."
 msgstr "Крім того, ви можете відкрити книгу і не закривати вкладку браузера. Доки вкладка лишатиметься відкритою, ви можете продовжувати читати книгу, навіть без інтернету."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:289
+#: ../../../__w/calibre/calibre/manual/server.rst:293
 msgid "Managing user accounts from the command-line only"
 msgstr "Керування обліковими записами лише з командного рядка"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:291
+#: ../../../__w/calibre/calibre/manual/server.rst:295
 msgid ""
 "The calibre program has a nice section in :guilabel:`Preferences` to allow "
 "you to manage user accounts for the server. However, if you want to run the "
@@ -446,28 +449,34 @@ msgid ""
 "line."
 msgstr "У програмі calibre є чудовий розділ у вікні :guilabel:`Налаштування`, за допомогою якого ви можете керувати обліковими записами для сервера. Втім, якщо ви хочете користуватися лише сервером і не маєте змоги запустити основну програму calibre на тому самому комп’ютері або обліковому записі, ви можете керувати записами користувачів за допомогою лише інтерфейсу командного рядка."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:296
+#: ../../../__w/calibre/calibre/manual/server.rst:302
+msgid ""
+"The Content Server stores account passwords in plain text in its user "
+"database. Keep this file and any backups that contain it private."
+msgstr "Паролі до облікових записів зберігаються на сервері даних без шифрування у його базі даних користувачів. Не надавайте стороннім доступ до цього файла та резервних копій, які його містять."
+
+#: ../../../__w/calibre/calibre/manual/server.rst:305
 msgid ""
 "You can manage user accounts using the ``--manage-users`` option to the "
 "standalone ``calibre-server`` program. Suppose you want to store the user "
 "database in the folder ``/srv/calibre``, then you create it by running::"
 msgstr "Щоб перейти до режиму керування записами користувачів, скористайтеся параметром ``--manage-users`` під час запуску окремої програми ``calibre-server``. Припустімо, вам потрібно зберегти базу даних користувачів до теки ``/srv/calibre``. Створіть її за допомогою такої команди::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:303
+#: ../../../__w/calibre/calibre/manual/server.rst:312
 msgid ""
 "Just follow the prompts to create user accounts, set their permissions, etc."
 " Once you are done, you can run the server as::"
 msgstr "Виконайте настанови щодо створення облікових записів користувачів, встановлення паролів тощо. Виконавши відповідні дії, запустіть сервер такою командою::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:308
+#: ../../../__w/calibre/calibre/manual/server.rst:317
 msgid "It will use the user accounts you created in the previous step."
 msgstr "На запущеному сервері використовуватимуться облікові записи користувачів, створені вами на попередньому кроці."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:311
+#: ../../../__w/calibre/calibre/manual/server.rst:320
 msgid "Syncing reading progress with KOReader"
 msgstr "Синхронізація поступу читання з KOReader"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:313
+#: ../../../__w/calibre/calibre/manual/server.rst:322
 msgid ""
 "The Content server can act as a progress sync server for the `KOReader "
 "<https://koreader.rocks>`_ e-book reader, so that devices running KOReader "
@@ -476,24 +485,24 @@ msgid ""
 "of the Content server followed by ``/kosync``, for example::"
 msgstr "Сервер даних може слугувати сервером синхронізації поступу читання для програми для читання електронних книг `KOReader <https://koreader.rocks>`_, завдяки чому пристрої, на яких встановлено KOReader, можуть синхронізувати між собою місце, на якому ви зупинилися під час читання книг. У KOReader перейдіть до розділу :guilabel:`Інструменти->Синхронізація поступу->Нетиповий сервер синхронізації` і введіть адресу сервера даних, додавши до неї ``/kosync``, приклад::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:321
+#: ../../../__w/calibre/calibre/manual/server.rst:330
 msgid ""
-"If you are `Using a URL prefix`_, include it before ``/kosync``. Then use "
-":guilabel:`Login` with the username and password of a user account on the "
-"Content server. Accounts cannot be created from KOReader, they are managed "
-"by calibre as described above. Users that are only allowed read access "
-"cannot sync their reading positions. If user accounts are not enabled on the"
-" server, any username and password can be used, but reading positions can "
-"only be synced from devices that are allowed to make changes without "
-"authentication, see the :guilabel:`Allow un-authenticated local connections "
-"to make changes` and :guilabel:`Allow un-authenticated connections from "
-"specific IP addresses to make changes` options. Reading positions synced "
-"while user accounts are not enabled are kept separate from those of user "
-"accounts. The reading positions of each user are stored separately in the "
-"user database of the server."
-msgstr "Якщо ви вживаєте `Використання префікса адреси`_), додайте його перед ``/kosync``. Потім скористайтеся функцією :guilabel:`Увійти`, ввівши ім’я користувача та пароль облікового запису на сервері даних. Облікові записи не можна створити безпосередньо в KOReader; ними керують у програмі calibre, як описано вище. Користувачі, які мають лише права на читання, не можуть синхронізувати позиції читання. Якщо на сервері не активовано систему облікових записів, можна використовувати будь-які ім’я користувача та пароль, проте синхронізація позицій читання буде можлива лише з тих пристроїв, яким дозволено вносити зміни без розпізнавання (див. пункти :guilabel:`Дозволити нерозпізнані локальні з'єднання для внесення змін` та :guilabel:`Дозволити нерозпізнаним з'єднанням із вказаних IP-адрес вносити зміни`). Позиції читання, синхронізовані за умови вимкнених облікових записів, зберігаються окремо від даних, що належать обліковим записам користувачів. Позиції читання кожного користувача зберігаються окремо в базі даних користувачів на сервері."
+"If you are :ref:`Using a URL prefix <using-a-url-prefix>`, include it before"
+" ``/kosync``. Then use :guilabel:`Login` with the username and password of a"
+" user account on the Content server. Accounts cannot be created from "
+"KOReader, they are managed by calibre as described above. Users that are "
+"only allowed read access cannot sync their reading positions. If user "
+"accounts are not enabled on the server, any username and password can be "
+"used, but reading positions can only be synced from devices that are allowed"
+" to make changes without authentication, see the :guilabel:`Allow un-"
+"authenticated local connections to make changes` and :guilabel:`Allow un-"
+"authenticated connections from specific IP addresses to make changes` "
+"options. Reading positions synced while user accounts are not enabled are "
+"kept separate from those of user accounts. The reading positions of each "
+"user are stored separately in the user database of the server."
+msgstr "Якщо ви :ref:`використовуєте префікс адреси <using-a-url-prefix>`, додавайте його перед ``/kosync``. Потім скористайтеся функцією :guilabel:`Увійти`, ввівши ім’я користувача та пароль облікового запису на сервері даних. Облікові записи не можна створити безпосередньо в KOReader; ними керують у програмі calibre, як описано вище. Користувачі, які мають лише права на читання, не можуть синхронізувати позиції читання. Якщо на сервері не активовано систему облікових записів, можна використовувати будь-які ім’я користувача та пароль, проте синхронізація позицій читання буде можлива лише з тих пристроїв, яким дозволено вносити зміни без розпізнавання (див. пункти :guilabel:`Дозволити нерозпізнані локальні з'єднання для внесення змін` та :guilabel:`Дозволити нерозпізнаним з'єднанням із вказаних IP-адрес вносити зміни`). Позиції читання, синхронізовані за умови вимкнених облікових записів, зберігаються окремо від даних, що належать обліковим записам користувачів. Позиції читання кожного користувача зберігаються окремо в базі даних користувачів на сервері."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:334
+#: ../../../__w/calibre/calibre/manual/server.rst:343
 msgid ""
 "By default, KOReader identifies books by a checksum of the book file. The "
 "Content server can change the metadata embedded in books when they are "
@@ -510,11 +519,11 @@ msgid ""
 "file names of books the same."
 msgstr "Типово KOReader ідентифікує книги за контрольною сумою файла книги. Оскільки сервер даних може змінювати метадані, вбудовані в книги, під час їх завантаження, копії однієї й тієї ж книги, отримані у різний час, можуть мати різні контрольні суми. Після синхронізації з сервером KOReader запам’ятовує контрольні суми отриманих книг і файлів бібліотеки, з яких вони були створені. Завдяки цьому всі копії книги в одному форматі мають спільну позицію читання. Для різних форматів однієї книги позиції читання зберігаються окремо, оскільки позицію, визначену для одного формату, неможливо застосувати до іншого. Копії, отримані до першої синхронізації KOReader із сервером, або отримані в інший спосіб (не через отримання із сервера), програмою не розпізнаються. Якщо для таких копій позиції читання не синхронізуються, встановіть параметр :guilabel:`Метод зіставлення документів` у налаштуваннях синхронізації прогресу читання KOReader у значення :guilabel:`Назва файла`) на всіх пристроях і переконайтеся, що назви файлів книг однакові."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:350
+#: ../../../__w/calibre/calibre/manual/server.rst:359
 msgid "Integrating the calibre Content server into other servers"
 msgstr "Інтегрування сервера даних calibre в інші сервери"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:352
+#: ../../../__w/calibre/calibre/manual/server.rst:361
 msgid ""
 "Here, we will show you how to integrate the calibre Content server into "
 "another server. The most common reason for this is to make use of SSL or to "
@@ -523,7 +532,7 @@ msgid ""
 "server."
 msgstr "Тут описано спосіб інтеграції сервера даних calibre до іншого сервера. Найпоширенішою причиною для такої інтеграції є використання SSL або обслуговування бібліотеки calibre як частини більшого сайта. Основною методикою є запуск сервера calibre і налаштовування на основному сервері зворотного проксі-сервера до сервера даних."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:357
+#: ../../../__w/calibre/calibre/manual/server.rst:366
 msgid ""
 "A reverse proxy is when your normal server accepts incoming requests and "
 "passes them onto the calibre server. It then reads the response from the "
@@ -532,36 +541,36 @@ msgid ""
 "with your main server."
 msgstr "Зворотною називається схема проксі-сервера, коли ваш звичайний сервер приймає вхідні запити і передає їх серверу calibre. Далі він читає відповідь від сервера calibre і переспрямовує її клієнту. Це означає, що ви можете просто запустити сервер calibre як звичайно, без спроб тісно інтегрувати його зі вашим основним сервером."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:364
+#: ../../../__w/calibre/calibre/manual/server.rst:373
 msgid "Using a full virtual host"
 msgstr "Використання повного віртуального вузла"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:366
+#: ../../../__w/calibre/calibre/manual/server.rst:375
 msgid ""
 "The simplest configuration is to dedicate a full virtual host to the calibre"
 " server. In this case, run the calibre server as::"
 msgstr "Найпростішою є конфігурація із використанням повного віртуального вузла для роботи сервера calibre. У цьому випадку сервер calibre запускається так::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:371
+#: ../../../__w/calibre/calibre/manual/server.rst:380
 msgid ""
 "Now setup the virtual host in your main server, for example, for nginx::"
 msgstr "Далі, слід налаштувати віртуальний вузол на вашому основному сервері. Приклад для nginx::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:386
+#: ../../../__w/calibre/calibre/manual/server.rst:395
 msgid "Or, for Apache::"
 msgstr "Або для Apache::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:401
+#: ../../../__w/calibre/calibre/manual/server.rst:412
 msgid "Using a URL prefix"
 msgstr "Використання префікса адреси"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:403
+#: ../../../__w/calibre/calibre/manual/server.rst:414
 msgid ""
 "If you do not want to dedicate a full virtual host to calibre, you can have "
 "it use a URL prefix. Start the calibre server as::"
 msgstr "Якщо ви не хочете використовувати окремий віртуальний вузол для calibre, ви можете налаштувати систему з використанням префікса адреси. Запустіть сервер calibre так::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:408
+#: ../../../__w/calibre/calibre/manual/server.rst:419
 msgid ""
 "The key parameter here is ``--url-prefix /calibre``. This causes the Content"
 " server to serve all URLs prefixed by ``/calibre``. To see this in action, "
@@ -569,17 +578,17 @@ msgid ""
 "normal Content server website, but now it will run under ``/calibre``."
 msgstr "Ключовим параметром тут є ``--url-prefix /calibre``. Цей параметр наказує серверу даних обслуговувати усі адреси із префіксом calibre. Щоб побачити як це праціює, відкрийте сторінку з адресою ``http://localhost:8080/calibre`` у вашій програмі для перегляду інтернету. Ви маєте побачити звичайний сайт сервера даних, але тепер він працюватиме у теці «/calibre»."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:410
+#: ../../../__w/calibre/calibre/manual/server.rst:421
 msgid "With nginx, the required configuration is::"
 msgstr "Для nginx потрібні такі налаштування::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:427
+#: ../../../__w/calibre/calibre/manual/server.rst:442
 msgid ""
 "For Apache, first enable the proxy modules in Apache, by adding the "
 "following to :file:`httpd.conf`::"
 msgstr "Для Apache спочатку увімкніть модулі проксі в Apache додаванням таких рядків до :file:`httpd.conf`::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:432
+#: ../../../__w/calibre/calibre/manual/server.rst:447
 msgid ""
 "The exact technique for enabling the proxy modules will vary depending on "
 "your Apache installation. Once you have the proxy modules enabled, add the "
@@ -587,7 +596,7 @@ msgid ""
 "the conf file for the virtual host in question)::"
 msgstr "Точна методика вмикання модулів проксі залежить від встановленого варіанта Apache. Щойно модулі проксі буде увімкнено, додайте такі правила до файла :file\"`httpd.conf` (або якщо ви використовуєте віртуальні вузли, до файла налаштувань віртуального вузла)::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:439
+#: ../../../__w/calibre/calibre/manual/server.rst:454
 msgid ""
 "That's all, you will now be able to access the calibre Content server under "
 "the ``/calibre`` URL in your main server. The above rules pass all requests "
@@ -596,7 +605,7 @@ msgid ""
 "transparently."
 msgstr "Ось і усе, тепер ви можете отримувати доступ до сервера даних calibre за префіксом «/calibre» на вашому основному сервері. Вказані вище правила передають усі запити до «/calibre» на сервер calibre, який запущено на порту 8080 і, завдяки вказаному параметру «--url-prefix», сервер calibre прозоро їх обробляє."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:444
+#: ../../../__w/calibre/calibre/manual/server.rst:459
 msgid ""
 "When using a reverse proxy, you should tell the calibre Content server to "
 "only listen on localhost, by using ``--listen-on 127.0.0.1``. That way, the "
@@ -604,7 +613,7 @@ msgid ""
 "from the reverse proxy."
 msgstr "Якщо використовується зворотний проксі, вам слід повідомити сервер даних calibre про те, що слід очікувати на встановлення зв’язку лише від локального вузла, скориставшись параметром ``--listen-on 127.0.0.1``. Таким чином, сервер оброблятиме лише ті з’єднання, які встановлюватиметься з того самого комп’ютера, на якому його запущено, тобто з’єднання від зворотного проксі."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:451
+#: ../../../__w/calibre/calibre/manual/server.rst:466
 msgid ""
 "If you have set up SSL for your main server, you should tell the calibre "
 "server to use basic authentication instead of digest authentication, as it "
@@ -612,11 +621,11 @@ msgid ""
 "server``."
 msgstr "Якщо вами налаштовано SSL на вашому основному сервері, вам слід повідомити сервер calibre про те, що слід використовувати базове розпізнавання замість розпізнавання за контрольними сумами, оскільки воно працює швидше. Для цього передайте параметр ``--auth-mode=basic`` програмі ``calibre-server``."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:460
+#: ../../../__w/calibre/calibre/manual/server.rst:474
 msgid "Creating a service for the calibre server on a modern Linux system"
 msgstr "Створення служби для сервера calibre у сучасній системі Linux"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:462
+#: ../../../__w/calibre/calibre/manual/server.rst:476
 msgid ""
 "You can easily create a service to run calibre at boot on a modern (`systemd"
 " <https://www.freedesktop.org/wiki/Software/systemd/>`_) based Linux system."
@@ -624,7 +633,7 @@ msgid ""
 "the contents shown below::"
 msgstr "Створити службу для запуску calibre під час завантаження у сучасній заснованій на `systemd <https://www.freedesktop.org/wiki/Software/systemd/>`_ системі Linux дуже просто. Створіть файл ``/etc/systemd/system/calibre-server.service`` із таким вмістом:"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:481
+#: ../../../__w/calibre/calibre/manual/server.rst:495
 msgid ""
 "Change ``mylinuxuser`` and ``mylinuxgroup`` to whatever user and group you "
 "want the server to run as. This should be the same user and group that own "
@@ -634,25 +643,25 @@ msgid ""
 "needed. See the help for the ``calibre-server`` command."
 msgstr "Замініть ``mylinuxuser`` і ``mylinuxgroup`` на користувача і групу, від імені яких має бути запущено сервер. Користувач і група мають бути тими самими, що і користувач і група власника файлів у теці бібліотеки calibre. Зауважте, що, зазвичай, не варто запускати сервер від імені адміністратора (root). Крім того, вам слід змінити шлях до теки бібліотеки calibre так, щоб він збігався зі шляхом у вашій системі. Якщо треба, можете додати декілька бібліотек. Докладніший опис можна знайти у довідці до програми ``calibre-server``."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:488
+#: ../../../__w/calibre/calibre/manual/server.rst:502
 msgid "Now run::"
 msgstr "Тепер віддайте команду:"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:492
+#: ../../../__w/calibre/calibre/manual/server.rst:506
 msgid "to start the server. Check its status with::"
 msgstr "для запуску сервера. Перевірте стан сервера такою командою::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:496
+#: ../../../__w/calibre/calibre/manual/server.rst:510
 msgid "To make it start at boot, run::"
 msgstr "Щоб сервер запускався під час завантаження системи, віддайте таку команду::"
 
-#: ../../../__w/calibre/calibre/manual/server.rst:502
+#: ../../../__w/calibre/calibre/manual/server.rst:516
 msgid ""
 "The calibre server *does not* need a running X server, but it does need the "
 "X libraries installed as some components it uses link against them."
 msgstr "Для роботи сервера calibre *не потрібен* графічний серве X, але йому знадобляться встановлені бібліотеки X, оскільки деякі з його компонентів зібрано із використанням цих бібліотек."
 
-#: ../../../__w/calibre/calibre/manual/server.rst:507
+#: ../../../__w/calibre/calibre/manual/server.rst:521
 msgid ""
 "The calibre server also supports systemd socket activation, so you can use "
 "that, if needed, as well."

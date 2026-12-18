@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-17 16:44+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:37+0000\n"
 "Last-Translator: un_pogaz, 2026\n"
 "Language-Team: French (http://app.transifex.com/calibre/calibre/language/fr/)\n"
@@ -35,10 +35,11 @@ msgstr "Contenu"
 msgid ""
 "E-books come in all shapes and sizes and more often than not, their metadata"
 " (things like title/author/series/publisher) is incomplete or incorrect. The"
-" simplest way to change metadata in calibre is to simply double click on an "
-"entry and type in the correct replacement. For more sophisticated, \"power "
-"editing\" use the edit metadata tools discussed below."
-msgstr "Les livres numériques nous parviennent sous toutes les formes et tailles, et le plus souvent leurs métadonnées (éléments comme le titre/auteur/séries/éditeur) sont incomplètes ou incorrectes. La manière la plus simple de changer des métadonnées dans calibre est de simplement double cliquer sur une entrée et de saisir la correction. Plus sophistiquée, \"édition puissante\" utilise les outils d'édition de métadonnées discutés ci-dessous."
+" simplest way to change metadata in calibre is to select the cell in the "
+"book list and press :kbd:`F2` (:kbd:`Enter` on macOS), then type in the "
+"correct replacement. For more sophisticated, \"power editing\" use the edit "
+"metadata tools discussed below."
+msgstr "Les livres numériques nous parviennent sous toutes les formes et tailles, et le plus souvent leurs métadonnées (éléments comme le titre/auteur/séries/éditeur) sont incomplètes ou incorrectes. La manière la plus simple de modifier les métadonnées dans Calibre consiste à sélectionner la cellule dans la liste des livres, puis à appuyer sur :kbd:`F2` (:kbd:`Entrée` sous macOS) et à saisir la valeur de remplacement correcte. Pour des modification plus sophistiquée dans un mode d'édition plus \"puissant\", utilise les outils d'édition de métadonnées discutés ci-dessous."
 
 #: ../../../__w/calibre/calibre/manual/metadata.rst:15
 msgid "Editing the metadata of one book at a time"
@@ -75,10 +76,11 @@ msgstr "Vous pouvez cliquer sur le bouton qui précède les étiquettes pour uti
 
 #: ../../../__w/calibre/calibre/manual/metadata.rst:22
 msgid ""
-"The \"Ids\" box can be used to enter an ISBN (and many other types of id), "
-"it will have a red background if you enter an invalid ISBN. It will be green"
-" for valid ISBNs."
-msgstr "Les cases \"ids\" peuvent être utilisées pour entrer un numéro d'ISBN (et beaucoup d'autres types d'id), elles auront un arrière plan rouge si vous entrez un ISBN invalide. Il sera vert pour les ISBN valides."
+"The :guilabel:`Ids` box can be used to enter an ISBN (and many other types "
+"of id), with the ``isbn:`` prefix, for example: ``isbn:9780306406157``. A "
+"status icon and tooltip indicate whether the ISBN is valid or invalid, and "
+"the border of the box changes color accordingly."
+msgstr "Le champ :guilabel:`Ids` permet de saisir un ISBN (ainsi que de nombreux autres types d'identifiants), précédé du préfixe ``isbn:``, par exemple : ``isbn:9780306406157``. Une icône d'état et une info-bulle indiquent si l'ISBN est valide ou non, et la bordure du champ change de couleur en conséquence."
 
 #: ../../../__w/calibre/calibre/manual/metadata.rst:23
 msgid ""
@@ -102,12 +104,14 @@ msgstr "La plus agréable fonctionnalité de la boîte de dialogue d'édition de
 #: ../../../__w/calibre/calibre/manual/metadata.rst:30
 msgid ""
 "To use the download, fill in the title and author fields and click the "
-":guilabel:`Fetch metadata` button. calibre will present you with a list of "
-"books that most closely match the title and author. If you fill in the ISBN "
-"field first, it will be used in preference to the title and author. If no "
-"matches are found, try making your search a little less specific by "
-"including only some key words in the title and only the author last name."
-msgstr "Pour utiliser le téléchargement, complétez les champs titre et auteur et cliquez sur le bouton :guilabel:`Télécharger les métadonnées`. calibre vous présentera une liste des livres qui correspondent le plus précisément au titre et à l'auteur. Si vous complétez l'ISBN en premier, il sera utilisé en priorité sur le titre et l'auteur. Si aucune correspondance n'est trouvée, essayez de rendre votre recherche un peu moins spécifique en incluant seulement quelques mots clés dans le titre et seulement le nom de l'auteur."
+":guilabel:`Download metadata` button. calibre will present you with a list "
+"of books that most closely match the title and author. If you know the ISBN,"
+" enter it in the :guilabel:`Ids` box with the ``isbn:`` prefix, for example "
+"``isbn:9780306406157``, it will be used in preference to the title and "
+"author. If no matches are found, try making your search a little less "
+"specific by including only some key words in the title and only the author "
+"last name."
+msgstr "Pour utiliser le téléchargement, complétez les champs titre et auteur et cliquez sur le bouton :guilabel:`Télécharger les métadonnées`. calibre vous présentera une liste des livres qui correspondent le plus précisément au titre et à l'auteur. Si vous connaissez l'ISBN, saisissez-le dans le champ :guilabel:`Ids` en lui ajoutant le préfixe ``isbn:``, par exemple ``isbn:9780306406157``, il sera utilisé en priorité sur le titre et l'auteur. Si aucune correspondance n'est trouvée, essayez de rendre votre recherche un peu moins spécifique en incluant seulement quelques mots clés dans le titre et seulement le nom de l'auteur."
 
 #: ../../../__w/calibre/calibre/manual/metadata.rst:33
 msgid "Managing book formats"
@@ -131,12 +135,15 @@ msgstr "Tout à propos des couvertures"
 
 #: ../../../__w/calibre/calibre/manual/metadata.rst:40
 msgid ""
-"You can ask calibre to download book covers for you, provided the book has a"
-" known ISBN. Alternatively you can specify a file on your computer to use as"
-" the cover. calibre can even generate a default cover with basic metadata on"
-" it for you. You can drag and drop images onto the cover to change it and "
-"also right click to copy/paste cover images."
-msgstr "Vous pouvez demander à calibre de télécharger les couvertures de livre pour vous, si le livre a un ISBN connu. Alternativement, vous pouvez spécifier un fichier sur votre ordinateur à utiliser comme couverture. calibre peut même générer une couverture par défaut pourvue de métadonnées basiques pour vous. Vous pouvez glisser et déposer des images sur la couverture pour la changer et aussi faire un clic droit pour copier/coller des images de couverture."
+"You can ask calibre to download book covers for you, by clicking the "
+":guilabel:`Download cover` button to search the enabled cover sources. You "
+"can search by title and author even if the book has no ISBN. An ISBN can "
+"help sources that support it find the right edition. Alternatively you can "
+"specify a file on your computer to use as the cover. calibre can even "
+"generate a default cover with basic metadata on it for you. You can drag and"
+" drop images onto the cover to change it and also right click to copy/paste "
+"cover images."
+msgstr "Vous pouvez demander à Calibre de télécharger des couvertures de livres pour vous, en cliquant sur le bouton :guilabel:`Télécharger la couverture` afin d'effectuer une recherche parmi les sources de couvertures activées. Vous pouvez effectuer une recherche par titre et par auteur, même si le livre ne dispose pas d'ISBN. Un ISBN peut aider les sources qui le prennent en charge à trouver la bonne édition. Vous pouvez également spécifier un fichier sur votre ordinateur à utiliser comme couverture. calibre peut même générer une couverture par défaut pourvue de métadonnées basiques pour vous. Vous pouvez glisser et déposer des images sur la couverture pour la changer et aussi faire un clic droit pour copier/coller des images de couverture."
 
 #: ../../../__w/calibre/calibre/manual/metadata.rst:42
 msgid ""
@@ -223,10 +230,18 @@ msgid "`Upper case` -- change all the characters in the field to upper case"
 msgstr "`Majuscule` -- changer tous les caractères dans le champ en majuscule"
 
 #: ../../../__w/calibre/calibre/manual/metadata.rst:67
-msgid "`Title case` -- capitalize each word in the result."
-msgstr "`Casse de titre` -- met une majuscule à chaque mot du résultat."
+msgid ""
+"`Title case` -- apply title capitalization rules to the result. Short words "
+"such as `of` and `the` stay lower case inside a title."
+msgstr "`Majuscules à chaque mots` : Applique les règles de majuscules de titre anglais au résultat, en mettant un majuscules a chaque mots. Les mots courts tels que `de` et `le` restent en minuscules dans un titre."
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:69
+#: ../../../__w/calibre/calibre/manual/metadata.rst:68
+msgid ""
+"`Capitalize` -- change the first character in the field to upper case and "
+"the rest to lower case"
+msgstr "`Majuscule au premier mot` : transformer la première lettre du champ en majuscule et les autres en minuscules"
+
+#: ../../../__w/calibre/calibre/manual/metadata.rst:70
 msgid ""
 "The `Your test` box is provided for you to enter text to check that "
 "search/replace is doing what you want. In the majority of cases the book "
@@ -235,7 +250,7 @@ msgid ""
 "test`."
 msgstr "La case `Votre test` vous est procurée pour entrer du texte pour vérifier que rechercher/remplacer fait ce que vous voulez. Dans la majorité des cas la case de test livre sera suffisante, mais il est possible y a un cas que vous voulez vérifier qui n'apparaît pas dans ces cases. Entrer le cas dans `Votre test`."
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:71
+#: ../../../__w/calibre/calibre/manual/metadata.rst:72
 msgid ""
 "Regular expression mode has some differences from character mode, beyond (of"
 " course) using regular expressions. The first is that functions are applied "
@@ -244,18 +259,19 @@ msgid ""
 "the entire field."
 msgstr "Le mode expression régulière a quelques différences avec le mode caractère, au delà (bien sûr) de l'utilisation des expressions régulières. La première est que ces fonctions sont appliquées aux parties de la chaîne qui correspondent à la chaîne de recherche, pas au champ entier. La seconde est que ces fonctions s'appliquent à la chaîne de remplacement, pas au champ entier."
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:73
+#: ../../../__w/calibre/calibre/manual/metadata.rst:74
 msgid ""
 "The third and most important is that the replace string can make reference "
-"to parts of the search string by using backreferences. A backreference is "
-"``\\\\n`` where n is an integer that refers to the n'th parenthesized group "
-"in the search expression. For example, given the same example as above, `a "
-"bad cat`, a search expression `a (...) (...)`, and a replace expression `a "
-"\\\\2 \\\\1`, the result will be `a cat bad`. Please see the "
-":ref:`regexptutorial` for more information on backreferences."
-msgstr "La troisième et plus importante est que la chaîne de remplacement peut faire référence à des parties la chaîne de recherche en utilisant des références arrières. Une référence arrière is ``\\\\n`` où n est un entier qui se réfère aux n groupes mis entre parenthèses dans l'expression de recherche. Par exemple, prenons le même exemple que plus haut, `a bad cat`, une expression de recherche `a (...) (...)` et une expression de remplacement `a \\\\2 \\\\1`, le résultat sera `a cat bad` Merci de regardez le :ref:`regexptutorial` pour plus d'informations sur les références arrières."
+"to parts of the search string by using backreferences. A backreference is a "
+"backslash followed by an integer n, which refers to the n'th parenthesized "
+"group in the search expression, for example, ``\\1`` refers to the first "
+"group. For example, given the same example as above, `a bad cat`, a search "
+"expression ``a (...) (...)``, and a replace expression ``a \\2 \\1``, the "
+"result will be `a cat bad`. Please see the :ref:`regexptutorial` for more "
+"information on backreferences."
+msgstr "La troisième et plus importante est que la chaîne de remplacement peut faire référence à des parties la chaîne de recherche en utilisant des références arrières. Une référence arrière est constituée d'une barre oblique inversée suivie d'un nombre entier n, qui fait référence au n-ième groupe entre parenthèses dans l'expression de recherche, par exemple, ``\\1`` fait référence au premier groupe. Par exemple, prenons le même exemple que plus haut, `a bad cat`, une expression de recherche ``a (...) (...)`` et une expression de remplacement ``a \\2 \\1``, le résultat sera `a cat bad` Merci de regardez le :ref:`regexptutorial` pour plus d'informations sur les références arrières."
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:75
+#: ../../../__w/calibre/calibre/manual/metadata.rst:76
 msgid ""
 "One useful pattern: assume you want to change the case of an entire field. "
 "The easiest way to do this is to use character mode, but let's further "
@@ -264,18 +280,32 @@ msgid ""
 " change function should be selected."
 msgstr "Un modèle utile : supposez que vous voulez changer la casse d'un champ entier. La manière la plus facile de faire ceci est d'employer le mode caractère, mais supposons que vous voulez aller plus loin en employant le mode expression régulière. L'expression de recherche devrait être `(^.*$)`, l'expression de remplacement devrait être `\\\\1`, et la fonction désirée sensible à la casse devra être sélectionnée."
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:77
+#: ../../../__w/calibre/calibre/manual/metadata.rst:78
 msgid ""
 "Finally, in regular expression mode you can copy values from one field to "
 "another. Simply make the source and destination field different. The copy "
 "can replace the destination field, prepend to the field (add to the front), "
-"or append to the field (add at the end). The 'use comma' checkbox tells "
+"or append to the field (add at the end). The :guilabel:`Split result` "
+"checkbox has different effects depending on the destination field. If the "
+"destination is a multiple value field (e.g., tags), checking it splits each "
+"result into multiple values at the separator of the destination field (a "
+"comma for tags, an ampersand for authors), while unchecking it keeps each "
+"result as a single value, removing any commas in it. For example, copying "
+"the title `History, Fiction` into tags gives the two tags `History` and "
+"`Fiction` when it is checked and the single tag `History Fiction` when it is"
+" unchecked. If the destination is a single value field, the checkbox tells "
 "calibre to (or not to) add a comma between the text and the destination "
-"field in prepend and append modes. If the destination is multiple (e.g., "
-"tags), then you cannot uncheck this box."
-msgstr "Finalement, en mode expression régulière vous pouvez copier des valeurs d'un champ à un autre. Rendez simplement la source et le champ de destination différente. La copie peut remplacer le champ de destination, ajouter au champ (ajouté au début ), ou l'apposer au champ (ajoutez à l'extrémité). La case à cocher `usecomma` indique à calibre (ou pas) d'ajoutez une virgule entre le texte et le champ de destination dans les modes ajoutez au début et adjonction. Si la destination est multiple (par exemple, des étiquettes), alors vous ne pouvez pas décocher cette case."
+"field in prepend and append modes."
+msgstr "Enfin, en mode expression régulière, vous pouvez copier des valeurs d'un champ vers un autre. Il suffit de choisir des champs source et destination différents. La copie peut remplacer le contenu du champ de destination, être ajoutée au début de ce champ ou à la fin. La case à cocher :guilabel:`Décomposer le résultat` a des effets différents selon le champ de destination. Si la destination est un champ à valeurs multiples (par exemple, les étiquettes), cette vérification divise chaque résultat en plusieurs valeurs au niveau du séparateur du champ de destination (une virgule pour les étiquettes, une esperluette pour les auteurs), tandis que le fait de la décocher conserve chaque résultat sous forme de valeur unique, en supprimant les virgules qu'il contient. Par exemple, la copie du titre `Histoire, Fiction` dans les étiquettes donne les deux étiquettes `Histoire` et `Fiction` lorsque la case est cochée, et une seule étiquette `Histoire Fiction` lorsqu'elle n'est pas cochée. Si la destination est un champ à valeur unique, la case à cocher indique à Calibre d'ajouter (ou non) une virgule entre le texte et le champ de destination en modes « Ajouter au début » et « Ajouter à la fin »."
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:79
+#: ../../../__w/calibre/calibre/manual/metadata.rst:80
+msgid ""
+"If the destination is the built-in rating field, the result must be empty or"
+" an even number between 0 and 10, since each star is two units. Use 2, 4, 6,"
+" 8 or 10 for one to five stars and 0 or an empty value to clear the rating."
+msgstr "Si la destination est le champ de Note intégré, le résultat doit être vide ou un nombre pair compris entre 0 et 10, chaque étoile correspondant à deux unités. Utilisez 2, 4, 6, 8 ou 10 pour attribuer une à cinq étoiles, et 0 ou une valeur vide pour effacer la notation."
+
+#: ../../../__w/calibre/calibre/manual/metadata.rst:82
 msgid ""
 "Search and replace is done after all the other metadata changes in the other"
 " tabs are applied. This can lead to some confusion, because the test boxes "
@@ -284,22 +314,22 @@ msgid ""
 "going to happen, do not mix search/replace with other changes."
 msgstr "Recherchez et remplacez est fait après que tous les autres changements de métadonnées dans les autres onglets sont appliqués. Ceci peut mener à une certaine confusion, parce que les cases de test montreront l'information avant que les autres changements, mais l'opération sera appliquée après les autres changements. Si vous avez n'importe quels doutes au sujet de ce qui va se produire, ne mélangez pas rechercher/remplacer avec d'autres changements."
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:82
+#: ../../../__w/calibre/calibre/manual/metadata.rst:85
 msgid "Bulk downloading of metadata"
 msgstr "Téléchargement de métadonnées par lot"
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:84
+#: ../../../__w/calibre/calibre/manual/metadata.rst:87
 msgid ""
 "If you want to download the metadata for multiple books at once, right-click"
 " the :guilabel:`Edit metadata` button and select :guilabel:`Download "
 "metadata`. You can choose to download only metadata, only covers, or both."
 msgstr "Si vous voulez télécharger les métadonnées pour de multiples livres en une fois, faites un clic droit sur le bouton :guilabel:`Editer les métadonnées` et sélectionnez :guilabel:`Télécharger les métadonnées et les couvertures`. Vous pouvez choisir de télécharger seulement des métadonnées, seulement des couvertures, ou les deux."
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:90
+#: ../../../__w/calibre/calibre/manual/metadata.rst:93
 msgid "Adding extra data files to a book"
 msgstr "Ajouter des fichiers de données supplémentaires à un livre"
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:92
+#: ../../../__w/calibre/calibre/manual/metadata.rst:95
 msgid ""
 "calibre can store any number of extra data files associated with a book. "
 "These can be alternate covers, supplementary material, etc. They cannot be "

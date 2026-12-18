@@ -37,11 +37,13 @@ TEXT_FIELDS = {
 
 
 def canonical_timestamp(ts: str) -> str:
-    # Annotations are merged by comparing their timestamps as strings, so use
-    # the UTC format created by the viewers, for example: 2026-01-01T00:00:00.000Z
+    # Use the UTC format created by the viewers, for example:
+    # 2026-01-01T00:00:00.000Z keeping microseconds if present, so that
+    # timestamps less than a millisecond apart are not merged as equal
     from calibre.utils.iso8601 import parse_iso8601
 
-    return parse_iso8601(ts, assume_utc=True).isoformat(timespec='milliseconds').replace('+00:00', 'Z')
+    dt = parse_iso8601(ts, assume_utc=True)
+    return dt.isoformat(timespec='microseconds' if dt.microsecond % 1000 else 'milliseconds').replace('+00:00', 'Z')
 
 
 def annotations_to_import(data: object, fmt: str) -> tuple[list[dict], int]:
@@ -209,9 +211,11 @@ def option_parser(get_parser: Callable[[str], OptionParser], args: Sequence[str]
 Manage the annotations, that is the highlights and bookmarks, of books, as
 created in the calibre E-book viewer or synced from other applications.
 
-List the annotations, with their ids. This is the default action:
-
 %prog annotations list
+
+List the annotations, with their ids. This is the default action.
+
+%prog annotations search "search expression"
 
 Search highlighted text, annotation notes and bookmark titles using the same
 SQLite full text search syntax as the Browse annotations tool. Results are
@@ -219,24 +223,23 @@ ordered by relevance and include annotation ids, book titles and matching
 excerpts. Use --search to restrict the books, --type to restrict the annotation
 type, --user-type and --annotation-user to restrict the user, --no-stemming to
 match exact word forms, or --format json for a JSON array of results including
-the annotation data and excerpts:
-
-%prog annotations search "search expression"
-
-Export the annotations as plain text, Markdown or JSON, grouped by book. The
-JSON is the same calibre annotation collection as created by the Export
-button in the Browse annotations tool:
+the annotation data and excerpts.
 
 %prog annotations export
 
-Import a calibre annotation collection exported as JSON by this command or
-the Browse annotations tool. The collection must contain annotations from
-only one book. BOOK_ID is the destination book id, not the id stored in the
-file. Only the annotations of the format FORMAT are imported, annotations of
-other formats are skipped. FORMAT must exist in the destination book. Use the
-same edition of the book so positions match:
+Export the annotations as plain text or Markdown, grouped by book, or as JSON.
+The JSON is the same calibre annotation collection as created by the Export
+button in the Browse annotations tool. In it, the annotations of a book are not
+necessarily consecutive, use their book_id to group them.
 
 %prog annotations import BOOK_ID FORMAT FILE
+
+Import a calibre annotation collection exported as JSON by this command or
+the Browse annotations tool. The collection must contain annotations from
+only one book, including the annotations of formats that are skipped. BOOK_ID is the destination book id, not the id stored in the
+file. Only the annotations of the format FORMAT are imported, annotations of
+other formats are skipped. FORMAT must exist in the destination book. Use the
+same edition of the book so positions match.
 
 Use - for FILE to read from standard input. The entire collection is
 validated before importing. Annotations are merged with existing ones using
@@ -247,13 +250,14 @@ Unrelated annotations and reading positions are preserved.
 By default annotations are imported into those of the calibre E-book viewer.
 Use --user-type web --annotation-user USER to import them into those of a
 Content server user instead. Exported collections record the user the
-annotations belong to, and if a collection contains annotations of more than
-one user, it is rejected. Use the --user-type and --annotation-user
+annotations belong to, and if the annotations of the format FORMAT in a
+collection belong to more than one user, it is rejected. The users of
+annotations of other formats are ignored. Use the --user-type and --annotation-user
 options when exporting, to export the annotations of a single user.
 
-Permanently remove the annotations with the specified ids, as shown by list:
-
 %prog annotations remove ID ...
+
+Permanently remove the annotations with the specified ids, as shown by list.
 '''
         )
     )

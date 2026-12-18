@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SERVER" "1" "decembro 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SERVER" "1" "decembro 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-server \- calibre-server
 .INDENT 0.0
@@ -100,7 +100,7 @@ Executar o proceso en segundo plano como un daemon (só Linux).
 .INDENT 0.0
 .TP
 .B \-\-displayed\-fields
-Restrinxir campos definidos polo usuario mostrados.         Lista separada por comas de campos de metadatos definidos polo usuario que mostrará o servidor de contido nas vistas /opds e /mobile. Se especifica esta opción, non se mostrarán os campos que non figuren nesta lista. Por exemplo: my_rating,my_tags
+Restrinxir campos definidos polo usuario mostrados.         Lista separada por comas de campos de metadatos definidos polo usuario que mostrará o servidor de contido nas vistas /opds e /mobile. Se especifica esta opción, non se mostrarán os campos que non figuren nesta lista. Por exemplo: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -115,7 +115,7 @@ Autenticación baseada en contrasinal para acceder ao servidor.      Normalmente
 .INDENT 0.0
 .TP
 .B \-\-enable\-fallback\-to\-detected\-interface, \-\-disable\-fallback\-to\-detected\-interface
-Retorno á interface detectada automaticamente.      Se por algún motivo o servidor non pode vincularse á interface especificada na opción listen_on, tentará detectar unha interface que se conecte co mundo exterior e vincularse a ela. Por defecto, esta opción está activada.
+Retorno á interface detectada automaticamente.      If for some reason the server is unable to bind to the interface specified in the listen_on option, then it will try to detect an interface that connects to the outside world and bind to that. Note that this can expose the server on interfaces you did not intend, for example, when you set listen_on to 127.0.0.1 to restrict access to the local machine. Has no effect when listen_on is not set. Por defecto, esta opción está desactivada.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -145,7 +145,7 @@ mostrar esta mensaxe de axuda e saír
 .INDENT 0.0
 .TP
 .B \-\-ignored\-fields
-Ignoráronse os campos de metadatos definidos polo usuario.  Lista separada por comas de campos de metadatos definidos polo usuario que o servidor de contido non mostrará nas vistas /opds e /mobile. Por exemplo: my_rating,my_tags
+Ignoráronse os campos de metadatos definidos polo usuario.  Lista separada por comas de campos de metadatos definidos polo usuario que o servidor de contido non mostrará nas vistas /opds e /mobile. Por exemplo: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -185,12 +185,12 @@ Máx. tamaño do ficheiro de rexistro (en MB).        O tamaño máximo dos fich
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-items
-Número máximo de libros en fontes OPDS.     O número máximo de libros que devolverá o servidor nun único feed de adquisición de OPDS.
+Número máximo de libros en fontes OPDS.     The maximum number of books that the server will return in a single OPDS acquisition feed. This also limits the number of entries, such as authors, tags or first letter groups, in a single page of category feeds.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-ungrouped\-items
-Número máximo de elementos sen agrupar nas fontes de OPDS.  Agrupa elementos en categorías como autor/etiquetas pola primeira letra cando haxa máis de este número de elementos. Establece a cero para desactivar.
+Número máximo de elementos sen agrupar nas fontes de OPDS.  Group items in categories such as author/tags by first letter when there are more than this number of items. Set to zero to disable grouping.
 .UNINDENT
 .INDENT 0.0
 .TP

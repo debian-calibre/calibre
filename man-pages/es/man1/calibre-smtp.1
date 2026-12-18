@@ -28,28 +28,30 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SMTP" "1" "diciembre 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SMTP" "1" "diciembre 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-smtp \- calibre-smtp
 .INDENT 0.0
 .INDENT 3.5
 .sp
 .EX
-calibre\-smtp [opciones] [de a texto]
+calibre\-smtp [options] [from to text]
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Enviar un correo usando el protocolo SMTP. \fBcalibre\-smtp\fP tiene dos modos de funcionamiento.
-En el modo de creación se especifica «de», «a» y «texto» y con ellos se crea y envía un
-mensaje de correo. En el modo de filtro, \fBcalibre\-smtp\fP lee un mensaje de correo completo
-del flujo de entrada estándar y lo envía.
+Send mail using the SMTP protocol. \fBcalibre\-smtp\fP has two modes of operation. In the
+compose mode you specify from to and text and these are used to build and
+send an email message. In the filter mode, \fBcalibre\-smtp\fP reads a complete email
+message from STDIN and sends it.
 .sp
-«texto» es el cuerpo del mensaje de correo.
-Si no se especifica «texto», se lee un mensaje de correo completo del flujo de entrada
-estándar.
-«de» es la dirección de correo del remitente y «a» es la dirección de correo del
-destinatario. Cuando se lee un mensaje completo del flujo de entrada estándar, «de» y «a» sólo se usan en la conexión SMTP, las cabeceras del mensaje no se modifican.
+text is the body of the email message.
+If text is not specified, a complete email message is read from STDIN.
+from is the email address of the sender and to is the email address
+of the recipient. When a complete email is read from STDIN, from and to
+are optional and are only used in the SMTP negotiation, the message headers
+are not modified. If they are not specified, the sender is read from the
+From header and the recipients from the To, Cc and Bcc headers of the message.
 .sp
 Cuando alguno de los argumentos de \fBcalibre\-smtp\fP contenga espacios, póngalo entre comillas. Por ejemplo: \(dq/some path/with spaces\(dq
 .SH [OPCIONES]
@@ -76,7 +78,7 @@ Ruta a la carpeta maildir donde almacenar mensajes fallidos.
 .INDENT 0.0
 .TP
 .B \-\-timeout, \-t
-Tiempo máximo de espera para la conexión
+Timeout for connection, in seconds. Default is to wait indefinitely.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -103,7 +105,7 @@ Asunto del correo
 .UNINDENT
 .SS SMTP RELAY
 .sp
-Opciones para usar un servidor SMTP intermedio para enviar correos. calibre intentará enviar los correos directamente a no ser que se especifique \-\-relay.
+Opciones para usar un servidor SMTP intermedio para enviar correos. calibre intentará enviar los correos directamente a no ser que se especifique \fB\-\-relay\fP\&.
 .INDENT 0.0
 .TP
 .B \-\-cafile

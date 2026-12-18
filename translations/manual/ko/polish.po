@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 11:20+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-07-05 16:50+0000\n"
 "Last-Translator: Junghee Lee <daemul72@gmail.com>, 2022,2026\n"
 "Language-Team: Korean (http://app.transifex.com/calibre/calibre/language/ko/)\n"
@@ -190,8 +190,12 @@ msgstr "지정한 정규 이름이 나타내는 파일의 바이트 단위 크�
 #: of calibre.ebooks.oeb.polish.container.Container.generate_item:1
 msgid ""
 "Add an item to the manifest with href derived from the given name. Ensures "
-"uniqueness of href and id automatically. Returns generated item."
-msgstr "지정한 이름으로부터 href를 파생하여 manifest에 항목을 추가합니다. href와 id의 고유성이 자동으로 보장됩니다. 생성된 항목을 반환합니다."
+"uniqueness of href and id automatically. Returns generated item. An empty "
+"file is created for the item, replacing any existing file with the same name"
+" when ``unique_href`` is False, so write the contents of the file only after"
+" calling this method, using the name of the returned item. To add a file "
+"along with its contents, use :meth:`add_file` instead."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of
@@ -237,10 +241,15 @@ msgstr "이 컨테이너가 압축 해제된 책(디렉터리)을 나타내는 �
 msgid ""
 "Iterate over all links in name. If get_line_numbers is True the yields "
 "results of the form (link, line_number, offset). Where line_number is the "
-"line_number at which the link occurs and offset is the number of characters "
-"from the start of the line. Note that offset could actually encompass "
-"several lines if not zero."
-msgstr "name 안의 모든 링크를 반복합니다. get_line_numbers가 True이면 `(link, line_number, offset)` 형태의 결과를 반환합니다. 여기서 line_number는 링크가 나타나는 줄 번호이고, offset은 해당 줄 시작부터의 문자 수입니다. offset이 0이 아니면 실제로는 여러 줄에 걸칠 수도 있습니다."
+"line_number at which the link occurs. The meaning of offset depends on the "
+"file type and link syntax. For stylesheets, it is the number of characters "
+"from the start of the line. For links in (X)HTML attributes, such as href, "
+"and in the OPF, NCX and SMIL files, it is always zero, regardless of the "
+"position of the link in the line. For links in srcset attributes and in CSS "
+"inside (X)HTML, it is the number of characters from the start of the "
+"attribute value or element text, which could encompass several lines. So do "
+"not use it as a column number in the source."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.make_name_unique:1
@@ -405,12 +414,15 @@ msgstr "지정한 이름의 파일에 해당하는 원시 데이터를 반환합
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.raw_data:3
 msgid ""
-"If True and the file has a text based MIME type, decode it and return a "
-"unicode object instead of raw bytes."
-msgstr "True이고 파일의 MIME 유형이 텍스트 기반이면, 원시 바이트 대신 디코딩된 유니코드 객체를 반환합니다."
+"If True and the file is an HTML file, a stylesheet, plain text "
+"(:code:`text/plain`) or XML (a MIME type ending in :code:`+xml` or "
+":code:`/xml`), decode it and return a unicode object instead of raw bytes. "
+"Other files, including other text based MIME types such as "
+":code:`text/javascript` and :code:`text/csv`, are always returned as bytes."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
-#: of calibre.ebooks.oeb.polish.container.Container.raw_data:4
+#: of calibre.ebooks.oeb.polish.container.Container.raw_data:7
 msgid ""
 "If True the returned unicode object is normalized to the NFC normal form as "
 "is required for the EPUB and AZW3 file formats."
@@ -427,10 +439,16 @@ msgstr "OS 구분자가 포함된 절대 경로를 기준 경로(기본값은 se
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.remove_from_spine:1
 msgid ""
-"Remove the specified items (by canonical name) from the spine. If "
+"Remove the specified items from the spine. ``spine_items`` must be an "
+"iterable of ``(name, remove)`` pairs, in the same order as the items in the "
+"current spine, as returned by :attr:`spine_names`, where ``name`` is the "
+"canonical name of the item and ``remove`` is True if the item should be "
+"removed. Items are matched by position, so a pair whose name does not match "
+"the spine item at the same position is ignored. If "
 "``remove_if_no_longer_in_spine`` is True, the items are also deleted from "
-"the book, not just from the spine."
-msgstr "지정한 항목(정규 이름 기준)을 spine에서 제거합니다. ``remove_if_no_longer_in_spine``가 True이면 항목을 spine에서만 빼는 것이 아니라 책에서도 삭제합니다."
+"the book, not just from the spine. For example, to remove only "
+":file:`second.xhtml` from the spine, while keeping the file in the book::"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.remove_from_xml:1
@@ -487,7 +505,8 @@ msgstr ""
 #: of calibre.ebooks.oeb.polish.container.Container.replace_links:12
 msgid ""
 "Links in SVG images, such as the href of <image> elements, are replaced with"
-" file_type set to 'svg'."
+" file_type set to 'svg'. Links in EPUB 3 media overlays are replaced with "
+"file_type set to 'smil'."
 msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
@@ -508,25 +527,40 @@ msgstr "spine을 spine_items로 설정합니다. spine_items는 `(name, linear)`
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.spine_items:1
 msgid ""
-"An iterator yielding the path for every item in the books' spine. See also: "
-":attr:`spine_iter` and :attr:`spine_items`."
-msgstr "책의 spine에 있는 각 항목의 경로를 반환하는 반복자입니다. 참고: :attr:`spine_iter`, :attr:`spine_items`"
+"An iterator yielding the path for every item in the books' spine. Linear "
+"items are yielded first, followed by non-linear items, each in their order "
+"in the spine, so the position of an item may differ from its position in the"
+" OPF. To get the items in OPF order, iterate over "
+":code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` and use "
+":attr:`manifest_id_map` to get the names. See also: :attr:`spine_iter` and "
+":attr:`spine_names`."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.spine_iter:1
 msgid ""
 "An iterator that yields item, name is_linear for every item in the books' "
 "spine. item is the lxml element, name is the canonical file name and "
-"is_linear is True if the item is linear. See also: :attr:`spine_names` and "
+"is_linear is True if the item is linear. Linear items are yielded first, "
+"followed by non-linear items, each in their order in the spine, so the "
+"position of an item may differ from its position in the OPF. To get the "
+"items in OPF order, iterate over "
+":code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` and use "
+":attr:`manifest_id_map` to get the names. See also: :attr:`spine_names` and "
 ":attr:`spine_items`."
-msgstr "책의 spine에 있는 각 항목에 대해 item, name, is_linear를 반환하는 반복자입니다. item은 lxml 요소, name은 정규 파일 이름이며, 항목이 linear이면 is_linear는 True입니다. 참고: :attr:`spine_names`, :attr:`spine_items`"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.spine_names:1
 msgid ""
 "An iterator yielding name and is_linear for every item in the books' spine. "
-"See also: :attr:`spine_iter` and :attr:`spine_items`."
-msgstr "책의 spine에 있는 각 항목에 대해 name과 is_linear를 반환하는 반복자입니다. 참고: :attr:`spine_iter`, :attr:`spine_items`"
+"Linear items are yielded first, followed by non-linear items, each in their "
+"order in the spine, so the position of an item may differ from its position "
+"in the OPF. To get the items in OPF order, iterate over "
+":code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` and use "
+":attr:`manifest_id_map` to get the names. See also: :attr:`spine_iter` and "
+":attr:`spine_items`."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/polish.rst:36
 msgid "Parsed files and stylesheets"
@@ -620,11 +654,17 @@ msgstr "이전 정규 이름에서 새 정규 이름으로의 매핑입니다. �
 msgid ""
 "A callable that takes two arguments ``(name, anchor)`` and returns a new "
 "anchor. This is useful if you need to change the anchors in HTML files. By "
-"default, it does nothing."
-msgstr "``(name, anchor)`` 두 인수를 받아 새 anchor를 반환하는 호출 가능 객체입니다. HTML 파일의 anchor를 바꿔야 할 때 유용합니다. 기본값은 아무 작업도 하지 않습니다."
+"default, it does nothing. For links that are only a fragment, such as "
+"``#anchor``, it is called with the name of the file containing the link. For"
+" links that include a file name, it is called with the canonical name of the"
+" target file, but only if that name is in ``link_map``. To change such "
+"anchors without renaming the target file, map its name to itself, for "
+"example: :code:`{'text/chapter.html': 'text/chapter.html'}`. To change "
+"anchors without renaming any files, :func:`replace_ids` is simpler."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/replace.pydocstring
-#: of calibre.ebooks.oeb.polish.replace.replace_links:7
+#: of calibre.ebooks.oeb.polish.replace.replace_links:13
 msgid "If False, links are not replaced in the OPF file."
 msgstr "False이면 OPF 파일의 링크는 교체하지 않습니다."
 
@@ -657,16 +697,22 @@ msgstr "예쁘게 정리하기 및 파싱 오류 자동 수정"
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/pretty.pydocstring
 #: of calibre.ebooks.oeb.polish.pretty.fix_html:1
 msgid ""
-"Fix any parsing errors in the HTML represented as a string in raw. Fixing is"
-" done using the HTML5 parsing algorithm."
-msgstr "raw 문자열로 표현된 HTML의 파싱 오류를 수정합니다. 수정은 HTML5 파싱 알고리즘을 사용해 수행됩니다."
+"Fix any parsing errors in the HTML represented as a string in raw. The HTML "
+"is first parsed as XML. If that fails or the root element is not ``<html>`` "
+"in the XHTML namespace, the HTML5 parsing algorithm is used instead. This "
+"means that markup that is well-formed XML but invalid HTML, such as nested "
+"paragraphs, is not fixed."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/pretty.pydocstring
 #: of calibre.ebooks.oeb.polish.pretty.fix_all_html:1
 msgid ""
-"Fix any parsing errors in all HTML files in the container. Fixing is done "
-"using the HTML5 parsing algorithm."
-msgstr "컨테이너 안의 모든 HTML 파일의 파싱 오류를 수정합니다. 수정은 HTML5 파싱 알고리즘을 사용해 수행됩니다."
+"Fix any parsing errors in all HTML files in the container. The HTML is first"
+" parsed as XML. If that fails or the root element is not ``<html>`` in the "
+"XHTML namespace, the HTML5 parsing algorithm is used instead. This means "
+"that markup that is well-formed XML but invalid HTML, such as nested "
+"paragraphs, is not fixed."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/pretty.pydocstring
 #: of calibre.ebooks.oeb.polish.pretty.pretty_html:1
@@ -723,10 +769,10 @@ msgstr "name으로 지정한 파일을 loc_or_xpath로 지정한 위치에서 �
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/split.pydocstring
 #: of calibre.ebooks.oeb.polish.split.split:5
 msgid ""
-"Should be an XPath expression such as //h:div[@id=\"split_here\"]. Can also "
+"Should be an XPath expression such as ``//*[@id=\"split_here\"]``. Can also "
 "be a *loc* which is used internally to implement splitting in the preview "
 "panel."
-msgstr "`//h:div[@id=\"split_here\"]` 같은 XPath 식이어야 합니다. 미리보기 패널에서 분할 기능을 구현하기 위해 내부적으로 사용하는 *loc* 값도 사용할 수 있습니다."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/split.pydocstring
 #: of calibre.ebooks.oeb.polish.split.split:8
@@ -807,10 +853,11 @@ msgstr "단일 인수를 받는 선택적 호출 가능 객체입니다. 처리 
 msgid ""
 "None or a dictionary that controls how the cover is set. The dictionary can "
 "have entries: **keep_aspect**: True or False  (Preserve aspect ratio of "
-"covers in EPUB) **no_svg**: True or False  (Use an SVG cover wrapper in the "
-"EPUB titlepage) **existing**: True or False  (``cover_path`` refers to an "
-"existing image in the book)"
-msgstr "표지 설정 방식을 제어하는 None 또는 사전입니다. 사전에는 다음 항목이 들어갈 수 있습니다. **keep_aspect**: True 또는 False (EPUB에서 표지의 종횡비 유지) **no_svg**: True 또는 False (EPUB 제목 페이지에서 SVG 표지 래퍼 사용) **existing**: True 또는 False (``cover_path``가 책 안의 기존 이미지를 가리킴)"
+"covers in EPUB) **no_svg**: True or False  (If True, use a HTML img element "
+"for the cover in the EPUB titlepage, otherwise wrap the cover image in SVG) "
+"**existing**: True or False  (``cover_path`` refers to an existing image in "
+"the book)"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/cover.pydocstring
 #: of calibre.ebooks.oeb.polish.cover.mark_as_cover:1
@@ -921,12 +968,14 @@ msgstr "책 안의 파일에서 목차를 생성합니다."
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/toc.pydocstring
 #: of calibre.ebooks.oeb.polish.toc.create_inline_toc:1
 msgid ""
-"Create an inline (HTML) Table of Contents from an existing NCX Table of "
-"Contents."
-msgstr "기존 NCX 목차로부터 인라인(HTML) 목차를 생성합니다."
+"Create an inline (HTML) Table of Contents from the existing Table of "
+"Contents of the book. For EPUB 2 books, this is the NCX. For EPUB 3 books, "
+"the navigation document is used, falling back to the NCX if the navigation "
+"document has no entries."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/toc.pydocstring
-#: of calibre.ebooks.oeb.polish.toc.create_inline_toc:3
+#: of calibre.ebooks.oeb.polish.toc.create_inline_toc:6
 msgid "The title for this table of contents."
 msgstr "이 목차의 제목입니다."
 
@@ -1073,7 +1122,7 @@ msgid ""
 msgstr "``for_toolbar`` 값에 따라 플러그인 도구 모음 또는 플러그인 메뉴에 추가될 QAction을 생성합니다. 예::"
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/plugin.pydocstring
-#: of calibre.gui2.tweak_book.plugin.Tool.create_action:19
+#: of calibre.gui2.tweak_book.plugin.Tool.create_action:20
 msgid "Method :meth:`register_shortcut`."
 msgstr "메서드 :meth:`register_shortcut`."
 
@@ -1135,12 +1184,15 @@ msgstr "name으로 지정한 파일을 편집기에서 엽니다."
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/boss.pydocstring
 #: of calibre.gui2.tweak_book.boss.Boss.edit_file:3
 msgid ""
-"The media type of the file, for example, ``'text/html'``. If not specified "
-"it is guessed from the file extension."
-msgstr "파일의 미디어 형식입니다. 예: ``'text/html'``. 지정하지 않으면 파일 확장자로 추정합니다."
+"The editor syntax to use for the file, one of ``'html'``, ``'css'``, "
+"``'xml'``, ``'javascript'``, ``'text'`` or ``'raster_image'``. A media type,"
+" for example, ``'text/html'`` is also accepted and converted to the "
+"corresponding syntax. If not specified it is guessed from the file "
+"extension."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/boss.pydocstring
-#: of calibre.gui2.tweak_book.boss.Boss.edit_file:4
+#: of calibre.gui2.tweak_book.boss.Boss.edit_file:7
 msgid "A template to initialize the opened editor with"
 msgstr "열린 편집기를 초기화하는 데 사용할 템플릿입니다."
 

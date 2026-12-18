@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBREDB" "1" "décembre 04, 2026" "9.20.0" "calibre"
+.TH "CALIBREDB" "1" "décembre 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibredb \- calibredb
 .INDENT 0.0
@@ -201,7 +201,7 @@ Trier les résultats dans l’ordre ascendant
 .INDENT 0.0
 .TP
 .B \-\-fields, \-f
-Les champs à afficher quand on liste les livres dans la base de données. Devrait être une liste de champs séparés par une virgule. Champs disponibles : author_sort, authors, comments, cover, formats, identifiers, isbn, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, template, timestamp, title, uuid Par défaut : title,authors. Le champ spécial \fB\(dq\fPall\fB\(dq\fP peut être utiliser pour sélectionner tous les champs. En supplément des champs intégrés ci\-dessous, les champs personnalisés sont également disponibles en tant que *field_name, par exemple, pour un champ personnalisé #notation, utiliser le nom : *notation
+Les champs à afficher quand on liste les livres dans la base de données. Devrait être une liste de champs séparés par une virgule. Champs disponibles : author_sort, authors, comments, cover, formats, identifiers, isbn, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, template, timestamp, title, title_sort, uuid Par défaut : title,authors. Le champ spécial \fB\(dq\fPall\fB\(dq\fP peut être utiliser pour sélectionner tous les champs. En supplément des champs intégrés ci\-dessous, les champs personnalisés sont également disponibles en tant que *field_name, par exemple, pour un champ personnalisé #notation, utiliser le nom : *notation
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -221,7 +221,7 @@ Largeur maximum pour une seule ligne en sortie. Par défaut détecte la taille d
 .INDENT 0.0
 .TP
 .B \-\-prefix
-Préfixe pour tous les chemins vers des fichiers. Par défaut\ : chemin absolu du dossier de la bibliothèque.
+Préfixe de tous les chemins d\fB\(aq\fPaccès aux fichiers, en remplacement du chemin d\fB\(aq\fPaccès au dossier de la bibliothèque. Par défaut, il s\fB\(aq\fPagit du chemin d\fB\(aq\fPaccès absolu au dossier de la bibliothèque. Ignoré lors de la connexion à un serveur Calibre.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -236,17 +236,17 @@ La chaîne utilisée pour séparer des champs. Par défaut : un espace
 .INDENT 0.0
 .TP
 .B \-\-sort\-by
-Le champ selon lequel trier les résultats. Vous pouvez spécifier plusieurs champs en les séparant par des virgules. Champs disponibles\ : author_sort, authors, comments, cover, formats, identifiers, isbn, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, template, timestamp, title, uuid Par défaut\ : id. En supplément des champs intégrés ci\-dessous, les champs personnalisés sont également disponibles en tant que *field_name, par exemple, pour un champ personnalisé #notation, utiliser le nom\ : *notation
+Le champ selon lequel trier les résultats. Vous pouvez spécifier plusieurs champs en les séparant par des virgules. Champs disponibles\ : author_sort, authors, comments, cover, formats, identifiers, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, timestamp, title, title_sort, uuid Par défaut\ : id. En supplément des champs intégrés ci\-dessous, les champs personnalisés sont également disponibles en tant que *field_name, par exemple, pour un champ personnalisé #notation, utiliser le nom\ : *notation
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-template
-Le modèle à exécuter si «\ template\ » figure dans la liste des champs. Notez que les modèles sont ignorés lors de la connexion à un serveur Calibre. Par défaut : None
+Modèle à exécuter si «\ template\ » ou «\ all\ » figure dans la liste des champs. Cette option nécessite un chemin d\fB\(aq\fPaccès à une bibliothèque locale. Son utilisation lors d\fB\(aq\fPune connexion à un serveur Calibre entraîne l\fB\(aq\fParrêt de la commande avec un message d\fB\(aq\fPerreur. Par défaut\ : Aucun
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-template_file, \-t
-Chemin d\fB\(aq\fPaccès à un fichier contenant le modèle à exécuter si \fB\(dq\fPtemplate\fB\(dq\fP figure dans la liste des champs. Default : None
+Chemin d\fB\(aq\fPaccès au fichier contenant le modèle à exécuter si «\ template\ » ou «\ all\ » figure dans la liste des champs. Cette option nécessite un chemin d\fB\(aq\fPaccès à une bibliothèque locale. Son utilisation lors d\fB\(aq\fPune connexion à un serveur Calibre entraîne l\fB\(aq\fParrêt de la commande avec un message d\fB\(aq\fPerreur. Par défaut\ : Aucun
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -258,12 +258,18 @@ Intitulé de la colonne du modèle. Valeur par défaut : template. Cette option 
 .INDENT 3.5
 .sp
 .EX
-calibredb add [options] fichier1 fichier2 fichier3 …
+calibredb add [options] file1 file2 file3 ...
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Ajouter les fichiers spécifiés comme livre numérique à la base de données. Vous pouvez aussi spécifier des dossiers, voir ci\-dessous les options relatives aux dossiers.
+Ajouter les fichiers indiqués en tant que livres dans la base de données.
+Vous pouvez également spécifier des dossiers, consultez les options
+relatives aux dossiers ci\-dessous. Notez que les options permettant
+de définir des métadonnées, telles que
+\fB\-\-title\fP, \fB\-\-authors\fP, \fB\-\-tags\fP, \fB\-\-languages\fP, etc., sont ignorées pour les livres
+ajoutés à partir de dossiers.
+Pour définir des métadonnées, spécifiez plutôt les fichiers individuellement.
 .sp
 Chaque fois que vous passez à calibredb des arguments comportant des espaces,  entourez l’argument à l’aide de guillemets. Par exemple: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -274,7 +280,7 @@ Définissez les auteurs du(es) livre(s) ajouté(s)
 .INDENT 0.0
 .TP
 .B \-\-automerge, \-m
-Si des livres dont les titres et les auteurs sont similaires sont trouvés, fusionnez automatiquement les formats (fichiers) entrants dans les fiches de livres existantes. Une valeur \fB\(dq\fPignore\fB\(dq\fP signifie que les formats en double sont éliminés. Une valeur \fB\(dq\fPoverwrite\fB\(dq\fP signifie que les formats en double dans la bibliothèque sont écrasés avec les fichiers nouvellement ajoutés. Une valeur de \fB\(dq\fPnew_record\fB\(dq\fP signifie que les formats dupliqués sont placés dans une nouvelle fiche de livre.
+Si des livres dont les titres et les auteurs sont similaires sont trouvés, fusionnez automatiquement les formats (fichiers) entrants dans les fiches de livres existantes. La valeur \fB\(dq\fPignore\fB\(dq\fP signifie que les formats en double sont éliminés. La valeur \fB\(dq\fPoverwrite\fB\(dq\fP signifie que les formats en double dans la bibliothèque sont écrasés avec les fichiers nouvellement ajoutés. La valeur \fB\(dq\fPnew_record\fB\(dq\fP signifie que si l\fB\(aq\fPun des formats entrants existe déjà dans la fiche du livre correspondante, une nouvelle fiche est créée et contient tous les formats entrants. Les formats entrants qui ne figurent pas encore dans la fiche du livre existante y sont également ajoutés.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -289,7 +295,7 @@ Ajouter des livres à la base de données même s\fB\(aq\fPils existent déjà. 
 .INDENT 0.0
 .TP
 .B \-\-empty, \-e
-Ajouter un livre vide (un livre sans formats)
+Ajouter un livre vide (un livre sans formats). Cette opération crée toujours une nouvelle fiche de livre, même si un livre portant le même titre et les mêmes auteurs existe déjà. Les options \fB\-\-duplicates\fP et \fB\-\-automerge\fP n\fB\(aq\fPont aucun effet avec \fB\-\-empty\fP\&.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -309,12 +315,12 @@ Une liste de langages séparés par une virgule (mieux d\fB\(aq\fPutiliser les c
 .INDENT 0.0
 .TP
 .B \-\-series, \-s
-Définir les séries du(es) livre(s) ajouté(s)
+Définir la série du ou des livres ajoutés. Si vous omettez l\fB\(aq\fPoption \fB\-\-series\-index\fP, le numéro de série par défaut est 1, il remplace alors tout numéro de série figurant dans le fichier.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-series\-index, \-S
-Assigne le numéro de la série de(s) livre(s) ajoutés
+Définir le numéro de série du ou des livres ajoutés. Cette option ne prend effet que si vous spécifiez également l\fB\(aq\fPoption \fB\-\-series\fP, même si le fichier contient déjà un nom de série.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -432,22 +438,22 @@ calibredb set_metadata [options] book_id [/path/to/metadata.opf]
 .EE
 .UNINDENT
 .UNINDENT
-.INDENT 0.0
-.TP
-.B Place les métadonnées stockées dans la base de données de calibre pour le livre identifié par
-book_id à partir du fichier OPF metadata.opf. book_id est un numéro d\(aqid issu de
-la commande rechercher. Vous pouvez obtenir un aperçu rapide du format OPF à
-.UNINDENT
 .sp
-l\(aqaide du commutateur \-\-as\-opf de la commande show_metadata. Vous pouvez également placer les métadonnées de champs individuels avec
-l\(aqoption \-\-field. Si vous utilisez l\(aqoption \-\-field, il n\(aqest pas
-nécessaire de spécifier un fichier OPF.
+Place les métadonnées stockées dans la base de données de calibre pour
+le livre identifié par  book_id à partir du fichier OPF metadata.opf.
+book_id est un numéro d\(aqid issu de  la commande rechercher. Vous pouvez
+obtenir un aperçu rapide du format OPF à l\(aqaide du commutateur \fB\-\-as\-opf\fP
+de la commande show_metadata. Vous pouvez également placer les
+métadonnées de champs individuels avec l\(aqoption \fB\-\-field\fP\&. Si vous utilisez
+l\(aqoption \fB\-\-field\fP, il n\(aqest pas nécessaire de spécifier un fichier OPF. Si vous
+spécifiez les deux, les métadonnées du fichier OPF sont d\(aqabord
+appliquées, puis les champs spécifiés les remplacent.
 .sp
 Chaque fois que vous passez à calibredb des arguments comportant des espaces,  entourez l’argument à l’aide de guillemets. Par exemple: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-field, \-f
-Le champ à définir. Le format est nom_champ:valeur, par exemple: \fB\-\-field\fP tags:tag1,tag2. Utilisez \fB\-\-list\-fields\fP pour récupérer une liste de tous les noms de champs. Vous pouvez spécifier cette option plusieurs fois pour définir plusieurs champs. Note: pour le champs \fB\(dq\fPlanguages\fB\(dq\fP (langues), vous devez utiliser les codes de langues ISO639 (par exemple, en pour Anglais, fr pour Français, et ainsi de suite). Pour les identifiants (identifiers), la syntaxe est \fB\-\-field\fP identifiers:isbn:XXXX,doi:YYYYY. Pour les champs booléens (oui/non), utilisez \fB\(dq\fPtrue\fB\(dq\fP (vrai) ou \fB\(dq\fPfalse\fB\(dq\fP (faux) ou \fB\(dq\fPyes\fB\(dq\fP (oui) et \fB\(dq\fPno\fB\(dq\fP (non).
+Le champ à définir. Le format est nom_champ:valeur, par exemple\ : \fB\-\-field\fP tags:tag1,tag2. Utilisez \fB\-\-list\-fields\fP pour récupérer une liste de tous les noms de champs. Vous pouvez spécifier cette option plusieurs fois pour définir plusieurs champs. Note\ : Pour le champs languages (langues), vous devez utiliser les codes de langues ISO639 (par exemple, en ou eng pour Anglais, fr ou fra pour Français, et ainsi de suite). Pour les identifiers (identifiants), la syntaxe est \fB\-\-field\fP identifiers:isbn:XXXX,doi:YYYYY. Pour les champs booléens (oui/non), utilisez \fB\(dq\fPtrue\fB\(dq\fP (vrai) ou \fB\(dq\fPfalse\fB\(dq\fP (faux) ou \fB\(dq\fPyes\fB\(dq\fP (oui) et \fB\(dq\fPno\fB\(dq\fP (non). Pour les champs de notation, utilisez un nombre d\fB\(aq\fPétoiles compris entre 0 et 5. Notez que cela diffère de la commande set_custom.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -465,9 +471,14 @@ calibredb export [options] ids
 .UNINDENT
 .sp
 Exporter les livres spécifiés par ids (une liste séparée par des virgules) vers le système de fichiers.
-L\(aqopération d\(aq\fBexport\fP enregistre tous les formats du livre, la couverture et les métadonnées (dans n\(aqimporte quel
-un fichier OPF). Tous les fichiers de données supplémentaires associés au livre sont également enregistrés.
+L\(aqopération d\(aq\fBexport\fP enregistre tous les formats du livre, la couverture et
+les métadonnées (dans n\(aqimporte quel un fichier OPF). Tous les fichiers de
+données supplémentaires associés au livre sont également enregistrés.
 Vous pouvez obtenir les numéros id à partir de la commande search.
+Notez que si le modèle de nom de fichier génère le même chemin d\(aqaccès
+pour différents livres, par exemple en raison de la conversion de
+caractères non anglais en ASCII, les fichiers des livres les plus récents
+écraseront les plus anciens. Ajoutez {id} dans le modèle pour éviter cela.
 .sp
 Chaque fois que vous passez à calibredb des arguments comportant des espaces,  entourez l’argument à l’aide de guillemets. Par exemple: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -503,7 +514,7 @@ Normalement, calibre écrira les métadonnées dans un fichier OPF séparé avec
 .INDENT 0.0
 .TP
 .B \-\-formats
-Liste séparée par des virgules de formats à enregistrer pour chaque livre. Par défaut tous les formats disponibles sont sauvegardés.
+Liste, séparée par des virgules, des formats à enregistrer pour chaque livre. Par défaut, tous les formats disponibles sont enregistrés. Les formats dont le livre ne dispose pas sont ignorés, aucune conversion n\fB\(aq\fPest effectuée. La couverture, les métadonnées et les fichiers supplémentaires du livre sont tout de même enregistrés, même si celui\-ci ne présente aucun des formats spécifiés.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -518,7 +529,7 @@ Remplacer les espaces par des underscores.
 .INDENT 0.0
 .TP
 .B \-\-single\-dir
-Exporter tous les livres vers un dossier unique
+Exporter tous les livres dans un seul dossier. Tous les fichiers de données associés à un livre sont enregistrés dans un sous\-dossier portant le même nom que les fichiers du livre.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -556,7 +567,7 @@ Noter que différents formats de catalogue supportent différents ensembles d\(a
 .INDENT 0.0
 .INDENT 3.5
 voir les différentes options, indiquez le nom du fichier de sortie et ensuite
-l\(aqoption \-\-help.
+l\(aqoption \fB\-\-help\fP\&.
 .UNINDENT
 .UNINDENT
 .sp
@@ -600,37 +611,37 @@ Expression régulière décrivant les étiquettes à exclure comme genres. Par d
 .INDENT 0.0
 .TP
 .B \-\-exclusion\-rules
-Indique les règles à appliquer pour exclure des livres du catalogue généré. Le modèle pour une règle d\fB\(aq\fPexclusion est (\fB\(aq\fP<nom de la règle>\fB\(aq\fP,\fB\(aq\fPÉtiquettes\fB\(aq\fP,\fB\(aq\fP<liste d\fB\(aq\fPétiquettes séparées par des virgules>\fB\(aq\fP) or (\fB\(aq\fP<nom de la règle>\fB\(aq\fP,\fB\(aq\fP<nom de colonne>\fB\(aq\fP,\fB\(aq\fP<valeur>\fB\(aq\fP). Par exemple: ((\fB\(aq\fPLivres archivés\fB\(aq\fP,\fB\(aq\fP#statut\fB\(aq\fP,\fB\(aq\fPArchivé\fB\(aq\fP),) exclura les livres qui ont la valeur \fB\(aq\fPArchivé\fB\(aq\fP dans la colonne \fB\(aq\fPstatut\fB\(aq\fP\&. Quand plusieurs règles sont définies, toutes les règles seront appliquées. Par défaut:  \fB\(dq\fP((\fB\(aq\fPCatalogs\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fPCatalog\fB\(aq\fP),)\fB\(dq\fP S\fB\(aq\fPapplique aux formats de sortie AZW3, EPUB, MOBI
+Indique les règles à appliquer pour exclure des livres du catalogue généré. Le modèle pour une règle d\fB\(aq\fPexclusion est (\fB\(aq\fP<rule name>\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fP<comma\-separated list of tags>\fB\(aq\fP) or (\fB\(aq\fP<rule name>\fB\(aq\fP,\fB\(aq\fP<custom column>\fB\(aq\fP,\fB\(aq\fP<pattern>\fB\(aq\fP). Par exemple\ : ((\fB\(aq\fPLivres archivés\fB\(aq\fP,\fB\(aq\fP#statut\fB\(aq\fP,\fB\(aq\fP^Archivé$\fB\(aq\fP),) exclura les livres qui ont la valeur «\ Archivé\ » dans la colonne personnalisée \fB\(aq\fPstatut\fB\(aq\fP\&. Pour les colonnes personnalisées, le motif est une expression régulière insensible à la casse qui peut correspondre à une partie de la valeur, ainsi, le motif «\ Archivé\ » correspondrait également à «\ Non archivé\ ». Quand plusieurs règles sont définies, toutes les règles seront appliquées. Par défaut\ : \fB\(dq\fP((\fB\(aq\fPCatalogs\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fPCatalog\fB\(aq\fP),)\fB\(dq\fP S\fB\(aq\fPapplique aux formats de sortie AZW3, EPUB, MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-authors
-Inclut la section \fB\(aq\fPAuteurs\fB\(aq\fP dans le catalogue. Par défaut\ : \fB\(aq\fPFalse\fB\(aq\fP S’applique aux formats de sortie\ : AZW3,  EPUB, MOBI
+Inclure la section \fB\(aq\fPAuteurs\fB\(aq\fP dans le catalogue. Si aucun des options de section n\fB\(aq\fPest spécifié, toutes les sections sont incluses. Pour n\fB\(aq\fPinclure que certaines sections, spécifiez les options correspondant aux sections souhaitées. Par défaut\ : \fB\(aq\fPFalse\fB\(aq\fP S\fB\(aq\fPapplique aux formats de sortie\ : AZW3,  EPUB, MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-descriptions
-Inclut la section \fB\(aq\fPDescriptions\fB\(aq\fP dans le catalogue. Par défaut\ : \fB\(aq\fPFalse\fB\(aq\fP S’applique aux formats de sortie\ : AZW3,  EPUB, MOBI
+Inclure la section \fB\(aq\fPDescriptions\fB\(aq\fP dans le catalogue. Si aucun des options de section n\fB\(aq\fPest spécifié, toutes les sections sont incluses. Pour n\fB\(aq\fPinclure que certaines sections, spécifiez les options correspondant aux sections souhaitées. Par défaut\ : \fB\(aq\fPFalse\fB\(aq\fP S\fB\(aq\fPapplique aux formats de sortie\ : AZW3,  EPUB, MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-genres
-Inclut la section \fB\(aq\fPGenres\fB\(aq\fP dans le catalogue. Par défaut\ : \fB\(aq\fPFalse\fB\(aq\fP S’applique aux formats de sortie\ : AZW3,  EPUB, MOBI
+Inclure la section \fB\(aq\fPGenres\fB\(aq\fP dans le catalogue. Si aucun des options de section n\fB\(aq\fPest spécifié, toutes les sections sont incluses. Pour n\fB\(aq\fPinclure que certaines sections, spécifiez les options correspondant aux sections souhaitées. Par défaut\ : \fB\(aq\fPFalse\fB\(aq\fP S\fB\(aq\fPapplique aux formats de sortie\ : AZW3,  EPUB, MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-recently\-added
-Inclut la section \fB\(aq\fPAjoutés récemment\fB\(aq\fP dans le catalogue. Par défaut\ : \fB\(aq\fPFalse\fB\(aq\fP S’applique aux formats de sortie\ : AZW3,  EPUB, MOBI
+Inclure la section \fB\(aq\fPAjoutés récemment\fB\(aq\fP dans le catalogue. Si aucun des options de section n\fB\(aq\fPest spécifié, toutes les sections sont incluses. Pour n\fB\(aq\fPinclure que certaines sections, spécifiez les options correspondant aux sections souhaitées. Par défaut\ : \fB\(aq\fPFalse\fB\(aq\fP S\fB\(aq\fPapplique aux formats de sortie\ : AZW3,  EPUB, MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-series
-Inclut la section \fB\(aq\fPSeries\fB\(aq\fP dans le catalogue. Par défaut\ : \fB\(aq\fPFalse\fB\(aq\fP S’applique aux formats de sortie\ : AZW3,  EPUB, MOBI
+Inclure la section \fB\(aq\fPSérie\fB\(aq\fP dans le catalogue. Si aucun des options de section n\fB\(aq\fPest spécifié, toutes les sections sont incluses. Pour n\fB\(aq\fPinclure que certaines sections, spécifiez les options correspondant aux sections souhaitées. Par défaut\ : \fB\(aq\fPFalse\fB\(aq\fP S\fB\(aq\fPapplique aux formats de sortie\ : AZW3,  EPUB, MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-titles
-Inclut la section \fB\(aq\fPTitres\fB\(aq\fP dans le catalogue. Par défaut\ : \fB\(aq\fPFalse\fB\(aq\fP S’applique aux formats de sortie\ : AZW3,  EPUB, MOBI
+Inclure la section \fB\(aq\fPTitres\fB\(aq\fP dans le catalogue. Si aucun des options de section n\fB\(aq\fPest spécifié, toutes les sections sont incluses. Pour n\fB\(aq\fPinclure que certaines sections, spécifiez les options correspondant aux sections souhaitées. Par défaut\ : \fB\(aq\fPFalse\fB\(aq\fP S\fB\(aq\fPapplique aux formats de sortie\ : AZW3,  EPUB, MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -665,12 +676,12 @@ Employe un préréglage appelé créé avec le constructeur de Catalogue GUI. Un
 .INDENT 0.0
 .TP
 .B \-\-thumb\-width
-Indice de taille (en pouces) pour les couvertures de livres dans le catalogue. Gamme\ : 1.0 \- 2.0 Par défaut\ : \fB\(aq\fP1.0\fB\(aq\fP S’applique aux formats de sortie\ : AZW3, EPUB, MOBI
+Indice de taille (en pouces) pour les couvertures de livres dans le catalogue. Gamme\ : 1.0 \- 3.0 Par défaut\ : \fB\(aq\fP1.0\fB\(aq\fP S\fB\(aq\fPapplique aux formats de sortie\ : AZW3, EPUB, MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-use\-existing\-cover
-Remplace la couverture existante lorsque le catalogue est généré. Par défaut\ : \fB\(aq\fPFalse\fB\(aq\fP S’applique aux formats de sortie\ : AZW3, EPUB, MOBI
+Réutiliser la couverture d\fB\(aq\fPun catalogue correspondant disponible dans la bibliothèque. Créez une nouvelle couverture si aucune couverture existante n\fB\(aq\fPest trouvée. Par défaut\ : \fB\(aq\fPFalse\fB\(aq\fP S\fB\(aq\fPapplique aux formats de sortie\ : AZW3, EPUB, MOBI
 .UNINDENT
 .SH SAVED_SEARCHES
 .INDENT 0.0
@@ -682,21 +693,48 @@ calibredb saved_searches [options] [list|add|remove]
 .UNINDENT
 .UNINDENT
 .sp
-Gère les recherches sauvegardées stockées dans la base de données.
-Si vous essayez d\(aqajouter une requête avec un nom préexistant, elle sera
-remplacée.
+Gérer les recherches sauvegardées stockées dans la base de données.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Syntaxe pour l\(aqaffichage de la liste, action par défaut\ :
+.EX
+calibredb saved_searches list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBsaved_searches\fP list
+Afficher la liste des recherches sauvegardées. Il s\(aqagit de l\(aqaction par défaut.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Syntaxe pour l\(aqajout\ :
+.EX
+calibredb saved_searches add search_name search_expression
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBsaved_searches\fP add search_name search_expression
+Ajouter une recherche sauvegardée avec l\(aqexpression indiquée.
+Si une recherche sauvegardée portant ce nom existe déjà,
+elle est remplacée. Mettez l\(aqexpression de recherche entre guillemets
+si elle contient des espaces, par exemple\ :
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Syntaxe pour la suppression\ :
+.EX
+calibredb saved_searches add pick \(aqtitle:Ambre or title:Bleu\(aq
+.EE
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBsaved_searches\fP remove search_name
+.EX
+calibredb saved_searches remove search_name
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Supprimer la recherche sauvegardée.
 .sp
 Chaque fois que vous passez à calibredb des arguments comportant des espaces,  entourez l’argument à l’aide de guillemets. Par exemple: \(dq/some path/with spaces\(dq
 .SH ADD_CUSTOM_COLUMN
@@ -709,20 +747,23 @@ calibredb add_custom_column [options] label name datatype
 .UNINDENT
 .UNINDENT
 .sp
-Créer une colonne personnalisée. label correspond au nom de la colonne pour le programme.
-Ne doit pas contenir d’espace ou de deux\-points. name est le nom de la colonne pour l’utilisateur.
-datatype est à choisir parmi\ : bool, comments, composite, datetime, enumeration, float, int, rating, series, text
+Créer une colonne personnalisée. label correspond au nom de la colonne
+pour le programme. Il doit commencer par une lettre et ne contenir que
+des lettres minuscules, des chiffres et des tirets bas.
+Il ne doit pas finir par _index.
+name correspond au nom de la colonne pour l\(aqutilisateur, il peut contenir des espaces.
+datatype peut prendre l\(aqune des valeurs suivantes\ : bool, comments, composite, datetime, enumeration, float, int, rating, series, text
 .sp
 Chaque fois que vous passez à calibredb des arguments comportant des espaces,  entourez l’argument à l’aide de guillemets. Par exemple: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-display
-Un dictionnaire des options pour personnaliser la manière dont les données dans cette colonne seront interprétées. C\fB\(aq\fPest une chaîne JSON. Pour des colonnes d\fB\(aq\fPénumération, employez \fB\-\-display\fP\fB\(dq\fP{\e \fB\(dq\fPenum_values\e \fB\(dq\fP:[\e \fB\(dq\fPval1\e \fB\(dq\fP, \e \fB\(dq\fPval2\e \fB\(dq\fP]}\fB\(dq\fP Il y a beaucoup d\fB\(aq\fPoptions qui peuvent entrer dans la variable d\fB\(aq\fPaffichage.Les options par type de colonne sont : composite : composite_template, composite_sort, make_category, contains_html, use_decorations datetime : date_format enumeration : enum_values, enum_colors, use_decorations int, float : number_format text : is_names, use_decorations  La meilleure manière de trouver des combinaisons légitimes est de créer dans le GUI une colonne personnalisée du type approprié et d\fB\(aq\fPensuite de regarder dans la sauvegarde de l\fB\(aq\fPOPF d\fB\(aq\fPun livre (assurez\-vous qu\fB\(aq\fPun nouvel OPF a été créé depuis que la colonne a été ajoutée). Vous verrez le JSON pour l\fB\(aq\fP « affichage » pour la nouvelle colonne dans l\fB\(aq\fPOPF.
+Un dictionnaire des options pour personnaliser la manière dont les données dans cette colonne seront interprétées. C\fB\(aq\fPest une chaîne JSON. Pour des colonnes d\fB\(aq\fPénumération, employez \fB\-\-display=\(dq{\e\(dqenum_values\e\(dq:[\e\(dqval1\e\(dq, \e\(dqval2\e\(dq]}\(dq\fP Il y a beaucoup d\fB\(aq\fPoptions qui peuvent entrer dans la variable d\fB\(aq\fPaffichage.Les options par type de colonne sont : composite : composite_template, composite_sort, make_category, contains_html, use_decorations datetime : date_format enumeration : enum_values, enum_colors, use_decorations int, float : number_format text : is_names, use_decorations  La meilleure manière de trouver des combinaisons légitimes est de créer dans le GUI une colonne personnalisée du type approprié et d\fB\(aq\fPensuite de regarder dans la sauvegarde de l\fB\(aq\fPOPF d\fB\(aq\fPun livre (assurez\-vous qu\fB\(aq\fPun nouvel OPF a été créé depuis que la colonne a été ajoutée). Vous verrez le JSON pour l\fB\(aq\fP « affichage » pour la nouvelle colonne dans l\fB\(aq\fPOPF.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-is\-multiple
-Cette colonne stocke les étiquettes comme des données (par exemple des valeurs multiples séparées par des virgules). Appliqué seulement si le type de donnée est du texte.
+Cette colonne stocke les étiquettes comme des données (par exemple des valeurs multiples séparées par des virgules). Appliqué seulement si le type de donnée est du texte ou composite. Pour les colonnes de texte dont le paramètre is_names est défini dans \fB\-\-display\fP, les valeurs sont séparées par des &, comme pour les auteurs.
 .UNINDENT
 .SH CUSTOM_COLUMNS
 .INDENT 0.0
@@ -767,15 +808,25 @@ Ne pas demander de confirmation
 .INDENT 3.5
 .sp
 .EX
-calibredb set_custom [options] valeur de l’id de la colonne
+calibredb set_custom [options] column id value
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Définir la valeur d’une colonne personnalisée pour le livre identifié par l’id.
-Vous pouvez obtenir une liste d’ids en utilisant la commande search.
-Vous pouvez obtenir une liste des noms de colonnes personnalisés en utilisant la commande
-custom_columns.
+Définir la valeur d\(aqune colonne personnalisée pour le livre identifié par id.
+Vous pouvez obtenir la liste des identifiants à l\(aqaide de la commande search.
+Vous pouvez obtenir une liste des noms de colonnes personnalisées à
+l\(aqaide de la commande custom_columns. Notez que pour les colonnes de
+notation, la valeur est un nombre compris entre 0 et 10, par demi\-étoile,
+donc pour attribuer une note de trois étoiles, utilisez 6. Cela diffère de
+la commande set_metadata, qui utilise un nombre d\(aqétoiles compris
+0 à 5. Pour les colonnes stockant plusieurs valeurs, séparez les valeurs
+par des virgules, ou par le caractère & pour les colonnes stockant des
+noms, comme les auteurs. Pour les colonnes de série, vous pouvez
+spécifier l\(aqindex de la série entre crochets après le nom de la série,
+par exemple \  \(dqNom de la série [5]\(dq. Si vous ne le faites pas, l\(aqindex
+est calculé à l\(aqaide des préférences de numérotation des séries, ce qui
+signifie que le fait de définir à nouveau la même série peut le modifier.
 .sp
 Chaque fois que vous passez à calibredb des arguments comportant des espaces,  entourez l’argument à l’aide de guillemets. Par exemple: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -797,13 +848,22 @@ Restaure la base de données à partir des métadonnées stockées
 dans les fichiers OPF présents dans chaque dossier de la bibliothèque calibre.
 Ceci est utile si votre fichier metadata.db a été corrompu.
 .sp
-ATTENTION : cette commande régénère complètement votre base de données.
-Vous perdrez toutes les recherches sauvegardées, les catégories utilisateur,
-les tableaux de connexions, les réglages de conversion par livre et les recettes personnalisées.
-Les métadonnées restaurées seront aussi précises que ce qui sera trouvé dans les fichiers OPF.
+ATTENTION\ : cette commande régénère complètement votre base de données.
+Vous perdrez tous les paramètres de conversion enregistrés par livre ainsi
+que toutes les recettes personnalisées. Les préférences de la bibliothèque,
+telles que les recherches enregistrées, les catégories d\(aqutilisateurs et
+les tableaux de copier\-coller, sont restaurées à partir du fichier
+metadata_db_prefs_backup.json situé dans le dossier de la bibliothèque,
+dans lequel le programme Calibre enregistre les paramètres de conversion
+par livre lors de sa fermeture. Les modifications effectuées après
+la création de cette sauvegarde, ainsi que toutes les recettes et
+préférences personnalisées si aucune sauvegarde utilisable n\(aqexiste,
+seront perdues. Les métadonnées restaurées ne seront aussi précises
+que celles contenues dans les fichiers OPF.
 .sp
-Le code de sortie est 0 si la restauration a réussi, 1 si elle a complètement échoué et
-2 si la base de données a été restaurée mais que certains livres ou d\(aqautres données n\(aqont pas pu l\(aqêtre.
+Le code de sortie est 0 si la restauration a réussi, 1 si elle a complètement
+échoué et 2 si la base de données a été restaurée mais que certains livres
+ou d\(aqautres données n\(aqont pas pu l\(aqêtre.
 .sp
 Chaque fois que vous passez à calibredb des arguments comportant des espaces,  entourez l’argument à l’aide de guillemets. Par exemple: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -821,7 +881,11 @@ calibredb check_library [options]
 .UNINDENT
 .UNINDENT
 .sp
-Réalise des vérifications sur le système de fichiers représentant une bibliothèque. Les rapports sont invalid_titles, extra_titles, invalid_authors, extra_authors, missing_formats, extra_formats, extra_files, missing_covers, extra_covers, malformed_formats, malformed_paths, failed_folders
+Effectue des vérifications sur le système de fichiers représentant une
+bibliothèque. Les rapports sont invalid_titles, extra_titles, invalid_authors, extra_authors, missing_formats, extra_formats, extra_files, missing_covers, extra_covers, malformed_formats, malformed_paths, failed_folders
+.sp
+Avant la vérification, les bases de données de la bibliothèque et des
+notes font l\(aqobjet d\(aqun «\ vacuum\ », ce qui peut prendre un certain temps pour les bibliothèques de grande taille.
 .sp
 Chaque fois que vous passez à calibredb des arguments comportant des espaces,  entourez l’argument à l’aide de guillemets. Par exemple: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -832,12 +896,12 @@ Sortie en CSV
 .INDENT 0.0
 .TP
 .B \-\-ignore_extensions, \-e
-Liste d’extensions à ignorer séparées par des virgules. Par défaut: toutes
+Liste d\fB\(aq\fPextensions à ignorer séparées par des virgules. Par défaut, aucune extension de fichier supplémentaire n\fB\(aq\fPest ignorée
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-ignore_names, \-n
-Liste de noms à ignorer séparés par des virgules. Par défaut : tous
+Liste de noms à ignorer séparées par des virgules. Par défaut, aucune extension de fichier supplémentaire n\fB\(aq\fPest ignorée
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -860,13 +924,16 @@ calibredb list_categories [options]
 .UNINDENT
 .sp
 Produit un rapport sur les informations des catégories dans la base de données.
-Les informations sont les équivalents de ce qui est affiché dans le Navigateur d\(aqétiquettes.
+Les informations sont les équivalents de ce qui est affiché dans le
+Navigateur d\(aqétiquettes, sauf que les catégories d\(aqutilisateurs et les
+recherches sauvegardées ne sont pas incluses. Pour afficher la liste
+des recherches sauvegardées, utilisez la commande saved_searches.
 .sp
 Chaque fois que vous passez à calibredb des arguments comportant des espaces,  entourez l’argument à l’aide de guillemets. Par exemple: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-categories, \-r
-Liste de catégories de noms de recherche séparées par des virgules. Par défaut : tous
+Liste des noms de catégories à rechercher, séparés par des virgules. Les catégories utilisateur et les recherches sauvegardées ne sont pas prises en charge. Par défaut\ : toutes les catégories prises en charge
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -898,13 +965,17 @@ calibredb backup_metadata [options]
 .UNINDENT
 .UNINDENT
 .sp
-Sauvegarde les métadonnées stockées dans la base de données dans les fichiers OPF
-individuels dans chaque dossier de livres. Ceci se fait normalement automatiquement,
-mais vous pouvez lancer cette commande pour forcer la régénération des fichiers OPF,
-avec l\(aqoption \-\-all.
+Sauvegarde les métadonnées stockées dans la base de données dans
+les fichiers OPF individuels dans chaque dossier de livres. Ceci se fait
+normalement automatiquement, mais vous pouvez lancer cette commande
+pour forcer la régénération des fichiers OPF, avec l\(aqoption \fB\-\-all\fP\&.
 .sp
-Notez qu\(aqil y a normalement aucun besoin de faire ceci, car les fichiers OPF sont mis à jour
-automatiquement, chaque fois que les métadonnées sont changées.
+Notez qu\(aqil y a normalement aucun besoin de faire ceci, car les fichiers OPF
+sont mis à jour automatiquement, chaque fois que les métadonnées sont changées.
+.sp
+Si les fichiers OPF de certains livres n\(aqont pas pu être créés, les autres
+livres sont tout de même traités et la commande se termine avec un
+code de sortie différent de zéro.
 .sp
 Chaque fois que vous passez à calibredb des arguments comportant des espaces,  entourez l’argument à l’aide de guillemets. Par exemple: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -939,18 +1010,30 @@ calibredb embed_metadata [options] book_id
 .UNINDENT
 .UNINDENT
 .sp
-Met à jour les métadonnées dans les fichiers de livre stockées dans la bibliothèque calibre depuis
-les métadonnées de la base de données calibre.  Normalement, les métadonnées sont mises à jour uniquement quand
-des fichiers sont exportés depuis calibre, cette commande est utile si vous voulez que les fichiers
-soient mis à jour sur place. Notez que les différents formats de fichiers supportent différentes quantités
-de métadonnées. Vous pouvez utiliser la valeur spéciale \(aqall\(aq de book_id pour mettre à jour les métadonnées
-dans tous les livres. Vous pouvez aussi spécifier beaucoup d\(aqids de livres séparés par des espaces et des ensembles d\(aqids séparés par des traits d\(aqunion : calibredb \fBembed_metadata\fP 1 2 10\-15 23
+Met à jour les métadonnées dans les fichiers de livre stockées dans la
+bibliothèque calibre depuis les métadonnées de la base de données
+calibre.  Normalement, les métadonnées sont mises à jour uniquement
+quand des fichiers sont exportés depuis calibre, cette commande est utile
+si vous voulez que les fichiers soient mis à jour sur place. Notez que les
+différents formats de fichiers supportent différentes quantités de
+métadonnées. Vous pouvez utiliser la valeur spéciale \(dqall\(dq de book_id
+pour mettre à jour les métadonnées dans tous les livres. Vous pouvez
+aussi spécifier beaucoup d\(aqids de livres séparés par des espaces et des
+ensembles d\(aqids séparés par des traits d\(aqunion. Lorsqu\(aqon définit une plage,
+le dernier nombre de cette plage n\(aqest pas inclus. Lorsqu\(aqon définit une
+plage, le dernier nombre de cette plage n\(aqest pas inclus.
+Par exemple\ : calibredb \fBembed_metadata\fP 1 2 10\-15 23 traite les
+identifiants 1, 2, 10 à 14 et 23. Utilisez 10\-16 pour inclure l\(aqidentifiant 15.
+.sp
+Le message «\ Traités\ » s\(aqaffiche pour chaque livre, même si aucun de
+ses fichiers n\(aqa pu être mis à jour, par exemple parce que Calibre ne peut
+écrire de métadonnées dans aucun de ses formats.
 .sp
 Chaque fois que vous passez à calibredb des arguments comportant des espaces,  entourez l’argument à l’aide de guillemets. Par exemple: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-only\-formats, \-f
-Met uniquement à jour les métadonnées dans les fichiers au format spécifié. Spécifier le plusieurs fois pour de multiples formats. Par défaut, tous les formats sont mis à jour.
+Met uniquement à jour les métadonnées dans les fichiers au format spécifié. Spécifier le plusieurs fois pour de multiples formats. Par défaut, tous les formats sont mis à jour. Notez que seuls les formats pour lesquels Calibre dispose d\fB\(aq\fPun module d\fB\(aq\fPécriture de métadonnées sont mis à jour, les autres formats restent inchangés, sans message d\fB\(aq\fPavertissement.
 .UNINDENT
 .SH SEARCH
 .INDENT 0.0
@@ -962,12 +1045,15 @@ calibredb search [options] expression de recherche
 .UNINDENT
 .UNINDENT
 .sp
-Recherche dans la bibliothèque après le terme spécifié dans la recherche, renvoie une liste séparée par une virgule
-de livres dont les ids correspondent à l\(aqexpression de recherche. Le format de sortie est utilisé
+Recherche dans la bibliothèque après le terme spécifié dans la recherche,
+retourne une liste séparée par une virgule de livres dont les ids
+correspondent à l\(aqexpression de recherche. Le format de sortie est utilisé
 pour alimenter d\(aqautres commandes qui acceptent une liste d\(aqids comme entrée.
 .sp
-L\(aqexpression de recherche peut être n\(aqimporte quoi à partir du puissant langage de requête de recherche de calibre,
-par exemple : calibredb \fBsearch\fP author:asimov \(aqtitle:\(dqi robot\(dq\(aq
+L\(aqexpression de recherche peut être n\(aqimporte quoi à partir du puissant
+langage de requête de recherche de calibre, par exemple\ :
+.sp
+%p rog \fBsearch\fP author:asimov \(aqtitle:\(dqi robot\(dq\(aq
 .sp
 Chaque fois que vous passez à calibredb des arguments comportant des espaces,  entourez l’argument à l’aide de guillemets. Par exemple: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -986,25 +1072,55 @@ calibredb fts_index [options] enable/disable/status/reindex
 .UNINDENT
 .sp
 Contrôle le processus d\(aqindexation de la recherche intégrale du texte.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-enable
-Active l\(aqindexation RIT
-disable
-Désactive l\(aqindexation RIT pour cette bibliothèque.
-status
-Affiche le statut actuel de l\(aqindexation
-reindex
-Peut être utilisé pour réindexer soit des livres particuliers ou
-la bibliothèque entière. Pour réindexer des livres particuliers
-spécifiez les identifiants des livres comme arguments supplémentaires après la commande
-reindex. Si aucun identifiant de livre n\(aqest spécifié, la
-bibliothèque entière est réindexée.
+.EX
+calibredb fts_index [options] enable
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Activer l\(aqindexation FTS pour cette bibliothèque.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index [options] disable
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Désactiver l\(aqindexation FTS pour cette bibliothèque.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index [options] status
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Afficher l\(aqétat actuel de l\(aqindexation.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index [options] reindex [book_id ...]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Réindexer soit des livres spécifiques, soit l\(aqintégralité de la bibliothèque.
+Pour réindexer des livres spécifiques, indiquez les identifiants des livres
+en tant qu\(aqarguments supplémentaires après la commande reindex.
+Si aucun identifiant de livre n\(aqest spécifié, c\(aqest l\(aqintégralité de la bibliothèque qui est réindexée.
 .sp
 Chaque fois que vous passez à calibredb des arguments comportant des espaces,  entourez l’argument à l’aide de guillemets. Par exemple: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-indexing\-speed
-La vitesse d\fB\(aq\fPindexation. Utiliser rapide pour une indexation rapide utilisant toutes les ressources de votre ordinateur et lent pour une indexation moins gourmande en ressources. Noter que la vitesse est réinitialisée à lent après chaque demande.
+La vitesse d\fB\(aq\fPindexation. Utiliser rapide pour une indexation rapide utilisant toutes les ressources de votre ordinateur et lent pour une indexation moins gourmande en ressources. Noter que la vitesse est réinitialisée à lent après chaque demande. Cette option n\fB\(aq\fPa d\fB\(aq\fPeffet que lorsqu\fB\(aq\fPelle est utilisée avec \fB\-\-wait\-for\-completion\fP\&.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1016,12 +1132,23 @@ Attendre que tous les livres soient indexés, en montrant périodiquement la pro
 .INDENT 3.5
 .sp
 .EX
-calibredb fts_search [options] expression de recherche
+calibredb fts_search [options] search expression
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Effectue une recherche intégrale du texte sur l\(aqensemble de la bibliothèque ou sur un sous\-ensemble de celle\-ci
+Effectue une recherche en texte intégral sur l\(aqensemble de la bibliothèque
+ou sur un sous\-ensemble de celle\-ci. Si la recherche en texte intégral
+n\(aqest pas activée pour la bibliothèque, activez\-la d\(aqabord à l\(aqaide de
+la commande suivante\ :
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index enable \-\-wait\-for\-completion
+.EE
+.UNINDENT
+.UNINDENT
 .sp
 Chaque fois que vous passez à calibredb des arguments comportant des espaces,  entourez l’argument à l’aide de guillemets. Par exemple: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -1032,7 +1159,7 @@ La correspondance se fait uniquement sur les mots exacts et non sur les mots app
 .INDENT 0.0
 .TP
 .B \-\-include\-snippets
-Inclure des extraits du texte entourant chaque correspondance. Noter que cela rend la recherche beaucoup plus lente.
+Incluez un court extrait du texte entourant les occurrences pour chaque format de livre correspondant. Un extrait peut ne pas afficher toutes les occurrences des mots correspondants dans le format. Notez que cela ralentit considérablement la recherche.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1069,38 +1196,82 @@ calibredb notes [options] [list|search|show|set|remove]
 .UNINDENT
 .UNINDENT
 .sp
-Gère les \fBnotes\fP associées à des éléments tels que les auteurs, les séries, les balises et
-les éditeurs. FIELD correspond au nom de recherche du champ, par exemple\ : authors,
-series, tags, publisher ou #mycolumn. ITEM correspond au nom de l\(aqélément, par
-exemple le nom d\(aqun auteur. La correspondance des éléments ne tient pas compte de la casse.
+Gère les \fBnotes\fP associées à des éléments tels que les auteurs, les séries,
+les balises et les éditeurs. FIELD correspond au nom de recherche du
+champ, par exemple\ : authors, series, tags, publisher ou #mycolumn.
+ITEM correspond au nom de l\(aqélément, par exemple le nom d\(aqun auteur.
+La correspondance des éléments ne tient pas compte de la casse.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Répertorier les éléments comportant des \fBnotes\fP, éventuellement uniquement ceux du champ spécifié. Il s\(aqagit de l\(aqaction par défaut\ :
+.EX
+calibredb notes list [FIELD]
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBnotes\fP list [FIELD]
+Répertorier les éléments comportant des \fBnotes\fP, éventuellement
+uniquement ceux du champ spécifié. Il s\(aqagit de l\(aqaction par défaut.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Effectuez une recherche dans le texte des \fBnotes\fP en utilisant la même syntaxe de recherche en texte intégral SQLite que
-l\(aqoutil « Parcourir les \fBnotes\fP » de Calibre. Affichez le champ, le nom de l\(aqélément et un extrait
-pour chaque résultat. Utilisez l\(aqoption \-\-field pour rechercher uniquement dans les \fBnotes\fP d\(aqun champ particulier\ :
+.EX
+calibredb notes search \(dqsearch expression\(dq
+.EE
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP search \(dqsearch expression\(dq
-calibredb \fBnotes\fP search \-\-field authors \(dqsearch expression\(dq
+.EX
+calibredb notes search \-\-field authors \(dqsearch expression\(dq
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Afficher la note d\(aqun élément au format Markdown, ou avec l\(aqoption \-\-as\-html sous forme de
-document HTML avec toutes les images intégrées, adapté à une utilisation avec l\(aqoption set\ :
+Effectuez une recherche dans le texte des \fBnotes\fP en utilisant la même
+syntaxe de recherche en texte intégral SQLite que l\(aqoutil
+Parcourir les \fBnotes\fP de Calibre. Affichez le champ, le nom de l\(aqélément et
+un extrait pour chaque résultat. Utilisez l\(aqoption \fB\-\-field\fP pour rechercher
+uniquement dans les \fBnotes\fP d\(aqun champ particulier.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP show FIELD ITEM
+.EX
+calibredb notes show FIELD ITEM
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Remplacer la note d\(aqun élément par le contenu d\(aqun fichier HTML. Utilisez \- pour
-lire le code HTML à partir de l\(aqentrée standard. Les images sont intégrées sous forme de données encodées en base64\ :
-les URL sont ajoutées à la note, tant pour les bibliothèques locales que pour les bibliothèques distantes. Lorsque vous utilisez une
-bibliothèque locale et que vous lisez à partir d\(aqun fichier, les images référencées par des chemins relatifs par rapport
-au fichier sont également ajoutées\ :
+Afficher la note d\(aqun élément au format Markdown, ou avec
+l\(aqoption \fB\-\-as\-html\fP sous forme de document HTML avec toutes les
+images intégrées, adapté à une utilisation avec l\(aqoption set.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP set FIELD ITEM FICHIER
+.EX
+calibredb notes set FIELD ITEM FICHIER
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Supprime la note d\(aqun élément\ :
+Remplacer la note d\(aqun élément par le contenu d\(aqun fichier HTML.
+Utilisez \- pour lire le code HTML à partir de l\(aqentrée standard. Les images
+sont intégrées sous forme de données encodées en base64\ :
+les URL sont ajoutées à la note, tant pour les bibliothèques locales que
+pour les bibliothèques distantes. Lorsque l\(aqon utilise une bibliothèque
+locale et que l\(aqon lit un fichier, les images référencées par des chemins
+relatifs à ce fichier sont également ajoutées
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP remove FIELD ITEM
+.EX
+calibredb notes remove FIELD ITEM
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Supprime la note d\(aqun élément.
 .sp
 Chaque fois que vous passez à calibredb des arguments comportant des espaces,  entourez l’argument à l’aide de guillemets. Par exemple: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -1123,27 +1294,44 @@ calibredb items [options] (rename|remove) FIELD ITEM ...
 .UNINDENT
 .UNINDENT
 .sp
-Renommer ou supprimer des éléments tels que les auteurs, les balises, les séries et les éditeurs dans tous les
-livres, de la même manière que les actions « Gérer les auteurs, les balises, etc. » de l\(aqinterface de Calibre.
-FIELD correspond au nom de référence du champ, par exemple : authors, tags,
-series, publisher ou #mycolumn. La correspondance des éléments se fait sans distinction de majuscules/minuscules.
+Rename or remove \fBitems\fP such as authors, tags, series and publishers in all
+books, the same as the Manage authors, tags, etc. actions in the calibre
+interface. FIELD is the lookup name of the field, for example: authors, tags,
+series, publisher or #mycolumn. Items are matched case insensitively.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Renommer un élément. Si un élément nommé NEW_NAME existe déjà, les deux éléments sont
-fusionnés. Pour les champs contenant plusieurs valeurs, NEW_NAME peut contenir plus
-d\(aqune valeur, séparées par le séparateur du champ, par exemple une virgule
-pour les balises. L\(aqélément est alors remplacé par toutes les valeurs :
+.EX
+calibredb items rename FIELD ITEM NEW_NAME
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBitems\fP rename FIELD ITEM NEW_NAME
+Rename an item. If an item named NEW_NAME already exists, the two \fBitems\fP are
+merged. For fields that contain multiple values, NEW_NAME can contain more
+than one value, separated by the separator for the field, for example a comma
+for tags. The item is then replaced by all the values. When renaming a series
+to the name of an existing series, the books being moved into the existing
+series may get new series numbers, depending on the series_index_auto_increment
+tweak. By default, they are numbered after the highest existing number in the
+series. When renaming an author, the author sort of the affected books is
+recalculated, replacing any custom author sort values.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Supprimer un ou plusieurs éléments de tous les livres. Les auteurs ne peuvent pas être supprimés :
+.EX
+calibredb items remove FIELD ITEM [ITEM ...]
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBitems\fP remove FIELD ITEM [ITEM ...]
+Remove one or more \fBitems\fP from all books. Authors cannot be removed.
 .sp
 Chaque fois que vous passez à calibredb des arguments comportant des espaces,  entourez l’argument à l’aide de guillemets. Par exemple: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-search, \-s
-Ne modifier que les livres correspondant à l\fB\(aq\fPexpression de recherche indiquée, par exemple\ : tags:\fB\(dq\fP=Fiction\fB\(dq\fP
+Ne modifiez que les livres correspondant à l\fB\(aq\fPexpression de recherche indiquée, par exemple\ : tags:\fB\(dq\fP=Fiction\fB\(dq\fP\&. Notez qu\fB\(aq\fPun élément a une orthographe unique dans toute la bibliothèque, ainsi, si le nouveau nom ne diffère d\fB\(aq\fPun élément existant que par la casse, celle\-ci est modifiée pour tous les livres contenant cet élément, et ceux\-ci sont pris en compte dans le décompte des livres modifiés.
 .UNINDENT
 .SH VIRTUAL_LIBRARIES
 .INDENT 0.0
@@ -1155,31 +1343,68 @@ calibredb virtual_libraries [options] [list|add|rename|remove]
 .UNINDENT
 .UNINDENT
 .sp
-Gère les bibliothèques virtuelles de cette bibliothèque. Une bibliothèque virtuelle est une recherche
-qui se comporte comme si la bibliothèque ne contenait que les livres correspondant à cette recherche. Pour lister
-ou rechercher les livres d\(aqune bibliothèque virtuelle, utilisez\ : calibredb search \(aqvl:\(dqnom\(dq\(aq
+Gère les bibliothèques virtuelles de cette bibliothèque. Une bibliothèque
+virtuelle est une recherche qui se comporte comme si la bibliothèque ne
+contenait que les livres correspondant à cette recherche. Pour lister ou
+rechercher les livres d\(aqune bibliothèque virtuelle, utilisez\ :
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Répertorier les bibliothèques virtuelles, avec leurs recherches et le nombre de livres. Il s\(aqagit de l\(aqaction par défaut\ :
+.EX
+calibredb search \(aqvl:\(dqnom\(dq\(aq
+.EE
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBvirtual_libraries\fP list
+.EX
+calibredb virtual_libraries list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Créer une bibliothèque virtuelle à partir d\(aqune recherche\ :
+Répertorier les bibliothèques virtuelles, avec leurs recherches et le
+nombre de livres. Il s\(aqagit de l\(aqaction par défaut.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBvirtual_libraries\fP add NAME SEARCH_EXPRESSION
+.EX
+calibredb virtual_libraries add NAME SEARCH_EXPRESSION
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Renommer une bibliothèque virtuelle\ :
+Créer une bibliothèque virtuelle à partir d\(aqune recherche.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBvirtual_libraries\fP rename NAME NEW_NAME
+.EX
+calibredb virtual_libraries rename NAME NEW_NAME
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Supprimer des bibliothèques virtuelles ; les livres qu\(aqelles contiennent ne sont pas modifiés\ :
+Renommer une bibliothèque virtuelle. Les recherches effectuées dans
+d\(aqautres bibliothèques virtuelles qui y font référence avec vl: utilisent
+encore l\(aqancien nom, mettez\-les à jour à l\(aqaide de l\(aqaction Ajouter
+avec l\(aqoption \fB\-\-replace\fP\&.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBvirtual_libraries\fP remove NAME [NAME ...]
+.EX
+calibredb virtual_libraries remove NAME [NAME ...]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Supprimer des bibliothèques virtuelles, les livres qu\(aqelles contiennent ne sont pas modifiés.
 .sp
 Chaque fois que vous passez à calibredb des arguments comportant des espaces,  entourez l’argument à l’aide de guillemets. Par exemple: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-for\-machine
-Générer une sortie au format JSON, ce format étant mieux adapté à l\fB\(aq\fPanalyse automatique.
+Générer une sortie au format JSON, qui est plus commode pour une analyse machine. Cela ne concerne que l\fB\(aq\fPaction list, les autres actions ne génèrent pas de sortie JSON.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1191,59 +1416,105 @@ Remplacer la recherche d\fB\(aq\fPune bibliothèque virtuelle existante portant 
 .INDENT 3.5
 .sp
 .EX
-%pannotations [options] [list|search|export|import|remove]
+calibredb annotations [options] [list|search|export|import|remove]
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Gère les \fBannotations\fP, c\(aqest\-à\-dire les passages surlignés et les signets, des livres, telles qu\(aqelles
-ont été créées dans la visionneuse de livres électroniques Calibre ou synchronisées depuis d\(aqautres applications.
+Gère les \fBannotations\fP, c\(aqest\-à\-dire les passages surlignés et les signets,
+des livres, telles qu\(aqelles ont été créées dans la visionneuse de livre
+numérique Calibre ou synchronisées depuis d\(aqautres applications.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Afficher la liste des \fBannotations\fP, avec leurs identifiants. Il s\(aqagit de l\(aqaction par défaut\ :
+.EX
+calibredb annotations list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP list
+Afficher la liste des \fBannotations\fP, avec leurs identifiants. Il s\(aqagit de l\(aqaction
+par défaut.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Rechercher du texte surligné, des notes d\(aqannotation et des titres de signets en utilisant la même
-syntaxe de recherche en texte intégral SQLite que l\(aqoutil Parcourir les \fBannotations\fP\&. Les résultats sont
-classés par pertinence et incluent les identifiants d\(aqannotation, les titres des livres et les
-extraits correspondants. Utilisez \-\-search pour limiter les livres, \-\-type pour limiter le
-type d\(aqannotation, \-\-user\-type et \-\-annotation\-user pour limiter l\(aqutilisateur, \-\-no\-stemming pour
-rechercher des formes de mots exactes, ou \-\-format json pour obtenir un tableau JSON de résultats comprenant
-les données d\(aqannotation et les extraits\ :
+.EX
+calibredb annotations search \(dqsearch expression\(dq
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP search \(dqsearch expression\(dq
+Rechercher du texte surligné, des notes d\(aqannotation et des titres de
+signets en utilisant la même syntaxe de recherche en texte intégral SQLite
+que l\(aqoutil Parcourir les \fBannotations\fP\&. Les résultats sont classés par
+pertinence et incluent les identifiants d\(aqannotation, les titres des livres et
+les extraits correspondants. Utilisez \fB\-\-search\fP pour limiter les livres, \fB\-\-type\fP
+pour limiter le type d\(aqannotation, \fB\-\-user\-type\fP et \fB\-\-annotation\-user\fP pour
+limiter l\(aqutilisateur, \fB\-\-no\-stemming\fP pour rechercher des formes de mots
+exactes, ou \fB\-\-format\fP json pour obtenir un tableau JSON de résultats
+comprenant les données d\(aqannotation et les extraits.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Exportez les \fBannotations\fP au format texte brut, Markdown ou JSON, regroupées par livre. Le
-fichier JSON correspond à la même collection d\(aq\fBannotations\fP Calibre que celle créée par le bouton
-Exporter de l\(aqoutil Parcourir les \fBannotations\fP\ :
+.EX
+calibredb annotations export
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP export
+Exportez les \fBannotations\fP au format texte brut ou Markdown, regroupées
+par livre, ou au format JSON. Le fichier JSON correspond à la même
+collection d\(aq\fBannotations\fP Calibre que celle créée par le bouton
+Exporter de l\(aqoutil Parcourir les \fBannotations\fP\&.
+Dans le cas du fichier, les \fBannotations\fP d\(aqun livre ne sont pas
+nécessairement consécutives, utilisez leur book_id pour les regrouper.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Importez une collection d\(aq\fBannotations\fP Calibre exportée au format JSON par cette commande ou
-par l\(aqoutil Parcourir les \fBannotations\fP\&. La collection doit contenir les annotations
-d\(aqun seul livre. BOOK_ID correspond à l\(aqidentifiant du livre de destination, et non à l\(aqidentifiant stocké dans le
-fichier. Seules les \fBannotations\fP au format FORMAT sont importées, celles aux
-autres formats sont ignorées. Le format FORMAT doit exister dans le livre de destination. Utilisez la
-même édition du livre afin que les positions correspondent\ :
+.EX
+calibredb annotations import BOOK_ID FORMAT FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP import BOOK_ID FORMAT FILE
+Importez une collection d\(aq\fBannotations\fP Calibre exportée au format JSON
+par cette commande ou par l\(aqoutil Parcourir les \fBannotations\fP\&. La collection
+doit contenir les \fBannotations\fP d\(aqun seul livre, y compris les \fBannotations\fP des
+formats qui sont ignorés. BOOK_ID correspond à l\(aqidentifiant du livre de
+destination, et non à l\(aqidentifiant stocké dans le fichier. Seules les
+\fBannotations\fP au format FORMAT sont importées, celles aux autres formats
+sont ignorées.
+Le format FORMAT doit exister dans le livre de destination.
+Utilisez la même édition du livre afin que les positions correspondent.
 .sp
-Utilisez \- pour FILE afin de lire depuis l\(aqentrée standard. L\(aqensemble de la collection est
-validé avant l\(aqimportation. Les \fBannotations\fP sont fusionnées avec celles existantes selon
-les règles de la visionneuse\ : les surlignages sont mis en correspondance par UUID et les signets par titre,
-et l\(aqhorodatage le plus récent prévaut. Les importations répétées ne créent pas de doublons.
+Utilisez \- pour FILE afin de lire depuis l\(aqentrée standard. L\(aqensemble de la
+collection est validé avant l\(aqimportation. Les \fBannotations\fP sont fusionnées
+avec celles existantes selon les règles de la visionneuse\ : les surlignages
+sont mis en correspondance par UUID et les signets par titre, et
+l\(aqhorodatage le plus récent prévaut.
+Les importations répétées ne créent pas de doublons.
 Les \fBannotations\fP et positions de lecture non liées sont conservées.
 .sp
-Par défaut, les \fBannotations\fP sont importées dans celles de la visionneuse de livres électroniques de Calibre.
-Utilisez \-\-user\-type web \-\-annotation\-user USER pour les importer à la place dans celles d\(aqun
-utilisateur du serveur de contenu. Les collections exportées enregistrent l\(aqutilisateur auquel
-appartiennent les \fBannotations\fP, et si une collection contient des \fBannotations\fP de plus d\(aqun
-utilisateur, elle est rejetée. Utilisez les options \-\-user\-type et \-\-annotation\-user
-lors de l\(aqexportation, pour exporter les \fBannotations\fP d\(aqun seul utilisateur.
+Par défaut, les \fBannotations\fP sont importées dans celles de la visionneuse
+de livres numérique de Calibre. Utilisez \fB\-\-user\-type\fP web \fB\-\-annotation\-user\fP
+USER pour les importer à la place dans celles d\(aqun utilisateur du serveur
+de contenu. Les collections exportées indiquent à quel utilisateur
+appartiennent les \fBannotations\fP, si les \fBannotations\fP au format FORMAT
+présentes dans une collection appartiennent à plusieurs utilisateurs,
+celles\-ci sont rejetées. Les utilisateurs des \fBannotations\fP d\(aqautres formats
+sont ignorés. Utilisez les options \fB\-\-user\-type\fP et \fB\-\-annotation\-user\fP lors de
+l\(aqexportation, pour exporter les \fBannotations\fP d\(aqun seul utilisateur.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Supprimez définitivement les \fBannotations\fP dont les identifiants sont spécifiés, comme indiqué par la commande list\ :
+.EX
+calibredb annotations remove ID [ID ...]
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP remove ID [ID ...]
+Supprimez définitivement les \fBannotations\fP dont les identifiants sont
+spécifiés, comme indiqué par la commande list.
 .sp
 Chaque fois que vous passez à calibredb des arguments comportant des espaces,  entourez l’argument à l’aide de guillemets. Par exemple: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -1287,29 +1558,57 @@ calibredb trash [options] (list|restore|delete|empty) [IDS]
 .UNINDENT
 .sp
 Gère les livres et les formats qui ont été supprimés et placés dans la corbeille.
-Les éléments de la corbeille sont automatiquement supprimés de manière définitive au bout de quelques jours.
-IDS est une liste d\(aqidentifiants de livres séparés par des virgules, comme pour la commande remove, par
-exemple\ : 23,34,57\-85 (lorsqu\(aqon spécifie une plage, le dernier numéro de la plage n\(aqest
-pas inclus).
+Les éléments de la corbeille sont automatiquement supprimés de manière
+définitive au bout de quelques jours. IDS est une liste d\(aqidentifiants de
+livres séparés par des virgules, comme pour la commande remove, par
+exemple\ : 23,34,57\-85 (lorsqu\(aqon spécifie une plage, le dernier numéro
+de la plage n\(aqest pas inclus).
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Afficher la liste des livres et formats supprimés, en commençant par les plus récents, avec
-l\(aqheure de leur suppression en heure locale. Les formats supprimés de livres qui n\(aqexistent plus
-sont marqués comme non restaurables, ils ne peuvent être que supprimés. Avec
-\-\-for\-machine, les heures sont exprimées en UTC\ :
+.EX
+calibredb trash list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBtrash\fP list
+Afficher la liste des livres et formats supprimés, en commençant par les
+plus récents, avec l\(aqheure de leur suppression en heure locale. Les formats
+supprimés de livres qui n\(aqexistent plus sont marqués comme non restaurables, ils ne peuvent être que supprimés. Avec \fB\-\-for\-machine\fP, les
+heures sont exprimées en UTC.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Restaurer les livres supprimés, ou avec l\(aqoption \-\-formats, les formats supprimés des livres\ :
+.EX
+calibredb trash restore IDS
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBtrash\fP restore IDS
+Restaurer les livres supprimés, ou avec l\(aqoption \fB\-\-formats\fP, tous les formats
+supprimés des livres. Attention, si un livre comporte déjà un format portant
+le même nom qu\(aqun format restauré, le fichier existant est remplacé sans
+demande de confirmation et n\(aqest pas placé dans la corbeille.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Supprimer définitivement des entrées de la corbeille\ :
+.EX
+calibredb trash delete IDS
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBtrash\fP delete IDS
+Supprimer définitivement des entrées de la corbeille.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Supprimer définitivement tout le contenu de la corbeille\ :
+.EX
+calibredb trash empty
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBtrash\fP empty
+Supprimer définitivement tout le contenu de la corbeille.
 .sp
 Chaque fois que vous passez à calibredb des arguments comportant des espaces,  entourez l’argument à l’aide de guillemets. Par exemple: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -1332,43 +1631,85 @@ calibredb data_files [options] (list|add|get|rename|remove) BOOK_ID ...
 .UNINDENT
 .UNINDENT
 .sp
-Gère les fichiers de données supplémentaires associés à un livre, dans des bibliothèques locales ou distantes.
-Les noms sont relatifs au répertoire de données du livre. Utilisez / pour les sous\-répertoires\ ;
-est également accepté. Les fichiers dont le nom contient un sont répertoriés, mais ne peuvent
-pas être gérés autrement.
-Les formats de livres électroniques, les couvertures et les fichiers metadata.opf ne sont pas accessibles via cette commande.
-Les bibliothèques distantes nécessitent un compte disposant d\(aqun accès en écriture, comme pour les autres commandes de gestion,
-et ne prennent pas en charge les comptes soumis à des restrictions de recherche par bibliothèque.
+Gère les fichiers de données supplémentaires associés à un livre, dans des bibliothèques locales ou distantes. Les noms sont relatifs au répertoire de données du livre. Utilisez une barre oblique (/) ou une barre oblique inversée () comme séparateur pour les sous\-répertoires. Les fichiers dont le nom contient une barre oblique inversée littérale sont répertoriés, mais ne peuvent pas être gérés autrement.
+es formats de livres électroniques, les couvertures et les fichiers metadata.opf ne sont pas accessibles via cette commande.
+es bibliothèques distantes nécessitent un compte disposant d\(aqun accès en écriture  comme pour les autres commandes de gestion, et ne prennent pas en charge les comptes soumis à des restrictions de recherche par bibliothèque.
+Avec les bibliothèques distantes, chaque fichier est transféré en une seule requête, par conséquent, les fichiers très volumineux nécessitent une mémoire suffisante tant du côté client que du côté serveur, et les téléchargements sont limités par la taille maximale des requêtes autorisée par le serveur.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Répertorie les noms de fichiers, leur taille en octets et leur date de modification (en secondes depuis l\(aqépoque Unix).
-Utilisez \-\-for\-machine pour une sortie au format JSON\ :
+.EX
+calibredb data_files list BOOK_ID
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBdata_files\fP list BOOK_ID
+Répertorie les noms de fichiers, leur taille en octets et leur date de
+modification (en secondes depuis l\(aqépoque Unix).
+Utilisez \fB\-\-for\-machine\fP pour une sortie au format JSON.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Ajouter un fichier en utilisant son nom de base, ou \-\-name pour spécifier un nom ou un sous\-répertoire.
-Les fichiers existants ne sont pas remplacés sauf si \-\-replace est spécifié. Cette option est également
-disponible via add_format \-\-as\-extra\-data\-file\ :
+.EX
+calibredb data_files add BOOK_ID FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBdata_files\fP add BOOK_ID FILE
+Ajouter un fichier en utilisant son nom de base, ou \fB\-\-name\fP pour spécifier
+un nom ou un sous\-répertoire.
+Les fichiers existants ne sont pas remplacés sauf si \fB\-\-replace\fP est spécifié.
+Cette option est également disponible via add_format \fB\-\-as\-extra\-data\-file\fP\&.
 .sp
-Enregistrer un fichier de données dans \-\-output sur la machine locale. Les fichiers de sortie existants
-ne sont pas remplacés, sauf si l\(aqoption \-\-replace est spécifiée\ :
+Pour ajouter un fichier par son nom de base et conserver un fichier
+existant à l\(aqaide de la commande add_format, utilisez\ :
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBdata_files\fP get BOOK_ID NAME \-\-output FILE
+.EX
+calibredb add_format \-\-as\-extra\-data\-file \-\-dont\-replace BOOK_ID FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Renommer un fichier. Les destinations existantes ne sont pas remplacées, sauf si l\(aqoption \-\-replace est activée\ :
+Si vous omettez l\(aqoption \fB\-\-dont\-replace\fP, la commande add_format écrasera le fichier existant.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBdata_files\fP rename BOOK_ID NAME NEW_NAME
+.EX
+calibredb data_files get BOOK_ID NAME \-\-output FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Déplacer un fichier vers la corbeille du système d\(aqexploitation. Avec l\(aqoption \-\-permanent, supprimez\-le
-définitivement à la place. Pour les bibliothèques distantes, cette opération s\(aqeffectue sur le serveur\ :
+Enregistrer un fichier de données dans \fB\-\-output\fP sur la machine locale.
+Les fichiers de sortie existants ne sont pas remplacés, sauf si
+l\(aqoption \fB\-\-replace\fP est spécifiée.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBdata_files\fP remove BOOK_ID NAME
+.EX
+calibredb data_files rename BOOK_ID NAME NEW_NAME
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Les répertoires laissés vides par les opérations de renommage et de suppression sont supprimés. Avec les
-bibliothèques distantes, chaque fichier est transféré en une seule requête ; par conséquent, les fichiers très volumineux
-nécessitent suffisamment de mémoire tant sur le client que sur le serveur, et les téléchargements sont limités
-par la taille maximale des requêtes du serveur.
+Renommer un fichier. Les destinations existantes ne sont pas remplacées,
+sauf si l\(aqoption \fB\-\-replace\fP est activée.
+Les répertoires laissés vides par le renommage supprimés.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb data_files remove BOOK_ID NAME
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Déplacer un fichier vers la corbeille du système d\(aqexploitation.
+Avec l\(aqoption \fB\-\-permanent\fP, supprimez\-le définitivement à la place.
+Pour les bibliothèques distantes, cette opération s\(aqeffectue sur le serveur.
+Les répertoires laissés vides la suppression sont supprimés.
 .sp
 Chaque fois que vous passez à calibredb des arguments comportant des espaces,  entourez l’argument à l’aide de guillemets. Par exemple: \(dq/some path/with spaces\(dq
 .INDENT 0.0

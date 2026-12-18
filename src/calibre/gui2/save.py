@@ -22,15 +22,13 @@ from calibre.ebooks.metadata.opf2 import metadata_to_opf
 from calibre.gui2 import error_dialog, gprefs, open_local_file, warning_dialog
 from calibre.gui2.dialogs.progress import ProgressDialog
 from calibre.library.save_to_disk import find_plugboard, get_path_components, plugboard_save_to_disk_value, sanitize_args
-from calibre.ptempfile import PersistentTemporaryDirectory, SpooledTemporaryFile
+from calibre.ptempfile import PersistentTemporaryDirectory
 from calibre.utils.filenames import make_long_path_useable
 from calibre.utils.ipc.pool import Failure, Pool
 from calibre.utils.localization import _
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping, Sequence
-    from io import BytesIO
-    from typing import IO
 
     from qt.core import QWidget
 
@@ -51,33 +49,23 @@ def ensure_unique_components(data: Mapping[int, tuple[Metadata, list[str], set[s
         cmap[tuple(components)].add(book_id)
         bid_map[book_id] = components
 
+    # Generated names must not collide with the names of other books
+    used_components = set(cmap)
     for book_ids in cmap.values():
         if len(book_ids) > 1:
-            for i, book_id in enumerate(sorted(book_ids)[1:]):
-                suffix = f' ({i + 1})'
+            n = 0
+            for book_id in sorted(book_ids)[1:]:
                 components = bid_map[book_id]
-                components[-1] = components[-1] + suffix
+                while True:
+                    n += 1
+                    candidate = (*components[:-1], f'{components[-1]} ({n})')
+                    if candidate not in used_components:
+                        break
+                used_components.add(candidate)
+                components[-1] = candidate[-1]
 
 
 # }}}
-
-
-class SpooledFile(SpooledTemporaryFile):  # {{{
-    def __init__(self, file_obj: IO[bytes], max_size: int = 50 * 1024 * 1024) -> None:
-        self._file_obj = file_obj
-        SpooledTemporaryFile.__init__(self, max_size)
-
-    def rollover(self) -> None:
-        if self._rolled:
-            return
-        orig = self._file
-        newfile = self._file = self._file_obj
-        del self._TemporaryFileArgs  # type: ignore
-
-        newfile.write(cast('BytesIO', orig).getvalue())
-        newfile.seek(orig.tell(), 0)
-
-        self._rolled = True
 
 
 # }}}
@@ -327,10 +315,12 @@ class Saver(QObject):
         if self.opts.update_metadata:
             d['fmts'] = fmts_list
         if extra_files:
+            # See do_save_book_to_disk() for why data files go into a per book folder
+            data_root = os.path.join(base_dir, os.path.basename(base_path)) if self.opts.single_dir else base_dir
             for relpath, src_path in extra_files.items():
                 src_path = make_long_path_useable(src_path)
                 if os.access(src_path, os.R_OK):
-                    dest = make_long_path_useable(os.path.abspath(os.path.join(base_dir, relpath)))
+                    dest = make_long_path_useable(os.path.abspath(os.path.join(data_root, relpath)))
                     try:
                         shutil.copy2(src_path, dest)
                     except FileNotFoundError:

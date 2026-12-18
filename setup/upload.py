@@ -41,7 +41,7 @@ def installer_description(fname):
     if fname.endswith('.txz'):
         return ('ARM' if 'arm64' in fname else 'AMD') + ' 64-bit Linux binary'
     if fname.endswith('.msi'):
-        return 'Windows installer'
+        return 'Windows ARM 64-bit installer' if '-arm64-' in fname else 'Windows installer'
     if fname.endswith('.dmg'):
         return 'macOS dmg'
     if fname.endswith('.exe'):
@@ -325,7 +325,7 @@ class UploadUserManual(Command):  # {{{
             self.build_plugin_example(x)
 
         srcdir = self.j(manual_build_dir(), 'en', 'html') + '/'
-        check_call(['rsync', '-zz', '-rl', '--info=progress2', srcdir, 'main:/srv/manual/'])
+        check_call(['rsync', '-zz', '-rl', '--force', '--info=progress2', srcdir, 'main:/srv/manual/'])
         check_call(['ssh', 'main', 'chown', '-R', 'http:http', '/srv/manual'])
 
 

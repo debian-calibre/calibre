@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SERVER" "1" "十二月 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SERVER" "1" "十二月 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-server \- calibre-server
 .INDENT 0.0
@@ -40,7 +40,7 @@ calibre\-server [选项] [书库文件夹的路径...]
 .UNINDENT
 .UNINDENT
 .sp
-启动caliber内容服务器。calibre 内容服务器通过互联网公开你的 calibre 书库。你可以将书库文件夹的路径指定为:command:\fIcalibre\-server\fP 参数。如果未指定任何路径，将使用calibre程序所知道的所有书库。
+启动caliber内容服务器。calibre 内容服务器通过互联网公开你的 calibre 书库。你可以将书库文件夹的路径指定为calibre\-server 参数。如果未指定任何路径，将使用calibre程序所知道的所有书库。
 .sp
 每当您将包含空格的参数传递给%p程序时，请将参数放在引号中。例如: \(dq/some path/with spaces\(dq
 .SH [选项]
@@ -97,7 +97,7 @@ calibre\-server [选项] [书库文件夹的路径...]
 .INDENT 0.0
 .TP
 .B \-\-displayed\-fields
-用户自定义字段的显示限制.       逗号分隔的用户自定义元数据字段的列表，将由内容服务器在 /opds 和 /mobile 视图中显示。如果指定此选项，仅显示此列表中包含的字段。例如: my_rating,my_tags
+用户自定义字段的显示限制.       逗号分隔的用户自定义元数据字段的列表，将由内容服务器在 /opds 和 /mobile 视图中显示。如果指定此选项，仅显示此列表中包含的字段。例如: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -112,7 +112,7 @@ calibre\-server [选项] [书库文件夹的路径...]
 .INDENT 0.0
 .TP
 .B \-\-enable\-fallback\-to\-detected\-interface, \-\-disable\-fallback\-to\-detected\-interface
-替换为自动检测到的接口.        如果由于某种原因，服务器无法绑定到listen_on选项中指定的端口，那么它将尝试检测连接到外界的端口并绑定到该端口。 默认情况下, 此选项是启用的。
+替换为自动检测到的接口.        If for some reason the server is unable to bind to the interface specified in the listen_on option, then it will try to detect an interface that connects to the outside world and bind to that. Note that this can expose the server on interfaces you did not intend, for example, when you set listen_on to 127.0.0.1 to restrict access to the local machine. Has no effect when listen_on is not set. 默认情况下, 此选项是禁用的。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -142,7 +142,7 @@ calibre\-server [选项] [书库文件夹的路径...]
 .INDENT 0.0
 .TP
 .B \-\-ignored\-fields
-忽略用户自定义的元数据字段.      逗号分隔用户自定义的元数据字段的列表，相应的字段将不显示在内容服务器的 /opds 和 /mobile 的视图中。例如: my_rating,my_tags
+忽略用户自定义的元数据字段.      逗号分隔用户自定义的元数据字段的列表，相应的字段将不显示在内容服务器的 /opds 和 /mobile 的视图中。例如: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -182,12 +182,12 @@ calibre\-server [选项] [书库文件夹的路径...]
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-items
-OPDS源的最大书籍数.        服务器将在单个OPDS请求中返回的最大书籍数量。
+OPDS源的最大书籍数.        The maximum number of books that the server will return in a single OPDS acquisition feed. This also limits the number of entries, such as authors, tags or first letter groups, in a single page of category feeds.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-ungrouped\-items
-OPDS源中未分组项目的最大数量.   当有超过这个设定数量的结果时将以如作者/标签的首字母对返回的结果进行分组。设置为零以禁用分组。
+OPDS源中未分组项目的最大数量.   Group items in categories such as author/tags by first letter when there are more than this number of items. Set to zero to disable grouping.
 .UNINDENT
 .INDENT 0.0
 .TP

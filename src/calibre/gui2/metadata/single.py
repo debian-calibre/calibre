@@ -555,7 +555,7 @@ class MetadataSingleDialogBase(QDialog):
 
     def metadata_from_format(self, *args: object) -> None:
         assert self.db is not None
-        mi, ext = self.formats_manager.get_selected_format_metadata(self.db, self.book_id)
+        mi, ext = self.formats_manager.get_selected_format_metadata(self.db, self.book_id, cover=False)
         if mi is not None:
             # Ratings read from book files are already on the 0-10 scale used by calibre
             self.update_from_mi(mi, rating_is_out_of_five=False)
@@ -578,7 +578,7 @@ class MetadataSingleDialogBase(QDialog):
         ext = self.formats_manager.get_selected_format()
         if ext is None:
             return
-        if ext in ('pdf', 'cbz', 'cbr'):
+        if ext in ('pdf', 'cbz', 'cbr', 'djvu', 'djv'):
             return self.choose_cover_from_pages(ext)
         assert self.db is not None
         try:

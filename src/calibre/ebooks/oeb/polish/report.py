@@ -10,6 +10,7 @@ from itertools import chain
 from typing import TYPE_CHECKING, NamedTuple
 
 from kgcss import Select, SelectorError, parse_selectors
+from kgcss.selectors import Combinator
 from lxml import etree
 
 from calibre import prepare_string_for_xml
@@ -127,7 +128,7 @@ def safe_href_to_name(container: Container, href: str | None, base: str) -> str 
 
 
 def images_data(container: Container, *args: object) -> tuple[Image, ...]:
-    image_usage: defaultdict[str, set[LinkLocation]] = defaultdict(set)
+    image_usage: defaultdict[str, list[LinkLocation]] = defaultdict(list)
     link_sources = OEB_STYLES | OEB_DOCS | {SVG_MIME}
     for name, mt in container.mime_map.items():
         if mt in link_sources:
@@ -136,7 +137,7 @@ def images_data(container: Container, *args: object) -> tuple[Image, ...]:
                 if target and container.exists(target):
                     mt = container.mime_map.get(target)
                     if mt and mt.startswith('image/'):
-                        image_usage[target].add(LinkLocation(name, line_number, href))
+                        image_usage[target].append(LinkLocation(name, line_number, href))
 
     image_data: list[Image] = []
     for name, mt in container.mime_map.items():
@@ -145,7 +146,7 @@ def images_data(container: Container, *args: object) -> tuple[Image, ...]:
                 Image(
                     name,
                     mt,
-                    sort_locations(container, image_usage.get(name, set())),
+                    sort_locations(container, image_usage.get(name, ())),
                     safe_size(container, name),
                     posixpath.basename(name),
                     len(image_data),
@@ -243,7 +244,7 @@ def links_data(container: Container, *args: object) -> Iterator[LinkItem]:
     for base, frag, dest, location, text in links:
         if dest is None:
             link = Link(location, text, True, base, True, True, Anchor(frag, None, None))
-        elif dest in anchor_map:
+        elif dest in anchor_map or (not frag and container.exists(dest)):
             loc = LinkLocation(dest, None, None)
             if frag:
                 anchor = anchor_map[dest].get(frag)
@@ -269,7 +270,8 @@ file_words_counts: dict[str, int] | None = None
 
 
 def words_data(container: Container, book_locale: DictionaryLocale, *args: object) -> tuple[int, tuple[Word, ...]]:
-    count, words = get_all_words(container, book_locale, get_word_count=True, file_words_counts=file_words_counts)
+    # Reports must count all words in the book, so files permanently excluded from spell check are included
+    count, words = get_all_words(container, book_locale, get_word_count=True, file_words_counts=file_words_counts, honor_no_spell_check=False)
     return (count, tuple(Word(i, word, locale, v) for i, ((word, locale), v) in enumerate(words.items())))
 
 
@@ -428,6 +430,8 @@ def css_data(container: Container, book_locale: DictionaryLocale, result_data: d
             matches = tuple(select(selectors))
             # Classes match case-insensitively, see the Select below
             classes = {c.lower() for s in selectors for c in s.class_names()}
+            # With sibling combinators, as in .a + p, classes on preceding siblings can be used as well
+            has_sibling_combinator = any(c in (Combinator.NEXT_SIBLING, Combinator.SUBSEQUENT_SIBLING) for s in selectors for c, _ in s.parsed.parts)
         except SelectorError:
             return ()
         seen: set[_Element] = set()
@@ -438,6 +442,11 @@ def css_data(container: Container, book_locale: DictionaryLocale, result_data: d
                 if p not in seen:
                     yield p
                     seen.add(p)
+                if has_sibling_combinator:
+                    for sibling in p.itersiblings(etree.Element, preceding=True):
+                        if sibling not in seen:
+                            yield sibling
+                            seen.add(sibling)
                 p = p.getparent()
 
         for e in matches:

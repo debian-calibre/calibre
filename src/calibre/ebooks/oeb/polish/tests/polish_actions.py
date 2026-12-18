@@ -90,6 +90,25 @@ class PolishActionsTest(BaseTest):
         self.assertNotIn('<manifest><item', self.raw(c, c.opf_name))
         self.assertTrue(any(x.startswith('Fixed') for x in report), report)
 
+    def test_subset_after_smarten_punctuation(self) -> None:
+        # Characters added by smartening punctuation must be in the subset font
+        c = self.create_epub([
+            cmi(
+                'a.html',
+                '<html xmlns="http://www.w3.org/1999/xhtml"><head><title>t</title>'
+                '<style>@font-face { font-family: X; src: url(X.otf) }</style></head>'
+                '<body><p style="font-family: X">"Hi..." -- she said</p></body></html>',
+            ),
+            cmi('X.otf', b'xxx'),
+        ])
+        font_stats: dict[str, set[str]] = {}
+        with (
+            patch('calibre.ebooks.oeb.polish.main.iter_subsettable_fonts', return_value=iter(['X.otf'])),
+            patch('calibre.ebooks.oeb.polish.main.subset_all_fonts', side_effect=lambda ebook, stats, report: font_stats.update(stats)),
+        ):
+            polish_one(c, Opts(smarten_punctuation=True, subset=True), lambda x: None)
+        self.assertTrue({'“', '…', '—'}.issubset(font_stats['X.otf']))
+
     def test_remove_unused_images(self) -> None:
         from calibre.ebooks.oeb.polish.images import remove_unused_images
 
@@ -110,6 +129,47 @@ class PolishActionsTest(BaseTest):
         self.assertTrue(remove_unused_images(c))
         self.assertEqual(sorted(n for n in c.mime_map if n.endswith('.png')), ['cover.png', 'imported.png', 'nav.png', 'used.png'])
         self.assertFalse(remove_unused_images(c))
+
+    def test_compress_images_totals(self) -> None:
+        from io import BytesIO
+
+        from PIL import Image
+
+        from calibre import human_readable
+        from calibre.ebooks.oeb.polish.images import compress_images
+
+        buf = BytesIO()
+        Image.new('P', (140, 200), 3).save(buf, 'GIF')
+        gif = buf.getvalue()
+        c = self.create_epub([cmi('a.xhtml', html('<img src="i.gif" alt="i"/>')), cmi('i.gif', gif)], spine=['a.xhtml'])
+        msgs: list[str] = []
+        self.assertTrue(compress_images(c, msgs.append, gif_to_format='png')[0])
+        self.assertIn('i.png', c.mime_map)
+        final_size = len(c.raw_data('i.png', decode=False))
+        self.assertIn(f'Total image filesize reduced from {human_readable(len(gif))} to {human_readable(final_size)}', msgs[-1])
+        self.assertIn('1 images changed', msgs[-1])
+
+    def test_compress_images_webp_lossless(self) -> None:
+        from io import BytesIO
+
+        from PIL import Image
+
+        from calibre.ebooks.oeb.polish.images import compress_images
+
+        buf = BytesIO()
+        Image.frombytes('RGB', (64, 64), os.urandom(64 * 64 * 3)).save(buf, 'PNG')
+        c = self.create_epub([cmi('a.xhtml', html('<img src="i.png" alt="i"/>')), cmi('i.png', buf.getvalue())], spine=['a.xhtml'])
+        self.assertTrue(compress_images(c, png_to_format='webp-lossless', webp_quality=50)[0])
+        # The lossless WEBP must not be re-encoded lossily
+        self.assertEqual(c.raw_data('i.webp', decode=False)[12:16], b'VP8L')
+
+        # Images converted to a lossy format must not be lossily re-encoded
+        for fmt, new_name in (('jpeg', 'i.jpg'), ('webp', 'i.webp')):
+            c = self.create_epub([cmi('a.xhtml', html('<img src="i.png" alt="i"/>')), cmi('i.png', buf.getvalue())], spine=['a.xhtml'])
+            msgs: list[str] = []
+            self.assertTrue(compress_images(c, msgs.append, png_to_format=fmt, jpeg_quality=50, webp_quality=50)[0])
+            self.assertIn(new_name, c.mime_map)
+            self.assertFalse([m for m in msgs if m.startswith(f'{new_name} c')], msgs)
 
     def test_remove_unused_images_svg(self) -> None:
         from calibre.ebooks.oeb.polish.images import remove_unused_images
@@ -140,6 +200,44 @@ class PolishActionsTest(BaseTest):
         self.assertFalse(remove_unused_images(c, report.append))
         self.assertIn('unused.png', c.mime_map)
         self.assertTrue(any('Failed to parse' in x for x in report), report)
+        # An SVG page in the spine is kept, along with the images it references
+        c = self.create_epub(
+            [
+                cmi('a.xhtml', html('<p>x</p>')),
+                cmi('page.svg', '<svg xmlns="http://www.w3.org/2000/svg"><image href="in_page.png"/></svg>'),
+                cmi('in_page.png'),
+            ],
+            spine=['a.xhtml', 'page.svg'],
+        )
+        self.assertFalse(remove_unused_images(c))
+        self.assertEqual({'page.svg', 'in_page.png'} - set(c.mime_map), set())
+
+    def test_find_existing_jacket(self) -> None:
+        from calibre.ebooks.oeb.polish.jacket import find_existing_jacket, remove_jacket
+
+        marker = '<html xmlns="http://www.w3.org/1999/xhtml"><head><title>t</title><meta name="calibre-content" content="jacket"/></head><body/></html>'
+        legacy = html('<h1 class="calibrerescale1">x</h1>')
+        # A chapter whose name starts with jacket is not a jacket
+        c = self.create_epub([cmi('a.xhtml', html('x')), cmi('jacket-making.xhtml', legacy)], spine=['a.xhtml', 'jacket-making.xhtml'])
+        self.assertIsNone(find_existing_jacket(c))
+        # Marked jackets are found whatever their name
+        c = self.create_epub([cmi('a.xhtml', html('x')), cmi('metadata.xhtml', marker)], spine=['a.xhtml', 'metadata.xhtml'])
+        self.assertEqual(find_existing_jacket(c), 'metadata.xhtml')
+        # Legacy jackets are found by name and content
+        c = self.create_epub([cmi('a.xhtml', html('x')), cmi('jacket1.xhtml', legacy)], spine=['a.xhtml', 'jacket1.xhtml'])
+        self.assertEqual(find_existing_jacket(c), 'jacket1.xhtml')
+        # Images in the jacket are removed only if nothing else uses them
+        c = self.create_epub(
+            [
+                cmi('a.xhtml', html('<img src="shared.png" alt="s"/>')),
+                cmi('metadata.xhtml', marker.replace('<body/>', '<body><img src="shared.png" alt="s"/><img src="only.png" alt="o"/></body>')),
+                cmi('shared.png'),
+                cmi('only.png'),
+            ],
+            spine=['metadata.xhtml', 'a.xhtml'],
+        )
+        self.assertTrue(remove_jacket(c))
+        self.assertEqual({'metadata.xhtml', 'only.png', 'shared.png'} & set(c.mime_map), {'shared.png'})
 
     def test_check_and_fix(self) -> None:
         from calibre.ebooks.oeb.polish.check.main import run_checks
@@ -184,6 +282,98 @@ class PolishActionsTest(BaseTest):
         self.assertFalse(check_and_fix(c, report.append, frozenset({'InvalidId'})))
         self.assertEqual(report, ['No errors found'])
         self.assertIn('id="1x"', self.raw(c, 'a.xhtml'))
+
+    def test_spell_replace_word(self) -> None:
+        from calibre.ebooks.oeb.polish.spell import UndoCache, get_all_words, replace_word, undo_replace_word
+        from calibre.spell.dictionary import parse_lang_code
+
+        c = self.create_epub([cmi('a.html', html('<p>A river and another river.</p>')), cmi('b.html', html('<p>One river.</p>'))])
+        locale = parse_lang_code('en')
+        words = get_all_words(c, locale)
+        undo_cache: UndoCache = {}
+        self.assertEqual(replace_word(c, 'river bank', words['river', locale], locale, undo_cache), {'a.html', 'b.html'})
+        self.assertIn('A river bank and another river bank.', self.raw(c, 'a.html'))
+        self.assertIn('One river bank.', self.raw(c, 'b.html'))
+        undo_replace_word(c, undo_cache)
+        self.assertIn('A river and another river.', self.raw(c, 'a.html'))
+        self.assertIn('One river.', self.raw(c, 'b.html'))
+
+    def test_spell_check_skips_stylesheet_titles(self) -> None:
+        from calibre.ebooks.oeb.polish.spell import get_all_words
+        from calibre.spell.dictionary import parse_lang_code
+
+        c = self.create_epub([
+            cmi(
+                'a.html',
+                '<html xmlns="http://www.w3.org/1999/xhtml"><head><title>Headtitle</title>'
+                '<style type="text/css" title="Styletitle">p {}</style><link rel="stylesheet" href="s.css" title="Linktitle"/></head>'
+                '<body><p title="Tooltip">Text<img src="i.png" alt="Alttext"/></p>'
+                '<svg xmlns="http://www.w3.org/2000/svg"><title>Svgtitle</title><desc>Svgdesc</desc><text>Svgtext</text></svg></body></html>',
+            )
+        ])
+        locale = parse_lang_code('en')
+        found = {w for w, l in get_all_words(c, locale)}
+        self.assertEqual(found, {'Headtitle', 'Tooltip', 'Text', 'Alttext', 'Svgtitle', 'Svgdesc', 'Svgtext'})
+
+    def test_report_words_include_no_spell_check_files(self) -> None:
+        from calibre.ebooks.oeb.polish.report import words_data
+        from calibre.ebooks.oeb.polish.spell import get_all_words
+        from calibre.spell.dictionary import parse_lang_code
+
+        c = self.create_epub([cmi('a.html', '<html xmlns="http://www.w3.org/1999/xhtml"><!-- calibre-no-spell-check --><body><p>Zebra</p></body></html>')])
+        locale = parse_lang_code('en')
+        self.assertNotIn(('Zebra', locale), get_all_words(c, locale))
+        count, words = words_data(c, locale)
+        self.assertEqual(count, 1)
+        self.assertEqual([w.word for w in words], ['Zebra'])
+
+    def test_report_links_to_non_html(self) -> None:
+        from calibre.ebooks.oeb.polish.report import links_data
+
+        c = self.create_epub([
+            cmi('a.html', html('<p id="h"><a href="i.png">i</a><a href="#h">h</a><a href="m.png">m</a><a href="i.png#x">x</a></p>')),
+            cmi('i.png', b''),
+        ])
+        self.assertEqual([link.ok for link in links_data(c)], [True, True, False, False])
+
+    def test_report_image_usage_count(self) -> None:
+        from calibre.ebooks.oeb.polish.report import images_data
+
+        c = self.create_epub([cmi('a.html', html('<p><img src="i.png" alt="a"/><img src="i.png" alt="b"/></p>')), cmi('i.png', b'')])
+        self.assertEqual([len(i.usage) for i in images_data(c)], [2])
+
+    def test_remove_embedded_tts(self) -> None:
+        from calibre.ebooks.oeb.polish.tts import remove_embedded_tts
+
+        smil = (
+            '<smil xmlns="http://www.w3.org/ns/SMIL" version="3.0"><body>'
+            '<par><text src="a.html#x"/><audio src="a.mp3"/><audio src="b.mp3"/></par></body></smil>'
+        )
+        c = self.create_epub([cmi('a.html', html('<p id="x">x</p><audio src="b.mp3"/>')), cmi('s.smil'), cmi('a.mp3'), cmi('b.mp3')])
+        with c.open('s.smil', 'wb') as f:
+            f.write(smil.encode())
+        item = c.manifest_items[0]
+        item.set('media-overlay', c.manifest_items[1].get('id', ''))
+        remove_embedded_tts(c)
+        # Audio still used by the <audio> element is kept
+        self.assertEqual([c.has_name(x) for x in ('s.smil', 'a.mp3', 'b.mp3')], [False, False, True])
+
+    def test_spell_replace_word_in_escaped_html(self) -> None:
+        from calibre.ebooks.oeb.polish.container import OPF_NAMESPACES
+        from calibre.ebooks.oeb.polish.spell import get_all_words, replace_word
+        from calibre.spell.dictionary import parse_lang_code
+
+        c = self.create_epub([cmi('a.html', html('<p>x</p>'))])
+        metadata = c.opf_xpath('//opf:metadata')[0]
+        desc = metadata.makeelement('{{{}}}description'.format(OPF_NAMESPACES['dc']))
+        desc.text = '<p>About <a href="https://x.org/teh/" title="teh">teh</a> <strong>strong</strong> tea<img src="teh.png" alt="teh"/></p>'
+        metadata.append(desc)
+        c.dirty(c.opf_name)
+        locale = parse_lang_code('en')
+        words = get_all_words(c, locale)
+        replace_word(c, 'the', words['teh', locale], locale)
+        replace_word(c, 'weak', words['strong', locale], locale)
+        self.assertEqual(desc.text, '<p>About <a href="https://x.org/teh/" title="the">the</a> <strong>weak</strong> tea<img src="teh.png" alt="the"/></p>')
 
 
 def find_tests() -> unittest.TestSuite:

@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "WEB2DISK" "1" "december 04, 2026" "9.20.0" "calibre"
+.TH "WEB2DISK" "1" "december 18, 2026" "9.21.0" "calibre"
 .SH NAME
 web2disk \- web2disk
 .INDENT 0.0
@@ -65,7 +65,7 @@ De tekencodering voor de websites die u probeert te downloaden. Standaard zal er
 .INDENT 0.0
 .TP
 .B \-\-filter\-regexp
-Alle links die overeenkomen met deze reguliere expressie worden genegeerd. U kunt deze optie vaker toepassen. Als een regexp een match oplevert, wordt de link genegeerd. Standaard wordt links niet genegeerd. Als filter regexp en match regexp allebei zijn gespecifieerd, wordt filter regexp als eerste toegepast.
+Any link that matches this regular expression will be ignored. This option can be specified multiple times, in which case as long as any regexp matches a link, it will be ignored. By default, no links are ignored. If both filter regexp and match regexp are specified, then filter regexp is applied first. Relative links are resolved to full URLs before matching, the regexp can match anywhere in the URL and matching is case insensitive. The starting URL is always downloaded.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -75,12 +75,12 @@ toon dit helpbericht en stop
 .INDENT 0.0
 .TP
 .B \-\-match\-regexp
-Alleen links die overeenkomen met deze regexp zullen gevolgd worden. Deze optie kan meerdere keren worden opgegeven, in welk geval de link zal worden gevolgd als deze overeenkomt met ten minste één regexp. Standaard zullen alle links gevolgd worden.
+Only links that match this regular expression will be followed. This option can be specified multiple times, in which case as long as a link matches any one regexp, it will be followed. By default all links are followed. Relative links are resolved to full URLs before matching, the regexp can match anywhere in the URL and matching is case insensitive. The starting URL is always downloaded.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-files, \-n
-Het maximaal aantal te downloaden bestanden. Dit is alleen van toepassing op bestanden in <a href>\-labels. Standaard is dit 9223372036854775807
+The maximum number of files to download. This only applies to files from <a href> tags, the starting URL is not counted. Default is 9223372036854775807
 .UNINDENT
 .INDENT 0.0
 .TP

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-12 19:09+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-11-21 02:54+0000\n"
 "Last-Translator: Michal Várady <miko.vaji@gmail.com>, 2026\n"
 "Language-Team: Czech (http://app.transifex.com/calibre/calibre/language/cs/)\n"
@@ -113,24 +113,35 @@ msgid ""
 "not inside HTML tag definitions."
 msgstr "A nahradí to všechny pomlčky dlouhými pomlčkami, ale pouze ve skutečném textu a ne uvnitř definicí značek HTML."
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:74
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:72
+msgid ""
+"Note that this expression selects all text between markup delimiters, which "
+"includes the contents of ``<style>`` and ``<script>`` elements. Replacing "
+"hyphens in embedded CSS, for example changing ``text-align`` to "
+"``text—align``, will break the styling. For files with embedded styles or "
+"scripts, select the body markup, use :guilabel:`Search->Mark selected text` "
+"and then run the replacement with :guilabel:`Marked text` as the search "
+"scope."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:81
 msgid ""
 "The power of function mode - using a spelling dictionary to fix mis-"
 "hyphenated words"
 msgstr "Síla režimu funkcí – používání pravopisného slovníku pro opravu chybně rozdělených slov spojovníkem"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:76
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:83
 msgid ""
 "Often, e-books created from scans of printed books contain mis-hyphenated "
 "words -- words that were split at the end of the line on the printed page. "
 "We will write a simple function to automatically find and fix such words."
 msgstr "E-knihy vytvořené naskenováním tištěných knih často obsahují chybně rozdělená slova spojovníkem -- slova, která byla rozdělena na konci řádku na vytištěné stránce. Napíšeme si jednoduchou funkci pro automatické nalezení a opravení takových slov."
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:101
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:111
 msgid "Use this function with the same find expression as before, namely::"
 msgstr "Použijte tuto funkci se stejným vyhledávacím výrazem jako předtím, a to::"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:105
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:115
 msgid ""
 "And it will magically fix all mis-hyphenated words in the text of the book. "
 "The main trick is to use one of the useful extra arguments to the replace "
@@ -141,18 +152,21 @@ msgid ""
 " replaced by the hyphen free composite word."
 msgstr "A jako kouzlem to opraví všechna chybně rozdělená slova v textu knihy. Hlavní trik je použít jeden z užitečných dodatečných parametrů pro funkci nahrazení, ``dictionaries``. Ten odkazuje na slovníky, které samotný editor používá pro kontrolu pravopisu textu v knize. Tato funkce hledá slova oddělená spojovníkem, odebere spojovník a zkontrolujte, zda slovník rozpozná složené slovo. Pokud ano, původní slova jsou nahrazena složeným slovem bez spojovníku."
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:113
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:123
 msgid ""
 "Note that one limitation of this technique is it will only work for mono-"
 "lingual books, because, by default, ``dictionaries.recognized()`` uses the "
-"main language of the book."
-msgstr "Pamatujte, že jediné omezení této techniky je, že to bude fungovat pouze pro jednojazyčné knihy, protože ``dictionaries.recognized()`` ve výchozím nastavení používá hlavní jazyk knihy."
+"main language of the book. Also, it requires a spelling dictionary for the "
+"book's language to be installed, since ``dictionaries.recognized()`` accepts"
+" all words when no dictionary is available. The check at the start of the "
+"function ensures that nothing is changed in that case."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:119
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:132
 msgid "Auto numbering sections"
 msgstr "Automatické číslování oddílů"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:121
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:134
 msgid ""
 "Now we will see something a little different. Suppose your HTML file has "
 "many sections, each with a heading in an :code:`<h2>` tag that looks like "
@@ -161,23 +175,29 @@ msgid ""
 "that they look like :code:`<h2>1. Some text</h2>`."
 msgstr "Nyní uvidíme něco trochu jiného. Předpokládejme, že váš soubor HTML má mnoho oddílů, každý s nadpisem ve značce :code:`<h2>`, která vypadají takto :code:`<h2>Nějaký text</h2>`. Můžete si vytvořit vlastní funkci, která automaticky očísluje tyto nadpisy za sebou následujícími čísly oddílů, takže budou vypadat takto :code:`<h2>1. Nějaký text</h2>`."
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:137
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:150
 msgid "Use it with the find expression::"
 msgstr "Použijte vyhledávací výraz::"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:141
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:154
+msgid ""
+"The ``(?!\\s*</h2>)`` part ensures that empty headings are skipped, rather "
+"than the match running on past them to the next heading."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:157
 msgid ""
 "Place the cursor at the top of the file and click :guilabel:`Replace all`."
 msgstr "Umístěte kurzor na začátek souboru a klikněte na :guilabel:`Nahradit vše`."
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:143
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:159
 msgid ""
 "This function uses another of the useful extra arguments to ``replace()``: "
 "the ``number`` argument. When doing a :guilabel:`Replace All` number is "
 "automatically incremented for every successive match."
 msgstr "Tato funkce využívá další z užitečných dodatečných parametrů pro ``replace()``: parametr ``number``. Při provádění :guilabel:`Nahradit vše` je číslo automaticky zvýšeno pro každou následující shodu."
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:147
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:163
 msgid ""
 "Another new feature is the use of ``replace.file_order`` -- setting that to "
 "``'spine'`` means that if this search is run on multiple HTML files, the "
@@ -185,11 +205,11 @@ msgid ""
 ":ref:`file_order_replace_all` for details."
 msgstr "Další novinkou je použití ``replace.file_order`` -- nastavení, které pro ``'páteř'`` znamená, že pokud je toto hledání spuštěno na více souborech HTML, soubory jsou zpracovávány v pořadí, v jakém se objevují v knize. Pro podrobnosti viz :ref:`file_order_replace_all`."
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:154
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:170
 msgid "Auto create a Table of Contents"
 msgstr "Automatické vytvoření obsahu"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:156
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:172
 msgid ""
 "Finally, let's try something a little more ambitious. Suppose your book has "
 "headings in ``h1`` and ``h2`` tags that look like ``<h1 id=\"someid\">Some "
@@ -197,18 +217,18 @@ msgid ""
 "headings. Create the custom function below:"
 msgstr "Nakonec zkusme něco trochu ambicióznějšího. Předpokládejme, že vaše kniha má nadpisy ve značkách ``h1`` a ``h2``, které vypadají jako ``<h1 id=\"someid\">Some Text</h1>``. Na základě těchto nadpisů automaticky vygenerujeme HTML obsah. Vytvořte následující vlastní funkci:"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:199
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:215
 msgid "And use it with the find expression::"
 msgstr "A použijte ji s vyhledávacím výrazem::"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:203
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:219
 msgid ""
 "Run the search on :guilabel:`All text files` and at the end of the search, a"
 " window will popup with \"Debug output from your function\" which will have "
 "the HTML Table of Contents, ready to be pasted into :file:`toc.html`."
 msgstr "Spusťte hledání nad :guilabel:`Všechny textové soubory` a na konci vyhledávání se otevře okno s \"Výstup ladění z vaší funkce\", které bude mít HTML obsah připravený k vložení do :file:`toc.html`."
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:207
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:223
 msgid ""
 "The function above is heavily commented, so it should be easy to follow. The"
 " key new feature is the use of another useful extra argument to the "
@@ -217,7 +237,7 @@ msgid ""
 "``replace()`` during a single :guilabel:`Replace All` operation."
 msgstr "Výše uvedená funkce je silně okomentovaná, takže by měla být snadno pochopitelná. Klíčovou novinkou je použití dalšího užitečného dodatečného parametru funkce ``replace()``, objektu ``data``. Objekt ``data`` je *slovník* Pythonu, který přetrvává mezi všemi po sobě následujícími voláními funkce ``replace()`` během jedné operace :guilabel:`Nahradit vše``."
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:213
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:229
 msgid ""
 "Another new feature is the use of ``call_after_last_match`` -- setting that "
 "to ``True`` on the ``replace()`` function means that the editor will call "
@@ -225,7 +245,7 @@ msgid ""
 "extra call, the match object will be ``None``."
 msgstr "Další novinkou je použití ``call_after_last_match`` -- nastavení, které pro ``True`` nad funkcí ``replace()`` znamená, že editor vyvolá ``replace()`` ještě jednou poté, co byly nalezeny všechny shody. Pro toto dodatečné vyvolání bude shoda objektu ``None``."
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:218
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:234
 msgid ""
 "This was just a demonstration to show you the power of function mode, if you"
 " really needed to generate a Table of Contents from headings in your book, "
@@ -233,17 +253,17 @@ msgid ""
 ":guilabel:`Tools->Table of Contents`."
 msgstr "To byla jen ukázka, která vám předvedla sílu režimu funkcí, pokud opravdu potřebujete vygenerovat obsah z nadpisů ve vaší knize, měli byste raději použít vyhrazený nástroj pro obsah v :guilabel:`Nástroje->Obsah`."
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:224
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:240
 msgid "The API for the function mode"
 msgstr "API pro režim funkcí"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:226
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:242
 msgid ""
 "All function mode functions must be Python functions named replace, with the"
 " following signature::"
 msgstr "Všechny funkce režimu funkcí musí být funkce Pythonu pojmenované replace s následujícím podpisem::"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:232
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:248
 msgid ""
 "When a find/replace is run, for every match that is found, the ``replace()``"
 " function will be called, it must return the replacement string for that "
@@ -252,11 +272,11 @@ msgid ""
 "function are documented below."
 msgstr "Když je spuštěno najít a nahradit, pro každou shodu, která je nalezena, bude vyvolána funkce ``replace()``, která musí vrátit nahrazovací řetězec pro tuto shodu. Pokud není třeba provést žádná nahrazení, mělo by se vrátit ``match.group()``, což je původní řetězec. Jednotlivé parametry pro funkci ``replace()`` jsou zdokumentovány níže."
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:239
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:255
 msgid "The ``match`` argument"
 msgstr "Parametr ``match``"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:241
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:257
 msgid ""
 "The ``match`` argument represents the currently found match. It is a `Python"
 " Match object <https://docs.python.org/library/re.html#match-objects>`_. Its"
@@ -265,22 +285,22 @@ msgid ""
 "expression."
 msgstr "Parametr ``match`` představuje aktuálně nalezenou shodu. Je to `objekt Match Pythonu <https://docs.python.org/library/re.html#match-objects>`_. Jeho nejužitečnější metoda je ``group()``, která může být použita k získání textu odpovídajícího jednotlivým skupin zachycování v hledání regulárního výrazu."
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:248
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:264
 msgid "The ``number`` argument"
 msgstr "Parametr ``number``"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:250
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:266
 msgid ""
 "The ``number`` argument is the number of the current match. When you run "
 ":guilabel:`Replace All`, every successive match will cause ``replace()`` to "
 "be called with an increasing number. The first match has number 1."
 msgstr "Parametr ``number`` je číslo aktuální shody. Když spustíte :guilabel:`Nahradit vše`, každá po sobě jdoucí shoda způsobí, že bude vyvoláno``replace()`` se zvyšujícím se číslem. První shoda má číslo 1."
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:255
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:271
 msgid "The ``file_name`` argument"
 msgstr "Parametr ``file_name``"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:257
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:273
 msgid ""
 "This is the filename of the file in which the current match was found. When "
 "searching inside marked text, the ``file_name`` is empty. The ``file_name`` "
@@ -288,11 +308,11 @@ msgid ""
 "as the path separator."
 msgstr "Toto je název souboru, ve kterém byla nalezena aktuální shoda. Při hledání uvnitř označeného textu je ``file_name`` prázdný. ``file_name`` je v kanonické podobě, cesta relativní ke kořenu knihy, s ``/`` jako oddělovačem cesty."
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:263
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:279
 msgid "The ``metadata`` argument"
 msgstr "Parametr ``metadata``"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:265
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:281
 msgid ""
 "This represents the metadata of the current book, such as title, authors, "
 "language, etc. It is an object of class "
@@ -301,23 +321,25 @@ msgid ""
 "language code)."
 msgstr "Toto představuje metadata aktuální knihy, jako je název, autoři, jazyk atd. Je to objekt třídy: :class:`calibre.ebooks.metadata.book.base.Metadata`. Užitečné atributy zahrnují ``title``, ``authors`` (seznam autorů) a ``language`` (kód jazyka)."
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:271
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:287
 msgid "The ``dictionaries`` argument"
 msgstr "Parametr ``dictionaries``"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:273
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:289
 msgid ""
 "This represents the collection of dictionaries used for spell checking the "
 "current book. Its most useful method is ``dictionaries.recognized(word)`` "
 "which will return ``True`` if the passed in word is recognized by the "
-"dictionary for the current book's language."
-msgstr "Toto představuje sbírku slovníků používaných ke kontrole pravopisu aktuální knihy. Jeho nejužitečnější metoda je ``dictionaries.recognized(word)``, která vrátí ``True``, pokud je předané slovo rozpoznáno slovníkem pro aktuální jazyk knihy."
+"dictionary for the current book's language. Note that if no spelling "
+"dictionary is available for the book's language, all words are treated as "
+"recognized."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:279
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:296
 msgid "The ``data`` argument"
 msgstr "Parametr ``data``"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:281
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:298
 msgid ""
 "This a simple Python ``dictionary``. When you run :guilabel:`Replace all`, "
 "every successive match will cause ``replace()`` to be called with the same "
@@ -325,11 +347,11 @@ msgid ""
 "invocations of ``replace()`` during a :guilabel:`Replace all` operation."
 msgstr "Jedná se o jednoduchý ``slovník`` Pythonu. Když spustíte :guilabel:`Nahradit vše``, každá následná shoda způsobí, že se zavolá ``replace()`` se stejným ``slovníkem`` jako data. Můžete jej tedy použít k uložení libovolných dat mezi voláními ``replace()`` během operace :guilabel:`Nahradit vše``."
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:288
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:305
 msgid "The ``functions`` argument"
 msgstr "Parametr ``functions``"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:290
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:307
 msgid ""
 "The ``functions`` argument gives you access to all other user defined "
 "functions. This is useful for code re-use. You can define utility functions "
@@ -337,13 +359,13 @@ msgid ""
 "suppose you create a function named ``My Function`` like this:"
 msgstr "Argument ``functions`` vám poskytuje přístup ke všem ostatním uživatelem definovaným funkcím. To je užitečné pro opětovné použití kódu. Pomocné funkce můžete definovat na jednom místě a znovu je používat ve všech svých ostatních funkcích. Předpokládejme například, že vytvoříte funkci s názvem ``My Function`` takto:"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:303
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:320
 msgid ""
 "Then, in another function, you can access the ``utility()`` function like "
 "this:"
 msgstr "Potom v jiné funkci můžete přistupovat k funkci ``utility()`` takto:"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:311
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:328
 msgid ""
 "You can also use the functions object to store persistent data, that can be "
 "re-used by other functions. For example, you could have one function that "
@@ -352,11 +374,11 @@ msgid ""
 "functions:"
 msgstr "Můžete také použít objekt funkce pro ukládání trvalých dat, která mohou být znovu použita jinými funkcemi. Například byste mohli mít jednu funkci, která při spuštění s :guilabel:`Nahradit vše` shromažďuje některá data, a další funkci, která je používá, když je spuštěna později. Vezměme si následující dvě funkce:"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:331
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:348
 msgid "Debugging your functions"
 msgstr "Ladění vašich funkcí"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:333
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:350
 msgid ""
 "You can debug the functions you create by using the standard ``print()`` "
 "function from Python. The output of print will be displayed in a popup "
@@ -364,11 +386,11 @@ msgid ""
 "``print()`` to output an entire table of contents above."
 msgstr "Funkce, které vytvoříte, můžete ladit pomocí standardní funkce ``print()`` z Pythonu. Výstup tisku se zobrazí v automaticky otevíraném okně po dokončení Najít a nahradit. Příklad použití ``print()`` pro výstup celého obsahu jste viděli výše."
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:341
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:358
 msgid "Choose file order when running on multiple HTML files"
 msgstr "Volba pořadí souborů při spuštění na více souborech HTML"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:343
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:360
 msgid ""
 "When you run a :guilabel:`Replace all` on multiple HTML files, the order in "
 "which the files are processed depends on what files you have open for "
@@ -377,19 +399,19 @@ msgid ""
 "this:"
 msgstr "Když spustíte :guilabel:`Nahradit vše` ve více souborech HTML, pořadí zpracování souborů závisí na tom, které soubory máte otevřené pro úpravy. Nastavením atributu ``file_order`` ve své funkci můžete vynutit, aby hledání zpracovávalo soubory v pořadí, v jakém se objevují v knize, například takto:"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:355
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:372
 msgid ""
 "``file_order`` accepts two values, ``spine`` and ``spine-reverse`` which "
 "cause the search to process multiple files in the order they appear in the "
 "book, either forwards or backwards, respectively."
 msgstr "``file_order`` přijímá dvě hodnoty, ``spine`` a ``spine-reverse``, které způsobují, že hledání zpracuje více souborů v pořadí, v jakém jsou uvedeny v knize, a to buď vpřed nebo zpět v uvedeném pořadí."
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:360
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:377
 msgid ""
 "Having your function called an extra time after the last match is found"
 msgstr "Vyvolání vaší funkce ještě jednou poté, co je nalezena poslední shoda"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:362
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:379
 msgid ""
 "Sometimes, as in the auto generate table of contents example above, it is "
 "useful to have your function called an extra time after the last match is "
@@ -397,11 +419,11 @@ msgid ""
 " your function, like this:"
 msgstr "Někdy, jako ve výše uvedeném příkladu automatického generování obsahu, je užitečné vyvolat vaši funkci ještě jednou poté, co je nalezena poslední shoda. To můžete provést nastavením parametru ``call_after_last_match` ve vaší funkci takto:"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:376
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:393
 msgid "Appending the output from the function to marked text"
 msgstr "Připojování výstupu z funkce pro označený text"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:378
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:395
 msgid ""
 "When running search and replace on marked text, it is sometimes useful to "
 "append some text to the end of the marked text. You can do that by setting "
@@ -409,22 +431,22 @@ msgid ""
 "you also need to set ``call_after_last_match``), like this:"
 msgstr "Při spuštění hledání a nahrazení nad označeným textem je někdy užitečné připojit na konec označeného textu další text. Můžete to udělat nastavením atributu ``append_final_output_to_marked`` ve své funkci (všimněte si, že je také potřeba nastavit ``call_after_last_match``), například takto:"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:393
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:414
 msgid "Suppressing the result dialog when performing searches on marked text"
 msgstr "Potlačení dialogového okna výsledku při provádění vyhledávání na označeném textu"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:395
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:416
 msgid ""
 "You can also suppress the result dialog (which can slow down the repeated "
 "application of a search/replace on many blocks of text) by setting the "
 "``suppress_result_dialog`` attribute on your function, like this:"
 msgstr "Můžete také potlačit dialogové okno výsledku (což může zpomalit opakovanou aplikaci hledání a nahrazení na mnoha blocích textu) nastavením atributu ``suppress_result_dialog`` na vaší funkci takto:"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:408
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:429
 msgid "More examples"
 msgstr "Další příklady"
 
-#: ../../../__w/calibre/calibre/manual/function_mode.rst:410
+#: ../../../__w/calibre/calibre/manual/function_mode.rst:431
 msgid ""
 "More useful examples, contributed by calibre users, can be found in the "
 "`calibre E-book editor forum "

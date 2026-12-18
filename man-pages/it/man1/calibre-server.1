@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SERVER" "1" "dicembre 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SERVER" "1" "dicembre 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-server \- calibre-server
 .INDENT 0.0
@@ -101,7 +101,7 @@ Esegui processo in backgroud come daemon (solo Linux).
 .INDENT 0.0
 .TP
 .B \-\-displayed\-fields
-Limita i campi definiti dall\fB\(aq\fPutente mostrati.       Lista separata da virgole di campi di metadati definiti dall\fB\(aq\fPutente che saranno mostrati dal server dei contenuti nelle interfacce /opds e /mobile. Se questa opzione è specificata, ogni campo assente da questa lista non sarà mostrato. Per esempio: my_rating,my_tags
+Limita i campi definiti dall\fB\(aq\fPutente mostrati.       Lista separata da virgole di campi di metadati definiti dall\fB\(aq\fPutente che saranno mostrati dal server dei contenuti nelle interfacce /opds e /mobile. Se questa opzione è specificata, ogni campo assente da questa lista non sarà mostrato. Per esempio: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -116,7 +116,7 @@ Autenticazione con password per accedere a questo server.   Normalmente il serve
 .INDENT 0.0
 .TP
 .B \-\-enable\-fallback\-to\-detected\-interface, \-\-disable\-fallback\-to\-detected\-interface
-Ripiega su interfaccia rilevata automaticamente.    Se per qualche ragione il server non è in grado di collegarsi all\fB\(aq\fPinterfaccia specificata nell\fB\(aq\fPopzione listen_on, proverà a rilevare un\fB\(aq\fPinterfaccia che si connette al mondo esterno e a collegarsi ad essa. Per impostazione predefinita, questa opzione è abilitata.
+Ripiega su interfaccia rilevata automaticamente.    If for some reason the server is unable to bind to the interface specified in the listen_on option, then it will try to detect an interface that connects to the outside world and bind to that. Note that this can expose the server on interfaces you did not intend, for example, when you set listen_on to 127.0.0.1 to restrict access to the local machine. Has no effect when listen_on is not set. Per impostazione predefinita, questa opzione è disabilitata.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -146,7 +146,7 @@ mostra questo messaggio di aiuto ed esci
 .INDENT 0.0
 .TP
 .B \-\-ignored\-fields
-Campi di metadati dell\fB\(aq\fPutente da ignorare.  Lista separata da virgole di campi di metadati definiti dall\fB\(aq\fPutente che non saranno mostrati dal server dei contenuti nelle interfacce /opds e /mobile. Per esempio: my_rating,my_tags
+Campi di metadati dell\fB\(aq\fPutente da ignorare.  Lista separata da virgole di campi di metadati definiti dall\fB\(aq\fPutente che non saranno mostrati dal server dei contenuti nelle interfacce /opds e /mobile. Per esempio: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -186,12 +186,12 @@ Dimensione massima file di log (in MB).     La massima dimensione dei registri (
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-items
-Numero massimo di libri nei feed OPDS.      Il massimo numero di libri che restituirà il server in un singolo feed di acquisizione OPDS.
+Numero massimo di libri nei feed OPDS.      The maximum number of books that the server will return in a single OPDS acquisition feed. This also limits the number of entries, such as authors, tags or first letter groups, in a single page of category feeds.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-ungrouped\-items
-Numero massimo di elementi non raggruppati nei feed OPDS.   Raggruppa gli elementi in categorie come autore/tag in base alla prima lettera quando il numero di elementi è maggiore di questo numero. Imposta a zero per disattivare.
+Numero massimo di elementi non raggruppati nei feed OPDS.   Group items in categories such as author/tags by first letter when there are more than this number of items. Set to zero to disable grouping.
 .UNINDENT
 .INDENT 0.0
 .TP

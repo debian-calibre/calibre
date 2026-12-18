@@ -536,6 +536,21 @@ class LegacyTest(BaseTest):
             self.assertTrue(bid < legacy.add_catalog(name, 'Something else'))
             self.assertEqual(legacy.add_catalog(name, 'My Catalog'), bid)
             self.assertEqual(old.add_catalog(name, 'My Catalog'), bid)
+            # A title that is only part of an existing catalog's title is a new catalog
+            self.assertTrue(bid < legacy.add_catalog(name, 'Catalog'))
+            self.assertEqual(cache.field_for('title', bid), 'My Catalog')
+            # Titles containing backslashes and quotes must be matched exactly
+            for title in ('Cat\\', 'A "q" \\\\ b'):
+                cid = legacy.add_catalog(name, title)
+                self.assertEqual(legacy.add_catalog(name, title), cid)
+                self.assertEqual(cache.field_for('title', cid), title)
+            # An ordinary book with the same title and the Catalog tag must not be replaced
+            ob = cache.create_book_entry(Metadata('Spring list', ['A. Writer']))
+            cache.set_field('tags', {ob: (_('Catalog'),)})
+            cid = legacy.add_catalog(name, 'Spring list')
+            self.assertNotEqual(cid, ob)
+            self.assertEqual(cache.field_for('authors', ob), ('A. Writer',))
+            self.assertEqual(legacy.add_catalog(name, 'Spring list'), cid)
 
             bid = legacy.add_news(name, {'title': 'Events', 'add_title_tag': True, 'custom_tags': ('one', 'two')})
             self.assertEqual(cache.formats(bid), ('TXT',))

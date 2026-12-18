@@ -28,28 +28,30 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SMTP" "1" "dezembro 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SMTP" "1" "dezembro 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-smtp \- calibre-smtp
 .INDENT 0.0
 .INDENT 3.5
 .sp
 .EX
-calibre\-smtp [options] [a partir do texto]
+calibre\-smtp [options] [from to text]
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Enviar mail usando o protocolo SMTP. \fBcalibre\-smtp\fP tem dois modos de operação. No
-modo de composição que você especifica de para e texto e estes são usados ​​para construir e
-enviar uma mensagem de e\-mail. No modo de filtro, \fBcalibre\-smtp\fP lê uma mensagem completa
-de e\-mail do STDIN e envia\-o.
+Send mail using the SMTP protocol. \fBcalibre\-smtp\fP has two modes of operation. In the
+compose mode you specify from to and text and these are used to build and
+send an email message. In the filter mode, \fBcalibre\-smtp\fP reads a complete email
+message from STDIN and sends it.
 .sp
-texto é o corpo da mensagem de e\-mail.
-Se o texto não for especificado, uma mensagem completa de e\-mail é lida de STDIN.
-é o endereço de e\-mail do remetente e é o endereço de e\-mail
-do destinatário. Quando um e\-mail completo é lido de STDIN, de e para
-apenas são usados ​​na negociação SMTP, os cabeçalhos das mensagens não são modificados.
+text is the body of the email message.
+If text is not specified, a complete email message is read from STDIN.
+from is the email address of the sender and to is the email address
+of the recipient. When a complete email is read from STDIN, from and to
+are optional and are only used in the SMTP negotiation, the message headers
+are not modified. If they are not specified, the sender is read from the
+From header and the recipients from the To, Cc and Bcc headers of the message.
 .sp
 Sempre que você for passar argumentos para \fBcalibre\-smtp\fP que possuem espaços em branco, coloque o argumento dentro de aspas. Por exemplo: \(dq/some path/with spaces\(dq
 .SH [OPÇÕES]
@@ -76,7 +78,7 @@ Caminho para a pasta maildir para armazenamento de mensagens de e\-mail com falh
 .INDENT 0.0
 .TP
 .B \-\-timeout, \-t
-Tempo de espera para conexão
+Timeout for connection, in seconds. Default is to wait indefinitely.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -103,7 +105,7 @@ Assunto do e\-mail
 .UNINDENT
 .SS SMTP RELAY
 .sp
-Opções para usar um servidor de retransmissão SMTP para enviar mensagens. O calibre tentará enviar o e\-mail diretamente a menos \-\-relay é especificado.
+Opções para usar um servidor de retransmissão SMTP para enviar mensagens. O calibre tentará enviar o e\-mail diretamente a menos \fB\-\-relay\fP é especificado.
 .INDENT 0.0
 .TP
 .B \-\-cafile

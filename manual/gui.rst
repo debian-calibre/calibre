@@ -47,7 +47,7 @@ Add books
 
     #. **Add books from a single folder**: Opens a file chooser dialog and allows you to specify which books in a folder should be added. This action is *context sensitive*, i.e. it depends on which :ref:`catalog <catalogs>` you have selected. If you have selected the :guilabel:`Library`, books will be added to the library. If you have selected the e-book reader device, the books will be uploaded to the device, and so on.
 
-    #. **Add books from folders and sub-folders**: Allows you to choose a folder. The folder and all its sub-folders are scanned recursively, and any e-books found are added to the library. You can choose whether to have calibre add all files present in a single folder to a single book record or multiple book records. calibre assumes that each folder contains a single book. All e-book files in a folder are assumed to be the same book in different formats. This action is the inverse of the :ref:`Save to disk <save_to_disk_multiple>` action, i.e. you can :guilabel:`Save to disk`, delete the books and re-add them in single book per folder mode, with no lost information except for the date (this assumes you have not changed any of the settings for the Save to disk action).
+    #. **Add books from folders and sub-folders**: Allows you to choose a folder. The folder and all its sub-folders are scanned recursively, and any e-books found are added to the library. You can choose whether to have calibre add all files present in a single folder to a single book record or multiple book records. calibre assumes that each folder contains a single book. All e-book files in a folder are assumed to be the same book in different formats. This action is the inverse of the :ref:`Save to disk <save_to_disk_multiple>` action, i.e. you can :guilabel:`Save to disk` and re-add the books in single book per folder mode, with no lost information except for the date and any extra data files (this assumes you have not changed any of the settings for the Save to disk action). :guilabel:`Save to disk` exports extra data files into the book's :file:`data` sub-folder. When re-importing books, :guilabel:`Add books` does not reattach those files, and files in a supported e-book format may be imported as separate books. To restore the data files, select the re-imported book and use :guilabel:`Add data files to selected book records`. Check the result before deleting the original books.
 
     #. **Add multiple books from archive (ZIP/RAR/7z)**: Allows you to add multiple e-books that are stored inside the selected archive files. It is a convenient shortcut that avoids having to first unzip the archive and then add the books via add books from folders.
 
@@ -55,9 +55,9 @@ Add books
 
     #. **Add from ISBN**: Allows you to add one or more books by entering their ISBNs.
 
-    #. **Add files to selected book records**: Allows you to add or update the files associated with an existing book in your library.
+    #. **Add files to selected book records**: Allows you to add or update the files associated with an existing book in your library. A book record stores only one file per format. If you select several files with the same extension at once, only one of them is added. An archive containing a single e-book file, such as a ZIP file, may be unpacked and the e-book inside it will replace an existing file of the same format without asking for confirmation. To store several files of the same type with a book, use :guilabel:`Add data files to selected book records` instead.
 
-    #. **Add files to selected book records from clipboard**: Allows you to add or update the files associated with an existing book in your library from the current contents of the clipboard
+    #. **Add files to selected book records from clipboard**: Allows you to add or update the files associated with an existing book in your library from the current contents of the clipboard. If the clipboard contains image files, the first image is used as the cover, replacing the existing cover of the selected book without asking (when several books are selected, you are asked before the same cover is set for all of them). To add an image as an extra file instead, use :guilabel:`Add data files to selected book records`.
 
     #. **Add data files to selected book records**: Allows you to add any number of extra files that will be stored in a :file:`data` sub-directory in the book directory. See :ref:`data_files` for details.
 
@@ -70,7 +70,7 @@ To add an additional format for an existing book you can do any of three things:
 
     1. Drag and drop the file onto the Book details panel on the right side of the main window
 
-    2. Right click the :guilabel:`Add books` button and choose :guilabel:`Add files to selected books`.
+    2. Right click the :guilabel:`Add books` button and choose :guilabel:`Add files to selected book records`.
 
     3. Click the :guilabel:`Add books` button in the top right area of the :guilabel:`Edit metadata` dialog, accessed by the :ref:`edit_meta_information` action.
 
@@ -88,7 +88,7 @@ Edit metadata
     #. **Download metadata and covers**: Downloads metadata and covers (if available) for the books that are selected in the book list.
     #. **Copy metadata**: Copy metadata for the current book onto the system clipboard
     #. **Paste metadata**: Paste metadata from the system clipboard onto the currently selected books
-    #. **Merge book records**: Gives you the capability of merging the metadata and formats of two or more book records. You can choose to either delete or keep the records that were not clicked first.
+    #. **Merge book records**: Gives you the capability of merging the metadata and formats of two or more book records. You can choose to either delete or keep the records that were not clicked first. Merging and deleting the other records also merges their :ref:`extra data files <data_files>` into the first record. Merging while keeping the other records merges only formats and metadata, and merging only formats merges just the formats, so in these two cases any extra data files remain only with the other records, and are lost if those records are deleted.
     #. **Manage data files**: Manage the extra data files associated with the selected books.
 
 For more details, see :ref:`metadata`.
@@ -117,7 +117,8 @@ The :guilabel:`Convert books` action has three variations, accessed by doing a r
        in several formats such as XML, CSV, BiBTeX, EPUB and MOBI. The catalog will contain all the books currently showing in the library view.
        This allows you to use the search features to limit the books to be catalogued. In addition, if you select multiple books using the mouse,
        only those books will be added to the catalog. If you generate the catalog in an e-book format such as EPUB, MOBI or AZW3,
-       the next time you connect your e-book reader the catalog will be automatically sent to the device.
+       and enable both :guilabel:`Add catalog to library` and :guilabel:`Send catalog to device automatically`, the catalog
+       will be sent to your e-book reader when it is ready, if the reader is connected, or the next time you connect it.
        For more information on how catalogs work, read the :ref:`catalog_tut`.
 
 .. _view:
@@ -149,7 +150,7 @@ Send to device
     3. **Send to card (B)**: The selected books are transferred to the storage card (B) on the e-book reader.
     4. **Send specific format to**: The selected books are transferred to the selected storage location on the device, in the format that you specify.
     5. **Eject device**: Detaches the device from calibre.
-    6. **Set default send to device action**: Allows you to specify which of the options, 1 through 5 above or 7 below, will be the default action when you click the main button.
+    6. **Set default send to device action**: Allows you to specify which of the options, 1 through 4 above or 7 below, will be the default action when you click the main button.
     7. **Send and delete from library**: The selected books are transferred to the selected storage location on the device and then **deleted** from the Library.
     8. **Fetch Annotations (experimental)**: Transfers annotations you may have made on an e-book on your device to the comments metadata of the book in the calibre library.
 
@@ -231,13 +232,15 @@ Save to disk
 
     2. **Save to disk in a single folder**: Saves the selected books to disk in a single folder.
 
-    For 1. and 2., all available formats, as well as metadata, are stored to disk for each selected book. Metadata is stored in an OPF file. Saved books can be re-imported to the library without any loss of information by using the :ref:`Add books <add_books>` action.
+    For 1. and 2., all available formats, as well as metadata, are stored to disk for each selected book. Metadata is stored in an OPF file. Saved books can be re-imported to the library by using the :ref:`Add books <add_books>` action. Note that extra data files, which are saved in the book's :file:`data` sub-folder, are not reattached when re-importing, see :ref:`Add books <add_books>` for details.
 
     3. **Save only *<your preferred>* format to disk**: Saves the selected books to disk in the folder structure as shown in (1.) but only in your preferred e-book format. You can set your preferred format in :guilabel:`Preferences->Interface->Behaviour->Preferred output format`
 
     4. **Save only *<your preferred>* format to disk in a single folder**: Saves the selected books to disk in a single folder but only in your preferred e-book format. You can set your preferred format in :guilabel:`Preferences->Interface->Behaviour->Preferred output format`
 
     5. **Save single format to disk...**: Saves the selected books to disk in the folder structure as shown in (1.) but only in the format you select from the popup list.
+
+    For 3., 4. and 5., only the e-book formats saved are limited. The settings for saving the cover, the OPF metadata file and extra data files in :guilabel:`Preferences->Import/export->Saving books to disk` still apply. Since :guilabel:`Save data files as well` is enabled by default, any extra data files of the books are also saved, unless you disable it.
 
 .. _connect_share:
 
@@ -254,7 +257,7 @@ Connect/share
 
     2. **Start Content server**: Starts calibre's built-in web server.  When started, your calibre library will be accessible via a web browser from the Internet (if you choose). You can configure how the web server is accessed by setting preferences at :guilabel:`Preferences->Sharing->Sharing over the net`
 
-    3. **Setup email based sharing of books**: Allows sharing of books and news feeds by email.  After setting up email addresses for this option, calibre will send news updates and book updates to the entered email addresses. You can configure how calibre sends email by setting preferences at :guilabel:`Preferences->Sharing->Sharing books by email`. Once you have set up one or more email addresses, this menu entry will be replaced by menu entries to send books to the configured email addresses.
+    3. **Setup email based sharing of books**: Allows sharing of books and news feeds by email.  After setting up email addresses for this option, you can send selected books to them, and calibre will automatically send downloaded news to the addresses that have :guilabel:`Auto send` enabled, if the news is in one of their formats and matches any :guilabel:`Auto send only tags` setting. Books are not sent automatically when they are changed. You can configure how calibre sends email by setting preferences at :guilabel:`Preferences->Sharing->Sharing books by email`. Once you have set up one or more email addresses, this menu entry will be replaced by menu entries to send books to the configured email addresses.
 
 .. _remove_books:
 
@@ -269,7 +272,7 @@ Remove books
 
     2. **Remove files of a specific format from selected books...**: Allows you to **permanently** remove e-book files of a specified format from books that are selected in the book list.
 
-    3. **Remove all formats from selected books, except...**: Allows you to **permanently** remove e-book files of any format except a specified format from books that are selected in the book list.
+    3. **Remove all formats from selected books, except...**: Allows you to **permanently** remove e-book files of any format except the specified formats from books that are selected in the book list. For each selected book containing at least one of the formats you chose to keep, its other formats are removed. Books containing none of the chosen formats are left unchanged, so this never removes all formats from a book. Removed formats can be restored using :guilabel:`Restore recently deleted` while they are still in the library trash.
 
     4. **Remove all formats from selected books**: Allows you to **permanently** remove all e-book files from books that are selected in the book list. Only the metadata will remain.
 
@@ -346,14 +349,15 @@ The search interface
 ---------------------
 You can search all book metadata by entering search terms in the Search bar. For example::
 
-    Asimov Foundation format:lrf
+    Asimov Foundation format:=lrf
 
 This will match all books in your library that have ``Asimov`` and ``Foundation`` in their metadata and
-are available in the LRF format. Some more examples::
+are available in the LRF format. The equals sign makes the format match only the complete format name, without
+it ``format:lrf`` would also match formats such as ``ORIGINAL_LRF``. Some more examples::
 
     author:Asimov and not series:Foundation
     title:"The Ring" or "This book is about a ring"
-    format:epub publisher:feedbooks.com
+    format:=epub publisher:feedbooks.com
 
 .. _search_kinds:
 
@@ -363,7 +367,7 @@ There are four search kinds: `contains`, `equality`, `regular expression` (see `
 
 *'Contains' searches*
 
-Searches with no prefix character are `contains` and are by default case insensitive. An item matches if the search string appears anywhere in the indicated metadata. You can make `contains` searches case sensitive by checking the option `Case sensitive searching` in :guilabel:`Preferences / Searching`. If the search option `Unaccented characters match accented characters and punctuation is ignored` is checked then a character will match all its variants (e.g., `e` matches `é`, `è`, `ê`, and `ë`) and all punctuation and whitespace are ignored. For example, if the `Unaccented characters match ...` option is checked then given the two book titles:
+Searches with no prefix character are `contains` and are by default case insensitive. An item matches if the search string appears anywhere in the indicated metadata. You can make `contains` searches case sensitive by checking the option `Case sensitive searching` in :guilabel:`Preferences / Searching`. If the search option `Unaccented characters match accented characters and punctuation is ignored` is checked then a character will match all its variants (e.g., `e` matches `é`, `è`, `ê`, and `ë`) and all punctuation and whitespace are ignored. Which characters are considered variants depends on the language used for sorting (see the ``locale_for_sorting`` tweak), for example, in Spanish `n` and `ñ` are different letters and in Swedish `o` and `ö` are different letters. For example, if the `Unaccented characters match ...` option is checked then given the two book titles:
 
   1. Big, Bothéred, and Bad
   2. Big Bummer
@@ -379,6 +383,10 @@ then these searches find:
   * ``title:","`` matches both (it actually matches all books) because commas are ignored.
 
 If the `Unaccented characters match ...` option is not checked then character variants, punctuation, and spacing are all significant.
+
+A search term containing only whitespace, such as ``title:" "``, never matches anything. To find titles
+containing a space use a regular expression search such as ``title:"~[ ]"``. To find titles without a space use
+``not title:"~[ ]"``.
 
 You can set only one of the search options `Case sensitive searching` and `Unaccented characters match accented characters and punctuation is ignored`.
 
@@ -398,6 +406,12 @@ Two variants of equality searches are used for hierarchical items (e.g., A.B.C):
   * ``tags:"=..Military"`` : True. The hierarchy contains the value ``Military``.
   * ``tags:"=..WWII"`` : True. The hierarchy contains the value ``WWII``.
   * ``tags:"=..Military.WWII"`` : False. The ``..`` search looks for single values.
+
+If a hierarchical category uses a separator other than the period between the
+levels of its items, the searches still start with ``=.`` or ``=..``, but the
+levels in the search string are separated by the separator of the category.
+For example, if the separator for tags is a slash with a space on either side,
+then ``tags:"=.History / Military"`` matches the tag ``History / Military / WWII``.
 
 *'Regular expression' searches*
 
@@ -433,12 +447,12 @@ then these character variant searches find:
 
 A `search expression` is a sequence of `search terms` optionally separated by the operators ``and`` and ``or``. If two search terms occur without a separating operator, ``and`` is assumed. The ``and`` operator has priority over the ``or`` operator; for example the expression ``a or b and c`` is the same as ``a or (b and c)``. You can use parenthesis to change the priority; for example ``(a or b) and c`` to make the ``or`` evaluate before the ``and``. You can use the operator ``not`` to negate (invert) the result of evaluating a search expression. Examples:
 
-  * ``not tag:foo`` finds all books that don't contain the tag ``foo``
+  * ``not tag:"=foo"`` finds all books that don't have the tag ``foo``. Note that ``not tag:foo`` would also exclude books with tags containing ``foo``, such as ``football``
   * ``not (author:Asimov or author:Weber)`` finds all books not written by either Asimov or Weber.
 
 The above examples show examples of `search terms`. A basic `search term` is a sequence of characters not including spaces, quotes (``"``), backslashes (``\``), or parentheses (``( )``). It can be optionally preceded by a column name specifier: the `lookup name` of a column followed by a colon (``:``), for example ``author:Asimov``. If a search term must contain a space then the entire term must be enclosed in quotes, as in ``title:"The Ring"``. If the search term must contain quotes then they must be `escaped` with backslashes. For example, to search for a series named `The "Ball" and The "Chain"`, use::
 
-  series:"The \"Ball\" and The \"Chain\"
+  series:"The \"Ball\" and The \"Chain\""
 
 If you need an actual backslash, something that happens frequently in `regular expression` searches, use two of them (``\\``).
 
@@ -460,7 +474,7 @@ Available fields for searching are: ``tag, title, author, publisher, series, ser
 The syntax for searching for dates is::
 
     pubdate:>2000-1 Will find all books published after Jan, 2000
-    date:<=2000-1-3 Will find all books added to calibre before 3 Jan, 2000
+    date:<=2000-1-3 Will find all books added to calibre on or before 3 Jan, 2000
     pubdate:=2009 Will find all books published in 2009
 
 If the date is ambiguous then the current locale is used for date comparison. For example, in an mm/dd/yyyy
@@ -475,8 +489,12 @@ translated) can be used to compare to a date some number of days, months or year
     date:>10daysago
     date:<=45daysago
     pubdate:lastmonth Will find all books published last month
-    date:>=3monthsago Will find all books added to calibre in the last three calendar months, including this month
-    pubdate:<10yearsago Will find all books published before the year ten years ago
+    date:>3monthsago Will find all books added to calibre in the last three calendar months, including this month
+    pubdate:<10yearsago Will find all books published before the year ten years ago, as well as books with an unknown publication date
+
+An unknown date is stored as a date in the distant past, so ``<`` and ``<=`` comparisons also find
+books where the date is unknown. To find only books known to have been published before the year ten
+years ago, use ``pubdate:true and pubdate:<10yearsago``.
 
 To avoid potential problems with translated strings when using a non-English version of calibre, the strings
 ``_today``, ``_yesterday``, ``_thismonth``, ``_lastmonth``, ``_thisyear``, ``_lastyear``, ``_daysago``,
@@ -487,12 +505,16 @@ To avoid potential problems with translated strings when using a non-English ver
 Dates and numeric fields support the relational operators ``=`` (equals), ``>`` (greater than), ``>=``
 (greater than or equal to), ``<`` (less than), ``<=`` (less than or equal to), and ``!=`` (not equal to).
 Rating fields are considered to be numeric. For example, the search ``rating:>=3`` will find all books rated 3
-or higher.
+or higher. For rating columns that allow half stars, ``=`` and ``!=`` round the search value to the nearest
+half star, while the other operators compare with the exact value. For example, ``#stars:3.4`` finds books
+rated 3.5 and ``#stars:>3.4`` finds books rated 3.5 or higher.
 
-You can search for books that have a format of a certain size like this:
+You can search for books by size like this. Note that the size of a book is
+the size of its largest format. The suffixes ``K``, ``M`` and ``G`` multiply
+the number by 1,024, 1,048,576 and 1,073,741,824 bytes respectively:
 
-    * ``size:>1.1M`` will find books with a format larger than 1.1MB
-    * ``size:<=1K``  will find books with a format smaller than or equal to 1KB
+    * ``size:>1.1M`` will find books whose largest format is larger than 1.1 MiB
+    * ``size:<=1K``  will find books whose largest format is smaller than or equal to 1 KiB, as well as books with no formats
 
 You can search for the number of items in multiple-valued fields such as tags using the character ``#`` then using the same syntax as numeric fields. For example, to find all books with more than 4 tags use ``tags:#>4``. To find all books with exactly 10 tags use ``tags:#=10``.
 
@@ -502,6 +524,9 @@ Series indices are searchable. For the standard series, the search name is ``ser
 custom series columns, use the column search name followed by _index. For example, to search the indices for a
 custom series column named ``#my_series``, you would use the search name ``#my_series_index``.
 Series indices are numbers, so you can use the relational operators described above.
+Books that are not in a series still have a standard series index (usually 1), so for example ``series_index:1``
+also finds books with no series. To find books numbered 1 in a series use ``series:true and series_index:1``.
+To find books that are not in any series use ``series:false``.
 
 *Saved searches*
 
@@ -529,10 +554,18 @@ You can search for the absence or presence of a value for a field using "true" a
 
 *Yes/no custom columns*
 
-Searching Yes/no custom columns for ``false``, ``empty``, or ``blank`` will find all books
+When Yes/no columns have three values (the default, see :guilabel:`Preferences->Behavior`),
+searching Yes/no custom columns for ``false``, ``empty``, or ``blank`` will find all books
 with undefined values in the column. Searching for ``true`` will find all books that do not have undefined
 values in the column. Searching for ``yes`` or ``checked`` will find all books with ``Yes`` in the column.
-Searching for ``no`` or ``unchecked`` will find all books with ``No`` in the column. Note that the words ``yes``, ``no``, ``blank``, ``empty``, ``checked`` and ``unchecked`` are translated; you can use either the current language's equivalent word or the English word. The words ``true`` and ``false`` and the special values ``_yes``, ``_no``, and ``_empty`` are not translated.
+Searching for ``no`` or ``unchecked`` will find all books with ``No`` in the column.
+
+When Yes/no columns have only two values, an undefined value is treated as ``No``.
+Searching for ``true``, ``yes`` or ``checked`` will find all books with ``Yes`` in the column.
+Searching for ``false``, ``no`` or ``unchecked`` will find all books with ``No`` or an undefined value in the column.
+Searching for ``empty`` or ``blank`` will find no books.
+
+Note that the words ``yes``, ``no``, ``blank``, ``empty``, ``checked`` and ``unchecked`` are translated; you can use either the current language's equivalent word or the English word. The words ``true`` and ``false`` and the special values ``_yes``, ``_no``, and ``_empty`` are not translated.
 
 *Identifiers*
 
@@ -544,6 +577,7 @@ Identifiers (e.g., ISBN, DOI, LCCN, etc.) use an extended syntax. An identifier 
     * ``identifiers:=123456789`` will search for books with any type having a value equal to `123456789`.
     * ``identifiers:=isbn:`` and ``identifiers:isbn:true`` will find books with a type equal to ISBN having any value
     * ``identifiers:=isbn:false`` will find books with no type equal to ISBN.
+    * ``identifiers:~^is:true`` will find books with a type starting with `is`, ``identifiers:~^is:false`` will find books with no such type.
     * ``identifiers:=isbn:123`` will find books with a type equal to ISBN having a value containing `123`.
     * ``identifiers:=isbn:=123456789`` will find books with a type equal to ISBN having a value equal to `123456789`.
     * ``identifiers:i:1`` will find books with a type containing an `i` having a value containing a `1`.
@@ -573,9 +607,10 @@ The ``template`` is any valid calibre template language template. The ``search t
 Examples:
 
   * ``template:"program: connected_device_name('main')#@#:t:kindle"`` -- is true when the ``kindle`` device is connected.
-  * ``template:"program: select(formats_sizes(), 'EPUB')#@#:n:>1000000"`` -- finds books with EPUB files larger than 1 MB.
+  * ``template:"program: select(formats_sizes(), 'EPUB')#@#:n:>1000000"`` -- finds books with EPUB files larger than 1,000,000 bytes.
   * ``template:"program: select(formats_modtimes('iso'), 'EPUB')#@#:d:>10daysago"`` -- finds books with EPUB files newer than 10 days ago.
-  * ``template:"""program: book_count('tags:^"' & $series & '"', 0) != 0#@#:n:1"""`` -- finds all books containing the series name in the tags. This example uses super-quoting because the template uses both single quotes (``'``) and double quotes (``"``) when constructing the search expression.
+  * ``template:"""program: book_count('tags:^"' & $series & '"', 0) != 0#@#:n:1"""`` -- finds all books whose series name is contained in a tag of any book in the library. Note that :ref:`ff_book_count` searches the whole library, so a book can match even if only another book has a tag containing its series name. This example uses super-quoting because the template uses both single quotes (``'``) and double quotes (``"``) when constructing the search expression.
+  * ``template:"program: for tag in $tags: if tag == $series then return '1' fi rof; '0'#@#:n:1"`` -- finds all books that have their own series name as one of their tags. The comparison is exact, so it works even if the series name contains a comma.
 
 You can build template search queries easily using the :guilabel:`Advanced search dialog` accessed by clicking the button |sbi|. You can test templates on specific books using the calibre :guilabel:`Template tester`, which can be added to the toolbars or menus via :guilabel:`Preferences->Toolbars & menus`. It can also be assigned a keyboard shortcut via :guilabel:`Preferences->Shortcuts`.
 
@@ -594,7 +629,11 @@ You can build template search queries easily using the :guilabel:`Advanced searc
 Saving searches
 -----------------
 
-calibre allows you to save a frequently used search under a special name and then reuse that search with a single click. To do this, create your search either by typing it in the Search bar or using the Tag browser. Then type the name you would like to give to the search in the Saved Searches box next to the Search bar. Click the plus icon next to the saved searches box to save the search.
+calibre allows you to save a frequently used search under a special name and then reuse that search with a single click. To do this:
+
+    #. Run the search you want to save, either by typing it in the Search bar or using the Tag browser.
+    #. Click the :guilabel:`Saved searches` button next to the Search bar and choose :guilabel:`Add Saved search`.
+    #. Enter a name for the search, check the search expression and click :guilabel:`OK`.
 
 Now you can access your saved search in the Tag browser under :guilabel:`Saved searches`. A single click will allow you to reuse any arbitrarily complex search easily, without needing to re-create it.
 
@@ -614,8 +653,9 @@ they will be automatically indexed in the background. This search
 allows you to quickly find all books that contain a word or combination of
 words. You can even search for words that occur near other words, as shown in
 the examples in the search popup window. Note that this search tool will find only one
-occurrence of the search query in a particular book, not list every occurrence,
+occurrence of the search query in each format of a particular book, not list every occurrence,
 for that it is best to search inside the book using the calibre :guilabel:`E-book viewer`.
+Identical matches from different formats of a book are shown only once.
 
 You can re-index an individual book by right clicking on the :guilabel:`Book
 details panel` in calibre and choosing :guilabel:`Re-index this book for full
@@ -652,18 +692,25 @@ the configuration dialog, you can specify a regular expression that calibre
 will use to try and guess metadata from the names of e-book files that you add
 to the library. The default regular expression is::
 
-    title - author
+    (?P<title>.+) - (?P<author>[^_]+)
 
-that is, it assumes that all characters up to the first ``-`` are the title of
-the book and subsequent characters are the author of the book. For example, the
-filename::
+that is, the last `` - `` (space, hyphen, space) separates the title of the
+book from the author of the book. A hyphen inside a word remains part of the
+title. For example, the filename::
 
     Foundation and Earth - Isaac Asimov.txt
 
-will be interpreted to have the title: Foundation and Earth and author: Isaac Asimov
+will be interpreted to have the title: Foundation and Earth and author: Isaac Asimov.
+And the filename::
+
+    Preface - Part One - Ada Writer.txt
+
+will be interpreted to have the title: Preface - Part One and author: Ada Writer
 
 .. tip::
-    If the filename does not contain the hyphen, the above regular expression will fail.
+    If the filename does not contain a hyphen surrounded by spaces, the above
+    regular expression will fail. For example, ``Title-Author.txt`` does not
+    match it.
 
 .. _book_details:
 
@@ -676,9 +723,12 @@ Book details
 The Book details display shows the cover and all the metadata for the currently
 selected book. It can be hidden via the :guilabel:`Layout` button in the lower
 right corner of the main calibre window. The author names shown in the Book
-details panel are click-able, they will by default take you to the Wikipedia
-page for the author.  This can be customized by right clicking on the author
-name and selecting Manage this author.
+details panel are click-able, they will by default search for the author on
+Goodreads. This can be changed with the :guilabel:`Clicking on author names
+should` setting in :guilabel:`Preferences->Interface->Look & feel->Book details`. You can
+also set a link for an individual author by right clicking on the author name
+and selecting Manage this author, this link is shown as a separate icon next to
+the author name.
 
 Similarly, if you download metadata for the book, the Book details panel will
 automatically show you links pointing to the web pages for the book on Amazon,
@@ -714,7 +764,7 @@ Tag browser
 
 The Tag browser allows you to easily browse your collection by Author/Tags/Series/etc. If you click on any item in the Tag browser, for example the author name Isaac Asimov, then the list of books to the right is restricted to showing books by that author. You can click on category names as well. For example, clicking on "Series" will show you all books in any series.
 
-The first click on an item will restrict the list of books to those that contain or match the item. Continuing the above example, clicking on Isaac Asimov will show books by that author. Clicking again on the item will change what is shown, depending on whether the item has children (see sub-categories and hierarchical items below). Continuing the Isaac Asimov example, clicking again on Isaac Asimov will restrict the list of books to those not by Isaac Asimov. A third click will remove the restriction, showing all books. If you hold down the :kbd:`Ctrl` or :kbd:`Shift` keys and click on multiple items, then restrictions based on multiple items are created. For example you could hold :kbd:`Ctrl` and click on the tags History and Europe for finding books on European history. The Tag browser works by constructing search expressions that are automatically entered into the Search bar. Looking at what the Tag browser generates is a good way to learn how to construct basic search expressions.
+The first click on an item will restrict the list of books to those that contain or match the item. Continuing the above example, clicking on Isaac Asimov will show books by that author. Clicking again on the item will change what is shown, depending on whether the item has children (see sub-categories and hierarchical items below). Continuing the Isaac Asimov example, clicking again on Isaac Asimov will restrict the list of books to those not by Isaac Asimov. A third click will remove the restriction, showing all books. If you hold down the :kbd:`Ctrl` or :kbd:`Shift` keys and click on multiple items, then restrictions based on multiple items are created. Whether books must match all or just any of the items depends on the setting :guilabel:`Configure->Search type when selecting multiple items`, which defaults to :guilabel:`Match any of the items`. For example, to find books tagged with both History and Europe, choose :guilabel:`Match all of the items`, then hold :kbd:`Ctrl` and click on the tags History and Europe. With the default setting, you would also see books that have only one of those tags. The Tag browser works by constructing search expressions that are automatically entered into the Search bar. Looking at what the Tag browser generates is a good way to learn how to construct basic search expressions.
 
 Items in the Tag browser have their icons partially colored. The amount of color depends on the average rating of the books in that category. So for example if the books by Isaac Asimov have an average of four stars, the icon for Isaac Asimov in the Tag browser will be 4/5th colored. You can hover your mouse over the icon to see the average rating.
 
@@ -726,7 +776,7 @@ You can search User categories in the same way as built-in categories, by clicki
     3. "everything not matching an item in the category" shown by a single red minus sign.
     4. "everything not matching an item in the category or its sub-categories" shown by two red minus signs.
 
-It is also possible to create hierarchies inside some of the text categories such as tags, series, and custom columns. These hierarchies show with the small triangle, permitting the sub-items to be hidden. To use hierarchies of items in a category, you must first go to :guilabel:`Preferences->Interface->Look & feel` and enter the category name(s) into the "Categories with hierarchical items" field. Once this is done, items in that category that contain periods will be shown using the small triangle. For example, assume you create a custom column called "Genre" and indicate that it contains hierarchical items. Once done, items such as Mystery.Thriller and Mystery.English will display as Mystery with the small triangle next to it. Clicking on the triangle will show Thriller and English as sub-items. See :ref:`Managing subgroups of books, for example "genre" <subgroups-tutorial>` for more information.
+It is also possible to create hierarchies inside some of the text categories such as tags, series, and custom columns. These hierarchies show with the small triangle, permitting the sub-items to be hidden. To use hierarchies of items in a category, you must first go to :guilabel:`Preferences->Interface->Look & feel->Tag browser->Hierarchy and searching`, check each category you want to display as a hierarchy, and apply the changes. Once this is done, items in that category that contain periods will be shown using the small triangle. Note that hierarchies are only displayed when the Tag browser is set to sort items by name, which you can change via the :guilabel:`Configure` button at the bottom of the Tag browser. Other sort orders display the items as a flat list. You can choose a separator other than the period for each hierarchical category, for example ``/``, if the names of the items contain periods. For example, assume you create a custom column called "Genre" and indicate that it contains hierarchical items. Once done, items such as Mystery.Thriller and Mystery.English will display as Mystery with the small triangle next to it. Clicking on the triangle will show Thriller and English as sub-items. See :ref:`Managing subgroups of books, for example "genre" <subgroups-tutorial>` for more information.
 
 Hierarchical items (items with children) use the same four 'click-on' searches as User categories. Items that do not have children use two of the searches: "everything matching" and "everything not matching".
 
@@ -763,8 +813,10 @@ To choose icons for values in categories, right-click on a value then choose `Ma
     program:
       if substr($value, 0, 7) == 'History' then 'flower.png' fi
 
-  If a template returns the empty string (``''``) then the category icon will be used. If the template
-  returns a file name that doesn't exist then no icon is displayed.
+  If a template returns the empty string (``''``) then the category icon will be used. The category
+  icon is also used if the template returns the name of a file that doesn't exist or that cannot be
+  loaded as an image. If an expected icon is missing, check the file name returned by the template
+  and the image in the :file:`tb_icons/template_icons` folder.
 
 * `Use the category icon as the default`. This option specifies that the icon used for the category should be used for any value that doesn't otherwise have an icon. Selecting this option removes any template icon specification.
 
@@ -870,6 +922,8 @@ There are two choices for where the Quickview information appears:
 You can move the window from docked to undocked as desired using the "Dock/Undock" button.
 
 The Quickview panel can be left open permanently, in which case it follows movements on the book list. For example, if you click in the calibre library view on a category column (tags, series, publisher, authors, etc.) for a book, the Quickview window contents will change to show you in the left-hand side panel the values in that category for the selected book (e.g., the tags for that book). The first item in that list will be selected, and Quickview will show you on the right-hand side panel all the books in your library that use that value. Click on a different value in the left-hand panel to see the books with that different value.
+
+Press :kbd:`Shift+S` to search the main book list for the item selected in the left-hand panel of the Quickview window. If the current Virtual library or additional restriction hides any of the matching books, they are cleared so that all matching books are shown.
 
 Double-click on a book in the Quickview window to select that book in the library view. This will also change the items display in the QuickView window (the left-hand panel) to show the items in the newly-selected book.
 
@@ -1018,7 +1072,7 @@ calibre has several keyboard shortcuts to save you time and mouse movement. Thes
     * - :kbd:`Shift+Q`
       - Focus the opened Quick View panel
     * - :kbd:`Shift+S`
-      - Perform a search in the Quick View panel
+      - Search the main book list for the item selected in the Quick View panel
     * - :kbd:`F5`
       - Re-apply the current sort
     * - :kbd:`Ctrl+Q`

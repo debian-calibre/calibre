@@ -37,7 +37,9 @@ def option_parser(get_parser: Callable[[str], OptionParser], args: Sequence[str]
 %prog list_categories [options]
 
 Produce a report of the category information in the database. The
-information is the equivalent of what is shown in the Tag browser.
+information is the equivalent of what is shown in the Tag browser, except
+that user categories and saved searches are not included. To list saved
+searches, use the saved_searches command.
 '''
         )
     )
@@ -61,7 +63,7 @@ information is the equivalent of what is shown in the Tag browser.
         '--categories',
         default='',
         dest='report',
-        help=_('Comma-separated list of category lookup names. Default: all'),
+        help=_('Comma-separated list of category lookup names. User categories and saved searches are not supported. Default: all supported categories'),
     )
     parser.add_option(
         '-w',
@@ -82,7 +84,7 @@ def do_list(fields: Sequence[str], data: Sequence[Mapping[str, object]], opts: V
         for j, field in enumerate(fields):
             widths[j] = max(widths[j], len(field), len(str(i[field])))
 
-    screen_width = geometry()[0]
+    screen_width = opts.width if opts is not None and opts.width > 0 else geometry()[0]
     if not screen_width:
         screen_width = 80
     field_width = screen_width // len(fields)
@@ -160,7 +162,8 @@ def main(opts: Values, args: list[str], dbctx: DBContext) -> int:
             is_rating = category_metadata(category)['datatype'] == 'rating'  # ty: ignore[not-subscriptable]
             for tag in category_data[category]:
                 if is_rating:
-                    tag.name = str(len(tag.name))
+                    # The name is a string of stars, where the last one can be a half star
+                    tag.name = fmtr(len(tag.name) - 0.5 * tag.name.count('⯨'))
                 data.append({
                     'category': category,
                     'tag_name': tag.name,

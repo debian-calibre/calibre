@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-META" "1" "децембар 04, 2026" "9.20.0" "calibre"
+.TH "EBOOK-META" "1" "децембар 18, 2026" "9.21.0" "calibre"
 .SH NAME
 ebook-meta \- ebook-meta
 .INDENT 0.0
@@ -42,13 +42,25 @@ ebook\-meta ebook_file [options]
 .sp
 Read/Write metadata from/to e\-book files.
 .sp
-Supported formats for reading metadata: azw, azw1, azw3, azw4, cb7, cbc, cbr, cbz, chm, docx, epub, fb2, fbz, html, htmlz, imp, kepub, lit, lrf, lrx, mobi, odt, oebzip, opf, pdb, pdf, pml, pmlz, pobi, prc, rar, rb, rtf, snb, tpz, txt, txtz, updb, zip
+Supported formats for reading metadata: azw, azw1, azw3, azw4, cb7, cbc, cbr, cbz, chm, djv, djvu, docx, epub, fb2, fbz, html, htmlz, imp, kepub, lit, lrf, lrx, mobi, odt, oebzip, opf, pdb, pdf, pml, pmlz, pobi, prc, rar, rb, rtf, snb, tpz, txt, txtz, updb, zip
 .sp
 Supported formats for writing metadata: azw, azw1, azw3, azw4, docx, epub, fb2, fbz, htmlz, kepub, lrf, mobi, odt, pdb, pdf, prc, rtf, tpz, txtz
 .sp
 Different file types support different kinds of metadata. If you try to set
 some metadata on a file type that does not support it, the metadata will be
 silently ignored.
+.sp
+To remove the comments, publisher, series, rating, tags, book producer,
+language or published date from a file, set them to an empty value, for
+example: \fB\-\-tags \(dq\(dq\fP\&. Not all file types support removing every field.
+.sp
+Note that if an OPF file with the same base name as the e\-book file is present
+in the same folder, for example book.opf next to book.epub, the metadata from
+it takes precedence over the metadata embedded in the e\-book file. This applies
+when writing metadata as well, so changing one field can cause metadata from
+that OPF file to be written into the e\-book file. To read or edit only the
+embedded metadata, work on a copy of the e\-book file in a folder without the
+matching OPF file.
 .sp
 Whenever you pass arguments to \fBebook\-meta\fP that have spaces in them, enclose the arguments in quotation marks. For example: \(dq/some path/with spaces\(dq
 .SH OPCIJE
@@ -95,12 +107,12 @@ For formats like EPUB that use a \fB\(dq\fPdefault cover\fB\(dq\fP of the first 
 .INDENT 0.0
 .TP
 .B \-\-from\-opf
-Read metadata from the specified OPF file and use it to set metadata in the e\-book. Metadata specified on the command line will override metadata read from the OPF file
+Read metadata from the specified OPF file and use it to set metadata in the e\-book. Metadata specified on the command line will override metadata read from the OPF file. Note that tags from the OPF file are merged with the existing tags in the e\-book. To replace the existing tags, specify the complete list of tags with \fB\-\-tags\fP as well.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-get\-cover
-Get the cover from the e\-book and save it at as the specified file.
+Get the cover from the e\-book and save it as the specified file. If the e\-book has no cover, a message is printed and the specified file is not created or modified.
 .UNINDENT
 .INDENT 0.0
 .TP

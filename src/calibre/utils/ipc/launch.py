@@ -19,20 +19,13 @@ if TYPE_CHECKING:
 
 if iswindows:
     try:
-        windows_null_file = open(os.devnull, 'wb')  # ruff: ignore[open-file-with-context-handler]
+        windows_null_file = open(os.devnull, 'wb')  # ruff: ignore[open-file-without-context-manager]
     except Exception:
         raise RuntimeError(
             'NUL file missing in windows. This indicates a'
             ' corrupted windows. You should contact Microsoft'
             ' for assistance and/or follow the steps described here: https://bytes.com/topic/net/answers/264804-compile-error-null-device-missing'
         )
-
-
-def renice(niceness: int) -> None:
-    try:
-        os.nice(niceness)
-    except Exception:
-        pass
 
 
 def macos_viewer_bundle_path() -> str:

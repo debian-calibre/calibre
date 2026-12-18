@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-08 13:52+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:37+0000\n"
 "Last-Translator: Junghee Lee <daemul72@gmail.com>, 2022,2026\n"
 "Language-Team: Korean (http://app.transifex.com/calibre/calibre/language/ko/)\n"
@@ -89,8 +89,11 @@ msgid ""
 "``CALIBRE_OVERRIDE_DATABASE_PATH`` - allows you to specify the full path to "
 "metadata.db. Using this variable you can have metadata.db be in a location "
 "other than the library folder. Useful if your library folder is on a "
-"networked drive that does not support file locking."
-msgstr "``CALIBRE_OVERRIDE_DATABASE_PATH`` - metadata.db의 전체 경로를 지정할 수 있습니다. 이 변수를 사용하면 metadata.db를 라이브러리 폴더가 아닌 다른 위치에 둘 수 있습니다. 라이브러리 폴더가 파일 잠금을 지원하지 않는 네트워크 드라이브에 있는 경우에 유용합니다."
+"networked drive that does not support file locking. Note that the existing "
+"metadata.db is not moved or copied, you must do that yourself, otherwise a "
+"new, empty database is created. Switching libraries is disabled while this "
+"variable is set."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/customize.rst:42
 msgid ""
@@ -141,9 +144,11 @@ msgstr "``CALIBRE_USE_SYSTEM_THEME`` - 기본적으로 Linux에서 캘리버는 
 
 #: ../../../__w/calibre/calibre/manual/customize.rst:54
 msgid ""
-"``CALIBRE_SHOW_DEPRECATION_WARNINGS`` - causes calibre to print deprecation "
-"warnings to stdout. Useful for calibre developers."
-msgstr "``CALIBRE_SHOW_DEPRECATION_WARNINGS`` - 캘리버가 stdout에 사용 중단 경고를 출력하도록 합니다. 캘리버 개발자에게 유용합니다."
+"``CALIBRE_SHOW_DEPRECATION_WARNINGS`` - leaves the handling of deprecation "
+"warnings to Python's warning filters, instead of calibre ignoring them. "
+"Warnings that are displayed normally go to stderr. Useful for calibre "
+"developers."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/customize.rst:55
 msgid ""

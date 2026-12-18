@@ -15,6 +15,7 @@ from calibre.constants import config_dir
 from calibre.db.notes.connect import hash_data
 from calibre.ebooks.metadata.meta import get_metadata
 from calibre.srv.tests.base import LibraryBaseTest
+from calibre.srv.utils import encode_name
 from calibre.utils.localization import _
 from calibre.utils.resources import get_image_path as I
 from polyglot.binary import as_base64_bytes
@@ -48,6 +49,17 @@ def make_request(
     return r, data
 
 
+class Prefs(dict):
+    # Use the defaults for everything not set here, without changing the
+    # preferences of the user running the tests
+    def __init__(self, fallback: Mapping[str, object], **kw: object) -> None:
+        super().__init__(**kw)
+        self.fallback = fallback
+
+    def __missing__(self, key: str) -> object:
+        return self.fallback[key]
+
+
 def gui_tag_browser_tags(library_path: str, folders_first_values: tuple[bool, ...]) -> list[list[tuple[str, list[str]]]]:
     # Runs in a worker process, see ContentTest.test_tag_browser_folders_first()
     from calibre.gui2 import config, ensure_app, gprefs
@@ -57,17 +69,6 @@ def gui_tag_browser_tags(library_path: str, folders_first_values: tuple[bool, ..
 
     init_env()
     ensure_app()
-
-    class Prefs(dict):
-        # Use the defaults for everything not set here, without changing the
-        # preferences of the user running the tests
-        def __init__(self, fallback: Mapping[str, object], **kw: object) -> None:
-            super().__init__(**kw)
-            self.fallback = fallback
-
-        def __missing__(self, key: str) -> object:
-            return self.fallback[key]
-
     model.config = Prefs(config, sort_tags_by='name')
     prefs = Prefs(gprefs, tags_browser_collapse_at=0, tag_browser_folders_first=False)
     db = legacy_db(library_path)
@@ -83,6 +84,37 @@ def gui_tag_browser_tags(library_path: str, folders_first_values: tuple[bool, ..
     finally:
         db.close()
     return ans
+
+
+def gui_tag_browser_tree(library_path: str, categories: tuple[str, ...]) -> tuple[dict[str, list], dict[str, list]]:
+    # Runs in a worker process, see ContentTest.test_tag_browser_hierarchy_separators()
+    from calibre.gui2 import config, ensure_app, gprefs
+    from calibre.gui2.tag_browser import model
+    from calibre.library import db as legacy_db
+    from calibre.utils.run_tests import init_env
+
+    init_env()
+    ensure_app()
+    model.config = Prefs(config, sort_tags_by='name')
+    prefs = Prefs(gprefs, tags_browser_collapse_at=0, tag_browser_folders_first=False)
+    db = legacy_db(library_path)
+    m = model.TagsModel(None, prefs)
+
+    def tree(node: model.TagTreeItem) -> list:
+        # Partitions are shown as *
+        return [('*' if c.type == model.TagTreeItem.CATEGORY else c.tag.name, tree(c)) for c in node.children]
+
+    def trees() -> dict[str, list]:
+        return {c.category_key: tree(c) for c in m.root_item.children if c.category_key in categories}
+
+    try:
+        m.set_database(db)
+        ans = trees()
+        prefs['tags_browser_collapse_at'], prefs['tags_browser_partition_method'] = 2, 'partition'
+        m.reread_collapse_model({})
+        return ans, trees()
+    finally:
+        db.close()
 
 
 class ContentTest(LibraryBaseTest):
@@ -278,6 +310,126 @@ class ContentTest(LibraryBaseTest):
 
     # }}}
 
+    def test_tag_browser_hierarchy_separators(self) -> None:  # {{{
+        "Test hierarchical categories whose levels are not separated by periods"
+        from calibre.utils.ipc.simple_worker import fork_job
+
+        with self.create_server() as server:
+            db = server.handler.router.ctx.library_broker.get(None)
+            db.set_pref('categories_using_hierarchy', ['tags', 'series'])
+            db.set_pref('categories_hierarchy_separators', {'tags': ' / '})
+            db.set_field('tags', {1: ['FICTION / Fantasy / Urban', 'U.S.A.'], 2: ['FICTION / Mystery', 'FICTION', 'A/B'], 3: ['FICTION /Bad']})
+            db.set_field('series', {1: 'S.T'})
+            db.set_pref('user_categories', {'UC': [['FICTION / Mystery', 'tags', 0]]})
+            expected = {
+                'tags': [
+                    ('A/B', []),
+                    ('FICTION', [('Fantasy', [('Urban', [])]), ('Mystery', [])]),
+                    ('FICTION /Bad', []),
+                    ('U.S.A.', []),
+                ],
+                # Series sort on their sort value, 'Series One, A'
+                'series': [('S', [('T', [])]), ('A Series One', [])],
+                '@UC': [('FICTION', [('Mystery', [])])],
+            }
+            conn = server.connect()
+
+            items: dict = {}
+
+            def tree(node: dict) -> list:
+                # Partitions are shown as *
+                return [('*' if items[c['id']].get('is_category') else items[c['id']]['name'], tree(c)) for c in node['children']]
+
+            def server_trees(categories: tuple[str, ...], **q: str) -> dict[str, list]:
+                nonlocal items
+                query = {'library_id': db.server_library_id, 'sort_tags_by': 'name'} | q
+                r, data = make_request(conn, '/interface-data/tag-browser?' + urlencode(query), prefix='')
+                self.ae(r.status, OK)
+                items = data['item_map']
+                return {items[c['id']]['category']: tree(c) for c in data['root']['children'] if items[c['id']]['category'] in categories}
+
+            self.ae(expected, server_trees(tuple(expected), partition_method='disable'))
+            # Partitioning must not split the children of a hierarchical item
+            partitioned = {
+                'tags': [
+                    ('*', [('A/B', []), ('FICTION', [('Fantasy', [('Urban', [])]), ('Mystery', [])])]),
+                    ('*', [('FICTION /Bad', []), ('U.S.A.', [])]),
+                ]
+            }
+            res, gui_partitioned = fork_job('calibre.srv.tests.ajax', 'gui_tag_browser_tree', args=(self.library_path, tuple(expected)), no_output=True)[
+                'result'
+            ]
+            self.ae(partitioned['tags'], gui_partitioned['tags'])
+            self.ae(partitioned, server_trees(('tags',), partition_method='partition', collapse_at='2'))
+            self.ae(expected, res)
+
+            # The old category browsing API
+            r, data = make_request(conn, '/category/' + encode_name('tags'))
+            self.ae(r.status, OK)
+            self.ae(['FICTION'], [x['name'] for x in data['subcategories']])
+            self.ae({'A/B', 'FICTION', 'FICTION /Bad', 'U.S.A.'}, {x['name'] for x in data['items']})
+            r, data = make_request(conn, data['subcategories'][0]['url'], prefix='')
+            self.ae(r.status, OK)
+            self.ae(['Fantasy'], [x['name'] for x in data['subcategories']])
+            # Fantasy has no books of its own, so it is only a sub category
+            self.ae([('Mystery', False)], [(x['name'], x['has_children']) for x in data['items']])
+            r, data = make_request(conn, data['subcategories'][0]['url'], prefix='')
+            self.ae(r.status, OK)
+            self.ae(['Tags', 'FICTION', 'Fantasy'], data['category_name'])
+            self.ae(['Urban'], [x['name'] for x in data['items']])
+
+            # The separators are sent to the browser, for completion when editing
+            r, data = make_request(conn, '/interface-data/books-init?' + urlencode({'library_id': db.server_library_id}), prefix='')
+            self.ae(r.status, OK)
+            self.ae({'tags': ' / ', 'series': '.'}, data['hierarchy_separators'])
+
+    # }}}
+
+    def test_init_data_offset(self) -> None:  # {{{
+        "Test loading a page of books other than the first with the initial data"
+        with self.create_server() as server:
+            conn = server.connect()
+            r, data = make_request(conn, '/interface-data/books-init?sort=id.asc&num=5', prefix='')
+            all_ids = data['search_result']['book_ids']
+            self.assertGreater(len(all_ids), 2)
+            for endpoint in ('books-init', 'init'):
+                r, data = make_request(conn, f'/interface-data/{endpoint}?sort=id.asc&num=1&offset=1', prefix='')
+                self.ae(r.status, OK)
+                self.ae(data['search_result']['offset'], 1)
+                self.ae(data['search_result']['book_ids'], all_ids[1:2])
+                self.ae(set(data['metadata']), {str(all_ids[1])})
+                r, data = make_request(conn, f'/interface-data/{endpoint}?offset=x', prefix='')
+                self.ae(r.status, 400)
+
+    # }}}
+
+    def test_tag_browser_value_icon_templates(self) -> None:  # {{{
+        "Test that value icon templates get the count and average rating including children"
+        from calibre.db.constants import TEMPLATE_ICON_INDICATOR
+        from calibre.srv.metadata import get_gprefs
+
+        gprefs = get_gprefs()
+        old_value_icons = gprefs.get('tags_browser_value_icons')
+        gprefs['tags_browser_value_icons'] = {'tags': {TEMPLATE_ICON_INDICATOR: ('{count}-{avg_rating}.png', False)}}
+        try:
+            with self.create_server() as server:
+                db = server.handler.router.ctx.library_broker.get(None)
+                db.set_pref('categories_using_hierarchy', ['tags'])
+                db.set_field('tags', {1: ['Fiction.Mystery'], 2: ['Fiction.Romance'], 3: ['Fiction']})
+                db.set_field('rating', {1: 4, 2: 8, 3: None})
+                query = {'library_id': db.server_library_id, 'sort_tags_by': 'name', 'partition_method': 'disable'}
+                r, data = make_request(server.connect(), '/interface-data/tag-browser?' + urlencode(query), prefix='')
+                self.ae(r.status, OK)
+                icons = {x['name']: x.get('value_icon') for x in data['item_map'].values() if x.get('category') == 'tags' and not x.get('is_category')}
+                self.ae(icons, {'Fiction': 'template_icons/3-3.0.png', 'Mystery': 'template_icons/1-2.0.png', 'Romance': 'template_icons/1-4.0.png'})
+        finally:
+            if old_value_icons is None:
+                del gprefs['tags_browser_value_icons']
+            else:
+                gprefs['tags_browser_value_icons'] = old_value_icons
+
+    # }}}
+
     def test_ajax_categories(self) -> None:  # {{{
         "Test /ajax/categories and /ajax/search"
         with self.create_server() as server:
@@ -331,7 +483,7 @@ class ContentTest(LibraryBaseTest):
                 category_icons = dict(old_category_icons)
                 category_icons['#enum'] = icon_name
                 gprefs['tags_browser_category_icons'] = category_icons
-                srv_metadata._icon_map = None
+                srv_metadata.icon_map.cache_clear()
                 conn = server.connect()
                 request = partial(make_request, conn, prefix='')
                 r, data = request('/interface-data/books-init?num=1')
@@ -392,7 +544,7 @@ class ContentTest(LibraryBaseTest):
                 self.ae(tag_items['Mystery']['search'], 'tags:"=.Fiction.Mystery"')
             finally:
                 gprefs['tags_browser_category_icons'] = old_category_icons
-                srv_metadata._icon_map = None
+                srv_metadata.icon_map.cache_clear()
                 try:
                     os.remove(icon_path)
                 except OSError:
@@ -511,6 +663,89 @@ class ContentTest(LibraryBaseTest):
             ae(set(map(int, data['snippets'])), {1})
 
             # Not going test legacy and opds as they are too painful
+
+    # }}}
+
+    def test_user_virtual_libraries(self) -> None:  # {{{
+        "Test that virtual libraries defined by users in their session data are used by all end points"
+        with self.create_server(auth=True, auth_mode='basic') as server:
+            db = server.handler.router.ctx.library_broker.get(None)
+            lid = db.server_library_id
+            db.set_pref('virtual_libraries', {'12': 'id:1 or id:2', 'clash': 'id:3'})
+            db.set_field('tags', {1: ['one'], 2: ['two'], 3: ['three']})
+            um = server.handler.ctx.user_manager
+            um.add_user('u', 'test')
+            um.add_user('other', 'test')
+            um.add_user('restricted', 'test', restriction={'library_restrictions': {os.path.basename(db.backend.library_path): 'not id:2'}})
+            conn = server.connect()
+            ae = self.assertEqual
+
+            def r(path: str, username: str = 'u', method: str = 'GET', data: bytes | None = None) -> ResponseData:
+                resp, ans = make_request(conn, path, username=username, password='test', prefix='', method=method, data=data)
+                ae(resp.status, OK, ans)
+                return ans
+
+            def set_vls(*items: tuple[str, str, str], username: str = 'u') -> None:
+                vls = [{'library_id': lid, 'name': name, 'search': search, 'vl': base} for name, search, base in items]
+                vls.append({'library_id': 'other library', 'name': 'other', 'search': 'id:1', 'vl': ''})
+                r('/interface-data/set-session-data', username=username, method='POST', data=json.dumps({'saved_virtual_libraries': vls}).encode())
+
+            def books(vl: str, username: str = 'u', search: str = '') -> set[int]:
+                q = urlencode({'library_id': lid, 'vl': vl, 'search': search})
+                return set(r('/interface-data/get-books?' + q, username=username)['search_result']['book_ids'])
+
+            def tags(vl: str, username: str = 'u') -> set[str]:
+                q = urlencode({'library_id': lid, 'vl': vl})
+                return {x['name'] for x in r('/interface-data/browse-field/tags?' + q, username=username)['items']}
+
+            set_vls(('mine', 'id:2 or id:3', '12'), ('clash', 'id:1', ''), ('ref', '', '12'), ('tmpl', 'template:"program: 1"#@#:n:=1', ''))
+            ae(books('mine'), {2})
+            ae(books('ref'), {1, 2})
+            ae(books('other'), {1, 2, 3})  # virtual library of another library
+            # User defined virtual libraries take precedence
+            ae(books('clash'), {1})
+            ae(books('clash', username='other'), {3})
+            ae(books('mine', username='other'), {1, 2, 3})
+            # Templates are not allowed in search expressions from users
+            ae(books('tmpl'), set())
+            ae(tags('mine'), {'two'})
+            ae(r('/ajax/search?' + urlencode({'library_id': lid, 'vl': 'mine'}))['book_ids'], [2])
+            sr = r('/interface-data/get-books?' + urlencode({'library_id': lid, 'vl': 'ref', 'search': 'id:1'}))['search_result']
+            ae((sr['book_ids'], sr['num_books_without_search']), ([1], 2))
+            categories = r('/interface-data/tag-browser?' + urlencode({'library_id': lid, 'vl': 'mine'}))
+            ae({x['name'] for x in categories['item_map'].values() if x.get('category') == 'tags' and not x.get('is_category')}, {'two'})
+
+            # A user virtual library whose base no longer exists matches no books
+            set_vls(('gone', '', 'deleted from library'))
+            ae(books('gone'), set())
+
+            # Full text search is restricted to the virtual library
+            def fake_fts_search(query: str, restrict_to_book_ids: Iterable[int] | None = None, **kwargs: object) -> Iterator[object]:
+                for book_id in sorted({1, 2, 3} if restrict_to_book_ids is None else set(restrict_to_book_ids)):
+                    yield {'book_id': book_id}
+
+            db.is_fts_enabled = lambda: True
+            db.fts_indexing_progress = lambda: (0, 0, None)
+            db.fts_search = fake_fts_search
+            set_vls(('mine', 'id:2 or id:3', '12'))
+            data = r('/fts/search?' + urlencode({'library_id': lid, 'query': 'x', 'vl': 'mine'}))
+            ae([x['book_id'] for x in data['results']], [2])
+
+            # Changing the definition is reflected immediately, including in the cached tag browser
+            tb_url = '/interface-data/tag-browser?' + urlencode({'library_id': lid, 'vl': 'mine'})
+            resp, _ = make_request(conn, tb_url, username='u', password='test', prefix='')
+            etag = resp.getheader('ETag')
+            set_vls(('mine', 'id:1', ''))
+            ae(books('mine'), {1})
+            ae(tags('mine'), {'one'})
+            resp, categories = make_request(conn, tb_url, headers={'If-None-Match': etag}, username='u', password='test', prefix='')
+            ae(resp.status, OK)
+            ae({x['name'] for x in categories['item_map'].values() if x.get('category') == 'tags' and not x.get('is_category')}, {'one'})
+
+            # User restrictions still apply
+            set_vls(('mine', 'id:1 or id:2', ''), username='restricted')
+            ae(books('mine', username='restricted'), {1})
+            ae(tags('mine', username='restricted'), {'one'})
 
     # }}}
 

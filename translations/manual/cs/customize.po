@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-12 19:09+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:37+0000\n"
 "Last-Translator: Michal Várady <miko.vaji@gmail.com>, 2026\n"
 "Language-Team: Czech (http://app.transifex.com/calibre/calibre/language/cs/)\n"
@@ -90,8 +90,11 @@ msgid ""
 "``CALIBRE_OVERRIDE_DATABASE_PATH`` - allows you to specify the full path to "
 "metadata.db. Using this variable you can have metadata.db be in a location "
 "other than the library folder. Useful if your library folder is on a "
-"networked drive that does not support file locking."
-msgstr "``CALIBRE_OVERRIDE_DATABASE_PATH`` – Umožní vám zadat úplnou cestu k metadata.db. Pomocí této proměnné můžete mít metadata.db v jiném umístění než ve složce knihovny. Užitečné, pokud je vaše složka knihovny na síťové jednotce, která nepodporuje uzamykání souboru."
+"networked drive that does not support file locking. Note that the existing "
+"metadata.db is not moved or copied, you must do that yourself, otherwise a "
+"new, empty database is created. Switching libraries is disabled while this "
+"variable is set."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/customize.rst:42
 msgid ""
@@ -142,9 +145,11 @@ msgstr "``CALIBRE_USE_SYSTEM_THEME`` - ve výchozím nastavení na Linuxu použ�
 
 #: ../../../__w/calibre/calibre/manual/customize.rst:54
 msgid ""
-"``CALIBRE_SHOW_DEPRECATION_WARNINGS`` - causes calibre to print deprecation "
-"warnings to stdout. Useful for calibre developers."
-msgstr "``CALIBRE_SHOW_DEPRECATION_WARNINGS`` – způsobí, že Calibre vytiskne varování o neschválení do stdout. Užitečné pro vývojáře Calibre."
+"``CALIBRE_SHOW_DEPRECATION_WARNINGS`` - leaves the handling of deprecation "
+"warnings to Python's warning filters, instead of calibre ignoring them. "
+"Warnings that are displayed normally go to stderr. Useful for calibre "
+"developers."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/customize.rst:55
 msgid ""

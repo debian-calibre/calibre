@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 # License: GPLv3 Copyright: 2014, Kovid Goyal <kovid at kovidgoyal.net>
 
+import re
 import sys
 from collections import Counter, defaultdict
 from typing import TYPE_CHECKING, Literal, cast, overload
@@ -62,7 +63,7 @@ class CharCounter:
 
 
 class Location:
-    __slots__ = ('elided_prefix', 'file_name', 'location_node', 'node_item', 'original_word', 'sourceline')
+    __slots__ = ('elided_prefix', 'file_name', 'in_escaped_html', 'location_node', 'node_item', 'original_word', 'sourceline')
 
     def __init__(
         self,
@@ -75,6 +76,8 @@ class Location:
         self.file_name, self.elided_prefix, self.original_word = file_name, elided_prefix, original_word
         assert location_node is not None
         self.location_node, self.node_item, self.sourceline = location_node, node_item, location_node.sourceline
+        # True if the word is in HTML markup escaped as text, such as in the OPF description
+        self.in_escaped_html = False
 
     def __repr__(self) -> str:
         return f'{self.original_word} @ {self.file_name}:{self.sourceline}'
@@ -163,6 +166,7 @@ def add_words_from_escaped_html(text: str, words: WordsMap, file_name: str, node
     for k, locs in cast('dict[tuple[str, DictionaryLocale], list[Location]]', ewords).items():
         for loc in locs:
             loc.location_node, loc.node_item = node, (False, attr)
+            loc.in_escaped_html = True
         cast('list[Location]', words[k]).extend(locs)
 
 
@@ -235,14 +239,22 @@ def count_chars_in_ncx(root: _Element, counter: CharCounter, file_name: str, boo
             count_chars_in_text(tag, 'text', counter, file_name, book_locale)
 
 
+# Tags whose text and alt/title attributes are not spell checked. The title
+# attribute of <style> and <link> names an alternate stylesheet, it is not
+# a tooltip.
 html_spell_tags = {'script', 'style', 'link'}
 
 
+def tag_is_spell_checkable(tag: _Element) -> bool:
+    return isinstance(tag.tag, str) and barename(tag.tag) not in html_spell_tags
+
+
 def read_words_from_html_tag(tag: _Element, words: WordsMap, file_name: str, parent_locale: DictionaryLocale, locale: DictionaryLocale) -> None:
-    if tag.text is not None and isinstance(tag.tag, str) and barename(tag.tag) not in html_spell_tags:
-        add_words_from_text(tag, 'text', words, file_name, locale)
-    for attr in ('alt', 'title'):
-        add_words_from_attr(tag, attr, words, file_name, locale)
+    if tag_is_spell_checkable(tag):
+        if tag.text is not None:
+            add_words_from_text(tag, 'text', words, file_name, locale)
+        for attr in ('alt', 'title'):
+            add_words_from_attr(tag, attr, words, file_name, locale)
     if tag.tail is not None and (parent := tag.getparent()) is not None:
         ptag = parent.tag
         assert isinstance(ptag, str)  # the parent of a node is always an element
@@ -251,10 +263,11 @@ def read_words_from_html_tag(tag: _Element, words: WordsMap, file_name: str, par
 
 
 def count_chars_in_html_tag(tag: _Element, counter: CharCounter, file_name: str, parent_locale: DictionaryLocale, locale: DictionaryLocale) -> None:
-    if tag.text is not None and isinstance(tag.tag, str) and barename(tag.tag) not in html_spell_tags:
-        count_chars_in_text(tag, 'text', counter, file_name, locale)
-    for attr in ('alt', 'title'):
-        count_chars_in_attr(tag, attr, counter, file_name, locale)
+    if tag_is_spell_checkable(tag):
+        if tag.text is not None:
+            count_chars_in_text(tag, 'text', counter, file_name, locale)
+        for attr in ('alt', 'title'):
+            count_chars_in_attr(tag, attr, counter, file_name, locale)
     if tag.tail is not None and (parent := tag.getparent()) is not None:
         ptag = parent.tag
         assert isinstance(ptag, str)  # the parent of a node is always an element
@@ -334,6 +347,7 @@ def get_all_words(
     get_word_count: Literal[False] = False,
     excluded_files: Collection[str] = (),
     file_words_counts: dict[str, int] | None = None,
+    honor_no_spell_check: bool = True,
 ) -> dict[tuple[str, DictionaryLocale], list[Location]]: ...
 @overload
 def get_all_words(
@@ -342,6 +356,7 @@ def get_all_words(
     get_word_count: Literal[True],
     excluded_files: Collection[str] = (),
     file_words_counts: dict[str, int] | None = None,
+    honor_no_spell_check: bool = True,
 ) -> tuple[int, dict[tuple[str, DictionaryLocale], list[Location]]]: ...
 def get_all_words(
     container: Container,
@@ -349,6 +364,7 @@ def get_all_words(
     get_word_count: bool = False,
     excluded_files: Collection[str] = (),
     file_words_counts: dict[str, int] | None = None,
+    honor_no_spell_check: bool = True,
 ) -> dict[tuple[str, DictionaryLocale], list[Location]] | tuple[int, dict[tuple[str, DictionaryLocale], list[Location]]]:
     global file_word_count
     if file_words_counts is None:
@@ -362,7 +378,7 @@ def get_all_words(
         root = container.parsed(file_name)
         # Non XML spine items (parsed into bytes or stylesheets) contain no words
         is_xml = isinstance(root, etree._Element)
-        if is_xml and root_is_excluded_from_spell_check(root):
+        if is_xml and honor_no_spell_check and root_is_excluded_from_spell_check(root):
             continue
         file_word_count = 0
         if not is_xml:
@@ -421,22 +437,61 @@ def replace(text: str | None, original_word: str | None, new_word: str, lang: st
     return text, bool(indices)
 
 
+_escaped_html_markup_pat = re.compile(r'(<[^>]*>|&[#a-zA-Z0-9]+;)')
+# Must match the attributes read by read_words_from_html()
+_escaped_html_spell_attr_pat = re.compile(r'''(\s(?:alt|title)\s*=\s*(["']))(.*?)(\2)''', re.IGNORECASE | re.DOTALL)
+
+
+def replace_in_escaped_html(text: str | None, original_word: str | None, new_word: str, lang: str) -> tuple[str, bool]:
+    """Replace words in HTML markup that is escaped as text, only in the
+    places that are spell checked, leaving tag names, other attributes and
+    entities unchanged."""
+    replaced = False
+
+    def in_text(x: str) -> str:
+        nonlocal replaced
+        x, r = replace(x, original_word, new_word, lang)
+        replaced = replaced or r
+        return x
+
+    def in_attr(m: re.Match[str]) -> str:
+        return m.group(1) + in_text(m.group(3)) + m.group(4)
+
+    parts = _escaped_html_markup_pat.split(text or '')
+    for i, part in enumerate(parts):
+        if i % 2 == 0:
+            parts[i] = in_text(part)
+        elif part.startswith('<'):
+            parts[i] = _escaped_html_spell_attr_pat.sub(in_attr, part)
+    return ''.join(parts), replaced
+
+
 def replace_word(container: Container, new_word: str, locations: Iterable[Location], locale: DictionaryLocale, undo_cache: UndoCache | None = None) -> set[str]:
     changed: set[str] = set()
+    seen: set[tuple[str, _Element, bool, str, str | None, str]] = set()
     for loc in locations:
         node = loc.location_node
         # locations are always created with a file name and node item, see add_words()
         is_attr, attr = cast('tuple[bool, str]', loc.node_item)
         file_name = cast('str', loc.file_name)
+        # replace() replaces all occurrences in the text, so process each
+        # text only once, otherwise a replacement that contains the original
+        # word would be replaced again
+        key = (file_name, node, is_attr, attr, loc.original_word, loc.elided_prefix)
+        if key in seen:
+            continue
+        seen.add(key)
         if is_attr:
             text = node.get(attr)
         else:
             text = getattr(node, attr)
         replacement = loc.elided_prefix + new_word
-        rtext, replaced = replace(text, loc.original_word, replacement, locale.langcode)
+        replacer = replace_in_escaped_html if loc.in_escaped_html else replace
+        rtext, replaced = replacer(text, loc.original_word, replacement, locale.langcode)
         if replaced:
             if undo_cache is not None:
-                undo_cache[(file_name, node, is_attr, attr)] = text
+                # Keep the original text if the node was already changed
+                undo_cache.setdefault((file_name, node, is_attr, attr), text)
             if is_attr:
                 node.set(attr, rtext)
             else:

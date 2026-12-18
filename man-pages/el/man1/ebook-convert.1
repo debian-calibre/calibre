@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-CONVERT" "1" "Δεκεμβρίου 04, 2026" "9.20.0" "calibre"
+.TH "EBOOK-CONVERT" "1" "Δεκεμβρίου 18, 2026" "9.21.0" "calibre"
 .SH NAME
 ebook-convert \- ebook-convert
 .INDENT 0.0
@@ -68,10 +68,6 @@ Below are the options that are common to all conversion, followed by the
 options specific to every input and output format.
 .INDENT 0.0
 .IP \(bu 2
-ΠΑΡΑΜΕΤΡΟΙ ΕΙΣΑΓΩΓΗΣ
-.IP \(bu 2
-ΠΑΡΑΜΕΤΡΟΙ ΕΞΑΓΩΓΗΣ
-.IP \(bu 2
 ΟΨΗ ΚΑΙ ΑΙΣΘΗΣΗ
 .IP \(bu 2
 ΕΥΡΕΤΙΚΉ ΕΠΕΞΕΡΓΑΣΊΑ
@@ -85,6 +81,90 @@ options specific to every input and output format.
 ΜΕΤΑΔΕΔΟΜΕΝΑ
 .IP \(bu 2
 ΑΠΟΣΦΑΛΜΑΤΩΣΗ
+.IP \(bu 2
+AZW4 Input Options
+.IP \(bu 2
+CHM Input Options
+.IP \(bu 2
+Comic Input Options
+.IP \(bu 2
+DJVU Input Options
+.IP \(bu 2
+DOCX Input Options
+.IP \(bu 2
+EPUB Input Options
+.IP \(bu 2
+FB2 Input Options
+.IP \(bu 2
+HTLZ Input Options
+.IP \(bu 2
+HTML Input Options
+.IP \(bu 2
+LIT Input Options
+.IP \(bu 2
+LRF Input Options
+.IP \(bu 2
+MOBI Input Options
+.IP \(bu 2
+ODT Input Options
+.IP \(bu 2
+PDB Input Options
+.IP \(bu 2
+PDF Input Options
+.IP \(bu 2
+PML Input Options
+.IP \(bu 2
+RB Input Options
+.IP \(bu 2
+RTF Input Options
+.IP \(bu 2
+Recipe Input Options
+.IP \(bu 2
+SNB Input Options
+.IP \(bu 2
+TCR Input Options
+.IP \(bu 2
+TXT Input Options
+.IP \(bu 2
+AZW3 Output Options
+.IP \(bu 2
+DOCX Output Options
+.IP \(bu 2
+EPUB Output Options
+.IP \(bu 2
+FB2 Output Options
+.IP \(bu 2
+HTML Output Options
+.IP \(bu 2
+HTMLZ Output Options
+.IP \(bu 2
+KEPUB Output Options
+.IP \(bu 2
+LIT Output Options
+.IP \(bu 2
+LRF Output Options
+.IP \(bu 2
+MOBI Output Options
+.IP \(bu 2
+OEB Output Options
+.IP \(bu 2
+PDB Output Options
+.IP \(bu 2
+PDF Output Options
+.IP \(bu 2
+PML Output Options
+.IP \(bu 2
+RB Output Options
+.IP \(bu 2
+RTF Output Options
+.IP \(bu 2
+SNB Output Options
+.IP \(bu 2
+TCR Output Options
+.IP \(bu 2
+TXT Output Options
+.IP \(bu 2
+TXTZ Output Options
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -111,89 +191,13 @@ List builtin recipe names. You can create an e\-book from a builtin recipe like 
 .B \-\-version
 δείξε τον αριθμό έκδοσης του προγράμματος και κλείσε
 .UNINDENT
-.SH ΠΑΡΑΜΕΤΡΟΙ ΕΙΣΑΓΩΓΗΣ
-.sp
-Παράμετροι για τον έλεγχο της επεξεργασίας του εισαγόμενου αρχείου mobi
-.INDENT 0.0
-.TP
-.B \-\-input\-encoding
-Προσδιορισμός κωδικοποίησης χαρακτήρων του εισαγόμενου εγγράφου. Αυτή η επιλογή, αν καθορισθεί, θα έχει προτεραιότητα έναντι οποιασδήποτε άλλης κωδικοποίησης που έχει δηλωθεί από το ίδιο το έγγραφο. Ιδιαιτέρως χρήσιμο για έγγραφα που δεν δηλώνουν κωδικοποίηση ή διαθέτουν εσφαλμένη δήλωση κωδικοποίησης.
-.UNINDENT
-.SH ΠΑΡΑΜΕΤΡΟΙ ΕΞΑΓΩΓΗΣ
-.sp
-Παράμετροι για τον έλεγχο της επεξεργασίας του εξαγόμενου αρχείου epub
-.INDENT 0.0
-.TP
-.B \-\-dont\-split\-on\-page\-breaks
-Απενεργοποιήστε τη διαίρεση στις αλλαγές σελίδας. Κανονικά, τα αρχεία εισόδου χωρίζονται αυτόματα σε δύο αρχεία σε κάθε αλλαγή σελίδας. Αυτό δίνει ένα ηλεκτρονικό βιβλίο εξόδου που μπορεί να αναλυθεί πιο γρήγορα και με λιγότερους πόρους. Ωστόσο, η διαίρεση είναι αργή και αν το αρχείο προέλευσης περιέχει πολύ μεγάλο αριθμό αλλαγών σελίδας, θα πρέπει να απενεργοποιήσετε τη διαίρεση στις αλλαγές σελίδας.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-flatten
-Η επιλογή αυτή είναι απαραίτητη μόνο αν σκοπεύετε να χρησιμοποιήσετε το αρχείο EPUB με το FBReaderJ. Θα ισοπεδώσει το σύστημα αρχείων μέσα στο EPUB, τοποθετώντας όλα τα αρχεία στο υψηλότερο επίπεδο.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-inline\-toc
-Εισάγετε έναν πίνακα περιεχομένων που θα εμφανίζεται ως μέρος του κύριου περιεχομένου του βιβλίου.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-max\-image\-size
-Το μέγιστο μέγεθος εικόνας (πλάτος x ύψος). Μια τιμή profile σημαίνει χρήση του μεγέθους οθόνης από το προφίλ εξόδου. Μια τιμή none σημαίνει ότι δεν έχει καθοριστεί μέγιστο μέγεθος. Για παράδειγμα, μια τιμή 100x200 θα προκαλέσει την αλλαγή μεγέθους όλων των εικόνων έτσι ώστε το πλάτος τους να μην υπερβαίνει τα 100 pixels και το ύψος τους να μην υπερβαίνει τα 200 pixels. Σημειώστε ότι αυτό επηρεάζει μόνο το μέγεθος των ίδιων των αρχείων εικόνας. Κάθε εικόνα μπορεί να αποδοθεί σε διαφορετικό μέγεθος ανάλογα με το στυλ που εφαρμόζεται σε αυτήν στο έγγραφο.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-toc\-at\-end
-Τοποθετήστε τον εισαγόμενο ενσωματωμένο Πίνακα Περιεχομένων στο τέλος του βιβλίου αντί για την αρχή.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-version
-Η έκδοση του αρχείου EPUB που θα δημιουργηθεί. Η έκδοση EPUB 2 είναι η πιο ευρέως συμβατή, χρησιμοποιήστε την έκδοση EPUB 3 μόνο αν ξέρετε ότι πραγματικά τη χρειάζεστε.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-extract\-to
-Εξάγετε τα περιεχόμενα του παραγόμενου βιβλίου στον καθορισμένο φάκελο. Τα περιεχόμενα του φακέλου διαγράφονται πρώτα, οπότε να είστε προσεκτικοί.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-flow\-size
-Διαίρεση όλων των αρχείων HTML που είναι μεγαλύτερα από αυτό το μέγεθος (σε KB). Αυτό είναι απαραίτητο καθώς οι περισσότεροι αναγνώστες EPUB δεν μπορούν να χειριστούν μεγάλα μεγέθη αρχείων. Η προεπιλεγμένη τιμή 260KB είναι το μέγεθος που απαιτείται για το Adobe Digital Editions. Ορίστε σε 0 για να απενεργοποιήσετε τη διαίρεση βασισμένη στο μέγεθος.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-no\-default\-epub\-cover
-Κανονικά, αν το εισαγόμενο αρχείο δεν έχει εξώφυλλο και δεν καθορίσετε εσείς κάποιο, δημιουργείται εξ ορισμού ένα προεπιλεγμένο εξώφυλλο με τον τίτλο, τους συγγραφείς κτλ. Η επιλογή αυτή απενεργοποιεί τη δημιουργία αυτού του εξώφυλλου.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-no\-svg\-cover
-Χωρίς χρήση SVG για το εξώφυλλο του βιβλίου. Χρησιμοποιήστε την επιλογή αυτή αν το αρχείο EPUB σας πρόκειται να χρησιμοποιηθεί σε μια συσκευή που δεν υποστηρίζει SVG, όπως το iPhone ή το JetBook Lite. Χωρίς την επιλογή αυτή, τέτοιες συσκευές θα εμφανίσουν το εξώφυλλο ως λευκή σελίδα.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-preserve\-cover\-aspect\-ratio
-Όταν χρησιμοποιείτε ένα εξώφυλλο SVG, αυτή η επιλογή θα κάνει το εξώφυλλο να κλιμακωθεί ώστε να καλύψει την διαθέσιμη περιοχή της οθόνης, αλλά διατηρώντας πάντα τις αναλογίες του (αναλογία πλάτους προς ύψος). Αυτό σημαίνει ότι μπορεί να υπάρχουν λευκά περιθώρια στα πλάγια ή πάνω και κάτω της εικόνας, αλλά η εικόνα δεν θα παραμορφωθεί ποτέ. Χωρίς αυτή την επιλογή, η εικόνα μπορεί να παραμορφωθεί ελαφρώς, αλλά δεν θα υπάρχουν περιθώρια.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-pretty\-print
-Αν προσδιορισθεί, το πρόσθετο εξόδου θα προσπαθήσει να δημιουργήσει εξαγόμενα όσο το δυνατόν ανθρωπίνως αναγνώσιμα. Για ορισμένα πρόσθετα εξόδου μπορεί να μην έχει κανένα αποτέλεσμα.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-toc\-title
-Τίτλος για οποιονδήποτε δημιουργημένο ενσωματωμένο πίνακα περιεχομένων.
-.UNINDENT
 .SH ΟΨΗ ΚΑΙ ΑΙΣΘΗΣΗ
 .sp
 Παράμετροι για τον έλεγχο της εμφάνισης και του ύφους των εξαγομένων
 .INDENT 0.0
 .TP
 .B \-\-asciiize
-Μεταγράψτε χαρακτήρες Unicode σε αναπαράσταση ASCII. Χρησιμοποιήστε με προσοχή, καθώς αυτό θα αντικαταστήσει τους χαρακτήρες Unicode με ASCII. Για παράδειγμα, θα αντικαταστήσει το \fB\(dq\fPPelé\fB\(dq\fP με το \fB\(dq\fPPele\fB\(dq\fP\&. Επίσης, σημειώστε ότι σε περιπτώσεις όπου υπάρχουν πολλαπλές αναπαραστάσεις ενός χαρακτήρα (χαρακτήρες που μοιράζονται τα κινέζικα και τα ιαπωνικά, για παράδειγμα), θα χρησιμοποιηθεί η αναπαράσταση που βασίζεται στη γλώσσα διεπαφής calibre που χρησιμοποιείται αυτή τη στιγμή.
+Transliterate Unicode characters to an ASCII representation. Use with care because this will replace Unicode characters with ASCII. For instance it will replace \fB\(dq\fPPelé\fB\(dq\fP with \fB\(dq\fPPele\fB\(dq\fP\&. Only text is transliterated, attribute values such as link targets and IDs are left unchanged. Also, note that in cases where there are multiple representations of a character (characters shared by Chinese and Japanese for instance) the representation based on the current calibre interface language will be used.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -203,7 +207,7 @@ The base font size in pts. All font sizes in the produced book will be rescaled 
 .INDENT 0.0
 .TP
 .B \-\-change\-justification
-Change text justification. A value of \fB\(dq\fPleft\fB\(dq\fP converts all justified text in the source to left aligned (i.e. unjustified) text. A value of \fB\(dq\fPjustify\fB\(dq\fP converts all unjustified text to justified. A value of \fB\(dq\fPoriginal\fB\(dq\fP (the default) does not change justification in the source file. Note that only some output formats support justification.
+Change text justification. A value of \fB\(dq\fPleft\fB\(dq\fP converts all justified text in the source to left aligned (i.e. unjustified) text. A value of \fB\(dq\fPjustify\fB\(dq\fP converts all left aligned text to justified. Text with other alignments, such as centered or right aligned text, is not changed. A value of \fB\(dq\fPoriginal\fB\(dq\fP (the default) does not change justification in the source file. Note that only some output formats support justification.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -243,12 +247,12 @@ Change text justification. A value of \fB\(dq\fPleft\fB\(dq\fP converts all just
 .INDENT 0.0
 .TP
 .B \-\-insert\-blank\-line
-Εισάγετε μια κενή γραμμή μεταξύ των παραγράφων. Δεν θα λειτουργήσει εάν το αρχείο προέλευσης δεν χρησιμοποιεί παραγράφους (ετικέτες <p> ή <div>).
+Insert a blank line between paragraphs. The top and bottom padding and borders of paragraphs are removed. Will not work if the source file does not use paragraphs (<p> or <div> tags).
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-insert\-blank\-line\-size
-Ορίστε το ύψος των κενών γραμμών που εισάγονται (σε em). Το ύψος των γραμμών μεταξύ των παραγράφων θα είναι διπλάσιο από την τιμή που έχει οριστεί εδώ.
+Set the height of the inserted blank lines (in em). This is used as the top and bottom margins of every paragraph. As the margins of adjacent paragraphs normally overlap, the space between paragraphs will usually be the value set here.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -263,7 +267,7 @@ Change text justification. A value of \fB\(dq\fPleft\fB\(dq\fP converts all just
 .INDENT 0.0
 .TP
 .B \-\-linearize\-tables
-Μερικά κακοσχεδιασμένα έγγραφα χρησιμοποιούν πίνακες για να ελέγξουν τη διάταξη του κειμένου στη σελίδα. Όταν μετατρέπονται, μέρος του κειμένου συχνά βγαίνει εκτός της σελίδας ή παρατηρούνται άλλες ανωμαλίες. Αυτή η παράμετρος εξαγάγει το περιεχόμενο απ\fB\(aq\fP αυτούς τους πίνακες και το παρουσιάζει με γραμμικό τρόπο.
+Some badly designed documents use tables to control the layout of text on the page. When converted these documents often have text that runs off the page and other artifacts. This option will extract the content from the tables and present it in a linear fashion. Note that for MOBI output, this only affects the old MOBI 6 part of the file, tables are kept in the newer KF8 part. Use AZW3 output to linearize tables in KF8 books.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -273,12 +277,12 @@ Change text justification. A value of \fB\(dq\fPleft\fB\(dq\fP converts all just
 .INDENT 0.0
 .TP
 .B \-\-margin\-left
-Ορίστε το αριστερό περιθώριο σε μονάδες pts. Η προεπιλογή είναι 5.0. Ορισμός αυτού σε τιμή μικρότερη από το μηδέν δεν θα καθορίσει κανένα περιθώριο (θα διατηρηθεί η ρύθμιση περιθωρίου στο αρχικό έγγραφο). Σημείωση: Οι μορφές προσανατολισμού σελίδας όπως PDF και DOCX έχουν δικές τους ρυθμίσεις περιθωρίου που υπερισχύουν.
+Set the left margin in pts. Default is 5.0. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: Page oriented formats such as PDF and DOCX have their own margin settings that take precedence. However, for PDF output, this margin is still applied to the text, in addition to the PDF page margin.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-margin\-right
-Ορίστε το δεξί περιθώριο σε μονάδες pts. Η προεπιλογή είναι 5.0. Ορισμός αυτού σε τιμή μικρότερη από το μηδέν δεν θα καθορίσει κανένα περιθώριο (θα διατηρηθεί η ρύθμιση περιθωρίου στο αρχικό έγγραφο). Σημείωση: Οι μορφές προσανατολισμού σελίδας όπως PDF και DOCX έχουν δικές τους ρυθμίσεις περιθωρίου που υπερισχύουν.
+Set the right margin in pts. Default is 5.0. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: Page oriented formats such as PDF and DOCX have their own margin settings that take precedence. However, for PDF output, this margin is still applied to the text, in addition to the PDF page margin.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -293,12 +297,12 @@ Change text justification. A value of \fB\(dq\fPleft\fB\(dq\fP converts all just
 .INDENT 0.0
 .TP
 .B \-\-remove\-paragraph\-spacing
-Αφαιρέστε τα διαστήματα μεταξύ των παραγράφων. Ορίζει επίσης μια εσοχή στις παραγράφους 1,5em. Η αφαίρεση διαστήματος δεν θα λειτουργήσει εάν το αρχείο προέλευσης δεν χρησιμοποιεί παραγράφους (ετικέτες <p> ή <div>).
+Remove spacing between paragraphs. Also sets an indent on paragraphs of 1.5em, except for centered and right aligned paragraphs. The top and bottom padding and borders of paragraphs are also removed. Spacing removal will not work if the source file does not use paragraphs (<p> or <div> tags).
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-remove\-paragraph\-spacing\-indent\-size
-Όταν το calibre αφαιρεί τις κενές γραμμές μεταξύ των παραγράφων, θέτει αυτόματα μια εσοχή παραγράφου, για να διασφαλίσει ότι οι παράγραφοι μπορούν να διακριθούν εύκολα. Αυτή η επιλογή ελέγχει το πλάτος αυτής της εσοχής (σε em). Αν ορίσετε αυτήν την τιμή αρνητική, τότε χρησιμοποιείται η εσοχή που καθορίζεται στο έγγραφο εισόδου, δηλαδή το calibre δεν αλλάζει την εσοχή.
+When calibre removes blank lines between paragraphs, it automatically sets a paragraph indent, to ensure that paragraphs can be easily distinguished. This option controls the width of that indent (in em). If you set this value negative, then the indent specified in the input document is used, that is, calibre does not change the indentation. For plain TXT output, paragraphs are always indented with a tab, regardless of this setting.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -327,55 +331,51 @@ Path to a file containing rules to transform the HTML in this book. The easiest 
 .UNINDENT
 .SH ΕΥΡΕΤΙΚΉ ΕΠΕΞΕΡΓΑΣΊΑ
 .sp
-Τροποποίηση του κειμένου και της δομής του εγγράφου με τη χρήση κοινών προτύπων. Απενεργοποιημένη από προεπιλογή. Χρησιμοποιήστε \-\-enable\-heuristics για να ενεργοποιήσετε.  Μεμονωμένες ενέργειες μπορούν να απενεργοποιηθούν με τις επιλογές \-\-disable\-
-.nf
-*
-.fi
-\&.
+Τροποποίηση του κειμένου και της δομής του εγγράφου με τη χρήση κοινών προτύπων. Απενεργοποιημένη από προεπιλογή. Χρησιμοποιήστε \fB\-\-enable\-heuristics\fP για να ενεργοποιήσετε.  Μεμονωμένες ενέργειες μπορούν να απενεργοποιηθούν με τις επιλογές \fB\-\-disable\-*\fP\&.
 .INDENT 0.0
 .TP
 .B \-\-disable\-dehyphenate
-Analyze hyphenated words throughout the document.  The document itself is used as a dictionary to determine whether hyphens should be retained or removed.
+Disable the following action: Analyze hyphenated words throughout the document.  The document itself is used as a dictionary to determine whether hyphens should be retained or removed.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-delete\-blank\-paragraphs
-Αφαίρεση άδειων παραγράφων από το κείμενο, όταν υπάρχουν μεταξύ κάθε άλλης παραγράφου
+Disable the following action: Αφαίρεση άδειων παραγράφων από το κείμενο, όταν υπάρχουν μεταξύ κάθε άλλης παραγράφου
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-fix\-indents
-Turn indentation created from multiple non\-breaking space entities into CSS indents.
+Disable the following action: Turn indentation created from multiple non\-breaking space entities into CSS indents.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-format\-scene\-breaks
-Left aligned scene break markers are center aligned. Replace soft scene breaks that use multiple blank lines with horizontal rules.
+Disable the following action: Left aligned scene break markers are center aligned. Replace soft scene breaks that use multiple blank lines with horizontal rules.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-italicize\-common\-cases
-Αναζητήστε κοινές λέξεις και μοτίβα που δηλώνουν πλάγια γράμματα και βάλτε τα σε πλάγια γράμματα.
+Disable the following action: Αναζητήστε κοινές λέξεις και μοτίβα που δηλώνουν πλάγια γράμματα και βάλτε τα σε πλάγια γράμματα.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-markup\-chapter\-headings
-Ανίχνευση μη μορφοποιημένων επικεφαλίδων και υποκεφαλίδων κεφαλαίου. Αλλάξτε τις σε ετικέτες h2 και h3.  Αυτή η ρύθμιση δεν θα δημιουργήσει ένα TOC, αλλά μπορεί να χρησιμοποιηθεί σε συνδυασμό με την ανίχνευση δομής για τη δημιουργία ενός TOC.
+Disable the following action: Ανίχνευση μη μορφοποιημένων επικεφαλίδων και υποκεφαλίδων κεφαλαίου. Αλλάξτε τις σε ετικέτες h2 και h3.  Αυτή η ρύθμιση δεν θα δημιουργήσει ένα TOC, αλλά μπορεί να χρησιμοποιηθεί σε συνδυασμό με την ανίχνευση δομής για τη δημιουργία ενός TOC.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-renumber\-headings
-Looks for occurrences of sequential <h1> or <h2> tags. The tags are renumbered to prevent splitting in the middle of chapter headings.
+Disable the following action: Looks for occurrences of sequential <h1> or <h2> tags. The tags are renumbered to prevent splitting in the middle of chapter headings.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-unwrap\-lines
-Unwrap lines using punctuation and other formatting clues.
+Disable the following action: Unwrap lines using punctuation and other formatting clues.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-enable\-heuristics
-Ενεργοποιήστε την ευρετική επεξεργασία. Αυτή η επιλογή πρέπει να οριστεί για να πραγματοποιηθεί οποιαδήποτε ευρετική επεξεργασία.
+Enable heuristic processing. This option must be set for any heuristic processing to take place. Note that each HTML file in the book is checked separately and heuristic processing is skipped for files with fewer than 50 words, even in a longer book.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -389,11 +389,11 @@ Replace scene breaks with the specified text. By default, the text from the inpu
 .UNINDENT
 .SH ΑΝΑΖΗΤΗΣΗ ΚΑΙ ΑΝΤΙΚΑΤΑΣΤΑΣΗ
 .sp
-Τροποποιήστε το κείμενο και τη δομή του εγγράφου με χρήση προτύπων που ορίζονται από το χρήστη.
+Modify the document text and structure using user defined patterns. The rules from \fB\-\-search\-replace\fP are run first, in the order they appear in the file. Then the numbered rules are run in the order 3, 2, 1, regardless of their position on the command line. Each rule acts on the result of the preceding rules.
 .INDENT 0.0
 .TP
 .B \-\-search\-replace
-Path to a file containing search and replace regular expressions. The file must contain alternating lines of regular expression followed by replacement pattern (which can be an empty line). The regular expression must be in the Python regex syntax and the file must be UTF\-8 encoded.
+Path to a file containing search and replace regular expressions. The file must contain alternating lines of regular expression followed by replacement pattern (which can be an empty line). Empty lines where a regular expression is expected are ignored. The regular expression must be in the Python regex syntax and the file must be UTF\-8 encoded.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -436,7 +436,7 @@ Search pattern (regular expression) to be replaced with sr3\-replace.
 .INDENT 0.0
 .TP
 .B \-\-chapter
-Μια έκφραση XPath για την ανίχνευση των τίτλων κεφαλαίων. Η προεπιλογή είναι να θεωρούνται οι ετικέτες <h1> ή <h2> που περιέχουν τις λέξεις \fB\(dq\fPchapter\fB\(dq\fP, \fB\(dq\fPbook\fB\(dq\fP, \fB\(dq\fPsection\fB\(dq\fP, \fB\(dq\fPprologue\fB\(dq\fP, \fB\(dq\fPepilogue\fB\(dq\fP ή \fB\(dq\fPpart\fB\(dq\fP ως τίτλοι κεφαλαίων, καθώς και οποιεσδήποτε ετικέτες έχουν class=\fB\(dq\fPchapter\fB\(dq\fP\&. Η χρησιμοποιούμενη έκφραση πρέπει να αξιολογείται σε μια λίστα στοιχείων. Για να απενεργοποιήσετε την ανίχνευση κεφαλαίων, χρησιμοποιήστε την έκφραση \fB\(dq\fP/\fB\(dq\fP\&. Δείτε το Εγχειρίδιο XPath στο Εγχειρίδιο Χρήστη του calibre για περαιτέρω βοήθεια στη χρήση αυτής της λειτουργίας.
+An XPath expression to detect chapter titles. The default is to consider <h1> or <h2> tags that contain the whole words \fB\(dq\fPchapter\fB\(dq\fP, \fB\(dq\fPbook\fB\(dq\fP, \fB\(dq\fPsection\fB\(dq\fP, \fB\(dq\fPprolog\fB\(dq\fP, \fB\(dq\fPprologue\fB\(dq\fP, \fB\(dq\fPepilogue\fB\(dq\fP or \fB\(dq\fPpart\fB\(dq\fP as chapter titles as well as any tags that have class=\fB\(dq\fPchapter\fB\(dq\fP\&. The expression used must evaluate to a list of elements. To disable chapter detection, use the expression \fB\(dq\fP/\fB\(dq\fP\&. See the XPath Tutorial in the calibre User Manual for further help on using this feature.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -446,7 +446,7 @@ Search pattern (regular expression) to be replaced with sr3\-replace.
 .INDENT 0.0
 .TP
 .B \-\-disable\-remove\-fake\-margins
-Ορισμένα έγγραφα καθορίζουν τα περιθώρια σελίδας ορίζοντας αριστερό και δεξιό περιθώριο σε κάθε μεμονωμένη παράγραφο. Το calibre θα προσπαθήσει να ανιχνεύσει και να αφαιρέσει αυτά τα περιθώρια. Μερικές φορές, αυτό μπορεί να προκαλέσει την αφαίρεση περιθωρίων που δεν θα έπρεπε να έχουν αφαιρεθεί. Σε αυτή την περίπτωση, μπορείτε να απενεργοποιήσετε την αφαίρεση.
+Disable the following action: Ορισμένα έγγραφα καθορίζουν τα περιθώρια σελίδας ορίζοντας αριστερό και δεξιό περιθώριο σε κάθε μεμονωμένη παράγραφο. Το calibre θα προσπαθήσει να ανιχνεύσει και να αφαιρέσει αυτά τα περιθώρια. Μερικές φορές, αυτό μπορεί να προκαλέσει την αφαίρεση περιθωρίων που δεν θα έπρεπε να έχουν αφαιρεθεί. Σε αυτή την περίπτωση, μπορείτε να απενεργοποιήσετε την αφαίρεση.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -456,7 +456,7 @@ Search pattern (regular expression) to be replaced with sr3\-replace.
 .INDENT 0.0
 .TP
 .B \-\-page\-breaks\-before
-Μια έκφραση XPath. Αλλαγές σελίδας εισάγονται πριν από τα καθορισμένα στοιχεία. Για να το απενεργοποιήσετε αυτό, χρησιμοποιήστε την έκφραση: /
+An XPath expression. Page breaks are inserted before the specified elements. Note that no page break is inserted before an <h1> or <h2> tag that immediately follows another <h1> or <h2> tag with only whitespace between them. To disable use the expression: /
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -499,7 +499,7 @@ Search pattern (regular expression) to be replaced with sr3\-replace.
 .INDENT 0.0
 .TP
 .B \-\-max\-toc\-links
-Μέγιστος αριθμός συνδέσμων που θα προστεθούν στον Πίνακα Περιεχομένων. Δώστε τιμή 0 για απενεργοποίηση. Αρχική τιμή : 50. Μόνο αν εντοπιστούν λιγότερα κεφάλαια από την τιμή\-όριο θα προστεθούν σύνδεσμοι στον Πίνακα Περιεχομένων.
+Maximum number of links to insert into the TOC. A positive value limits how many links are added. Zero allows any number of links. To skip link collection, set the chapter threshold to zero. Default is: 50. Links are only added to the TOC if less than the threshold number of chapters were detected.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -514,12 +514,12 @@ Search pattern (regular expression) to be replaced with sr3\-replace.
 .INDENT 0.0
 .TP
 .B \-\-toc\-threshold
-Αν εντοπιστούν κεφάλαια λιγότερα απ\fB\(aq\fPαυτόν εδώ τον αριθμό, να προστεθούν σύνδεσμοι στον Πίνακα Περιεχομένων. Αρχική τιμή : 6
+If fewer than this number of chapters is added to the Table of Contents, then links are added to the Table of Contents. Note that if detected chapters are not added to the Table of Contents, this count is zero. Default: 6
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-use\-auto\-toc
-Κανονικά, αν το αρχείο\-πηγή έχει Πίνακα Περιεχομένων, αυτός προτιμάται έναντι εκείνου που παράγεται αυτόματα. Μ\fB\(aq\fP αυτήν εδώ την επιλογή, χρησιμοποιείται πάντα ο αυτόματα παραγόμενος.
+Normally, if the source file already has a Table of Contents, it is used in preference to the auto\-generated one. With this option, the auto\-generated one is used instead, unless it has fewer than two entries and the original one has more than two entries.
 .UNINDENT
 .SH ΜΕΤΑΔΕΔΟΜΕΝΑ
 .sp
@@ -597,7 +597,7 @@ Set the rating as a number of stars between 0.5 and 5.
 .INDENT 0.0
 .TP
 .B \-\-timestamp
-Ορίστε τη χρονική σήμανση του βιβλίου (δεν χρησιμοποιείται πλέον πουθενά)
+Set the book timestamp. For MOBI and AZW3 output, this is used as the publication date if no publication date is available. Use \fB\-\-pubdate\fP to specify the publication date explicitly.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -615,12 +615,1144 @@ Set the rating as a number of stars between 0.5 and 5.
 .INDENT 0.0
 .TP
 .B \-\-debug\-pipeline, \-d
-Αποθήκευση των εξαγομένων από διαφορετικά στάδια της διαδικασίας μετατροπής, στον φάκελο που έχει προσδιοριστεί. Χρήσιμο όταν δε γνωρίζετε το ακριβές στάδιο της διαδικασίας μετατροπής όπου εμφανίζεται κάποιο σφάλμα.
+Save the output from different stages of the conversion pipeline to the specified folder. Useful if you are unsure at which stage of the conversion process a bug is occurring. Use a new, empty folder, as any existing input, parsed, structure and processed sub\-folders in it will be deleted and any existing README.txt file will be overwritten.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-verbose, \-v
 Επίπεδο πολυλογίας. Καθορίστε το πολλές φορές για μεγαλύτερη πολυλογία. Ο καθορισμός του δύο φορές θα έχει αποτέλεσμα πλήρη πολυλογία, μία φορά μέτρια πολυλογία και καθόλου για την ελάχιστη πολυλογία.
+.UNINDENT
+.SH AZW4 INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH CHM INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH COMIC INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-colors
+Μειώστε τον αριθμό χρωμάτων που χρησιμοποιούνται στην εικόνα. Αυτό λειτουργεί μόνο αν επιλέξετε ως εξαγόμενη μορφή την PNG. Χρησιμεύει στον περιορισμό του μεγέθους των αρχείων. Απενεργοποιήστε την επιλογή θέτοντας τον αριθμό στο 0. Η μέγιστη τιμή είναι το 256. Απενεργοποιημένο ως προεπιλογή.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-comic\-image\-size
+Specify the image size as width x height pixels, for example: 123x321. Normally, an image size is automatically calculated from the output profile, this option overrides it. Note that images are not resized if either dimension of the resized image would be 3000 pixels or larger.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-despeckle
+Ενεργοποίηση Αποκηλίδωσης. Μειώνει το θόρυβο από μικροκηλίδες. Ο χρόνος επεξεργασίας μπορεί να αυξηθεί κατά πολύ.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-disable\-trim
+Απενεργοποίηση ψαλιδίσματος των σελίδων κόμικς. Σε κάποια κόμικς το ψαλίδισμα ενδέχεται να αφαιρέσει μέρος του περιεχομένου μαζί με τα περιθώρια
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-add\-comic\-pages\-to\-toc
+Όταν μετατρέπετε ένα CBC, μην προσθέτετε συνδέσμους σε κάθε σελίδα του Πίνακα Περιεχομένων. Σημειώστε πως αυτό ισχύει μόνο αν ο Πίνακας Περιεχομένων έχει παραπάνω από μια ενότητες.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-grayscale
+Να μην μετατραπεί η εικόνα σε α/μ (grayscale)
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-normalize
+Απενεργοποίηση κανονικοποίησης (βελτίωση της αντίθεσης) της χρωματικής κλίμακας των εικόνων. Αρχική τιμή: Μη Αληθές
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-sharpen
+Απενεργοποίηση όξυνσης
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-aspect\-ratio
+Διατήρηση των αναλογιών της εικόνας. Αρχική τιμή: να καταλαμβάνει όλη την οθόνη
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-landscape
+Don\fB\(aq\fPt split landscape images into two portrait images. Instead, rotate them 90 degrees counterclockwise.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-process
+Να μην επεξεργαστεί η εικόνα
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-sort
+Don\fB\(aq\fPt sort the files found in the comic alphabetically by name. Instead sort them by their modification time as stored in the comic archive, oldest first.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-output\-format
+Η μορφή στην οποία μετατρέπονται οι εικόνες στο ψηφιακό βιβλίο που δημιουργήσατε. Μπορείτε να πειραματιστείτε για να βρείτε ποια μορφή δίνει τα καλύτερα αποτελέσματα σε μέγεθος και εμφάνιση για τη συσκευή σας.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-right2left
+Χρησιμοποιείται για έντυπα όπου η ανάγνωση γίνεται από δεξιά προς αριστερά, όπως τα μάνγκα. Προκαλεί διάσπαση των οριζόντιων σελίδων (landscape) σε κάθετες σελίδες (portrait), από δεξιά προς αριστερά.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-wide
+Keep aspect ratio and scale image using screen height as image width for viewing in landscape mode. Note that 25 pixels are added to the screen height when calculating the image width, to account for the status bar on some devices. Ignored if \fB\-\-keep\-aspect\-ratio\fP is also set.
+.UNINDENT
+.SH DJVU INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH DOCX INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-docx\-inline\-subsup
+Αποδώστε επάνω και κάτω δείκτες έτσι ώστε να μην επηρεάζουν το ύψος της γραμμής
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-cover
+Κανονικά, εάν στην αρχή του εγγράφου υπάρχει μια μεγάλη εικόνα που μοιάζει με εξώφυλλο, θα αφαιρεθεί από το έγγραφο και θα χρησιμοποιηθεί ως εξώφυλλο για το δημιουργημένο ηλεκτρονικό βιβλίο. Αυτή η επιλογή απενεργοποιεί αυτή τη συμπεριφορά.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-pagebreaks\-between\-notes
+Do not insert a page break after every footnote or endnote.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH EPUB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH FB2 INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-fb2\-toc
+Μην εισάγετε Πίνακα Περιεχομένων στην αρχή του βιβλίου
+.UNINDENT
+.SH HTLZ INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH HTML INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-allow\-local\-files\-outside\-root
+Κανονικά, οι πόροι στους οποίους παραπέμπει το αρχείο HTML ή τα παιδιά του επιτρέπονται μόνο αν βρίσκονται σε υποφάκελο του αρχικού αρχείου HTML. Αυτή η επιλογή επιτρέπει τη συμπερίληψη τοπικών αρχείων από οποιαδήποτε θέση στον υπολογιστή σας. Αυτό μπορεί να αποτελέσει κίνδυνο για την ασφάλεια, αν μετατρέπετε αναξιόπιστη HTML και περιμένετε να διανείμετε το αποτέλεσμα της μετατροπής.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-breadth\-first
+Διασχίστε τους συνδέσμους σε αρχεία HTML κατά πλάτος πρώτα. Συνήθως, διασχίζονται κατά βάθος πρώτα.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-package
+Normally this input plugin re\-arranges all the input files into a standard folder hierarchy. Only use this option if you know what you are doing as it can result in various nasty side effects in the rest of the conversion pipeline. This option is only supported when the input is an OPF file, not an HTML file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-levels
+Μέγιστα επίπεδα αναδρομής κατά την παρακολούθηση συνδέσμων σε αρχεία HTML. Πρέπει να είναι μη αρνητικά. Το 0 σημαίνει ότι δεν ακολουθούνται σύνδεσμοι στο αρχικό αρχείο HTML. Η προεπιλογή είναι 5.
+.UNINDENT
+.SH LIT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH LRF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH MOBI INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH ODT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH PDB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH PDF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-images
+Να μην εξαχθούν οι εικόνες από το κείμενο
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-engine
+The PDF engine to use, the \fB\(dq\fPcalibre\fB\(dq\fP engine is recommended as it has automatic header and footer removal. The \fB\(dq\fPimages\fB\(dq\fP engine does not extract any text, instead it turns every page into an image, as it looks in the PDF. Use it for scanned books that have no text, or whose layout should not change. Choices: calibre, pdftohtml, images
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-regex
+Regular expression to remove lines at the bottom of a page. This tests the last line of a page. If it matches and is removed, the previous line is also tested, so up to two lines at the bottom of a page can be removed. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-skip
+Skip text whose top edge is below the specified vertical position, in pixels, measured from the top of a page. Images are not removed. Negative numbers mean auto\-detect and remove footers, zero means do not remove footers and positive numbers mean remove footers that start below that many pixels from the top of the page. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-regex
+Regular expression to remove lines at the top of a page. This tests the first line of a page. If it matches and is removed, the next line is also tested, so up to two lines at the top of a page can be removed. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-skip
+Skip text whose top edge is above the specified position, in pixels, measured from the top of a page. Images are not removed. Negative numbers mean auto\-detect and remove headers, zero means do not remove headers and positive numbers mean remove headers that appear above that many pixels from the top of the page. Works only with the new PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-image\-size
+The size, in pixels, of the longer side of the images of the pages. Zero means that the size of the images depends on the size of the pages in the PDF, at 150 pixels per inch. Works only with the images engine. Default: 1600
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-unwrap\-factor
+Scale used to determine the length at which a line should be unwrapped. Valid values are a decimal between 0 and 1. With the calibre engine, it is a fraction of the page width, or of the column width on pages split into columns, a line must be longer than this to be joined to the next line. With the pdftohtml engine, it is a position in the distribution of line lengths, with 0.5 being the median. The default is 0.45. Lower it to unwrap shorter lines.
+.UNINDENT
+.SH PML INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH RB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH RTF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-ignore\-wmf
+Αγνοήστε τις εικόνες WMF αντί να τις αντικαταστήσετε με μια εικόνα τοποθέτησης.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH RECIPE INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-download\-recipe
+Να μην ληφθούν οι πιο πρόσφατες εκδόσεις των ενσωματωμένων συνταγών από το διακομιστή calibre
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-lrf
+Optimize fetching for subsequent conversion to LRF.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-password
+Κωδικός χρήστη για ιστότοπους που απαιτούν είσοδο για την πρόσβαση σε περιεχόμενο.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-recipe\-specific\-option
+Recipe specific options. Syntax is option_name:value. For example: \fB\-\-recipe\-specific\-option\fP\fB=date:2030\-11\-30\fP\&. Can be specified multiple times to set different options. To see a list of all available options for a recipe, use \fB\-\-recipe\-specific\-option\fP\fB=list\fP\&.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-test
+Useful for recipe development. Forces max_articles_per_feed to 2 and downloads at most 2 feeds. You can change the number of feeds and articles by supplying optional arguments. For example: \fB\-\-test\fP 3 1 will download at most 3 feeds and only 1 article per feed. Note that the feed limit only restricts which feeds articles are downloaded from. For recipes that specify a list of RSS feeds, every feed in the list is still fetched and parsed.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-username
+Όνομα χρήστη για ιστότοπους που απαιτούν είσοδο για την πρόσβαση σε περιεχόμενο.
+.UNINDENT
+.SH SNB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH TCR INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH TXT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-formatting\-type
+Formatting used within the document. * auto: Αυτόματη επιλογή ποιον επεξεργαστή μορφοποίησης να χρησιμοποιήσετε * plain: Χωρίς μορφοποίηση * heuristic: Χρησιμοποιήστε ευρετικούς κανόνες για να καθορίσετε τους τίτλους κεφαλαίων, πλάγια γράμματα κ.λπ. * textile: Χρήση της γλώσσας σήμανσης Textile * markdown: Χρησιμοποίηση της γλώσσας επισήμανσης Markdown Note that for input files with the extensions .md, .markdown and .textile, the formatting type associated with the extension is always used, regardless of this setting. To treat such a file as plain text, rename it to have the .txt extension. To learn more about Markdown see \%<https://\:daringfireball\:.net/\:projects/\:markdown/>
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-markdown\-extensions
+Enable extensions to Markdown syntax. Extensions are formatting that is not part of the standard Markdown format. The extensions enabled by default: footnotes, tables, toc. The meta extension is always enabled, to read book metadata such as the title and authors from the start of the document. If your document starts with a line such as \fB\(dq\fPNote: Read this first\fB\(dq\fP, put a blank line before it to keep it in the text of the book. To learn more about Markdown extensions, see \%<https://\:python-markdown\:.github\:.io/\:extensions/> This should be a comma separated list of extensions to enable: * abbr: Συντομογραφίες * admonition: Υποστήριξη προειδοποιήσεων * attr_list: Προσθήκη χαρακτηριστικού στις ετικέτες HTML * codehilite: Προσθέστε επισήμανση κώδικα μέσω του Pygments * def_list: Λίστες ορισμών * extra: Ενεργοποιεί διάφορες κοινές επεκτάσεις * fenced_code: Εναλλακτική σύνταξη μπλοκ κώδικα * footnotes: Υποσημειώσεις * legacy_attrs: Χρήση χαρακτηριστικών στοιχείων παλαιάς έκδοσης * legacy_em: Χρήση παλαιού χειρισμού υπογράμμισης για συνδεδεμένες λέξεις * meta: Μεταδεδομένα στο κείμενο * nl2br: Θεωρήστε τις αλλαγές γραμμής ως σκληρά διαλείμματα * sane_lists: Μην επιτρέπετε την ανάμειξη τύπων λίστας * smarty: Χρησιμοποιήστε τον εσωτερικό αναλυτή smartypants του Markdown * tables: Υποστήριξη πινάκων * toc: Δημιουργία πίνακα περιεχομένων * wikilinks: Σύνδεσμοι τύπου Wiki
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-paragraph\-type
+Η αναμενόμενη δομή παραγράφου. Η τιμή \fB\(dq\fPoff\fB\(dq\fP είναι χρήσιμη για μορφοποιημένα έγγραφα, όπως πχ, έγγραφα Markdown ή Textile. Οι επιλογές είναι: * auto: Προσπάθεια αυτόματης ανίχνευσης μορφής παραγράφου * block: Οι κενές γραμμές να θεωρούνται αλλαγή παραγράφου. * single: Κάθε γραμμή να θεωρείται ως μια παράγραφος * print:  Κάθε γραμμή που αρχίζει με 2+ κενά ή αλλαγή στηλοθέτη να θεωρείται ότι αρχίζει νέα παράγραφο * unformatted: Οι περισσότερες γραμμές τερματίζονται με χαρακτήρες τέλους γραμμής και υπάρχουν λίγες ή καθόλου κενές γραμμές ή εσοχές. * off: Διατήρηση της υπάρχουσας δομής παραγράφων
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-spaces
+Normally extra spaces are condensed into a single space. With this option all spaces will be displayed. Do not use this with Markdown that has indented code blocks, as they will no longer be recognized as code.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-in\-remove\-indents
+Κανονικά, τα επιπρόσθετα διαστήματα στην αρχή των γραμμών διατηρούνται. Με την επιλογή αυτή, θα αφαιρούνται.
+.UNINDENT
+.SH AZW3 OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-compress
+Απενεργοποίηση συμπίεσης των περιεχομένων του φακέλου.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Εξαγάγετε τα περιεχόμενα του δημιουργημένου αρχείου AZW3 στον καθορισμένο φάκελο. Τα περιεχόμενα του φακέλου διαγράφονται πρώτα, οπότε προσέξτε.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-toc\-at\-start
+Όταν προσθέτετε Πίνακα Περιεχομένων στο βιβλίο, να τον προσθέτετε στην αρχή του βιβλίου αντί για το τέλος. Δεν προτείνεται.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-toc
+Να μην προστεθεί Πίνακας Περιεχομένων στο βιβλίο. Είναι χρήσιμο αν το βιβλίο έχει το δικό του πίνακα περιεχομένων.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefer\-author\-sort
+When present, generate a sort name from the name of each author, such as Doe, Jane for Jane Doe, and use it as the author. The value of the author sort field is not used.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Αν προσδιορισθεί, το πρόσθετο εξόδου θα προσπαθήσει να δημιουργήσει εξαγόμενα όσο το δυνατόν ανθρωπίνως αναγνώσιμα. Για ορισμένα πρόσθετα εξόδου μπορεί να μην έχει κανένα αποτέλεσμα.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-share\-not\-sync
+Ενεργοποιήστε τον διαμοιρασμό του περιεχομένου του βιβλίου μέσω Facebook κ.λπ. στο Kindle. ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Η χρήση αυτής της λειτουργίας σημαίνει ότι το βιβλίο δεν θα συγχρονίζει αυτόματα τη θέση τελευταίας ανάγνωσης σε πολλές συσκευές. Παραπονεθείτε στην Amazon.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Τίτλος για οποιονδήποτε δημιουργημένο ενσωματωμένο πίνακα περιεχομένων.
+.UNINDENT
+.SH DOCX OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-docx\-custom\-page\-size
+Προσαρμοσμένο μέγεθος του εγγράφου. Χρησιμοποιήστε τη μορφή πλάτος x ύψος, για παράδειγμα: \fI123x321\fP για να καθορίσετε το πλάτος και το ύψος (σε pts). Αυτό υπερισχύει οποιουδήποτε καθορισμένου μεγέθους σελίδας.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-cover
+Να μην εισαχθεί το εξώφυλλο του βιβλίου ως εικόνα στην αρχή του εγγράφου. Αν χρησιμοποιήσετε την επιλογή αυτή, το εξώφυλλο θα απορριφθεί.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-toc
+Να μην εισαχθεί ο Πίνακας Περιεχομένων ως σελίδα στην αρχή του εγγράφου.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-notes
+How to output footnotes and endnotes. With footnotes they are converted into native Word footnotes, with endnotes into native Word endnotes and with links they are left as hyperlinks to the notes text. Notes are detected using semantic markup, if present, or else superscripted links whose destination links back to them. Default is footnotes.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-bottom
+Το μέγεθος του περιθωρίου της κάτω σελίδας, σε pts. Η προεπιλογή είναι 72pt. Παρακάμπτει την κοινή ρύθμιση περιθωρίου κάτω σελίδας, εκτός εάν οριστεί στο μηδέν.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-left
+The size of the left page margin, in pts. Default is 72pt. Overrides the common left page margin setting, unless set to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-right
+Το μέγεθος του δεξιού περιθωρίου σελίδας, σε pts. Η προεπιλογή είναι 72pt. Παρακάμπτει τη ρύθμιση περιθωρίου κοινής δεξιάς σελίδας, εκτός εάν οριστεί στο μηδέν.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-top
+Το μέγεθος του επάνω περιθωρίου της σελίδας, σε pts. Η προεπιλογή είναι 72pt. Παρακάμπτει την κοινή ρύθμιση επάνω περιθωρίου σελίδας, εκτός αν οριστεί σε μηδέν.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-size
+Το μέγεθος της σελίδας. Η προεπιλογή είναι letter. Οι επιλογές είναι [\fB\(aq\fPa0\fB\(aq\fP, \fB\(aq\fPa1\fB\(aq\fP, \fB\(aq\fPa2\fB\(aq\fP, \fB\(aq\fPa3\fB\(aq\fP, \fB\(aq\fPa4\fB\(aq\fP, \fB\(aq\fPa5\fB\(aq\fP, \fB\(aq\fPa6\fB\(aq\fP, \fB\(aq\fPb0\fB\(aq\fP, \fB\(aq\fPb1\fB\(aq\fP, \fB\(aq\fPb2\fB\(aq\fP, \fB\(aq\fPb3\fB\(aq\fP, \fB\(aq\fPb4\fB\(aq\fP, \fB\(aq\fPb5\fB\(aq\fP, \fB\(aq\fPb6\fB\(aq\fP, \fB\(aq\fPlegal\fB\(aq\fP, \fB\(aq\fPletter\fB\(aq\fP]
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Εξαγάγετε τα περιεχόμενα του δημιουργημένου αρχείου DOCX στον καθορισμένο φάκελο. Τα περιεχόμενα του φακέλου διαγράφονται πρώτα, οπότε προσέξτε.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+Διατηρήστε την αναλογία διαστάσεων της εικόνας εξωφύλλου αντί να την τεντώσετε για να καλύψει ολόκληρη τη σελίδα.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Αν προσδιορισθεί, το πρόσθετο εξόδου θα προσπαθήσει να δημιουργήσει εξαγόμενα όσο το δυνατόν ανθρωπίνως αναγνώσιμα. Για ορισμένα πρόσθετα εξόδου μπορεί να μην έχει κανένα αποτέλεσμα.
+.UNINDENT
+.SH EPUB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-split\-on\-page\-breaks
+Απενεργοποιήστε τη διαίρεση στις αλλαγές σελίδας. Κανονικά, τα αρχεία εισόδου χωρίζονται αυτόματα σε δύο αρχεία σε κάθε αλλαγή σελίδας. Αυτό δίνει ένα ηλεκτρονικό βιβλίο εξόδου που μπορεί να αναλυθεί πιο γρήγορα και με λιγότερους πόρους. Ωστόσο, η διαίρεση είναι αργή και αν το αρχείο προέλευσης περιέχει πολύ μεγάλο αριθμό αλλαγών σελίδας, θα πρέπει να απενεργοποιήσετε τη διαίρεση στις αλλαγές σελίδας.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-flatten
+Η επιλογή αυτή είναι απαραίτητη μόνο αν σκοπεύετε να χρησιμοποιήσετε το αρχείο EPUB με το FBReaderJ. Θα ισοπεδώσει το σύστημα αρχείων μέσα στο EPUB, τοποθετώντας όλα τα αρχεία στο υψηλότερο επίπεδο.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-inline\-toc
+Insert an inline Table of Contents that will appear as part of the main book content. It is only inserted if the Table of Contents has at least two entries, counting entries at all levels.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-max\-image\-size
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-toc\-at\-end
+Τοποθετήστε τον εισαγόμενο ενσωματωμένο Πίνακα Περιεχομένων στο τέλος του βιβλίου αντί για την αρχή.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-version
+Η έκδοση του αρχείου EPUB που θα δημιουργηθεί. Η έκδοση EPUB 2 είναι η πιο ευρέως συμβατή, χρησιμοποιήστε την έκδοση EPUB 3 μόνο αν ξέρετε ότι πραγματικά τη χρειάζεστε.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful. If the path points to a file, the conversion fails without changing the file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-flow\-size
+Διαίρεση όλων των αρχείων HTML που είναι μεγαλύτερα από αυτό το μέγεθος (σε KB). Αυτό είναι απαραίτητο καθώς οι περισσότεροι αναγνώστες EPUB δεν μπορούν να χειριστούν μεγάλα μεγέθη αρχείων. Η προεπιλεγμένη τιμή 260KB είναι το μέγεθος που απαιτείται για το Adobe Digital Editions. Ορίστε σε 0 για να απενεργοποιήσετε τη διαίρεση βασισμένη στο μέγεθος.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-default\-epub\-cover
+Κανονικά, αν το εισαγόμενο αρχείο δεν έχει εξώφυλλο και δεν καθορίσετε εσείς κάποιο, δημιουργείται εξ ορισμού ένα προεπιλεγμένο εξώφυλλο με τον τίτλο, τους συγγραφείς κτλ. Η επιλογή αυτή απενεργοποιεί τη δημιουργία αυτού του εξώφυλλου.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-svg\-cover
+Χωρίς χρήση SVG για το εξώφυλλο του βιβλίου. Χρησιμοποιήστε την επιλογή αυτή αν το αρχείο EPUB σας πρόκειται να χρησιμοποιηθεί σε μια συσκευή που δεν υποστηρίζει SVG, όπως το iPhone ή το JetBook Lite. Χωρίς την επιλογή αυτή, τέτοιες συσκευές θα εμφανίσουν το εξώφυλλο ως λευκή σελίδα.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+Όταν χρησιμοποιείτε ένα εξώφυλλο SVG, αυτή η επιλογή θα κάνει το εξώφυλλο να κλιμακωθεί ώστε να καλύψει την διαθέσιμη περιοχή της οθόνης, αλλά διατηρώντας πάντα τις αναλογίες του (αναλογία πλάτους προς ύψος). Αυτό σημαίνει ότι μπορεί να υπάρχουν λευκά περιθώρια στα πλάγια ή πάνω και κάτω της εικόνας, αλλά η εικόνα δεν θα παραμορφωθεί ποτέ. Χωρίς αυτή την επιλογή, η εικόνα μπορεί να παραμορφωθεί ελαφρώς, αλλά δεν θα υπάρχουν περιθώρια.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Αν προσδιορισθεί, το πρόσθετο εξόδου θα προσπαθήσει να δημιουργήσει εξαγόμενα όσο το δυνατόν ανθρωπίνως αναγνώσιμα. Για ορισμένα πρόσθετα εξόδου μπορεί να μην έχει κανένα αποτέλεσμα.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Τίτλος για οποιονδήποτε δημιουργημένο ενσωματωμένο πίνακα περιεχομένων.
+.UNINDENT
+.SH FB2 OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-fb2\-genre
+Είδη για το βιβλίο. Επιλογές: sf_history, sf_action, sf_epic, sf_heroic, sf_detective, sf_cyberpunk, sf_space, sf_social, sf_horror, sf_humor, sf_fantasy, sf, det_classic, det_police, det_action, det_irony, det_history, det_espionage, det_crime, det_political, det_maniac, det_hard, thriller, detective, prose_classic, prose_history, prose_contemporary, prose_counter, prose_rus_classic, prose_su_classics, love_contemporary, love_history, love_detective, love_short, love_erotica, adv_western, adv_history, adv_indian, adv_maritime, adv_geo, adv_animal, adventure, child_tale, child_verse, child_prose, child_sf, child_det, child_adv, child_education, children, poetry, dramaturgy, antique_ant, antique_european, antique_russian, antique_east, antique_myths, antique, sci_history, sci_psychology, sci_culture, sci_religion, sci_philosophy, sci_politics, sci_business, sci_juris, sci_linguistic, sci_medicine, sci_phys, sci_math, sci_chem, sci_biology, sci_tech, science, comp_www, comp_programming, comp_hard, comp_soft, comp_db, comp_osnet, computers, ref_encyc, ref_dict, ref_ref, ref_guide, reference, nonf_biography, nonf_publicism, nonf_criticism, design, nonfiction, religion_rel, religion_esoterics, religion_self, religion, humor_anecdote, humor_prose, humor_verse, humor, home_cooking, home_pets, home_crafts, home_entertain, home_health, home_garden, home_diy, home_sport, home_sex, home  Δες:\%<http://\:www\:.fictionbook\:.org/\:index\:.php/\:Eng:FictionBook_2\:.1_genres> για μια πλήρη λίστα με περιγραφές
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Αν προσδιορισθεί, το πρόσθετο εξόδου θα προσπαθήσει να δημιουργήσει εξαγόμενα όσο το δυνατόν ανθρωπίνως αναγνώσιμα. Για ορισμένα πρόσθετα εξόδου μπορεί να μην έχει κανένα αποτέλεσμα.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sectionize
+Καθορίστε τον τρόπο δημιουργίας ενοτήτων:  * nothing: Μια μόνο ενότητα  * files: Ενότητα ανά αρχείο  * toc: Ενότητα ανά καταχώρηση στον Πίνακα Περιεχομένων Εάν η δημιουργία με βάση την ToC αποτύχει, ρυθμίστε την \fB\(dq\fPΑνίχνευση δομής\fB\(dq\fP\&. ή/και \fB\(dq\fPΠίνακας περιεχομένων\fB\(dq\fP ρυθμίσεις (ενεργοποιήστε την επιλογή \fB\(dq\fPΑναγκαστική χρήση του αυτόματα παραγόμενου Πίνακα περιεχομένων\fB\(dq\fP).
+.UNINDENT
+.SH HTML OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Εξαγάγετε τα περιεχόμενα του παραγόμενου αρχείου ZIP στον καθορισμένο φάκελο. ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Τα περιεχόμενα του φακέλου θα διαγραφούν.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Αν προσδιορισθεί, το πρόσθετο εξόδου θα προσπαθήσει να δημιουργήσει εξαγόμενα όσο το δυνατόν ανθρωπίνως αναγνώσιμα. Για ορισμένα πρόσθετα εξόδου μπορεί να μην έχει κανένα αποτέλεσμα.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-css
+CSS file used for the output instead of the default CSS.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-html
+Template used for the generation of the HTML contents of the book instead of the default template. In Mustache format.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-html\-index
+Template used for generation of the HTML index file instead of the default template. In Mustache format.
+.UNINDENT
+.SH HTMLZ OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-class\-style
+How to handle the CSS when using css\-type = \fB\(aq\fPclass\fB\(aq\fP\&. Default is external. external: Χρήση εξωτερικού αρχείου CSS inline: Χρησιμοποιήστε μια ετικέτα <style> στο αρχείο HTML
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-css\-type
+Specify the handling of CSS. Default is class. class: Χρήση κλάσεων CSS inline: Χρησιμοποιήστε το χαρακτηριστικό στυλ tag: Χρήση ετικετών HTML όποτε είναι δυνατό
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-title\-filename
+If set this option causes the file name of the HTML file inside the HTMLZ archive to be based on the book title.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Αν προσδιορισθεί, το πρόσθετο εξόδου θα προσπαθήσει να δημιουργήσει εξαγόμενα όσο το δυνατόν ανθρωπίνως αναγνώσιμα. Για ορισμένα πρόσθετα εξόδου μπορεί να μην έχει κανένα αποτέλεσμα.
+.UNINDENT
+.SH KEPUB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-split\-on\-page\-breaks
+Απενεργοποιήστε τη διαίρεση στις αλλαγές σελίδας. Κανονικά, τα αρχεία εισόδου χωρίζονται αυτόματα σε δύο αρχεία σε κάθε αλλαγή σελίδας. Αυτό δίνει ένα ηλεκτρονικό βιβλίο εξόδου που μπορεί να αναλυθεί πιο γρήγορα και με λιγότερους πόρους. Ωστόσο, η διαίρεση είναι αργή και αν το αρχείο προέλευσης περιέχει πολύ μεγάλο αριθμό αλλαγών σελίδας, θα πρέπει να απενεργοποιήσετε τη διαίρεση στις αλλαγές σελίδας.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful. If the path points to a file, the conversion fails without changing the file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-flow\-size
+Διαίρεση όλων των αρχείων HTML που είναι μεγαλύτερα από αυτό το μέγεθος (σε KB). Αυτό είναι απαραίτητο καθώς ορισμένες συσκευές δεν μπορούν να χειριστούν μεγάλα αρχεία. Ορίστε στο 0 για να απενεργοποιήσετε τη διαίρεση βάσει μεγέθους.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-affect\-hyphenation
+Modify how hyphenation is performed for this book. Note that hyphenation does not perform well for all languages, as it depends on the dictionaries present on the device, which are not always of the highest quality. Without this option, the other hyphenation options have no effect.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-disable\-hyphenation
+Override all hyphenation settings in book, forcefully disabling hyphenation completely. Only works if the option to modify hyphenation is also enabled.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-limit\-lines
+Μέγιστες διαδοχικές γραμμές συλλαβισμού.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars
+Minimum word length to hyphenate, in characters. Only works if the option to modify hyphenation is also enabled.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars\-after
+Ελάχιστοι χαρακτήρες μετά το συλλαβισμό.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars\-before
+Ελάχιστοι χαρακτήρες πριν το συλλαβισμό.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-max\-image\-size
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-prefer\-justification
+Ο αποδιαμορφωτής KEPUB στο Kobo έχει ένα σφάλμα όταν η στοίχιση του κειμένου είναι ενεργοποιημένη. Είτε δεν στοιχίζει σωστά το κείμενο είτε, κατά την επισήμανση, θα υπάρχουν κενά μεταξύ γειτονικών επισημασμένων τμημάτων του κειμένου. Από προεπιλογή, το calibre δημιουργεί KEPUB που αποφεύγουν τα κενά κατά την επισήμανση, εις βάρος της χειρότερης στοίχισης του κειμένου. Αυτή η επιλογή αντιστρέφει αυτό το συμβιβασμό. Χρησιμοποιήστε αυτή την επιλογή αν χρησιμοποιείτε στοίχιση κατά την ανάγνωση στη συσκευή Kobo σας.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Αν προσδιορισθεί, το πρόσθετο εξόδου θα προσπαθήσει να δημιουργήσει εξαγόμενα όσο το δυνατόν ανθρωπίνως αναγνώσιμα. Για ορισμένα πρόσθετα εξόδου μπορεί να μην έχει κανένα αποτέλεσμα.
+.UNINDENT
+.SH LIT OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Αν προσδιορισθεί, το πρόσθετο εξόδου θα προσπαθήσει να δημιουργήσει εξαγόμενα όσο το δυνατόν ανθρωπίνως αναγνώσιμα. Για ορισμένα πρόσθετα εξόδου μπορεί να μην έχει κανένα αποτέλεσμα.
+.UNINDENT
+.SH LRF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-enable\-autorotation
+Rotate landscape images 90 degrees counterclockwise if they are wider than the available text area.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header
+Προσθήκη επικεφαλίδας σε όλες τις σελίδες με τίτλο και συγγραφέα
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header\-format
+Ορίστε τη μορφή της επικεφαλίδας. Το %a αντικαθίσταται από τον συγγραφέα και το %t από τον τίτλο. Η προεπιλογή είναι %t by %a
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header\-separation
+Προσθέστε επιπλέον διάστημα κάτω από την κεφαλίδα. Η προεπιλογή είναι 0 pt.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-minimum\-indent
+Ελάχιστη εσοχή παραγράφου (η εσοχή της πρώτης γραμμής μιας παραγράφου) σε pts. Προεπιλογή: 0
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mono\-family
+Η οικογένεια γραμματοσειρών monospace που θα εμφυτευθεί
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Αν προσδιορισθεί, το πρόσθετο εξόδου θα προσπαθήσει να δημιουργήσει εξαγόμενα όσο το δυνατόν ανθρωπίνως αναγνώσιμα. Για ορισμένα πρόσθετα εξόδου μπορεί να μην έχει κανένα αποτέλεσμα.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-render\-tables\-as\-images
+Αυτή η επιλογή δεν έχει καμία επίδραση
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sans\-family
+Η οικογένεια γραμματοσειρών sans\-serif που θα εμφυτευθεί
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-serif\-family
+Η οικογένεια γραμματοσειρών serif που θα εμφυτευθεί
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-text\-size\-multiplier\-for\-rendered\-tables
+Αυτή η επιλογή δεν έχει καμία επίδραση
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-wordspace
+Set the space between words in pts. For text larger than 12pt, one quarter of the font size is used instead. Default is 2.5
+.UNINDENT
+.SH MOBI OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-compress
+Απενεργοποίηση συμπίεσης των περιεχομένων του φακέλου.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Εξαγάγετε τα περιεχόμενα του δημιουργημένου αρχείου MOBI στον καθορισμένο φάκελο. Τα περιεχόμενα του φακέλου διαγράφονται πρώτα, οπότε προσέξτε.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-file\-type
+Από προεπιλογή, το calibre παράγει αρχεία MOBI που περιέχουν την παλιά μορφή MOBI 6. Αυτή η μορφή είναι συμβατή με όλες τις συσκευές. Ωστόσο, αλλάζοντας αυτή τη ρύθμιση, μπορείτε να πείτε στο calibre να παράγει αρχεία MOBI που περιέχουν τόσο το MOBI 6 όσο και τη νέα μορφή KF8 ή μόνο τη νέα μορφή KF8. Το KF8 έχει περισσότερες δυνατότητες από το MOBI 6, αλλά λειτουργεί μόνο με τα νεότερα Kindles. Επιτρεπόμενες τιμές: old, both, new
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-ignore\-margins
+Prevent left margins in the input document from being converted to blockquote indentation in the MOBI 6 output. Vertical spacing is still preserved. This option has no effect on the KF8 part of the book.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-keep\-original\-images
+By default calibre converts all images to JPEG format in the output MOBI file. This is for maximum compatibility as some older MOBI viewers have problems with other image formats. This option tells calibre not to do this. Useful if your document contains lots of GIF/PNG images that become very large when converted to JPEG. Note that PNG images are still converted to GIF for Kindle compatibility, which can reduce the number of colors in them to 256 or fewer.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-toc\-at\-start
+Όταν προσθέτετε Πίνακα Περιεχομένων στο βιβλίο, να τον προσθέτετε στην αρχή του βιβλίου αντί για το τέλος. Δεν προτείνεται.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-toc
+Να μην προστεθεί Πίνακας Περιεχομένων στο βιβλίο. Είναι χρήσιμο αν το βιβλίο έχει το δικό του πίνακα περιεχομένων.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-personal\-doc
+Ετικέτα για τα αρχεία MOBI που θα χαρακτηρίζονται ως προσωπικά έγγραφα. Αυτή η επιλογή δεν έχει καμία επίδραση στη μετατροπή. Χρησιμοποιείται μόνο κατά την αποστολή αρχείων MOBI σε μια συσκευή. Εάν το αρχείο που αποστέλλεται έχει την καθορισμένη ετικέτα, θα χαρακτηριστεί ως προσωπικό έγγραφο κατά την αποστολή του στο Kindle. Χρησιμοποιήστε την τιμή * για να ταιριάξετε όλα τα βιβλία.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefer\-author\-sort
+When present, generate a sort name from the name of each author, such as Doe, Jane for Jane Doe, and use it as the author. The value of the author sort field is not used.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Αν προσδιορισθεί, το πρόσθετο εξόδου θα προσπαθήσει να δημιουργήσει εξαγόμενα όσο το δυνατόν ανθρωπίνως αναγνώσιμα. Για ορισμένα πρόσθετα εξόδου μπορεί να μην έχει κανένα αποτέλεσμα.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-share\-not\-sync
+Ενεργοποιήστε τον διαμοιρασμό του περιεχομένου του βιβλίου μέσω Facebook κ.λπ. στο Kindle. ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Η χρήση αυτής της λειτουργίας σημαίνει ότι το βιβλίο δεν θα συγχρονίζει αυτόματα τη θέση τελευταίας ανάγνωσης σε πολλές συσκευές. Παραπονεθείτε στην Amazon.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Τίτλος για οποιονδήποτε δημιουργημένο ενσωματωμένο πίνακα περιεχομένων.
+.UNINDENT
+.SH OEB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Αν προσδιορισθεί, το πρόσθετο εξόδου θα προσπαθήσει να δημιουργήσει εξαγόμενα όσο το δυνατόν ανθρωπίνως αναγνώσιμα. Για ορισμένα πρόσθετα εξόδου μπορεί να μην έχει κανένα αποτέλεσμα.
+.UNINDENT
+.SH PDB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-format, \-f
+Μορφή για χρήση μέσα στο PDB container. Οι επιλογές είναι: doc, ereader, ztxt
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Πρόσθεση Πίνακα Περιεχομένων στην αρχή του βιβλίου.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdb\-output\-encoding
+Καθορισμός της κωδικοποίησης χαρακτήρων του εξαγόμενου εγγράφου. Η προεπιλεγμένη είναι cp1252. Σημείωση: Η επιλογή αυτή δεν γίνεται σεβαστή από όλες τις μορφές.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Αν προσδιορισθεί, το πρόσθετο εξόδου θα προσπαθήσει να δημιουργήσει εξαγόμενα όσο το δυνατόν ανθρωπίνως αναγνώσιμα. Για ορισμένα πρόσθετα εξόδου μπορεί να μην έχει κανένα αποτέλεσμα.
+.UNINDENT
+.SH PDF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-custom\-size
+Προσαρμοσμένο μέγεθος του εγγράφου. Χρησιμοποιήστε τη μορφή πλάτος x ύψος π.χ. \fI123x321\fP για να καθορίσετε το πλάτος και το ύψος. Αυτό υπερισχύει οποιουδήποτε καθορισμένου μεγέθους χαρτιού.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-paper\-size
+The size of the paper. This size will be overridden by a valid custom size or, when the option to use the page size of the output profile is enabled, by the size of a non default output profile. Default is letter. Choices are a0, a1, a2, a3, a4, a5, a6, b0, b1, b2, b3, b4, b5, b6, legal, letter
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-add\-toc
+Προσθέστε Πίνακα Περιεχομένων στο τέλος του PDF που θα αναφέρει τον αριθμό των σελίδων. Είναι χρήσιμο να εκτυπώσετε το PDF. Αν το PDF είναι για ηλεκτρονική χρήση, χρησιμοποιήστε το PDF Outline.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-default\-font\-size
+The default font size (in pixels). When the base font size in the Look & feel section is zero, this is used as the base font size, i.e. the size of the bulk of the text in the document. When the base font size is set, it is used for the text instead.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-template
+An HTML template used to generate υποσέλιδα on every page. The strings _PAGENUM_, _TITLE_, _AUTHOR_ and _SECTION_ will be replaced by their current values. The cover page, if any, is skipped and not counted, so the first page after it is page 1.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-template
+An HTML template used to generate επικεφαλίδες on every page. The strings _PAGENUM_, _TITLE_, _AUTHOR_ and _SECTION_ will be replaced by their current values. The cover page, if any, is skipped and not counted, so the first page after it is page 1.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-hyphenate
+Σπάστε τις μεγάλες λέξεις στο τέλος των γραμμών. Αυτό μπορεί να δώσει στο κείμενο στο δεξιό περιθώριο μια πιο ομοιόμορφη εμφάνιση. Σημειώστε ότι ανάλογα με τις γραμματοσειρές που χρησιμοποιούνται, η επιλογή αυτή μπορεί να διακόψει την αντιγραφή κειμένου από το αρχείο PDF.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mark\-links
+Περιβάλλετε όλους τους συνδέσμους με ένα κόκκινο πλαίσιο, χρήσιμο για την αποσφαλμάτωση.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mono\-family
+Η οικογένεια γραμματοσειρών που χρησιμοποιείται για την απόδοση γραμματοσειρών monospace. Θα λειτουργήσει μόνο αν η γραμματοσειρά είναι διαθέσιμη σε όλο το σύστημα.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mono\-font\-size
+Το προεπιλεγμένο μέγεθος γραμματοσειράς για μονοδιάστατο κείμενο (σε εικονοστοιχεία)
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-no\-cover
+Να μην εισαχθεί το εξώφυλλο του βιβλίου ως εικόνα στην αρχή του εγγράφου. Αν χρησιμοποιήσετε την επιλογή αυτή, το εξώφυλλο θα απορριφθεί.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-odd\-even\-offset
+Μετατοπίζει το κείμενο οριζόντια κατά την καθορισμένη μετατόπιση (σε pts). Στις σελίδες με μονό αριθμό, μετατοπίζεται προς τα δεξιά και στις σελίδες με ζυγό αριθμό προς τα αριστερά. Χρησιμοποιήστε αρνητικούς αριθμούς για το αντίθετο αποτέλεσμα. Σημειώστε ότι αυτή η ρύθμιση αγνοείται σε σελίδες όπου τα περιθώρια είναι μικρότερα από την καθορισμένη μετατόπιση. Η μετατόπιση γίνεται με τη ρύθμιση του CropBox PDF, αλλά δεν σέβονται όλα τα λογισμικά το CropBox.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-bottom
+Το μέγεθος του περιθωρίου της κάτω σελίδας, σε pts. Η προεπιλογή είναι 72pt. Παρακάμπτει την κοινή ρύθμιση περιθωρίου κάτω σελίδας, εκτός εάν οριστεί στο μηδέν.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-left
+The size of the left page margin, in pts. Default is 72pt. Overrides the common left page margin setting, unless set to zero. Note that the common left margin is still applied to the body of the text, in addition to this page margin. To have only this page margin, set the common left margin to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-right
+The size of the right page margin, in pts. Default is 72pt. Overrides the common right page margin setting, unless set to zero. Note that the common right margin is still applied to the body of the text, in addition to this page margin. To have only this page margin, set the common right margin to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-top
+Το μέγεθος του επάνω περιθωρίου της σελίδας, σε pts. Η προεπιλογή είναι 72pt. Παρακάμπτει την κοινή ρύθμιση επάνω περιθωρίου σελίδας, εκτός αν οριστεί σε μηδέν.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-number\-map
+Προσαρμόστε τους αριθμούς των σελίδων, ανάλογα με τις ανάγκες. Σύνταξη είναι μια έκφραση JavaScript για τον αριθμό σελίδας. Για παράδειγμα, \fB\(dq\fPif (n < 3) 0· else n \- 3·\fB\(dq\fP, όπου n είναι ο αριθμός της τρέχουσας σελίδας.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-numbers
+Add page numbers to the bottom of every page in the generated PDF file, except the cover. If you specify a footer template, it will take precedence over this option.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-sans\-family
+Η οικογένεια γραμματοσειρών που χρησιμοποιείται για την απόδοση των γραμματοσειρών sans\-serif. Θα λειτουργήσει μόνο αν η γραμματοσειρά είναι διαθέσιμη σε όλο το σύστημα.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-serif\-family
+Η οικογένεια γραμματοσειρών που χρησιμοποιείται για την απόδοση των γραμματοσειρών serif. Θα λειτουργήσει μόνο αν η γραμματοσειρά είναι διαθέσιμη σε όλο το σύστημα.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-standard\-font
+Ο τύπος της οικογένειας γραμματοσειράς που χρησιμοποιείται για την απόδοση γραμματοσειράς για την οποία δεν έχει καθοριστεί οικογένεια γραμματοσειράς.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-use\-document\-margins
+Χρησιμοποιήστε τα περιθώρια σελίδας που καθορίζονται στο έγγραφο εισόδου μέσω των κανόνων @page CSS. Αυτό θα προκαλέσει την αγνόηση των περιθωρίων που καθορίζονται στις ρυθμίσεις μετατροπής. Εάν το έγγραφο δεν καθορίζει περιθώρια σελίδων, οι ρυθμίσεις μετατροπής θα χρησιμοποιηθούν ως εναλλακτική λύση.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+Διατηρήστε την αναλογία διαστάσεων του εξωφύλλου, αντί να το τεντώσετε για να γεμίσει ολόκληρη την πρώτη σελίδα του παραγόμενου PDF.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Αν προσδιορισθεί, το πρόσθετο εξόδου θα προσπαθήσει να δημιουργήσει εξαγόμενα όσο το δυνατόν ανθρωπίνως αναγνώσιμα. Για ορισμένα πρόσθετα εξόδου μπορεί να μην έχει κανένα αποτέλεσμα.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Τίτλος για τον δημιουργημένο πίνακα περιεχομένων.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-uncompressed\-pdf
+Δημιουργία μη συμπιεσμένου PDF, χρήσιμο για αποσφαλμάτωση.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-unit, \-u
+Η μονάδα μέτρησης για τα μεγέθη σελίδων. Η προεπιλογή είναι ίντσα. Οι επιλογές είναι millimeter, centimeter, point, inch, pica, didot, cicero, devicepixel Σημείωση: Αυτό δεν παρακάμπτει τη μονάδα για τα περιθώρια!
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-profile\-size
+Αντί να χρησιμοποιήσετε το μέγεθος χαρτιού που καθορίζεται στις επιλογές εξόδου PDF, χρησιμοποιήστε ένα μέγεθος χαρτιού που αντιστοιχεί στο τρέχον προφίλ εξόδου. Χρήσιμο εάν θέλετε να δημιουργήσετε ένα PDF για προβολή σε μια συγκεκριμένη συσκευή.
+.UNINDENT
+.SH PML OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-full\-image\-depth
+Μην μειώνετε το μέγεθος ή το βάθος bit των εικόνων. Το μέγεθος και το βάθος των εικόνων έχουν μειωθεί από προεπιλογή για να εξυπηρετήσουν εφαρμογές που δεν μπορούν να μετατρέψουν εικόνες από μόνες τους, όπως το Dropbook.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Πρόσθεση Πίνακα Περιεχομένων στην αρχή του βιβλίου.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pml\-output\-encoding
+Καθορισμός της κωδικοποίησης χαρακτήρων του εξαγόμενου εγγράφου. Η προεπιλεγμένη είναι cp1252.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Αν προσδιορισθεί, το πρόσθετο εξόδου θα προσπαθήσει να δημιουργήσει εξαγόμενα όσο το δυνατόν ανθρωπίνως αναγνώσιμα. Για ορισμένα πρόσθετα εξόδου μπορεί να μην έχει κανένα αποτέλεσμα.
+.UNINDENT
+.SH RB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Πρόσθεση Πίνακα Περιεχομένων στην αρχή του βιβλίου.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Αν προσδιορισθεί, το πρόσθετο εξόδου θα προσπαθήσει να δημιουργήσει εξαγόμενα όσο το δυνατόν ανθρωπίνως αναγνώσιμα. Για ορισμένα πρόσθετα εξόδου μπορεί να μην έχει κανένα αποτέλεσμα.
+.UNINDENT
+.SH RTF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Αν προσδιορισθεί, το πρόσθετο εξόδου θα προσπαθήσει να δημιουργήσει εξαγόμενα όσο το δυνατόν ανθρωπίνως αναγνώσιμα. Για ορισμένα πρόσθετα εξόδου μπορεί να μην έχει κανένα αποτέλεσμα.
+.UNINDENT
+.SH SNB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Αν προσδιορισθεί, το πρόσθετο εξόδου θα προσπαθήσει να δημιουργήσει εξαγόμενα όσο το δυνατόν ανθρωπίνως αναγνώσιμα. Για ορισμένα πρόσθετα εξόδου μπορεί να μην έχει κανένα αποτέλεσμα.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-dont\-indent\-first\-line
+Καθορίστε αν θα εισάγονται δύο χαρακτήρες κενών για την εσοχή της πρώτης γραμμής κάθε παραγράφου.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-full\-screen
+Use the full screen size of the output profile instead of the comic screen size as the maximum size of images. Only images larger than the maximum size are shrunk, so depending on the output profile, this can result in smaller images.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-hide\-chapter\-name
+Καθορίστε αν θα εμφανίζεται ή θα κρύβεται ο τίτλος του κεφαλαίου για κάθε κεφάλαιο. Χρήσιμο για περιεχόμενο μόνο με εικόνες (π.χ. κόμικς).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-insert\-empty\-line
+Καθορίστε την εισαγωγή ή μη κενής γραμμής μεταξύ των δύο παραγράφων
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-max\-line\-length
+Ο μέγιστος αριθμός χαρακτήρων ανά γραμμή. Αυτό χωρίζει στο πρώτο κενό πριν από την καθορισμένη τιμή. Αν δεν βρεθεί κενό, η γραμμή θα διακοπεί στο επόμενο κενό και θα υπερβεί την καθορισμένη τιμή. Επίσης, υπάρχει ένα ελάχιστο όριο 25 χαρακτήρων. Χρησιμοποιήστε 0 για να απενεργοποιήσετε τον διαχωρισμό γραμμών.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-output\-encoding
+This option is ignored. SNB files are always encoded in UTF\-8.
+.UNINDENT
+.SH TCR OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Αν προσδιορισθεί, το πρόσθετο εξόδου θα προσπαθήσει να δημιουργήσει εξαγόμενα όσο το δυνατόν ανθρωπίνως αναγνώσιμα. Για ορισμένα πρόσθετα εξόδου μπορεί να μην έχει κανένα αποτέλεσμα.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-tcr\-output\-encoding
+Καθορισμός της κωδικοποίησης χαρακτήρων του εξαγόμενου εγγράφου. Η προεπιλεγμένη είναι utf\-8.
+.UNINDENT
+.SH TXT OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-force\-max\-line\-length
+Force splitting on the max\-line\-length value when no space is present. Also allows max\-line\-length to be below the minimum. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Add Table of Contents to beginning of the book. Only works with plain formatting, it is ignored for Markdown and Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-color
+Μην αφαιρείτε το χρώμα της γραμματοσειράς από την έξοδο. Αυτό είναι χρήσιμο μόνο όταν η μορφοποίηση εξόδου TXT έχει οριστεί σε textile. Το textile είναι η μόνη μορφοποίηση που υποστηρίζει τον καθορισμό χρώματος γραμματοσειράς. Εάν δεν οριστεί αυτή η επιλογή, το χρώμα της γραμματοσειράς δεν θα καθορίζεται και θα χρησιμοποιείται το προεπιλεγμένο χρώμα που εμφανίζει ο αναγνώστης (συνήθως αυτό είναι μαύρο).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-image\-references
+Keep image references in Markdown or Textile output. For example, Markdown output can include a reference to an embedded image. Use TXTZ output to package the image files with the text. Plain text does not support image references.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-links
+Do not remove links within the document. This is only useful with Markdown or Textile output because links are always removed with plain text output. With Markdown formatting, only links to external URLs and email addresses are kept, as links to locations inside the document cannot be preserved.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-line\-length
+The maximum number of characters per line. This splits on the first space before the specified value. If no space is found the line will be broken at the space after and will exceed the specified value. Also, there is a minimum of 25 characters. Use 0 to disable line splitting. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-newline, \-n
+Τύπος αλλαγής γραμμής προς χρήση. Οι επιλογές είναι [\fB\(aq\fPold_mac\fB\(aq\fP, \fB\(aq\fPsystem\fB\(aq\fP, \fB\(aq\fPunix\fB\(aq\fP, \fB\(aq\fPwindows\fB\(aq\fP]. Η προεπιλογή είναι \fB\(aq\fPsystem\fB\(aq\fP\&. Χρησιμοποιήστε \fB\(aq\fPold_mac\fB\(aq\fP για συμβατότητα με Mac OS 9 και παλαιότερα. Για macOS χρησιμοποιήστε \fB\(aq\fPunix\fB\(aq\fP\&. Το \fB\(aq\fPsystem\fB\(aq\fP θα χρησιμοποιήσει τον τύπο αλλαγής γραμμής που χρησιμοποιείται από αυτό το λειτουργικό σύστημα.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Αν προσδιορισθεί, το πρόσθετο εξόδου θα προσπαθήσει να δημιουργήσει εξαγόμενα όσο το δυνατόν ανθρωπίνως αναγνώσιμα. Για ορισμένα πρόσθετα εξόδου μπορεί να μην έχει κανένα αποτέλεσμα.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-encoding
+Specify the character encoding of the output document. The default is utf\-8. Note that calibre always reads TXTZ files as utf\-8, so use the default for TXTZ files that you want to convert with calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-formatting
+Μορφοποίηση που χρησιμοποιείται στο έγγραφο. * plain: Απλό κείμενο * markdown: Κείμενο μορφοποιημένο σε Markdown * textile: Κείμενο σε μορφή Textile
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-alt\-text\-for\-images
+Replace images with the text from the alt attribute, if any. With Markdown or Textile output, this is ignored if the option to keep image references is specified. With plain text output, which does not support image references, it always applies.
+.UNINDENT
+.SH TXTZ OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-force\-max\-line\-length
+Force splitting on the max\-line\-length value when no space is present. Also allows max\-line\-length to be below the minimum. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Add Table of Contents to beginning of the book. Only works with plain formatting, it is ignored for Markdown and Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-color
+Μην αφαιρείτε το χρώμα της γραμματοσειράς από την έξοδο. Αυτό είναι χρήσιμο μόνο όταν η μορφοποίηση εξόδου TXT έχει οριστεί σε textile. Το textile είναι η μόνη μορφοποίηση που υποστηρίζει τον καθορισμό χρώματος γραμματοσειράς. Εάν δεν οριστεί αυτή η επιλογή, το χρώμα της γραμματοσειράς δεν θα καθορίζεται και θα χρησιμοποιείται το προεπιλεγμένο χρώμα που εμφανίζει ο αναγνώστης (συνήθως αυτό είναι μαύρο).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-image\-references
+Keep image references in Markdown or Textile output. For example, Markdown output can include a reference to an embedded image. Use TXTZ output to package the image files with the text. Plain text does not support image references.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-links
+Do not remove links within the document. This is only useful with Markdown or Textile output because links are always removed with plain text output. With Markdown formatting, only links to external URLs and email addresses are kept, as links to locations inside the document cannot be preserved.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-line\-length
+The maximum number of characters per line. This splits on the first space before the specified value. If no space is found the line will be broken at the space after and will exceed the specified value. Also, there is a minimum of 25 characters. Use 0 to disable line splitting. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-newline, \-n
+Τύπος αλλαγής γραμμής προς χρήση. Οι επιλογές είναι [\fB\(aq\fPold_mac\fB\(aq\fP, \fB\(aq\fPsystem\fB\(aq\fP, \fB\(aq\fPunix\fB\(aq\fP, \fB\(aq\fPwindows\fB\(aq\fP]. Η προεπιλογή είναι \fB\(aq\fPsystem\fB\(aq\fP\&. Χρησιμοποιήστε \fB\(aq\fPold_mac\fB\(aq\fP για συμβατότητα με Mac OS 9 και παλαιότερα. Για macOS χρησιμοποιήστε \fB\(aq\fPunix\fB\(aq\fP\&. Το \fB\(aq\fPsystem\fB\(aq\fP θα χρησιμοποιήσει τον τύπο αλλαγής γραμμής που χρησιμοποιείται από αυτό το λειτουργικό σύστημα.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Αν προσδιορισθεί, το πρόσθετο εξόδου θα προσπαθήσει να δημιουργήσει εξαγόμενα όσο το δυνατόν ανθρωπίνως αναγνώσιμα. Για ορισμένα πρόσθετα εξόδου μπορεί να μην έχει κανένα αποτέλεσμα.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-encoding
+Specify the character encoding of the output document. The default is utf\-8. Note that calibre always reads TXTZ files as utf\-8, so use the default for TXTZ files that you want to convert with calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-formatting
+Μορφοποίηση που χρησιμοποιείται στο έγγραφο. * plain: Απλό κείμενο * markdown: Κείμενο μορφοποιημένο σε Markdown * textile: Κείμενο σε μορφή Textile
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-alt\-text\-for\-images
+Replace images with the text from the alt attribute, if any. With Markdown or Textile output, this is ignored if the option to keep image references is specified. With plain text output, which does not support image references, it always applies.
 .UNINDENT
 .SH Author
 Kovid Goyal

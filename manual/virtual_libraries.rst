@@ -49,18 +49,22 @@ basis of a Virtual library. The Virtual library will contain only the
 books matched by that search. First, type in the search you want to use
 in the Search bar or build a search using the :guilabel:`Tag browser`.
 When you are happy with the returned results, click the :guilabel:`Virtual library`
-button, choose :guilabel:`Create library` and enter a name for the new Virtual
-library. The Virtual library will then be created based on the search
-you just typed in. Searches are very powerful, for examples of the kinds
+button, choose :guilabel:`Create Virtual library` and enter a name for the new Virtual
+library. Check the :guilabel:`Search expression` before saving. It combines the
+currently selected Virtual library, any additional restriction and the contents
+of the Search bar with ``and``. If you want the Virtual library to be based only
+on the search you typed, edit the expression accordingly. Searches are very powerful, for examples of the kinds
 of things you can do with them, see :ref:`search_interface`.
 
 Examples of useful Virtual libraries
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-  * Books added to calibre in the last day::
-        date:>1daysago
-  * Books added to calibre in the last month::
+  * Books added to calibre today::
+        date:today
+  * Books added to calibre in the last 30 days, including today::
         date:>30daysago
+  * Books added to calibre in the previous calendar month::
+        date:lastmonth
   * Books with a rating of 5 stars::
         rating:5
   * Books with a rating of at least 4 stars::
@@ -69,6 +73,12 @@ Examples of useful Virtual libraries
         rating:false
   * Periodicals downloaded by the Fetch News function in calibre::
         tags:=News and author:=calibre
+
+    ``News`` is the tag assigned when the news is downloaded with the English
+    user interface. With other interface languages, the tag is translated, so
+    substitute the tag actually shown in your library. If you downloaded news
+    using different interface languages, combine the tags with ``or`` inside
+    parentheses, for example: ``(tags:=News or tags:=Nyheter) and author:=calibre``
   * Books with no tags::
         tags:false
   * Books with no covers::
@@ -124,3 +134,11 @@ saved search that shows you unread books, you can click the :guilabel:`Virtual
 Library` button and choose the :guilabel:`Additional restriction` option to
 show only unread Historical Fiction books. To learn about saved searches, see
 :ref:`saved_searches`.
+
+You can also use a search without saving it first. Type the search into the
+Search bar, then click the :guilabel:`Virtual library` button and choose
+:guilabel:`Additional restriction->*current search`. Note that this is
+different from the :guilabel:`*current search` entry directly in the
+:guilabel:`Virtual library` menu, which replaces the current Virtual library
+with a temporary one. To remove just the additional restriction, while keeping
+the current Virtual library, choose :guilabel:`Additional restriction-><None>`.

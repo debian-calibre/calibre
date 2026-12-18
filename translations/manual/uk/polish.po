@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 11:20+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-07-05 16:50+0000\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>, 2014-2015,2017,2019-2021,2026\n"
 "Language-Team: Ukrainian (http://app.transifex.com/calibre/calibre/language/uk/)\n"
@@ -189,8 +189,12 @@ msgstr "Повернути розмір у байтах для файла, вк�
 #: of calibre.ebooks.oeb.polish.container.Container.generate_item:1
 msgid ""
 "Add an item to the manifest with href derived from the given name. Ensures "
-"uniqueness of href and id automatically. Returns generated item."
-msgstr "Додати запис до маніфесту із гіперпосиланням, яке отримано з вказаної назви. Автоматично забезпечує унікальність гіперпосилання і ідентифікатора. Повертає створений запис."
+"uniqueness of href and id automatically. Returns generated item. An empty "
+"file is created for the item, replacing any existing file with the same name"
+" when ``unique_href`` is False, so write the contents of the file only after"
+" calling this method, using the name of the returned item. To add a file "
+"along with its contents, use :meth:`add_file` instead."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of
@@ -236,10 +240,15 @@ msgstr "Якщо цей контейнер відповідає розпаков
 msgid ""
 "Iterate over all links in name. If get_line_numbers is True the yields "
 "results of the form (link, line_number, offset). Where line_number is the "
-"line_number at which the link occurs and offset is the number of characters "
-"from the start of the line. Note that offset could actually encompass "
-"several lines if not zero."
-msgstr "Ітеративно обробити усі посилання у `name`. Якщо `get_line_numbers` має значення True, видає результати у формі (посилання, номер_рядка, відступ), де номер_рядка є номером рядка, у якому виявлено посилання, а відступ є кількістю символів від початку цього рядка до посилання. Зауважте, що відступ може включати декілька порожніх рядків, якщо є ненульовим."
+"line_number at which the link occurs. The meaning of offset depends on the "
+"file type and link syntax. For stylesheets, it is the number of characters "
+"from the start of the line. For links in (X)HTML attributes, such as href, "
+"and in the OPF, NCX and SMIL files, it is always zero, regardless of the "
+"position of the link in the line. For links in srcset attributes and in CSS "
+"inside (X)HTML, it is the number of characters from the start of the "
+"attribute value or element text, which could encompass several lines. So do "
+"not use it as a column number in the source."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.make_name_unique:1
@@ -404,12 +413,15 @@ msgstr "Повертає необроблені дані, що відповід�
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.raw_data:3
 msgid ""
-"If True and the file has a text based MIME type, decode it and return a "
-"unicode object instead of raw bytes."
-msgstr "Якщо має значення True і файл належить до текстового типу MIME, декодувати його і повернути об’єкт unicode замість необробленого набору байтів."
+"If True and the file is an HTML file, a stylesheet, plain text "
+"(:code:`text/plain`) or XML (a MIME type ending in :code:`+xml` or "
+":code:`/xml`), decode it and return a unicode object instead of raw bytes. "
+"Other files, including other text based MIME types such as "
+":code:`text/javascript` and :code:`text/csv`, are always returned as bytes."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
-#: of calibre.ebooks.oeb.polish.container.Container.raw_data:4
+#: of calibre.ebooks.oeb.polish.container.Container.raw_data:7
 msgid ""
 "If True the returned unicode object is normalized to the NFC normal form as "
 "is required for the EPUB and AZW3 file formats."
@@ -426,10 +438,16 @@ msgstr "Перетворити абсолютний шлях (із розділ�
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.remove_from_spine:1
 msgid ""
-"Remove the specified items (by canonical name) from the spine. If "
+"Remove the specified items from the spine. ``spine_items`` must be an "
+"iterable of ``(name, remove)`` pairs, in the same order as the items in the "
+"current spine, as returned by :attr:`spine_names`, where ``name`` is the "
+"canonical name of the item and ``remove`` is True if the item should be "
+"removed. Items are matched by position, so a pair whose name does not match "
+"the spine item at the same position is ignored. If "
 "``remove_if_no_longer_in_spine`` is True, the items are also deleted from "
-"the book, not just from the spine."
-msgstr "Вилучити вказані записи (за канонічними назвами) із вмісту. Якщо ``remove_if_no_longer_in_spine`` має значення True, записи також буде вилучено із книги, не лише із її вмісту."
+"the book, not just from the spine. For example, to remove only "
+":file:`second.xhtml` from the spine, while keeping the file in the book::"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.remove_from_xml:1
@@ -486,8 +504,9 @@ msgstr "У файлах HTML також буде замінено атрибут
 #: of calibre.ebooks.oeb.polish.container.Container.replace_links:12
 msgid ""
 "Links in SVG images, such as the href of <image> elements, are replaced with"
-" file_type set to 'svg'."
-msgstr "Посилання у зображеннях SVG, зокрема href елементів <image>, буде замінено file_type, встановленим у значення 'svg'."
+" file_type set to 'svg'. Links in EPUB 3 media overlays are replaced with "
+"file_type set to 'smil'."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.serialize_item:1
@@ -507,25 +526,40 @@ msgstr "Встановити для вмісту значення «spine_items�
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.spine_items:1
 msgid ""
-"An iterator yielding the path for every item in the books' spine. See also: "
-":attr:`spine_iter` and :attr:`spine_items`."
-msgstr "Ітератор, який дає шлях для кожного запису у вмісті книги. Див. також :attr:`spine_iter` і :attr:`spine_items`."
+"An iterator yielding the path for every item in the books' spine. Linear "
+"items are yielded first, followed by non-linear items, each in their order "
+"in the spine, so the position of an item may differ from its position in the"
+" OPF. To get the items in OPF order, iterate over "
+":code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` and use "
+":attr:`manifest_id_map` to get the names. See also: :attr:`spine_iter` and "
+":attr:`spine_names`."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.spine_iter:1
 msgid ""
 "An iterator that yields item, name is_linear for every item in the books' "
 "spine. item is the lxml element, name is the canonical file name and "
-"is_linear is True if the item is linear. See also: :attr:`spine_names` and "
+"is_linear is True if the item is linear. Linear items are yielded first, "
+"followed by non-linear items, each in their order in the spine, so the "
+"position of an item may differ from its position in the OPF. To get the "
+"items in OPF order, iterate over "
+":code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` and use "
+":attr:`manifest_id_map` to get the names. See also: :attr:`spine_names` and "
 ":attr:`spine_items`."
-msgstr "Ітератор, який видає (запис, назву, is_linear) для усіх записів у вмісті книги. `запис` є елементом lxml, `назва` є канонічною назвою файла, а is_linear має значення True, якщо запис є лінійним. Див. також :attr:`spine_names` та :attr:`spine_items`."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.spine_names:1
 msgid ""
 "An iterator yielding name and is_linear for every item in the books' spine. "
-"See also: :attr:`spine_iter` and :attr:`spine_items`."
-msgstr "Ітератор, який дає назву і is_linear для кожного запису у вмісті книги. Див. також :attr:`spine_iter` і :attr:`spine_items`."
+"Linear items are yielded first, followed by non-linear items, each in their "
+"order in the spine, so the position of an item may differ from its position "
+"in the OPF. To get the items in OPF order, iterate over "
+":code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` and use "
+":attr:`manifest_id_map` to get the names. See also: :attr:`spine_iter` and "
+":attr:`spine_items`."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/polish.rst:36
 msgid "Parsed files and stylesheets"
@@ -619,11 +653,17 @@ msgstr "Прив’язка старої канонічної назви до н
 msgid ""
 "A callable that takes two arguments ``(name, anchor)`` and returns a new "
 "anchor. This is useful if you need to change the anchors in HTML files. By "
-"default, it does nothing."
-msgstr "Функція, яка приймає два аргументи, ``(назва, прив’язка)``, і повертає нову прив’язку. Корисно, якщо вам потрібно змінити прив’язки у файлах HTML. Типово не виконує ніяких дій."
+"default, it does nothing. For links that are only a fragment, such as "
+"``#anchor``, it is called with the name of the file containing the link. For"
+" links that include a file name, it is called with the canonical name of the"
+" target file, but only if that name is in ``link_map``. To change such "
+"anchors without renaming the target file, map its name to itself, for "
+"example: :code:`{'text/chapter.html': 'text/chapter.html'}`. To change "
+"anchors without renaming any files, :func:`replace_ids` is simpler."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/replace.pydocstring
-#: of calibre.ebooks.oeb.polish.replace.replace_links:7
+#: of calibre.ebooks.oeb.polish.replace.replace_links:13
 msgid "If False, links are not replaced in the OPF file."
 msgstr "Якщо False, посилання у файлі OPF не замінюються."
 
@@ -656,16 +696,22 @@ msgstr "Структурований друк і автовиправлення 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/pretty.pydocstring
 #: of calibre.ebooks.oeb.polish.pretty.fix_html:1
 msgid ""
-"Fix any parsing errors in the HTML represented as a string in raw. Fixing is"
-" done using the HTML5 parsing algorithm."
-msgstr "Виправити усі помилки обробки у HTML, який представлено як рядок у параметрі «raw». Виправлення виконується на основі алгоритму обробки HTML5."
+"Fix any parsing errors in the HTML represented as a string in raw. The HTML "
+"is first parsed as XML. If that fails or the root element is not ``<html>`` "
+"in the XHTML namespace, the HTML5 parsing algorithm is used instead. This "
+"means that markup that is well-formed XML but invalid HTML, such as nested "
+"paragraphs, is not fixed."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/pretty.pydocstring
 #: of calibre.ebooks.oeb.polish.pretty.fix_all_html:1
 msgid ""
-"Fix any parsing errors in all HTML files in the container. Fixing is done "
-"using the HTML5 parsing algorithm."
-msgstr "Виправити усі помилки обробки в усіх файлах HTML у контейнері «container». Виправлення виконується на основі алгоритму обробки HTML5."
+"Fix any parsing errors in all HTML files in the container. The HTML is first"
+" parsed as XML. If that fails or the root element is not ``<html>`` in the "
+"XHTML namespace, the HTML5 parsing algorithm is used instead. This means "
+"that markup that is well-formed XML but invalid HTML, such as nested "
+"paragraphs, is not fixed."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/pretty.pydocstring
 #: of calibre.ebooks.oeb.polish.pretty.pretty_html:1
@@ -722,10 +768,10 @@ msgstr "Розділити файл, вказаний за допомогою п
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/split.pydocstring
 #: of calibre.ebooks.oeb.polish.split.split:5
 msgid ""
-"Should be an XPath expression such as //h:div[@id=\"split_here\"]. Can also "
+"Should be an XPath expression such as ``//*[@id=\"split_here\"]``. Can also "
 "be a *loc* which is used internally to implement splitting in the preview "
 "panel."
-msgstr "Має бути виразом XPath, наприклад //h:div[@id=\"split_here\"]. Також може бути *loc* для внутрішнього використання для реалізації поділу на панелі попереднього перегляду."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/split.pydocstring
 #: of calibre.ebooks.oeb.polish.split.split:8
@@ -806,10 +852,11 @@ msgstr "Необов’язкова функція для виклику, яка
 msgid ""
 "None or a dictionary that controls how the cover is set. The dictionary can "
 "have entries: **keep_aspect**: True or False  (Preserve aspect ratio of "
-"covers in EPUB) **no_svg**: True or False  (Use an SVG cover wrapper in the "
-"EPUB titlepage) **existing**: True or False  (``cover_path`` refers to an "
-"existing image in the book)"
-msgstr "None або словник, який керує тим, як встановлюється зображення обкладинки. Словник може мати такі записи: **keep_aspect**: True або False (чи слід зберігати співвідношення розмірів зображення обкладинки у EPUB) **no_svg**: True або False (чи слід використовувати обгортку зображення обкладинки SVG на титульній сторінці EPUB) **existing**: True або False  (чи вказує ``cover_path`` на наявне зображення у книзі)"
+"covers in EPUB) **no_svg**: True or False  (If True, use a HTML img element "
+"for the cover in the EPUB titlepage, otherwise wrap the cover image in SVG) "
+"**existing**: True or False  (``cover_path`` refers to an existing image in "
+"the book)"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/cover.pydocstring
 #: of calibre.ebooks.oeb.polish.cover.mark_as_cover:1
@@ -920,12 +967,14 @@ msgstr "Створити зміст на основі файлів книги."
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/toc.pydocstring
 #: of calibre.ebooks.oeb.polish.toc.create_inline_toc:1
 msgid ""
-"Create an inline (HTML) Table of Contents from an existing NCX Table of "
-"Contents."
-msgstr "Створює вбудовану таблицю змісту (у форматі HTML) на основі наявної таблиці змісту NCX."
+"Create an inline (HTML) Table of Contents from the existing Table of "
+"Contents of the book. For EPUB 2 books, this is the NCX. For EPUB 3 books, "
+"the navigation document is used, falling back to the NCX if the navigation "
+"document has no entries."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/toc.pydocstring
-#: of calibre.ebooks.oeb.polish.toc.create_inline_toc:3
+#: of calibre.ebooks.oeb.polish.toc.create_inline_toc:6
 msgid "The title for this table of contents."
 msgstr "Заголовок цієї таблиці змісту."
 
@@ -1072,7 +1121,7 @@ msgid ""
 msgstr "Створює QAction, яку буде додано або на панель інструментів додатків, або до меню додатків, залежно від ``for_toolbar``. Приклад::"
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/plugin.pydocstring
-#: of calibre.gui2.tweak_book.plugin.Tool.create_action:19
+#: of calibre.gui2.tweak_book.plugin.Tool.create_action:20
 msgid "Method :meth:`register_shortcut`."
 msgstr "Метод :meth:`register_shortcut`."
 
@@ -1134,12 +1183,15 @@ msgstr "Відкрити файл, який вказано параметром 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/boss.pydocstring
 #: of calibre.gui2.tweak_book.boss.Boss.edit_file:3
 msgid ""
-"The media type of the file, for example, ``'text/html'``. If not specified "
-"it is guessed from the file extension."
-msgstr "Тип вмісту файла, наприклад ``'text/html'``. Якщо не вказано, тип буде визначено за суфіксом назви файла."
+"The editor syntax to use for the file, one of ``'html'``, ``'css'``, "
+"``'xml'``, ``'javascript'``, ``'text'`` or ``'raster_image'``. A media type,"
+" for example, ``'text/html'`` is also accepted and converted to the "
+"corresponding syntax. If not specified it is guessed from the file "
+"extension."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/boss.pydocstring
-#: of calibre.gui2.tweak_book.boss.Boss.edit_file:4
+#: of calibre.gui2.tweak_book.boss.Boss.edit_file:7
 msgid "A template to initialize the opened editor with"
 msgstr "Шаблон яким слід ініціалізувати відкритий редактор"
 

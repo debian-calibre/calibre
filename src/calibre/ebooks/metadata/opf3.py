@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING, Literal, NamedTuple, cast, overload
 from lxml import etree
 
 from calibre import prints
-from calibre.ebooks.metadata import authors_to_string, check_isbn, fmt_sidx, string_to_authors
+from calibre.ebooks.metadata import authors_to_string, check_isbn, fmt_sidx, null_remover, string_to_authors
 from calibre.ebooks.metadata.book.base import Metadata
 from calibre.ebooks.metadata.book.json_codec import decode_is_multiple, encode_is_multiple, object_to_unicode
 from calibre.ebooks.metadata.utils import create_manifest_item, ensure_unique, normalize_languages, parse_opf, pretty_print_opf
@@ -24,7 +24,7 @@ from calibre.utils.iso8601 import parse_iso8601
 from calibre.utils.localization import _, canonicalize_lang
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable, Iterator, Mapping
+    from collections.abc import Callable, Collection, Iterable, Iterator, Mapping
     from datetime import datetime
 
     from _typeshed import SupportsRead
@@ -342,6 +342,11 @@ def identifier_writer(name: str) -> Callable[[_Element, Prefixes, Refines, int |
             if (val.startswith(name + ':') or ident.get(OPF('scheme')) == name) and not is_package_id:
                 remove_element(ident, refines)
         metadata = XPath('./opf:metadata')(root)[0]
+        if ival and package_identifier is not None:
+            pval = (package_identifier.text or '').strip()
+            if pval and parse_identifier(package_identifier, pval, refines) == (name, str(ival)):
+                # The package identifier already has this value, no need to duplicate it
+                return
         if ival:
             ident = metadata.makeelement(DC('identifier'))
             ident.text = f'{name}:{ival}'
@@ -1189,20 +1194,17 @@ def apply_metadata(
     update_timestamp: bool = False,
     force_identifiers: bool = False,
     add_missing_cover: bool = True,
+    null_fields: Collection[str] = (),
 ) -> str | None:
     prefixes, refines = read_prefixes(root), read_refines(root)
     current_mi = read_metadata(root)
-    if apply_null:
+    remove_null = null_remover(apply_null, null_fields)
 
-        def ok(x: str) -> bool:
-            return True
+    def ok(x: str) -> bool:
+        return remove_null(x) or not mi.is_null(x)
 
-    else:
-
-        def ok(x: str) -> bool:
-            return not mi.is_null(x)
-
-    if ok('identifiers'):
+    if ok('identifiers') or force_identifiers:
+        # When forced, an empty map means remove all identifiers
         set_identifiers(root, prefixes, refines, mi.identifiers, force_identifiers=force_identifiers)
     if ok('title'):
         set_title(root, prefixes, refines, mi.title, mi.title_sort)
@@ -1288,6 +1290,7 @@ def set_metadata(
     update_timestamp: bool = False,
     force_identifiers: bool = False,
     add_missing_cover: bool = True,
+    null_fields: Collection[str] = (),
 ) -> str | None:
     root = parse_opf(stream)
     return apply_metadata(
@@ -1296,6 +1299,7 @@ def set_metadata(
         cover_prefix=cover_prefix,
         cover_data=cover_data,
         apply_null=apply_null,
+        null_fields=null_fields,
         update_timestamp=update_timestamp,
         force_identifiers=force_identifiers,
     )

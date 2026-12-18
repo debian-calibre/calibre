@@ -130,7 +130,13 @@ def replace_links(container: Container, link_map: Mapping[str, str], frag_map: F
     :param link_map: A mapping of old canonical name to new canonical name. For example: :code:`{'images/old.png': 'images/new.png'}`
     :param frag_map: A callable that takes two arguments ``(name, anchor)`` and
         returns a new anchor. This is useful if you need to change the anchors in
-        HTML files. By default, it does nothing.
+        HTML files. By default, it does nothing. For links that are only a fragment,
+        such as ``#anchor``, it is called with the name of the file containing the link.
+        For links that include a file name, it is called with the canonical name of
+        the target file, but only if that name is in ``link_map``. To change such anchors
+        without renaming the target file, map its name to itself, for example:
+        :code:`{'text/chapter.html': 'text/chapter.html'}`. To change anchors without
+        renaming any files, :func:`replace_ids` is simpler.
     :param replace_in_opf: If False, links are not replaced in the OPF file.
 
     """
@@ -351,7 +357,7 @@ def remove_links_in_declaration(href_to_name: Callable[[str], str | None], style
 def remove_links_to(container: Container, predicate: LinkPredicate) -> set[str]:
     """predicate must be a function that takes the arguments (name, href,
     fragment=None) and returns True iff the link should be removed"""
-    from calibre.ebooks.oeb.base import OEB_DOCS, OEB_STYLES, SVG, SVG_MIME, XHTML, XPath, iterlinks
+    from calibre.ebooks.oeb.base import OEB_DOCS, OEB_STYLES, SVG, SVG_MIME, XHTML, XPath, iterlinks, rewrite_srcset
 
     stylepath = XPath('//h:style|//svg:style')
     styleattrpath = XPath('//*[@style]')
@@ -368,7 +374,13 @@ def remove_links_to(container: Container, predicate: LinkPredicate) -> set[str]:
         elif mt == SVG_MIME:
             root = container.parsed_svg(name)
         if root is not None:
+            srcset_elems: list[etree._Element] = []
             for el, attr, href, pos in iterlinks(root, find_links_in_css=False):
+                if attr == 'srcset':
+                    # Only the matching candidates are removed, below
+                    if not srcset_elems or srcset_elems[-1] is not el:
+                        srcset_elems.append(el)
+                    continue
                 hname = container.href_to_name(href, name)
                 frag = href.partition('#')[-1]
                 if predicate(hname, href, frag):
@@ -379,6 +391,20 @@ def remove_links_to(container: Container, predicate: LinkPredicate) -> set[str]:
                     else:
                         del el.attrib[attr]
                     removed = True
+
+            def srcset_repl(href: str, base: str = name) -> str | None:
+                return None if predicate(container.href_to_name(href, base), href, href.partition('#')[-1]) else href
+
+            for el in srcset_elems:
+                srcset = el.get('srcset')
+                if srcset:
+                    new_srcset = rewrite_srcset(srcset, srcset_repl)
+                    if new_srcset is None:
+                        del el.attrib['srcset']
+                        removed = True
+                    elif new_srcset != srcset:
+                        el.set('srcset', new_srcset)
+                        removed = True
             for tag in stylepath(root):
                 if tag.text and (tag.get('type') or 'text/css').lower() == 'text/css':
                     sheet = container.parse_stylesheet(tag.text)

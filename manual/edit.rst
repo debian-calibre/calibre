@@ -382,9 +382,11 @@ Some of the checks performed are:
       reported. Screen readers rely on the ``role`` attribute, not
       ``epub:type``. The language of the HTML files can be set automatically
       to the language of the book and the missing roles can be added
-      automatically. These checks are only run if you turn on the
-      :guilabel:`Check for accessibility problems` option below the list of
-      problems.
+      automatically. These checks run whenever you use Check book. To show
+      or hide the results, right-click the list of problems and select
+      :guilabel:`Show accessibility problems`. You can also click the entry
+      that shows how many accessibility problems are hidden, then click
+      :guilabel:`Show accessibility problems` in the help panel.
 
 Adding a cover
 ^^^^^^^^^^^^^^^
@@ -400,7 +402,7 @@ OPF.
 Embedding referenced fonts
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Accessed via :guilabel:`Tools->Embed reference fonts`, this tool finds all
+Accessed via :guilabel:`Tools->Embed referenced fonts`, this tool finds all
 fonts referenced in the book and if they are not already embedded, searches
 your computer for them and embeds them into the book, if found. Please make
 sure that you have the necessary copyrights for embedding commercially licensed
@@ -423,7 +425,7 @@ Convert plain text dashes, ellipsis, quotes, multiple hyphens, etc. into their
 typographically correct equivalents.
 Note that the algorithm can sometimes generate incorrect results, especially
 when single quotes at the start of contractions are involved. Accessed via
-:guilabel:`Tools->Smarten punctuation`.
+:guilabel:`Tools->Smarten punctuation (works best for English)`.
 
 Transforming CSS properties
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -438,7 +440,7 @@ looks like:
  * If the property *color* is *red* *change* it to *green*
  * If the property *font-size* is *any value* *multiply* the value by *2*
 
-Accessed via :guilabel:`Tools->Transform styles`.
+Accessed via :guilabel:`Tools->Transform markup/styles->Transform styles`.
 
 Removing unused CSS rules
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -446,7 +448,7 @@ Removing unused CSS rules
 Remove all unused CSS rules from stylesheets and <style> tags. Some books
 created from production templates can have a large number of extra CSS rules
 that don't match any actual content. These extra rules can slow down readers
-that need to process them all. Accessed via :guilabel:`Tools->Remove unused CSS`.
+that need to process them all. Accessed via :guilabel:`Tools->Remove unused...->Remove unused CSS rules`.
 
 
 Fixing HTML
@@ -459,7 +461,7 @@ HTML using the HTML5 algorithm (the algorithm used in all modern browsers) and
 then converting the result into XML. Be aware that auto-fixing can sometimes
 have counter-intuitive results. If you prefer, you can use the Check Book tool
 discussed above to find and manually correct problems in the HTML. Accessed via
-:guilabel:`Tools->Fix HTML`.
+:guilabel:`Tools->Fix HTML - all files`.
 
 Beautifying files
 ^^^^^^^^^^^^^^^^^^^
@@ -594,6 +596,15 @@ using the :ref:`diff` tool -- by selecting the checkpoint of interest and clicki
 the :guilabel:`Compare` button. The :guilabel:`Revert to` button restores the
 book to the selected checkpoint, undoing all changes since that checkpoint was
 created.
+
+Note that checkpoints are temporary. They are not saved with the book, so when
+you close the book and open it again, you start with a new, empty list of
+checkpoints. The editor keeps at most 100 states in the list, including the
+current state, older checkpoints, whether created by you or automatically, are
+discarded once this limit is reached. Also, if you revert to a checkpoint and
+then create a new checkpoint, all checkpoints that came after the one you
+reverted to are discarded. To keep a version of the book for later use, save a
+copy of it with :guilabel:`File->Save a copy`.
 
 The Live preview panel
 ------------------------
@@ -793,9 +804,9 @@ it, or with the :guilabel:`Check grammar` tool.
 
 For English, there is also a :guilabel:`Deep check` option, which checks
 every sentence with a neural network as well. This finds errors that the
-rules miss, but is slower and needs the neural network to be downloaded. Once
-downloaded, the neural network is also used to put the best suggestions for
-corrections first.
+rules miss, but is slower and needs the neural network to be downloaded. Very
+long sentences are not checked by the neural network. Once downloaded, the
+neural network is also used to put the best suggestions for corrections first.
 
 Suggestions for rewriting sentences
 #####################################
@@ -842,7 +853,11 @@ press the :kbd:`Alt+X` key which will convert the previously typed code
 into the corresponding character. For example, to type ÿ you would type ff and
 then :kbd:`Alt+X`. To type a non-breaking space you would use a0 and then
 :kbd:`Alt+X`, to type the horizontal ellipsis you would use 2026 and
-:kbd:`Alt+X` and so on.
+:kbd:`Alt+X` and so on. Note that if the character before the code is itself a
+hexadecimal digit (0-9 or a letter from A to F), it may be treated as part of
+the code. In that case, select just the code before pressing :kbd:`Alt+X`.
+For example, to insert a non-breaking space after the number 1, type 1a0,
+select just the a0 and then press :kbd:`Alt+X`.
 
 Finally, you can type in special characters by using HTML named entities. For
 example, typing &nbsp; will be replaced by a non breaking space when you type the

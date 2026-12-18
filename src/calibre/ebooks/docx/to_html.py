@@ -98,6 +98,7 @@ class Convert:
         self.styles = Styles(self.namespace, self.tables)
         self.images = Images(self.namespace, self.log)
         self.object_map: OrderedDict[HtmlElement, _Element] = OrderedDict()
+        self.custom_note_marks: set[_Element] = set()
         self.html = HTML(
             HEAD(
                 META(charset='utf-8'),
@@ -142,7 +143,16 @@ class Convert:
 
         self.read_page_properties(doc)
         self.current_rels = relationships_by_id
+        section: PageProperties | None = None
         for wp, page_properties in self.page_map.items():
+            if page_properties is not section:
+                # Every section has its own PageProperties object
+                self.footnotes.start_section(
+                    page_properties.footnote_numbering.layered_over(self.settings.footnote_numbering),
+                    page_properties.endnote_numbering.layered_over(self.settings.endnote_numbering),
+                    section is None,
+                )
+                section = page_properties
             self.current_page = page_properties
             wp_tag = wp.tag
             assert isinstance(wp_tag, str)  # page_map keys are w:p and w:tbl elements
@@ -278,7 +288,9 @@ class Convert:
                 self.tables.register(p, self.styles)
                 current.append(p)
                 continue
-            sect = tuple(self.namespace.descendants(p, 'w:sectPr'))
+            # Only the paragraph's own sectPr, not the previous properties
+            # recorded in tracked changes (w:sectPrChange or w:pPrChange)
+            sect = tuple(self.namespace.XPath('./w:pPr/w:sectPr')(p))
             if sect:
                 pr = PageProperties(self.namespace, sect)
                 paras = current + [p]
@@ -697,6 +709,23 @@ class Convert:
                 else:
                     a.set('href', dest)
 
+    def read_custom_note_mark(self, ref: _Element) -> str | None:
+        # The custom mark for a note reference is the text that follows the
+        # reference, usually in the same run, but possibly in the next one.
+        # It is used as the text of the reference instead of the note number.
+        run = ref.getparent()
+        if run is None:
+            return None
+        nxt = run.getnext()
+        candidates = list(self.namespace.XPath('./following-sibling::w:t')(ref))
+        if nxt is not None and self.namespace.is_tag(nxt, 'w:r'):
+            candidates += self.namespace.XPath('./w:t')(nxt)
+        for t in candidates:
+            if t.text and t.text.strip():
+                self.custom_note_marks.add(t)
+                return t.text.strip()
+        return None
+
     def convert_run(self, run: _Element) -> HtmlElement:
         ans = SPAN()
         self.object_map[ans] = run
@@ -704,7 +733,7 @@ class Convert:
 
         for child in run:
             if self.namespace.is_tag(child, 'w:t'):
-                if not child.text:
+                if not child.text or child in self.custom_note_marks:
                     continue
                 space = child.get(XML('space'), None)
                 preserve = False
@@ -746,7 +775,10 @@ class Convert:
                     text.add_elem(img)
                     ans.append(text.elem)
             elif self.namespace.is_tag(child, 'w:footnoteReference') or self.namespace.is_tag(child, 'w:endnoteReference'):
-                anchor, name = self.footnotes.get_ref(child)
+                custom_mark = None
+                if self.namespace.get(child, 'w:customMarkFollows') in {'1', 'true', 'on'}:
+                    custom_mark = self.read_custom_note_mark(child)
+                anchor, name = self.footnotes.get_ref(child, custom_mark)
                 if anchor and name:
                     l = A(name, id=f'back_{anchor}', href='#' + anchor, title=name)
                     l.set('class', 'noteref')

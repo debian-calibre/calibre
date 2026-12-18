@@ -175,7 +175,7 @@ class SendToConfig(QWidget):  # {{{
         self.setLayout(l)
         self.m = m = QLabel(
             '<p>'
-            + _('''A <b>list of &folders</b> on the device to
+            + _('''A comma separated <b>list of &folders</b> on the device to
         which to send e-books. The first one that exists will be used:''')
         )
         m.setWordWrap(True)
@@ -447,7 +447,7 @@ class APNX(QWidget):  # {{{
     def commit(self) -> None:
         from calibre.devices.kindle.driver import KINDLE2
 
-        vals = list(KINDLE2.EXTRA_CUSTOMIZATION_DEFAULT)
+        vals = list(KINDLE2.settings().extra_customization)
         vals[KINDLE2.OPT_APNX] = bool(self.send.isChecked())
         vals[KINDLE2.OPT_APNX_METHOD] = str(self.method.currentData()).strip()
         vals[KINDLE2.OPT_APNX_CUST_COL] = str(self.column_page_count.text()).strip()
@@ -641,7 +641,7 @@ class SendError(QDialog):
                 'folder is currently ignored by calibre when scanning the '
                 'device. You have to tell calibre you want this folder scanned '
                 'in order to be able to send books to it. Click the '
-                '<b>Configure</b> button below to send books to it.'
+                '<b>Configure</b> button below to change the scanned folders.'
             )
             % error.folder
         )

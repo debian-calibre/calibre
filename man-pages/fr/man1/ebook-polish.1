@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-POLISH" "1" "décembre 04, 2026" "9.20.0" "calibre"
+.TH "EBOOK-POLISH" "1" "décembre 18, 2026" "9.21.0" "calibre"
 .SH NAME
 ebook-polish \- ebook-polish
 .INDENT 0.0
@@ -56,12 +56,12 @@ Chaque fois que vous passez à \fBebook\-polish\fP des arguments comportant des 
 .INDENT 0.0
 .TP
 .B \-\-add\-soft\-hyphens, \-H
-Ajouter des traits d\fB\(aq\fPunion conditionnels à tous les mots du livre. Cela permet au livre d\fB\(aq\fPêtre mieux affiché lorsque le texte est justifié, pour les lecteurs ne supportant pas la césure.
+Ajouter des trait d\fB\(aq\fPunion conditionnel ­à tous les mots du livre. Cela permet d\fB\(aq\fPaméliorer l\fB\(aq\fPaffichage du livre lorsque le texte est justifié, dans les lecteurs qui ne prennent pas en charge la césure. Les mots ne sont césurés que si un dictionnaire de césure est disponible pour leur langue, qui est la langue du livre sauf indication contraire dans le texte via l\fB\(aq\fPattribut lang. Le texte contenu dans certaines balises, telles que pre et code, n\fB\(aq\fPest pas césuré.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-cleanup
-Nettoyer le contenu interne du livre. Cette opération effectue les actions suivantes\ : Corriger toutes les erreurs dans le balisage HTML de tous les fichiers HTML du livre, telles que les balises non fermées. Cela correspond à l\fB\(aq\fPoutil Réparer l\fB\(aq\fPHTML \- tous les fichiers de l\fB\(aq\fPéditeur de livre numérique de Calibre. Supprimer toutes les images qui ne sont référencées par aucun fichier HTML du livre ni par aucune feuille de style utilisée par ces fichiers. L\fB\(aq\fPimage de couverture est toujours conservée. Vérifier le livre à la recherche d\fB\(aq\fPerreurs et corriger automatiquement toutes celles qui peuvent l\fB\(aq\fPêtre. Cela revient à exécuter la fonction Vérifier le livre dans l\fB\(aq\fPéditeur de livre numérique de Calibre, puis à utiliser l\fB\(aq\fPoption Essayer de corriger toutes les erreurs réparables. Les règles que vous avez choisi d\fB\(aq\fPignorer dans l\fB\(aq\fPoutil Vérifier le livre de l\fB\(aq\fPéditeur sont également ignorées ici. Les erreurs qui ne peuvent pas être corrigées automatiquement sont répertoriées dans le rapport. Embellir la mise en forme de tous les fichiers HTML, CSS et XML du livre, afin de faciliter leur lecture et leur modification. Cela revient à utiliser l\fB\(aq\fPoutil Embellir tous les fichiers de l\fB\(aq\fPéditeur de livres électroniques de Calibre. Notez que, contrairement aux autres actions, celle\-ci reformate le code du livre et peut renommer des fichiers, elle modifie donc beaucoup plus en profondeur la structure interne du livre.
+Nettoyer le contenu interne du livre. Cette opération effectue les actions suivantes\ : Corriger toutes les erreurs dans le balisage HTML de tous les fichiers HTML du livre, telles que les balises non fermées. Cela correspond à l\fB\(aq\fPoutil Réparer l\fB\(aq\fPHTML \- tous les fichiers de l\fB\(aq\fPéditeur de livre numérique de Calibre. Supprimer toutes les images qui ne sont référencées par aucun fichier HTML du livre ni par aucune feuille de style utilisée par ces fichiers. L\fB\(aq\fPimage de couverture et les images correspondant aux pages du livre, telles que les fichiers SVG situés dans la colonne centrale, sont toujours conservées, ainsi que les images auxquelles elles font référence. Vérifier le livre à la recherche d\fB\(aq\fPerreurs et corriger automatiquement toutes celles qui peuvent l\fB\(aq\fPêtre. Cela revient à exécuter la fonction Vérifier le livre dans l\fB\(aq\fPéditeur de livre numérique de Calibre, puis à utiliser l\fB\(aq\fPoption Essayer de corriger toutes les erreurs réparables. Les règles que vous avez choisi d\fB\(aq\fPignorer dans l\fB\(aq\fPoutil Vérifier le livre de l\fB\(aq\fPéditeur sont également ignorées ici. Les erreurs qui ne peuvent pas être corrigées automatiquement sont répertoriées dans le rapport. Embellir la mise en forme de tous les fichiers HTML, CSS et XML du livre, afin de faciliter leur lecture et leur modification. Cela revient à utiliser l\fB\(aq\fPoutil Embellir tous les fichiers de l\fB\(aq\fPéditeur de livres électroniques de Calibre. Notez que, contrairement aux autres actions, celle\-ci reformate le code du livre et peut renommer des fichiers, elle modifie donc beaucoup plus en profondeur la structure interne du livre.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -81,7 +81,7 @@ Télécharger des ressources externes telles que des images, des feuilles de sty
 .INDENT 0.0
 .TP
 .B \-\-embed\-fonts, \-e
-Incorporer toutes les polices qui sont référencées dans le document mais pas encore intégrées. Une recherche sera effectuée sur votre ordinateur et si les polices sont trouvées, elles seront intégrées dans le document. Veuillez vous assurer que vous possédez la licence appropriée avant d\fB\(aq\fPincorporer les polices utilisées dans ce document.
+Incorporer toutes les polices qui sont référencées dans le document mais pas encore intégrées. Une recherche sera effectuée sur votre ordinateur et si les polices sont trouvées, elles seront intégrées dans le document. Notez que seule la première police d\fB\(aq\fPune liste de polices figurant dans la propriété CSS font\-family est intégrée. Si cette police est introuvable, les polices de secours figurant plus loin dans la liste ne sont pas intégrées. Veuillez vous assurer que vous possédez la licence appropriée avant d\fB\(aq\fPincorporer les polices utilisées dans ce document.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -96,7 +96,7 @@ Insérer une page \fB\(dq\fPjaquette de livre\fB\(dq\fP au début du livre, sur 
 .INDENT 0.0
 .TP
 .B \-\-opf, \-o
-Chemin vers un fichier OPF. Les métadonnées du livre sont mises à jour à partir du ficher OPF.
+Chemin d\fB\(aq\fPaccès à un fichier OPF. Les métadonnées du livre sont remplacées par celles du fichier OPF, ainsi, les champs qui ne figurent pas dans ce dernier, tels que l\fB\(aq\fPéditeur, les balises ou les commentaires, sont effacés. Si le livre dispose d\fB\(aq\fPune jaquette de métadonnées, celle\-ci est régénérée à partir des nouvelles métadonnées, ce qui remplace toutes les modifications apportées manuellement.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -106,12 +106,12 @@ Enlever la page jaquette préexistante.
 .INDENT 0.0
 .TP
 .B \-\-remove\-soft\-hyphens
-Supprime les traits d\fB\(aq\fPunion conditionnels de la totalité du texte du livre.
+Supprimer les trait d\fB\(aq\fPunion conditionnel de l\fB\(aq\fPensemble du texte contenu dans les fichiers HTML du livre. Les valeurs d\fB\(aq\fPattribut, telles que le texte alternatif des images, ainsi que le texte présent dans d\fB\(aq\fPautres fichiers, comme les images SVG, les métadonnées et la table des matières NCX, ne sont pas modifiées.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-remove\-unused\-css, \-u
-Supprimer toutes les règles CSS inutilisées des feuilles de style et des mots\-clés <style> . Certains livres créés à partir de modèles de production peuvent comporter un grand nombre de règles CSS supplémentaires qui ne correspondent à aucun contenu présent. Ces règles supplémentaires peuvent ralentir certains lecteurs qui ont besoin de toutes les analyser.
+Supprimer toutes les règles CSS inutilisées des feuilles de style et des mots\-clés <style> . Certains livres créés à partir de modèles de production peuvent comporter un grand nombre de règles CSS supplémentaires qui ne correspondent à aucun contenu présent. Ces règles supplémentaires peuvent ralentir certains lecteurs qui ont besoin de toutes les analyser. Les feuilles de style qui ne sont référencées par aucun fichier du livre sont entièrement supprimées.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -126,7 +126,7 @@ Créer un sous\-ensemble de polices signifie réduire une police embarquée pour
 .INDENT 0.0
 .TP
 .B \-\-upgrade\-book, \-U
-Met à jour la structure interne du livre, si possible. Par exemple, mise à jour de livres EPUB 2 en livres EPUB 3.
+Si possible, mettre à jour la structures internes du livre. Par exemple, convertir les livres au format EPUB 2 en EPUB 3. Lors de la conversion vers le format EPUB 3, l\fB\(aq\fPancienne Table des Matières NCX est supprimée, car elle est remplacée par un document de navigation EPUB 3. Pour conserver la Table des Matières NCX à l\fB\(aq\fPintention des lecteurs utilisant des liseuses plus anciennes, utilisez plutôt l\fB\(aq\fPoutil Mettre à jour des éléments du livre disponible dans l\fB\(aq\fPéditeur de livres de Calibre.
 .UNINDENT
 .INDENT 0.0
 .TP

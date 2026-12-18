@@ -31,6 +31,8 @@ def implementation(db: Cache, notify_changes: Callable[[ChangeEvent], None] | No
             fm = db.field_metadata[field]
         except KeyError:
             return False, _('No column with name {} exists').format(col)
+        if fm['datatype'] == 'enumeration' and val and val not in fm['display']['enum_values']:
+            return False, _('{0} is not a valid value for the column {1}. Valid values: {2}').format(val, col, ', '.join(fm['display']['enum_values']))
         if fm['datatype'] == 'series':
             val, s_index = _get_series_values(val)
             if s_index is None:
@@ -59,7 +61,15 @@ def option_parser(get_parser: Callable[[str], OptionParser], args: Sequence[str]
 Set the value of a custom column for the book identified by id.
 You can get a list of ids using the search command.
 You can get a list of custom column names using the custom_columns
-command.
+command. Note that for rating columns, the value is a number from 0 to 10,
+in units of half stars, so to set a rating of three stars use 6. This is
+different from the set_metadata command, which uses a number of stars from
+0 to 5. For columns that store multiple values, separate the values with
+commas, or with & for columns that store names, like authors. For series
+columns, you can specify the series index in square brackets after the series
+name, for example: "Series name [5]". If you do not, the index is calculated
+using the preferences for series numbering, which means that setting the same
+series again can change it.
     '''
         )
     )

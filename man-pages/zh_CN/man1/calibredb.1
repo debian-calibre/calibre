@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBREDB" "1" "十二月 04, 2026" "9.20.0" "calibre"
+.TH "CALIBREDB" "1" "十二月 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibredb \- calibredb
 .INDENT 0.0
@@ -173,7 +173,7 @@ calibredb list [options]
 .INDENT 0.0
 .TP
 .B \-\-fields, \-f
-在列出数据库中书籍时要显示的字段。应该是逗号分隔的字段列表。 可用字段： author_sort, authors, comments, cover, formats, identifiers, isbn, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, template, timestamp, title, uuid 默认值：title,authors。特殊字段“all”可用于选择所有字段。除了上述内置字段之外，还可以通过 *field_name (检索名)选择自定义字段，例如，对于自定义字段#rating，使用名称：*rating
+在列出数据库中书籍时要显示的字段。应该是逗号分隔的字段列表。 可用字段： author_sort, authors, comments, cover, formats, identifiers, isbn, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, template, timestamp, title, title_sort, uuid 默认值：title,authors。特殊字段“all”可用于选择所有字段。除了上述内置字段之外，还可以通过 *field_name (检索名)选择自定义字段，例如，对于自定义字段#rating，使用名称：*rating
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -193,7 +193,7 @@ calibredb list [options]
 .INDENT 0.0
 .TP
 .B \-\-prefix
-所有文件路径的前缀。默认为书库文件夹绝对路径。
+The prefix for all file paths, replacing the path to the library folder. Default is the absolute path to the library folder. Ignored when connecting to a calibre server.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -208,17 +208,17 @@ calibredb list [options]
 .INDENT 0.0
 .TP
 .B \-\-sort\-by
-用于对结果进行排序的字段。您可以通过使用逗号*分隔的方式指定多个字段。 可用字段： author_sort, authors, comments, cover, formats, identifiers, isbn, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, template, timestamp, title, uuid 默认值： id。除了上述的内置字段外，自定义字段也可用，格式为 *field_name。例如，对于自定义字段 #rating，请使用名称：*rating
+用于对结果进行排序的字段。您可以通过使用逗号*分隔的方式指定多个字段。 可用字段： author_sort, authors, comments, cover, formats, identifiers, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, timestamp, title, title_sort, uuid 默认值： id。除了上述的内置字段外，自定义字段也可用，格式为 *field_name。例如，对于自定义字段 #rating，请使用名称：*rating
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-template
-字段列表中出现\fB\(dq\fPtemplate\fB\(dq\fP时要运行的模板。请注意，在连接到 calibre 服务器时，模板将被忽略。默认值：无
+The template to run if \fB\(dq\fPtemplate\fB\(dq\fP or \fB\(dq\fPall\fB\(dq\fP is in the field list. This option requires a local library path. Using it when connecting to a calibre server causes the command to exit with an error. Default: None
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-template_file, \-t
-如果\fB\(dq\fPtemplate\fB\(dq\fP 在字段列表中，则包含要运行的模板的文件的路径。默认值：无
+Path to a file containing the template to run if \fB\(dq\fPtemplate\fB\(dq\fP or \fB\(dq\fPall\fB\(dq\fP is in the field list. This option requires a local library path. Using it when connecting to a calibre server causes the command to exit with an error. Default: None
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -230,12 +230,15 @@ calibredb list [options]
 .INDENT 3.5
 .sp
 .EX
-calibredb add [选项] file1 file2 file3 ...
+calibredb add [options] file1 file2 file3 ...
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-将指定文件当做书籍添加到数据库。你可以指定目录，请查看下面目录相关选项。
+Add the specified files as books to the database. You can also specify folders, see
+the folder related options below. Note that the options to set metadata, such as
+\fB\-\-title\fP, \fB\-\-authors\fP, \fB\-\-tags\fP, \fB\-\-languages\fP, etc. are ignored for books added from folders.
+To set metadata, specify the individual files instead.
 .sp
 每当您将包含空格的参数传递给%p程序时，请将参数放在引号中。例如: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -246,7 +249,7 @@ calibredb add [选项] file1 file2 file3 ...
 .INDENT 0.0
 .TP
 .B \-\-automerge, \-m
-如果找到具有类似书名和作者的书籍，自动将输入格式(文件)合并到现有书籍记录中。值“Ignore”表示丢弃重复的格式。值“overwrite”表示书库中的重复格式将被新添加的文件覆盖。值“new_record”表示将重复的格式放入新的书籍记录中。
+If books with similar titles and authors are found, merge the incoming formats (files) automatically into existing book records. A value of \fB\(dq\fPignore\fB\(dq\fP means duplicate formats are discarded. A value of \fB\(dq\fPoverwrite\fB\(dq\fP means duplicate formats in the library are overwritten with the newly added files. A value of \fB\(dq\fPnew_record\fB\(dq\fP means that if any of the incoming formats already exist in the matching book record, a new book record is created containing all the incoming formats. Incoming formats that are not already present are also added to the existing book record.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -265,7 +268,7 @@ calibredb add [选项] file1 file2 file3 ...
 .INDENT 0.0
 .TP
 .B \-\-empty, \-e
-添加空白书籍(无格式书籍)
+Add an empty book (a book with no formats). This always creates a new book record, even if a book with the same title and authors already exists. The \fB\-\-duplicates\fP and \fB\-\-automerge\fP options have no effect with \fB\-\-empty\fP\&.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -285,12 +288,12 @@ calibredb add [选项] file1 file2 file3 ...
 .INDENT 0.0
 .TP
 .B \-\-series, \-s
-为添加的书籍设置丛书
+Set the series of the added book(s). If you omit \fB\-\-series\-index\fP, the series number defaults to 1, replacing any series number in the file.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-series\-index, \-S
-为添加的书籍设置丛书编号
+Set the series number of the added book(s). This option only takes effect when you also specify \fB\-\-series\fP, even if the file already contains a series name.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -408,16 +411,19 @@ calibredb set_metadata [options] book_id [/path/to/metadata.opf]
 .UNINDENT
 .UNINDENT
 .sp
-根据 OPF 文件 \-\-metadata.opf 设置存储在 calibre 数据库中的以 book_id 标识的书籍的元数据。
-book_id 是来自搜索命令的 id 号。您可以通过使用 \-\-as\-opf 切换到 show_metadata 命令来快速
-了解 OPF 格式。还可以用 \-\-field 选项设置各个字段的元数据。如果使用 \-\-field 选项则
-不需要指定 OPF 文件。
+Set the metadata stored in the calibre database for the book identified by
+book_id from the OPF file metadata.opf. book_id is a book id number from the
+search command. You can get a quick feel for the OPF format by using the
+\fB\-\-as\-opf\fP switch to the show_metadata command. You can also set the metadata of
+individual fields with the \fB\-\-field\fP option. If you use the \fB\-\-field\fP option, there
+is no need to specify an OPF file. If you specify both, the metadata from the
+OPF file is applied first and then the specified fields override it.
 .sp
 每当您将包含空格的参数传递给%p程序时，请将参数放在引号中。例如: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-field, \-f
-设置字段。格式是field_name:value，例如：\fB\-\-field\fP tags:tag1,tag2。使用:option:\fI\-\-list\-fields\(ga来获取所有字段名称的列表。你可以多次指定此选项来设置多个字段。注意：对于语言，你必须使用ISO639语言代码（例如en代表英文，fr代表法语等）。对于书籍标识符，语法是:option:\fP\-\-field\(ga identifiers:isbn:XXXX,doi:YYYYY。对于布尔(是/否)字段使用true 和 false 或者 yes 和 no。
+The field to set. Format is field_name:value, for example: \fB\-\-field\fP tags:tag1,tag2. Use \fB\-\-list\-fields\fP to get a list of all field names. You can specify this option multiple times to set multiple fields. Note: For languages you must use the ISO639 language codes (e.g. en or eng for English, fr or fra for French and so on). For identifiers, the syntax is \fB\-\-field\fP identifiers:isbn:XXXX,doi:YYYYY. For boolean (yes/no) fields use true and false or yes and no. For rating fields use a number of stars from 0 to 5, note that this is different from the set_custom command.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -434,10 +440,13 @@ calibredb export [options] ids
 .UNINDENT
 .UNINDENT
 .sp
-导出指定id(以逗号分隔的列表)的书籍至文件系统。
-导出操作将保存书籍的所有格式，以及其封面和元数据(保存
-至一个opf文件)。也会保存与书籍相关联的任何附加的数据文件。
-你可以使用搜索命令来获得id。
+Export the books specified by ids (a comma separated list) to the filesystem.
+The \fBexport\fP operation saves all formats of the book, its cover and metadata (in
+an OPF file). Any extra data files associated with the book are also saved.
+You can get id numbers from the search command. Note that if the filename
+template produces the same path for different books, for example because of the
+conversion of non\-English characters to ASCII, the files of later books will
+overwrite earlier ones. Include {id} in the template to avoid this.
 .sp
 每当您将包含空格的参数传递给%p程序时，请将参数放在引号中。例如: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -473,7 +482,7 @@ calibredb export [options] ids
 .INDENT 0.0
 .TP
 .B \-\-formats
-要保存的每本书籍的逗号分割的格式列表。默认保存所有可用格式。
+Comma separated list of formats to save for each book. By default all available formats are saved. Formats that a book does not have are skipped, no conversion is done. The cover, metadata and extra files of the book are still saved even if it has none of the specified formats.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -488,7 +497,7 @@ calibredb export [options] ids
 .INDENT 0.0
 .TP
 .B \-\-single\-dir
-导出所有书籍到单个文件夹
+Export all books into a single folder. Any data files associated with a book are saved into a sub\-folder with the same name as the book files.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -524,7 +533,11 @@ calibredb catalog /path/to/destination.(csv|epub|mobi|xml...) [options]
 选项控制项目在生成的书目中的显示方式。
 请注意，不同的书目格式支持不同的选项。
 要查看不同的选项，请指定输出文件的名称，然后指定
-\-\-help选项。
+
+.nf
+\(ga\(ga
+.fi
+\-\-help\(ga\(ga选项。
 .sp
 每当您将包含空格的参数传递给%p程序时，请将参数放在引号中。例如: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -566,37 +579,37 @@ calibredb catalog /path/to/destination.(csv|epub|mobi|xml...) [options]
 .INDENT 0.0
 .TP
 .B \-\-exclusion\-rules
-指定用于从生成的书目中排除书籍的规则。 排除规则的模型是(\fB\(aq\fP<rule name>\fB\(aq\fP,\fB\(aq\fP标签\fB\(aq\fP,\fB\(aq\fP<comma\-separated list of tags>\fB\(aq\fP) 或(\fB\(aq\fP<rule name>\fB\(aq\fP,\fB\(aq\fP<custom column>\fB\(aq\fP,\fB\(aq\fP<pattern>\fB\(aq\fP)。 例如： ((\fB\(aq\fP存档的书籍\fB\(aq\fP,\fB\(aq\fP#status\fB\(aq\fP\fB\(aq\fP,\fB\(aq\fP已存档\fB\(aq\fP),) 将在自定义列“status\fB\(aq\fP”中排除值为“已存档”的书籍。定义多个规则时，将应用所有规则。 默认: \fB\(dq\fP((\fB\(aq\fPCatalogs\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fPCatalog\fB\(aq\fP),)\fB\(dq\fP 适用于：AZW3, EPUB, MOBI 输出格式
+Specifies the rules used to exclude books from the generated catalog. The model for an exclusion rule is either (\fB\(aq\fP<rule name>\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fP<comma\-separated list of tags>\fB\(aq\fP) or (\fB\(aq\fP<rule name>\fB\(aq\fP,\fB\(aq\fP<custom column>\fB\(aq\fP,\fB\(aq\fP<pattern>\fB\(aq\fP). For example: ((\fB\(aq\fPArchived books\fB\(aq\fP,\fB\(aq\fP#status\fB\(aq\fP,\fB\(aq\fP^Archived$\fB\(aq\fP),) will exclude a book with a value of \fB\(aq\fPArchived\fB\(aq\fP in the custom column \fB\(aq\fPstatus\fB\(aq\fP\&. For custom columns, the pattern is a case\-insensitive regular expression that can match part of the value, so the pattern \fB\(aq\fPArchived\fB\(aq\fP would also match \fB\(aq\fPNot archived\fB\(aq\fP\&. When multiple rules are defined, all rules will be applied. Default:  \fB\(dq\fP((\fB\(aq\fPCatalogs\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fPCatalog\fB\(aq\fP),)\fB\(dq\fP Applies to: AZW3, EPUB, MOBI output formats
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-authors
-书目中包括“作者”部分。 默认值： \fB\(aq\fPFalse\fB\(aq\fP 适用于： AZW3, EPUB, MOBI 输出格式
+Include \fB\(aq\fPAuthors\fB\(aq\fP section in catalog. If none of the section switches are specified, all sections are included. To include only some sections, specify the switches for the sections you want. Default: \fB\(aq\fPFalse\fB\(aq\fP Applies to: AZW3, EPUB, MOBI output formats
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-descriptions
-书目中包括“描述”部分。 默认值： \fB\(aq\fPFalse\fB\(aq\fP 适用于： AZW3, EPUB, MOBI 输出格式
+Include \fB\(aq\fPDescriptions\fB\(aq\fP section in catalog. If none of the section switches are specified, all sections are included. To include only some sections, specify the switches for the sections you want. Default: \fB\(aq\fPFalse\fB\(aq\fP Applies to: AZW3, EPUB, MOBI output formats
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-genres
-书目中包括“类型”部分。 默认值： \fB\(aq\fPFalse\fB\(aq\fP 适用于： AZW3, EPUB, MOBI 输出格式
+Include \fB\(aq\fPGenres\fB\(aq\fP section in catalog. If none of the section switches are specified, all sections are included. To include only some sections, specify the switches for the sections you want. Default: \fB\(aq\fPFalse\fB\(aq\fP Applies to: AZW3, EPUB, MOBI output formats
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-recently\-added
-书目中包括“入库日期”部分。 默认值： \fB\(aq\fPFalse\fB\(aq\fP 适用于： AZW3, EPUB, MOBI 输出格式
+Include \fB\(aq\fPRecently Added\fB\(aq\fP section in catalog. If none of the section switches are specified, all sections are included. To include only some sections, specify the switches for the sections you want. Default: \fB\(aq\fPFalse\fB\(aq\fP Applies to: AZW3, EPUB, MOBI output formats
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-series
-书目中包括“丛书”部分。 默认值： \fB\(aq\fPFalse\fB\(aq\fP 适用于： AZW3, EPUB, MOBI 输出格式
+Include \fB\(aq\fPSeries\fB\(aq\fP section in catalog. If none of the section switches are specified, all sections are included. To include only some sections, specify the switches for the sections you want. Default: \fB\(aq\fPFalse\fB\(aq\fP Applies to: AZW3, EPUB, MOBI output formats
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-titles
-书目中包括“书名”部分。 默认值： \fB\(aq\fPFalse\fB\(aq\fP 适用于： AZW3, EPUB, MOBI 输出格式
+Include \fB\(aq\fPTitles\fB\(aq\fP section in catalog. If none of the section switches are specified, all sections are included. To include only some sections, specify the switches for the sections you want. Default: \fB\(aq\fPFalse\fB\(aq\fP Applies to: AZW3, EPUB, MOBI output formats
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -631,12 +644,12 @@ calibredb catalog /path/to/destination.(csv|epub|mobi|xml...) [options]
 .INDENT 0.0
 .TP
 .B \-\-thumb\-width
-书目中书籍封面的大小提示(英寸)。 范围： 1.0 \- 2.0 默认值： \fB\(aq\fP1.0\fB\(aq\fP 适用于： AZW3, EPUB, MOBI 输出格式
+Size hint (in inches) for book covers in catalog. Range: 1.0 \- 3.0 Default: \fB\(aq\fP1.0\fB\(aq\fP Applies to: AZW3, EPUB, MOBI output formats
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-use\-existing\-cover
-在生成书目时替换现有的封面。 默认值： \fB\(aq\fPFalse\fB\(aq\fP 适用于： AZW3, EPUB, MOBI 输出格式
+Reuse the cover of a matching catalog in the library. Generate a new cover if no existing cover is found. Default: \fB\(aq\fPFalse\fB\(aq\fP Applies to: AZW3, EPUB, MOBI output formats
 .UNINDENT
 .SH SAVED_SEARCHES
 .INDENT 0.0
@@ -649,20 +662,46 @@ calibredb saved_searches [options] [list|add|remove]
 .UNINDENT
 .sp
 Manage the saved searches stored in this database.
-If you try to add a query with a name that already exists, it will be
-replaced.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Syntax for listing, the default action:
+.EX
+calibredb saved_searches list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBsaved_searches\fP list
+List the saved searches, the default action.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Syntax for adding:
+.EX
+calibredb saved_searches add search_name search_expression
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBsaved_searches\fP add search_name search_expression
+Add a saved search with the specified expression. If a saved search
+with that name already exists, it is replaced. Quote the search expression
+if it contains spaces, for example:
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Syntax for removing:
+.EX
+calibredb saved_searches add pick \(aqtitle:Amber or title:Blue\(aq
+.EE
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBsaved_searches\fP remove search_name
+.EX
+calibredb saved_searches remove search_name
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Remove the saved search.
 .sp
 每当您将包含空格的参数传递给%p程序时，请将参数放在引号中。例如: \(dq/some path/with spaces\(dq
 .SH ADD_CUSTOM_COLUMN
@@ -675,18 +714,22 @@ calibredb add_custom_column [options] label name datatype
 .UNINDENT
 .UNINDENT
 .sp
-创建一个自定义列，列名为你自定义的名称，不能包含空格或冒号。数据类型可为：bool, comments, composite, datetime, enumeration, float, int, rating, series, text
+Create a custom column. label is the machine friendly name of the column. It must
+start with a letter and contain only lower case letters, digits and underscores.
+It must not end with _index.
+name is the human friendly name of the column, it can contain spaces.
+datatype is one of: bool, comments, composite, datetime, enumeration, float, int, rating, series, text
 .sp
 每当您将包含空格的参数传递给%p程序时，请将参数放在引号中。例如: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-display
-用于自定义如何解释此列中的数据的选项的字典。这是一个 JSON 字符串。对于枚举列，使用 \fB\-\-display\fP\fB\(dq\fP{\e \fB\(dq\fPenum_values\e \fB\(dq\fP:[\e \fB\(dq\fPval1\e \fB\(dq\fP, \e \fB\(dq\fPval2\e \fB\(dq\fP]}\fB\(dq\fP 有许多选项可以进入显示变量，按列类型的选项是： composite: composite_template, composite_sort, make_category,contains_html, use_decorations datetime: date_format enumeration: enum_values, enum_colors, use_decorations int, float: number_format text: is_names, use_decorations 找到适当组合的最好方法是在图形界面中创建适当类型的自定义列，然后查看书籍的备份 OPF（确保自从添加该栏目以后已经创建了新的 OPF）。在 OPF 中的新列中，你将看到 JSON 的“显示”。
+用于自定义如何解释此列中的数据的选项的字典。这是一个 JSON 字符串。对于枚举列，使用 \fB\-\-display=\(dq{\e\(dqenum_values\e\(dq:[\e\(dqval1\e\(dq, \e\(dqval2\e\(dq]}\(dq\fP 有许多选项可以进入显示变量，按列类型的选项是： composite: composite_template, composite_sort, make_category,contains_html, use_decorations datetime: date_format enumeration: enum_values, enum_colors, use_decorations int, float: number_format text: is_names, use_decorations 找到适当组合的最好方法是在图形界面中创建适当类型的自定义列，然后查看书籍的备份 OPF（确保自从添加该栏目以后已经创建了新的 OPF）。在 OPF 中的新列中，你将看到 JSON 的“显示”。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-is\-multiple
-此列存储类似标签的数据(例如，多个逗号分隔的值)。仅当数据类型为文本时才适用。
+This column stores tag like data (i.e. multiple comma separated values). Only applies if datatype is text or composite. For text columns with is_names set in \fB\-\-display\fP, the values are separated by & instead, like authors.
 .UNINDENT
 .SH CUSTOM_COLUMNS
 .INDENT 0.0
@@ -734,9 +777,18 @@ calibredb set_custom [options] column id value
 .UNINDENT
 .UNINDENT
 .sp
-为 id 标识的书籍设置自定义列的值。
-您可以使用搜索命令获取id列表。
-您可以使用 custom_columns 命令获取自定义列名的列表。
+Set the value of a custom column for the book identified by id.
+You can get a list of ids using the search command.
+You can get a list of custom column names using the custom_columns
+command. Note that for rating columns, the value is a number from 0 to 10,
+in units of half stars, so to set a rating of three stars use 6. This is
+different from the set_metadata command, which uses a number of stars from
+0 to 5. For columns that store multiple values, separate the values with
+commas, or with & for columns that store names, like authors. For series
+columns, you can specify the series index in square brackets after the series
+name, for example: \(dqSeries name [5]\(dq. If you do not, the index is calculated
+using the preferences for series numbering, which means that setting the same
+series again can change it.
 .sp
 每当您将包含空格的参数传递给%p程序时，请将参数放在引号中。例如: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -759,9 +811,12 @@ folder of the calibre library. This is useful if your metadata.db file
 has been corrupted.
 .sp
 WARNING: This command completely regenerates your database. You will lose
-all saved searches, user categories, plugboards, stored per\-book conversion
-settings, and custom recipes. Restored metadata will only be as accurate as
-what is found in the OPF files.
+all stored per\-book conversion settings and custom recipes. Library preferences
+such as saved searches, user categories and plugboards are restored from the
+metadata_db_prefs_backup.json file in the library folder, which the calibre
+program updates when it shuts down. Changes made after that backup was written, or all
+such preferences if no usable backup exists, will be lost. Restored metadata
+will only be as accurate as what is found in the OPF files.
 .sp
 The exit status is 0 if the restore succeeded, 1 if it failed completely and
 2 if the database was restored but some books or other data could not be.
@@ -782,7 +837,10 @@ calibredb check_library [options]
 .UNINDENT
 .UNINDENT
 .sp
-对书库的文件系统执行一些检查。报告是invalid_titles, extra_titles, invalid_authors, extra_authors, missing_formats, extra_formats, extra_files, missing_covers, extra_covers, malformed_formats, malformed_paths, failed_folders
+Perform some checks on the filesystem representing a library. Reports are invalid_titles, extra_titles, invalid_authors, extra_authors, missing_formats, extra_formats, extra_files, missing_covers, extra_covers, malformed_formats, malformed_paths, failed_folders
+.sp
+Before checking, the library and notes databases are vacuumed, which can take
+some time for large libraries.
 .sp
 每当您将包含空格的参数传递给%p程序时，请将参数放在引号中。例如: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -793,12 +851,12 @@ calibredb check_library [options]
 .INDENT 0.0
 .TP
 .B \-\-ignore_extensions, \-e
-逗号分隔的将被忽略的扩展名列表。 默认值：all
+Comma\-separated list of extensions to ignore. By default, no additional file extensions are ignored
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-ignore_names, \-n
-逗号分隔的将被忽略的名称列表。 默认值：all
+Comma\-separated list of names to ignore. By default, no additional file names are ignored
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -820,14 +878,16 @@ calibredb list_categories [options]
 .UNINDENT
 .UNINDENT
 .sp
-在数据库中生成一个类别信息的报告。
-该信息与标签浏览器中显示的信息相同。
+Produce a report of the category information in the database. The
+information is the equivalent of what is shown in the Tag browser, except
+that user categories and saved searches are not included. To list saved
+searches, use the saved_searches command.
 .sp
 每当您将包含空格的参数传递给%p程序时，请将参数放在引号中。例如: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-categories, \-r
-逗号分隔类别列表检索名。默认值：全部
+Comma\-separated list of category lookup names. User categories and saved searches are not supported. Default: all supported categories
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -859,12 +919,15 @@ calibredb backup_metadata [options]
 .UNINDENT
 .UNINDENT
 .sp
-将存储在数据库中的元数据备份到每个书籍文件夹中的
-单个 OPF 文件中。这通常是自动的，但是您可以运行
-此命令来强制重新生成 OPF 文件，并使用 \-\-all 选项。
+Backup the metadata stored in the database into individual OPF files in each
+books folder. This normally happens automatically, but you can run this
+command to force re\-generation of the OPF files, with the \fB\-\-all\fP option.
 .sp
-请注意，通常不需要这样做，因为每次元数据更改时，
-OPF 文件都会自动备份。
+Note that there is normally no need to do this, as the OPF files are backed up
+automatically, every time metadata is changed.
+.sp
+If the OPF files of any books could not be written, the remaining books are
+still processed and the command exits with a non\-zero exit status.
 .sp
 每当您将包含空格的参数传递给%p程序时，请将参数放在引号中。例如: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -897,17 +960,25 @@ calibredb embed_metadata [options] book_id
 .UNINDENT
 .UNINDENT
 .sp
-通过calibre 数据库中的元数据更新存储在 calibre 书库中的实际书籍文件中的元数据。
-通常，只有从 calibre 导出文件时才更新元数据，如果希望文件就地更新，则此命
-令很有用。请注意，不同的文件格式支持不同数量的元数据。你可以使用book_id
-的特殊值“all”来更新所有书籍中的元数据。还可以指定许多由空格分隔的书籍id
-和由连字符分隔的ID区间。例如：calibredb \fBembed_metadata\fP 1 2 10\-15 23
+Update the metadata in the actual book files stored in the calibre library from
+the metadata in the calibre database.  Normally, metadata is updated only when
+exporting files from calibre, this command is useful if you want the files to
+be updated in place. Note that different file formats support different amounts
+of metadata. You can use the special value \(aqall\(aq for book_id to update metadata
+in all books. You can also specify many book ids separated by spaces and id ranges
+separated by hyphens. When specifying a range, the last number in the range is
+not included. For example: calibredb \fBembed_metadata\fP 1 2 10\-15 23 processes the ids
+1, 2, 10 through 14 and 23. Use 10\-16 to include id 15.
+.sp
+The \(dqProcessed\(dq message is printed for every book, even if none of its files
+could be updated, for example, because calibre cannot write metadata to any
+of its formats.
 .sp
 每当您将包含空格的参数传递给%p程序时，请将参数放在引号中。例如: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-only\-formats, \-f
-只更新指定格式的文件中的元数据。可为多种格式指定多次。默认情况下，所有格式都会更新。
+Only update metadata in files of the specified format. Specify it multiple times for multiple formats. By default, all formats are updated. Note that only formats for which calibre has a metadata writer are updated, other formats are silently left unchanged.
 .UNINDENT
 .SH SEARCH
 .INDENT 0.0
@@ -919,8 +990,20 @@ calibredb search [options] search expression
 .UNINDENT
 .UNINDENT
 .sp
-搜索书库中指定的搜索项，返回与搜索表达式匹配的以逗号分隔的书籍id列表。输出格式对于输入接受id列表的其他命令非常有用。
-搜索表达式可以是来自calibre强大的搜索查询语言中的任何内容，例如：calibredb searchauthor:asimov \(aqtitle:\(dqi robot\(dq\(aq
+Search the library for the specified \fBsearch\fP term, returning a comma separated
+list of book ids matching the \fBsearch\fP expression. The output format is useful
+to feed into other commands that accept a list of ids as input.
+.sp
+The \fBsearch\fP expression can be anything from calibre\(aqs powerful \fBsearch\fP query
+language, for example:
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb search author:asimov \(aqtitle:\(dqi robot\(dq\(aq
+.EE
+.UNINDENT
+.UNINDENT
 .sp
 每当您将包含空格的参数传递给%p程序时，请将参数放在引号中。例如: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -938,38 +1021,56 @@ calibredb fts_index [options] enable/disable/status/reindex
 .UNINDENT
 .UNINDENT
 .sp
-控制全文检索索引进程。
+Control the Full text search indexing process.
 .INDENT 0.0
-.TP
-.B enable
-启用此书库的全文索引
-.TP
-.B disable
-关闭此书库的全文索引
-.TP
-.B status
-显示当前索引的状态
-.TP
-.B reindex
-.INDENT 7.0
 .INDENT 3.5
-可用于重新索引特定书籍或
-整个书库。要重新索引特定书籍
-请在reindex命令后将书籍id指定为
+.sp
+.EX
+calibredb fts_index enable
+.EE
 .UNINDENT
 .UNINDENT
-.INDENT 7.0
-.TP
-.B 附加参数。如果未指定书籍id，则会重新
-索引整个书库。
+.sp
+Turn on FTS indexing for this library.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index disable
+.EE
 .UNINDENT
 .UNINDENT
+.sp
+Turn off FTS indexing for this library.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index status
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Show the current indexing status.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index reindex [book_id ...]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Re\-index either particular books or the entire library. To re\-index
+particular books specify the book ids as additional arguments after the
+reindex command. If no book ids are specified the entire library is
+re\-indexed.
 .sp
 每当您将包含空格的参数传递给%p程序时，请将参数放在引号中。例如: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-indexing\-speed
-索引的速度。使用fast可使用所有计算机资源进行快速索引，使用slow可使用较少的资源进行索引。请注意，每次调用索引后，索引速度都会重置为slow。
+The speed of indexing. Use fast for fast indexing using all your computers resources and slow for less resource intensive indexing. Note that the speed is reset to slow after every invocation. This option only has an effect when used together with \fB\-\-wait\-for\-completion\fP\&.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -981,12 +1082,21 @@ calibredb fts_index [options] enable/disable/status/reindex
 .INDENT 3.5
 .sp
 .EX
-calibredb fts_search [options]  search expression
+calibredb fts_search [options] search expression
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-对整个书库或其子集进行全文检索。
+Do a full text search on the entire library or a subset of it. If full text
+searching is not enabled for the library, enable it first with:
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index enable \-\-wait\-for\-completion
+.EE
+.UNINDENT
+.UNINDENT
 .sp
 每当您将包含空格的参数传递给%p程序时，请将参数放在引号中。例如: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -997,7 +1107,7 @@ calibredb fts_search [options]  search expression
 .INDENT 0.0
 .TP
 .B \-\-include\-snippets
-包括每个匹配项相关的文本片段。请注意，这会使搜索速度慢得多。
+Include a short snippet of the text surrounding the matches for each matching book format. A snippet may not show every occurrence of the matched words in the format. Note that this makes searching much slower.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1038,35 +1148,74 @@ Manage the \fBnotes\fP attached to items such as authors, series, tags and
 publishers. FIELD is the lookup name of the field, for example: authors,
 series, tags, publisher or #mycolumn. ITEM is the name of the item, for
 example the name of an author. Items are matched case insensitively.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb notes list [FIELD]
+.EE
+.UNINDENT
+.UNINDENT
 .sp
 List the items that have \fBnotes\fP, optionally only those in the specified field.
-This is the default action:
+This is the default action.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP list [FIELD]
+.EX
+calibredb notes search \(dqsearch expression\(dq
+.EE
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb notes search \-\-field authors \(dqsearch expression\(dq
+.EE
+.UNINDENT
+.UNINDENT
 .sp
 Search the text of \fBnotes\fP using the same SQLite full text search syntax as
 the Browse \fBnotes\fP tool in calibre. Print the field, item name and an excerpt
-for each match. Use \-\-field to search only the \fBnotes\fP in a particular field:
+for each match. Use \fB\-\-field\fP to search only the \fBnotes\fP in a particular field.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP search \(dqsearch expression\(dq
-calibredb \fBnotes\fP search \-\-field authors \(dqsearch expression\(dq
+.EX
+calibredb notes show FIELD ITEM
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Print the note for an item as Markdown formatted text, or with \-\-as\-html as
-an HTML document with any images embedded, suitable for use with set:
+Print the note for an item as Markdown formatted text, or with \fB\-\-as\-html\fP as
+an HTML document with any images embedded, suitable for use with set.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP show FIELD ITEM
+.EX
+calibredb notes set FIELD ITEM FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
 Replace the note for an item with the contents of an HTML file. Use \- to
 read the HTML from standard input. Images embedded as base64\-encoded data:
 URLs are added to the note for both local and remote libraries. When using a
-local library and reading from a file, images referenced by paths relative to
-the file are added as well:
+local library and reading from a file, images in the folder containing the
+file or in its sub\-folders, referenced by paths relative to the file, are added
+as well. Images outside that folder are not added. To include them, embed them
+as data: URLs or move them into the folder.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP set FIELD ITEM FILE
+.EX
+calibredb notes remove FIELD ITEM
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Remove the note for an item:
-.sp
-calibredb \fBnotes\fP remove FIELD ITEM
+Remove the note for an item.
 .sp
 每当您将包含空格的参数传递给%p程序时，请将参数放在引号中。例如: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -1093,23 +1242,40 @@ Rename or remove \fBitems\fP such as authors, tags, series and publishers in all
 books, the same as the Manage authors, tags, etc. actions in the calibre
 interface. FIELD is the lookup name of the field, for example: authors, tags,
 series, publisher or #mycolumn. Items are matched case insensitively.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb items rename FIELD ITEM NEW_NAME
+.EE
+.UNINDENT
+.UNINDENT
 .sp
 Rename an item. If an item named NEW_NAME already exists, the two \fBitems\fP are
 merged. For fields that contain multiple values, NEW_NAME can contain more
 than one value, separated by the separator for the field, for example a comma
-for tags. The item is then replaced by all the values:
+for tags. The item is then replaced by all the values. When renaming a series
+to the name of an existing series, the books being moved into the existing
+series may get new series numbers, depending on the series_index_auto_increment
+tweak. By default, they are numbered after the highest existing number in the
+series. When renaming an author, the author sort of the affected books is
+recalculated, replacing any custom author sort values.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBitems\fP rename FIELD ITEM NEW_NAME
+.EX
+calibredb items remove FIELD ITEM [ITEM ...]
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Remove one or more \fBitems\fP from all books. Authors cannot be removed:
-.sp
-calibredb \fBitems\fP remove FIELD ITEM [ITEM ...]
+Remove one or more \fBitems\fP from all books. Authors cannot be removed.
 .sp
 每当您将包含空格的参数传递给%p程序时，请将参数放在引号中。例如: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-search, \-s
-Only change books that match the specified search expression, for example: tags:\fB\(dq\fP=Fiction\fB\(dq\fP
+Only change books that match the specified search expression, for example: tags:\fB\(dq\fP=Fiction\fB\(dq\fP\&. Note that an item has a single spelling across the library, so if the new name differs only in case from an existing item, the case is changed for all books that have that item and they are included in the count of changed books.
 .UNINDENT
 .SH VIRTUAL_LIBRARIES
 .INDENT 0.0
@@ -1124,29 +1290,55 @@ calibredb virtual_libraries [options] [list|add|rename|remove]
 Manage the Virtual libraries of this library. A Virtual library is a search
 that behaves as though the library contains only the books it matches. To list
 or search the books in a Virtual library, use: calibredb search \(aqvl:\(dqname\(dq\(aq
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb virtual_libraries list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
 List the Virtual libraries, with their searches and number of books. This is the
-default action:
+default action.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBvirtual_libraries\fP list
+.EX
+calibredb virtual_libraries add name search_expression
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Create a Virtual library from a search:
+Create a Virtual library from a search.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBvirtual_libraries\fP add name search_expression
+.EX
+calibredb virtual_libraries rename name new_name
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Rename a Virtual library:
+Rename a Virtual library. The searches of other Virtual libraries that refer to
+it with vl: still use the old name, update them using the add action with the
+\fB\-\-replace\fP option.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBvirtual_libraries\fP rename name new_name
+.EX
+calibredb virtual_libraries remove name ...
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Remove Virtual libraries, the books in them are not changed:
-.sp
-calibredb \fBvirtual_libraries\fP remove name ...
+Remove Virtual libraries, the books in them are not changed.
 .sp
 每当您将包含空格的参数传递给%p程序时，请将参数放在引号中。例如: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-for\-machine
-Generate output in JSON format, which is more suitable for machine parsing
+Generate output in JSON format, which is more suitable for machine parsing. Only affects the list action, the other actions do not produce JSON output.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1165,35 +1357,60 @@ calibredb annotations [options] [list|search|export|import|remove]
 .sp
 Manage the \fBannotations\fP, that is the highlights and bookmarks, of books, as
 created in the calibre E\-book viewer or synced from other applications.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-List the \fBannotations\fP, with their ids. This is the default action:
+.EX
+calibredb annotations list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP list
+List the \fBannotations\fP, with their ids. This is the default action.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb annotations search \(dqsearch expression\(dq
+.EE
+.UNINDENT
+.UNINDENT
 .sp
 Search highlighted text, annotation notes and bookmark titles using the same
 SQLite full text search syntax as the Browse \fBannotations\fP tool. Results are
 ordered by relevance and include annotation ids, book titles and matching
-excerpts. Use \-\-search to restrict the books, \-\-type to restrict the annotation
-type, \-\-user\-type and \-\-annotation\-user to restrict the user, \-\-no\-stemming to
-match exact word forms, or \-\-format json for a JSON array of results including
-the annotation data and excerpts:
+excerpts. Use \fB\-\-search\fP to restrict the books, \fB\-\-type\fP to restrict the annotation
+type, \fB\-\-user\-type\fP and \fB\-\-annotation\-user\fP to restrict the user, \fB\-\-no\-stemming\fP to
+match exact word forms, or \fB\-\-format\fP json for a JSON array of results including
+the annotation data and excerpts.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBannotations\fP search \(dqsearch expression\(dq
+.EX
+calibredb annotations export
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Export the \fBannotations\fP as plain text, Markdown or JSON, grouped by book. The
-JSON is the same calibre annotation collection as created by the Export
-button in the Browse \fBannotations\fP tool:
+Export the \fBannotations\fP as plain text or Markdown, grouped by book, or as JSON.
+The JSON is the same calibre annotation collection as created by the Export
+button in the Browse \fBannotations\fP tool. In it, the \fBannotations\fP of a book are not
+necessarily consecutive, use their book_id to group them.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBannotations\fP export
+.EX
+calibredb annotations import BOOK_ID FORMAT FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
 Import a calibre annotation collection exported as JSON by this command or
 the Browse \fBannotations\fP tool. The collection must contain \fBannotations\fP from
-only one book. BOOK_ID is the destination book id, not the id stored in the
+only one book, including the \fBannotations\fP of formats that are skipped. BOOK_ID is the destination book id, not the id stored in the
 file. Only the \fBannotations\fP of the format FORMAT are imported, \fBannotations\fP of
 other formats are skipped. FORMAT must exist in the destination book. Use the
-same edition of the book so positions match:
-.sp
-calibredb \fBannotations\fP import BOOK_ID FORMAT FILE
+same edition of the book so positions match.
 .sp
 Use \- for FILE to read from standard input. The entire collection is
 validated before importing. Annotations are merged with existing ones using
@@ -1202,15 +1419,22 @@ and the newer timestamp wins. Repeated imports do not create duplicates.
 Unrelated \fBannotations\fP and reading positions are preserved.
 .sp
 By default \fBannotations\fP are imported into those of the calibre E\-book viewer.
-Use \-\-user\-type web \-\-annotation\-user USER to import them into those of a
+Use \fB\-\-user\-type\fP web \fB\-\-annotation\-user\fP USER to import them into those of a
 Content server user instead. Exported collections record the user the
-\fBannotations\fP belong to, and if a collection contains \fBannotations\fP of more than
-one user, it is rejected. Use the \-\-user\-type and \-\-annotation\-user
+\fBannotations\fP belong to, and if the \fBannotations\fP of the format FORMAT in a
+collection belong to more than one user, it is rejected. The users of
+\fBannotations\fP of other formats are ignored. Use the \fB\-\-user\-type\fP and \fB\-\-annotation\-user\fP
 options when exporting, to export the \fBannotations\fP of a single user.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Permanently remove the \fBannotations\fP with the specified ids, as shown by list:
+.EX
+calibredb annotations remove ID ...
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP remove ID ...
+Permanently remove the \fBannotations\fP with the specified ids, as shown by list.
 .sp
 每当您将包含空格的参数传递给%p程序时，请将参数放在引号中。例如: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -1258,25 +1482,52 @@ Entries in the \fBtrash\fP bin are permanently deleted automatically after some 
 ids is a comma separated list of book ids, as for the remove command, for
 example: 23,34,57\-85 (when specifying a range, the last number in the range is
 not included).
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb trash list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
 List the removed books and formats, most recently removed first, with the
 times they were removed in local time. Removed formats of books that no longer
 exist are marked as not restorable, they can only be deleted. With
-\-\-for\-machine, the times are in UTC:
+\fB\-\-for\-machine\fP, the times are in UTC.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBtrash\fP list
+.EX
+calibredb trash restore ids
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Restore removed books, or with \-\-formats, the removed formats of books:
+Restore removed books, or with \fB\-\-formats\fP, all the removed formats of books.
+If a book already has a format with the same name as a restored format, the
+existing file is replaced without confirmation and is not placed in the trash
+bin.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBtrash\fP restore ids
+.EX
+calibredb trash delete ids
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Permanently delete entries from the \fBtrash\fP bin:
+Permanently delete entries from the \fBtrash\fP bin.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBtrash\fP delete ids
+.EX
+calibredb trash empty
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Permanently delete everything in the \fBtrash\fP bin:
-.sp
-calibredb \fBtrash\fP empty
+Permanently delete everything in the \fBtrash\fP bin.
 .sp
 每当您将包含空格的参数传递给%p程序时，请将参数放在引号中。例如: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -1300,42 +1551,75 @@ calibredb data_files [options] (list|add|get|rename|remove) BOOK_ID ...
 .UNINDENT
 .sp
 Manage the extra data files associated with a book, in local or remote libraries.
-Names are relative to the book\(aqs data directory. Use / for subdirectories,
-is also accepted. Files whose names contain a are listed, but cannot
-otherwise be managed.
+Names are relative to the book\(aqs data directory. Use a forward slash (/) or a
+backslash as the separator for subdirectories. Files whose names contain a
+literal backslash are listed, but cannot otherwise be managed.
 E\-book formats, covers and metadata.opf cannot be accessed with this command.
 Remote libraries require an account with write access, as for other management
 commands, and do not support accounts with per\-library search restrictions.
+With remote libraries, each file is transferred in a single request, so very
+large files need enough memory on both the client and the server, and uploads
+are limited by the maximum request size of the server.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb data_files list BOOK_ID
+.EE
+.UNINDENT
+.UNINDENT
 .sp
 List file names, sizes in bytes and modification times (seconds since the Unix
-epoch). Use \-\-for\-machine for JSON output:
+epoch). Use \fB\-\-for\-machine\fP for JSON output.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBdata_files\fP list BOOK_ID
+.EX
+calibredb data_files add BOOK_ID FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Add a file, using its basename, or \-\-name to specify a name or subdirectory.
-Existing files are not replaced unless \-\-replace is specified. This is also
-available through add_format \-\-as\-extra\-data\-file:
+Add a file, using its basename, or \fB\-\-name\fP to specify a name or subdirectory.
+Existing files are not replaced unless \fB\-\-replace\fP is specified.
 .sp
-calibredb \fBdata_files\fP add BOOK_ID FILE
+To add a file by its basename and preserve an existing file using add_format,
+use: calibredb add_format \fB\-\-as\-extra\-data\-file\fP \fB\-\-dont\-replace\fP BOOK_ID FILE
+Omitting \fB\-\-dont\-replace\fP allows add_format to overwrite an existing file.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Save one data file to \-\-output on the local machine. Existing output files
-are not replaced unless \-\-replace is specified:
+.EX
+calibredb data_files get BOOK_ID NAME \-\-output FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBdata_files\fP get BOOK_ID NAME \-\-output FILE
+Save one data file to \fB\-\-output\fP on the local machine. Existing output files
+are not replaced unless \fB\-\-replace\fP is specified.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Rename a file. Existing destinations are not replaced unless \-\-replace is set:
+.EX
+calibredb data_files rename BOOK_ID NAME NEW_NAME
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBdata_files\fP rename BOOK_ID NAME NEW_NAME
+Rename a file. Existing destinations are not replaced unless \fB\-\-replace\fP is set.
+Directories left empty by the rename are deleted.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Remove a file to the operating system\(aqs recycle bin. With \-\-permanent, delete
-it permanently instead. For remote libraries this happens on the server:
+.EX
+calibredb data_files remove BOOK_ID NAME
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBdata_files\fP remove BOOK_ID NAME
-.sp
-Directories left empty by rename and remove are deleted. With remote
-libraries, each file is transferred in a single request, so very large files
-need enough memory on both the client and the server, and uploads are limited
-by the maximum request size of the server.
+Remove a file to the operating system\(aqs recycle bin. With \fB\-\-permanent\fP, delete
+it permanently instead. For remote libraries this happens on the server.
+Directories left empty by the removal are deleted.
 .sp
 每当您将包含空格的参数传递给%p程序时，请将参数放在引号中。例如: \(dq/some path/with spaces\(dq
 .INDENT 0.0

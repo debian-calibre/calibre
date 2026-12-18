@@ -148,11 +148,14 @@ raw_options = (
     _('Maximum number of books in OPDS feeds'),
     'max_opds_items',
     30,
-    _('The maximum number of books that the server will return in a single OPDS acquisition feed.'),
+    _(
+        'The maximum number of books that the server will return in a single OPDS acquisition feed.'
+        ' This also limits the number of entries, such as authors, tags or first letter groups, in a single page of category feeds.'
+    ),
     _('Maximum number of ungrouped items in OPDS feeds'),
     'max_opds_ungrouped_items',
     100,
-    _('Group items in categories such as author/tags by first letter when there are more than this number of items. Set to zero to disable.'),
+    _('Group items in categories such as author/tags by first letter when there are more than this number of items. Set to zero to disable grouping.'),
     _('The interface on which to listen for connections'),
     'listen_on',
     None,
@@ -163,11 +166,13 @@ raw_options = (
     ),
     _('Fallback to auto-detected interface'),
     'fallback_to_detected_interface',
-    True,
+    False,
     _(
         'If for some reason the server is unable to bind to the interface specified in'
         ' the listen_on option, then it will try to detect an interface that connects'
-        ' to the outside world and bind to that.'
+        ' to the outside world and bind to that. Note that this can expose the server on'
+        ' interfaces you did not intend, for example, when you set listen_on to 127.0.0.1'
+        ' to restrict access to the local machine. Has no effect when listen_on is not set.'
     ),
     _('Zero copy file transfers for increased performance'),
     'use_sendfile',
@@ -252,7 +257,7 @@ raw_options = (
     None,
     _(
         'Comma separated list of user-defined metadata fields that will not be displayed by the Content server in the /opds and /mobile views. For example: {}'
-    ).format('my_rating,my_tags'),
+    ).format('#my_rating,#my_tags'),
     _('Restrict displayed user-defined fields'),
     'displayed_fields',
     None,
@@ -260,7 +265,7 @@ raw_options = (
         'Comma separated list of user-defined metadata fields that will be displayed'
         ' by the Content server in the /opds and /mobile views. If you specify this'
         ' option, any fields not in this list will not be displayed. For example: {}'
-    ).format('my_rating,my_tags'),
+    ).format('#my_rating,#my_tags'),
     _('Choose the default book list mode'),
     'book_list_mode',
     Choices('cover_grid', 'details_list', 'custom_list'),

@@ -22,7 +22,6 @@ from qt.core import (
     QFont,
     QHBoxLayout,
     QIcon,
-    QImage,
     QKeySequence,
     QLabel,
     QMenu,
@@ -220,14 +219,6 @@ class Results:
         if ans.isNull():
             ic = QIcon.ic('default_cover.png')
             ans = ic.pixmap(ic.availableSizes()[0])
-        return ans
-
-    @property
-    def cover_as_image(self) -> QImage:
-        try:
-            ans = get_db().cover(self.book_id, as_image=True)
-        except Exception:
-            ans = QImage()
         return ans
 
     @property
@@ -938,7 +929,7 @@ class ResultDetails(QWidget):
                 _('This book has been deleted from the library but is still present in the full text search index. Remove it.'),
                 ict.format('trash.png'),
             )
-        text += '<p>' + _('This book may have more than one match, only a single match per book is shown.')
+        text += '<p>' + _('This book may have more than one match, only a single match per book format is shown.')
         self.book_info.setHtml(text)
 
     def render_results(self, results: Results, individual_match: int | None = None) -> None:

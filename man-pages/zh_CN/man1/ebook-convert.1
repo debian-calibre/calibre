@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-CONVERT" "1" "十二月 04, 2026" "9.20.0" "calibre"
+.TH "EBOOK-CONVERT" "1" "十二月 18, 2026" "9.21.0" "calibre"
 .SH NAME
 ebook-convert \- ebook-convert
 .INDENT 0.0
@@ -63,10 +63,6 @@ ebook\-convert myfile.input_format myfile.output_format \-h
 是特定输入输出的选项。
 .INDENT 0.0
 .IP \(bu 2
-输入格式选项
-.IP \(bu 2
-输出格式选项
-.IP \(bu 2
 界面外观
 .IP \(bu 2
 智能处理
@@ -80,6 +76,90 @@ ebook\-convert myfile.input_format myfile.output_format \-h
 元数据
 .IP \(bu 2
 调试
+.IP \(bu 2
+AZW4 Input Options
+.IP \(bu 2
+CHM Input Options
+.IP \(bu 2
+Comic Input Options
+.IP \(bu 2
+DJVU Input Options
+.IP \(bu 2
+DOCX Input Options
+.IP \(bu 2
+EPUB Input Options
+.IP \(bu 2
+FB2 Input Options
+.IP \(bu 2
+HTLZ Input Options
+.IP \(bu 2
+HTML Input Options
+.IP \(bu 2
+LIT Input Options
+.IP \(bu 2
+LRF Input Options
+.IP \(bu 2
+MOBI Input Options
+.IP \(bu 2
+ODT Input Options
+.IP \(bu 2
+PDB Input Options
+.IP \(bu 2
+PDF Input Options
+.IP \(bu 2
+PML Input Options
+.IP \(bu 2
+RB Input Options
+.IP \(bu 2
+RTF Input Options
+.IP \(bu 2
+Recipe Input Options
+.IP \(bu 2
+SNB Input Options
+.IP \(bu 2
+TCR Input Options
+.IP \(bu 2
+TXT Input Options
+.IP \(bu 2
+AZW3 Output Options
+.IP \(bu 2
+DOCX Output Options
+.IP \(bu 2
+EPUB Output Options
+.IP \(bu 2
+FB2 Output Options
+.IP \(bu 2
+HTML Output Options
+.IP \(bu 2
+HTMLZ Output Options
+.IP \(bu 2
+KEPUB Output Options
+.IP \(bu 2
+LIT Output Options
+.IP \(bu 2
+LRF Output Options
+.IP \(bu 2
+MOBI Output Options
+.IP \(bu 2
+OEB Output Options
+.IP \(bu 2
+PDB Output Options
+.IP \(bu 2
+PDF Output Options
+.IP \(bu 2
+PML Output Options
+.IP \(bu 2
+RB Output Options
+.IP \(bu 2
+RTF Output Options
+.IP \(bu 2
+SNB Output Options
+.IP \(bu 2
+TCR Output Options
+.IP \(bu 2
+TXT Output Options
+.IP \(bu 2
+TXTZ Output Options
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -106,89 +186,13 @@ ebook\-convert myfile.input_format myfile.output_format \-h
 .B \-\-version
 显示程序版本号并退出
 .UNINDENT
-.SH 输入格式选项
-.sp
-处理输入 mobi 文件的选项设置
-.INDENT 0.0
-.TP
-.B \-\-input\-encoding
-指定输入文件的字符编码。该设置将覆盖文档声明的字符编码。该设置对于处理未声明字符编码和字符编码声明错误的输入文件十分有用。
-.UNINDENT
-.SH 输出格式选项
-.sp
-处理输出 epub 的选项设置
-.INDENT 0.0
-.TP
-.B \-\-dont\-split\-on\-page\-breaks
-关闭在分页符处将文件切分为多个的功能. 通常, 会在分页符处将输入文件做切分生成多个文件. 由此可以输出使用资源少、解析快的电子书. 当然切分操作会增加处理时间, 如果输入文件含有较多的分页符, 请关闭此功能.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-flatten
-仅当需要使用FBReaderJ阅读EPUB文件时使用本选项。启用本选项会消除EPUB文件中的目录层级，把所有文件放到顶层目录中。
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-inline\-toc
-插入一个内嵌目录，将会作为书籍内容。
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-max\-image\-size
-最大图片大小（宽x高）。 值profile表示使用输出配置文件中的屏幕大小。值none 表示不指定最大大小。 例如，值 100x200将调整所有图片的大小，使其宽度不超过 100 个像素，高度不超过 200 个象素。 请注意，这只会影响实际图片文件本身的大小。任何给定的图片都可以根据文档中应用的样式以不同的大小进行渲染。
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-toc\-at\-end
-在书籍的末尾插入内嵌目录，而不是书籍开头。
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-version
-生成的EPUB文件的版本。EPUB 2 是最具广泛兼容性的，只有在必要时才使用 EPUB 3。
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-extract\-to
-将生成的书籍的内容解压到指定文件夹。请注意，该文件夹的内容会被清空。
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-flow\-size
-将大于该大小 (以KB为单位) 的HTML文件切分为多个文件。由于多数EPUB阅读器无法打开太大的文件，故此功能很有必要。默认值 260KB 是Adobe Digital Editions 的所需大小。设置为0以禁用基于大小的切分。
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-no\-default\-epub\-cover
-通常，如导入的文件无封面图片并且你也未指定，则会生成一张带有书名、作者等信息的默认封面。此选项可以禁止此封面的生成。
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-no\-svg\-cover
-禁用 SVG格式的图片作为书籍封面。如果你打算将 EPUB 文件用到不支持 SVG 格式的设备(如 iPhone 或 JetBook Lite)中的话，请使用该选项。不选中此选项的话，这类设备将只能将封面显示为一个空白页。
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-preserve\-cover\-aspect\-ratio
-当使用 SVG 封面时，该选项会使封面平铺满有效的屏幕区，但仍会保持它的纵横比。这意味着可能会在图片顶部或底部产生白边，但是图片本身不会变形。不选该选项的话，图片可能会轻微变形，但不会有白边。
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-pretty\-print
-如果开启本选项，输出插件将尽量生成可读的输出内容。对于某些输出插件本选项可能不起作用。
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-toc\-title
-生成的内嵌到书籍的目录的标题。
-.UNINDENT
 .SH 界面外观
 .sp
 输出的界面外观选项设置
 .INDENT 0.0
 .TP
 .B \-\-asciiize
-将Unicode字符转换为ASCII表示形式。请小心使用，因为这将用ASCII替换Unicode字符。例如，它将用“Pele”替换“Pelé”。此外，请注意，如果一个字符有多个表示形式（例如，中文和日语共享的字符），则将基于Calibre界面语言的来确定所用的形式。
+Transliterate Unicode characters to an ASCII representation. Use with care because this will replace Unicode characters with ASCII. For instance it will replace \fB\(dq\fPPelé\fB\(dq\fP with \fB\(dq\fPPele\fB\(dq\fP\&. Only text is transliterated, attribute values such as link targets and IDs are left unchanged. Also, note that in cases where there are multiple representations of a character (characters shared by Chinese and Japanese for instance) the representation based on the current calibre interface language will be used.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -198,7 +202,7 @@ The base font size in pts. All font sizes in the produced book will be rescaled 
 .INDENT 0.0
 .TP
 .B \-\-change\-justification
-更改文本对齐方式。 使用值\fB\(dq\fP左对齐\fB\(dq\fP 将转换资源中所有的文本为左对齐。 (如：未对齐) 使用值\fB\(dq\fPjustify\fB\(dq\fP 将转换资源中所有的未对齐的文本为居中对齐。使用值\fB\(dq\fPoriginal\fB\(dq\fP(默认)则不更改源文件的对齐方式。请注意，仅部分输出格式支持对齐方式。
+Change text justification. A value of \fB\(dq\fPleft\fB\(dq\fP converts all justified text in the source to left aligned (i.e. unjustified) text. A value of \fB\(dq\fPjustify\fB\(dq\fP converts all left aligned text to justified. Text with other alignments, such as centered or right aligned text, is not changed. A value of \fB\(dq\fPoriginal\fB\(dq\fP (the default) does not change justification in the source file. Note that only some output formats support justification.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -238,12 +242,12 @@ CSS 样式表或原始 CSS 文件路径。该 CSS 样式表将会被添加到源
 .INDENT 0.0
 .TP
 .B \-\-insert\-blank\-line
-在章节之间插入空行. 如果源文件不使用章节标签 (<p> 或 <div> 标签) 本选项将不起作用。
+Insert a blank line between paragraphs. The top and bottom padding and borders of paragraphs are removed. Will not work if the source file does not use paragraphs (<p> or <div> tags).
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-insert\-blank\-line\-size
-设置插入的空行的高度（单位：em）。段落间的空行高度会是两倍于这个设置值。
+Set the height of the inserted blank lines (in em). This is used as the top and bottom margins of every paragraph. As the margins of adjacent paragraphs normally overlap, the space between paragraphs will usually be the value set here.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -258,7 +262,7 @@ CSS 样式表或原始 CSS 文件路径。该 CSS 样式表将会被添加到源
 .INDENT 0.0
 .TP
 .B \-\-linearize\-tables
-一些布局不佳的源文件使用表格来设置页面布局，可能会导致输出文件中的正文超过页面范围。本选项设定程序将内容从表格中提取出并以线型布局排列输出。
+Some badly designed documents use tables to control the layout of text on the page. When converted these documents often have text that runs off the page and other artifacts. This option will extract the content from the tables and present it in a linear fashion. Note that for MOBI output, this only affects the old MOBI 6 part of the file, tables are kept in the newer KF8 part. Use AZW3 output to linearize tables in KF8 books.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -268,12 +272,12 @@ CSS 样式表或原始 CSS 文件路径。该 CSS 样式表将会被添加到源
 .INDENT 0.0
 .TP
 .B \-\-margin\-left
-设定左边距，单位pt。默认为 5.0。如果设置为负值表示不使用页边距（保留使用原始文档的页边距）。提示：面向页面的格式如PDF和docx有自己优先的边距设置。
+Set the left margin in pts. Default is 5.0. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: Page oriented formats such as PDF and DOCX have their own margin settings that take precedence. However, for PDF output, this margin is still applied to the text, in addition to the PDF page margin.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-margin\-right
-设置右边距，单位pt，默认为 5.0。如果设置为负值表示不使用页边距（保留使用原始文档的页边距）。提示：面向页面的格式如PDF和docx有自己优先的边距设置。
+Set the right margin in pts. Default is 5.0. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: Page oriented formats such as PDF and DOCX have their own margin settings that take precedence. However, for PDF output, this margin is still applied to the text, in addition to the PDF page margin.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -288,12 +292,12 @@ CSS 样式表或原始 CSS 文件路径。该 CSS 样式表将会被添加到源
 .INDENT 0.0
 .TP
 .B \-\-remove\-paragraph\-spacing
-删除段落之间的空行. 同时设置段落缩进为1.5em. 如果源文件不使用段落标记 (<p>或者<div>标签)程序将不删除段落空行.
+Remove spacing between paragraphs. Also sets an indent on paragraphs of 1.5em, except for centered and right aligned paragraphs. The top and bottom padding and borders of paragraphs are also removed. Spacing removal will not work if the source file does not use paragraphs (<p> or <div> tags).
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-remove\-paragraph\-spacing\-indent\-size
-当 calibre 删除段落之间空行时，它会自动设置一个段落缩进，以确保轻松区分段落。此选项控制缩进的宽度(单位 em)。如果你将此值设置为负数，则使用输入文档中自身定义的缩进，换句话说就是 calibre 不更改缩进处理。
+When calibre removes blank lines between paragraphs, it automatically sets a paragraph indent, to ensure that paragraphs can be easily distinguished. This option controls the width of that indent (in em). If you set this value negative, then the indent specified in the input document is used, that is, calibre does not change the indentation. For plain TXT output, paragraphs are always indented with a tab, regardless of this setting.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -322,51 +326,51 @@ CSS 样式表或原始 CSS 文件路径。该 CSS 样式表将会被添加到源
 .UNINDENT
 .SH 智能处理
 .sp
-使用常见规则修改文档内容与结构。默认禁用。使用 \-\-enable\-heuristics 启用该功能。具体选项可以通过 \-\-disable\-* 参数禁用。
+使用常见规则修改文档内容与结构。默认禁用。使用 \fB\-\-enable\-heuristics\fP 启用该功能。具体选项可以通过 \fB\-\-disable\-*\fP 参数禁用。
 .INDENT 0.0
 .TP
 .B \-\-disable\-dehyphenate
-分析文档中带有连字符的字词。这个文档本身被作为一个词典来确定连字符应该被保留还是被删除。
+Disable the following action: 分析文档中带有连字符的字词。这个文档本身被作为一个词典来确定连字符应该被保留还是被删除。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-delete\-blank\-paragraphs
-删除文档中每个段落间的空白段落
+Disable the following action: 删除文档中每个段落间的空白段落
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-fix\-indents
-把用多个空格构成的段落缩进转换为CSS控制的缩进。
+Disable the following action: 把用多个空格构成的段落缩进转换为CSS控制的缩进。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-format\-scene\-breaks
-左对齐的分节符居中对齐。把软分节符的多个空白行替换为水平横线。
+Disable the following action: 左对齐的分节符居中对齐。把软分节符的多个空白行替换为水平横线。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-italicize\-common\-cases
-寻找用于表示斜体的常见的字词或规则并把它转换为斜体。
+Disable the following action: 寻找用于表示斜体的常见的字词或规则并把它转换为斜体。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-markup\-chapter\-headings
-检测未格式化的章节标题和子标题。把它们更改为二级标题 (<h2>) 标签和三级标题 (<h3>) 标签。这个选项不会创建目录，但可以与结构检测功能一起使用以创建目录。
+Disable the following action: 检测未格式化的章节标题和子标题。把它们更改为二级标题 (<h2>) 标签和三级标题 (<h3>) 标签。这个选项不会创建目录，但可以与结构检测功能一起使用以创建目录。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-renumber\-headings
-查找顺次出现的<h1>或<h2>标签。这些标签被重新编号以防止章节标题被从中间拆分。
+Disable the following action: 查找顺次出现的<h1>或<h2>标签。这些标签被重新编号以防止章节标题被从中间拆分。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-unwrap\-lines
-决定某行是否为段落内的换行时，以标点符号和其它格式为依据。
+Disable the following action: 决定某行是否为段落内的换行时，以标点符号和其它格式为依据。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-enable\-heuristics
-启用智能处理。在需要使用任何智能处理选项时都必须先启用这个选项。
+Enable heuristic processing. This option must be set for any heuristic processing to take place. Note that each HTML file in the book is checked separately and heuristic processing is skipped for files with fewer than 50 words, even in a longer book.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -380,11 +384,11 @@ CSS 样式表或原始 CSS 文件路径。该 CSS 样式表将会被添加到源
 .UNINDENT
 .SH 查找与替换
 .sp
-以用户预定义的规则修改文档内容和结构。
+Modify the document text and structure using user defined patterns. The rules from \fB\-\-search\-replace\fP are run first, in the order they appear in the file. Then the numbered rules are run in the order 3, 2, 1, regardless of their position on the command line. Each rule acts on the result of the preceding rules.
 .INDENT 0.0
 .TP
 .B \-\-search\-replace
-包含查找替换正则表达式的文件路径。该文件必须包含正则表达式交替行后面跟着替换规则（它可以是一个空行）。正则表达式必须是Python正则表达式的语法并且文件必须是UTF\-8编码。
+Path to a file containing search and replace regular expressions. The file must contain alternating lines of regular expression followed by replacement pattern (which can be an empty line). Empty lines where a regular expression is expected are ignored. The regular expression must be in the Python regex syntax and the file must be UTF\-8 encoded.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -427,7 +431,7 @@ sr3\-search搜索到的内容的替换文本。
 .INDENT 0.0
 .TP
 .B \-\-chapter
-用于检测章节标题的XPath表达式。默认情况下，将包含单词“chapter”、“book”、“section”、“prolog”、“epilogue”或“part”的<h1>或<h2>标签以及任何具有class＝“chapter”的标签被视为章节标题。所用表达式的必须使用上述列出的元素。要禁用章节检测，请使用表达式“/”。有关使用此功能的更多帮助，请参阅calibre用户手册中的XPath教程。
+An XPath expression to detect chapter titles. The default is to consider <h1> or <h2> tags that contain the whole words \fB\(dq\fPchapter\fB\(dq\fP, \fB\(dq\fPbook\fB\(dq\fP, \fB\(dq\fPsection\fB\(dq\fP, \fB\(dq\fPprolog\fB\(dq\fP, \fB\(dq\fPprologue\fB\(dq\fP, \fB\(dq\fPepilogue\fB\(dq\fP or \fB\(dq\fPpart\fB\(dq\fP as chapter titles as well as any tags that have class=\fB\(dq\fPchapter\fB\(dq\fP\&. The expression used must evaluate to a list of elements. To disable chapter detection, use the expression \fB\(dq\fP/\fB\(dq\fP\&. See the XPath Tutorial in the calibre User Manual for further help on using this feature.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -437,7 +441,7 @@ sr3\-search搜索到的内容的替换文本。
 .INDENT 0.0
 .TP
 .B \-\-disable\-remove\-fake\-margins
-有些文档通过在每个段落上指定左右边距来指定页边距。 calibre 会尝试检测并删除这些页边距。有时候 calibre 会错误的删除不应该删除的页边距，在这种情况下，你可以禁用这项功能。
+Disable the following action: 有些文档通过在每个段落上指定左右边距来指定页边距。 calibre 会尝试检测并删除这些页边距。有时候 calibre 会错误的删除不应该删除的页边距，在这种情况下，你可以禁用这项功能。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -447,7 +451,7 @@ sr3\-search搜索到的内容的替换文本。
 .INDENT 0.0
 .TP
 .B \-\-page\-breaks\-before
-XPath表达式。分页符插入在指定元素之前。要禁用，请使用表达式：/
+An XPath expression. Page breaks are inserted before the specified elements. Note that no page break is inserted before an <h1> or <h2> tag that immediately follows another <h1> or <h2> tag with only whitespace between them. To disable use the expression: /
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -490,7 +494,7 @@ XPath表达式，指定应添加到三级目录中的所有标签。每项都将
 .INDENT 0.0
 .TP
 .B \-\-max\-toc\-links
-目录中的链接的数量的上限。设置为 0 表示禁用。默认值：50。只有在检测到少于阈值数量的章节时，才会将链接添加到目录。
+Maximum number of links to insert into the TOC. A positive value limits how many links are added. Zero allows any number of links. To skip link collection, set the chapter threshold to zero. Default is: 50. Links are only added to the TOC if less than the threshold number of chapters were detected.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -505,12 +509,12 @@ XPath表达式，指定应添加到三级目录中的所有标签。每项都将
 .INDENT 0.0
 .TP
 .B \-\-toc\-threshold
-如果检测到的章节少于此数量，则将链接也添加到目录中。默认值: 6
+If fewer than this number of chapters is added to the Table of Contents, then links are added to the Table of Contents. Note that if detected chapters are not added to the Table of Contents, this count is zero. Default: 6
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-use\-auto\-toc
-通常情况下，优先使用源文件中已有的目录。打开本选项来强制使用自动生成的目录。
+Normally, if the source file already has a Table of Contents, it is used in preference to the auto\-generated one. With this option, the auto\-generated one is used instead, unless it has fewer than two entries and the original one has more than two entries.
 .UNINDENT
 .SH 元数据
 .sp
@@ -588,7 +592,7 @@ Set the rating as a number of stars between 0.5 and 5.
 .INDENT 0.0
 .TP
 .B \-\-timestamp
-设置书籍创建日期(已不再使用)
+Set the book timestamp. For MOBI and AZW3 output, this is used as the publication date if no publication date is available. Use \fB\-\-pubdate\fP to specify the publication date explicitly.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -606,12 +610,1148 @@ Set the rating as a number of stars between 0.5 and 5.
 .INDENT 0.0
 .TP
 .B \-\-debug\-pipeline, \-d
-将转换传输途径不同阶段的输出保存到指定文件夹。 如果您不确定在转换过程的哪个阶段发生错误，这很有用。
+Save the output from different stages of the conversion pipeline to the specified folder. Useful if you are unsure at which stage of the conversion process a bug is occurring. Use a new, empty folder, as any existing input, parsed, structure and processed sub\-folders in it will be deleted and any existing README.txt file will be overwritten.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-verbose, \-v
 详细程度。指定多次来提高详细程度：指定两次是最详细，一次是中等，零次是最简略。
+.UNINDENT
+.SH AZW4 INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH CHM INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH COMIC INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-colors
+减少图片中的颜色数量，仅适用于 PNG 输出格式。这可以用来减少文件大小。设为 0 禁用，最大值为 256。默认为禁用。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-comic\-image\-size
+Specify the image size as width x height pixels, for example: 123x321. Normally, an image size is automatically calculated from the output profile, this option overrides it. Note that images are not resized if either dimension of the resized image would be 3000 pixels or larger.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-despeckle
+开启除噪点功能。该功能将去除噪点。可能会大幅度增加处理时间。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-disable\-trim
+禁用漫画自动切边功能。对于某些漫画，切边会丢失某些内容。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-add\-comic\-pages\-to\-toc
+转换 CBC 格式的文件时，不要在目录中添加指向每一页的链接。本选项仅在目录中包括一个以上n内容时有效
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-grayscale
+图片不转换为灰度图(黑白)
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-normalize
+禁用图片色阶规范化(提升图片对比度)。默认：关闭
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-sharpen
+禁用锐化。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-aspect\-ratio
+维持图片宽高比。 默认为缩放至屏幕大小。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-landscape
+Don\fB\(aq\fPt split landscape images into two portrait images. Instead, rotate them 90 degrees counterclockwise.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-process
+不处理图片
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-sort
+Don\fB\(aq\fPt sort the files found in the comic alphabetically by name. Instead sort them by their modification time as stored in the comic archive, oldest first.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-output\-format
+转换的电子书中所含图片格式。你可以试验几种格式，看哪种格式的大小和效果最适合你的设备。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-right2left
+开启从右至左的漫画拆分模式。该功能会将横向图片页面切分为多个从右至左的纵向页面。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-wide
+Keep aspect ratio and scale image using screen height as image width for viewing in landscape mode. Note that 25 pixels are added to the screen height when calculating the image width, to account for the status bar on some devices. Ignored if \fB\-\-keep\-aspect\-ratio\fP is also set.
+.UNINDENT
+.SH DJVU INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH DOCX INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-docx\-inline\-subsup
+渲染上标和下标，使其不影响行高
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-cover
+通常，如果一个大的图片出现在文档的的开始，看起来像一个封面，它会被从文档中删除并用作创建电子书封面。该选项关闭了该行为。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-pagebreaks\-between\-notes
+Do not insert a page break after every footnote or endnote.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH EPUB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH FB2 INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-fb2\-toc
+不在书籍开头插入目录
+.UNINDENT
+.SH HTLZ INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH HTML INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-allow\-local\-files\-outside\-root
+通常，链接到 HTML 文件或其子文件的资源应当位于 HTML 文件本身或其子文件夹中。 此选项允许包含计算机上任何位置的本地文件。 如果您正在转换不受信任的 HTML 并希望分发转换结果，这可能会带来安全风险。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-breadth\-first
+遍历 HTML 文件中的超链接时使用广度优先算法. 默认情况下, 程序使用深度优先算法.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-package
+Normally this input plugin re\-arranges all the input files into a standard folder hierarchy. Only use this option if you know what you are doing as it can result in various nasty side effects in the rest of the conversion pipeline. This option is only supported when the input is an OPF file, not an HTML file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-levels
+遍历HTML 文件中超链接的最大深度(层级). 该值必须为非负整数. 0 表示不追踪根HTML中的超链接. 默认值为 5.
+.UNINDENT
+.SH LIT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH LRF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH MOBI INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH ODT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH PDB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH PDF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-images
+不从文档中提取图片
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-engine
+The PDF engine to use, the \fB\(dq\fPcalibre\fB\(dq\fP engine is recommended as it has automatic header and footer removal. The \fB\(dq\fPimages\fB\(dq\fP engine does not extract any text, instead it turns every page into an image, as it looks in the PDF. Use it for scanned books that have no text, or whose layout should not change. Choices: calibre, pdftohtml, images
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-regex
+Regular expression to remove lines at the bottom of a page. This tests the last line of a page. If it matches and is removed, the previous line is also tested, so up to two lines at the bottom of a page can be removed. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-skip
+Skip text whose top edge is below the specified vertical position, in pixels, measured from the top of a page. Images are not removed. Negative numbers mean auto\-detect and remove footers, zero means do not remove footers and positive numbers mean remove footers that start below that many pixels from the top of the page. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-regex
+Regular expression to remove lines at the top of a page. This tests the first line of a page. If it matches and is removed, the next line is also tested, so up to two lines at the top of a page can be removed. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-skip
+Skip text whose top edge is above the specified position, in pixels, measured from the top of a page. Images are not removed. Negative numbers mean auto\-detect and remove headers, zero means do not remove headers and positive numbers mean remove headers that appear above that many pixels from the top of the page. Works only with the new PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-image\-size
+The size, in pixels, of the longer side of the images of the pages. Zero means that the size of the images depends on the size of the pages in the PDF, at 150 pixels per inch. Works only with the images engine. Default: 1600
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-unwrap\-factor
+Scale used to determine the length at which a line should be unwrapped. Valid values are a decimal between 0 and 1. With the calibre engine, it is a fraction of the page width, or of the column width on pages split into columns, a line must be longer than this to be joined to the next line. With the pdftohtml engine, it is a position in the distribution of line lengths, with 0.5 being the median. The default is 0.45. Lower it to unwrap shorter lines.
+.UNINDENT
+.SH PML INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH RB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH RTF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-ignore\-wmf
+忽略 WMF 图片而不是用占位符图片替换它们。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH RECIPE INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-download\-recipe
+不下载 calibre 服务器最新的内建规则
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-lrf
+Optimize fetching for subsequent conversion to LRF.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-password
+需登录才能访问内容的网站上对应的密码。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-recipe\-specific\-option
+规则特定选项。语法为 option_name: value。例如：\fB\-\-recipe\-specific\-option\fP\fB=date:2030\-11\-30\fP。可以多次指定以设置不同的选项。要查看配方所有可用选项的列表，请使用 \fB\-\-recipe\-specific\-option\fP\fB=list\fP。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-test
+Useful for recipe development. Forces max_articles_per_feed to 2 and downloads at most 2 feeds. You can change the number of feeds and articles by supplying optional arguments. For example: \fB\-\-test\fP 3 1 will download at most 3 feeds and only 1 article per feed. Note that the feed limit only restricts which feeds articles are downloaded from. For recipes that specify a list of RSS feeds, every feed in the list is still fetched and parsed.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-username
+需登录才能访问内容的网站上对应的用户名。
+.UNINDENT
+.SH SNB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH TCR INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH TXT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-formatting\-type
+Formatting used within the document. * auto: 自动决定使用哪一个格式化处理器 * plain: 没有格式化 * heuristic: 智能确定章节标题、斜体等。 * textile: 使用Textile标记语言 * markdown: 使用Markdown标记语言 Note that for input files with the extensions .md, .markdown and .textile, the formatting type associated with the extension is always used, regardless of this setting. To treat such a file as plain text, rename it to have the .txt extension. To learn more about Markdown see \%<https://\:daringfireball\:.net/\:projects/\:markdown/>
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-markdown\-extensions
+Enable extensions to Markdown syntax. Extensions are formatting that is not part of the standard Markdown format. The extensions enabled by default: footnotes, tables, toc. The meta extension is always enabled, to read book metadata such as the title and authors from the start of the document. If your document starts with a line such as \fB\(dq\fPNote: Read this first\fB\(dq\fP, put a blank line before it to keep it in the text of the book. To learn more about Markdown extensions, see \%<https://\:python-markdown\:.github\:.io/\:extensions/> This should be a comma separated list of extensions to enable: * abbr: 简称 * admonition: 支持 警告 * attr_list: 给HTML标签增加属性 * codehilite: 通过Pygments添加代码高亮显示 * def_list: 定义列表 * extra: 启用各种常用扩展 * fenced_code: 替代代码块语法 * footnotes: 脚注 * legacy_attrs: 使用旧的元素属性 * legacy_em: 对关联词使用旧版下划线处理 * meta: 在文档中的元数据 * nl2br: 将换行符视为分页符 * sane_lists: 不允许混合的列表类型 * smarty: 使用Markdown的内部智能类型解析器 * tables: 支持 表格 * toc: 生成目录 * wikilinks: Wiki 样式链接
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-paragraph\-type
+推断段落结构。\fB\(dq\fPoff\fB\(dq\fP值对于格式化文档（如Markdown或Textile）是有用的。选择如下： * auto: 尝试自动检测段落类型 * block: 将空白行作为段落中断处理 * single: 假设每一行都是一个段落 * print:  假设每行以2个以上的空格开始，或使用制表符开始一个段落 * unformatted: 大多数行都有硬断行，很少/没有空行或缩进 * off: 不要修改段落结构
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-spaces
+Normally extra spaces are condensed into a single space. With this option all spaces will be displayed. Do not use this with Markdown that has indented code blocks, as they will no longer be recognized as code.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-in\-remove\-indents
+通常情况下每行开头的空格会被保留，选中本选项后这些空格会被删除。
+.UNINDENT
+.SH AZW3 OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-compress
+不压缩文件内容。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+将生成的AZW3文件的内容解压到指定文件夹。请注意，该文件夹的内容会被清空。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-toc\-at\-start
+为书籍添加目录时，添加到书籍的开头而不是结尾。不推荐。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-toc
+不要为书籍添加目录。如果书籍本身就有目录，则应启用本选项。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefer\-author\-sort
+When present, generate a sort name from the name of each author, such as Doe, Jane for Jane Doe, and use it as the author. The value of the author sort field is not used.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+如果开启本选项，输出插件将尽量生成可读的输出内容。对于某些输出插件本选项可能不起作用。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-share\-not\-sync
+在Kindle阅读器通过 Facebook 等分享书籍的内容。警告：激活这个选项意味着书籍无法在多设备上自动同步最后阅读位置。 这要怪亚马逊。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+生成的内嵌到书籍的目录的标题。
+.UNINDENT
+.SH DOCX OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-docx\-custom\-page\-size
+文档的自定义大小。格式为“宽度x高度”，例如：
+.nf
+\(ga
+.fi
+123x321\(ga来指定宽度和高度，以磅(PT)为单位。这将覆盖任何指定的页面大小。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-cover
+请勿将书籍封面作为图片插入到文档开头。如果启用了该选项，书籍封面将被丢弃。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-toc
+不在将目录作为一个页面插到文档开头。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-notes
+How to output footnotes and endnotes. With footnotes they are converted into native Word footnotes, with endnotes into native Word endnotes and with links they are left as hyperlinks to the notes text. Notes are detected using semantic markup, if present, or else superscripted links whose destination links back to them. Default is footnotes.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-bottom
+底部页边距(单位为磅即PT)。默认值为72pt。优先于通用的底部页边距设置，除非设置为零。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-left
+The size of the left page margin, in pts. Default is 72pt. Overrides the common left page margin setting, unless set to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-right
+右侧页边距(单位为磅即PT)。默认值为72pt。优先于通用的右侧页边距设置，除非设置为零。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-top
+顶部页边距(单位为磅即PT)。默认值为72pt。优先于通用的顶部页边距设置，除非设置为零。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-size
+页面的大小。默认为 letter。可选项有 [\fB\(aq\fPa0\fB\(aq\fP, \fB\(aq\fPa1\fB\(aq\fP, \fB\(aq\fPa2\fB\(aq\fP, \fB\(aq\fPa3\fB\(aq\fP, \fB\(aq\fPa4\fB\(aq\fP, \fB\(aq\fPa5\fB\(aq\fP, \fB\(aq\fPa6\fB\(aq\fP, \fB\(aq\fPb0\fB\(aq\fP, \fB\(aq\fPb1\fB\(aq\fP, \fB\(aq\fPb2\fB\(aq\fP, \fB\(aq\fPb3\fB\(aq\fP, \fB\(aq\fPb4\fB\(aq\fP, \fB\(aq\fPb5\fB\(aq\fP, \fB\(aq\fPb6\fB\(aq\fP, \fB\(aq\fPlegal\fB\(aq\fP, \fB\(aq\fPletter\fB\(aq\fP]
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+将生成的DOCX文件的内容解压到指定文件夹。请注意，该文件夹的内容会被清空。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+保持封面图片的宽高比，而不是拉伸它来覆盖整个页面。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+如果开启本选项，输出插件将尽量生成可读的输出内容。对于某些输出插件本选项可能不起作用。
+.UNINDENT
+.SH EPUB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-split\-on\-page\-breaks
+关闭在分页符处将文件切分为多个的功能. 通常, 会在分页符处将输入文件做切分生成多个文件. 由此可以输出使用资源少、解析快的电子书. 当然切分操作会增加处理时间, 如果输入文件含有较多的分页符, 请关闭此功能.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-flatten
+仅当需要使用FBReaderJ阅读EPUB文件时使用本选项。启用本选项会消除EPUB文件中的目录层级，把所有文件放到顶层目录中。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-inline\-toc
+Insert an inline Table of Contents that will appear as part of the main book content. It is only inserted if the Table of Contents has at least two entries, counting entries at all levels.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-max\-image\-size
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-toc\-at\-end
+在书籍的末尾插入内嵌目录，而不是书籍开头。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-version
+生成的EPUB文件的版本。EPUB 2 是最具广泛兼容性的，只有在必要时才使用 EPUB 3。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful. If the path points to a file, the conversion fails without changing the file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-flow\-size
+将大于该大小 (以KB为单位) 的HTML文件切分为多个文件。由于多数EPUB阅读器无法打开太大的文件，故此功能很有必要。默认值 260KB 是Adobe Digital Editions 的所需大小。设置为0以禁用基于大小的切分。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-default\-epub\-cover
+通常，如导入的文件无封面图片并且你也未指定，则会生成一张带有书名、作者等信息的默认封面。此选项可以禁止此封面的生成。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-svg\-cover
+禁用 SVG格式的图片作为书籍封面。如果你打算将 EPUB 文件用到不支持 SVG 格式的设备(如 iPhone 或 JetBook Lite)中的话，请使用该选项。不选中此选项的话，这类设备将只能将封面显示为一个空白页。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+当使用 SVG 封面时，该选项会使封面平铺满有效的屏幕区，但仍会保持它的纵横比。这意味着可能会在图片顶部或底部产生白边，但是图片本身不会变形。不选该选项的话，图片可能会轻微变形，但不会有白边。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+如果开启本选项，输出插件将尽量生成可读的输出内容。对于某些输出插件本选项可能不起作用。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+生成的内嵌到书籍的目录的标题。
+.UNINDENT
+.SH FB2 OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-fb2\-genre
+书籍的类型。可选项： sf_history, sf_action, sf_epic, sf_heroic, sf_detective, sf_cyberpunk, sf_space, sf_social, sf_horror, sf_humor, sf_fantasy, sf, det_classic, det_police, det_action, det_irony, det_history, det_espionage, det_crime, det_political, det_maniac, det_hard, thriller, detective, prose_classic, prose_history, prose_contemporary, prose_counter, prose_rus_classic, prose_su_classics, love_contemporary, love_history, love_detective, love_short, love_erotica, adv_western, adv_history, adv_indian, adv_maritime, adv_geo, adv_animal, adventure, child_tale, child_verse, child_prose, child_sf, child_det, child_adv, child_education, children, poetry, dramaturgy, antique_ant, antique_european, antique_russian, antique_east, antique_myths, antique, sci_history, sci_psychology, sci_culture, sci_religion, sci_philosophy, sci_politics, sci_business, sci_juris, sci_linguistic, sci_medicine, sci_phys, sci_math, sci_chem, sci_biology, sci_tech, science, comp_www, comp_programming, comp_hard, comp_soft, comp_db, comp_osnet, computers, ref_encyc, ref_dict, ref_ref, ref_guide, reference, nonf_biography, nonf_publicism, nonf_criticism, design, nonfiction, religion_rel, religion_esoterics, religion_self, religion, humor_anecdote, humor_prose, humor_verse, humor, home_cooking, home_pets, home_crafts, home_entertain, home_health, home_garden, home_diy, home_sport, home_sex, home   查看: \%<http://\:www\:.fictionbook\:.org/\:index\:.php/\:Eng:FictionBook_2\:.1_genres> 获取带描述的完整列表。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+如果开启本选项，输出插件将尽量生成可读的输出内容。对于某些输出插件本选项可能不起作用。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sectionize
+指定如何创建章节：  * 无: 单一章节  * 基于文件: 每个文件一个章节  * 目录: 目录中的每项一个章节 如果基于目录创建章节失败，则调整“通用选项”设置里的“结构检测”和/或“目录”设置（打开“强制使用自动生成的目录”）。
+.UNINDENT
+.SH HTML OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+把生成的 ZIP 文件的内容解压缩到指定文件夹。警告：该文件夹中的文件将被删除。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+如果开启本选项，输出插件将尽量生成可读的输出内容。对于某些输出插件本选项可能不起作用。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-css
+用于输出的 CSS 文件(将替代默认 CSS)
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-html
+用于生成书籍HTML内容页的模板(将替代默认模板)，采用 Mustache 格式
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-html\-index
+用于生成 HTML 索引文件的模板(将替代默认模板)，采用 Mustache 格式
+.UNINDENT
+.SH HTMLZ OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-class\-style
+当使用css\-type = \fB\(aq\fPclass\fB\(aq\fP时如何处理此CSS。 默认是外部。 外部：使用外部CSS文件 内联：在HTML文件中使用<style>标签
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-css\-type
+指定CSS的处理方式。默认为类(class)。 类class: 使用CSS类 内联inline: 使用样式属性 标签tag: 尽可能使用HTML标签
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-title\-filename
+如果设置此选项，则HTMLZ压缩包中HTML文件的文件名将基于书名。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+如果开启本选项，输出插件将尽量生成可读的输出内容。对于某些输出插件本选项可能不起作用。
+.UNINDENT
+.SH KEPUB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-split\-on\-page\-breaks
+关闭在分页符处将文件切分为多个的功能. 通常, 会在分页符处将输入文件做切分生成多个文件. 由此可以输出使用资源少、解析快的电子书. 当然切分操作会增加处理时间, 如果输入文件含有较多的分页符, 请关闭此功能.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful. If the path points to a file, the conversion fails without changing the file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-flow\-size
+将大于该大小 (以KB为单位) 的HTML文件拆分。 由于一些设备无法打开大文件,  设置为 0 则禁用基于文件大小的拆分。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-affect\-hyphenation
+Modify how hyphenation is performed for this book. Note that hyphenation does not perform well for all languages, as it depends on the dictionaries present on the device, which are not always of the highest quality. Without this option, the other hyphenation options have no effect.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-disable\-hyphenation
+Override all hyphenation settings in book, forcefully disabling hyphenation completely. Only works if the option to modify hyphenation is also enabled.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-limit\-lines
+最大连续断字行数。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars
+Minimum word length to hyphenate, in characters. Only works if the option to modify hyphenation is also enabled.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars\-after
+连字符后的最少字符数。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars\-before
+连字符前的最少字符数。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-max\-image\-size
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-prefer\-justification
+Kobo 上的 KEPUB 渲染器在启用文本对齐功能时存在错误。它要么无法正确对齐文本，要么在高亮显示时相邻的高亮文本部分之间会出现空隙。默认情况下，Calibre 会生成 KEPUB 格式，以降低文本对齐效果为代价，避免出现高亮空隙。此选项可以解决这个问题。如果您在 Kobo 设备上阅读时需要对齐文本，请使用此选项。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+如果开启本选项，输出插件将尽量生成可读的输出内容。对于某些输出插件本选项可能不起作用。
+.UNINDENT
+.SH LIT OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+如果开启本选项，输出插件将尽量生成可读的输出内容。对于某些输出插件本选项可能不起作用。
+.UNINDENT
+.SH LRF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-enable\-autorotation
+Rotate landscape images 90 degrees counterclockwise if they are wider than the available text area.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header
+将包含书名和作者的页眉添加到所有页面。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header\-format
+设置页眉格式。%a 代表作者，%t 代表书名。默认值为 %t by %a
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header\-separation
+在页眉下添加额外空行. 默认高度为 0 pt(磅).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-minimum\-indent
+最小段落首行的缩进, 单位为磅即pt. 默认值: 0
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mono\-family
+将被嵌入的等宽字体
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+如果开启本选项，输出插件将尽量生成可读的输出内容。对于某些输出插件本选项可能不起作用。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-render\-tables\-as\-images
+该项无效
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sans\-family
+将被嵌入的非衬线字体
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-serif\-family
+将被嵌入的衬线字体
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-text\-size\-multiplier\-for\-rendered\-tables
+该项无效
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-wordspace
+Set the space between words in pts. For text larger than 12pt, one quarter of the font size is used instead. Default is 2.5
+.UNINDENT
+.SH MOBI OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-compress
+不压缩文件内容。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+将生成的MOBI文件的内容解压到指定文件夹。请注意，该文件夹的内容会被清空。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-file\-type
+默认情况下，calibre 生成包含旧 MOBI 6 格式的 MOBI 文件。此格式与所有设备兼容。事实上，通过更改此设置，可以告诉 calibre 生成同时包含 MOBI 6 和新 KF8 格式的 MOBI 文件或仅包含新 KF8 格式的 MOBI 文件。KF8 具有比 MOBI 6 更多的特性，但只适用于较新的 Kindle。允许值：old, both, new
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-ignore\-margins
+Prevent left margins in the input document from being converted to blockquote indentation in the MOBI 6 output. Vertical spacing is still preserved. This option has no effect on the KF8 part of the book.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-keep\-original\-images
+By default calibre converts all images to JPEG format in the output MOBI file. This is for maximum compatibility as some older MOBI viewers have problems with other image formats. This option tells calibre not to do this. Useful if your document contains lots of GIF/PNG images that become very large when converted to JPEG. Note that PNG images are still converted to GIF for Kindle compatibility, which can reduce the number of colors in them to 256 or fewer.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-toc\-at\-start
+为书籍添加目录时，添加到书籍的开头而不是结尾。不推荐。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-toc
+不要为书籍添加目录。如果书籍本身就有目录，则应启用本选项。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-personal\-doc
+将MOBI文件标记为个人文档的标签。该选项不影响转换，仅用于将MOBI文件发送到设备时。如果发送的文件有具有这个标签，在发送到Kindle时就会被标记为个人文档。使用字符*匹配所有书籍。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefer\-author\-sort
+When present, generate a sort name from the name of each author, such as Doe, Jane for Jane Doe, and use it as the author. The value of the author sort field is not used.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+如果开启本选项，输出插件将尽量生成可读的输出内容。对于某些输出插件本选项可能不起作用。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-share\-not\-sync
+在Kindle阅读器通过 Facebook 等分享书籍的内容。警告：激活这个选项意味着书籍无法在多设备上自动同步最后阅读位置。 这要怪亚马逊。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+生成的内嵌到书籍的目录的标题。
+.UNINDENT
+.SH OEB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+如果开启本选项，输出插件将尽量生成可读的输出内容。对于某些输出插件本选项可能不起作用。
+.UNINDENT
+.SH PDB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-format, \-f
+要在PDB容器内使用的格式。选项包括：doc, ereader, ztxt
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+在书籍开头添加目录。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdb\-output\-encoding
+设置输出文档使用的字符编码. 默认值为cp1252. 并非所有格式都支持支持本选项.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+如果开启本选项，输出插件将尽量生成可读的输出内容。对于某些输出插件本选项可能不起作用。
+.UNINDENT
+.SH PDF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-custom\-size
+自定义页面大小。用“宽x高”这样的形式指定宽度和高度，例如“123x321”。这会覆盖任何先前指定的页面大小。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-paper\-size
+The size of the paper. This size will be overridden by a valid custom size or, when the option to use the page size of the output profile is enabled, by the size of a non default output profile. Default is letter. Choices are a0, a1, a2, a3, a4, a5, a6, b0, b1, b2, b3, b4, b5, b6, legal, letter
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-add\-toc
+在PDF文件的最后添加带页码的目录。这主要用于打印PDF。如果此PDF用于电子书，请使用PDF大纲代替。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-default\-font\-size
+The default font size (in pixels). When the base font size in the Look & feel section is zero, this is used as the base font size, i.e. the size of the bulk of the text in the document. When the base font size is set, it is used for the text instead.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-template
+An HTML template used to generate 页脚 on every page. The strings _PAGENUM_, _TITLE_, _AUTHOR_ and _SECTION_ will be replaced by their current values. The cover page, if any, is skipped and not counted, so the first page after it is page 1.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-template
+An HTML template used to generate 页眉 on every page. The strings _PAGENUM_, _TITLE_, _AUTHOR_ and _SECTION_ will be replaced by their current values. The cover page, if any, is skipped and not counted, so the first page after it is page 1.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-hyphenate
+在行尾打断长的字词。这可以使右边距处的文本更美观。请注意，根据使用的字体，此选项可能会破坏PDF文件中文本书写。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mark\-links
+给所有链接加红色框，调试用。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mono\-family
+用于渲染等宽字体的字体。仅适用于操作系统的已有字体。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mono\-font\-size
+默认等宽字体大小(以像素为单位)
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-no\-cover
+请勿将书籍封面作为图片插入到文档开头。如果启用了该选项，书籍封面将被丢弃。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-odd\-even\-offset
+将文本水平移动指定的偏移量(以磅即PT为单位)。在奇数页上向右移动，在偶数页上向左移动。使用负数会产生相反的效果。请注意，如果页边距小于指定的偏移量，该设置将被忽略。移动是通过设置PDF CropBox(裁切框)来实现的，并不是所有的软件都支持CropBox(裁切框)。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-bottom
+底部页边距(单位为磅即PT)。默认值为72pt。优先于通用的底部页边距设置，除非设置为零。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-left
+The size of the left page margin, in pts. Default is 72pt. Overrides the common left page margin setting, unless set to zero. Note that the common left margin is still applied to the body of the text, in addition to this page margin. To have only this page margin, set the common left margin to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-right
+The size of the right page margin, in pts. Default is 72pt. Overrides the common right page margin setting, unless set to zero. Note that the common right margin is still applied to the body of the text, in addition to this page margin. To have only this page margin, set the common right margin to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-top
+顶部页边距(单位为磅即PT)。默认值为72pt。优先于通用的顶部页边距设置，除非设置为零。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-number\-map
+按需调整页码。语法是页码的JavaScript表达式。 例如，“ if(n <3)0; else n\-3;”，其中n是当前页码。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-numbers
+Add page numbers to the bottom of every page in the generated PDF file, except the cover. If you specify a footer template, it will take precedence over this option.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-sans\-family
+用于渲染非衬线字体的字体。仅适用于操作系统的已有字体。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-serif\-family
+用于渲染衬线字体的字体。仅适用于操作系统的已有字体。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-standard\-font
+用于呈现无字体文本的字体系列类型。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-use\-document\-margins
+通过@page CSS规则使用输入文档中指定的页边距。这将导致转换设置中指定的边距被忽略。如果输入文档中没有指定页边距，则使用转换选项的设置。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+保持封面的纵横比，而不是将其拉伸以填满生成的PDF的整个首页。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+如果开启本选项，输出插件将尽量生成可读的输出内容。对于某些输出插件本选项可能不起作用。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+生成目录的标题。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-uncompressed\-pdf
+生成未压缩的 PDF，用于调试。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-unit, \-u
+页面尺寸的单位，默认为英寸。可选的有 millimeter, centimeter, point, inch, pica, didot, cicero, devicepixel 。 注意：这不会覆盖边距的单位！
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-profile\-size
+不要使用PDF输出（即本设置页）中指定的页面大小，而是使用相应设备的“输出配置”对应的页面大小。如果您想生成在特定设备上查看的PDF，这非常有用。
+.UNINDENT
+.SH PML OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-full\-image\-depth
+不要缩减图片的尺寸或图片深度。默认情况下，图片的大小和深度会缩减，以适应无法自行转换图片的应用程序，例如Dropbook。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+在书籍开头添加目录。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pml\-output\-encoding
+指定输出文档的字符编码。默认为 cp1252。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+如果开启本选项，输出插件将尽量生成可读的输出内容。对于某些输出插件本选项可能不起作用。
+.UNINDENT
+.SH RB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+在书籍开头添加目录。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+如果开启本选项，输出插件将尽量生成可读的输出内容。对于某些输出插件本选项可能不起作用。
+.UNINDENT
+.SH RTF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+如果开启本选项，输出插件将尽量生成可读的输出内容。对于某些输出插件本选项可能不起作用。
+.UNINDENT
+.SH SNB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+如果开启本选项，输出插件将尽量生成可读的输出内容。对于某些输出插件本选项可能不起作用。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-dont\-indent\-first\-line
+指定是否插入两个空格字符以缩进每个段落的第一行。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-full\-screen
+Use the full screen size of the output profile instead of the comic screen size as the maximum size of images. Only images larger than the maximum size are shrunk, so depending on the output profile, this can result in smaller images.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-hide\-chapter\-name
+指定是否隐藏每个章节的章节标题。仅用于纯图片类书籍的输出（如漫画）。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-insert\-empty\-line
+指定是否在两段中加入空行。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-max\-line\-length
+每行的最大字符数。程序将在指定值之下的第一个空格处换行。如果没有找到空格，则将在后面的空格处换行，此时行的字符数将超过指定值。此外，字符数的最小值为25。使用 0 禁用换行。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-output\-encoding
+This option is ignored. SNB files are always encoded in UTF\-8.
+.UNINDENT
+.SH TCR OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+如果开启本选项，输出插件将尽量生成可读的输出内容。对于某些输出插件本选项可能不起作用。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-tcr\-output\-encoding
+指定输出文档的字符编码。默认为 utf\-8。
+.UNINDENT
+.SH TXT OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-force\-max\-line\-length
+Force splitting on the max\-line\-length value when no space is present. Also allows max\-line\-length to be below the minimum. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Add Table of Contents to beginning of the book. Only works with plain formatting, it is ignored for Markdown and Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-color
+不要从输出文件中删除字体颜色。仅当TXT输出格式设置为Textile时，字体颜色才有用。Textile是唯一支持设置字体颜色的格式。如果未指定此选项，则会不设置字体颜色，默认为阅读器显示的颜色（通常为黑色）。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-image\-references
+Keep image references in Markdown or Textile output. For example, Markdown output can include a reference to an embedded image. Use TXTZ output to package the image files with the text. Plain text does not support image references.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-links
+Do not remove links within the document. This is only useful with Markdown or Textile output because links are always removed with plain text output. With Markdown formatting, only links to external URLs and email addresses are kept, as links to locations inside the document cannot be preserved.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-line\-length
+The maximum number of characters per line. This splits on the first space before the specified value. If no space is found the line will be broken at the space after and will exceed the specified value. Also, there is a minimum of 25 characters. Use 0 to disable line splitting. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-newline, \-n
+要使用的换行符类型。选项为[\fB\(aq\fPold_mac\fB\(aq\fP, \fB\(aq\fPsystem\fB\(aq\fP, \fB\(aq\fPunix\fB\(aq\fP, \fB\(aq\fPwindows\fB\(aq\fP]。默认值是\fB\(aq\fPsystem\fB\(aq\fP。要与Mac OS 9和更早版本兼容请选\fB\(aq\fPold_mac\fB\(aq\fP。macOS使用\fB\(aq\fPunix\fB\(aq\fP。\fB\(aq\fPsystem\fB\(aq\fP是默认的当前操作系统使用的换行符类型。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+如果开启本选项，输出插件将尽量生成可读的输出内容。对于某些输出插件本选项可能不起作用。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-encoding
+Specify the character encoding of the output document. The default is utf\-8. Note that calibre always reads TXTZ files as utf\-8, so use the default for TXTZ files that you want to convert with calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-formatting
+在文档中使用的格式。 * 纯文本: 纯文本 * markdown: Markdown格式文本 * textile: Textile格式文本
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-alt\-text\-for\-images
+Replace images with the text from the alt attribute, if any. With Markdown or Textile output, this is ignored if the option to keep image references is specified. With plain text output, which does not support image references, it always applies.
+.UNINDENT
+.SH TXTZ OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-force\-max\-line\-length
+Force splitting on the max\-line\-length value when no space is present. Also allows max\-line\-length to be below the minimum. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Add Table of Contents to beginning of the book. Only works with plain formatting, it is ignored for Markdown and Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-color
+不要从输出文件中删除字体颜色。仅当TXT输出格式设置为Textile时，字体颜色才有用。Textile是唯一支持设置字体颜色的格式。如果未指定此选项，则会不设置字体颜色，默认为阅读器显示的颜色（通常为黑色）。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-image\-references
+Keep image references in Markdown or Textile output. For example, Markdown output can include a reference to an embedded image. Use TXTZ output to package the image files with the text. Plain text does not support image references.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-links
+Do not remove links within the document. This is only useful with Markdown or Textile output because links are always removed with plain text output. With Markdown formatting, only links to external URLs and email addresses are kept, as links to locations inside the document cannot be preserved.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-line\-length
+The maximum number of characters per line. This splits on the first space before the specified value. If no space is found the line will be broken at the space after and will exceed the specified value. Also, there is a minimum of 25 characters. Use 0 to disable line splitting. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-newline, \-n
+要使用的换行符类型。选项为[\fB\(aq\fPold_mac\fB\(aq\fP, \fB\(aq\fPsystem\fB\(aq\fP, \fB\(aq\fPunix\fB\(aq\fP, \fB\(aq\fPwindows\fB\(aq\fP]。默认值是\fB\(aq\fPsystem\fB\(aq\fP。要与Mac OS 9和更早版本兼容请选\fB\(aq\fPold_mac\fB\(aq\fP。macOS使用\fB\(aq\fPunix\fB\(aq\fP。\fB\(aq\fPsystem\fB\(aq\fP是默认的当前操作系统使用的换行符类型。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+如果开启本选项，输出插件将尽量生成可读的输出内容。对于某些输出插件本选项可能不起作用。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-encoding
+Specify the character encoding of the output document. The default is utf\-8. Note that calibre always reads TXTZ files as utf\-8, so use the default for TXTZ files that you want to convert with calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-formatting
+在文档中使用的格式。 * 纯文本: 纯文本 * markdown: Markdown格式文本 * textile: Textile格式文本
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-alt\-text\-for\-images
+Replace images with the text from the alt attribute, if any. With Markdown or Textile output, this is ignored if the option to keep image references is specified. With plain text output, which does not support image references, it always applies.
 .UNINDENT
 .SH Author
 Kovid Goyal

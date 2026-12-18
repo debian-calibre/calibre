@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 11:20+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-07-05 16:50+0000\n"
 "Last-Translator: akihiko tanae (tanaeakihiko), 2026\n"
 "Language-Team: Japanese (http://app.transifex.com/calibre/calibre/language/ja/)\n"
@@ -190,8 +190,12 @@ msgstr "指定された正規名で表されるファイルのサイズをバイ
 #: of calibre.ebooks.oeb.polish.container.Container.generate_item:1
 msgid ""
 "Add an item to the manifest with href derived from the given name. Ensures "
-"uniqueness of href and id automatically. Returns generated item."
-msgstr "指定された名前から派生した href を使用してマニフェストに項目を追加します。 href と id の一意性を自動的に保証します。生成された項目を返します。"
+"uniqueness of href and id automatically. Returns generated item. An empty "
+"file is created for the item, replacing any existing file with the same name"
+" when ``unique_href`` is False, so write the contents of the file only after"
+" calling this method, using the name of the returned item. To add a file "
+"along with its contents, use :meth:`add_file` instead."
+msgstr "指定された名前から派生した href を使用してマニフェストに項目を追加します。 href と id の一意性を自動的に保証します。生成された項目を返します。項目用に空のファイルが作成されます。``unique_href`` が False の場合、同じ名前の既存のファイルは置き換えられます。そのため、ファイルの内容は、このメソッドを呼び出した後に、返された項目の名前を使って書き込んでください。ファイルを内容とともに追加するには、代わりに :meth:`add_file` を使用してください。"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of
@@ -237,10 +241,15 @@ msgstr "このコンテナが解凍された本 (ディレクトリ) を表す�
 msgid ""
 "Iterate over all links in name. If get_line_numbers is True the yields "
 "results of the form (link, line_number, offset). Where line_number is the "
-"line_number at which the link occurs and offset is the number of characters "
-"from the start of the line. Note that offset could actually encompass "
-"several lines if not zero."
-msgstr "name のすべてのリンクを反復処理します。get_line_numbers が True のとき、結果は (link, line_number, offset) の形式で得られます。line_number はリンクが発生するline_number、offset は行の先頭からの文字数です。ただし offset は、ゼロでない場合は実際には複数の行にまたがる可能性があります。"
+"line_number at which the link occurs. The meaning of offset depends on the "
+"file type and link syntax. For stylesheets, it is the number of characters "
+"from the start of the line. For links in (X)HTML attributes, such as href, "
+"and in the OPF, NCX and SMIL files, it is always zero, regardless of the "
+"position of the link in the line. For links in srcset attributes and in CSS "
+"inside (X)HTML, it is the number of characters from the start of the "
+"attribute value or element text, which could encompass several lines. So do "
+"not use it as a column number in the source."
+msgstr "name のすべてのリンクを反復処理します。get_line_numbers が True のとき、結果は (link, line_number, offset) の形式で得られます。line_number はリンクが発生する行番号です。offset の意味はファイルの種類とリンクの構文によって異なります。スタイルシートでは、行の先頭からの文字数です。href などの (X)HTML 属性内と、OPF、NCX、SMIL ファイル内のリンクでは、行内のリンクの位置にかかわらず常にゼロです。srcset 属性内と (X)HTML 内の CSS のリンクでは、属性値または要素のテキストの先頭からの文字数で、複数の行にまたがることがあります。そのため、ソース内の列番号としては使用しないでください。"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.make_name_unique:1
@@ -405,12 +414,15 @@ msgstr "name で指定したファイルに対応する生データを返しま�
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.raw_data:3
 msgid ""
-"If True and the file has a text based MIME type, decode it and return a "
-"unicode object instead of raw bytes."
-msgstr "True かつ、ファイルにテキストベースの MIME タイプがあるときは、それをデコードして、raw バイトの代わりに Unicode オブジェクトを返します。"
+"If True and the file is an HTML file, a stylesheet, plain text "
+"(:code:`text/plain`) or XML (a MIME type ending in :code:`+xml` or "
+":code:`/xml`), decode it and return a unicode object instead of raw bytes. "
+"Other files, including other text based MIME types such as "
+":code:`text/javascript` and :code:`text/csv`, are always returned as bytes."
+msgstr "True かつ、ファイルが HTML ファイル、スタイルシート、プレーンテキスト (:code:`text/plain`) または XML (:code:`+xml` または :code:`/xml` で終わる MIME タイプ) のときは、それをデコードして、raw バイトの代わりに Unicode オブジェクトを返します。:code:`text/javascript` や :code:`text/csv` など、他のテキストベースの MIME タイプも含め、その他のファイルは常にバイト列として返されます。"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
-#: of calibre.ebooks.oeb.polish.container.Container.raw_data:4
+#: of calibre.ebooks.oeb.polish.container.Container.raw_data:7
 msgid ""
 "If True the returned unicode object is normalized to the NFC normal form as "
 "is required for the EPUB and AZW3 file formats."
@@ -427,10 +439,16 @@ msgstr "絶対パス（OS区切り文字を含む）をベースパス（デフ�
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.remove_from_spine:1
 msgid ""
-"Remove the specified items (by canonical name) from the spine. If "
+"Remove the specified items from the spine. ``spine_items`` must be an "
+"iterable of ``(name, remove)`` pairs, in the same order as the items in the "
+"current spine, as returned by :attr:`spine_names`, where ``name`` is the "
+"canonical name of the item and ``remove`` is True if the item should be "
+"removed. Items are matched by position, so a pair whose name does not match "
+"the spine item at the same position is ignored. If "
 "``remove_if_no_longer_in_spine`` is True, the items are also deleted from "
-"the book, not just from the spine."
-msgstr "指定された項目 (正規名) をスパインから削除します。``remove_if_no_longer_in_spine`` が True のとき、スパインからだけでなく、本からも項目が削除されます。"
+"the book, not just from the spine. For example, to remove only "
+":file:`second.xhtml` from the spine, while keeping the file in the book::"
+msgstr "指定された項目をスパインから削除します。``spine_items`` は ``(name, remove)`` のペアの反復可能オブジェクトで、:attr:`spine_names` が返す現在のスパインの項目と同じ順序である必要があります。``name`` は項目の正規名、``remove`` はその項目を削除する場合に True です。項目は位置で照合されるため、同じ位置のスパイン項目と名前が一致しないペアは無視されます。``remove_if_no_longer_in_spine`` が True のとき、スパインからだけでなく、本からも項目が削除されます。たとえば、ファイルは本に残したまま :file:`second.xhtml` だけをスパインから削除するには::"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.remove_from_xml:1
@@ -487,8 +505,9 @@ msgstr "HTMLファイルでは、aria-labelledbyなど、同じファイル内�
 #: of calibre.ebooks.oeb.polish.container.Container.replace_links:12
 msgid ""
 "Links in SVG images, such as the href of <image> elements, are replaced with"
-" file_type set to 'svg'."
-msgstr "<image> 要素の href など、SVG 画像内のリンクは、file_type を 'svg' に設定して置換されます。"
+" file_type set to 'svg'. Links in EPUB 3 media overlays are replaced with "
+"file_type set to 'smil'."
+msgstr "<image> 要素の href など、SVG 画像内のリンクは、file_type を 'svg' に設定して置換されます。EPUB 3 のメディアオーバーレイ内のリンクは、file_type を 'smil' に設定して置換されます。"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.serialize_item:1
@@ -508,25 +527,40 @@ msgstr "スパインを spine_items に設定します。ここで、spine_items
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.spine_items:1
 msgid ""
-"An iterator yielding the path for every item in the books' spine. See also: "
-":attr:`spine_iter` and :attr:`spine_items`."
-msgstr "本のスパインのすべての項目のパスを生成するイテレータ。:attr:`spine_iter` および :attr:`spine_items` も参照のこと。"
+"An iterator yielding the path for every item in the books' spine. Linear "
+"items are yielded first, followed by non-linear items, each in their order "
+"in the spine, so the position of an item may differ from its position in the"
+" OPF. To get the items in OPF order, iterate over "
+":code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` and use "
+":attr:`manifest_id_map` to get the names. See also: :attr:`spine_iter` and "
+":attr:`spine_names`."
+msgstr "本のスパインのすべての項目のパスを生成するイテレータ。線形の項目が先に、続いて非線形の項目が、それぞれスパイン内の順序で生成されるため、項目の位置は OPF 内での位置と異なることがあります。OPF の順序で項目を取得するには、:code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` を反復処理し、:attr:`manifest_id_map` を使って名前を取得してください。:attr:`spine_iter` および :attr:`spine_names` も参照のこと。"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.spine_iter:1
 msgid ""
 "An iterator that yields item, name is_linear for every item in the books' "
 "spine. item is the lxml element, name is the canonical file name and "
-"is_linear is True if the item is linear. See also: :attr:`spine_names` and "
+"is_linear is True if the item is linear. Linear items are yielded first, "
+"followed by non-linear items, each in their order in the spine, so the "
+"position of an item may differ from its position in the OPF. To get the "
+"items in OPF order, iterate over "
+":code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` and use "
+":attr:`manifest_id_map` to get the names. See also: :attr:`spine_names` and "
 ":attr:`spine_items`."
-msgstr "本のスパインのすべての項目に対して item, name, is_linear を生成するイテレータ。 item は lxml 要素、name は正規ファイル名、is_linear は項目が線形の場合は True です。:attr:`spine_names` および :attr:`spine_items` も参照のこと。"
+msgstr "本のスパインのすべての項目に対して item, name, is_linear を生成するイテレータ。 item は lxml 要素、name は正規ファイル名、is_linear は項目が線形の場合は True です。線形の項目が先に、続いて非線形の項目が、それぞれスパイン内の順序で生成されるため、項目の位置は OPF 内での位置と異なることがあります。OPF の順序で項目を取得するには、:code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` を反復処理し、:attr:`manifest_id_map` を使って名前を取得してください。:attr:`spine_names` および :attr:`spine_items` も参照のこと。"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.spine_names:1
 msgid ""
 "An iterator yielding name and is_linear for every item in the books' spine. "
-"See also: :attr:`spine_iter` and :attr:`spine_items`."
-msgstr "本のスパインのすべての項目について name と is_linear を生成するイテレータ。:attr:`spine_iter` および :attr:`spine_items` も参照のこと。"
+"Linear items are yielded first, followed by non-linear items, each in their "
+"order in the spine, so the position of an item may differ from its position "
+"in the OPF. To get the items in OPF order, iterate over "
+":code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` and use "
+":attr:`manifest_id_map` to get the names. See also: :attr:`spine_iter` and "
+":attr:`spine_items`."
+msgstr "本のスパインのすべての項目について name と is_linear を生成するイテレータ。線形の項目が先に、続いて非線形の項目が、それぞれスパイン内の順序で生成されるため、項目の位置は OPF 内での位置と異なることがあります。OPF の順序で項目を取得するには、:code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` を反復処理し、:attr:`manifest_id_map` を使って名前を取得してください。:attr:`spine_iter` および :attr:`spine_items` も参照のこと。"
 
 #: ../../../__w/calibre/calibre/manual/polish.rst:36
 msgid "Parsed files and stylesheets"
@@ -620,11 +654,17 @@ msgstr "古い正規名から新しい正規名へのマッピング。例: :cod
 msgid ""
 "A callable that takes two arguments ``(name, anchor)`` and returns a new "
 "anchor. This is useful if you need to change the anchors in HTML files. By "
-"default, it does nothing."
-msgstr "2 つの引数 ``(name, anchor)`` を取り、新しいアンカーを返す呼び出し可能オブジェクト。これは HTML ファイルのアンカーを変更する必要がある場合に役立ちます。デフォルトでは、何もしません。"
+"default, it does nothing. For links that are only a fragment, such as "
+"``#anchor``, it is called with the name of the file containing the link. For"
+" links that include a file name, it is called with the canonical name of the"
+" target file, but only if that name is in ``link_map``. To change such "
+"anchors without renaming the target file, map its name to itself, for "
+"example: :code:`{'text/chapter.html': 'text/chapter.html'}`. To change "
+"anchors without renaming any files, :func:`replace_ids` is simpler."
+msgstr "2 つの引数 ``(name, anchor)`` を取り、新しいアンカーを返す呼び出し可能オブジェクト。これは HTML ファイルのアンカーを変更する必要がある場合に役立ちます。デフォルトでは、何もしません。``#anchor`` のようにフラグメントだけのリンクでは、リンクを含むファイルの名前で呼び出されます。ファイル名を含むリンクでは、リンク先ファイルの正規名で呼び出されますが、その名前が ``link_map`` に含まれている場合に限られます。リンク先ファイルの名前を変更せずにこのようなアンカーを変更するには、その名前をそれ自体に対応付けます。例: :code:`{'text/chapter.html': 'text/chapter.html'}`。ファイルの名前をまったく変更せずにアンカーを変更するには、:func:`replace_ids` のほうが簡単です。"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/replace.pydocstring
-#: of calibre.ebooks.oeb.polish.replace.replace_links:7
+#: of calibre.ebooks.oeb.polish.replace.replace_links:13
 msgid "If False, links are not replaced in the OPF file."
 msgstr "False のとき、リンクは OPF ファイルで置き換えられません。"
 
@@ -657,16 +697,22 @@ msgstr "コードの整形と解析エラーの自動修正"
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/pretty.pydocstring
 #: of calibre.ebooks.oeb.polish.pretty.fix_html:1
 msgid ""
-"Fix any parsing errors in the HTML represented as a string in raw. Fixing is"
-" done using the HTML5 parsing algorithm."
-msgstr "raw で文字列として表される HTML の解析エラーを修正します。修正は、HTML5 解析アルゴリズムを使用して行われます。"
+"Fix any parsing errors in the HTML represented as a string in raw. The HTML "
+"is first parsed as XML. If that fails or the root element is not ``<html>`` "
+"in the XHTML namespace, the HTML5 parsing algorithm is used instead. This "
+"means that markup that is well-formed XML but invalid HTML, such as nested "
+"paragraphs, is not fixed."
+msgstr "raw で文字列として表される HTML の解析エラーを修正します。HTML はまず XML として解析されます。それに失敗した場合、またはルート要素が XHTML 名前空間の ``<html>`` でない場合は、代わりに HTML5 解析アルゴリズムが使用されます。そのため、入れ子になった段落のように、整形式の XML であっても HTML としては無効なマークアップは修正されません。"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/pretty.pydocstring
 #: of calibre.ebooks.oeb.polish.pretty.fix_all_html:1
 msgid ""
-"Fix any parsing errors in all HTML files in the container. Fixing is done "
-"using the HTML5 parsing algorithm."
-msgstr "コンテナ内のすべての HTML ファイルの解析エラーを修正します。修正は、HTML5 解析アルゴリズムを使用して行われます。"
+"Fix any parsing errors in all HTML files in the container. The HTML is first"
+" parsed as XML. If that fails or the root element is not ``<html>`` in the "
+"XHTML namespace, the HTML5 parsing algorithm is used instead. This means "
+"that markup that is well-formed XML but invalid HTML, such as nested "
+"paragraphs, is not fixed."
+msgstr "コンテナ内のすべての HTML ファイルの解析エラーを修正します。HTML はまず XML として解析されます。それに失敗した場合、またはルート要素が XHTML 名前空間の ``<html>`` でない場合は、代わりに HTML5 解析アルゴリズムが使用されます。そのため、入れ子になった段落のように、整形式の XML であっても HTML としては無効なマークアップは修正されません。"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/pretty.pydocstring
 #: of calibre.ebooks.oeb.polish.pretty.pretty_html:1
@@ -723,10 +769,10 @@ msgstr "名前で指定されたファイルを loc_or_xpath で指定された�
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/split.pydocstring
 #: of calibre.ebooks.oeb.polish.split.split:5
 msgid ""
-"Should be an XPath expression such as //h:div[@id=\"split_here\"]. Can also "
+"Should be an XPath expression such as ``//*[@id=\"split_here\"]``. Can also "
 "be a *loc* which is used internally to implement splitting in the preview "
 "panel."
-msgstr "//h:div[@id=\"split_here\"] などの XPath 式である必要があります。プレビューパネルで分割を実装するために内部的に使用される *loc* にすることもできます。"
+msgstr "``//*[@id=\"split_here\"]`` などの XPath 式である必要があります。プレビューパネルで分割を実装するために内部的に使用される *loc* にすることもできます。"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/split.pydocstring
 #: of calibre.ebooks.oeb.polish.split.split:8
@@ -807,10 +853,11 @@ msgstr "単一の引数を取るオプションの呼び出し可能オブジェ
 msgid ""
 "None or a dictionary that controls how the cover is set. The dictionary can "
 "have entries: **keep_aspect**: True or False  (Preserve aspect ratio of "
-"covers in EPUB) **no_svg**: True or False  (Use an SVG cover wrapper in the "
-"EPUB titlepage) **existing**: True or False  (``cover_path`` refers to an "
-"existing image in the book)"
-msgstr "None、または表紙の設定方法を制御する辞書。辞書には次のエントリを含めることができます。**keep_aspect**: True または False (EPUBで表紙の縦横比を保持) **no_svg**: True または False (EPUB タイトルページで SVG 表紙ラッパーを使用) **existing**: True または False (``cover_path`` は本の中の既存の画像を指す)"
+"covers in EPUB) **no_svg**: True or False  (If True, use a HTML img element "
+"for the cover in the EPUB titlepage, otherwise wrap the cover image in SVG) "
+"**existing**: True or False  (``cover_path`` refers to an existing image in "
+"the book)"
+msgstr "None、または表紙の設定方法を制御する辞書。辞書には次のエントリを含めることができます。**keep_aspect**: True または False (EPUBで表紙の縦横比を保持) **no_svg**: True または False (True のとき EPUB タイトルページの表紙に HTML の img 要素を使用し、それ以外の場合は表紙画像を SVG で囲む) **existing**: True または False (``cover_path`` は本の中の既存の画像を指す)"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/cover.pydocstring
 #: of calibre.ebooks.oeb.polish.cover.mark_as_cover:1
@@ -921,12 +968,14 @@ msgstr "本の中にあるファイルから目次を生成します。"
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/toc.pydocstring
 #: of calibre.ebooks.oeb.polish.toc.create_inline_toc:1
 msgid ""
-"Create an inline (HTML) Table of Contents from an existing NCX Table of "
-"Contents."
-msgstr "既存の NCX 目次からインライン (HTML) 目次を作成します。"
+"Create an inline (HTML) Table of Contents from the existing Table of "
+"Contents of the book. For EPUB 2 books, this is the NCX. For EPUB 3 books, "
+"the navigation document is used, falling back to the NCX if the navigation "
+"document has no entries."
+msgstr "本の既存の目次からインライン (HTML) 目次を作成します。EPUB 2 の本では NCX が使われます。EPUB 3 の本ではナビゲーション文書が使われ、ナビゲーション文書に項目がない場合は NCX が使われます。"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/toc.pydocstring
-#: of calibre.ebooks.oeb.polish.toc.create_inline_toc:3
+#: of calibre.ebooks.oeb.polish.toc.create_inline_toc:6
 msgid "The title for this table of contents."
 msgstr "この目次のタイトル。"
 
@@ -1073,7 +1122,7 @@ msgid ""
 msgstr "``for_toolbar`` に応じて、プラグインツールバーまたはプラグインメニューのいずれかに追加される QAction を作成します。例::"
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/plugin.pydocstring
-#: of calibre.gui2.tweak_book.plugin.Tool.create_action:19
+#: of calibre.gui2.tweak_book.plugin.Tool.create_action:20
 msgid "Method :meth:`register_shortcut`."
 msgstr "メソッド :meth:`register_shortcut`。"
 
@@ -1135,12 +1184,15 @@ msgstr "name で指定したファイルをエディタで開きます"
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/boss.pydocstring
 #: of calibre.gui2.tweak_book.boss.Boss.edit_file:3
 msgid ""
-"The media type of the file, for example, ``'text/html'``. If not specified "
-"it is guessed from the file extension."
-msgstr "ファイルのメディアタイプ、たとえば ``'text/html'`` など。指定されていない場合は、ファイル拡張子から推測されます。"
+"The editor syntax to use for the file, one of ``'html'``, ``'css'``, "
+"``'xml'``, ``'javascript'``, ``'text'`` or ``'raster_image'``. A media type,"
+" for example, ``'text/html'`` is also accepted and converted to the "
+"corresponding syntax. If not specified it is guessed from the file "
+"extension."
+msgstr "ファイルに使用するエディタの構文。``'html'``、``'css'``、``'xml'``、``'javascript'``、``'text'``、``'raster_image'`` のいずれかです。``'text/html'`` などのメディアタイプも使用でき、対応する構文に変換されます。指定されていない場合は、ファイル拡張子から推測されます。"
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/boss.pydocstring
-#: of calibre.gui2.tweak_book.boss.Boss.edit_file:4
+#: of calibre.gui2.tweak_book.boss.Boss.edit_file:7
 msgid "A template to initialize the opened editor with"
 msgstr "開いたエディタを初期化するためのテンプレート"
 

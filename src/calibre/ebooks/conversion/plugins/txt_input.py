@@ -46,6 +46,26 @@ def txtz_formatting_for_extension(file_ext: str) -> str | None:
     return TXTZ_FORMATTING_FOR_EXTENSION.get(file_ext.lower().lstrip('.'))
 
 
+def decode_txt(raw: bytes, encoding: str) -> str:
+    # Remove BOM from start of txt as its presence can confuse markdown
+    import codecs
+
+    if codecs.lookup(encoding).name.startswith(('utf-16', 'utf-32')):
+        # The UTF-16 and UTF-32 decoders need the BOM to detect the byte order
+        return raw.decode(encoding, 'replace').removeprefix('\ufeff')
+    for bom in (
+        codecs.BOM_UTF32_LE,
+        codecs.BOM_UTF32_BE,
+        codecs.BOM_UTF16_LE,
+        codecs.BOM_UTF16_BE,
+        codecs.BOM_UTF8,
+    ):
+        if raw.startswith(bom):
+            raw = raw[len(bom) :]
+            break
+    return raw.decode(encoding, 'replace')
+
+
 class TXTInput(InputFormatPlugin):
     name = 'TXT Input'
     author = 'John Schember'
@@ -83,6 +103,9 @@ class TXTInput(InputFormatPlugin):
                 '* heuristic: {heuristic}\n'
                 '* textile: {textile}\n'
                 '* markdown: {markdown}\n'
+                'Note that for input files with the extensions .md, .markdown and .textile, '
+                'the formatting type associated with the extension is always used, regardless of this setting. '
+                'To treat such a file as plain text, rename it to have the .txt extension.\n'
                 'To learn more about Markdown see {url}'
             ).format(url='https://daringfireball.net/projects/markdown/', **ui_data['formatting_types']),
         ),
@@ -104,7 +127,10 @@ class TXTInput(InputFormatPlugin):
         OptionRecommendation(
             name='preserve_spaces',
             recommended_value=False,
-            help=_('Normally extra spaces are condensed into a single space. With this option all spaces will be displayed.'),
+            help=_(
+                'Normally extra spaces are condensed into a single space. With this option all spaces will be displayed.'
+                ' Do not use this with Markdown that has indented code blocks, as they will no longer be recognized as code.'
+            ),
         ),
         OptionRecommendation(
             name='txt_in_remove_indents',
@@ -117,6 +143,9 @@ class TXTInput(InputFormatPlugin):
             help=_(
                 'Enable extensions to Markdown syntax. Extensions are formatting that is not part '
                 'of the standard Markdown format. The extensions enabled by default: %default.\n'
+                'The meta extension is always enabled, to read book metadata such as the title and authors'
+                ' from the start of the document. If your document starts with a line such as'
+                ' "Note: Read this first", put a blank line before it to keep it in the text of the book.\n'
                 'To learn more about Markdown extensions, see {}\n'
                 'This should be a comma separated list of extensions to enable:\n'
             ).format('https://python-markdown.github.io/extensions/')
@@ -259,20 +288,7 @@ class TXTInput(InputFormatPlugin):
         if not ienc or ienc == 'ascii':
             ienc = 'utf-8'
             log.debug(f'No input encoding specified and could not auto detect using {ienc}')
-        # Remove BOM from start of txt as its presence can confuse markdown
-        import codecs
-
-        for bom in (
-            codecs.BOM_UTF16_LE,
-            codecs.BOM_UTF16_BE,
-            codecs.BOM_UTF8,
-            codecs.BOM_UTF32_LE,
-            codecs.BOM_UTF32_BE,
-        ):
-            if txt.startswith(bom):
-                txt = txt[len(bom) :]
-                break
-        txt = txt.decode(ienc, 'replace')
+        txt = decode_txt(txt, ienc)
 
         # Replace entities
         txt = xml_replace_entities(txt)
@@ -422,6 +438,22 @@ def find_tests() -> unittest.TestSuite:
             self.assertEqual(txtz_formatting_for_extension('markdown'), 'markdown')
             self.assertEqual(txtz_formatting_for_extension('.textile'), 'textile')
             self.assertIsNone(txtz_formatting_for_extension('.txt'))
+
+        def test_txt_decode_bom(self) -> None:
+            text = '\ufeffHello world.'
+            for enc in ('utf-16-be', 'utf-16-le', 'utf-32-be', 'utf-32-le'):
+                raw = text.encode(enc)
+                self.assertEqual(decode_txt(raw, enc), 'Hello world.')
+                self.assertEqual(decode_txt(raw, enc.rpartition('-')[0]), 'Hello world.')
+            self.assertEqual(decode_txt(text.encode('utf-8'), 'utf-8'), 'Hello world.')
+            self.assertEqual(decode_txt(text.encode('utf-8'), 'cp1252'), 'Hello world.')
+
+        def test_preserve_spaces(self) -> None:
+            from calibre.ebooks.txt.processor import preserve_spaces
+
+            nbsp = '&nbsp;'
+            self.assertEqual(preserve_spaces('a b  c'), f'a b {nbsp}c')
+            self.assertEqual(preserve_spaces('  A  B\n   C   D\n E'), f'{nbsp * 2}A {nbsp}B\n{nbsp * 3}C {nbsp * 2}D\n E')
 
         def test_markdown_toc_ids(self) -> None:
             import re

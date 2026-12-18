@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-12 07:53+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-07-05 16:49+0000\n"
 "Last-Translator: akihiko tanae (tanaeakihiko), 2025-2026\n"
 "Language-Team: Japanese (http://app.transifex.com/calibre/calibre/language/ja/)\n"
@@ -137,8 +137,12 @@ msgid ""
 "Returns a pair of lists: :code:`ids, duplicates`. ``ids`` contains the book "
 "ids for all newly created books in the database. ``duplicates`` contains the"
 " :code:`(mi, format_map)` for all books that already exist in the database "
-"as per the simple duplicate detection heuristic used by :meth:`has_book`."
-msgstr "リストのペア (:code:`ids, duplicates`) を返します。``ids`` にはデータベースに新しく作成されたすべての本の ID が含まれます。``duplicates`` には、:meth:`has_book` が使用する簡単な重複検出ヒューリスティックに従って、データベースにすでにある本の :code:`(mi, format_map)` が含まれます。"
+"as per the simple duplicate detection heuristic used by :meth:`has_book`. "
+"Note that ``duplicates`` is only populated when ``add_duplicates`` is False,"
+" in which case such books are skipped. With the default "
+"``add_duplicates=True``, matching books are added as new records and are "
+"included in ``ids``."
+msgstr "リストのペア (:code:`ids, duplicates`) を返します。``ids`` にはデータベースに新しく作成されたすべての本の ID が含まれます。``duplicates`` には、:meth:`has_book` が使用する簡単な重複検出ヒューリスティックに従って、データベースにすでにある本の :code:`(mi, format_map)` が含まれます。なお、``duplicates`` に値が入るのは ``add_duplicates`` が False の場合だけで、その場合そのような本はスキップされます。デフォルトの ``add_duplicates=True`` では、一致する本は新しいレコードとして追加され、``ids`` に含まれます。"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.add_custom_book_data:1
@@ -149,8 +153,33 @@ msgstr "name のデータを追加。val_map は book_ids から値へのマッ�
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.add_extra_files:1
-msgid "Add extra data files"
-msgstr "追加データファイルを追加"
+msgid ""
+"Add extra data files. ``map_of_relpath_to_stream_or_path`` maps relative "
+"paths inside the book folder to a readable stream or the path to a file. "
+"Returns a map of the requested relative paths to True if the file was added "
+"and False otherwise."
+msgstr "追加データファイルを追加します。``map_of_relpath_to_stream_or_path`` は、本のフォルダ内の相対パスを、読み取り可能なストリームまたはファイルへのパスに対応付けます。要求された相対パスを、ファイルが追加された場合は True、それ以外の場合は False に対応付けたマップを返します。"
+
+#: ../../../__w/calibre/calibre/manual/db_api.rst:0
+msgid "Parameters"
+msgstr "パラメータ"
+
+#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
+#: calibre.db.cache.Cache.add_extra_files:6
+msgid ""
+"If True (the default), an existing file at the requested path is "
+"overwritten, regardless of the value of ``auto_rename``."
+msgstr "True (デフォルト) のとき、``auto_rename`` の値にかかわらず、要求されたパスにある既存のファイルを上書きします。"
+
+#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
+#: calibre.db.cache.Cache.add_extra_files:8
+msgid ""
+"Only used when ``replace`` is False. If True and a file already exists at "
+"the requested path, the new file is added under a ``merge conflict`` sub-"
+"folder instead. If False, the file is not added. To keep both files, pass "
+"``replace=False, auto_rename=True`` and use :meth:`list_extra_files` to find"
+" the actual path of the renamed file."
+msgstr "``replace`` が False の場合にのみ使用されます。True で、要求されたパスにファイルがすでに存在する場合、新しいファイルは代わりに ``merge conflict`` サブフォルダの下に追加されます。False の場合、ファイルは追加されません。両方のファイルを残すには、``replace=False, auto_rename=True`` を渡し、:meth:`list_extra_files` を使って名前が変更されたファイルの実際のパスを調べてください。"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.add_format:1
@@ -158,10 +187,6 @@ msgid ""
 "Add a format to the specified book. Return True if the format was added "
 "successfully."
 msgstr "指定した本に形式を追加します。形式が正常に追加された場合は True を返します。"
-
-#: ../../../__w/calibre/calibre/manual/db_api.rst:0
-msgid "Parameters"
-msgstr "パラメータ"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.add_format:3
@@ -191,6 +216,16 @@ msgid ""
 msgstr "このデータベースで特定のアクションが実行された後に呼び出されるコールバック関数を登録します。関数には 3 つの引数が必要です: (:class:`EventType`, library_id, event_type_specific_data)"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
+#: calibre.db.cache.Cache.add_listener:5
+msgid ""
+"Note that only a weak reference to the callback is stored, so you must keep "
+"a reference to the exact callback object for as long as you want it to be "
+"called. In particular, for bound methods, store the method itself, as every "
+"access of a method on an object creates a new bound method object, for "
+"example::"
+msgstr "コールバックへの弱い参照だけが保存されることに注意してください。そのため、呼び出してほしい間は、コールバックオブジェクトそのものへの参照を保持する必要があります。特にバインドされたメソッドの場合は、メソッド自体を保存してください。オブジェクトのメソッドにアクセスするたびに、新しいバインドされたメソッドオブジェクトが作成されるからです。例::"
+
+#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.add_notes_resource:1
 msgid ""
 "Add the specified resource so it can be referenced by notes and return its "
@@ -199,8 +234,11 @@ msgstr "指定したリソースをノートから参照できるように追加
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.all_annotation_styles:1
-msgid "Return a tuple of all built-in annotation styles."
-msgstr "すべての組み込み注釈スタイルをタプルで返します。"
+msgid ""
+"Return a dictionary mapping style names to style definitions. It includes "
+"all built-in annotation styles as well as custom styles used by highlights "
+"that have not been removed."
+msgstr "スタイル名をスタイル定義に対応付ける辞書を返します。すべての組み込みの注釈スタイルと、削除されていないハイライトで使われているカスタムスタイルが含まれます。"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.all_annotation_types:1
@@ -268,11 +306,13 @@ msgstr "book_id, format, user, user_typeを指定して、annotation type -> ann
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.author_data:1
-msgid "Return author data as a dictionary with keys: name, sort, link"
-msgstr "著者データをキー付きの辞書として返します: name, sort, link"
+msgid ""
+"Return a dictionary mapping each matching author id to a dictionary with the"
+" keys: name, sort, link"
+msgstr "一致する各著者 ID を、name、sort、link をキーとする辞書に対応付けた辞書を返します"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
-#: calibre.db.cache.Cache.author_data:3
+#: calibre.db.cache.Cache.author_data:4
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.author_sorts:3
 msgid ""
@@ -326,8 +366,15 @@ msgstr "戻り値は本の ID のセット、または項目かフィールド�
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.books_in_virtual_library:1
-msgid "Return the set of books in the specified virtual library"
-msgstr "指定された仮想ライブラリ内の本のセットを返します"
+msgid ""
+"Return the set of books in the specified virtual library, further restricted"
+" by ``search_restriction``, if specified. The virtual library is looked up "
+"by its exact, case sensitive, name. If ``vl`` is None or is not the name of "
+"an existing virtual library, it is ignored and all books in the library "
+"(matching ``search_restriction``, if any) are returned. To guard against "
+"this, check that ``vl`` is in ``cache.pref('virtual_libraries', {})`` before"
+" using the result."
+msgstr "指定された仮想ライブラリ内の本のセットを返します。``search_restriction`` が指定されている場合は、さらにそれで絞り込みます。仮想ライブラリは、大文字・小文字を区別した正確な名前で検索されます。``vl`` が None の場合、または既存の仮想ライブラリの名前でない場合は無視され、ライブラリ内のすべての本 (``search_restriction`` があれば、それに一致するもの) が返されます。これを防ぐには、結果を使用する前に、``vl`` が ``cache.pref('virtual_libraries', {})`` に含まれていることを確認してください。"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.compress_covers:1
@@ -348,10 +395,11 @@ msgstr "進行状況のコールバックは、book_id と、処理されたそ�
 #: calibre.db.cache.Cache.copy_cover_to:1
 msgid ""
 "Copy the cover to the file like object ``dest``. Returns False if no cover "
-"exists or dest is the same file as the current cover. dest can also be a "
-"path in which case the cover is copied to it if and only if the path is "
-"different from the current path (taking case sensitivity into account)."
-msgstr "ファイルライクオブジェクト ``dest`` に表紙をコピーします。表紙が存在しない場合、または dest が現在の表紙と同じファイルである場合には、False を返します。 dest にはパスを指定することも可能です。その場合、パスが現在のパスと異なる場合にのみ、表紙をコピーします (大文字と小文字は区別されます)。"
+"exists or dest is the same file as the current cover (for file objects this "
+"is detected using their file descriptor). dest can also be a path in which "
+"case the cover is copied to it if and only if the path is different from the"
+" current path (taking case sensitivity into account)."
+msgstr "ファイルライクオブジェクト ``dest`` に表紙をコピーします。表紙が存在しない場合、または dest が現在の表紙と同じファイルである場合 (ファイルオブジェクトでは、ファイル記述子を使って検出されます) には、False を返します。 dest にはパスを指定することも可能です。その場合、パスが現在のパスと異なる場合にのみ、表紙をコピーします (大文字と小文字は区別されます)。"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.copy_format_to:1
@@ -366,11 +414,13 @@ msgstr "形式 ``fmt`` をファイルライクオブジェクト ``dest`` に�
 #: calibre.db.cache.Cache.cover:1
 msgid ""
 "Return the cover image or None. By default, returns the cover as a "
-"bytestring."
-msgstr "表紙画像または None を返します。デフォルトでは表紙をバイト列で返します。"
+"bytestring. With as_image=True or as_pixmap=True, a missing cover returns a "
+"null QImage or QPixmap rather than None. Use isNull() to check whether the "
+"returned object contains a cover."
+msgstr "表紙画像または None を返します。デフォルトでは表紙をバイト列で返します。as_image=True または as_pixmap=True の場合、表紙がないときは None ではなく null の QImage または QPixmap を返します。返されたオブジェクトに表紙が含まれているかどうかは isNull() で確認してください。"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
-#: calibre.db.cache.Cache.cover:4
+#: calibre.db.cache.Cache.cover:6
 msgid ""
 "WARNING: Using as_path will copy the cover to a temp file and return the "
 "path to the temp file. You should delete the temp file when you are done "
@@ -378,23 +428,27 @@ msgid ""
 msgstr "警告: as_path を使用すると、表紙が一時ファイルにコピーされ、一時ファイルへのパスが返されます。使い終わったら、一時ファイルを削除する必要があります。"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
-#: calibre.db.cache.Cache.cover:8
+#: calibre.db.cache.Cache.cover:10
 msgid ""
 "If True return the image as an open file object (a SpooledTemporaryFile)"
 msgstr "True のとき、開いているファイルオブジェクト(SpooledTemporaryFile) として画像を返します "
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
-#: calibre.db.cache.Cache.cover:9
-msgid "If True return the image as a QImage object"
-msgstr "True のとき、QImage オブジェクトとして画像を返します"
-
-#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
-#: calibre.db.cache.Cache.cover:10
-msgid "If True return the image as a QPixmap object"
-msgstr "Trueのとき、QPixmapオブジェクトとして画像を返します。"
-
-#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.cover:11
+msgid ""
+"If True return the image as a QImage object, a null QImage if there is no "
+"cover"
+msgstr "True のとき、QImage オブジェクトとして画像を返します。表紙がない場合は null の QImage を返します"
+
+#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
+#: calibre.db.cache.Cache.cover:12
+msgid ""
+"If True return the image as a QPixmap object, a null QPixmap if there is no "
+"cover"
+msgstr "Trueのとき、QPixmapオブジェクトとして画像を返します。表紙がない場合は null の QPixmap を返します。"
+
+#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
+#: calibre.db.cache.Cache.cover:13
 msgid "If True return the image as a path pointing to a temporary file"
 msgstr "True のとき、一時ファイルを指すパスとして画像を返します"
 
@@ -424,6 +478,14 @@ msgid ""
 "Delete data for name. By default deletes all data, if you only want to "
 "delete data for some book ids, pass in a list of book ids."
 msgstr "name で指定されたデータを削除します。デフォルトではすべてのデータを削除します。一部の本の ID のデータのみ削除したい場合には、本の ID のリストを渡します。"
+
+#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
+#: calibre.db.cache.Cache.delete_custom_book_data:4
+msgid ""
+"Note that passing an empty collection of book ids also deletes the data for "
+"name for every book. If you build the list of book ids from a selection or "
+"search that could be empty, check it first, for example::"
+msgstr "本の ID の空のコレクションを渡すと、すべての本の name のデータも削除されることに注意してください。空になる可能性がある選択や検索から本の ID のリストを作る場合は、先に確認してください。例::"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.delete_trash_entry:1
@@ -470,8 +532,8 @@ msgstr "``book_id`` で指定された本のフィールド ``name`` の値を�
 msgid ""
 "``default_value`` is not used for title, title_sort, authors, author_sort "
 "and series_index. This is because these always have values in the db. "
-"``default_value`` is used for all custom columns."
-msgstr "``default_value`` は、title、title_sort、authors、author_sort、series_indexには使用されません。これらは常にデータベースに値を持っているためです。``default_value`` は、すべてのカスタム列に使用されます。"
+"``default_value`` is used for all custom columns, except is_multiple ones."
+msgstr "``default_value`` は、title、title_sort、authors、author_sort、series_indexには使用されません。これらは常にデータベースに値を持っているためです。``default_value`` は、is_multiple の列を除くすべてのカスタム列に使用されます。"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.field_for:10
@@ -492,6 +554,18 @@ msgid ""
 msgstr "``book_id`` で識別される本のフィールド ``name`` の値の ID を (タプルとして) 返します。値がない、またはそのような本がない、またはそのようなフィールドがない場合は、空のタプルが返されます。"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
+#: calibre.db.cache.Cache.field_ids_for:5
+msgid ""
+"This is meant for fields whose values have numeric item ids, such as "
+"authors, tags, series, publisher and many-one or many-many custom columns. "
+"For one-one fields, such as title, the item id is the book id itself. The "
+"``formats`` and ``identifiers`` fields have no item ids, for them this "
+"returns a tuple of format names and a dict mapping identifier types to "
+"values, respectively. Use :meth:`field_for` to get the format names or "
+"identifiers of a book."
+msgstr "これは、著者、タグ、シリーズ、発行者、多対一または多対多のカスタム列など、値が数値の項目 ID を持つフィールドのためのものです。タイトルなどの一対一のフィールドでは、項目 ID は本の ID そのものです。``formats`` と ``identifiers`` のフィールドには項目 ID がないため、それぞれ形式名のタプルと、識別子の種類を値に対応付ける辞書を返します。本の形式名または識別子を取得するには :meth:`field_for` を使用してください。"
+
+#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.field_supports_notes:1
 msgid ""
 "Return True iff the specified field supports notes. If field is None return "
@@ -502,15 +576,20 @@ msgstr "指定されたフィールドがノートをサポートしている場
 #: calibre.db.cache.Cache.find_identical_books:1
 msgid ""
 "Finds books that have a superset of the authors in mi and the same title "
-"(title is fuzzy matched). See also :meth:`data_for_find_identical_books`."
-msgstr "mi の著者のスーパーセットを持ち、タイトルが同じ本を検索します (タイトルはあいまい検索)。 :meth:`data_for_find_identical_books` も参照のこと。"
+"(title is fuzzy matched). In addition, if both mi and the book have "
+"languages, the languages must be the same, in the same order. The language "
+"codes in mi are normalized and undefined languages are ignored before the "
+"comparison. If either has no languages, the languages are not compared. See "
+"also :meth:`data_for_find_identical_books`."
+msgstr "mi の著者のスーパーセットを持ち、タイトルが同じ本を検索します (タイトルはあいまい検索)。さらに、mi と本の両方に言語がある場合は、言語が同じ順序で一致している必要があります。比較の前に、mi の言語コードは正規化され、未定義の言語は無視されます。どちらかに言語がない場合、言語は比較されません。 :meth:`data_for_find_identical_books` も参照のこと。"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.format:1
 msgid ""
 "Return the e-book format as a bytestring or `None` if the format doesn't "
-"exist, or we don't have permission to write to the e-book file."
-msgstr "電子書籍の形式をバイト列として返します。形式が存在しない場合、または電子書籍ファイルに書き込む権限がない場合は、None を返します。"
+"exist, its file is missing, or we don't have permission to write to the "
+"e-book file."
+msgstr "電子書籍の形式をバイト列として返します。形式が存在しない場合、そのファイルが見つからない場合、または電子書籍ファイルに書き込む権限がない場合は、None を返します。"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.format:4
@@ -530,9 +609,9 @@ msgstr "形式ファイルを一時ファイルにコピーし、一時ファイ
 #: calibre.db.cache.Cache.format:10
 msgid ""
 "If True and returning a path the filename is the same as that used in the "
-"library. Note that using this means that repeated calls yield the same temp "
-"file (which is re-created each time)"
-msgstr "True かつパスを返すとき、ファイル名はライブラリで使用されているものと同じです。ただしこれを使用すると、呼び出すたびに同じ一時ファイルを作成します (毎回作り直します)"
+"library. Note that using this means that repeated calls for the same book "
+"yield the same temp file (which is re-created each time)"
+msgstr "True かつパスを返すとき、ファイル名はライブラリで使用されているものと同じです。ただしこれを使用すると、同じ本について呼び出すたびに同じ一時ファイルを作成します (毎回作り直します)"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.format_abspath:1
@@ -613,9 +692,9 @@ msgstr "book_idで識別される本が参照するすべてのフィールド�
 msgid ""
 "Example: Assume author A has link X, author B has link Y, tag S has link F, "
 "and tag T has link G. If book 1 has author A and tag T, this method returns "
-"{'authors':{'A':'X'}, 'tags':{'T', 'G'}}. If book 2's author is neither A "
-"nor B and has no tags, this method returns {}."
-msgstr "例: 著者AにリンクX、著者BにリンクY、タグSにリンクF、タグTにリンクGがあるとします。本1に著者AとタグTがある場合、このメソッドは {'authors':{'A':'X'}, 'tags':{'T', 'G'}} を返します。本2の著者が著者Aでも著者Bでもなく、タグもない場合、このメソッドは {} を返します。"
+"{'authors':{'A':'X'}, 'tags':{'T':'G'}}. If book 2's author is neither A nor"
+" B and has no tags, this method returns {}."
+msgstr "例: 著者AにリンクX、著者BにリンクY、タグSにリンクF、タグTにリンクGがあるとします。本1に著者AとタグTがある場合、このメソッドは {'authors':{'A':'X'}, 'tags':{'T':'G'}} を返します。本2の著者が著者Aでも著者Bでもなく、タグもない場合、このメソッドは {} を返します。"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.get_all_link_maps_for_book:9
@@ -629,9 +708,11 @@ msgstr "返り値"
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.get_all_link_maps_for_book:11
 msgid ""
-"{field: {field_value, link_value}, ...  for all fields with a field_value "
-"having a non-empty link value for that book"
-msgstr "{field: {field_value, link_value}, ... その本について空でないリンク値を持つ field_value があるすべてのフィールドについて"
+"A dictionary mapping each field name to a dictionary of item names and their"
+" non-empty links, of the form {field: {field_value: link_value, ...}, ...}, "
+"for all fields having a field_value with a non-empty link value for that "
+"book"
+msgstr "各フィールド名を、項目名とその空でないリンクの辞書に対応付けた辞書。形式は {field: {field_value: link_value, ...}, ...} で、その本について空でないリンク値を持つ field_value があるすべてのフィールドが対象です"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.get_book_path:1
@@ -651,8 +732,11 @@ msgstr "タグブラウザの実装のために内部的に使用。"
 msgid ""
 "Get data for name. By default returns data for all book_ids, pass in a list "
 "of book ids if you only want some data. Returns a map of book_id to values. "
-"If a particular value could not be decoded, uses default for it."
-msgstr "name のデータを取得します。デフォルトでは、すべての book_id のデータが返されます。一部のデータのみが必要な場合は、本の ID のリストを渡します。 book_id から値へのマップを返します。特定の値をデコードできなかった場合は、デフォルトを使用します。"
+"If a particular value could not be decoded, uses default for it. Note that "
+"books that have no data for name are not present in the returned map, except"
+" when a single book id is passed in, in which case it is mapped to default. "
+"Use ``ans.get(book_id, default)`` to handle missing data."
+msgstr "name のデータを取得します。デフォルトでは、すべての book_id のデータが返されます。一部のデータのみが必要な場合は、本の ID のリストを渡します。 book_id から値へのマップを返します。特定の値をデコードできなかった場合は、デフォルトを使用します。なお、name のデータがない本は、返されるマップに含まれません。ただし、本の ID を 1 つだけ渡した場合は、その ID にデフォルトが対応付けられます。データがない場合を処理するには ``ans.get(book_id, default)`` を使用します。"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.get_id_map:1
@@ -679,8 +763,10 @@ msgstr "item_name のアイテムIDを返します。見つからない場合は
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.get_item_ids:1
-msgid "Return a dict mapping item_name to the item id or None"
-msgstr "item_name からアイテム ID (または None) へのマッピングの辞書を返します。"
+msgid ""
+"Return a dict mapping each of the specified item_names to the item id or "
+"None"
+msgstr "指定された各 item_names からアイテム ID (または None) へのマッピングの辞書を返します。"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.get_item_name:1
@@ -784,6 +870,22 @@ msgid "Return True iff the specified book_id exists in the db"
 msgstr "指定した book_id が db に存在すれば True を返します"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
+#: calibre.db.cache.Cache.hierarchy_separator:1
+msgid ""
+"Return the separator between the levels of items in the specified field. "
+"Fields that are not hierarchical use the default separator, the period, in "
+"hierarchical searches."
+msgstr "指定したフィールドの項目の階層を区切る文字列を返します。階層構造でないフィールドは、階層検索では既定の区切り文字であるピリオドを使います。"
+
+#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
+#: calibre.db.cache.Cache.hierarchy_separators:1
+msgid ""
+"Return a map of the keys of the hierarchical categories to the separator "
+"between the levels of their items. Only the categories in the "
+"``categories_using_hierarchy`` preference are hierarchical."
+msgstr "階層構造を持つカテゴリのキーと、その項目の階層の区切り文字とを対応付けたマップを返します。``categories_using_hierarchy`` 設定に含まれるカテゴリだけが階層構造を持ちます。"
+
+#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.import_note:1
 msgid ""
 "Import a previously exported note or an arbitrary HTML file as the note for "
@@ -844,8 +946,12 @@ msgstr "指定されたパターンに一致するすべての追加ファイル
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.mark_for_pages_recount:1
-msgid "Mark all books for recount of pages"
-msgstr "すべての本をページ数の再カウント対象としてマーク"
+msgid ""
+"Mark the specified book for a recount of pages. If ``book_id`` is zero or "
+"omitted, all books with existing page count records are marked. This only "
+"sets the flag indicating that a scan is needed, use :meth:`queue_pages_scan`"
+" to actually start a scan."
+msgstr "指定した本をページ数の再カウント対象としてマークします。``book_id`` がゼロまたは省略されている場合は、ページ数のレコードがあるすべての本がマークされます。これはスキャンが必要であることを示すフラグを設定するだけです。実際にスキャンを開始するには :meth:`queue_pages_scan` を使用してください。"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.merge_annotations_for_book:1
@@ -1010,11 +1116,13 @@ msgstr "タグやシリーズのような、多対1または多対多のフィ�
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.rename_items:3
 msgid ""
-"When renaming in a series-like field also change the series_index values."
-msgstr "シリーズのようなフィールドで名前を変更する場合は、series_index の値も変更します。"
+"When renaming in a series-like field, if the books are moved into an already"
+" existing series, change their series_index values according to the "
+"series_index_auto_increment tweak."
+msgstr "シリーズのようなフィールドで名前を変更する場合、本が既存のシリーズに移動するときは、Tweak の series_index_auto_increment に従って series_index の値を変更します。"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
-#: calibre.db.cache.Cache.rename_items:4
+#: calibre.db.cache.Cache.rename_items:5
 msgid ""
 "An optional set of book ids for which the rename is to be performed, "
 "defaults to all books."
@@ -1032,8 +1140,16 @@ msgstr "ファイルシステムにすでに存在する本の、データベー
 msgid ""
 "Restore the specified format from the previously saved ORIGINAL_FORMAT, if "
 "any. Return True on success. The ORIGINAL_FORMAT is deleted after a "
-"successful restore."
-msgstr "以前に保存した ORIGINAL_FORMAT に指定した形式があれば、復元します。成功時に True を返します。復元が成功すると ORIGINAL_FORMAT は削除されます。"
+"successful restore. Note that ``original_fmt`` must be the name of the saved"
+" copy, not of the format to restore, for example::"
+msgstr "以前に保存した ORIGINAL_FORMAT に指定した形式があれば、復元します。成功時に True を返します。復元が成功すると ORIGINAL_FORMAT は削除されます。なお、``original_fmt`` は、復元する形式の名前ではなく、保存されたコピーの名前でなければなりません。例::"
+
+#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
+#: calibre.db.cache.Cache.restore_original_format:9
+msgid ""
+"Returns False without changing anything if ``original_fmt`` does not start "
+"with ``ORIGINAL_``."
+msgstr "``original_fmt`` が ``ORIGINAL_`` で始まらない場合は、何も変更せずに False を返します。"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.safe_read_lock:1
@@ -1201,8 +1317,10 @@ msgid ""
 "force_changes is true. You must ensure that mi contains the values you want "
 "the book to have. Covers are always changed if a new cover is provided, but "
 "are never deleted. Also note that force_changes has no effect on setting "
-"title or authors."
-msgstr "force_changes=True を設定すると、mi に空の値が含まれていても、set_metadata は強制的にフィールドを更新します。この場合、'None' と 'empty' は区別されます。 mi.XXX が None のとき XXX は置き換えられませんが、そうでなければ置き換えられます。タグ、識別子、および表紙属性は特殊なケースです。タグと識別子は None に設定できないため、force_changes が true の場合は常に置き換えられます。mi には本に持たせたい値が必ず含まれるようにしてください。新しい表紙が提供されると表紙は常に変更されますが、削除されることはありません。なお、force_changes はタイトルや著者の設定には影響しません。"
+"title or authors. Custom columns are also special, since None is how an "
+"empty custom column value is represented, custom columns present in mi are "
+"always replaced if force_changes is True, even if the value is None."
+msgstr "force_changes=True を設定すると、mi に空の値が含まれていても、set_metadata は強制的にフィールドを更新します。この場合、'None' と 'empty' は区別されます。 mi.XXX が None のとき XXX は置き換えられませんが、そうでなければ置き換えられます。タグ、識別子、および表紙属性は特殊なケースです。タグと識別子は None に設定できないため、force_changes が true の場合は常に置き換えられます。mi には本に持たせたい値が必ず含まれるようにしてください。新しい表紙が提供されると表紙は常に変更されますが、削除されることはありません。なお、force_changes はタイトルや著者の設定には影響しません。カスタム列も特殊です。カスタム列の空の値は None で表されるため、force_changes が True の場合、mi にあるカスタム列は、値が None であっても常に置き換えられます。"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.set_notes_for:1
@@ -1282,8 +1400,11 @@ msgid ""
 "Set the per book storage for the specified book_id, format, user_type and "
 "user, unless the existing storage is newer than entry. Returns the storage "
 "in effect after the update. Clear the storage by passing an entry with empty"
-" data."
-msgstr "指定された `book_id`、`format`、`user_type`、および `user` に対応する本ごとのストレージを設定します。ただし、既存のストレージが新しいものである場合は設定されません。更新後に有効となるストレージを返します。空のデータを含むエントリーを渡すことで、ストレージをクリアできます。"
+" data. The keys and values in the data must be strings and their total size "
+"must be at most :data:`calibre.db.book_storage.MAX_BOOK_STORAGE_SIZE` UTF-16"
+" code units, otherwise :class:`calibre.db.book_storage.InvalidBookStorage` "
+"is raised and the existing storage is left unchanged."
+msgstr "指定された `book_id`、`format`、`user_type`、および `user` に対応する本ごとのストレージを設定します。ただし、既存のストレージが新しいものである場合は設定されません。更新後に有効となるストレージを返します。空のデータを含むエントリーを渡すことで、ストレージをクリアできます。データのキーと値は文字列でなければならず、合計サイズは UTF-16 コード単位で :data:`calibre.db.book_storage.MAX_BOOK_STORAGE_SIZE` 以下でなければなりません。そうでない場合は :class:`calibre.db.book_storage.InvalidBookStorage` が発生し、既存のストレージは変更されません。"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.user_categories_for_books:1

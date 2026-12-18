@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SMTP" "1" "декември 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SMTP" "1" "декември 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-smtp \- calibre-smtp
 .INDENT 0.0
@@ -40,23 +40,25 @@ calibre\-smtp [options] [from to text]
 .UNINDENT
 .UNINDENT
 .sp
-Изпращане на поща с помощта на SMTP протокола. \fBcalibre\-smtp\fP има два режима на работа. В
-съставен режим, който посочвате от до и текст и тези се използват за изграждане и
-изпращане на имейл съобщение. В режима на филтриране \fBcalibre\-smtp\fP чете пълно имейл
-съобщение от STDIN и гó изпраща.
+Send mail using the SMTP protocol. \fBcalibre\-smtp\fP has two modes of operation. In the
+compose mode you specify from to and text and these are used to build and
+send an email message. In the filter mode, \fBcalibre\-smtp\fP reads a complete email
+message from STDIN and sends it.
 .sp
-текст е тялото на имейл съобщението.
-Ако текстът не е указан, се чете пълно имейл съобщение от STDIN.
-от имейл адресът на подателя и до е имейл адрес
-на получателя. Когато пълен имейл се чете от STDIN, от и към
-се използват само в SMTP преговорите, заглавките на съобщението не се модифицират.
+text is the body of the email message.
+If text is not specified, a complete email message is read from STDIN.
+from is the email address of the sender and to is the email address
+of the recipient. When a complete email is read from STDIN, from and to
+are optional and are only used in the SMTP negotiation, the message headers
+are not modified. If they are not specified, the sender is read from the
+From header and the recipients from the To, Cc and Bcc headers of the message.
 .sp
 Винаги, когато предавате аргументи на \fBcalibre\-smtp\fP, които имат интервали в тях, затворете аргументите в кавички. Например: \(dq/some path/with spaces\(dq
 .SH ОБЩИ НАСТРОЙКИ
 .INDENT 0.0
 .TP
 .B \-\-fork, \-f
-Разкловяйте и предайте съобщение на заден план. Ако използвате тази опция, трябва също да използвайте \fB\-\-outbox,\fP за да се справите с отказите при доставка.
+Разкловяйте и предайте съобщение на заден план. Ако използвате тази опция, трябва също да използвайте \fB\-\-outbox\fP, за да се справите с отказите при доставка.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -76,7 +78,7 @@ calibre\-smtp [options] [from to text]
 .INDENT 0.0
 .TP
 .B \-\-timeout, \-t
-Изчакване за свързване
+Timeout for connection, in seconds. Default is to wait indefinitely.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -103,7 +105,7 @@ calibre\-smtp [options] [from to text]
 .UNINDENT
 .SS SMTP RELAY
 .sp
-Опции за използване на SMTP релейен сървър за изпращане на поща. calibre ще се опита да изпрати имейлът директно, освен ако \-\-relay не е посочено.
+Опции за използване на SMTP релейен сървър за изпращане на поща. calibre ще се опита да изпрати имейлът директно, освен ако \fB\-\-relay\fP не е посочено.
 .INDENT 0.0
 .TP
 .B \-\-cafile

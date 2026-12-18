@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "WEB2DISK" "1" "12月 04, 2026" "9.20.0" "calibre"
+.TH "WEB2DISK" "1" "12月 18, 2026" "9.21.0" "calibre"
 .SH NAME
 web2disk \- web2disk
 .INDENT 0.0
@@ -42,11 +42,7 @@ web2disk URL
 .sp
 Where URL is for example: \%<https://\:google\:.com>
 .sp
-每当向具有它们自己空间的:command:
-.nf
-\(ga
-.fi
-web2disk\(ga传递参数时，用引号括起这些参数。例如: \(dq/some path/with spaces\(dq
+每当向具有它们自己空间的web2disk传递参数时，用引号括起这些参数。例如: \(dq/some path/with spaces\(dq
 .SH [選項]
 .INDENT 0.0
 .TP
@@ -71,7 +67,7 @@ Base folder into which URL is saved. Default is .
 .INDENT 0.0
 .TP
 .B \-\-filter\-regexp
-任何符合規則運算式的連結將會被忽略。這個選項可以多次指定，只要要有連結符合任何運算式都會被忽略。預設情況下不會有任何連結被忽略。如果忽略以及追蹤的運算式同時都符合，將套用忽略設定。
+Any link that matches this regular expression will be ignored. This option can be specified multiple times, in which case as long as any regexp matches a link, it will be ignored. By default, no links are ignored. If both filter regexp and match regexp are specified, then filter regexp is applied first. Relative links are resolved to full URLs before matching, the regexp can match anywhere in the URL and matching is case insensitive. The starting URL is always downloaded.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -81,12 +77,12 @@ Base folder into which URL is saved. Default is .
 .INDENT 0.0
 .TP
 .B \-\-match\-regexp
-只有符合這個規則運算式的連結才會進行追隨。這個選項可以多次指定，只要有連結符合任何運算式，進會進行追隨。預設將會追蹤所有的連結。
+Only links that match this regular expression will be followed. This option can be specified multiple times, in which case as long as a link matches any one regexp, it will be followed. By default all links are followed. Relative links are resolved to full URLs before matching, the regexp can match anywhere in the URL and matching is case insensitive. The starting URL is always downloaded.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-files, \-n
-檔案下載數量的最大值。僅對來自含有 <a href> 標籤的檔案有效。預設為: 9223372036854775807
+The maximum number of files to download. This only applies to files from <a href> tags, the starting URL is not counted. Default is 9223372036854775807
 .UNINDENT
 .INDENT 0.0
 .TP

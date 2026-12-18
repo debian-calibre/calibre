@@ -272,6 +272,37 @@ def set_text(elem: etree._Element, text: str | None) -> None:
     elem.text = text
 
 
+def remove_decorative_markup(elem: etree._Element) -> bool:
+    """
+    Remove the markup that hides an image from assistive technologies. Returns
+    True if the element was changed.
+    """
+    changed = False
+    if (elem.get('aria-hidden') or '').strip().lower() == 'true':
+        del elem.attrib['aria-hidden']
+        changed = True
+    roles = (elem.get('role') or '').split()
+    if roles and roles[0] in DECORATIVE_ROLES:
+        if remaining := [r for r in roles if r not in DECORATIVE_ROLES]:
+            elem.set('role', ' '.join(remaining))
+        else:
+            del elem.attrib['role']
+        changed = True
+    return changed
+
+
+def is_referenced(elem: etree._Element) -> bool:
+    "Whether elem is referred to by aria-labelledby or aria-describedby of some element"
+    elem_id = elem.get('id')
+    if not elem_id:
+        return False
+    for x in elem.getroottree().getroot().iter('*'):
+        for attr in ('aria-labelledby', 'aria-describedby'):
+            if elem_id in (x.get(attr) or '').split():
+                return True
+    return False
+
+
 def set_svg_alt_text(svg: etree._Element, alt: str | None, ids: ElementsById) -> bool:
     """
     Set the description of an SVG image, as for set_alt_text(). The existing
@@ -287,17 +318,7 @@ def set_svg_alt_text(svg: etree._Element, alt: str | None, ids: ElementsById) ->
         svg.set('aria-hidden', 'true')
         return True
 
-    changed = False
-    if (svg.get('aria-hidden') or '').strip().lower() == 'true':
-        del svg.attrib['aria-hidden']
-        changed = True
-    roles = (svg.get('role') or '').split()
-    if roles and roles[0] in DECORATIVE_ROLES:
-        if remaining := [r for r in roles if r not in DECORATIVE_ROLES]:
-            svg.set('role', ' '.join(remaining))
-        else:
-            del svg.attrib['role']
-        changed = True
+    changed = remove_decorative_markup(svg)
 
     alt = normalize_text(alt or '') or None
     current = svg_label(svg, ids)
@@ -325,7 +346,15 @@ def set_svg_alt_text(svg: etree._Element, alt: str | None, ids: ElementsById) ->
         # Change the title that is used as the description, so that it and
         # the tooltip that reading systems may show for it are not left stale
         title = next((t for t in titles if normalize_text(''.join(t.itertext()))), titles[0])
-        set_text(title, alt)
+        if is_referenced(title):
+            # The title is used as the description of other elements as well,
+            # so leave it alone and add a new title before it
+            ntitle = svg.makeelement(SVG_TITLE)
+            ntitle.text = alt
+            ntitle.tail = title.tail
+            title.addprevious(ntitle)
+        else:
+            set_text(title, alt)
     elif not has_label:
         # A <title> is used rather than aria-label as it is valid in EPUB 2 as well
         title = svg.makeelement(SVG_TITLE)
@@ -361,6 +390,9 @@ def set_alt_text(container: Container, changes: dict[tuple[str, int], str | None
                     del elem.attrib['alt']
                 else:
                     elem.set('alt', alt)
+                if alt:
+                    # The image is no longer decorative
+                    remove_decorative_markup(elem)
                 changed.add(name)
             elif set_svg_alt_text(elem, alt, ids):
                 changed.add(name)

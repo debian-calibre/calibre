@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SERVER" "1" "Dezember 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SERVER" "1" "Dezember 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-server \- calibre-server
 .INDENT 0.0
@@ -99,7 +99,7 @@ Prozess im Hintergrund als Dienst ausführen (nur Linux).
 .INDENT 0.0
 .TP
 .B \-\-displayed\-fields
-Angezeigte benutzerdefinierte Felder beschränken.   Kommagetrennte Liste von benutzerdefinierten Metadatenfeldern, die vom Inhalteserver in den Ansichten \fB\(dq\fP/opds\fB\(dq\fP und \fB\(dq\fP/mobile\fB\(dq\fP angezeigt werden sollen. Falls Sie diese Option verwenden, werden sämtliche in der Liste nicht enthaltenen Felder nicht angezeigt. Zum Beispiel: my_rating,my_tags
+Angezeigte benutzerdefinierte Felder beschränken.   Kommagetrennte Liste von benutzerdefinierten Metadatenfeldern, die vom Inhalteserver in den Ansichten \fB\(dq\fP/opds\fB\(dq\fP und \fB\(dq\fP/mobile\fB\(dq\fP angezeigt werden sollen. Falls Sie diese Option verwenden, werden sämtliche in der Liste nicht enthaltenen Felder nicht angezeigt. Zum Beispiel: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -114,7 +114,7 @@ Passwortbasierte Authentifizierung für Serverzugriff.       Normalerweise ist d
 .INDENT 0.0
 .TP
 .B \-\-enable\-fallback\-to\-detected\-interface, \-\-disable\-fallback\-to\-detected\-interface
-Rückgriff auf autom. erkannte Schnittstelle.        Falls es dem Server aus irgendeinem Grund nicht möglich ist, die in der Option \fB\(dq\fPlisten_on\fB\(dq\fP angegebene Schnittstelle einzubinden, wird versucht, eine Schnittstelle zu erkennen, die mit der Außenwelt verbindet, und dann diese einzubinden. Standardmäßig ist diese Optione aktiviert.
+Rückgriff auf autom. erkannte Schnittstelle.        If for some reason the server is unable to bind to the interface specified in the listen_on option, then it will try to detect an interface that connects to the outside world and bind to that. Note that this can expose the server on interfaces you did not intend, for example, when you set listen_on to 127.0.0.1 to restrict access to the local machine. Has no effect when listen_on is not set. Standardmäßig ist diese Option deaktiviert.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -144,7 +144,7 @@ Diesen Hilfetext anzeigen und beenden.
 .INDENT 0.0
 .TP
 .B \-\-ignored\-fields
-Benutzerdefinierte Metadatenfelder ignoriert.       Kommagetrennte Liste von benutzerdefinierten Metadatenfeldern, die vom Inhalteserver in den Ansichten \fB\(dq\fP/opds\fB\(dq\fP und \fB\(dq\fP/mobile\fB\(dq\fP nicht angezeigt werden sollen. Zum Beispiel: my_rating,my_tags
+Benutzerdefinierte Metadatenfelder ignoriert.       Kommagetrennte Liste von benutzerdefinierten Metadatenfeldern, die vom Inhalteserver in den Ansichten \fB\(dq\fP/opds\fB\(dq\fP und \fB\(dq\fP/mobile\fB\(dq\fP nicht angezeigt werden sollen. Zum Beispiel: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -184,12 +184,12 @@ Max. Protokolldateigröße (in MB).   Maximalgröße von vom Server erzeugten Pr
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-items
-Maximale Anzahl von Büchern in OPDS\-Feeds.  Maximale Anzahl von Büchern, die der Server in einem einzelnen OPDS\-Bezugs\-Feed zurückgibt.
+Maximale Anzahl von Büchern in OPDS\-Feeds.  The maximum number of books that the server will return in a single OPDS acquisition feed. This also limits the number of entries, such as authors, tags or first letter groups, in a single page of category feeds.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-ungrouped\-items
-Max. Anzahl nicht gruppierter Elemente in OPDS\-Feeds.       Kategorieelemente wie Autor/Schlagwörter nach dem ersten Buchstaben gruppieren, falls mehr als die angegebene Anzahl von Elementen existiert. Zum Deaktivieren auf Null setzen.
+Max. Anzahl nicht gruppierter Elemente in OPDS\-Feeds.       Group items in categories such as author/tags by first letter when there are more than this number of items. Set to zero to disable grouping.
 .UNINDENT
 .INDENT 0.0
 .TP

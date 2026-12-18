@@ -224,6 +224,15 @@ class HelpersTest(unittest.TestCase):
         }.items():
             self.assertEqual(html_attribute_color(raw), expected, raw)
 
+    def test_remove_color_from_background(self) -> None:
+        from calibre.ebooks.oeb.transforms.flatcss import remove_color_from_background as r
+
+        self.assertEqual(r('url(a.jpg) no-repeat center'), 'url(a.jpg) no-repeat center')
+        self.assertEqual(r('red url(a.jpg) no-repeat center / cover'), 'url(a.jpg) no-repeat center / cover')
+        self.assertEqual(r('url(red.png), url(b.png) rgb( 1, 2, 3 )'), 'url(red.png), url(b.png)')
+        self.assertEqual(r('#fff'), '')
+        self.assertEqual(r('inherit'), 'inherit')
+
     def test_single_class_name(self) -> None:
         from kgcss import parse_selectors
 
@@ -340,6 +349,17 @@ class ConversionTest(unittest.TestCase):
 
         return prop
 
+    def test_font_mapper_base_font_size(self) -> None:
+        from calibre.ebooks.oeb.transforms.flatcss import FontMapper
+
+        key = (5, 7, 9, 12, 13.5, 17, 20, 22, 24)
+        # text at the base font size is mapped to the base font size, even
+        # when it is not in the key
+        for base in (11.5, 12, 15):
+            self.assertEqual(FontMapper(10, base, key)[10], base)
+        # other sizes are mapped to sizes in the key
+        self.assertIn(FontMapper(10, 11.5, key)[20], key)
+
     def test_minimum_line_height_with_rescaling(self) -> None:
         css = 'body { font-size: 12pt } .abs { line-height: 14.4pt } .rel { line-height: 1.3 }'
         body = '<p class="abs">a</p><div class="abs"><p>b</p></div><p class="rel">c</p>'
@@ -373,6 +393,16 @@ class ConversionTest(unittest.TestCase):
         css = 'body { font-size: 12pt } p { font-size: 11pt; line-height: 14pt }'
         prop = self.flattened_css(css, '<p>a</p>', [('disable_font_rescaling', True, 1)], renderer_base_font_size=15)
         self.assertEqual(prop('a', 'line-height'), '14pt')
+
+    def test_line_height_without_rescaling(self) -> None:
+        # The em line height must be relative to the font size of the element,
+        # which is not changed when font rescaling is disabled
+        css = 'body { font-size: 10pt } .a { font-size: 20pt } .c { font-size: 5pt }'
+        body = '<p class="a">a</p><p>b</p><p class="c">c</p>'
+        prop = self.flattened_css(css, body, [('disable_font_rescaling', True, 1), ('minimum_line_height', 0, 1), ('line_height', 18, 1)])
+        self.assertEqual(prop('a', 'line-height'), '0.9em')
+        self.assertEqual(prop('b', 'line-height'), '1.8em')
+        self.assertEqual(prop('c', 'line-height'), '3.6em')
 
     def test_inherited_line_height(self) -> None:
         # Unitless line heights are inherited as is, so are relative to the

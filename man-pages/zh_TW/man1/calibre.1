@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE" "1" "12月 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE" "1" "12月 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre \- calibre
 .INDENT 0.0
@@ -51,16 +51,12 @@ Will open the book with id 1842 in the EPUB format from the library
 libraries with spaces replaced by underscores. A full description of the
 various URL based actions is in the User Manual.
 .sp
-每当向具有它们自己空间的:command:
-.nf
-\(ga
-.fi
-calibre\(ga传递参数时，用引号括起这些参数。例如: \(dq/some path/with spaces\(dq
+每当向具有它们自己空间的calibre传递参数时，用引号括起这些参数。例如: \(dq/some path/with spaces\(dq
 .SH [選項]
 .INDENT 0.0
 .TP
 .B \-\-add\-and\-delete
-Add the book at the specified path to the library and then delete it. Works only for files inside the temporary folder of the system.
+Add the book at the specified path to the library and then delete it. The file is deleted even if adding it fails or is canceled. Works only for files inside the temporary folder of the system.
 .UNINDENT
 .INDENT 0.0
 .TP

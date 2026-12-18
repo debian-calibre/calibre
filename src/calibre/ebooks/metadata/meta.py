@@ -50,6 +50,11 @@ for i, ext in enumerate((
     METADATA_PRIORITIES[ext] = i + 1
 
 
+# Formats whose metadata is only a cover rendered from their first page, which
+# a cover from any other format of the book is better than
+PAGE_COVER_FORMATS = frozenset(('djvu', 'djv'))
+
+
 def path_to_ext(path: str) -> str:
     return os.path.splitext(path)[1][1:].lower()
 
@@ -66,7 +71,7 @@ def metadata_from_formats(formats: list[str], force_read_metadata: bool = False,
 
 def _metadata_from_formats(formats: list[str], force_read_metadata: bool = False, pattern: re.Pattern[str] | None = None) -> Metadata:
     mi = MetaInformation(None, None)
-    formats.sort(key=lambda x: METADATA_PRIORITIES[path_to_ext(x)])
+    formats.sort(key=lambda x: (path_to_ext(x) in PAGE_COVER_FORMATS, METADATA_PRIORITIES[path_to_ext(x)]))
     extensions = list(map(path_to_ext, formats))
     if 'opf' in extensions:
         opf = formats[extensions.index('opf')]
@@ -75,6 +80,8 @@ def _metadata_from_formats(formats: list[str], force_read_metadata: bool = False
             return mi2
 
     for path, ext in zip(formats, extensions):
+        if ext in PAGE_COVER_FORMATS and mi.cover_data[-1]:
+            continue
         with open(path, 'rb') as stream:
             try:
                 newmi = get_metadata(
@@ -155,6 +162,8 @@ def _get_metadata(
     mi = MetaInformation(None, None)
     if force_read_metadata or prefs['read_file_metadata']:
         mi = get_file_type_metadata(stream, stream_type or '')
+        # Never return a cover path read from the file, see get_file_type_metadata()
+        mi.cover = None
     base.smart_update(mi)
     if opf is not None:
         base.smart_update(opf)
@@ -174,19 +183,31 @@ def set_metadata(
     set_file_type_metadata(cast('IO[bytes]', stream), mi, stream_type or '', report_error=report_error)
 
 
-def metadata_from_filename(name: str | bytes, pat: re.Pattern[str] | None = None, fallback_pat: re.Pattern[str] | None = None) -> Metadata:
+def compile_filename_pattern(pat: str) -> re.Pattern[str]:
+    """Compile a regular expression for reading metadata from file names,
+    using the same rules when testing the expression and when adding books.
+    Raises regex.error if the expression is invalid."""
+    try:
+        return regex.compile(pat, flags=regex.UNICODE | regex.VERSION1 | regex.FULLCASE)
+    except regex.error:
+        return regex.compile(pat, flags=regex.UNICODE | regex.VERSION0 | regex.FULLCASE)
+
+
+def metadata_from_filename(
+    name: str | bytes, pat: re.Pattern[str] | None = None, fallback_pat: re.Pattern[str] | None = None, swap_author_names: bool | None = None
+) -> Metadata:
+    """If swap_author_names is None, the value from the preferences is used"""
+    if swap_author_names is None:
+        swap_author_names = bool(prefs['swap_author_names'])
     if isinstance(name, bytes):
         name = name.decode(filesystem_encoding, 'replace')
     name = name.rpartition('.')[0]
     mi = MetaInformation(None, None)
     if pat is None:
         try:
-            pat = regex.compile(prefs.get('filename_pattern'), flags=regex.UNICODE | regex.VERSION1 | regex.FULLCASE)
+            pat = compile_filename_pattern(prefs.get('filename_pattern'))
         except Exception:
-            try:
-                pat = regex.compile(prefs.get('filename_pattern'), flags=regex.UNICODE | regex.VERSION0 | regex.FULLCASE)
-            except Exception:
-                pat = regex.compile(r'(?P<title>.+) - (?P<author>[^_]+)', flags=regex.UNICODE | regex.VERSION0 | regex.FULLCASE)
+            pat = regex.compile(r'(?P<title>.+) - (?P<author>[^_]+)', flags=regex.UNICODE | regex.VERSION0 | regex.FULLCASE)
 
     name = name.replace('_', ' ')
     match = pat.search(name)
@@ -202,7 +223,7 @@ def metadata_from_filename(name: str | bytes, pat: re.Pattern[str] | None = None
             aus = string_to_authors(au)
             if aus:
                 mi.authors = aus
-                if prefs['swap_author_names'] and mi.authors:
+                if swap_author_names and mi.authors:
 
                     def swap(a: str) -> str:
                         if ',' in a:
@@ -256,6 +277,19 @@ def metadata_from_filename(name: str | bytes, pat: re.Pattern[str] | None = None
     return mi
 
 
+def opf_cover_path(mi: Metadata, opfpath: str) -> str | None:
+    """Return the path to the cover referenced by an OPF file read with
+    calibre.ebooks.metadata.opf.get_metadata(), relative to the directory
+    containing the OPF file, or None if there is no such cover or it is outside
+    that directory."""
+    if not mi.cover:
+        return None
+    # The OPF resolves paths relative to the current directory
+    base = os.path.dirname(os.path.abspath(opfpath))
+    cpath = os.path.join(base, os.path.relpath(mi.cover, os.getcwd()))
+    return cpath if is_existing_subpath(cpath, base) else None
+
+
 def opf_metadata(opfpath: str | IO[bytes]) -> Metadata | None:
     try:
         with StreamOrPath(opfpath, 'rb') as f:
@@ -273,6 +307,8 @@ def opf_metadata(opfpath: str | IO[bytes]) -> Metadata | None:
                         with open(cpath, 'rb') as f:
                             data = f.read()
                         mi.cover_data = (fmt, data)
+                # The path in the OPF is not confined, only the cover_data read above is
+                mi.cover = None
                 return mi
     except Exception:
         import traceback

@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-DEBUG" "1" "december 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-DEBUG" "1" "december 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-debug \- calibre-debug
 .INDENT 0.0
@@ -56,7 +56,7 @@ Du kan också använda \fBcalibre\-debug\fP för att köra fristående skript. F
 Allting efter \fB\-\-\fP skickas till skriptet. Du kan också använda \fBcalibre\-debug\fP som en shebang i skript, så här:
 .INDENT 0.0
 .INDENT 3.5
-#!/usr/bin/env \-S \fBcalibre\-debug\fP \-e \fB\-\-\fP \-\-
+#!/usr/bin/env \-S \fBcalibre\-debug\fP \-e \fB\-\-\fP \fB\-\-\fP
 .UNINDENT
 .UNINDENT
 .sp
@@ -85,7 +85,7 @@ Felsök enhetsidentifiering
 .INDENT 0.0
 .TP
 .B \-\-default\-programs
-(Av)registrera calibre från Windows\-standardprogram. \fB\-\-default\-programs\fP = \fB(register|unregister)\fP
+(Av)registrera calibre från Windows\-standardprogram. \fB\-\-default\-programs\fP\fB=(register|unregister)\fP
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -105,7 +105,7 @@ Kör Python\-koden i fil.
 .INDENT 0.0
 .TP
 .B \-\-explode\-book, \-x
-Packa upp boken i den angivna mappen. Användning: \-x file.epub output_dir Exporterar boken som en samling HTML\-filer och metadata som du kan redigera med vanliga HTML\-redigeringsverktyg. Fungerar med EPUB\-, AZW3\-, HTMLZ\- och DOCX\-filer.
+Packa upp boken i den angivna mappen. Användning: \-x file.epub output_dir Packar upp boken i den angivna mappen för redigering. Vilka filer som skapas beror på inmatningsformatet. För EPUB, AZW3 och HTMLZ får du HTML\-filer och metadata som du kan redigera med vanliga HTML\-redigeringsverktyg. För DOCX redigerar du WordprocessingML i word/document.xml. Använd en tom mapp. När boken packas ihop igen tas alla filer i mappen med, även de som boken inte hänvisar till.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -130,7 +130,7 @@ visa denna hjälptext och avsluta
 .INDENT 0.0
 .TP
 .B \-\-implode\-book, \-i
-Packa ihop en tidigare uppackad bok. Användning: \-i output_dir file.epub Importerar boken från filerna i output_dir, som måste ha skapats med ett tidigare anrop till \fB\-\-explode\-book\fP\&. Ange samma filtyp som användes vid uppackningen.
+Packa ihop en tidigare uppackad bok. Användning: \-i output_dir file.epub Importerar boken från filerna i output_dir. Mappen måste ha skapats vid en tidigare körning av \fB\-\-explode\-book\fP\&. Ange samma filtyp som när boken packades upp. Alla filer i output_dir tas med i boken.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -145,7 +145,7 @@ Undersök MOBI\-filen eller MOBI\-filerna i den angivna sökvägen eller de angi
 .INDENT 0.0
 .TP
 .B \-\-kepubify
-Konvertera den angivna EPUB\-filen till KEPUB utan att göra en fullständig konvertering. Detta är vad Kobo\-drivrutinen gör när den skickar filer till enheten.
+Konvertera den angivna EPUB\-filen till KEPUB utan att göra en fullständig konvertering. Så gör Kobo\-drivrutinen när den skickar filer till enheten. Utmatningsfilen sparas i samma mapp som inmatningsfilen. Till exempel blir book.epub till book.kepub.epub. Om utmatningsfilen redan finns ersätts den.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -185,7 +185,7 @@ Testa binärmoduler i bygge
 .INDENT 0.0
 .TP
 .B \-\-un\-kepubify
-Konvertera den angivna KEPUB\-filen till EPUB utan att göra en fullständig konvertering. Detta är vad Kobo\-drivrutinen gör när den importerar filer från enheten.
+Konvertera den angivna KEPUB\-filen till EPUB utan att göra en fullständig konvertering. Så gör Kobo\-drivrutinen när den importerar filer från enheten. Utmatningsfilen sparas i samma mapp som inmatningsfilen. Till exempel blir book.kepub.epub till book.epub. Om utmatningsfilen redan finns ersätts den.
 .UNINDENT
 .INDENT 0.0
 .TP

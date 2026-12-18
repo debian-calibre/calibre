@@ -1,0 +1,1761 @@
+.\" Man page generated from reStructuredText
+.\" by the Docutils 0.22.4 manpage writer.
+.
+.
+.nr rst2man-indent-level 0
+.
+.de1 rstReportMargin
+\\$1 \\n[an-margin]
+level \\n[rst2man-indent-level]
+level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
+-
+\\n[rst2man-indent0]
+\\n[rst2man-indent1]
+\\n[rst2man-indent2]
+..
+.de1 INDENT
+.\" .rstReportMargin pre:
+. RS \\$1
+. nr rst2man-indent\\n[rst2man-indent-level] \\n[an-margin]
+. nr rst2man-indent-level +1
+.\" .rstReportMargin post:
+..
+.de UNINDENT
+. RE
+.\" indent \\n[an-margin]
+.\" old: \\n[rst2man-indent\\n[rst2man-indent-level]]
+.nr rst2man-indent-level -1
+.\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
+.in \\n[rst2man-indent\\n[rst2man-indent-level]]u
+..
+.TH "EBOOK-CONVERT" "1" "nadale 18, 2026" "9.21.0" "calibre"
+.SH NAME
+ebook-convert \- ebook-convert
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+ebook\-convert documentu_de_intrada documentu_de_essida [optziones]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Cunverte unu libru eletrònicu dae unu formadu a un\(aqàteru.
+.sp
+documentu_de_intrada est s\(aqintrada e documentu_de_essida est s\(aqessida. Los depes indicare totu e duos comente sos primos duos argumentos de su cumandu.
+.sp
+Su formadu de su libru eletrònicu de essida benit deduidu dae s\(aqestensione de documentu_de_essida. documentu_de_essida podet èssere fintzas de su formadu ispetziale .EXT, in ue EXT est s\(aqestensione de su documentu de essida. In custu casu, su nùmene de su documentu de essida benit dae su nùmene de su documentu de intrada. Tene contu chi sos nùmenes de sos documentos non podent incumintzare cun unu tratigheddu. In ùrtimu, si documentu_de_essida no at estensione, benit tratadu comente una cartella e in cussa cartella benit iscritu unu \(dqopen e\-book\(dq (OEB) fatu de documentos HTML. Custos sunt sos documentos chi de sòlitu diant èssere istados colados a s\(aqestensione de essida.
+.sp
+A pustis de àere indicadu su documentu de intrada e cussu de essida, podes personalizare sa cunversione indichende vàrias optziones. Sas optziones disponìbiles dipendent dae sos tipos de documentu de intrada e de essida. Pro tènnere agiudu subra de issas, indica su documentu de intrada e cussu de essida e a pustis imprea s\(aqoptzione \-h.
+.sp
+Pro sa documentatzione cumpleta de su sistema de cunversione, abbàida
+E\-book conversion \%<#\:conversion>
+.sp
+Cando colas a \fBebook\-convert\fP argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.sp
+Sas optziones e sos valores predefinidos issoro càmbiant segundu siat su
+formadu de intrada siat cussu de essida, duncas dias dèpere semper controllare cun:
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+ebook\-convert myfile.input_format myfile.output_format \-h
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Inoghe in bassu b\(aqat sas optziones comunes a totu sas cunversiones, sighidas dae sas
+optziones ispetzìficas de cada formadu de intrada e de essida.
+.INDENT 0.0
+.IP \(bu 2
+ASPETU
+.IP \(bu 2
+ELABORATZIONE EURÌSTICA
+.IP \(bu 2
+CHIRCA E SOSTITUI
+.IP \(bu 2
+INDIVIDUATZIONE DE S\(aqISTRUTURA
+.IP \(bu 2
+ÌNDITZE
+.IP \(bu 2
+METADATOS
+.IP \(bu 2
+DEPURATZIONE
+.IP \(bu 2
+AZW4 Input Options
+.IP \(bu 2
+CHM Input Options
+.IP \(bu 2
+Comic Input Options
+.IP \(bu 2
+DJVU Input Options
+.IP \(bu 2
+DOCX Input Options
+.IP \(bu 2
+EPUB Input Options
+.IP \(bu 2
+FB2 Input Options
+.IP \(bu 2
+HTLZ Input Options
+.IP \(bu 2
+HTML Input Options
+.IP \(bu 2
+LIT Input Options
+.IP \(bu 2
+LRF Input Options
+.IP \(bu 2
+MOBI Input Options
+.IP \(bu 2
+ODT Input Options
+.IP \(bu 2
+PDB Input Options
+.IP \(bu 2
+PDF Input Options
+.IP \(bu 2
+PML Input Options
+.IP \(bu 2
+RB Input Options
+.IP \(bu 2
+RTF Input Options
+.IP \(bu 2
+Recipe Input Options
+.IP \(bu 2
+SNB Input Options
+.IP \(bu 2
+TCR Input Options
+.IP \(bu 2
+TXT Input Options
+.IP \(bu 2
+AZW3 Output Options
+.IP \(bu 2
+DOCX Output Options
+.IP \(bu 2
+EPUB Output Options
+.IP \(bu 2
+FB2 Output Options
+.IP \(bu 2
+HTML Output Options
+.IP \(bu 2
+HTMLZ Output Options
+.IP \(bu 2
+KEPUB Output Options
+.IP \(bu 2
+LIT Output Options
+.IP \(bu 2
+LRF Output Options
+.IP \(bu 2
+MOBI Output Options
+.IP \(bu 2
+OEB Output Options
+.IP \(bu 2
+PDB Output Options
+.IP \(bu 2
+PDF Output Options
+.IP \(bu 2
+PML Output Options
+.IP \(bu 2
+RB Output Options
+.IP \(bu 2
+RTF Output Options
+.IP \(bu 2
+SNB Output Options
+.IP \(bu 2
+TCR Output Options
+.IP \(bu 2
+TXT Output Options
+.IP \(bu 2
+TXTZ Output Options
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-help, \-h
+ammustra custu messàgiu de agiudu e essi
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-profile
+Indica su profilu de intrada. Su profilu de intrada dat a su sistema de cunversione sas indicatziones pro interpretare vàrios datos de su documentu de intrada. Pro esèmpiu, sas longàrias chi dipendent dae sa risolutzione (est a nàrrere sas longàrias in pixel). Sas optziones sunt: cybookg3, cybook_opus, default, hanlinv3, hanlinv5, illiad, irexdr1000, irexdr800, kindle, msreader, mobipocket, nook, sony, sony300, sony900
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-list\-recipes
+Elenca sos nùmenes de sas retzetas integradas. Podes creare unu libru eletrònicu dae una retzeta integrada gasi: ebook\-convert \fB\(dq\fPNùmene de sa retzeta.recipe\fB\(dq\fP essida.epub
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-output\-profile
+Indica su profilu de essida. Su profilu de essida narat a su sistema de cunversione comente megiorare su documentu creadu pro su dispositivu indicadu. In unos cantos casos, unu profilu de essida si podet impreare pro megiorare s\fB\(aq\fPessida pro unu dispositivu ispetzìficu, ma est raru chi bi nde siat bisòngiu. Sas optziones sunt:cybookg3, cybook_opus, default, hanlinv3, hanlinv5, illiad, ipad, ipad3, irexdr1000, irexdr800, jetbook5, kindle, kindle_dx, kindle_fire, kindle_oasis, kindle_pw, kindle_pw3, kindle_scribe, kindle_voyage, kobo, msreader, mobipocket, nook, nook_color, nook_hd_plus, pocketbook_inkpad3, pocketbook_lux, pocketbook_hd, pocketbook_900, pocketbook_pro_912, galaxy, sony, sony300, sony900, sony\-landscape, sonyt3, tablet, generic_eink, generic_eink_large, generic_eink_hd
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-version
+ammustra su nùmeru de versione de su programma e essi
+.UNINDENT
+.SH ASPETU
+.sp
+Optziones pro controllare s\(aqaspetu de s\(aqessida
+.INDENT 0.0
+.TP
+.B \-\-asciiize
+Transliterate Unicode characters to an ASCII representation. Use with care because this will replace Unicode characters with ASCII. For instance it will replace \fB\(dq\fPPelé\fB\(dq\fP with \fB\(dq\fPPele\fB\(dq\fP\&. Only text is transliterated, attribute values such as link targets and IDs are left unchanged. Also, note that in cases where there are multiple representations of a character (characters shared by Chinese and Japanese for instance) the representation based on the current calibre interface language will be used.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-base\-font\-size
+Sa mannària de base de sos caràteres, in puntos. Sa mannària de totu sos caràteres de su libru produidu at a èssere cambiada a partire dae custa mannària. Si issèberas una mannària prus manna, podes fàghere prus mannos sos caràteres de s\fB\(aq\fPessida, e a s\fB\(aq\fPimbesse. In manera predefinida, cando su valore est zero, sa mannària de base de sos caràteres benit isseberada segundu su profilu de essida chi as isseberadu, francu pro s\fB\(aq\fPessida PDF, in ue s\fB\(aq\fPimpreat sa mannària predefinida de sos caràteres de sas optziones de essida PDF.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-change\-justification
+Change text justification. A value of \fB\(dq\fPleft\fB\(dq\fP converts all justified text in the source to left aligned (i.e. unjustified) text. A value of \fB\(dq\fPjustify\fB\(dq\fP converts all left aligned text to justified. Text with other alignments, such as centered or right aligned text, is not changed. A value of \fB\(dq\fPoriginal\fB\(dq\fP (the default) does not change justification in the source file. Note that only some output formats support justification.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-disable\-font\-rescaling
+Disabìlita totu sos càmbios de mannària de sos caràteres.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-embed\-all\-fonts
+Incòrpora totu sos caràteres chi su documentu de intrada impreat ma chi non sunt giai incorporados. calibre at a chircare sos caràteres in su sistema tuo e, si los agatat, los at a incorporare. Incorporare sos caràteres funtzionat petzi si su formadu in ue ses cunvertende suportat sos caràteres incorporados, comente EPUB, AZW3, DOCX o PDF. Assegura·ti de tènnere sa litzèntzia adata pro incorporare sos caràteres impreados in custu documentu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-embed\-font\-family
+Incòrpora in su libru sa famìlia de caràteres indicada. Custa indicat su caràtere \fB\(dq\fPde base\fB\(dq\fP impreadu pro su libru. Si su documentu de intrada indicat sos caràteres suos, custos podent tènnere prioridade subra custu caràtere de base. Podes impreare s\fB\(aq\fPoptzione \fB\(dq\fPFiltra sas informatziones de istile\fB\(dq\fP pro bogare caràteres dae su documentu de intrada. Tene contu chi incorporare sos caràteres funtzionat petzi cun unos cantos formados de essida, mescamente EPUB, AZW3 e DOCX.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-expand\-css
+In manera predefinida, calibre at a impreare sa forma abbreviada pro vàrias propiedades CSS, comente margin, padding, border, etc. Cun custa optzione at a impreare imbetzes sa forma intrea isvilupada. Tene contu chi su CSS benit semper isvilupadu cando si gènerant documentos EPUB cun su profilu de essida impostadu a unu de sos profilos Nook, ca su Nook non resesset a gestire su CSS abbreviadu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extra\-css
+Su percursu de unu fògiu de istile CSS, o deretu su CSS. Custu CSS at a èssere annantu a sas règulas de istile de su documentu de orìgine, e duncas si podet impreare pro sostituire cussas règulas.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-filter\-css
+Una lista, separada dae vìrgulas, de propiedades CSS chi ant a èssere bogadas dae totu sas règulas de istile CSS. Est ùtile si sa presèntzia de unas cantas informatziones de istile impedit chi su dispositivu tuo las potzat sostituire. Pro esèmpiu: font\-family,color,margin\-left,margin\-right
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-font\-size\-mapping
+Currispondèntzia intre sos nùmenes CSS de sas mannàrias de sos caràteres e sas mannàrias in puntos. Un\fB\(aq\fPesèmpiu de impostatzione est 12,12,14,16,18,20,22,24. Custas sunt sas currispondèntzias pro sas mannàrias dae xx\-small a xx\-large, e s\fB\(aq\fPùrtima mannària est pro sos caràteres mannos meda. S\fB\(aq\fPalgoritmu de càmbiu de mannària de sos caràteres impreat custas mannàrias pro cambiare sa mannària de sos caràteres in manera inteligente. In manera predefinida s\fB\(aq\fPimpreat una currispondèntzia basada in su profilu de essida chi as isseberadu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-insert\-blank\-line
+Insert a blank line between paragraphs. The top and bottom padding and borders of paragraphs are removed. Will not work if the source file does not use paragraphs (<p> or <div> tags).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-insert\-blank\-line\-size
+Set the height of the inserted blank lines (in em). This is used as the top and bottom margins of every paragraph. As the margins of adjacent paragraphs normally overlap, the space between paragraphs will usually be the value set here.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-ligatures
+Mantene sas ligaduras chi sunt in su documentu de intrada. Una ligadura est unu caràtere chi aunit unu paju de caràteres, comente ff, fi, fl etc. Sa majoria de sos leghidores non tenent su suportu pro sas ligaduras in sos caràteres predefinidos issoro, duncas est difìtzile chi las ammustrent in manera curreta. In manera predefinida, calibre at a trasformare una ligadura in su paju de caràteres normales currispondente. Tene contu chi inoghe pro ligaduras s\fB\(aq\fPintendent petzi sas ligaduras Unicode, e non sas ligaduras creadas cun CSS o cun istiles de caràtere. Custa optzione, imbetzes, las at a mantènnere.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-line\-height
+S\fB\(aq\fPartària de sa lìnia, in puntos. Controllat s\fB\(aq\fPispàtziu intre lìnias de testu sighidas. Si àplicat petzi a sos elementos chi non definint un\fB\(aq\fPartària de sa lìnia issoro. In sa majoria de sos casos, s\fB\(aq\fPoptzione de s\fB\(aq\fPartària mìnima de sa lìnia est prus ùtile. In manera predefinida s\fB\(aq\fPartària de sa lìnia non benit modificada.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-linearize\-tables
+Some badly designed documents use tables to control the layout of text on the page. When converted these documents often have text that runs off the page and other artifacts. This option will extract the content from the tables and present it in a linear fashion. Note that for MOBI output, this only affects the old MOBI 6 part of the file, tables are kept in the newer KF8 part. Use AZW3 output to linearize tables in KF8 books.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-margin\-bottom
+Imposta su màrgine inferiore in puntos. Su predefinidu est 5.0. Si l\fB\(aq\fPimpostas a unu valore negativu, no at a èssere impostadu perunu màrgine (s\fB\(aq\fPat a mantènnere s\fB\(aq\fPimpostatzione de su màrgine de su documentu originale). Abbàida: sos formados basados in sas pàginas, comente PDF e DOCX, tenent sas impostatziones de màrgine issoro, e cussas tenent prioridade.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-margin\-left
+Set the left margin in pts. Default is 5.0. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: Page oriented formats such as PDF and DOCX have their own margin settings that take precedence. However, for PDF output, this margin is still applied to the text, in addition to the PDF page margin.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-margin\-right
+Set the right margin in pts. Default is 5.0. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: Page oriented formats such as PDF and DOCX have their own margin settings that take precedence. However, for PDF output, this margin is still applied to the text, in addition to the PDF page margin.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-margin\-top
+Imposta su màrgine superiore in puntos. Su predefinidu est 5.0. Si l\fB\(aq\fPimpostas a unu valore negativu, no at a èssere impostadu perunu màrgine (s\fB\(aq\fPat a mantènnere s\fB\(aq\fPimpostatzione de su màrgine de su documentu originale). Abbàida: sos formados basados in sas pàginas, comente PDF e DOCX, tenent sas impostatziones de màrgine issoro, e cussas tenent prioridade.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-minimum\-line\-height
+S\fB\(aq\fPartària mìnima de sa lìnia, comente pertzentuale de sa mannària de su caràtere carculada pro s\fB\(aq\fPelementu. calibre at a garantire chi cada elementu tèngiat un\fB\(aq\fPartària de sa lìnia non prus bassa de custu valore, chene contare su chi indicat su documentu de intrada. Imposta·la a zero pro la disabilitare. Su predefinidu est 120%. Imprea custa impostatzione imbetzes de indicare in manera direta s\fB\(aq\fPartària de sa lìnia, francu chi ischis ite ses faghende. Pro esèmpiu, podes otènnere unu testu \fB\(dq\fPcun ispatziadura dòpia\fB\(dq\fP impostende custu valore a 240.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-remove\-paragraph\-spacing
+Remove spacing between paragraphs. Also sets an indent on paragraphs of 1.5em, except for centered and right aligned paragraphs. The top and bottom padding and borders of paragraphs are also removed. Spacing removal will not work if the source file does not use paragraphs (<p> or <div> tags).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-remove\-paragraph\-spacing\-indent\-size
+When calibre removes blank lines between paragraphs, it automatically sets a paragraph indent, to ensure that paragraphs can be easily distinguished. This option controls the width of that indent (in em). If you set this value negative, then the indent specified in the input document is used, that is, calibre does not change the indentation. For plain TXT output, paragraphs are always indented with a tab, regardless of this setting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-smarten\-punctuation
+Cunverte sas virguleddas, sos tratigheddos e sos puntos de suspensione sèmplitzes in sos ecuivalentes tipogràficos curretos. Pro sos detàllios, abbàida: \%<https://\:daringfireball\:.net/\:projects/\:smartypants>\&.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-subset\-embedded\-fonts
+Redui totu sos caràteres incorporados. Cada caràtere incorporadu benit reduidu pro chi cuntèngiat petzi sas formas de caràtere impreadas in custu documentu. Custu reduit sa mannària de sos documentos de sos caràteres. Est ùtile si ses incorporende unu caràtere mannu meda cun medas formas de caràtere no impreadas.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-transform\-css\-rules
+Percursu de unu documentu chi cuntenet règulas pro trasformare sos istiles CSS de custu libru. Sa manera prus fàtzile de creare unu documentu gasi est de impreare s\fB\(aq\fPassistente pro creare règulas in s\fB\(aq\fPinterfache gràfica de calibre. Lu podes abèrrere in sa setzione \fB\(dq\fPAspetu\->Trasforma sos istiles\fB\(dq\fP de sa ventana de cunversione. Cando as creadu sas règulas, podes impreare su butone \fB\(dq\fPEsporta\fB\(dq\fP pro las sarvare in unu documentu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-transform\-html\-rules
+Percursu de unu documentu chi cuntenet règulas pro trasformare s\fB\(aq\fPHTML de custu libru. Sa manera prus fàtzile de creare unu documentu gasi est de impreare s\fB\(aq\fPassistente pro creare règulas in s\fB\(aq\fPinterfache gràfica de calibre. Lu podes abèrrere in sa setzione \fB\(dq\fPAspetu\->Trasforma s\fB\(aq\fPHTML\fB\(dq\fP de sa ventana de cunversione. Cando as creadu sas règulas, podes impreare su butone \fB\(dq\fPEsporta\fB\(dq\fP pro las sarvare in unu documentu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-unsmarten\-punctuation
+Cunverte sas virguleddas, sos tratigheddos e sos puntos de suspensione tipogràficos in sos ecuivalentes sèmplitzes issoro.
+.UNINDENT
+.SH ELABORATZIONE EURÌSTICA
+.sp
+Modìfica su testu e s\(aqistrutura de su documentu impreende ischemas comunes. Disabilitada in manera predefinida. Imprea \fB\-\-enable\-heuristics\fP pro l\(aqabilitare. Sas atziones sìngulas si podent disabilitare cun sas optziones \fB\-\-disable\-*\fP\&.
+.INDENT 0.0
+.TP
+.B \-\-disable\-dehyphenate
+Disable the following action: Analiza sas paràulas cun tratigheddu in totu su documentu. Su documentu etotu s\fB\(aq\fPimpreat comente ditzionàriu pro determinare si sos tratigheddos depent èssere mantentos o bogados.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-disable\-delete\-blank\-paragraphs
+Disable the following action: Boga dae su documentu sos paràgrafos bòidos cando bi nd\fB\(aq\fPat unu intre cada paràgrafu e s\fB\(aq\fPàteru
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-disable\-fix\-indents
+Disable the following action: Trasforma sas rientràntzias creadas cun prus entidades de ispàtziu non separàbile in rientràntzias CSS.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-disable\-format\-scene\-breaks
+Disable the following action: Sos separadores de iscena alliniados a manca benint alliniados a su tzentru. Sostitui sos separadores de iscena sèmplitzes chi impreant prus lìnias bòidas cun lìnias orizontales.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-disable\-italicize\-common\-cases
+Disable the following action: Chirca paràulas e ischemas comunes chi indicant su cursivu e pone·los in cursivu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-disable\-markup\-chapter\-headings
+Disable the following action: Indivìdua sos tìtulos de sos capìtulos e de sas setziones chene formadu. Trasforma·los in etichetas h2 e h3. Custa impostatzione no at a creare un\fB\(aq\fPìnditze, ma si podet impreare cun s\fB\(aq\fPindividuatzione de s\fB\(aq\fPistrutura pro nde creare unu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-disable\-renumber\-headings
+Disable the following action: Chircat etichetas <h1> o <h2> sighidas. Sas etichetas benint torradas a numerare pro evitare chi si partzant a mesu de sos tìtulos de sos capìtulos.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-disable\-unwrap\-lines
+Disable the following action: Torra a aunire sas lìnias impreende sa puntegiadura e àteros indìtzios de formadu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-enable\-heuristics
+Enable heuristic processing. This option must be set for any heuristic processing to take place. Note that each HTML file in the book is checked separately and heuristic processing is skipped for files with fewer than 50 words, even in a longer book.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-html\-unwrap\-factor
+Iscala impreada pro determinare sa longària a pustis de sa cale una lìnia depet èssere torrada a aunire. Su valore depet èssere unu nùmeru detzimale intre 0 e 1. Su predefinidu est 0.4, pagu prus in bassu de sa longària mediana de sas lìnias. Si petzi pagas lìnias de su documentu tenent bisòngiu de èssere torradas a aunire, custu valore diat dèpere èssere reduidu
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-replace\-scene\-breaks
+Sostitui sos separadores de iscena cun su testu indicadu. In manera predefinida s\fB\(aq\fPimpreat su testu de su documentu de intrada.
+.UNINDENT
+.SH CHIRCA E SOSTITUI
+.sp
+Modify the document text and structure using user defined patterns. The rules from \fB\-\-search\-replace\fP are run first, in the order they appear in the file. Then the numbered rules are run in the order 3, 2, 1, regardless of their position on the command line. Each rule acts on the result of the preceding rules.
+.INDENT 0.0
+.TP
+.B \-\-search\-replace
+Path to a file containing search and replace regular expressions. The file must contain alternating lines of regular expression followed by replacement pattern (which can be an empty line). Empty lines where a regular expression is expected are ignored. The regular expression must be in the Python regex syntax and the file must be UTF\-8 encoded.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sr1\-replace
+Testu de sostitutzione pro sostituire su testu agatadu cun sr1\-search.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sr1\-search
+Ischema de chirca (espressione regulare) de sostituire cun sr1\-replace.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sr2\-replace
+Testu de sostitutzione pro sostituire su testu agatadu cun sr2\-search.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sr2\-search
+Ischema de chirca (espressione regulare) de sostituire cun sr2\-replace.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sr3\-replace
+Testu de sostitutzione pro sostituire su testu agatadu cun sr3\-search.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sr3\-search
+Ischema de chirca (espressione regulare) de sostituire cun sr3\-replace.
+.UNINDENT
+.SH INDIVIDUATZIONE DE S'ISTRUTURA
+.sp
+Controlla s\(aqindividuatzione automàtica de s\(aqistrutura de su documentu.
+.INDENT 0.0
+.TP
+.B \-\-add\-alt\-text\-to\-img
+Cando un\fB\(aq\fPeticheta <img> no at s\fB\(aq\fPatributu alt, controlla si su documentu de immàgine assotziadu tenet metadatos chi indicant unu testu alternativu, e imprea·los pro prènere s\fB\(aq\fPatributu alt. S\fB\(aq\fPatributu alt megiorat s\fB\(aq\fPatzessibilidade, ca dat descritziones in testu a sas persones chi non podent bìdere o interpretare de su totu su cuntenutu visivu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-chapter
+An XPath expression to detect chapter titles. The default is to consider <h1> or <h2> tags that contain the whole words \fB\(dq\fPchapter\fB\(dq\fP, \fB\(dq\fPbook\fB\(dq\fP, \fB\(dq\fPsection\fB\(dq\fP, \fB\(dq\fPprolog\fB\(dq\fP, \fB\(dq\fPprologue\fB\(dq\fP, \fB\(dq\fPepilogue\fB\(dq\fP or \fB\(dq\fPpart\fB\(dq\fP as chapter titles as well as any tags that have class=\fB\(dq\fPchapter\fB\(dq\fP\&. The expression used must evaluate to a list of elements. To disable chapter detection, use the expression \fB\(dq\fP/\fB\(dq\fP\&. See the XPath Tutorial in the calibre User Manual for further help on using this feature.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-chapter\-mark
+Indica comente marcare sos capìtulos individuados. Su valore \fB\(dq\fPpagebreak\fB\(dq\fP at a insertare interrutziones de pàgina in antis de sos capìtulos. Su valore \fB\(dq\fPrule\fB\(dq\fP at a insertare una lìnia in antis de sos capìtulos. Su valore \fB\(dq\fPnone\fB\(dq\fP at a disabilitare sa marcadura de sos capìtulos e su valore \fB\(dq\fPboth\fB\(dq\fP at a impreare siat interrutziones de pàgina siat lìnias pro marcare sos capìtulos.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-disable\-remove\-fake\-margins
+Disable the following action: Unos cantos documentos indicant sos màrgines de pàgina indichende unu màrgine de manca e unu de dereta in cada paràgrafu. calibre at a proare a individuare e a bogare custos màrgines. A bortas, custu podet fàghere bogare màrgines chi non si diant dèpere bogare. In custu casu, podes disabilitare custa funtzionalidade.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-insert\-metadata
+Inserta sos metadatos de su libru a s\fB\(aq\fPincumintzu de su libru. Est ùtile si su leghidore de libros eletrònicos tuo non permitit de ammustrare o de chircare sos metadatos in manera direta.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-page\-breaks\-before
+An XPath expression. Page breaks are inserted before the specified elements. Note that no page break is inserted before an <h1> or <h2> tag that immediately follows another <h1> or <h2> tag with only whitespace between them. To disable use the expression: /
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefer\-metadata\-cover
+Imprea sa cobertedda individuada in su documentu de orìgine imbetzes de sa cobertedda indicada.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-remove\-first\-image
+Boga sa prima immàgine dae su libru eletrònicu de intrada. Est ùtile si su documentu de intrada tenet un\fB\(aq\fPimmàgine de cobertedda chi non benit identificada comente cobertedda. In custu casu, si impostas una cobertedda in calibre e non ses impreende custa optzione, su documentu de essida at a tènnere duas immàgines de cobertedda.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-start\-reading\-at
+Un\fB\(aq\fPespressione XPath pro individuare su puntu de su documentu dae ue incumintzare a lèghere. Unos cantos programmas de letura de libros eletrònicos (mescamente su Kindle) impreant custu puntu comente positzione in ue abèrrere su libru. Pro àteru agiudu subra s\fB\(aq\fPimpreu de custa funtzionalidade, abbàida sa ghia a XPath (XPath Tutorial) in su Manuale de s\fB\(aq\fPutente de calibre.
+.UNINDENT
+.SH ÌNDITZE
+.sp
+Controlla sa generatzione automàtica de un\(aqìnditze. In manera predefinida, si su documentu de orìgine tenet un\(aqìnditze, s\(aqat a impreare cussu imbetzes de s\(aqìnditze generadu in automàticu.
+.INDENT 0.0
+.TP
+.B \-\-duplicate\-links\-in\-toc
+Cando si creat un\fB\(aq\fPìnditze dae sos ligàmenes de su documentu de intrada, permite elementos duplicados, est a nàrrere prus de un\fB\(aq\fPelementu cun su matessi testu, basta chi puntent a positziones diferentes.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-level1\-toc
+Espressione XPath chi indicat totu sas etichetas chi depent èssere annantas a s\fB\(aq\fPìnditze a su livellu unu. Si est indicada, tenet prioridade subra sas àteras formas de individuatzione automàtica. Pro bìdere esèmpios, abbàida sa ghia a XPath (XPath Tutorial) in su Manuale de s\fB\(aq\fPutente de calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-level2\-toc
+Espressione XPath chi indicat totu sas etichetas chi depent èssere annantas a s\fB\(aq\fPìnditze a su livellu duos. Cada elementu benit annantu suta de s\fB\(aq\fPelementu de livellu unu pretzedente. Pro bìdere esèmpios, abbàida sa ghia a XPath (XPath Tutorial) in su Manuale de s\fB\(aq\fPutente de calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-level3\-toc
+Espressione XPath chi indicat totu sas etichetas chi depent èssere annantas a s\fB\(aq\fPìnditze a su livellu tres. Cada elementu benit annantu suta de s\fB\(aq\fPelementu de livellu duos pretzedente. Pro bìdere esèmpios, abbàida sa ghia a XPath (XPath Tutorial) in su Manuale de s\fB\(aq\fPutente de calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-toc\-links
+Maximum number of links to insert into the TOC. A positive value limits how many links are added. Zero allows any number of links. To skip link collection, set the chapter threshold to zero. Default is: 50. Links are only added to the TOC if less than the threshold number of chapters were detected.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-chapters\-in\-toc
+Non pongas in s\fB\(aq\fPìnditze sos capìtulos individuados in automàticu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-filter
+Boga dae s\fB\(aq\fPìnditze sos elementos cun tìtulos chi currispondent a s\fB\(aq\fPespressione regulare indicada. Benint bogados sos elementos chi currispondent e totu sos elementos fìgios issoro.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-threshold
+If fewer than this number of chapters is added to the Table of Contents, then links are added to the Table of Contents. Note that if detected chapters are not added to the Table of Contents, this count is zero. Default: 6
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-auto\-toc
+Normally, if the source file already has a Table of Contents, it is used in preference to the auto\-generated one. With this option, the auto\-generated one is used instead, unless it has fewer than two entries and the original one has more than two entries.
+.UNINDENT
+.SH METADATOS
+.sp
+Optziones pro impostare sos metadatos in s\(aqessida
+.INDENT 0.0
+.TP
+.B \-\-author\-sort
+Istringa de impreare pro s\fB\(aq\fPordinamentu pro autore.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-authors
+Imposta sos autores. Si sunt prus autores, depent èssere separados dae su caràtere & (e cummertziale).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-book\-producer
+Imposta su produtore de su libru.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-comments
+Imposta sa descritzione de su libru eletrònicu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-cover
+Imposta comente cobertedda su documentu o s\fB\(aq\fPURL indicadu
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-isbn
+Imposta s\fB\(aq\fPISBN de su libru.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-language
+Imposta sa limba.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pubdate
+Imposta sa data de publicatzione (si cunsìderat in su fusu oràriu locale, francu chi su fusu oràriu siat indicadu in manera esplìtzita)
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-publisher
+Imposta s\fB\(aq\fPeditore de su libru eletrònicu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-rating
+Imposta sa valutatzione comente nùmeru de isteddos intre 0.5 e 5.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-read\-metadata\-from\-opf, \-\-from\-opf, \-m
+Leghe sos metadatos dae s\fB\(aq\fParchìviu OPF indicadu. Sos metadatos lèghidos dae custu archìviu ant a tènnere prioridade subra totu sos metadatos de su documentu de orìgine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-series
+Imposta sa sèrie a sa cale apartenet custu libru eletrònicu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-series\-index
+Imposta su nùmeru de su libru in custa sèrie.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-tags
+Imposta sas etichetas de su libru. Depet èssere una lista separada dae vìrgulas.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-timestamp
+Set the book timestamp. For MOBI and AZW3 output, this is used as the publication date if no publication date is available. Use \fB\-\-pubdate\fP to specify the publication date explicitly.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-title
+Imposta su tìtulu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-title\-sort
+Sa versione de su tìtulu de impreare pro s\fB\(aq\fPordinamentu.
+.UNINDENT
+.SH DEPURATZIONE
+.sp
+Optziones pro agiudare in sa depuratzione de sa cunversione
+.INDENT 0.0
+.TP
+.B \-\-debug\-pipeline, \-d
+Save the output from different stages of the conversion pipeline to the specified folder. Useful if you are unsure at which stage of the conversion process a bug is occurring. Use a new, empty folder, as any existing input, parsed, structure and processed sub\-folders in it will be deleted and any existing README.txt file will be overwritten.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-verbose, \-v
+Livellu de detàlliu de sos messàgios. Indica·lu prus bortas pro tènnere prus detàllios. Si l\fB\(aq\fPindicas duas bortas as a tènnere su livellu màssimu de detàlliu, si l\fB\(aq\fPindicas una borta su livellu mèdiu e si non l\fB\(aq\fPindicas su livellu mìnimu.
+.UNINDENT
+.SH AZW4 INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH CHM INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH COMIC INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-colors
+Redui su nùmeru de colores impreados in s\fB\(aq\fPimmàgine. Funtzionat petzi si issèberas su formadu de essida PNG. Est ùtile pro reduire sa mannària de sos documentos. Imposta·lu a zero pro lu disativare. Su valore màssimu est 256. In manera predefinida est disativadu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-comic\-image\-size
+Specify the image size as width x height pixels, for example: 123x321. Normally, an image size is automatically calculated from the output profile, this option overrides it. Note that images are not resized if either dimension of the resized image would be 3000 pixels or larger.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-despeckle
+Abìlita s\fB\(aq\fPoptzione \fB\(dq\fPBoga sas mantzas\fB\(dq\fP\&. Reduit su rùidu a mantzas. Podet aumentare meda su tempus de elaboratzione.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-disable\-trim
+Disabìlita su retàlliu de sas pàginas de sos fumetos. Pro unos cantos fumetos, su retàlliu podet bogare fintzas cuntenutu, e non petzi sos oros.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-add\-comic\-pages\-to\-toc
+Cando cunvertis unu CBC, no annangas a s\fB\(aq\fPìnditze ligàmenes a cada pàgina. Tene contu chi custu bale petzi si s\fB\(aq\fPìnditze tenet prus de una setzione
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-grayscale
+Non cunvertas s\fB\(aq\fPimmàgine in iscala de murros (biancu e nieddu)
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-normalize
+Non normalizes (pro megiorare su cuntrastu) sa gama de colores de sas immàgines. Valore predefinidu: False
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-sharpen
+Disabìlita s\fB\(aq\fPaumentu de sa nidesa.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-aspect\-ratio
+Mantene sas proportziones de s\fB\(aq\fPimmàgine. Su predefinidu est de prènere s\fB\(aq\fPischermu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-landscape
+Don\fB\(aq\fPt split landscape images into two portrait images. Instead, rotate them 90 degrees counterclockwise.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-process
+No àpliches peruna elaboratzione a s\fB\(aq\fPimmàgine
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-sort
+Don\fB\(aq\fPt sort the files found in the comic alphabetically by name. Instead sort them by their modification time as stored in the comic archive, oldest first.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-output\-format
+Su formadu in ue benint cunvertidas sas immàgines de su libru eletrònicu creadu. Podes isperimentare pro bìdere cale formadu ti dat sa mannària e s\fB\(aq\fPaspetu mègius in su dispositivu tuo.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-right2left
+S\fB\(aq\fPimpreat pro sas publicatziones dae dereta a manca, comente sos manga. Faghet partzire sas pàginas orizontales in pàginas verticales dae dereta a manca.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-wide
+Keep aspect ratio and scale image using screen height as image width for viewing in landscape mode. Note that 25 pixels are added to the screen height when calculating the image width, to account for the status bar on some devices. Ignored if \fB\-\-keep\-aspect\-ratio\fP is also set.
+.UNINDENT
+.SH DJVU INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH DOCX INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-docx\-inline\-subsup
+Ammustra su testu in artu e in bassu in manera chi non mudet s\fB\(aq\fPartària de sa lìnia
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-cover
+De sòlitu, si a s\fB\(aq\fPincumintzu de su documentu b\fB\(aq\fPat un\fB\(aq\fPimmàgine manna chi paret una cobertedda, at a èssere bogada dae su documentu e impreada comente cobertedda de su libru eletrònicu creadu. Custa optzione disativat custu cumportamentu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-pagebreaks\-between\-notes
+Do not insert a page break after every footnote or endnote.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH EPUB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH FB2 INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-fb2\-toc
+No insertes un\fB\(aq\fPìnditze a s\fB\(aq\fPincumintzu de su libru
+.UNINDENT
+.SH HTLZ INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH HTML INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-allow\-local\-files\-outside\-root
+De sòlitu, sas risorsas collegadas dae su documentu HTML o dae sos documentos fìgios suos sunt permìtidas petzi si sunt in una sutacartella de su documentu HTML originale. Custa optzione permitit de incluire documentos locales dae cale si siat logu de s\fB\(aq\fPelaboradore tuo. Custu podet èssere unu perìgulu pro sa seguresa si ses cunvertende HTML non fidadu e as intentzione de distribuire su risultadu de sa cunversione.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-breadth\-first
+Sighi sos ligàmenes de sos documentos HTML livellu pro livellu (prima in larghesa). De sòlitu, sunt sighidos prima in profundidade.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-package
+Normally this input plugin re\-arranges all the input files into a standard folder hierarchy. Only use this option if you know what you are doing as it can result in various nasty side effects in the rest of the conversion pipeline. This option is only supported when the input is an OPF file, not an HTML file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-levels
+Nùmeru màssimu de livellos cando si sighint sos ligàmenes in sos documentos HTML. Non podet èssere negativu. 0 cheret nàrrere chi non benit sighidu perunu ligàmene de su documentu HTML printzipale. Su predefinidu est 5.
+.UNINDENT
+.SH LIT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH LRF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH MOBI INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH ODT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH PDB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH PDF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-images
+Non boghes sas immàgines dae su documentu
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-engine
+Su motore PDF de impreare. Est cussigiadu su motore \fB\(dq\fPcalibre\fB\(dq\fP, ca bogat in automàticu sas intestatziones e sos pees de pàgina. Su motore \fB\(dq\fPimages\fB\(dq\fP non bogat testu: imbetzes, trasformat cada pàgina in un\fB\(aq\fPimmàgine, comente si bidet in su PDF. Imprea·lu pro sos libros otentos cun s\fB\(aq\fPiscansione chi non tenent testu, o pro cussos chi non depent cambiare dispositzione. Optziones: calibre, pdftohtml, images
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-regex
+Regular expression to remove lines at the bottom of a page. This tests the last line of a page. If it matches and is removed, the previous line is also tested, so up to two lines at the bottom of a page can be removed. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-skip
+Skip text whose top edge is below the specified vertical position, in pixels, measured from the top of a page. Images are not removed. Negative numbers mean auto\-detect and remove footers, zero means do not remove footers and positive numbers mean remove footers that start below that many pixels from the top of the page. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-regex
+Regular expression to remove lines at the top of a page. This tests the first line of a page. If it matches and is removed, the next line is also tested, so up to two lines at the top of a page can be removed. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-skip
+Skip text whose top edge is above the specified position, in pixels, measured from the top of a page. Images are not removed. Negative numbers mean auto\-detect and remove headers, zero means do not remove headers and positive numbers mean remove headers that appear above that many pixels from the top of the page. Works only with the new PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-image\-size
+Sa mannària, in pixel, de su late prus longu de sas immàgines de sas pàginas. Zero cheret nàrrere chi sa mannària de sas immàgines dipendet dae sa mannària de sas pàginas de su PDF, a 150 pixel pro pòddighe. Funtzionat petzi cun su motore images. Valore predefinidu: 1600
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-unwrap\-factor
+Scale used to determine the length at which a line should be unwrapped. Valid values are a decimal between 0 and 1. With the calibre engine, it is a fraction of the page width, or of the column width on pages split into columns, a line must be longer than this to be joined to the next line. With the pdftohtml engine, it is a position in the distribution of line lengths, with 0.5 being the median. The default is 0.45. Lower it to unwrap shorter lines.
+.UNINDENT
+.SH PML INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH RB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH RTF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-ignore\-wmf
+Lassa a banda sas immàgines WMF imbetzes de las sostituire cun un\fB\(aq\fPimmàgine provisòria.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH RECIPE INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-download\-recipe
+No iscàrrighes dae su serbidore de calibre s\fB\(aq\fPùrtima versione de sas retzetas integradas
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-lrf
+Optimize fetching for subsequent conversion to LRF.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-password
+Crae pro sos sitos chi rechedent s\fB\(aq\fPautenticatzione pro atzèdere a su cuntenutu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-recipe\-specific\-option
+Optziones ispetzìficas de sa retzeta. Sa sintassi est nùmene_optzione:valore. Pro esèmpiu: \fB\-\-recipe\-specific\-option\fP\fB=date:2030\-11\-30\fP\&. Si podet indicare prus bortas pro impostare optziones diferentes. Pro bìdere una lista de totu sas optziones disponìbiles pro una retzeta, imprea \fB\-\-recipe\-specific\-option\fP\fB=list\fP\&.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-test
+Useful for recipe development. Forces max_articles_per_feed to 2 and downloads at most 2 feeds. You can change the number of feeds and articles by supplying optional arguments. For example: \fB\-\-test\fP 3 1 will download at most 3 feeds and only 1 article per feed. Note that the feed limit only restricts which feeds articles are downloaded from. For recipes that specify a list of RSS feeds, every feed in the list is still fetched and parsed.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-username
+Nùmene de utente pro sos sitos chi rechedent s\fB\(aq\fPautenticatzione pro atzèdere a su cuntenutu.
+.UNINDENT
+.SH SNB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH TCR INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH TXT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-formatting\-type
+Formatting used within the document. * auto: Issèbera in automàticu cale elaboratzione de formadu impreare * plain: Chene formadu * heuristic: Imprea critèrios eurìsticos pro determinare sos tìtulos de sos capìtulos, su cursivu, etc. * textile: Imprea su limbàgiu de marcadura Textile * markdown: Imprea su limbàgiu de marcadura Markdown Note that for input files with the extensions .md, .markdown and .textile, the formatting type associated with the extension is always used, regardless of this setting. To treat such a file as plain text, rename it to have the .txt extension. To learn more about Markdown see \%<https://\:daringfireball\:.net/\:projects/\:markdown/>
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-markdown\-extensions
+Enable extensions to Markdown syntax. Extensions are formatting that is not part of the standard Markdown format. The extensions enabled by default: footnotes, tables, toc. The meta extension is always enabled, to read book metadata such as the title and authors from the start of the document. If your document starts with a line such as \fB\(dq\fPNote: Read this first\fB\(dq\fP, put a blank line before it to keep it in the text of the book. To learn more about Markdown extensions, see \%<https://\:python-markdown\:.github\:.io/\:extensions/> This should be a comma separated list of extensions to enable: * abbr: Abbreviatziones * admonition: Suportu pro sos avisos (admonitions) * attr_list: Annanghe atributos a sas etichetas HTML * codehilite: Evidèntzia sa sintassi de su còdighe cun Pygments * def_list: Listas de definitziones * extra: Abìlitat vàrias estensiones comunes * fenced_code: Sintassi alternativa pro sos blocos de còdighe * footnotes: Notas a pee de pàgina * legacy_attrs: Imprea sos atributos de elementu de sas versiones betzas * legacy_em: Imprea sa gestione betza de sos tratigheddos bassos in sas paràulas collegadas * meta: Metadatos in su documentu * nl2br: Trata sas torradas a capu comente interrutziones de lìnia fortzadas * sane_lists: Non permitas de ammisturare tipos de lista diferentes * smarty: Imprea s\fB\(aq\fPanalizadore internu smartypants de Markdown * tables: Suportu pro sas tabellas * toc: Gènera un\fB\(aq\fPìnditze * wikilinks: Ligàmenes in istile wiki
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-paragraph\-type
+Istrutura de sos paràgrafos de cunsiderare. Su valore \fB\(dq\fPoff\fB\(dq\fP est ùtile pro sos documentos cun formadu, comente Markdown o Textile. Sas optziones sunt: * auto: Proa a individuare in automàticu su tipu de paràgrafu * block: Trata una lìnia bòida comente interrutzione de paràgrafu * single: Cunsìdera cada lìnia comente unu paràgrafu * print:  Cunsìdera comente incumintzu de paràgrafu cada lìnia chi incumintzat cun 2 o prus ispàtzios o cun unu caràtere de tabulatzione * unformatted: Sa majoria de sas lìnias tenent interrutziones de lìnia fortzadas, e b\fB\(aq\fPat pagas lìnias bòidas o rientràntzias (o peruna) * off: Non modìfiches s\fB\(aq\fPistrutura de sos paràgrafos
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-spaces
+Normally extra spaces are condensed into a single space. With this option all spaces will be displayed. Do not use this with Markdown that has indented code blocks, as they will no longer be recognized as code.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-in\-remove\-indents
+De sòlitu s\fB\(aq\fPispàtziu in prus a s\fB\(aq\fPincumintzu de sas lìnias benit mantentu. Cun custa optzione at a èssere bogadu.
+.UNINDENT
+.SH AZW3 OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-compress
+Disabìlita sa cumpressione de su cuntenutu de su documentu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Isbòliga su cuntenutu de su documentu AZW3 generadu in sa cartella indicada. In antis su cuntenutu de sa cartella benit iscantzelladu, duncas tene atentzione.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-toc\-at\-start
+Cando annanghes s\fB\(aq\fPìnditze a su libru, annanghe·lu a s\fB\(aq\fPincumintzu de su libru imbetzes de a sa fine. No est cussigiadu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-toc
+No annangas s\fB\(aq\fPìnditze a su libru. Ùtile si su libru tenet giai s\fB\(aq\fPìnditze suo.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefer\-author\-sort
+When present, generate a sort name from the name of each author, such as Doe, Jane for Jane Doe, and use it as the author. The value of the author sort field is not used.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si est indicadu, s\fB\(aq\fPestensione de essida at a chircare de creare un\fB\(aq\fPessida chi sas persones potzant lèghere su prus fàtzile possìbile. Podet non tènnere efetu pro unas cantas estensiones de essida.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-share\-not\-sync
+Abìlita sa cumpartzidura de su cuntenutu de su libru cun Facebook, etc. in su Kindle. ATENTZIONE: si impreas custa funtzionalidade, su libru no at a sincronizare in automàticu s\fB\(aq\fPùrtima positzione de letura in prus dispositivos. Lamenta·ti cun Amazon.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Tìtulu pro cale si siat ìnditze generadu in su testu.
+.UNINDENT
+.SH DOCX OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-docx\-custom\-page\-size
+Mannària personalizada de su documentu. Imprea su formadu largària x artària, pro esèmpiu: \fI123x321\fP pro indicare sa largària e s\fB\(aq\fPartària (in puntos). Custu sostituit cale si siat mannària de pàgina indicada (page\-size).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-cover
+No insertes sa cobertedda de su libru comente immàgine a s\fB\(aq\fPincumintzu de su documentu. Si impreas custa optzione, sa cobertedda de su libru at a èssere iscartada.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-toc
+No insertes s\fB\(aq\fPìnditze comente pàgina a s\fB\(aq\fPincumintzu de su documentu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-notes
+Comente creare sas notas a pee de pàgina e sas notas finales. Cun footnotes benint cunvertidas in notas a pee de pàgina nativas de Word, cun endnotes in notas finales nativas de Word e cun links abarrant comente ligàmenes a su testu de sas notas. Sas notas benint individuadas cun sa marcadura semàntica, si b\fB\(aq\fPest, o si nono cun sos ligàmenes in artu chi puntant a unu testu chi tenet unu ligàmene chi torrat a issos. Su predefinidu est footnotes.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-bottom
+Sa mannària de su màrgine inferiore de sa pàgina, in puntos. Su predefinidu est 72pt. Sostituit s\fB\(aq\fPimpostatzione comuna de su màrgine inferiore de sa pàgina, francu chi custa optzione siat impostada a zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-left
+The size of the left page margin, in pts. Default is 72pt. Overrides the common left page margin setting, unless set to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-right
+Sa mannària de su màrgine de dereta de sa pàgina, in puntos. Su predefinidu est 72pt. Sostituit s\fB\(aq\fPimpostatzione comuna de su màrgine de dereta de sa pàgina, francu chi custa optzione siat impostada a zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-top
+Sa mannària de su màrgine superiore de sa pàgina, in puntos. Su predefinidu est 72pt. Sostituit s\fB\(aq\fPimpostatzione comuna de su màrgine superiore de sa pàgina, francu chi custa optzione siat impostada a zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-size
+Sa mannària de sa pàgina. Su predefinidu est letter. Sas optziones sunt [\fB\(aq\fPa0\fB\(aq\fP, \fB\(aq\fPa1\fB\(aq\fP, \fB\(aq\fPa2\fB\(aq\fP, \fB\(aq\fPa3\fB\(aq\fP, \fB\(aq\fPa4\fB\(aq\fP, \fB\(aq\fPa5\fB\(aq\fP, \fB\(aq\fPa6\fB\(aq\fP, \fB\(aq\fPb0\fB\(aq\fP, \fB\(aq\fPb1\fB\(aq\fP, \fB\(aq\fPb2\fB\(aq\fP, \fB\(aq\fPb3\fB\(aq\fP, \fB\(aq\fPb4\fB\(aq\fP, \fB\(aq\fPb5\fB\(aq\fP, \fB\(aq\fPb6\fB\(aq\fP, \fB\(aq\fPlegal\fB\(aq\fP, \fB\(aq\fPletter\fB\(aq\fP]
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Isbòliga su cuntenutu de su documentu DOCX generadu in sa cartella indicada. In antis su cuntenutu de sa cartella benit iscantzelladu, duncas tene atentzione.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+Mantene sas proportziones de s\fB\(aq\fPimmàgine de sa cobertedda imbetzes de l\fB\(aq\fPistirare pro cobèrrere sa pàgina intrea.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si est indicadu, s\fB\(aq\fPestensione de essida at a chircare de creare un\fB\(aq\fPessida chi sas persones potzant lèghere su prus fàtzile possìbile. Podet non tènnere efetu pro unas cantas estensiones de essida.
+.UNINDENT
+.SH EPUB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-split\-on\-page\-breaks
+Disativa sa partzidura in sas interrutziones de pàgina. De sòlitu, sos documentos de intrada benint partzidos in automàticu in duos documentos in cada interrutzione de pàgina. Gasi s\fB\(aq\fPotenet unu libru eletrònicu de essida chi si podet analizare prus a lestru e cun prus pagu risorsas. Però sa partzidura est lenta e, si su documentu de orìgine tuo cuntenet unu nùmeru meda mannu de interrutziones de pàgina, dias dèpere disativare sa partzidura in sas interrutziones de pàgina.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-flatten
+Custa optzione est netzessària petzi si as intentzione de impreare s\fB\(aq\fPEPUB cun FBReaderJ. Rendet prana s\fB\(aq\fPistrutura de sos documentos in s\fB\(aq\fPEPUB, ponende totu sos documentos in su primu livellu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-inline\-toc
+Insert an inline Table of Contents that will appear as part of the main book content. It is only inserted if the Table of Contents has at least two entries, counting entries at all levels.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-max\-image\-size
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-toc\-at\-end
+Pone s\fB\(aq\fPìnditze insertadu in su testu a sa fine de su libru imbetzes de a s\fB\(aq\fPincumintzu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-version
+Sa versione de su documentu EPUB de generare. EPUB 2 est su prus cumpatìbile; imprea EPUB 3 petzi si ischis chi nde tenes bisòngiu a beru.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful. If the path points to a file, the conversion fails without changing the file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-flow\-size
+Partzi totu sos documentos HTML prus mannos de custa mannària (in KB). Est netzessàriu ca sa majoria de sos leghidores EPUB non resessent a gestire documentos mannos. Su valore predefinidu de 260KB est sa mannària rechesta dae Adobe Digital Editions. Imposta·lu a 0 pro disabilitare sa partzidura basada in sa mannària.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-default\-epub\-cover
+De sòlitu, si su documentu de intrada non tenet cobertedda e tue non nde indicas una, benit generada una cobertedda predefinida cun su tìtulu, sos autores, etc. Custa optzione disabìlitat sa generatzione de custa cobertedda.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-svg\-cover
+No imprees SVG pro sa cobertedda de su libru. Imprea custa optzione si s\fB\(aq\fPEPUB tuo at a èssere impreadu in unu dispositivu chi non suportat SVG, comente s\fB\(aq\fPiPhone o su JetBook Lite. Chene custa optzione, custos dispositivos ant a ammustrare sa cobertedda comente una pàgina bòida.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+Cando impreas una cobertedda SVG, custa optzione faghet adatare sa cobertedda a s\fB\(aq\fPàrea de ischermu disponìbile, mantenende però sas proportziones suas (raportu intre largària e artària). Custu cheret nàrrere chi podent èssere oros biancos a sos costados o in artu e in bassu de s\fB\(aq\fPimmàgine, ma s\fB\(aq\fPimmàgine no at a èssere mai istirada. Chene custa optzione s\fB\(aq\fPimmàgine podet èssere unu pagu istirada, ma no ant a èssere oros.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si est indicadu, s\fB\(aq\fPestensione de essida at a chircare de creare un\fB\(aq\fPessida chi sas persones potzant lèghere su prus fàtzile possìbile. Podet non tènnere efetu pro unas cantas estensiones de essida.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Tìtulu pro cale si siat ìnditze generadu in su testu.
+.UNINDENT
+.SH FB2 OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-fb2\-genre
+Gènere de su libru. Optziones: sf_history, sf_action, sf_epic, sf_heroic, sf_detective, sf_cyberpunk, sf_space, sf_social, sf_horror, sf_humor, sf_fantasy, sf, det_classic, det_police, det_action, det_irony, det_history, det_espionage, det_crime, det_political, det_maniac, det_hard, thriller, detective, prose_classic, prose_history, prose_contemporary, prose_counter, prose_rus_classic, prose_su_classics, love_contemporary, love_history, love_detective, love_short, love_erotica, adv_western, adv_history, adv_indian, adv_maritime, adv_geo, adv_animal, adventure, child_tale, child_verse, child_prose, child_sf, child_det, child_adv, child_education, children, poetry, dramaturgy, antique_ant, antique_european, antique_russian, antique_east, antique_myths, antique, sci_history, sci_psychology, sci_culture, sci_religion, sci_philosophy, sci_politics, sci_business, sci_juris, sci_linguistic, sci_medicine, sci_phys, sci_math, sci_chem, sci_biology, sci_tech, science, comp_www, comp_programming, comp_hard, comp_soft, comp_db, comp_osnet, computers, ref_encyc, ref_dict, ref_ref, ref_guide, reference, nonf_biography, nonf_publicism, nonf_criticism, design, nonfiction, religion_rel, religion_esoterics, religion_self, religion, humor_anecdote, humor_prose, humor_verse, humor, home_cooking, home_pets, home_crafts, home_entertain, home_health, home_garden, home_diy, home_sport, home_sex, home   Abbàida: \%<http://\:www\:.fictionbook\:.org/\:index\:.php/\:Eng:FictionBook_2\:.1_genres> pro una lista cumpleta cun sas descritziones.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si est indicadu, s\fB\(aq\fPestensione de essida at a chircare de creare un\fB\(aq\fPessida chi sas persones potzant lèghere su prus fàtzile possìbile. Podet non tènnere efetu pro unas cantas estensiones de essida.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sectionize
+Indica comente benint creadas sas setziones:  * nothing: Una setzione sola  * files: Una setzione pro cada documentu  * toc: Una setzione pro cada elementu de s\fB\(aq\fPìnditze Si sa generatzione basada in s\fB\(aq\fPìnditze fallit, acontza sas impostatziones de \fB\(dq\fPIndividuatzione de s\fB\(aq\fPistrutura\fB\(dq\fP e/o de \fB\(dq\fPÌnditze\fB\(dq\fP (ativa \fB\(dq\fPFortza s\fB\(aq\fPimpreu de s\fB\(aq\fPìnditze generadu in automàticu\fB\(dq\fP).
+.UNINDENT
+.SH HTML OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Isbòliga su cuntenutu de su documentu ZIP generadu in sa cartella indicada. ATENTZIONE: su cuntenutu de sa cartella at a èssere iscantzelladu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si est indicadu, s\fB\(aq\fPestensione de essida at a chircare de creare un\fB\(aq\fPessida chi sas persones potzant lèghere su prus fàtzile possìbile. Podet non tènnere efetu pro unas cantas estensiones de essida.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-css
+Documentu CSS impreadu pro s\fB\(aq\fPessida imbetzes de su CSS predefinidu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-html
+Modellu impreadu pro generare su cuntenutu HTML de su libru imbetzes de su modellu predefinidu. In formadu Mustache.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-html\-index
+Modellu impreadu pro generare su documentu HTML de ìnditze imbetzes de su modellu predefinidu. In formadu Mustache.
+.UNINDENT
+.SH HTMLZ OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-class\-style
+Comente gestire su CSS cando impreas css\-type = \fB\(aq\fPclass\fB\(aq\fP\&. Su predefinidu est external. external: Imprea unu documentu CSS esternu inline: Imprea un\fB\(aq\fPeticheta <style> in su documentu HTML
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-css\-type
+Indica comente gestire su CSS. Su predefinidu est class. class: Imprea classes CSS inline: Imprea s\fB\(aq\fPatributu style tag: Imprea etichetas HTML cando est possìbile
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-title\-filename
+Cun custa optzione, su nùmene de su documentu HTML in s\fB\(aq\fParchìviu HTMLZ at a èssere basadu in su tìtulu de su libru.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si est indicadu, s\fB\(aq\fPestensione de essida at a chircare de creare un\fB\(aq\fPessida chi sas persones potzant lèghere su prus fàtzile possìbile. Podet non tènnere efetu pro unas cantas estensiones de essida.
+.UNINDENT
+.SH KEPUB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-split\-on\-page\-breaks
+Disativa sa partzidura in sas interrutziones de pàgina. De sòlitu, sos documentos de intrada benint partzidos in automàticu in duos documentos in cada interrutzione de pàgina. Gasi s\fB\(aq\fPotenet unu libru eletrònicu de essida chi si podet analizare prus a lestru e cun prus pagu risorsas. Però sa partzidura est lenta e, si su documentu de orìgine tuo cuntenet unu nùmeru meda mannu de interrutziones de pàgina, dias dèpere disativare sa partzidura in sas interrutziones de pàgina.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful. If the path points to a file, the conversion fails without changing the file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-flow\-size
+Partzi totu sos documentos HTML prus mannos de custa mannària (in KB). Est netzessàriu ca unos cantos dispositivos non resessent a gestire documentos mannos. Imposta·lu a 0 pro disabilitare sa partzidura basada in sa mannària.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-affect\-hyphenation
+Modify how hyphenation is performed for this book. Note that hyphenation does not perform well for all languages, as it depends on the dictionaries present on the device, which are not always of the highest quality. Without this option, the other hyphenation options have no effect.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-disable\-hyphenation
+Override all hyphenation settings in book, forcefully disabling hyphenation completely. Only works if the option to modify hyphenation is also enabled.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-limit\-lines
+Nùmeru màssimu de lìnias sighidas cun divisione in sìllabas.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars
+Minimum word length to hyphenate, in characters. Only works if the option to modify hyphenation is also enabled.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars\-after
+Nùmeru mìnimu de caràteres a pustis de su tratigheddu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars\-before
+Nùmeru mìnimu de caràteres in antis de su tratigheddu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-max\-image\-size
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-prefer\-justification
+Su motore de rapresentatzione KEPUB de su Kobo tenet un\fB\(aq\fPerrore cando sa giustificatzione de su testu est ativada: o non giustìficat bene su testu, o, cando evidèntzias, bi sunt ispàtzios intre partes de testu evidentziadas a curtzu. In manera predefinida, calibre gènerat KEPUB chi èvitant sos ispàtzios in sas evidentziaduras, a dannu de una giustificatzione de su testu peus. Custa optzione fùrriat custu cumpromissu. Imprea custa optzione si impreas sa giustificatzione cando leghes in su dispositivu Kobo tuo.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si est indicadu, s\fB\(aq\fPestensione de essida at a chircare de creare un\fB\(aq\fPessida chi sas persones potzant lèghere su prus fàtzile possìbile. Podet non tènnere efetu pro unas cantas estensiones de essida.
+.UNINDENT
+.SH LIT OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si est indicadu, s\fB\(aq\fPestensione de essida at a chircare de creare un\fB\(aq\fPessida chi sas persones potzant lèghere su prus fàtzile possìbile. Podet non tènnere efetu pro unas cantas estensiones de essida.
+.UNINDENT
+.SH LRF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-enable\-autorotation
+Rotate landscape images 90 degrees counterclockwise if they are wider than the available text area.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header
+Annanghe un\fB\(aq\fPintestatzione cun tìtulu e autore a totu sas pàginas.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header\-format
+Imposta su formadu de s\fB\(aq\fPintestatzione. %a benit sostituidu dae s\fB\(aq\fPautore e %t dae su tìtulu. Su predefinidu est %t by %a
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header\-separation
+Annanghe ispàtziu in prus suta de s\fB\(aq\fPintestatzione. Su predefinidu est 0 pt.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-minimum\-indent
+Rientràntzia mìnima de su paràgrafu (sa rientràntzia de sa prima lìnia de unu paràgrafu) in puntos. Valore predefinidu: 0
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mono\-family
+Sa famìlia de caràteres a ispatziadura fissa de incorporare
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si est indicadu, s\fB\(aq\fPestensione de essida at a chircare de creare un\fB\(aq\fPessida chi sas persones potzant lèghere su prus fàtzile possìbile. Podet non tènnere efetu pro unas cantas estensiones de essida.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-render\-tables\-as\-images
+Custa optzione no at efetu
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sans\-family
+Sa famìlia de caràteres liniares de incorporare
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-serif\-family
+Sa famìlia de caràteres gratziados de incorporare
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-text\-size\-multiplier\-for\-rendered\-tables
+Custa optzione no at efetu
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-wordspace
+Set the space between words in pts. For text larger than 12pt, one quarter of the font size is used instead. Default is 2.5
+.UNINDENT
+.SH MOBI OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-compress
+Disabìlita sa cumpressione de su cuntenutu de su documentu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Isbòliga su cuntenutu de su documentu MOBI generadu in sa cartella indicada. In antis su cuntenutu de sa cartella benit iscantzelladu, duncas tene atentzione.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-file\-type
+In manera predefinida, calibre gènerat documentos MOBI chi cuntenent su formadu betzu MOBI 6. Custu formadu est cumpatìbile cun totu sos dispositivos. Però, si càmbias custa impostatzione, podes nàrrere a calibre de generare documentos MOBI chi cuntenent siat su MOBI 6 siat su formadu nou KF8, o petzi su formadu nou KF8. Su KF8 tenet prus funtzionalidades de su MOBI 6, ma funtzionat petzi cun sos Kindle prus noos. Valores permìtidos: old, both, new
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-ignore\-margins
+Prevent left margins in the input document from being converted to blockquote indentation in the MOBI 6 output. Vertical spacing is still preserved. This option has no effect on the KF8 part of the book.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-keep\-original\-images
+By default calibre converts all images to JPEG format in the output MOBI file. This is for maximum compatibility as some older MOBI viewers have problems with other image formats. This option tells calibre not to do this. Useful if your document contains lots of GIF/PNG images that become very large when converted to JPEG. Note that PNG images are still converted to GIF for Kindle compatibility, which can reduce the number of colors in them to 256 or fewer.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-toc\-at\-start
+Cando annanghes s\fB\(aq\fPìnditze a su libru, annanghe·lu a s\fB\(aq\fPincumintzu de su libru imbetzes de a sa fine. No est cussigiadu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-toc
+No annangas s\fB\(aq\fPìnditze a su libru. Ùtile si su libru tenet giai s\fB\(aq\fPìnditze suo.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-personal\-doc
+Eticheta pro sos documentos MOBI de marcare comente documentos personales. Custa optzione no at efetu in sa cunversione. S\fB\(aq\fPimpreat petzi cando si imbiant documentos MOBI a unu dispositivu. Si su documentu chi ses imbiende tenet s\fB\(aq\fPeticheta indicada, at a èssere marcadu comente documentu personale cando lu imbias a su Kindle. Imprea su valore * pro seletzionare totu sos libros.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefer\-author\-sort
+When present, generate a sort name from the name of each author, such as Doe, Jane for Jane Doe, and use it as the author. The value of the author sort field is not used.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si est indicadu, s\fB\(aq\fPestensione de essida at a chircare de creare un\fB\(aq\fPessida chi sas persones potzant lèghere su prus fàtzile possìbile. Podet non tènnere efetu pro unas cantas estensiones de essida.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-share\-not\-sync
+Abìlita sa cumpartzidura de su cuntenutu de su libru cun Facebook, etc. in su Kindle. ATENTZIONE: si impreas custa funtzionalidade, su libru no at a sincronizare in automàticu s\fB\(aq\fPùrtima positzione de letura in prus dispositivos. Lamenta·ti cun Amazon.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Tìtulu pro cale si siat ìnditze generadu in su testu.
+.UNINDENT
+.SH OEB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si est indicadu, s\fB\(aq\fPestensione de essida at a chircare de creare un\fB\(aq\fPessida chi sas persones potzant lèghere su prus fàtzile possìbile. Podet non tènnere efetu pro unas cantas estensiones de essida.
+.UNINDENT
+.SH PDB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-format, \-f
+Formadu de impreare in su cuntenidore PDB. Sas optziones sunt: doc, ereader, ztxt
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Annanghe s\fB\(aq\fPìnditze a s\fB\(aq\fPincumintzu de su libru.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdb\-output\-encoding
+Indica sa codìfica de sos caràteres de su documentu de essida. Sa codìfica predefinida est cp1252. Abbàida: custa optzione non funtzionat cun totu sos formados.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si est indicadu, s\fB\(aq\fPestensione de essida at a chircare de creare un\fB\(aq\fPessida chi sas persones potzant lèghere su prus fàtzile possìbile. Podet non tènnere efetu pro unas cantas estensiones de essida.
+.UNINDENT
+.SH PDF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-custom\-size
+Mannària personalizada de su documentu. Imprea su formadu largària x artària, pro esèmpiu \fI123x321\fP, pro indicare sa largària e s\fB\(aq\fPartària. Custu sostituit cale si siat mannària de su paperi indicada (paper\-size).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-paper\-size
+The size of the paper. This size will be overridden by a valid custom size or, when the option to use the page size of the output profile is enabled, by the size of a non default output profile. Default is letter. Choices are a0, a1, a2, a3, a4, a5, a6, b0, b1, b2, b3, b4, b5, b6, legal, letter
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-add\-toc
+Annanghe a sa fine de su PDF un\fB\(aq\fPìnditze cun sos nùmeros de pàgina. Est ùtile si cheres imprentare su PDF. Si custu PDF est pensadu pro un\fB\(aq\fPimpreu eletrònicu, imprea imbetzes s\fB\(aq\fPìnditze internu de su PDF (PDF Outline).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-default\-font\-size
+Sa mannària predefinida de sos caràteres (in pixel). Cando sa mannària de base de sos caràteres in sa setzione Aspetu est zero, custu valore s\fB\(aq\fPimpreat comente mannària de base de sos caràteres, est a nàrrere sa mannària de sa parte prus manna de su testu de su documentu. Cando sa mannària de base de sos caràteres est impostada, pro su testu s\fB\(aq\fPimpreat imbetzes cussa.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-template
+An HTML template used to generate sos pees de pàgina on every page. The strings _PAGENUM_, _TITLE_, _AUTHOR_ and _SECTION_ will be replaced by their current values. The cover page, if any, is skipped and not counted, so the first page after it is page 1.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-template
+An HTML template used to generate sas intestatziones on every page. The strings _PAGENUM_, _TITLE_, _AUTHOR_ and _SECTION_ will be replaced by their current values. The cover page, if any, is skipped and not counted, so the first page after it is page 1.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-hyphenate
+Partzi sas paràulas longas a sa fine de sas lìnias. Custu podet dare a su testu un\fB\(aq\fPaspetu prus regulare in su màrgine de dereta. Tene contu chi, segundu sos caràteres impreados, custa optzione podet fàghere chi copiare su testu dae su documentu PDF non funtzionet comente si tocat.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mark\-links
+Ammustra un\fB\(aq\fPoru ruju a inghìriu de totu sos ligàmenes, ùtile pro sa depuratzione.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mono\-family
+Sa famìlia de caràteres impreada pro rapresentare sos caràteres a ispatziadura fissa. Funtzionat petzi si su caràtere est disponìbile in totu su sistema.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mono\-font\-size
+Sa mannària predefinida de sos caràteres pro su testu a ispatziadura fissa (in pixel)
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-no\-cover
+No insertes sa cobertedda de su libru comente immàgine a s\fB\(aq\fPincumintzu de su documentu. Si impreas custa optzione, sa cobertedda de su libru at a èssere iscartada.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-odd\-even\-offset
+Isposta su testu in orizontale de sa distàntzia indicada (in puntos). In sas pàginas dìsparis benit ispostadu a dereta e in sas pàginas paris a manca. Imprea nùmeros negativos pro otènnere s\fB\(aq\fPefetu contràriu. Tene contu chi custa impostatzione benit lassada a banda in sas pàginas in ue sos màrgines sunt prus piticos de sa distàntzia indicada. S\fB\(aq\fPispostamentu si faghet impostende sa CropBox de su PDF, e non totu sos programmas rispetant sa CropBox.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-bottom
+Sa mannària de su màrgine inferiore de sa pàgina, in puntos. Su predefinidu est 72pt. Sostituit s\fB\(aq\fPimpostatzione comuna de su màrgine inferiore de sa pàgina, francu chi custa optzione siat impostada a zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-left
+The size of the left page margin, in pts. Default is 72pt. Overrides the common left page margin setting, unless set to zero. Note that the common left margin is still applied to the body of the text, in addition to this page margin. To have only this page margin, set the common left margin to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-right
+The size of the right page margin, in pts. Default is 72pt. Overrides the common right page margin setting, unless set to zero. Note that the common right margin is still applied to the body of the text, in addition to this page margin. To have only this page margin, set the common right margin to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-top
+Sa mannària de su màrgine superiore de sa pàgina, in puntos. Su predefinidu est 72pt. Sostituit s\fB\(aq\fPimpostatzione comuna de su màrgine superiore de sa pàgina, francu chi custa optzione siat impostada a zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-number\-map
+Acontza sos nùmeros de pàgina, comente bisòngiat. Sa sintassi est un\fB\(aq\fPespressione JavaScript pro su nùmeru de pàgina. Pro esèmpiu, \fB\(dq\fPif (n < 3) 0; else n \- 3;\fB\(dq\fP, in ue n est su nùmeru de sa pàgina atuale.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-numbers
+Add page numbers to the bottom of every page in the generated PDF file, except the cover. If you specify a footer template, it will take precedence over this option.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-sans\-family
+Sa famìlia de caràteres impreada pro rapresentare sos caràteres liniares. Funtzionat petzi si su caràtere est disponìbile in totu su sistema.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-serif\-family
+Sa famìlia de caràteres impreada pro rapresentare sos caràteres gratziados. Funtzionat petzi si su caràtere est disponìbile in totu su sistema.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-standard\-font
+Su tipu de famìlia de caràteres impreadu pro rapresentare sos caràteres pro sos cales no est indicada peruna famìlia de caràteres.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-use\-document\-margins
+Imprea sos màrgines de pàgina indicados in su documentu de intrada cun sas règulas CSS @page. Gasi sos màrgines indicados in sas impostatziones de cunversione ant a èssere lassados a banda. Si su documentu no indicat màrgines de pàgina, s\fB\(aq\fPant a impreare sas impostatziones de cunversione comente alternativa.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+Mantene sas proportziones de sa cobertedda, imbetzes de l\fB\(aq\fPistirare pro prènere sa prima pàgina intrea de su PDF generadu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si est indicadu, s\fB\(aq\fPestensione de essida at a chircare de creare un\fB\(aq\fPessida chi sas persones potzant lèghere su prus fàtzile possìbile. Podet non tènnere efetu pro unas cantas estensiones de essida.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Tìtulu pro s\fB\(aq\fPìnditze generadu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-uncompressed\-pdf
+Gènera unu PDF non cumprimidu, ùtile pro sa depuratzione.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-unit, \-u
+S\fB\(aq\fPunidade de mesura pro sas mannàrias de pàgina. Su predefinidu est inch. Sas optziones sunt millimeter, centimeter, point, inch, pica, didot, cicero, devicepixel Abbàida: custu non sostituit s\fB\(aq\fPunidade de sos màrgines!
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-profile\-size
+Imbetzes de impreare sa mannària de su paperi indicada in sas optziones de essida PDF, imprea una mannària de su paperi chi currispondat a su profilu de essida atuale. Est ùtile si cheres generare unu PDF de lèghere in unu dispositivu ispetzìficu.
+.UNINDENT
+.SH PML OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-full\-image\-depth
+Non reduas sa mannària o sa profundidade de bit de sas immàgines. In manera predefinida, sa mannària e sa profundidade de sas immàgines benint reduidas pro sas aplicatziones chi non resessent a cunvertire sas immàgines pro contu issoro, comente Dropbook.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Annanghe s\fB\(aq\fPìnditze a s\fB\(aq\fPincumintzu de su libru.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pml\-output\-encoding
+Indica sa codìfica de sos caràteres de su documentu de essida. Sa codìfica predefinida est cp1252.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si est indicadu, s\fB\(aq\fPestensione de essida at a chircare de creare un\fB\(aq\fPessida chi sas persones potzant lèghere su prus fàtzile possìbile. Podet non tènnere efetu pro unas cantas estensiones de essida.
+.UNINDENT
+.SH RB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Annanghe s\fB\(aq\fPìnditze a s\fB\(aq\fPincumintzu de su libru.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si est indicadu, s\fB\(aq\fPestensione de essida at a chircare de creare un\fB\(aq\fPessida chi sas persones potzant lèghere su prus fàtzile possìbile. Podet non tènnere efetu pro unas cantas estensiones de essida.
+.UNINDENT
+.SH RTF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si est indicadu, s\fB\(aq\fPestensione de essida at a chircare de creare un\fB\(aq\fPessida chi sas persones potzant lèghere su prus fàtzile possìbile. Podet non tènnere efetu pro unas cantas estensiones de essida.
+.UNINDENT
+.SH SNB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si est indicadu, s\fB\(aq\fPestensione de essida at a chircare de creare un\fB\(aq\fPessida chi sas persones potzant lèghere su prus fàtzile possìbile. Podet non tènnere efetu pro unas cantas estensiones de essida.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-dont\-indent\-first\-line
+Indica si insertare o nono duos caràteres de ispàtziu pro sa rientràntzia de sa prima lìnia de cada paràgrafu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-full\-screen
+Use the full screen size of the output profile instead of the comic screen size as the maximum size of images. Only images larger than the maximum size are shrunk, so depending on the output profile, this can result in smaller images.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-hide\-chapter\-name
+Indica si cuare o nono su tìtulu de cada capìtulu. Ùtile pro s\fB\(aq\fPessida fata de immàgines ebbia (pro esèmpiu, sos fumetos).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-insert\-empty\-line
+Indica si insertare o nono una lìnia bòida intre duos paràgrafos.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-max\-line\-length
+Su nùmeru màssimu de caràteres pro lìnia. Sa lìnia benit partzida in su primu ispàtziu in antis de su valore indicadu. Si non s\fB\(aq\fPagatat perunu ispàtziu, sa lìnia at a èssere partzida in s\fB\(aq\fPispàtziu a pustis e at a èssere prus longa de su valore indicadu. In prus, su mìnimu est de 25 caràteres. Imprea 0 pro disabilitare sa partzidura de sas lìnias.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-output\-encoding
+This option is ignored. SNB files are always encoded in UTF\-8.
+.UNINDENT
+.SH TCR OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si est indicadu, s\fB\(aq\fPestensione de essida at a chircare de creare un\fB\(aq\fPessida chi sas persones potzant lèghere su prus fàtzile possìbile. Podet non tènnere efetu pro unas cantas estensiones de essida.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-tcr\-output\-encoding
+Indica sa codìfica de sos caràteres de su documentu de essida. Sa codìfica predefinida est utf\-8.
+.UNINDENT
+.SH TXT OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-force\-max\-line\-length
+Force splitting on the max\-line\-length value when no space is present. Also allows max\-line\-length to be below the minimum. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Add Table of Contents to beginning of the book. Only works with plain formatting, it is ignored for Markdown and Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-color
+Non boghes su colore de sos caràteres dae s\fB\(aq\fPessida. Est ùtile petzi cando su formadu de essida TXT est impostadu a textile. Textile est s\fB\(aq\fPùnicu formadu chi permitit de impostare su colore de sos caràteres. Si custa optzione no est indicada, su colore de sos caràteres no at a èssere impostadu e s\fB\(aq\fPat a impreare su colore predefinidu de su leghidore (de sòlitu su nieddu).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-image\-references
+Keep image references in Markdown or Textile output. For example, Markdown output can include a reference to an embedded image. Use TXTZ output to package the image files with the text. Plain text does not support image references.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-links
+Do not remove links within the document. This is only useful with Markdown or Textile output because links are always removed with plain text output. With Markdown formatting, only links to external URLs and email addresses are kept, as links to locations inside the document cannot be preserved.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-line\-length
+The maximum number of characters per line. This splits on the first space before the specified value. If no space is found the line will be broken at the space after and will exceed the specified value. Also, there is a minimum of 25 characters. Use 0 to disable line splitting. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-newline, \-n
+Tipu de torrada a capu de impreare. Sas optziones sunt [\fB\(aq\fPold_mac\fB\(aq\fP, \fB\(aq\fPsystem\fB\(aq\fP, \fB\(aq\fPunix\fB\(aq\fP, \fB\(aq\fPwindows\fB\(aq\fP]. Su predefinidu est \fB\(aq\fPsystem\fB\(aq\fP\&. Imprea \fB\(aq\fPold_mac\fB\(aq\fP pro sa cumpatibilidade cun Mac OS 9 e cun sas versiones pretzedentes. Pro macOS imprea \fB\(aq\fPunix\fB\(aq\fP\&. Cun \fB\(aq\fPsystem\fB\(aq\fP s\fB\(aq\fPat a impreare su tipu de torrada a capu de custu sistema operativu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si est indicadu, s\fB\(aq\fPestensione de essida at a chircare de creare un\fB\(aq\fPessida chi sas persones potzant lèghere su prus fàtzile possìbile. Podet non tènnere efetu pro unas cantas estensiones de essida.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-encoding
+Specify the character encoding of the output document. The default is utf\-8. Note that calibre always reads TXTZ files as utf\-8, so use the default for TXTZ files that you want to convert with calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-formatting
+Formadu impreadu in su documentu. * plain: Testu sèmplitze * markdown: Testu in formadu Markdown * textile: Testu in formadu Textile
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-alt\-text\-for\-images
+Replace images with the text from the alt attribute, if any. With Markdown or Textile output, this is ignored if the option to keep image references is specified. With plain text output, which does not support image references, it always applies.
+.UNINDENT
+.SH TXTZ OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-force\-max\-line\-length
+Force splitting on the max\-line\-length value when no space is present. Also allows max\-line\-length to be below the minimum. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Add Table of Contents to beginning of the book. Only works with plain formatting, it is ignored for Markdown and Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-color
+Non boghes su colore de sos caràteres dae s\fB\(aq\fPessida. Est ùtile petzi cando su formadu de essida TXT est impostadu a textile. Textile est s\fB\(aq\fPùnicu formadu chi permitit de impostare su colore de sos caràteres. Si custa optzione no est indicada, su colore de sos caràteres no at a èssere impostadu e s\fB\(aq\fPat a impreare su colore predefinidu de su leghidore (de sòlitu su nieddu).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-image\-references
+Keep image references in Markdown or Textile output. For example, Markdown output can include a reference to an embedded image. Use TXTZ output to package the image files with the text. Plain text does not support image references.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-links
+Do not remove links within the document. This is only useful with Markdown or Textile output because links are always removed with plain text output. With Markdown formatting, only links to external URLs and email addresses are kept, as links to locations inside the document cannot be preserved.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-line\-length
+The maximum number of characters per line. This splits on the first space before the specified value. If no space is found the line will be broken at the space after and will exceed the specified value. Also, there is a minimum of 25 characters. Use 0 to disable line splitting. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-newline, \-n
+Tipu de torrada a capu de impreare. Sas optziones sunt [\fB\(aq\fPold_mac\fB\(aq\fP, \fB\(aq\fPsystem\fB\(aq\fP, \fB\(aq\fPunix\fB\(aq\fP, \fB\(aq\fPwindows\fB\(aq\fP]. Su predefinidu est \fB\(aq\fPsystem\fB\(aq\fP\&. Imprea \fB\(aq\fPold_mac\fB\(aq\fP pro sa cumpatibilidade cun Mac OS 9 e cun sas versiones pretzedentes. Pro macOS imprea \fB\(aq\fPunix\fB\(aq\fP\&. Cun \fB\(aq\fPsystem\fB\(aq\fP s\fB\(aq\fPat a impreare su tipu de torrada a capu de custu sistema operativu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si est indicadu, s\fB\(aq\fPestensione de essida at a chircare de creare un\fB\(aq\fPessida chi sas persones potzant lèghere su prus fàtzile possìbile. Podet non tènnere efetu pro unas cantas estensiones de essida.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-encoding
+Specify the character encoding of the output document. The default is utf\-8. Note that calibre always reads TXTZ files as utf\-8, so use the default for TXTZ files that you want to convert with calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-formatting
+Formadu impreadu in su documentu. * plain: Testu sèmplitze * markdown: Testu in formadu Markdown * textile: Testu in formadu Textile
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-alt\-text\-for\-images
+Replace images with the text from the alt attribute, if any. With Markdown or Textile output, this is ignored if the option to keep image references is specified. With plain text output, which does not support image references, it always applies.
+.UNINDENT
+.SH Author
+Kovid Goyal
+.SH Copyright
+Kovid Goyal
+.\" End of generated man page.

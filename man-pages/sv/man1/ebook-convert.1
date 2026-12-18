@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-CONVERT" "1" "december 04, 2026" "9.20.0" "calibre"
+.TH "EBOOK-CONVERT" "1" "december 18, 2026" "9.21.0" "calibre"
 .SH NAME
 ebook-convert \- ebook-convert
 .INDENT 0.0
@@ -68,10 +68,6 @@ Nedan visas alternativen som är gemensamma för all konvertering, följt av
 alternativen som är specifika för varje inmatnings\- och utmatningsformat.
 .INDENT 0.0
 .IP \(bu 2
-ALTERNATIV FÖR INMATNING
-.IP \(bu 2
-ALTERNATIV FÖR UTMATNING
-.IP \(bu 2
 UTSEENDE OCH KÄNSLA
 .IP \(bu 2
 HEURISTISK BEARBETNING
@@ -84,7 +80,91 @@ INNEHÅLLSFÖRTECKNING
 .IP \(bu 2
 METADATA
 .IP \(bu 2
-FELSÖK
+FELSÖKNING
+.IP \(bu 2
+AZW4 Input Options
+.IP \(bu 2
+CHM Input Options
+.IP \(bu 2
+Comic Input Options
+.IP \(bu 2
+DJVU Input Options
+.IP \(bu 2
+DOCX Input Options
+.IP \(bu 2
+EPUB Input Options
+.IP \(bu 2
+FB2 Input Options
+.IP \(bu 2
+HTLZ Input Options
+.IP \(bu 2
+HTML Input Options
+.IP \(bu 2
+LIT Input Options
+.IP \(bu 2
+LRF Input Options
+.IP \(bu 2
+MOBI Input Options
+.IP \(bu 2
+ODT Input Options
+.IP \(bu 2
+PDB Input Options
+.IP \(bu 2
+PDF Input Options
+.IP \(bu 2
+PML Input Options
+.IP \(bu 2
+RB Input Options
+.IP \(bu 2
+RTF Input Options
+.IP \(bu 2
+Recipe Input Options
+.IP \(bu 2
+SNB Input Options
+.IP \(bu 2
+TCR Input Options
+.IP \(bu 2
+TXT Input Options
+.IP \(bu 2
+AZW3 Output Options
+.IP \(bu 2
+DOCX Output Options
+.IP \(bu 2
+EPUB Output Options
+.IP \(bu 2
+FB2 Output Options
+.IP \(bu 2
+HTML Output Options
+.IP \(bu 2
+HTMLZ Output Options
+.IP \(bu 2
+KEPUB Output Options
+.IP \(bu 2
+LIT Output Options
+.IP \(bu 2
+LRF Output Options
+.IP \(bu 2
+MOBI Output Options
+.IP \(bu 2
+OEB Output Options
+.IP \(bu 2
+PDB Output Options
+.IP \(bu 2
+PDF Output Options
+.IP \(bu 2
+PML Output Options
+.IP \(bu 2
+RB Output Options
+.IP \(bu 2
+RTF Output Options
+.IP \(bu 2
+SNB Output Options
+.IP \(bu 2
+TCR Output Options
+.IP \(bu 2
+TXT Output Options
+.IP \(bu 2
+TXTZ Output Options
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -111,99 +191,23 @@ Ange utmatningsprofilen. Utmatningsprofilen talar om för konverteringssystemet 
 .B \-\-version
 visa programmets versionsnummer och avsluta
 .UNINDENT
-.SH ALTERNATIV FÖR INMATNING
-.sp
-Alternativ som styr bearbetningen av inmatningsfilen i mobi\-format
-.INDENT 0.0
-.TP
-.B \-\-input\-encoding
-Ange teckenkodning för inmatningsdokumentet. Om alternativet anges åsidosätter det eventuell teckenkodning som dokumentet självt anger. Särskilt användbart för dokument som inte deklarerar en kodning eller som har felaktiga kodningsdeklarationer.
-.UNINDENT
-.SH ALTERNATIV FÖR UTMATNING
-.sp
-Alternativ för att anpassa bearbetningen av utmatning epub
-.INDENT 0.0
-.TP
-.B \-\-dont\-split\-on\-page\-breaks
-Inaktivera delning vid sidbrytningar. Normalt delas inmatningsfilen automatiskt vid varje sidbrytning i två filer. Detta ger en utmatad e\-bok som kan analyseras snabbare och med mindre resurser. Att dela är dock långsamt och om din källfil innehåller ett mycket stort antal sidbrytningar bör du inaktivera delning vid sidbrytning.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-flatten
-Det här alternativet behövs endast om du tänker använda EPUB:en med FBReaderJ. Det plattar ut filsystemet inuti EPUB:en och placerar alla filer i den översta nivån.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-inline\-toc
-Infoga en inbäddad innehållsförteckning som visas som en del av bokens innehåll.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-max\-image\-size
-Maximal bildstorlek (bredd x höjd). Ett värde på profile betyder att du använder skärmstorleken från utmatningsprofilen. Ett värde på none betyder att ingen maximal storlek har angetts. Till exempel kommer ett värde på 100x200 att göra att alla bilder ändras så att deras bredd inte är mer än 100 pixlar och deras höjd inte är mer än 200 pixlar. Observera att detta endast påverkar storleken på själva bildfilerna. Vilken bild som helst kan renderas i en annan storlek beroende på formgivningen som tillämpas på den i dokumentet.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-toc\-at\-end
-Placera den inbäddade innehållsförteckningen i slutet av boken i stället för i början.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-version
-Versionen av EPUB\-filen som ska skapas. EPUB 2 är den mest kompatibla, använd endast EPUB 3 om du vet att du faktiskt behöver det.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-extract\-to
-Extrahera innehållet i den genererade boken till den angivna mappen. Innehållet i mappen tas först bort, så var försiktig.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-flow\-size
-Dela alla HTML\-filer som överskrider den här storleken (i kB). Detta är nödvändigt eftersom de flesta EPUB\-läsenheter inte kan hantera stora filer. Standardvärdet 260KB är den storlek som krävs för Adobe Digital Editions. Ange 0 för att inaktivera storleksbaserad uppdelning.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-no\-default\-epub\-cover
-Om inmatningsfilen inte har något omslag och du inte anger något genereras normalt ett standardomslag med titeln, författarna med mera. Det här alternativet inaktiverar genereringen av detta omslag.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-no\-svg\-cover
-Använd inte SVG\-grafik till omslag. Använd om din EPUB\-fil kommer att användas på enheter som inte stöder SVG, t.ex. iPhone och JetBook Lite. Om det här alternativet inte väljs, kommer dessa enheter att visa ett tomt omslag.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-preserve\-cover\-aspect\-ratio
-När man använder ett SVG\-omslag kommer det här alternativet att få omslaget att skalas om för att täcka det tillgängliga skärmområdet, men bevarar fortfarande dess bildförhållande (förhållandet mellan bredd och höjd). Det innebär att det kan finnas vita kanter på sidorna eller på toppen och botten av bilden, men bilden kommer aldrig att förvrängas. Om det här alternativet inaktiveras, kan bilden bli en aning förvrängd, men det kommer inte finnas några ramar.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-pretty\-print
-Om detta anges försöker utmatningsinsticksmodulen skapa utmatning som är så lättläst för människor som möjligt. Det kanske inte har någon effekt för vissa utmatningsinsticksmoduler.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-toc\-title
-Titel för genererad inbäddad innehållsförteckning.
-.UNINDENT
 .SH UTSEENDE OCH KÄNSLA
 .sp
 Alternativ för att anpassa utmatningens utseende och känsla
 .INDENT 0.0
 .TP
 .B \-\-asciiize
-Translitterera Unicode\-tecken till en ASCII\-representation. Används med försiktighet, eftersom detta kommer att ersätta Unicode\-tecken med ASCII. Det kommer till exempel att ersätta \fB\(dq\fPPelé\fB\(dq\fP med \fB\(dq\fPPele\fB\(dq\fP\&. Observera också att i fall där det finns flera representationer av ett tecken (exempelvis tecken som delas av kinesiska och japanska) kommer representationen baserad på det aktuella calibre\-gränssnittsspråket att användas.
+Translitterera Unicode\-tecken till ASCII. Använd alternativet med försiktighet eftersom Unicode\-tecken ersätts med ASCII\-tecken. Till exempel ersätts ”Pelé” med ”Pele”. Bara texten translittereras. Attributvärden som länkmål och id:n lämnas oförändrade. När ett tecken kan återges på flera sätt, till exempel om det förekommer i både kinesiska och japanska, avgör det aktuella gränssnittsspråket i calibre vilken form som används.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-base\-font\-size
-The base font size in pts. All font sizes in the produced book will be rescaled based on this size. By choosing a larger size you can make the fonts in the output bigger and vice versa. By default, when the value is zero, the base font size is chosen based on the output profile you chose, except for PDF output, where the default font size from the PDF output options is used.
+Grundteckenstorleken i punkter. Alla teckenstorlekar i den konverterade boken skalas om utifrån den. Ett större värde ger större text och ett mindre värde ger mindre text. Standardvärdet är noll. Då hämtas grundteckenstorleken från den valda utmatningsprofilen. Vid PDF\-utmatning hämtas den i stället från standardteckenstorleken i PDF\-inställningarna.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-change\-justification
-Ändra textjusteringen. Värdet \fB\(dq\fPleft\fB\(dq\fP konverterar all marginaljusterad text i källan till vänsterjusterad text (dvs. inte marginaljusterad). Värdet \fB\(dq\fPjustify\fB\(dq\fP marginaljusterar all text som inte redan är marginaljusterad. Värdet \fB\(dq\fPoriginal\fB\(dq\fP (standard) ändrar inte justeringen i källfilen. Observera att endast vissa utmatningsformat stöder marginaljustering.
+Change text justification. A value of \fB\(dq\fPleft\fB\(dq\fP converts all justified text in the source to left aligned (i.e. unjustified) text. A value of \fB\(dq\fPjustify\fB\(dq\fP converts all left aligned text to justified. Text with other alignments, such as centered or right aligned text, is not changed. A value of \fB\(dq\fPoriginal\fB\(dq\fP (the default) does not change justification in the source file. Note that only some output formats support justification.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -243,12 +247,12 @@ Mappning från CSS\-teckensnittsnamn till teckenstorlekar i punkter. En exempeli
 .INDENT 0.0
 .TP
 .B \-\-insert\-blank\-line
-Infoga en tom rad mellan stycken. Fungerar inte om källfilen inte använder stycken (<p>\- eller <div>\-taggar).
+Infoga en tom rad mellan stycken. Styckenas inre marginaler och kantlinjer upptill och nedtill tas bort. Funktionen kräver att källfilen använder stycken (<p>\- eller <div>\-taggar).
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-insert\-blank\-line\-size
-Ställ in höjden på de infogade tomma raderna (i em). Höjden på raderna mellan styckena kommer att vara det dubbla av det här värdet.
+Ange höjden på de tomma rader som infogas (i em). Värdet används för varje styckes övre och undre marginal. Eftersom intilliggande styckens marginaler normalt sammanfaller blir avståndet mellan styckena oftast det värde som anges här.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -263,27 +267,27 @@ Radhöjden i punkter. Styr avståndet mellan på varandra följande textrader. G
 .INDENT 0.0
 .TP
 .B \-\-linearize\-tables
-Vissa dåligt utformade dokument använder tabeller för att styra textens layout på sidan. Vid konvertering får dessa dokument ofta text som går utanför sidan och andra visningsfel. Det här alternativet extraherar innehållet från tabellerna och presenterar det i löpande ordning.
+I vissa dokument används tabeller för att styra textens placering på sidan. Vid konvertering kan det göra att texten hamnar utanför sidan eller att andra visningsfel uppstår. Det här alternativet hämtar innehållet från tabellerna och visar det i en följd. I MOBI\-filer påverkas bara den äldre MOBI 6\-delen. Tabellerna bevaras i den nyare KF8\-delen. Välj AZW3 som utmatningsformat om du vill visa tabellinnehållet i en följd även i KF8\-böcker.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-margin\-bottom
-Ställ in nedre marginalen i punkter. Standard är 5.0. Om du ställer in det här till mindre än noll kommer ingen marginal att ställas in (marginalinställningen i originaldokumentet bevaras). Observera: Sidorienterade format som PDF och DOCX har egna marginalinställningar som har företräde.
+Ange den nedre marginalen i punkter. Standardvärdet är 5.0. Ett negativt värde bevarar marginalen i originaldokumentet. Sidbaserade format som PDF och DOCX har egna marginalinställningar som har företräde.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-margin\-left
-Ställ in vänstra marginalen i punkter. Standard är 5.0. Om du ställer in det här till mindre än noll kommer ingen marginal att ställas in (marginalinställningen i originaldokumentet bevaras). Observera: Sidorienterade format som PDF och DOCX har egna marginalinställningar som har företräde.
+Ange vänstermarginalen i punkter. Standardvärdet är 5.0. Ett negativt värde bevarar marginalen i originaldokumentet. Sidbaserade format som PDF och DOCX har egna marginalinställningar som har företräde. Vid utmatning till PDF tillämpas dock den här marginalen på texten utöver sidmarginalen i PDF\-filen.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-margin\-right
-Ställ in högra marginalen i punkter. Standard är 5.0. Om du ställer in det här till mindre än noll kommer ingen marginal att ställas in (marginalinställningen i originaldokumentet bevaras). Observera: Sidorienterade format som PDF och DOCX har egna marginalinställningar som har företräde.
+Ange högermarginalen i punkter. Standardvärdet är 5.0. Ett negativt värde bevarar marginalen i originaldokumentet. Sidbaserade format som PDF och DOCX har egna marginalinställningar som har företräde. Vid utmatning till PDF tillämpas dock den här marginalen på texten utöver sidmarginalen i PDF\-filen.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-margin\-top
-Ställ in övre marginalen i punkter. Standard är 5.0. Om du ställer in det här till mindre än noll kommer ingen marginal att ställas in (marginalinställningen i originaldokumentet bevaras). Observera: Sidorienterade format som PDF och DOCX har egna marginalinställningar som har företräde.
+Ange den övre marginalen i punkter. Standardvärdet är 5.0. Ett negativt värde bevarar marginalen i originaldokumentet. Sidbaserade format som PDF och DOCX har egna marginalinställningar som har företräde.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -293,17 +297,17 @@ Minsta radavståndet, i procent av elementets beräknade teckensnittsstorlek. ca
 .INDENT 0.0
 .TP
 .B \-\-remove\-paragraph\-spacing
-Ta bort avstånd mellan stycken. Drar även in första raden på det nya stycket med 1,5 em. Borttagning av avstånd fungerar inte om källfilen inte använder stycken (<p>\- eller <div>\-taggar).
+Ta bort avståndet mellan stycken. Den första raden i varje stycke får också ett indrag på 1,5 em, utom i centrerade och högerjusterade stycken. Även styckenas inre marginaler och kantlinjer upptill och nedtill tas bort. Funktionen kräver att källfilen använder stycken (<p>\- eller <div>\-taggar).
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-remove\-paragraph\-spacing\-indent\-size
-När calibre tar bort tomma rader mellan stycken, anger det automatiskt ett styckeindrag, för att se till att styckeindelningen syns tydligt. Det här alternativet bestämmer bredden för indraget (i em). Om du anger ett negativt värde kommer indraget som anges i inmatningsdokumentet användas, det vill säga, calibre ändrar inte indraget.
+När calibre tar bort tomma rader mellan stycken läggs ett indrag automatiskt till för att göra det lätt att skilja styckena åt. Det här alternativet styr indragets bredd i em. Ett negativt värde bevarar indraget i inmatningsdokumentet. Vid utmatning till vanlig text (TXT) får styckena alltid ett indrag med ett tabbtecken, oavsett den här inställningen.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-smarten\-punctuation
-Konvertera vanliga citattecken, bindestreck och ellipser till deras typografiskt korrekta motsvarigheter. För detaljer, se: \%<https://\:daringfireball\:.net/\:projects/\:smartypants>\&.
+Ersätt vanliga citattecken, streck och tre punkter i följd med deras typografiska motsvarigheter. Läs mer här: \%<https://\:daringfireball\:.net/\:projects/\:smartypants>\&.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -323,59 +327,55 @@ Sökväg till en fil som innehåller regler för att omvandla HTML i den här bo
 .INDENT 0.0
 .TP
 .B \-\-unsmarten\-punctuation
-Konvertera typografiska citattecken, streck och ellipser till deras enkla motsvarigheter.
+Ersätt typografiska citattecken, streck och uteslutningstecken med deras motsvarigheter i ren text.
 .UNINDENT
 .SH HEURISTISK BEARBETNING
 .sp
-Ändra dokumenttexten och strukturen med vanliga mönster. Inaktiverad som standard. Använd \-\-enable\-heuristics för att aktivera. Individuella åtgärder kan inaktiveras med alternativen \-\-disable\-
-.nf
-*
-.fi
-\&.
+Ändra dokumenttexten och strukturen med vanliga mönster. Inaktiverad som standard. Använd \fB\-\-enable\-heuristics\fP för att aktivera. Individuella åtgärder kan inaktiveras med alternativen \fB\-\-disable\-*\fP\&.
 .INDENT 0.0
 .TP
 .B \-\-disable\-dehyphenate
-Analysera avstavade ord i hela dokumentet. Själva dokumentet används som en ordbok för att avgöra om bindestreck ska behållas eller tas bort.
+Inaktivera följande åtgärd: Analysera avstavade ord i hela dokumentet. Själva dokumentet används som en ordbok för att avgöra om bindestreck ska behållas eller tas bort.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-delete\-blank\-paragraphs
-Ta bort tomma stycken från dokumentet när de förekommer mellan vartannat stycke
+Inaktivera följande åtgärd: Ta bort tomma stycken från dokumentet när de förekommer mellan vartannat stycke
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-fix\-indents
-Omvandla indrag som skapats med flera entiteter för fasta blanksteg till CSS\-indrag.
+Inaktivera följande åtgärd: Omvandla indrag som skapats med flera entiteter för fasta blanksteg till CSS\-indrag.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-format\-scene\-breaks
-Centrera vänsterjusterade scenbrytningsmarkörer. Ersätt mjuka scenbrytningar som består av flera tomma rader med horisontella linjer.
+Inaktivera följande åtgärd: Centrera vänsterjusterade scenbrytningsmarkörer. Ersätt mjuka scenbrytningar som består av flera tomma rader med horisontella linjer.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-italicize\-common\-cases
-Leta efter vanliga ord och mönster som anger kursiv stil och kursivera dem.
+Inaktivera följande åtgärd: Leta efter vanliga ord och mönster som anger kursiv stil och kursivera dem.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-markup\-chapter\-headings
-Identifiera oformaterade kapitelrubriker och underrubriker. Ändra dem till h2\- och h3\-taggar. Inställningen skapar inte någon innehållsförteckning, men kan användas tillsammans med strukturdetektering för att skapa en.
+Inaktivera följande åtgärd: Identifiera oformaterade kapitelrubriker och underrubriker. Ändra dem till h2\- och h3\-taggar. Inställningen skapar inte någon innehållsförteckning, men kan användas tillsammans med strukturdetektering för att skapa en.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-renumber\-headings
-Letar efter förekomster av sekventiella <h1>\- eller <h2>\-taggar. Taggarna numreras om för att förhindra uppdelning i mitten av kapitelrubrikerna.
+Inaktivera följande åtgärd: Letar efter förekomster av sekventiella <h1>\- eller <h2>\-taggar. Taggarna numreras om för att förhindra uppdelning i mitten av kapitelrubrikerna.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-unwrap\-lines
-Ta bort radbrytningar med hjälp av skiljetecken och andra formateringsledtrådar.
+Inaktivera följande åtgärd: Ta bort radbrytningar med hjälp av skiljetecken och andra formateringsledtrådar.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-enable\-heuristics
-Aktivera heuristisk bearbetning. Det här alternativet måste ställas in för att någon heuristisk bearbetning ska kunna äga rum.
+Aktivera heuristisk bearbetning. Det här alternativet måste vara aktiverat för att någon heuristisk bearbetning ska utföras. Varje HTML\-fil i boken kontrolleras för sig. Filer med färre än 50 ord hoppas över även i längre böcker.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -389,11 +389,11 @@ Ersätt scenbrytningar med den angivna texten. Som standard används texten frå
 .UNINDENT
 .SH SÖK OCH ERSÄTT
 .sp
-Ändra dokumenttexten och strukturen med användardefinierade mönster.
+Ändra dokumentets text och struktur med hjälp av egna mönster. Först körs reglerna från \fB\-\-search\-replace\fP i den ordning de står i filen. Därefter körs de numrerade reglerna i ordningen 3, 2, 1, oavsett var de står på kommandoraden. Varje regel tillämpas på resultatet av de föregående reglerna.
 .INDENT 0.0
 .TP
 .B \-\-search\-replace
-Sökvägen till en fil som innehåller reguljära uttryck för att söka och ersätta. Filen måste innehålla alternerande rader av reguljära uttryck följt av ersättande mönster (vilket kan vara en tom rad). Det reguljära uttrycket ska vara i Python\-regex\-syntax och filen måste vara UTF\-8\-kodad.
+Sökväg till en fil med reguljära uttryck för sökning och ersättning. Varje reguljärt uttryck ska stå på en egen rad, följt av ersättningsmönstret på nästa rad. Ersättningsraden kan vara tom. Tomma rader där ett reguljärt uttryck förväntas ignoreras. Uttrycken ska följa Pythons syntax för reguljära uttryck och filen ska vara UTF\-8\-kodad.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -431,12 +431,12 @@ Anpassa automatisk identifiering av dokumentets struktur.
 .INDENT 0.0
 .TP
 .B \-\-add\-alt\-text\-to\-img
-När en <img>\-tagg inte har något alt\-attribut, kontrollera den associerade bildfilen för metadata som anger alternativtext och använd den för att fylla i alt\-attributet. Alt\-attributet förbättrar tillgängligheten genom att tillhandahålla textbeskrivningar för användare som inte kan se eller tolka visuellt innehåll fullt ut.
+Om en <img>\-tagg saknar alt\-attribut söker calibre efter alternativtext i bildfilens metadata och använder den för att fylla i attributet. Attributet förbättrar tillgängligheten genom att ge en textbeskrivning till den som inte kan se bilden eller har svårt att tolka den.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-chapter
-Ett XPath\-uttryck för att identifiera kapitelrubrikerna. Standard är att betrakta <h1>\- eller <h2>\-taggar som innehåller orden \fB\(dq\fPchapter\fB\(dq\fP, \fB\(dq\fPbook\fB\(dq\fP, \fB\(dq\fPsection\fB\(dq\fP, \fB\(dq\fPprologue\fB\(dq\fP, \fB\(dq\fPepilogue\fB\(dq\fP eller \fB\(dq\fPpart\fB\(dq\fP som kapitelrubriker samt alla taggar som har class=\fB\(dq\fPchapter\fB\(dq\fP\&. Uttrycket som används måste utvärderas till en lista med element. För att inaktivera kapitelidentifiering, använd uttrycket \fB\(dq\fP/\fB\(dq\fP\&. Se XPath\-handledningen i användarmanualen för calibre för ytterligare hjälp med att använda den här funktionen.
+Ett XPath\-uttryck för att identifiera kapitelrubriker. Som standard räknas <h1>\- och <h2>\-taggar som innehåller något av de hela orden \fB\(dq\fPchapter\fB\(dq\fP, \fB\(dq\fPbook\fB\(dq\fP, \fB\(dq\fPsection\fB\(dq\fP, \fB\(dq\fPprolog\fB\(dq\fP, \fB\(dq\fPprologue\fB\(dq\fP, \fB\(dq\fPepilogue\fB\(dq\fP eller \fB\(dq\fPpart\fB\(dq\fP som kapitelrubriker. Detsamma gäller alla taggar med class=\fB\(dq\fPchapter\fB\(dq\fP\&. Uttrycket måste ge en lista med element. Använd uttrycket \fB\(dq\fP/\fB\(dq\fP för att inaktivera kapitelidentifieringen. Mer hjälp finns i XPath\-handledningen i calibres användarhandbok.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -446,7 +446,7 @@ Ange hur identifierade kapitel ska markeras. Värdet \fB\(dq\fPpagebreak\fB\(dq\
 .INDENT 0.0
 .TP
 .B \-\-disable\-remove\-fake\-margins
-Vissa dokument anger sidmarginaler genom att ange en vänster\- och högermarginal på varje enskilt stycke. calibre kommer att försöka identifiera och ta bort dessa marginaler. Ibland kan detta orsaka avlägsnande av marginaler som inte borde ha tagits bort. I detta fall kan du inaktivera borttagning.
+Inaktivera följande åtgärd: I vissa dokument anges sidmarginalerna som vänster\- och högermarginaler för varje enskilt stycke. calibre försöker identifiera och ta bort dessa marginaler. Om även marginaler som ska vara kvar tas bort kan du stänga av funktionen.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -456,12 +456,12 @@ Infoga bokens metadata i början av boken. Används om din läsenhet inte kan vi
 .INDENT 0.0
 .TP
 .B \-\-page\-breaks\-before
-Ett XPath\-uttryck. Sidbrytningar infogas före de angivna elementen. För att inaktivera använd uttrycket: /
+Ett XPath\-uttryck. Sidbrytningar infogas före de angivna elementen. Ingen sidbrytning infogas före en <h1>\- eller <h2>\-tagg som följer direkt efter en annan <h1>\- eller <h2>\-tagg med bara blanktecken emellan. Använd uttrycket / för att inaktivera funktionen.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-prefer\-metadata\-cover
-Använd omslaget som upptäckts från källfilen framför det angivna omslaget.
+Använd omslaget från källfilen om det hittas, i stället för det angivna omslaget.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -471,7 +471,7 @@ Ta bort den första bilden från den inmatade e\-boken. Praktiskt om inmatningsd
 .INDENT 0.0
 .TP
 .B \-\-start\-reading\-at
-Ett XPath\-uttryck för att identifiera platsen i dokumentet där läsningen ska börja. Vissa program för e\-böcker (framför allt Kindle) använder den här platsen som positionen där boken ska öppnas. Se XPath\-handledningen i användarmanualen för calibre för ytterligare hjälp med att använda den här funktionen.
+Ett XPath\-uttryck som identifierar var i dokumentet läsningen ska börja. Vissa e\-bokläsare, framför allt Kindle, öppnar boken på den platsen. Mer hjälp finns i XPath\-handledningen i calibres användarhandbok.
 .UNINDENT
 .SH INNEHÅLLSFÖRTECKNING
 .sp
@@ -484,22 +484,22 @@ När du skapar en innehållsförteckning från länkar i inmatningsdokumentet, t
 .INDENT 0.0
 .TP
 .B \-\-level1\-toc
-XPath\-uttryck som anger alla taggar som ska läggas till i innehållsförteckningen på nivå ett. Om detta anges har det företräde framför andra former av automatisk upptäckt. Se XPath\-handledningen i användarmanualen för calibre för exempel.
+Ett XPath\-uttryck som anger vilka taggar som ska tas med på första nivån i innehållsförteckningen. Om du anger ett uttryck har det företräde framför andra metoder för automatisk identifiering. Exempel finns i XPath\-handledningen i calibres användarhandbok.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-level2\-toc
-XPath\-uttryck som anger alla taggar som ska läggas till i innehållsförteckningen på nivå två. Varje post läggs till under föregående nivå ett\-post. Se XPath\-handledningen i användarmanualen för calibre för exempel.
+Ett XPath\-uttryck som anger vilka taggar som ska tas med på andra nivån i innehållsförteckningen. Varje post läggs under närmast föregående post på första nivån. Exempel finns i XPath\-handledningen i calibres användarhandbok.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-level3\-toc
-XPath\-uttryck som anger alla taggar som ska läggas till i innehållsförteckningen på nivå tre. Varje post läggs till under föregående nivå två\-post. Se XPath\-handledningen i användarmanualen för calibre för exempel.
+Ett XPath\-uttryck som anger vilka taggar som ska tas med på tredje nivån i innehållsförteckningen. Varje post läggs under närmast föregående post på andra nivån. Exempel finns i XPath\-handledningen i calibres användarhandbok.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-toc\-links
-Högst antal länkar för att infoga i innehållsförteckningen. Ställ in till 0 för att inaktivera. Standard är: 50. Länkarna läggs endast till innehållsförteckningen om antalet identifierade kapitel är lägre än tröskelvärdet.
+Högsta antal länkar att lägga till i innehållsförteckningen. Ett positivt värde begränsar antalet länkar. Noll tillåter ett obegränsat antal. Sätt tröskelvärdet för kapitel till noll för att hoppa över länkinsamlingen. Standard: 50. Länkar läggs bara till om antalet identifierade kapitel är lägre än tröskelvärdet.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -514,12 +514,12 @@ Ta bort poster från innehållsförteckningen vilkas titlar matchar det angivna 
 .INDENT 0.0
 .TP
 .B \-\-toc\-threshold
-Om färre än detta antal kapitel upptäcks läggs länkar till i innehållsförteckningen. Standard: 6
+Om färre kapitel än det här antalet läggs till i innehållsförteckningen kompletteras den med länkar. Om identifierade kapitel inte läggs till i innehållsförteckningen räknas antalet som noll. Standardvärde: 6
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-use\-auto\-toc
-Om källfilen redan har en innehållsförteckning, används normalt denna i stället för den automatiskt genererade. Med det här alternativet används alltid den automatiskt genererade.
+Om källfilen redan har en innehållsförteckning används den normalt i stället för den automatiskt skapade. Med det här alternativet används den automatiskt skapade innehållsförteckningen, utom när den har färre än två poster och originalet har fler än två poster.
 .UNINDENT
 .SH METADATA
 .sp
@@ -597,7 +597,7 @@ Ange taggarna för boken. Ska vara en kommaseparerad lista.
 .INDENT 0.0
 .TP
 .B \-\-timestamp
-Ange bokens tidsstämpel (används inte längre någonstans)
+Ange bokens tidsstämpel. Vid utmatning till MOBI och AZW3 används tidsstämpeln som utgivningsdatum om ett sådant saknas. Använd \fB\-\-pubdate\fP för att ange utgivningsdatumet uttryckligen.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -609,18 +609,1150 @@ Ange titeln.
 .B \-\-title\-sort
 Versionen av titeln som ska användas för sortering.
 .UNINDENT
-.SH FELSÖK
+.SH FELSÖKNING
 .sp
 Alternativ som hjälper dig att felsöka konverteringen
 .INDENT 0.0
 .TP
 .B \-\-debug\-pipeline, \-d
-Spara utmatning från olika stadier av konverteringsprocessen till den angivna mappen. Användbart om du är osäker på i vilket skede av konverteringsprocessen ett problem inträffar.
+Spara resultatet från konverteringens olika steg i den angivna mappen. Det är användbart om du är osäker på i vilket steg ett fel uppstår. Använd en ny, tom mapp. Om undermapparna input, parsed, structure eller processed redan finns där raderas de och en eventuell README.txt skrivs över.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-verbose, \-v
 Detaljnivå. Ange flera gånger för högre detaljnivå. Två gånger ger full detaljnivå, en gång medelhög detaljnivå och noll gånger lägsta detaljnivå.
+.UNINDENT
+.SH AZW4 INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Ange inmatningsdokumentets teckenkodning. Den här inställningen har företräde framför den kodning som anges i själva dokumentet. Det är särskilt användbart när uppgiften om teckenkodning saknas eller är felaktig. Inställningen ignoreras för TXTZ\-filer, som alltid läses som UTF\-8.
+.UNINDENT
+.SH CHM INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Ange inmatningsdokumentets teckenkodning. Den här inställningen har företräde framför den kodning som anges i själva dokumentet. Det är särskilt användbart när uppgiften om teckenkodning saknas eller är felaktig. Inställningen ignoreras för TXTZ\-filer, som alltid läses som UTF\-8.
+.UNINDENT
+.SH COMIC INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-colors
+Minska antalet färger som används i bilden. Detta fungerar bara om du väljer PNG\-utmatningsformatet. Det är användbart för att minska filstorlekarna. Ställ in på noll för att stänga av. Högsta värde är 256. Funktionen är avstängd som standard.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-comic\-image\-size
+Ange bildstorleken som bredd x höjd i pixlar, till exempel 123x321. Detta ersätter den storlek som normalt beräknas automatiskt utifrån utmatningsprofilen. Bildens storlek ändras inte om den nya bredden eller höjden skulle bli 3\ 000 pixlar eller mer.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-despeckle
+Aktivera fläckborttagning. Minskar brusfläckar. Kan öka bearbetningstiden kraftigt.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-disable\-trim
+Beskär inte seriesidorna. I vissa serier kan beskärningen ta bort både kanter och innehåll.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-add\-comic\-pages\-to\-toc
+När du konverterar en CBC läggs inte länkar till varje sida i innehållsförteckningen. Observera att detta endast gäller om innehållsförteckningen har mer än ett avsnitt
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-grayscale
+Konvertera inte bilden till gråskala (svartvitt)
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-normalize
+Inaktivera normalisering av bildernas färgomfång (kontrastförbättring). Standardvärde: False
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-sharpen
+Inaktivera skärpning.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Ange inmatningsdokumentets teckenkodning. Den här inställningen har företräde framför den kodning som anges i själva dokumentet. Det är särskilt användbart när uppgiften om teckenkodning saknas eller är felaktig. Inställningen ignoreras för TXTZ\-filer, som alltid läses som UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-aspect\-ratio
+Behåll bildförhållande. Standard är att fylla skärmen.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-landscape
+Rotera liggande bilder 90 grader moturs i stället för att dela upp dem i två stående bilder.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-process
+Tillämpa ingen bearbetning på bilden
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-sort
+Sortera filerna i serien efter den ändringstid som lagrats i seriearkivet, med de äldsta först, i stället för att sortera dem alfabetiskt efter namn.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-output\-format
+Formatet som bilder i den skapade e\-boken konverteras till. Du kan experimentera för att se vilket format som ger dig optimal storlek och utseende på din enhet.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-right2left
+Används för publikationer som läses från höger till vänster, till exempel manga. Gör att liggande sidor delas upp i stående sidor från höger till vänster.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-wide
+Behåll proportionerna och skala bilden så att dess bredd motsvarar skärmens höjd vid visning i liggande läge. När bildbredden beräknas läggs 25 pixlar till skärmhöjden för att ta hänsyn till statusfältet på vissa enheter. Alternativet ignoreras om även \fB\-\-keep\-aspect\-ratio\fP anges.
+.UNINDENT
+.SH DJVU INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Ange inmatningsdokumentets teckenkodning. Den här inställningen har företräde framför den kodning som anges i själva dokumentet. Det är särskilt användbart när uppgiften om teckenkodning saknas eller är felaktig. Inställningen ignoreras för TXTZ\-filer, som alltid läses som UTF\-8.
+.UNINDENT
+.SH DOCX INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-docx\-inline\-subsup
+Återge upphöjda och nedsänkta tecken så att de inte påverkar radhöjden
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-cover
+Om det finns en stor bild i början av dokumentet som ser ut som ett omslag tas den normalt bort från dokumentet och används som omslag för den skapade e\-boken. Det här alternativet inaktiverar detta beteende.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-pagebreaks\-between\-notes
+Infoga inte en sidbrytning efter varje fotnot eller slutnot.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Ange inmatningsdokumentets teckenkodning. Den här inställningen har företräde framför den kodning som anges i själva dokumentet. Det är särskilt användbart när uppgiften om teckenkodning saknas eller är felaktig. Inställningen ignoreras för TXTZ\-filer, som alltid läses som UTF\-8.
+.UNINDENT
+.SH EPUB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Ange inmatningsdokumentets teckenkodning. Den här inställningen har företräde framför den kodning som anges i själva dokumentet. Det är särskilt användbart när uppgiften om teckenkodning saknas eller är felaktig. Inställningen ignoreras för TXTZ\-filer, som alltid läses som UTF\-8.
+.UNINDENT
+.SH FB2 INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Ange inmatningsdokumentets teckenkodning. Den här inställningen har företräde framför den kodning som anges i själva dokumentet. Det är särskilt användbart när uppgiften om teckenkodning saknas eller är felaktig. Inställningen ignoreras för TXTZ\-filer, som alltid läses som UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-fb2\-toc
+Infoga inte en innehållsförteckning i början av boken
+.UNINDENT
+.SH HTLZ INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Ange inmatningsdokumentets teckenkodning. Den här inställningen har företräde framför den kodning som anges i själva dokumentet. Det är särskilt användbart när uppgiften om teckenkodning saknas eller är felaktig. Inställningen ignoreras för TXTZ\-filer, som alltid läses som UTF\-8.
+.UNINDENT
+.SH HTML INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-allow\-local\-files\-outside\-root
+Normalt kommer resurser som länkas till av HTML\-filen eller dess underordnade endast att tillåtas om de finns i en undermapp till den ursprungliga HTML\-filen. Med det här alternativet kan du inkludera lokala filer från vilken plats som helst på din dator. Detta kan vara en säkerhetsrisk om du konverterar otillförlitlig HTML och förväntar dig att distribuera resultatet av konverteringen.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-breadth\-first
+Gå igenom länkarna i HTML\-filer på bredden först. Normalt gås de först igenom på djupet.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-package
+Normalt ordnar det här inmatningstillägget alla indatafiler i en standardiserad mappstruktur. Använd det här alternativet bara om du vet vad du gör, eftersom det kan ge oönskade effekter senare i konverteringen. Alternativet stöds bara om indata är en OPF\-fil och fungerar inte för HTML\-filer.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Ange inmatningsdokumentets teckenkodning. Den här inställningen har företräde framför den kodning som anges i själva dokumentet. Det är särskilt användbart när uppgiften om teckenkodning saknas eller är felaktig. Inställningen ignoreras för TXTZ\-filer, som alltid läses som UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-levels
+Högsta tillåtna djup när länkar följs i HTML\-filer. Måste vara ett icke\-negativt värde. 0 innebär att inga länkar i HTML\-huvudfilen följs. Standard är 5.
+.UNINDENT
+.SH LIT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Ange inmatningsdokumentets teckenkodning. Den här inställningen har företräde framför den kodning som anges i själva dokumentet. Det är särskilt användbart när uppgiften om teckenkodning saknas eller är felaktig. Inställningen ignoreras för TXTZ\-filer, som alltid läses som UTF\-8.
+.UNINDENT
+.SH LRF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Ange inmatningsdokumentets teckenkodning. Den här inställningen har företräde framför den kodning som anges i själva dokumentet. Det är särskilt användbart när uppgiften om teckenkodning saknas eller är felaktig. Inställningen ignoreras för TXTZ\-filer, som alltid läses som UTF\-8.
+.UNINDENT
+.SH MOBI INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Ange inmatningsdokumentets teckenkodning. Den här inställningen har företräde framför den kodning som anges i själva dokumentet. Det är särskilt användbart när uppgiften om teckenkodning saknas eller är felaktig. Inställningen ignoreras för TXTZ\-filer, som alltid läses som UTF\-8.
+.UNINDENT
+.SH ODT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Ange inmatningsdokumentets teckenkodning. Den här inställningen har företräde framför den kodning som anges i själva dokumentet. Det är särskilt användbart när uppgiften om teckenkodning saknas eller är felaktig. Inställningen ignoreras för TXTZ\-filer, som alltid läses som UTF\-8.
+.UNINDENT
+.SH PDB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Ange inmatningsdokumentets teckenkodning. Den här inställningen har företräde framför den kodning som anges i själva dokumentet. Det är särskilt användbart när uppgiften om teckenkodning saknas eller är felaktig. Inställningen ignoreras för TXTZ\-filer, som alltid läses som UTF\-8.
+.UNINDENT
+.SH PDF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Ange inmatningsdokumentets teckenkodning. Den här inställningen har företräde framför den kodning som anges i själva dokumentet. Det är särskilt användbart när uppgiften om teckenkodning saknas eller är felaktig. Inställningen ignoreras för TXTZ\-filer, som alltid läses som UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-images
+Extrahera inte bilder från dokumentet
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-engine
+Välj vilken PDF\-motor som ska användas. Motorn \fB\(dq\fPcalibre\fB\(dq\fP rekommenderas eftersom den automatiskt kan ta bort sidhuvuden och sidfötter. Motorn \fB\(dq\fPimages\fB\(dq\fP gör om varje sida till en bild som ser ut som sidan i PDF\-filen, utan att extrahera någon text. Använd den för skannade böcker som saknar text eller vars layout ska bevaras. Alternativ: calibre, pdftohtml, images
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-regex
+Reguljärt uttryck för att ta bort rader nederst på en sida. Sidans sista rad kontrolleras. Om den matchar och tas bort kontrolleras även föregående rad. På så sätt kan upp till två rader nederst på en sida tas bort. Fungerar bara med calibres PDF\-motor.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-skip
+Hoppa över text vars överkant ligger nedanför den angivna gränsen, mätt i pixlar från sidans överkant. Bilder tas inte bort. Ange ett negativt tal för att identifiera och ta bort sidfötter automatiskt, noll för att behålla dem eller ett positivt tal för att ta bort sidfötter som börjar nedanför gränsen. Fungerar bara med calibres PDF\-motor.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-regex
+Reguljärt uttryck för att ta bort rader överst på en sida. Sidans första rad kontrolleras. Om den matchar och tas bort kontrolleras även nästa rad. På så sätt kan upp till två rader överst på en sida tas bort. Fungerar bara med calibres PDF\-motor.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-skip
+Hoppa över text vars överkant ligger ovanför den angivna gränsen, mätt i pixlar från sidans överkant. Bilder tas inte bort. Ange ett negativt tal för att identifiera och ta bort sidhuvuden automatiskt, noll för att behålla dem eller ett positivt tal för att ta bort sidhuvuden som börjar ovanför gränsen. Fungerar bara med den nya PDF\-motorn.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-image\-size
+Längden i pixlar på sidbildernas längsta sida. Värdet noll innebär att bildernas storlek beräknas utifrån sidstorleken i PDF\-filen med en upplösning på 150 pixlar per tum. Gäller endast motorn \fB\(dq\fPimages\fB\(dq\fP\&. Standardvärde: 1600
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-unwrap\-factor
+Skalfaktor som avgör hur lång en rad måste vara för att slås ihop med nästa rad. Ange ett decimaltal mellan 0 och 1. I calibres PDF\-motor avser värdet en andel av sidbredden, eller av spaltbredden på sidor med flera spalter. Raden måste vara längre än denna andel för att slås ihop med nästa rad. I pdftohtml\-motorn anger värdet en position i fördelningen av radlängder. 0,5 motsvarar medianen. Standardvärdet är 0,45. Sänk värdet för att slå ihop även kortare rader.
+.UNINDENT
+.SH PML INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Ange inmatningsdokumentets teckenkodning. Den här inställningen har företräde framför den kodning som anges i själva dokumentet. Det är särskilt användbart när uppgiften om teckenkodning saknas eller är felaktig. Inställningen ignoreras för TXTZ\-filer, som alltid läses som UTF\-8.
+.UNINDENT
+.SH RB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Ange inmatningsdokumentets teckenkodning. Den här inställningen har företräde framför den kodning som anges i själva dokumentet. Det är särskilt användbart när uppgiften om teckenkodning saknas eller är felaktig. Inställningen ignoreras för TXTZ\-filer, som alltid läses som UTF\-8.
+.UNINDENT
+.SH RTF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-ignore\-wmf
+Ignorera WMF\-bilder i stället för att byta ut dem mot en ersättningsbild.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Ange inmatningsdokumentets teckenkodning. Den här inställningen har företräde framför den kodning som anges i själva dokumentet. Det är särskilt användbart när uppgiften om teckenkodning saknas eller är felaktig. Inställningen ignoreras för TXTZ\-filer, som alltid läses som UTF\-8.
+.UNINDENT
+.SH RECIPE INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-download\-recipe
+Hämta inte senaste version av inbyggda recept från calibre\-servern
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Ange inmatningsdokumentets teckenkodning. Den här inställningen har företräde framför den kodning som anges i själva dokumentet. Det är särskilt användbart när uppgiften om teckenkodning saknas eller är felaktig. Inställningen ignoreras för TXTZ\-filer, som alltid läses som UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-lrf
+Optimize fetching for subsequent conversion to LRF.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-password
+Lösenord för webbplatser som kräver inloggning för att få tillgång till innehåll.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-recipe\-specific\-option
+Receptspecifika alternativ. Använd formatet option_name:value, till exempel \fB\-\-recipe\-specific\-option\fP\fB=date:2030\-11\-30\fP\&. Ange alternativet flera gånger för att göra flera inställningar. Använd \fB\-\-recipe\-specific\-option\fP\fB=list\fP för att visa alla tillgängliga alternativ för ett recept.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-test
+Användbart när du utvecklar recept. Sätter max_articles_per_feed till 2 och hämtar artiklar från högst 2 flöden. Du kan ändra antalet flöden och artiklar med valfria argument. Med \fB\-\-test\fP 3 1 hämtas till exempel högst 1 artikel per flöde från högst 3 flöden. Gränsen för antalet flöden avgör bara vilka flöden artiklar hämtas från. Om receptet innehåller en lista med RSS\-flöden hämtas och tolkas ändå alla flöden i listan.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-username
+Användarnamn för webbplatser som kräver inloggning för att få tillgång till innehåll.
+.UNINDENT
+.SH SNB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Ange inmatningsdokumentets teckenkodning. Den här inställningen har företräde framför den kodning som anges i själva dokumentet. Det är särskilt användbart när uppgiften om teckenkodning saknas eller är felaktig. Inställningen ignoreras för TXTZ\-filer, som alltid läses som UTF\-8.
+.UNINDENT
+.SH TCR INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Ange inmatningsdokumentets teckenkodning. Den här inställningen har företräde framför den kodning som anges i själva dokumentet. Det är särskilt användbart när uppgiften om teckenkodning saknas eller är felaktig. Inställningen ignoreras för TXTZ\-filer, som alltid läses som UTF\-8.
+.UNINDENT
+.SH TXT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-formatting\-type
+Formatering som används i dokumentet. * auto: Välj automatiskt vilken formateringsbehandlare som ska användas * plain: Ingen formatering * heuristic: Använd heuristik för att bestämma kapitelrubriker, kursiv, etc. * textile: Använd märkspråket Textile * markdown: Använd märkspråket Markdown För indatafiler med ändelsen .md, .markdown eller .textile används alltid den formatering som motsvarar filändelsen, oavsett den här inställningen. Byt filändelse till .txt för att behandla filen som oformaterad text. Mer information om Markdown finns på \%<https://\:daringfireball\:.net/\:projects/\:markdown/>
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Ange inmatningsdokumentets teckenkodning. Den här inställningen har företräde framför den kodning som anges i själva dokumentet. Det är särskilt användbart när uppgiften om teckenkodning saknas eller är felaktig. Inställningen ignoreras för TXTZ\-filer, som alltid läses som UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-markdown\-extensions
+Aktivera tillägg till Markdown\-syntaxen. Tilläggen ger formateringsmöjligheter som saknas i standardformatet Markdown. Följande tillägg är aktiverade som standard: footnotes, tables, toc. Tillägget meta är alltid aktiverat för att läsa bokens metadata, till exempel titel och författare, i början av dokumentet. Om dokumentet börjar med en rad som ”Obs: Läs detta först” lägger du in en tom rad före den för att behålla raden i bokens text. Läs mer om Markdown\-tillägg på \%<https://\:python-markdown\:.github\:.io/\:extensions/> Ange tilläggen som ska aktiveras i en kommaseparerad lista: * abbr: Förkortningar * admonition: Stöd informations\- och varningsrutor * attr_list: Lägg till attribut i HTML\-taggar * codehilite: Lägg till syntaxmarkering via Pygments * def_list: Definitionslistor * extra: Aktivera olika vanliga tillägg * fenced_code: Alternativ kodavsnittssyntax * footnotes: Fotnoter * legacy_attrs: Använd äldre elementattribut * legacy_em: Använd äldre hantering av understreck mellan ord * meta: Metadata i dokumentet * nl2br: Behandla nya rader som hårda radbrytningar * sane_lists: Tillåt inte blandning av listtyper * smarty: Använd Markdowns interna smartypants\-tolkare * tables: Stöd tabeller * toc: Skapa en innehållsförteckning * wikilinks: Länkar i wikiformat
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-paragraph\-type
+Styckesstruktur att anta. Värdet \fB\(dq\fPoff\fB\(dq\fP är användbart för formaterade dokument som Markdown eller Textile. Alternativen är: * auto (automatisk): Försök identifiera stycketypen automatiskt * block (stycke): Behandla en tom rad som en styckesbrytning * single (enskild): Förutsätt att varje rad är ett stycke * print (tryckt): Anta att varje rad som börjar med 2 eller fler blanksteg eller en tabulator inleder ett stycke * unformatted (oformaterad): De flesta rader har hårda radbrytningar, få/inga tomma rader eller indrag * off (av): Modifiera inte styckesstrukturen
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-spaces
+Normally extra spaces are condensed into a single space. With this option all spaces will be displayed. Do not use this with Markdown that has indented code blocks, as they will no longer be recognized as code.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-in\-remove\-indents
+Normalt behålls extra blanksteg i början av rader. Med det här alternativet tas de bort.
+.UNINDENT
+.SH AZW3 OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-compress
+Inaktivera komprimering av filinnehåll.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extrahera innehållet i den genererade AZW3\-filen till den angivna mappen. Innehållet i mappen tas bort först, så var försiktig.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-toc\-at\-start
+När du lägger till innehållsförteckningen i boken, lägg till den i början av boken i stället för i slutet. Rekommenderas inte.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-toc
+Lägg inte till innehållsförteckningen i boken. Användbart om boken har en egen innehållsförteckning.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefer\-author\-sort
+Skapa ett sorteringsnamn för varje författare, till exempel ”Doe, Jane” för ”Jane Doe”, och använd det som författarnamn. Värdet i fältet Författarsortering används inte.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Om detta anges försöker utmatningsinsticksmodulen skapa utmatning som är så lättläst för människor som möjligt. Det kanske inte har någon effekt för vissa utmatningsinsticksmoduler.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-share\-not\-sync
+Aktivera delning av bokinnehåll via Facebook etc. på Kindle. VARNING: Användning av funktionen innebär att den senast lästa positionen i boken inte synkroniseras automatiskt mellan olika enheter. Klaga hos Amazon.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Titel för genererad inbäddad innehållsförteckning.
+.UNINDENT
+.SH DOCX OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-docx\-custom\-page\-size
+Anpassad storlek på dokumentet. Använd formen bredd x höjd, till exempel: \fI123x321\fP för att ange bredd och höjd (i punkter). Detta åsidosätter alla specificerade sidstorlekar.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-cover
+Sätt inte in bokomslaget som en bild i början av dokumentet. Om du använder det här alternativet kommer bokomslaget kasseras.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-toc
+Infoga inte innehållsförteckningen som en sida i början av dokumentet.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-notes
+Välj hur fotnoter och slutnoter ska hanteras. Med footnotes konverteras de till Words egna fotnoter och med endnotes till Words egna slutnoter. Med links behålls länkarna till nottexten. Noter identifieras med hjälp av semantisk uppmärkning om sådan finns. Annars identifieras de genom upphöjda länkar vars mål länkar tillbaka till dem. Standardvärdet är footnotes.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-bottom
+Nedre sidmarginal i punkter. Standardvärdet är 72 punkter. Åsidosätter den gemensamma inställningen för nedre sidmarginal om värdet är skilt från noll.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-left
+Vänster sidmarginal i punkter. Standardvärdet är 72 punkter. Åsidosätter den gemensamma inställningen för vänster sidmarginal om värdet är skilt från noll.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-right
+Höger sidmarginal i punkter. Standardvärdet är 72 punkter. Åsidosätter den gemensamma inställningen för höger sidmarginal om värdet är skilt från noll.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-top
+Övre sidmarginal i punkter. Standardvärdet är 72 punkter. Åsidosätter den gemensamma inställningen för övre sidmarginal om värdet är skilt från noll.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-size
+Sidstorleken. Standard är \fB\(dq\fPletter\fB\(dq\fP\&. Valen är [\fB\(aq\fPa0\fB\(aq\fP, \fB\(aq\fPa1\fB\(aq\fP, \fB\(aq\fPa2\fB\(aq\fP, \fB\(aq\fPa3\fB\(aq\fP, \fB\(aq\fPa4\fB\(aq\fP, \fB\(aq\fPa5\fB\(aq\fP, \fB\(aq\fPa6\fB\(aq\fP, \fB\(aq\fPb0\fB\(aq\fP, \fB\(aq\fPb1\fB\(aq\fP, \fB\(aq\fPb2\fB\(aq\fP, \fB\(aq\fPb3\fB\(aq\fP, \fB\(aq\fPb4\fB\(aq\fP, \fB\(aq\fPb5\fB\(aq\fP, \fB\(aq\fPb6\fB\(aq\fP, \fB\(aq\fPlegal\fB\(aq\fP, \fB\(aq\fPletter\fB\(aq\fP]
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extrahera innehållet i den genererade DOCX\-filen till den angivna mappen. Innehållet i mappen tas bort först, så var försiktig.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+Bevara bildförhållandet på omslagsbilden i stället för att sträcka ut den för att täcka hela sidan.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Om detta anges försöker utmatningsinsticksmodulen skapa utmatning som är så lättläst för människor som möjligt. Det kanske inte har någon effekt för vissa utmatningsinsticksmoduler.
+.UNINDENT
+.SH EPUB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-split\-on\-page\-breaks
+Inaktivera delning vid sidbrytningar. Normalt delas inmatningsfilen automatiskt vid varje sidbrytning i två filer. Detta ger en utmatad e\-bok som kan analyseras snabbare och med mindre resurser. Att dela är dock långsamt och om din källfil innehåller ett mycket stort antal sidbrytningar bör du inaktivera delning vid sidbrytning.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-flatten
+Det här alternativet behövs endast om du tänker använda EPUB:en med FBReaderJ. Det plattar ut filsystemet inuti EPUB:en och placerar alla filer i den översta nivån.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-inline\-toc
+Infoga en innehållsförteckning i själva boken. Den infogas bara om den har minst två poster, räknat över alla nivåer.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-max\-image\-size
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-toc\-at\-end
+Placera den inbäddade innehållsförteckningen i slutet av boken i stället för i början.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-version
+Versionen av EPUB\-filen som ska skapas. EPUB 2 är den mest kompatibla, använd endast EPUB 3 om du vet att du faktiskt behöver det.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Packa upp innehållet i den skapade boken i den angivna mappen. Var försiktig, eftersom allt i mappen först tas bort. Om sökvägen pekar på en fil misslyckas konverteringen utan att filen ändras.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-flow\-size
+Dela alla HTML\-filer som överskrider den här storleken (i kB). Detta är nödvändigt eftersom de flesta EPUB\-läsenheter inte kan hantera stora filer. Standardvärdet 260KB är den storlek som krävs för Adobe Digital Editions. Ange 0 för att inaktivera storleksbaserad uppdelning.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-default\-epub\-cover
+Om inmatningsfilen inte har något omslag och du inte anger något genereras normalt ett standardomslag med titeln, författarna med mera. Det här alternativet inaktiverar genereringen av detta omslag.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-svg\-cover
+Använd inte SVG\-grafik till omslag. Använd om din EPUB\-fil kommer att användas på enheter som inte stöder SVG, t.ex. iPhone och JetBook Lite. Om det här alternativet inte väljs, kommer dessa enheter att visa ett tomt omslag.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+När man använder ett SVG\-omslag kommer det här alternativet att få omslaget att skalas om för att täcka det tillgängliga skärmområdet, men bevarar fortfarande dess bildförhållande (förhållandet mellan bredd och höjd). Det innebär att det kan finnas vita kanter på sidorna eller på toppen och botten av bilden, men bilden kommer aldrig att förvrängas. Om det här alternativet inaktiveras, kan bilden bli en aning förvrängd, men det kommer inte finnas några ramar.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Om detta anges försöker utmatningsinsticksmodulen skapa utmatning som är så lättläst för människor som möjligt. Det kanske inte har någon effekt för vissa utmatningsinsticksmoduler.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Titel för genererad inbäddad innehållsförteckning.
+.UNINDENT
+.SH FB2 OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-fb2\-genre
+Genre för boken. Valmöjligheter: sf_history, sf_action, sf_epic, sf_heroic, sf_detective, sf_cyberpunk, sf_space, sf_social, sf_horror, sf_humor, sf_fantasy, sf, det_classic, det_police, det_action, det_irony, det_history, det_espionage, det_crime, det_political, det_maniac, det_hard, thriller, detective, prose_classic, prose_history, prose_contemporary, prose_counter, prose_rus_classic, prose_su_classics, love_contemporary, love_history, love_detective, love_short, love_erotica, adv_western, adv_history, adv_indian, adv_maritime, adv_geo, adv_animal, adventure, child_tale, child_verse, child_prose, child_sf, child_det, child_adv, child_education, children, poetry, dramaturgy, antique_ant, antique_european, antique_russian, antique_east, antique_myths, antique, sci_history, sci_psychology, sci_culture, sci_religion, sci_philosophy, sci_politics, sci_business, sci_juris, sci_linguistic, sci_medicine, sci_phys, sci_math, sci_chem, sci_biology, sci_tech, science, comp_www, comp_programming, comp_hard, comp_soft, comp_db, comp_osnet, computers, ref_encyc, ref_dict, ref_ref, ref_guide, reference, nonf_biography, nonf_publicism, nonf_criticism, design, nonfiction, religion_rel, religion_esoterics, religion_self, religion, humor_anecdote, humor_prose, humor_verse, humor, home_cooking, home_pets, home_crafts, home_entertain, home_health, home_garden, home_diy, home_sport, home_sex, home  Se: \%<http://\:www\:.fictionbook\:.org/\:index\:.php/\:Eng:FictionBook_2\:.1_genres> för en fullständig lista med beskrivningar.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Om detta anges försöker utmatningsinsticksmodulen skapa utmatning som är så lättläst för människor som möjligt. Det kanske inte har någon effekt för vissa utmatningsinsticksmoduler.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sectionize
+Ange hur avsnitt genereras:  * nothing: Ett enda avsnitt  * files: Avsnitt per fil  * toc: Ett avsnitt per post i innehållsförteckningen Om innehållsförteckningsbaserad generering misslyckas, justera inställningarna för \fB\(dq\fPStrukturdetektering\fB\(dq\fP och/eller \fB\(dq\fPInnehållsförteckning\fB\(dq\fP (aktivera \fB\(dq\fPTvinga användning av automatiskt genererad innehållsförteckning\fB\(dq\fP).
+.UNINDENT
+.SH HTML OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extrahera innehållet av den genererade ZIP\-filen till den angivna mappen. VARNING: Innehållet i mappen kommer att tas bort.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Om detta anges försöker utmatningsinsticksmodulen skapa utmatning som är så lättläst för människor som möjligt. Det kanske inte har någon effekt för vissa utmatningsinsticksmoduler.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-css
+CSS\-fil som används för utdata i stället för standard\-CSS.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-html
+Mall som används för att generera bokens HTML\-innehåll i stället för standardmallen. I Mustache\-format.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-html\-index
+Mall som används för att generera HTML\-indexfilen i stället för standardmallen. I Mustache\-format.
+.UNINDENT
+.SH HTMLZ OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-class\-style
+Hur CSS ska hanteras när css\-type = \fB\(aq\fPclass\fB\(aq\fP används. Standard är external. external: Använd en extern CSS\-fil inline: Använd en <style>\-tagg i HTML\-filen
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-css\-type
+Ange hanteringen av CSS. Standard är class. class: Använd CSS\-klasser inline: Använd attributet style tag: Använd HTML\-taggar där det är möjligt
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-title\-filename
+Väljs det här alternativet kommer filnamnet på HTML\-filen inuti HTMLZ\-arkivet baseras på bokens titel.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Om detta anges försöker utmatningsinsticksmodulen skapa utmatning som är så lättläst för människor som möjligt. Det kanske inte har någon effekt för vissa utmatningsinsticksmoduler.
+.UNINDENT
+.SH KEPUB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-split\-on\-page\-breaks
+Inaktivera delning vid sidbrytningar. Normalt delas inmatningsfilen automatiskt vid varje sidbrytning i två filer. Detta ger en utmatad e\-bok som kan analyseras snabbare och med mindre resurser. Att dela är dock långsamt och om din källfil innehåller ett mycket stort antal sidbrytningar bör du inaktivera delning vid sidbrytning.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Packa upp innehållet i den skapade boken i den angivna mappen. Var försiktig, eftersom allt i mappen först tas bort. Om sökvägen pekar på en fil misslyckas konverteringen utan att filen ändras.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-flow\-size
+Dela alla HTML\-filer som är större än denna storlek (i kB). Detta behövs eftersom vissa enheter inte kan hantera stora filer. Ange 0 för att inaktivera storleksbaserad uppdelning.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-affect\-hyphenation
+Ändra hur orden avstavas i den här boken. Avstavningen fungerar inte lika bra för alla språk eftersom den är beroende av ordlistorna på enheten och deras kvalitet varierar. Utan det här alternativet har övriga avstavningsalternativ ingen effekt.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-disable\-hyphenation
+Åsidosätt alla avstavningsinställningar i boken och stäng av avstavningen helt. Fungerar bara om alternativet för att ändra avstavningen också är aktiverat.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-limit\-lines
+Maximalt antal avstavade rader i följd.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars
+Minsta antal tecken som ett ord måste ha för att kunna avstavas. Fungerar bara om alternativet för att ändra avstavningen också är aktiverat.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars\-after
+Minst antal tecken efter bindestreck.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars\-before
+Minst antal tecken före bindestreck.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-max\-image\-size
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-prefer\-justification
+KEPUB\-renderaren på Kobo har ett fel när marginaljustering av text är aktiverad. Antingen marginaljusteras texten inte korrekt, eller så uppstår luckor mellan angränsande markerade textdelar. Som standard skapar calibre KEPUB\-filer som undviker luckorna i markeringarna på bekostnad av sämre marginaljustering. Det här alternativet vänder på den avvägningen. Använd det om du använder marginaljustering när du läser på din Kobo\-enhet.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Om detta anges försöker utmatningsinsticksmodulen skapa utmatning som är så lättläst för människor som möjligt. Det kanske inte har någon effekt för vissa utmatningsinsticksmoduler.
+.UNINDENT
+.SH LIT OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Om detta anges försöker utmatningsinsticksmodulen skapa utmatning som är så lättläst för människor som möjligt. Det kanske inte har någon effekt för vissa utmatningsinsticksmoduler.
+.UNINDENT
+.SH LRF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-enable\-autorotation
+Rotate landscape images 90 degrees counterclockwise if they are wider than the available text area.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header
+Lägg till ett sidhuvud med titel och författare på alla sidor.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header\-format
+Ange sidhuvudets format. %a ersätts av författaren och %t av titeln. Standard är %t by %a
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header\-separation
+Lägg till extra avstånd under sidhuvudet. Standard är 0 pt.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-minimum\-indent
+Minsta styckesindrag (indraget för första raden i ett stycke) i punkter. Standard: 0
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mono\-family
+Teckensnittsfamilj med fast teckenbredd som ska bäddas in
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Om detta anges försöker utmatningsinsticksmodulen skapa utmatning som är så lättläst för människor som möjligt. Det kanske inte har någon effekt för vissa utmatningsinsticksmoduler.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-render\-tables\-as\-images
+Det här alternativet har ingen effekt
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sans\-family
+Teckensnittsfamilj utan seriffer som ska bäddas in
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-serif\-family
+Teckensnittsfamilj med seriffer som ska bäddas in
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-text\-size\-multiplier\-for\-rendered\-tables
+Det här alternativet har ingen effekt
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-wordspace
+Ange avståndet mellan orden i punkter. För text större än 12 punkter används i stället en fjärdedel av teckenstorleken. Standardvärdet är 2.5.
+.UNINDENT
+.SH MOBI OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-compress
+Inaktivera komprimering av filinnehåll.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extrahera innehållet i den genererade MOBI\-filen till den angivna mappen. Innehållet i mappen tas bort först, så var försiktig.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-file\-type
+Som standard skapar calibre MOBI\-filer som innehåller det gamla MOBI 6\-formatet. Det här formatet är kompatibelt med alla enheter. Men genom att ändra denna inställning kan du be calibre skapa MOBI\-filer som innehåller både MOBI 6\- och det nya KF8\-formatet, eller endast det nya KF8\-formatet. KF8 har fler funktioner än MOBI 6, men fungerar bara med nyare Kindle\-enheter. Tillåtna värden: old, both, new
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-ignore\-margins
+Förhindra att vänstermarginaler i inmatningsdokumentet omvandlas till indrag för blockcitat i MOBI 6\-formatet. Det vertikala avståndet bevaras fortfarande. Alternativet påverkar inte bokens KF8\-del.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-keep\-original\-images
+Som standard konverterar calibre alla bilder i den resulterande MOBI\-filen till JPEG för bästa möjliga kompatibilitet. Vissa äldre MOBI\-läsare har problem med andra bildformat. Det här alternativet förhindrar konverteringen till JPEG. Det är användbart om dokumentet innehåller många GIF\- eller PNG\-bilder som blir mycket stora i JPEG\-format. PNG\-bilder konverteras fortfarande till GIF för att fungera på Kindle, vilket kan minska antalet färger till 256 eller färre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-toc\-at\-start
+När du lägger till innehållsförteckningen i boken, lägg till den i början av boken i stället för i slutet. Rekommenderas inte.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-toc
+Lägg inte till innehållsförteckningen i boken. Användbart om boken har en egen innehållsförteckning.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-personal\-doc
+Tagg för att markera MOBI\-filer som personliga dokument. Det här alternativet har ingen effekt på konverteringen. Det används endast när du skickar MOBI\-filer till en enhet. Om filen som skickas har den angivna taggen kommer den att markeras som ett personligt dokument när den skickas till Kindle. Använd värdet * för att matcha alla böcker.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefer\-author\-sort
+Skapa ett sorteringsnamn för varje författare, till exempel ”Doe, Jane” för ”Jane Doe”, och använd det som författarnamn. Värdet i fältet Författarsortering används inte.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Om detta anges försöker utmatningsinsticksmodulen skapa utmatning som är så lättläst för människor som möjligt. Det kanske inte har någon effekt för vissa utmatningsinsticksmoduler.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-share\-not\-sync
+Aktivera delning av bokinnehåll via Facebook etc. på Kindle. VARNING: Användning av funktionen innebär att den senast lästa positionen i boken inte synkroniseras automatiskt mellan olika enheter. Klaga hos Amazon.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Titel för genererad inbäddad innehållsförteckning.
+.UNINDENT
+.SH OEB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Om detta anges försöker utmatningsinsticksmodulen skapa utmatning som är så lättläst för människor som möjligt. Det kanske inte har någon effekt för vissa utmatningsinsticksmoduler.
+.UNINDENT
+.SH PDB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-format, \-f
+Format att använda i PDB\-behållaren. Valmöjligheterna är: doc, ereader, ztxt
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Lägg till innehållsförteckning i början av boken.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdb\-output\-encoding
+Ange teckenkodning för utmatningsdokumentet. Standard är cp1252. Observera: Det här alternativet respekteras inte av alla format.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Om detta anges försöker utmatningsinsticksmodulen skapa utmatning som är så lättläst för människor som möjligt. Det kanske inte har någon effekt för vissa utmatningsinsticksmoduler.
+.UNINDENT
+.SH PDF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-custom\-size
+Anpassad storlek på dokumentet. Använd formen bredd x höjd t.ex. \fI123x321\fP för att ange bredd och höjd. Detta åsidosätter alla specificerade pappersstorlekar.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-paper\-size
+Pappersstorlek. En giltig anpassad storlek har företräde. Om alternativet att använda utdataprofilens sidstorlek är aktiverat och en annan profil än standardprofilen används, har även den profilens storlek företräde framför denna inställning. Standardvärdet är letter. Möjliga värden: a0, a1, a2, a3, a4, a5, a6, b0, b1, b2, b3, b4, b5, b6, legal, letter
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-add\-toc
+Lägg till en innehållsförteckning med sidnummer i slutet av PDF\-filen. Användbart om du vill skriva ut PDF\-filen. Om PDF\-filen är avsedd att läsas elektroniskt använder du i stället dess disposition (bokmärken).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-default\-font\-size
+Standardteckenstorleken i pixlar. Om grundteckenstorleken under Utseende & känsla är noll används standardteckenstorleken för huvuddelen av texten i dokumentet. Om du anger en grundteckenstorlek används den storleken för texten.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-template
+En HTML\-mall för att skapa sidfötter på varje sida. Strängarna _PAGENUM_, _TITLE_, _AUTHOR_ och _SECTION_ ersätts med sina aktuella värden. Ett eventuellt omslag hoppas över och räknas inte med, så den första sidan efter omslaget blir sida 1.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-template
+En HTML\-mall för att skapa sidhuvuden på varje sida. Strängarna _PAGENUM_, _TITLE_, _AUTHOR_ och _SECTION_ ersätts med sina aktuella värden. Ett eventuellt omslag hoppas över och räknas inte med, så den första sidan efter omslaget blir sida 1.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-hyphenate
+Bryt långa ord i slutet av raderna. Detta kan ge texten vid högermarginalen ett jämnare utseende. Beroende på vilka teckensnitt som används kan alternativet göra att kopiering av text från PDF\-filen inte fungerar.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mark\-links
+Omge alla länkar med en röd ruta, användbart för felsökning.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mono\-family
+Teckensnittsfamiljen används för att rendera monospace\-teckensnitt. Fungerar endast om teckensnittet är tillgängligt för hela systemet.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mono\-font\-size
+Standardteckenstorleken för text med fast teckenbredd (i pixlar)
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-no\-cover
+Sätt inte in bokomslaget som en bild i början av dokumentet. Om du använder det här alternativet kommer bokomslaget kasseras.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-odd\-even\-offset
+Flytta texten horisontellt med den angivna förskjutningen (i punkter). På udda numrerade sidor flyttas den till höger och på jämnt numrerade sidor till vänster. Använd negativa tal för motsatt effekt. Observera att inställningen ignoreras på sidor där marginalerna är mindre än den angivna förskjutningen. Förskjutningen görs genom att ange PDF\-filens CropBox. Alla program tar inte hänsyn till CropBox.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-bottom
+Nedre sidmarginal i punkter. Standardvärdet är 72 punkter. Åsidosätter den gemensamma inställningen för nedre sidmarginal om värdet är skilt från noll.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-left
+Bredden på sidans vänstermarginal i punkter. Standardvärdet är 72 punkter. Om värdet är skilt från noll åsidosätts den gemensamma inställningen för sidans vänstermarginal. Den gemensamma vänstermarginalen tillämpas dock fortfarande på brödtexten utöver sidmarginalen. Sätt den gemensamma vänstermarginalen till noll om du bara vill ha den här sidmarginalen.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-right
+Bredden på sidans högermarginal i punkter. Standardvärdet är 72 punkter. Om värdet är skilt från noll åsidosätts den gemensamma inställningen för sidans högermarginal. Den gemensamma högermarginalen tillämpas dock fortfarande på brödtexten utöver sidmarginalen. Sätt den gemensamma högermarginalen till noll om du bara vill ha den här sidmarginalen.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-top
+Övre sidmarginal i punkter. Standardvärdet är 72 punkter. Åsidosätter den gemensamma inställningen för övre sidmarginal om värdet är skilt från noll.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-number\-map
+Justera sidnummer efter behov. Syntaxen är ett JavaScript\-uttryck för sidnumret. Till exempel \fB\(dq\fPif (n < 3) 0; else n \- 3;\fB\(dq\fP där n är det aktuella sidnumret.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-numbers
+Lägg till sidnummer längst ned på varje sida utom omslaget i den skapade PDF\-filen. Om du anger en sidfotsmall har den företräde framför det här alternativet.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-sans\-family
+Teckensnittsfamiljen används för att rendera sans\-serif\-teckensnitt. Fungerar endast om teckensnittet är tillgängligt för hela systemet.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-serif\-family
+Teckensnittsfamiljen används för att rendera serif\-teckensnitt. Fungerar endast om teckensnittet är tillgängligt för hela systemet.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-standard\-font
+Typen av teckensnittsfamilj som används för att rendera teckensnitt som ingen teckensnittsfamilj har specificerats för.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-use\-document\-margins
+Använd sidmarginalerna som anges i inmatningsdokumentet via @page\-CSS\-regler. Detta gör att marginalerna som anges i konverteringsinställningarna ignoreras. Om dokumentet inte anger sidmarginaler kommer konverteringsinställningarna att användas som reserv.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+Bevara bildförhållandet på omslaget, i stället för att sträcka ut det för att fylla hela den första sidan i den genererade PDF\-filen.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Om detta anges försöker utmatningsinsticksmodulen skapa utmatning som är så lättläst för människor som möjligt. Det kanske inte har någon effekt för vissa utmatningsinsticksmoduler.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Titel för genererad innehållsförteckning.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-uncompressed\-pdf
+Skapa en okomprimerad PDF\-fil, användbart för felsökning.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-unit, \-u
+Måttenhet för sidstorlekar. Standard är inch (tum). Alternativen är millimeter, centimeter, point, inch, pica, didot, cicero, devicepixel Observera: Detta åsidosätter inte enheten för marginaler!
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-profile\-size
+Använd en pappersstorlek som motsvarar den aktuella utmatningsprofilen i stället för storleken i inställningarna för PDF\-utmatning. Det är användbart om du skapar en PDF\-fil för en viss enhet.
+.UNINDENT
+.SH PML OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-full\-image\-depth
+Minska inte bildernas storlek eller bitdjup. Bildstorlek och djup minskas som standard för att tillgodose program som inte kan konvertera bilder på egen hand, till exempel Dropbook.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Lägg till innehållsförteckning i början av boken.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pml\-output\-encoding
+Ange teckenkodning för utmatningsdokumentet. Standard är cp1252.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Om detta anges försöker utmatningsinsticksmodulen skapa utmatning som är så lättläst för människor som möjligt. Det kanske inte har någon effekt för vissa utmatningsinsticksmoduler.
+.UNINDENT
+.SH RB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Lägg till innehållsförteckning i början av boken.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Om detta anges försöker utmatningsinsticksmodulen skapa utmatning som är så lättläst för människor som möjligt. Det kanske inte har någon effekt för vissa utmatningsinsticksmoduler.
+.UNINDENT
+.SH RTF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Om detta anges försöker utmatningsinsticksmodulen skapa utmatning som är så lättläst för människor som möjligt. Det kanske inte har någon effekt för vissa utmatningsinsticksmoduler.
+.UNINDENT
+.SH SNB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Om detta anges försöker utmatningsinsticksmodulen skapa utmatning som är så lättläst för människor som möjligt. Det kanske inte har någon effekt för vissa utmatningsinsticksmoduler.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-dont\-indent\-first\-line
+Ange om två blanksteg ska infogas för att dra in den första raden i varje stycke.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-full\-screen
+Använd utmatningsprofilens fulla skärmstorlek som maximal bildstorlek i stället för skärmstorleken för serietidningar. Bara bilder som är större än den maximala storleken förminskas. Beroende på utmatningsprofilen kan detta ge mindre bilder.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-hide\-chapter\-name
+Ange om kapitelrubriken ska döljas för varje kapitel. Användbart för utmatning som endast består av bilder (t.ex. serietidningar).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-insert\-empty\-line
+Ange om två stycken ska skiljas av en tom rad.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-max\-line\-length
+Högst antal tecken per rad. Raden bryts vid det första blanksteget före det angivna värdet. Om inget blanksteg hittas kommer raden att brytas vid nästa blanksteg och kommer då att överskrida det angivna värdet. Det minsta möjliga värdet är 25 tecken. Använd 0 för att inaktivera radbrytningar.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-output\-encoding
+Det här alternativet ignoreras. SNB\-filer kodas alltid i UTF\-8.
+.UNINDENT
+.SH TCR OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Om detta anges försöker utmatningsinsticksmodulen skapa utmatning som är så lättläst för människor som möjligt. Det kanske inte har någon effekt för vissa utmatningsinsticksmoduler.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-tcr\-output\-encoding
+Ange teckenkodning för utmatningsdokumentet. Standard är UTF\-8.
+.UNINDENT
+.SH TXT OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-force\-max\-line\-length
+Bryt raden vid det angivna värdet för max\-line\-length även om det inte finns något mellanslag. Tillåter också att max\-line\-length sätts lägre än minimivärdet. Gäller bara oformaterad text och ignoreras vid formatering med Markdown eller Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Lägg till en innehållsförteckning i början av boken. Det här fungerar bara för vanlig text. Alternativet ignoreras för Markdown och Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-color
+Behåll textfärgen i utmatningen. Alternativet är bara användbart när du har valt Textile för TXT\-utmatning, eftersom bara Textile stöder textfärg. Om du inte anger alternativet används läsarens standardfärg, som oftast är svart.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-image\-references
+Behåll bildreferenser vid utmatning till Markdown eller Textile. Markdown kan till exempel innehålla en referens till en inbäddad bild. Välj TXTZ som utmatningsformat för att paketera bildfilerna tillsammans med texten. Vanlig text stöder inte bildreferenser.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-links
+Behåll länkarna i dokumentet. Alternativet är bara användbart vid utmatning till Markdown eller Textile eftersom länkar alltid tas bort i vanlig text. I Markdown behålls bara länkar till externa webbadresser och e\-postadresser eftersom länkar till platser i dokumentet inte kan bevaras.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-line\-length
+Högsta antal tecken per rad. Raden bryts vid närmaste mellanslag före det angivna värdet. Om det inte finns något mellanslag där bryts raden vid nästa mellanslag efter gränsen och blir då längre än det angivna värdet. Det minsta tillåtna värdet är 25 tecken. Ange 0 för att stänga av radbrytning. Gäller bara oformaterad text och ignoreras vid formatering med Markdown eller Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-newline, \-n
+Typ av radbrytning som ska användas. Alternativen är [\fB\(aq\fPold_mac\fB\(aq\fP, \fB\(aq\fPsystem\fB\(aq\fP, \fB\(aq\fPunix\fB\(aq\fP, \fB\(aq\fPwindows\fB\(aq\fP]. Standard är \fB\(aq\fPsystem\fB\(aq\fP\&. Använd \fB\(aq\fPold_mac\fB\(aq\fP för kompatibilitet med Mac OS 9 och tidigare. Använd \fB\(aq\fPunix\fB\(aq\fP för macOS. \fB\(aq\fPsystem\fB\(aq\fP använder den typ av radbrytning som operativsystemet använder.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Om detta anges försöker utmatningsinsticksmodulen skapa utmatning som är så lättläst för människor som möjligt. Det kanske inte har någon effekt för vissa utmatningsinsticksmoduler.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-encoding
+Ange utmatningsdokumentets teckenkodning. Standardvärdet är UTF\-8. calibre läser alltid TXTZ\-filer som UTF\-8, så använd standardvärdet för TXTZ\-filer som du vill konvertera med calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-formatting
+Formatering som används i dokumentet. * plain: Oformaterad text * markdown: Markdown\-formaterad text * textile: Textile\-formaterad text
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-alt\-text\-for\-images
+Ersätt bilder med texten i alt\-attributet om det finns. För Markdown och Textile ignoreras det här alternativet om du har valt att behålla bildreferenser. För vanlig text, som saknar stöd för bildreferenser, gäller alternativet alltid.
+.UNINDENT
+.SH TXTZ OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-force\-max\-line\-length
+Bryt raden vid det angivna värdet för max\-line\-length även om det inte finns något mellanslag. Tillåter också att max\-line\-length sätts lägre än minimivärdet. Gäller bara oformaterad text och ignoreras vid formatering med Markdown eller Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Lägg till en innehållsförteckning i början av boken. Det här fungerar bara för vanlig text. Alternativet ignoreras för Markdown och Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-color
+Behåll textfärgen i utmatningen. Alternativet är bara användbart när du har valt Textile för TXT\-utmatning, eftersom bara Textile stöder textfärg. Om du inte anger alternativet används läsarens standardfärg, som oftast är svart.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-image\-references
+Behåll bildreferenser vid utmatning till Markdown eller Textile. Markdown kan till exempel innehålla en referens till en inbäddad bild. Välj TXTZ som utmatningsformat för att paketera bildfilerna tillsammans med texten. Vanlig text stöder inte bildreferenser.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-links
+Behåll länkarna i dokumentet. Alternativet är bara användbart vid utmatning till Markdown eller Textile eftersom länkar alltid tas bort i vanlig text. I Markdown behålls bara länkar till externa webbadresser och e\-postadresser eftersom länkar till platser i dokumentet inte kan bevaras.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-line\-length
+Högsta antal tecken per rad. Raden bryts vid närmaste mellanslag före det angivna värdet. Om det inte finns något mellanslag där bryts raden vid nästa mellanslag efter gränsen och blir då längre än det angivna värdet. Det minsta tillåtna värdet är 25 tecken. Ange 0 för att stänga av radbrytning. Gäller bara oformaterad text och ignoreras vid formatering med Markdown eller Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-newline, \-n
+Typ av radbrytning som ska användas. Alternativen är [\fB\(aq\fPold_mac\fB\(aq\fP, \fB\(aq\fPsystem\fB\(aq\fP, \fB\(aq\fPunix\fB\(aq\fP, \fB\(aq\fPwindows\fB\(aq\fP]. Standard är \fB\(aq\fPsystem\fB\(aq\fP\&. Använd \fB\(aq\fPold_mac\fB\(aq\fP för kompatibilitet med Mac OS 9 och tidigare. Använd \fB\(aq\fPunix\fB\(aq\fP för macOS. \fB\(aq\fPsystem\fB\(aq\fP använder den typ av radbrytning som operativsystemet använder.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Om detta anges försöker utmatningsinsticksmodulen skapa utmatning som är så lättläst för människor som möjligt. Det kanske inte har någon effekt för vissa utmatningsinsticksmoduler.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-encoding
+Ange utmatningsdokumentets teckenkodning. Standardvärdet är UTF\-8. calibre läser alltid TXTZ\-filer som UTF\-8, så använd standardvärdet för TXTZ\-filer som du vill konvertera med calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-formatting
+Formatering som används i dokumentet. * plain: Oformaterad text * markdown: Markdown\-formaterad text * textile: Textile\-formaterad text
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-alt\-text\-for\-images
+Ersätt bilder med texten i alt\-attributet om det finns. För Markdown och Textile ignoreras det här alternativet om du har valt att behålla bildreferenser. För vanlig text, som saknar stöd för bildreferenser, gäller alternativet alltid.
 .UNINDENT
 .SH Author
 Kovid Goyal

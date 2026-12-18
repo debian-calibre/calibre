@@ -28,28 +28,30 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SMTP" "1" "декабря 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SMTP" "1" "декабря 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-smtp \- calibre-smtp
 .INDENT 0.0
 .INDENT 3.5
 .sp
 .EX
-calibre\-smtp [опции] [от_кого кому текст]
+calibre\-smtp [options] [from to text]
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Отправить почту по протоколу SMTP. В \fBcalibre\-smtp\fP два режима работы. В режиме
-сочинения вы указываете «от_кого», «кому» и «текст» — всё это используется
-для создания и отправки почтового сообщения. В режиме фильтра \fBcalibre\-smtp\fP
-считывает полное сообщение электронной почты из STDIN и отправляет его.
+Send mail using the SMTP protocol. \fBcalibre\-smtp\fP has two modes of operation. In the
+compose mode you specify from to and text and these are used to build and
+send an email message. In the filter mode, \fBcalibre\-smtp\fP reads a complete email
+message from STDIN and sends it.
 .sp
-«Текст» — это содержимое сообщения электронной почты.
-Если «текст» не задан, полное сообщение электронной почты считывается из STDIN.
-«От_кого» — адрес отправителя, а «кому» — адрес электронной почты получателя.
-Когда полное сообщение читается из STDIN, «от_кого» и «кому» используются только
-в согласовании SMTP, заголовки сообщения не меняются.
+text is the body of the email message.
+If text is not specified, a complete email message is read from STDIN.
+from is the email address of the sender and to is the email address
+of the recipient. When a complete email is read from STDIN, from and to
+are optional and are only used in the SMTP negotiation, the message headers
+are not modified. If they are not specified, the sender is read from the
+From header and the recipients from the To, Cc and Bcc headers of the message.
 .sp
 Когда вы передаёте аргументы с пробелами в \fBcalibre\-smtp\fP, заключайте их в кавычки. Напр.: \(dq/some path/with spaces\(dq
 .SH [ПАРАМЕТРЫ]
@@ -76,7 +78,7 @@ calibre\-smtp [опции] [от_кого кому текст]
 .INDENT 0.0
 .TP
 .B \-\-timeout, \-t
-Таймаут для соединения
+Timeout for connection, in seconds. Default is to wait indefinitely.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -103,7 +105,7 @@ calibre\-smtp [опции] [от_кого кому текст]
 .UNINDENT
 .SS SMTP RELAY
 .sp
-Параметры для отправки почты через SMTP релей сервер. calibre попытается отправить письмо напрямую, если \-\-relay не задан.
+Параметры для отправки почты через SMTP релей сервер. calibre попытается отправить письмо напрямую, если \fB\-\-relay\fP не задан.
 .INDENT 0.0
 .TP
 .B \-\-cafile

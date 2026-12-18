@@ -54,7 +54,10 @@ if TYPE_CHECKING:
 tag_maps = JSONConfig('tag-map-rules')
 
 
-def intelligent_strip(action: str, val: str) -> str:
+def intelligent_strip(action: str, val: str, is_separator: bool = False) -> str:
+    if is_separator and action == 'split':
+        # Leading and trailing spaces in the split separator are significant
+        return val or ' '
     ans = val.strip()
     if not ans and action == 'split':
         ans = ' '
@@ -110,11 +113,14 @@ class RuleEdit(QWidget):
     SPLIT_TOOLTIP = _(
         'The character on which to split tags. Note that technically you can specify'
         ' a sub-string, not just a single character. Then splitting will happen on the sub-string.'
+        ' Spaces at the start and end of the separator are significant, so for example, " and "'
+        ' will split on the word "and" but not on "and" inside other words.'
     )
     REPLACE_TOOLTIP = _(
-        'What to replace the tag with. Note that if you use a pattern to match'
+        'What to replace the tag with. Note that if you use "matches pattern" to match'
         ' tags, you can replace with parts of the matched pattern. See '
         ' the User Manual on how to use regular expressions for details.'
+        ' With "does not match pattern" the whole tag is replaced with the text as is.'
     )
     REGEXP_HELP_TEXT = _('For help with regex pattern matching, see the <a href="%s">User Manual</a>')
     SINGLE_EDIT_FIELD_NAME = 'tags'
@@ -214,7 +220,7 @@ class RuleEdit(QWidget):
             'action': ac,
             'match_type': self.match_type.currentData(),
             'query': intelligent_strip(ac, self.query.text()),
-            'replace': intelligent_strip(ac, self.replace.text()),
+            'replace': intelligent_strip(ac, self.replace.text(), is_separator=True),
         }
 
     @rule.setter
@@ -228,7 +234,7 @@ class RuleEdit(QWidget):
         sc('action'), sc('match_type')
         ac = self.action.currentData()
         self.query.setText(intelligent_strip(ac, str(rule.get('query', ''))))
-        self.replace.setText(intelligent_strip(ac, str(rule.get('replace', ''))))
+        self.replace.setText(intelligent_strip(ac, str(rule.get('replace', '')), is_separator=True))
 
     def validate(self) -> bool:
         rule = self.rule
@@ -354,8 +360,10 @@ class Rules(QWidget):
     ACTION_KEY = 'action'
     MSG = _(
         'You can specify rules to filter/transform tags here. Click the "Add rule" button'
-        ' below to get started. The rules will be processed in order for every tag until either a'
-        ' "remove" or a "keep" rule matches.'
+        ' below to get started. The rules are checked in order, from the top, for every tag and'
+        ' the first matching rule acts on the tag. The "keep", "remove" and case change rules finish'
+        ' processing of that tag. New tags produced by "replace" or "split" rules are'
+        ' checked again from the top.'
     )
 
     def __init__(self, parent: QWidget | None = None) -> None:
@@ -595,7 +603,7 @@ class SaveLoadMixin:
             return
         text, ok = QInputDialog.getText(self, _('Save ruleset as'), _('Enter a name for this ruleset:'), text=self.loaded_ruleset or '')
         if ok and text:
-            if self.loaded_ruleset and text == self.loaded_ruleset:
+            if text in self.PREFS_OBJECT:
                 if not question_dialog(
                     self,
                     _('Are you sure?'),
@@ -717,6 +725,18 @@ def find_tests() -> TestSuite:
     import unittest
 
     class TestRuleSearch(unittest.TestCase):
+        def test_intelligent_strip(self) -> None:
+            self.assertEqual(intelligent_strip('split', ' and ', is_separator=True), ' and ')
+            self.assertEqual(intelligent_strip('split', '', is_separator=True), ' ')
+            self.assertEqual(intelligent_strip('split', ' / '), '/')
+            self.assertEqual(intelligent_strip('replace', ' x ', is_separator=True), 'x')
+            self.assertEqual(
+                map_tags(
+                    ['Finland and Sweden'], [{'action': 'split', 'match_type': 'has', 'query': 'and', 'replace': intelligent_strip('split', ' and ', True)}]
+                ),
+                ['Finland', 'Sweden'],
+            )
+
         def test_rows_matching(self) -> None:
             rows = (('Remove the tag, if it is one of: fiction', 'fiction'), ('Replace', 'science', 'Sci-Fi'), (), ('Café',))
             self.assertEqual(rows_matching(rows, ''), ())

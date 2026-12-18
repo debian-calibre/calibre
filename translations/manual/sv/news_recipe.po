@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-21 15:20+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:36+0000\n"
 "Last-Translator: Jonatan Nyberg, 2026\n"
 "Language-Team: Swedish (http://app.transifex.com/calibre/calibre/language/sv/)\n"
@@ -177,10 +177,15 @@ msgstr "Hämta och förbearbeta alla artiklar från flödena i detta recept. Den
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.extract_readable_article:1
 msgid ""
-"Extracts main article content from 'html', cleans up and returns as a "
-"(article_html, extracted_title) tuple. Based on the original readability "
-"algorithm by Arc90."
-msgstr "Extraherar artikelns huvudinnehåll från 'html', rensar det och returnerar en tupel av formen (article_html, extracted_title). Bygger på Arc90:s ursprungliga Readability-algoritm."
+"Extracts main article content from 'html', cleans it up and returns it as a "
+"single string containing the cleaned article HTML. The extracted title is "
+"included in the HTML. For example::"
+msgstr "Hämtar artikelns huvudinnehåll ur 'html', rensar det och returnerar den rensade HTML-koden som en enda sträng. Den extraherade rubriken ingår i HTML-koden. Till exempel::"
+
+#: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
+#: calibre.web.feeds.news.BasicNewsRecipe.extract_readable_article:7
+msgid "Based on the original readability algorithm by Arc90."
+msgstr "Bygger på Arc90:s ursprungliga Readability-algoritm."
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.get_article_url:1
@@ -229,11 +234,13 @@ msgstr "Som standard returneras `self.extra_css`. Åsidosätt om du vill program
 #: calibre.web.feeds.news.BasicNewsRecipe.get_feeds:1
 msgid ""
 "Return a list of :term:`RSS` feeds to fetch for this profile. Each element "
-"of the list must be a 2-element tuple of the form (title, url). If title is "
-"None or an empty string, the title from the feed is used. This method is "
-"useful if your recipe needs to do some processing to figure out the list of "
-"feeds to download. If so, override in your subclass."
-msgstr "Returnera en lista över :term:`RSS`-flöden som ska hämtas för den här profilen. Varje element i listan måste vara en tupel med två element i formen (title, url). Om title är None eller en tom sträng används flödets titel. Metoden är användbar om receptet behöver bearbeta information för att fastställa listan över flöden som ska hämtas. Åsidosätt i så fall metoden i underklassen."
+"of the list can be either a feed URL or a 2-element tuple of the form "
+"(title, url). A bare URL uses the title from the feed. A tuple lets the "
+"recipe override the title. If title is None or an empty string, the title "
+"from the feed is used. This method is useful if your recipe needs to do some"
+" processing to figure out the list of feeds to download. If so, override in "
+"your subclass."
+msgstr "Returnera en lista över de :term:`RSS`-flöden som ska hämtas för den här profilen. Varje element i listan kan vara antingen en flödesadress eller en tupel med två element i formen (title, url). Om du bara anger en adress används flödets egen titel. Med en tupel kan receptet ange en annan titel. Om title är None eller en tom sträng används flödets titel. Åsidosätt metoden i underklassen om receptet behöver bearbeta information för att avgöra vilka flöden som ska hämtas."
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.get_masthead_title:1
@@ -247,9 +254,10 @@ msgid ""
 "default it returns the value of the member `self.masthead_url` which is "
 "normally `None`. If you want your recipe to download a masthead for the "
 "e-book override this method in your subclass, or set the member variable "
-"`self.masthead_url` before this method is called. Masthead images are used "
-"in Kindle MOBI files."
-msgstr "Returnera en :term:`URL` till redaktionsloggan för denna utgåva eller `None`. Som standard returneras värdet på medlemmen `self.masthead_url` som normalt är `None`. Om du vill att ditt recept ska hämta en redaktionslogga för e-boken åsidosätter du denna metod i din underklass, eller ställer in medlemsvariabeln `self.masthead_url` innan denna metod anropas. Redaktionsloggor används i Kindle MOBI-filer."
+"`self.masthead_url` before this method is called. Masthead images are "
+"displayed at the top of the generated issue index, including in EPUB output,"
+" and are also used as the masthead for Kindle periodicals."
+msgstr "Returnera en :term:`URL` till redaktionsloggan för det här numret eller `None`. Som standard returneras värdet i `self.masthead_url`, som normalt är `None`. Om receptet ska hämta en redaktionslogga för e-boken åsidosätter du metoden i underklassen eller anger medlemsvariabeln `self.masthead_url` innan metoden anropas. Loggan visas överst i numrets innehållsförteckning, även i EPUB-utdata, och används också som redaktionslogga i Kindle-tidskrifter."
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.get_obfuscated_article:1
@@ -257,16 +265,19 @@ msgid ""
 "If you set `articles_are_obfuscated` this method is called with every "
 "article URL. It should return the path to a file on the filesystem that "
 "contains the article HTML. That file is processed by the recursive HTML "
-"fetching engine, so it can contain links to pages/images on the web. "
+"fetching engine, so it can contain links to pages/images on the web. Note "
+"that calibre reads and then deletes the file at the returned path. So only "
+"return a temporary file that calibre may remove. To keep an existing file, "
+"return its contents using the ``data`` key instead, as described below. "
 "Alternately, you can return a dictionary of the form: {'data': <HTML data>, "
 "'url': <the resolved URL of the article>}. This avoids needing to create "
 "temporary files. The `url` key in the dictionary is useful if the effective "
 "URL of the article is different from the URL passed into this method, for "
 "example, because of redirects. It can be omitted if the URL is unchanged."
-msgstr "Om du anger `articles_are_obfuscated` anropas metoden med varje artikeladress. Den ska returnera sökvägen till en fil i filsystemet som innehåller artikelns HTML. Filen bearbetas av den rekursiva HTML-hämtningsmotorn och kan därför innehålla länkar till sidor och bilder på webben. Alternativt kan du returnera en ordbok i formen: {'data': <HTML data>, 'url': <the resolved URL of the article>}. Då behöver inga tillfälliga filer skapas. Nyckeln `url` är användbar om artikelns faktiska URL skiljer sig från den URL som skickades till metoden, till exempel på grund av omdirigeringar. Den kan utelämnas om URL:en är oförändrad."
+msgstr "Om du anger `articles_are_obfuscated` anropas metoden för varje artikeladress. Den ska returnera sökvägen till en fil i filsystemet som innehåller artikelns HTML-kod. Filen bearbetas av den rekursiva HTML-hämtaren och kan innehålla länkar till webbsidor och bilder på webben. calibre läser filen på den returnerade sökvägen och tar sedan bort den. Returnera därför endast sökvägen till en temporär fil som calibre får ta bort. Om du vill behålla en befintlig fil kan du i stället returnera dess innehåll med nyckeln ``data`` enligt beskrivningen nedan. Du kan returnera en uppslagstabell i formen {'data': <HTML data>, 'url': <the resolved URL of the article>}. Då behöver du inte skapa några temporära filer. Nyckeln `url` är användbar om artikelns faktiska URL skiljer sig från den URL som skickades till metoden, till exempel på grund av omdirigeringar. Den kan utelämnas om URL:en är oförändrad."
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
-#: calibre.web.feeds.news.BasicNewsRecipe.get_obfuscated_article:11
+#: calibre.web.feeds.news.BasicNewsRecipe.get_obfuscated_article:15
 msgid ""
 "This method is typically useful for sites that try to make it difficult to "
 "access article content automatically."
@@ -302,6 +313,29 @@ msgstr "Hjälpmetod som tar en URL till indexsidan och returnerar ett `Beautiful
 #: calibre.web.feeds.news.BasicNewsRecipe.index_to_soup:5
 msgid "`url_or_raw`: Either a URL or the downloaded index page as a string"
 msgstr "`url_or_raw`: Antingen en URL eller den hämtade indexsidan som en sträng"
+
+#: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
+#: calibre.web.feeds.news.BasicNewsRecipe.index_to_soup:7
+msgid ""
+"`raw`: If True, return the downloaded data (or `url_or_raw` itself if it is "
+"not a URL) as is, without decoding, saving or parsing it. In this case "
+"`save_raw` is ignored. To preserve the original bytes of a downloaded page, "
+"use `raw=True` and write the result to a file yourself."
+msgstr "`raw`: Om värdet är True returneras hämtade data (eller själva `url_or_raw` om det inte är en URL) i oförändrat skick, utan avkodning, lagring eller tolkning. Då ignoreras `save_raw`. Om du vill bevara en hämtad sidas ursprungliga byte anger du `raw=True` och skriver själv resultatet till en fil."
+
+#: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
+#: calibre.web.feeds.news.BasicNewsRecipe.index_to_soup:12
+msgid ""
+"`as_tree`: If True, return an lxml tree instead of a BeautifulSoup object."
+msgstr "`as_tree`: Om värdet är True returneras ett lxml-träd i stället för ett BeautifulSoup-objekt."
+
+#: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
+#: calibre.web.feeds.news.BasicNewsRecipe.index_to_soup:14
+msgid ""
+"`save_raw`: Path to a file in which to save the decoded and cleaned up HTML,"
+" encoded as UTF-8, just before it is parsed. Note that encoding declarations"
+" will have been removed from it."
+msgstr "`save_raw`: Sökväg till en fil där den avkodade och rensade HTML-koden sparas i UTF-8 precis innan den tolkas. Observera att deklarationerna för teckenkodning då har tagits bort."
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.is_link_wanted:1
@@ -350,14 +384,16 @@ msgid "Each list of articles must contain dictionaries of the form::"
 msgstr "Varje lista med artiklar måste innehålla ordböcker av formen::"
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
-#: calibre.web.feeds.news.BasicNewsRecipe.parse_index:23
+#: calibre.web.feeds.news.BasicNewsRecipe.parse_index:29
 msgid ""
 "For an example, see the recipe for downloading `The Atlantic`. In addition, "
-"you can add 'author' for the author of the article."
-msgstr "Ett exempel finns i receptet för att hämta `The Atlantic`. Du kan även lägga till 'author' för artikelns författare."
+"you can add 'author' for the author of the article and 'id' for a unique "
+"identifier for the article. If two articles in the same section have the "
+"same id, only the first one is used."
+msgstr "Ett exempel finns i receptet för att hämta `The Atlantic`. Du kan även lägga till 'author' för artikelns författare och 'id' för en unik identifierare för artikeln. Om två artiklar i samma avsnitt har samma ID används bara den första."
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
-#: calibre.web.feeds.news.BasicNewsRecipe.parse_index:26
+#: calibre.web.feeds.news.BasicNewsRecipe.parse_index:34
 msgid ""
 "If you want to abort processing for some reason and have calibre show the "
 "user a simple message instead of an error, call "
@@ -469,7 +505,7 @@ msgstr "Observera att den här metoden agerar *före* preprocess_regexps."
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.preprocess_raw_html:8
 msgid "This method must return the processed raw_html as a unicode object."
-msgstr "Denna metod måste returnera den bearbetade raw_html som ett unicode-objekt."
+msgstr "Metoden måste returnera det bearbetade innehållet i raw_html som ett Unicode-objekt."
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.publication_date:1
@@ -503,9 +539,15 @@ msgstr "`index`: En lista med titlar."
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.sort_index_by:6
 msgid ""
-"`weights`: A dictionary that maps weights to titles. If any titles in index "
-"are not in weights, they are assumed to have a weight of 0."
-msgstr "`weights`: En ordbok som mappar vikter till titlar. Titlar i index som saknas i weights antas ha vikten 0."
+"`weights`: A dictionary that maps each title to its numeric weight. Titles "
+"in index that are not in weights are assumed to have a weight of 0. Titles "
+"with lower weights come first. For example::"
+msgstr "`weights`: En uppslagstabell som anger en numerisk vikt för varje titel. Titlar i index som saknas i weights får vikten 0. Titlar med lägre vikt kommer först. Till exempel::"
+
+#: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
+#: calibre.web.feeds.news.BasicNewsRecipe.sort_index_by:12
+msgid "returns ``['News', 'Other', 'Sport']``."
+msgstr "returnerar ``['News', 'Other', 'Sport']``."
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.warmup_excluded_domains:1
@@ -537,7 +579,22 @@ msgstr "Extrahera automatiskt all text från hämtade artikelsidor med algoritme
 msgid ""
 "Specify elements that the auto cleanup algorithm should never remove. The "
 "syntax is a XPath expression. For example::"
-msgstr "Ange element som den automatiska rensningsalgoritmen aldrig ska ta bort. Syntaxen är ett XPath-uttryck. Till exempel::"
+msgstr "Ange med ett XPath-uttryck vilka element som ska undantas från den automatiska rensningen. Till exempel::"
+
+#: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
+#: calibre.web.feeds.news.BasicNewsRecipe.auto_cleanup_keep:12
+msgid ""
+"Note that a matching element can still be lost if the cleanup algorithm "
+"removes one of its ancestors. In that case, match the ancestor instead, for "
+"example, to keep a section that contains the image div as a direct child::"
+msgstr "Ett element som matchar uttrycket kan ändå försvinna om rensningsalgoritmen tar bort ett överordnat element. Låt i så fall uttrycket matcha det överordnade elementet i stället. Om du till exempel vill behålla ett avsnitt där bildens div-element ligger direkt under avsnittselementet kan du skriva::"
+
+#: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
+#: calibre.web.feeds.news.BasicNewsRecipe.auto_cleanup_keep:18
+msgid ""
+"For more complex layouts, use :attr:`keep_only_tags` and :attr:`remove_tags`"
+" instead of automatic cleanup."
+msgstr "För mer komplicerade sidlayouter kan du använda :attr:`keep_only_tags` och :attr:`remove_tags` i stället för automatisk rensning."
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.browser_type:1
@@ -575,12 +632,14 @@ msgstr "Om värdet är True centreras navigeringsfältet, annars vänsterjustera
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.compress_news_images:1
 msgid ""
-"Set this to False to ignore all scaling and compression parameters and pass "
-"images through unmodified. If True and the other compression parameters are "
-"left at their default values, images will be scaled to fit in the screen "
-"dimensions set by the output profile and compressed to size at most (w * "
-"h)/16 where w x h are the scaled image dimensions."
-msgstr "Ange False för att ignorera alla skalnings- och komprimeringsparametrar och lämna bilderna oförändrade. Om värdet är True och övriga komprimeringsparametrar behåller sina standardvärden skalas bilderna så att de ryms inom skärmmåtten i utmatningsprofilen och komprimeras till en storlek på högst (w * h)/16, där w × h är de skalade bildmåtten."
+"Set this to False to ignore all scaling and compression parameters. Note "
+"that images that are not in the PNG or JPEG formats are always converted, "
+"for example, animated GIF images are saved as static PNG images, regardless "
+"of this setting. If True and the other compression parameters are left at "
+"their default values, images will be scaled to fit in the screen dimensions "
+"set by the output profile and compressed to size at most (w * h)/16 where w "
+"x h are the scaled image dimensions."
+msgstr "Ange False för att ignorera alla skalnings- och komprimeringsparametrar. Bilder i andra format än PNG och JPEG konverteras alltid. Exempelvis sparas animerade GIF-bilder som statiska PNG-bilder oavsett den här inställningen. Om värdet är True och övriga komprimeringsparametrar har sina standardvärden skalas bilderna så att de ryms inom skärmmåtten i utmatningsprofilen. De komprimeras sedan till en storlek på högst (w * h)/16, där w och h är den skalade bildens bredd och höjd."
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.compress_news_images_auto_size:1
@@ -605,7 +664,7 @@ msgid ""
 " this parameter overrides auto compression via "
 "compress_news_images_auto_size. The minimum JPEG quality will be 5/100 so it"
 " is possible this constraint will not be met."
-msgstr "Ställ in JPEG-kvalitet så att bilderna inte överstiger den angivna storleken (i KByte). Om den är inställd, åsidosätter den här parametern automatisk komprimering via compress_news_images_auto_size. Minsta JPEG-kvalitet kommer att vara 5/100 så det är möjligt att den här begränsningen inte kommer att uppfyllas."
+msgstr "Justerar JPEG-kvaliteten så att bilderna om möjligt ryms inom den angivna filstorleken i kilobyte. När parametern har angetts åsidosätter den den automatiska komprimeringen med compress_news_images_auto_size. Kvalitetsnivån kan som lägst vara 5 av 100, så vissa bilder kan fortfarande överskrida storleksgränsen."
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.conversion_options:1
@@ -620,13 +679,13 @@ msgstr "Receptspecifika alternativ som styr konverteringen av hämtat innehåll 
 msgid ""
 "By default, the cover image returned by get_cover_url() will be used as the "
 "cover for the periodical.  Overriding this in your recipe instructs calibre "
-"to render the downloaded cover into a frame whose width and height are "
-"expressed as a percentage of the downloaded cover. cover_margins = (10, 15, "
-"'#ffffff') pads the cover with a white margin 10px on the left and right, "
-"15px on the top and bottom. Color names are defined `here "
+"to render the downloaded cover into a frame, specified as (horizontal margin"
+" in pixels, vertical margin in pixels, border color). cover_margins = (10, "
+"15, '#ffffff') pads the cover with a white margin 10px on the left and "
+"right, 15px on the top and bottom. Color names are defined `here "
 "<https://www.imagemagick.org/script/color.php>`_. Note that for some reason,"
 " white does not always work in Windows. Use #ffffff instead"
-msgstr "Som standard används omslagsbilden som returneras av get_cover_url() som tidskriftens omslag. Om du åsidosätter detta i receptet placerar calibre det hämtade omslaget i en ram vars bredd och höjd uttrycks i procent av det hämtade omslaget. cover_margins = (10, 15, '#ffffff') lägger till en vit marginal på 10 pixlar till vänster och höger och 15 pixlar upptill och nedtill. Färgnamn definieras `här <https://www.imagemagick.org/script/color.php>`_. Observera att färgnamnet white av någon anledning inte alltid fungerar i Windows. Använd #ffffff i stället."
+msgstr "Som standard används omslagsbilden som returneras av get_cover_url() som tidskriftens omslag. Om du åsidosätter detta i receptet placerar calibre det hämtade omslaget i en ram. Ange ramen som (vågrät marginal i pixlar, lodrät marginal i pixlar, ramfärg). cover_margins = (10, 15, '#ffffff') ger omslaget en vit marginal på 10 pixlar till vänster och höger och 15 pixlar upptill och nedtill. Färgnamnen definieras `här <https://www.imagemagick.org/script/color.php>`_. Observera att färgnamnet white av någon anledning inte alltid fungerar i Windows. Använd #ffffff i stället."
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.delay:1
@@ -658,11 +717,15 @@ msgstr "Ange en teckenkodning som åsidosätter webbplatsens när webbplatsen an
 msgid ""
 "Specify any extra :term:`CSS` that should be added to downloaded "
 ":term:`HTML` files. It will be inserted into `<style>` tags, just before the"
-" closing `</head>` tag thereby overriding all :term:`CSS` except that which "
-"is declared using the style attribute on individual :term:`HTML` tags. Note "
-"that if you want to programmatically generate the extra_css override the "
-":meth:`get_extra_css()` method instead. For example::"
-msgstr "Ange extra :term:`CSS` som ska läggas till i hämtade :term:`HTML`-filer. Koden infogas i `<style>`-taggar strax före den avslutande `</head>`-taggen och åsidosätter därmed all :term:`CSS` utom den som anges med style-attribut på enskilda :term:`HTML`-taggar. Om du vill skapa extra_css programmatiskt ska du i stället åsidosätta metoden :meth:`get_extra_css()`. Till exempel::"
+" closing `</head>` tag. The normal CSS cascade rules still apply, so it will"
+" override only those rules in the downloaded :term:`HTML` that have the same"
+" or lower specificity. For example, a rule using a class selector in "
+"extra_css will not override a rule for the same element using an id "
+"selector. Styles declared using the style attribute on individual "
+":term:`HTML` tags are also not overridden. Note that if you want to "
+"programmatically generate the extra_css override the :meth:`get_extra_css()`"
+" method instead. For example::"
+msgstr "Ange extra :term:`CSS` som ska läggas till i hämtade :term:`HTML`-filer. Koden infogas i `<style>`-taggar strax före den avslutande `</head>`-taggen. De vanliga kaskadreglerna för CSS gäller fortfarande, så koden åsidosätter bara regler i den hämtade :term:`HTML`-koden som har samma eller lägre specificitet. En regel med en klassväljare i extra_css åsidosätter till exempel inte en regel med en ID-väljare för samma element. Inte heller åsidosätts stilar som anges med attributet style i enskilda :term:`HTML`-taggar. Om du vill generera extra_css programmatiskt ska du i stället åsidosätta metoden :meth:`get_extra_css()`. Till exempel::"
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.feeds:1
@@ -688,9 +751,13 @@ msgstr "kommer att ta bort alla URL:er som innehåller `ads.doubleclick.net`."
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.match_regexps:9
 msgid ""
-"Only one of :attr:`BasicNewsRecipe.match_regexps` or "
-":attr:`BasicNewsRecipe.filter_regexps` should be defined."
-msgstr "Endast en av :attr:`BasicNewsRecipe.match_regexps` eller :attr:`BasicNewsRecipe.filter_regexps` bör definieras."
+"You can use both :attr:`BasicNewsRecipe.match_regexps` and "
+":attr:`BasicNewsRecipe.filter_regexps` together. In that case, "
+":attr:`BasicNewsRecipe.filter_regexps` is checked first and any link that "
+"matches it is excluded. Of the remaining links, all are followed if "
+":attr:`BasicNewsRecipe.match_regexps` is empty, otherwise only links that "
+"match at least one of its patterns are followed."
+msgstr "Du kan använda :attr:`BasicNewsRecipe.match_regexps` och :attr:`BasicNewsRecipe.filter_regexps` tillsammans. Då kontrolleras först :attr:`BasicNewsRecipe.filter_regexps`. Alla länkar som matchar något av dess mönster utesluts. Om :attr:`BasicNewsRecipe.match_regexps` är tom följs alla återstående länkar. Annars följs bara de som matchar minst ett av dess mönster."
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.handle_gzip:1
@@ -702,20 +769,23 @@ msgstr "Ange False om du inte vill använda gzip-komprimerade överföringar med
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.ignore_duplicate_articles:1
 msgid ""
-"Ignore duplicates of articles that are present in more than one section. A "
-"duplicate article is an article that has the same title and/or URL. To "
-"ignore articles with the same title, set this to::"
-msgstr "Ignorera dubbletter av artiklar som finns i mer än ett avsnitt. En dubblettartikel är en artikel som har samma titel och/eller URL. För att ignorera artiklar med samma titel anger du::"
+"Ignore duplicate articles, both within a single section and across sections."
+" A duplicate article is an article that has the same title and/or URL. Only "
+"the first occurrence of an article is kept and each article is compared only"
+" with the articles that have been kept. If different articles can share a "
+"title, use ``{'url'}`` to compare only URLs. To ignore articles with the "
+"same title, set this to::"
+msgstr "Ignorera dubbletter av artiklar både inom ett avsnitt och mellan avsnitt. Artiklar med samma titel, samma URL eller båda räknas som dubbletter. Endast den första förekomsten av en artikel behålls. Varje artikel jämförs bara med de artiklar som har behållits. Om olika artiklar kan ha samma titel använder du ``{'url'}`` för att bara jämföra URL:er. Om du vill ignorera artiklar med samma titel anger du::"
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
-#: calibre.web.feeds.news.BasicNewsRecipe.ignore_duplicate_articles:7
+#: calibre.web.feeds.news.BasicNewsRecipe.ignore_duplicate_articles:10
 msgid "To use URLs instead, set it to::"
-msgstr "För att använda URL:er i stället, ställ in den till::"
+msgstr "För att i stället jämföra URL:er anger du::"
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
-#: calibre.web.feeds.news.BasicNewsRecipe.ignore_duplicate_articles:11
+#: calibre.web.feeds.news.BasicNewsRecipe.ignore_duplicate_articles:14
 msgid "To match on title or URL, set it to::"
-msgstr "För att matcha titel eller URL, ställ in den till::"
+msgstr "För att matcha på titel eller URL anger du::"
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.keep_only_tags:1
@@ -730,8 +800,11 @@ msgstr "Behåll endast de angivna taggarna och deras underordnade element. Forma
 #: calibre.web.feeds.news.BasicNewsRecipe.keep_only_tags:8
 msgid ""
 "will keep only tags that have an `id` attribute of `\"content\"` or "
-"`\"heading\"`."
-msgstr "kommer bara behålla taggar som har ett `id`-attribut som är `\"content\"` eller `\"heading\"`."
+"`\"heading\"`. Note that every matching tag is moved into the new `<body>` "
+"individually, so the example assumes the two tags are not nested. If the "
+"heading is inside the content tag, it will be moved out of it and end up "
+"after the content. In that case, select only the outer tag, for example::"
+msgstr "behåller bara taggar vars `id`-attribut har värdet `\"content\"` eller `\"heading\"`. Observera att varje matchande tagg flyttas separat till det nya `<body>`-elementet. Exemplet förutsätter därför att taggarna inte är nästlade. Om rubriken ligger inuti innehållstaggen flyttas den ut och hamnar efter innehållet. Välj i så fall bara den yttre taggen, till exempel::"
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.language:1
@@ -743,9 +816,11 @@ msgstr "Språket som nyheterna är på. Måste vara en ISO-639-kod, antingen tv�
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.masthead_url:1
 msgid ""
-"By default, calibre will use a default image for the masthead (Kindle only)."
-" Override this in your recipe to provide a URL to use as a masthead."
-msgstr "Som standard använder calibre en standardbild för redaktionsloggan (endast Kindle). Åsidosätt detta i ditt recept för att tillhandahålla en URL som du kan använda som redaktionslogga."
+"By default, calibre will use a default image for the masthead. The masthead "
+"is displayed at the top of the generated issue index, including in EPUB "
+"output. It is also used as the masthead for Kindle periodicals. Override "
+"this in your recipe to provide a URL to use as a masthead."
+msgstr "Som standard använder calibre en förvald bild som redaktionslogga. Den visas överst i numrets innehållsförteckning, även i EPUB-utdata, och används också som redaktionslogga i Kindle-tidskrifter. Åsidosätt detta i receptet om du vill ange en URL till en egen redaktionslogga."
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.match_regexps:1
@@ -758,7 +833,7 @@ msgstr "Lista med reguljära uttryck som avgör vilka länkar som ska följas. L
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.match_regexps:7
 msgid "will match all URLs that have `page=some number` in them."
-msgstr "kommer matcha alla URL:er som har `page=some number` i sig."
+msgstr "matchar alla URL:er som innehåller `page=` följt av ett tal."
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.max_articles_per_feed:1
@@ -774,7 +849,7 @@ msgid ""
 "If True the GUI will ask the user for a username and password to use while "
 "downloading. If set to \"optional\" the use of a username and password "
 "becomes optional"
-msgstr "Om True ber användargränssnittet om ett användarnamn och lösenord för hämtningen. Om värdet är \"optional\" är det valfritt att använda användarnamn och lösenord."
+msgstr "Om värdet är True uppmanas användaren att ange ett användarnamn och ett lösenord för hämtningen. Om värdet är \"optional\" är det valfritt att ange dessa uppgifter."
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.no_stylesheets:1
@@ -782,7 +857,7 @@ msgid ""
 "Convenient flag to disable loading of stylesheets for websites that have "
 "overly complex stylesheets unsuitable for conversion to e-book formats. If "
 "True stylesheets are not downloaded and processed"
-msgstr "Bekväm flagga för att inaktivera laddning av formatmallar för webbplatser som har alltför komplexa formatmallar som är olämpliga för konvertering till e-bokformat. Om True hämtas och bearbetas inte formatmallar"
+msgstr "Använd den här flaggan för att stänga av inläsningen av stilmallar på webbplatser med stilmallar som är för komplexa för konvertering till e-boksformat. Om värdet är True varken hämtas eller bearbetas stilmallarna."
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.oldest_article:1
@@ -816,7 +891,7 @@ msgstr "Publikationstyp. Ange newspaper, magazine eller blog. Om värdet är Non
 msgid ""
 "Set to a non empty string to disable this recipe. The string will be used as"
 " the disabled message"
-msgstr "Ändra till en icke-tom sträng för att inaktivera detta recept. Strängen kommer att användas som det inaktiverade meddelandet"
+msgstr "Ange en sträng som inte är tom för att inaktivera receptet. Strängen visas som meddelande om att receptet är inaktiverat."
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.recipe_specific_options:1
@@ -835,7 +910,7 @@ msgid ""
 "unspecified by the user, it will have the value specified by 'default'. If "
 "no default is specified, the option will not be in the dict at all, when "
 "unspecified by the user."
-msgstr "När receptet körs är self.recipe_specific_options en dict som mappar varje alternativnamn till det värde som användaren har angett. Om användaren inte anger något används värdet i 'default'. Om inget standardvärde har angetts finns alternativet inte alls i dict när användaren lämnar det ospecificerat."
+msgstr "När receptet körs innehåller self.recipe_specific_options en uppslagstabell med alternativnamn som nycklar och användarens val som värden. För ett alternativ som användaren inte har angett används värdet i 'default'. Om även standardvärdet saknas utelämnas alternativet helt."
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.recursions:1
@@ -921,12 +996,12 @@ msgid ""
 "article rather than its original web URL. If you set this to True, you might"
 " also need to implement :meth:`canonicalize_internal_url` to work with the "
 "URL scheme of your particular website."
-msgstr "Om True ändras länkar i hämtade artiklar som hänvisar till andra hämtade artiklar så att de hänvisar till den hämtade kopian i stället för artikelns ursprungliga URL. Du kan då också behöva implementera :meth:`canonicalize_internal_url` för att hantera webbplatsens URL-schema."
+msgstr "Om värdet är True ändras länkar mellan hämtade artiklar så att de leder till den hämtade kopian av respektive artikel i stället för till dess ursprungliga URL på webben. Du kan då också behöva implementera :meth:`canonicalize_internal_url` för att hantera webbplatsens URL-schema."
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.reverse_article_order:1
 msgid "Reverse the order of articles in each feed"
-msgstr "Vänd om ordningen på artiklar i varje flöde"
+msgstr "Vänd på artiklarnas ordning i varje flöde"
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.scale_news_images:1
@@ -953,8 +1028,12 @@ msgstr "Antal samtidiga hämtningar. Ställ in till 1 om servern är kräsen. S�
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.summary_length:1
-msgid "Max number of characters in the short description"
-msgstr "Högsta antal tecken i den korta beskrivningen"
+msgid ""
+"Approximate maximum number of characters in the short description. To avoid "
+"truncating in the middle of an HTML entity or tag, the description can "
+"extend up to 50 characters past this length to end at a nearby semicolon or "
+"closing angle bracket. An ellipsis is appended when text is omitted."
+msgstr "Ungefärligt högsta antal tecken i den korta beskrivningen. För att undvika att texten bryts mitt i en HTML-entitet eller HTML-tagg kan beskrivningen bli upp till 50 tecken längre och avslutas vid ett närliggande semikolon eller en avslutande vinkelparentes. Om text utelämnas läggs tre punkter till på slutet."
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.template_css:1
@@ -974,7 +1053,7 @@ msgstr "Formatsträngen för datumet som visas på första sidan. Som standard: 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.timeout:1
 msgid "Timeout for fetching files from server in seconds"
-msgstr "Tidsbegränsning för att hämta filer från servern i sekunder"
+msgstr "Tidsgräns i sekunder för att hämta filer från servern"
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.title:1

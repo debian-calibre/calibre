@@ -21,7 +21,7 @@ from setup import SRC, Command, isbsd, isfreebsd, ishaiku, islinux, ismacos, isw
 
 isunix = islinux or ismacos or isbsd or ishaiku
 
-py_lib = os.path.join(sys.prefix, 'libs', 'python{}{}.lib'.format(*sys.version_info[:2]))
+py_lib = os.path.join(sys.base_prefix, 'libs', 'python{}{}.lib'.format(*sys.version_info[:2]))
 
 
 class CompileCommand(NamedTuple):
@@ -355,7 +355,11 @@ def init_env(debug=False, sanitize=False, compiling_for='native'):
             ldflags.append('/libpath:' + 'bypy/b/windows/64/pkg/python/private/python/libs')
         else:
             cflags.extend('-I' + x for x in get_python_include_paths())
-            ldflags.append('/LIBPATH:' + os.path.join(sysconfig.get_config_var('prefix'), 'libs'))
+            # Use base_prefix so that building inside a virtualenv works, as
+            # the import libraries are only present in the base installation
+            ldflags.append('/LIBPATH:' + os.path.join(sys.base_prefix, 'libs'))
+            if sys.prefix != sys.base_prefix:
+                ldflags.append('/LIBPATH:' + os.path.join(sys.prefix, 'libs'))
     return Environment(
         platform_name=platform_name,
         dest_ext=dest_ext,
@@ -706,11 +710,16 @@ class Build(Command):
         os.rename(self.j(bdir, 'libheadless.so'), target)
 
     def create_sip_build_skeleton(self, src_dir, ext):
-        from setup.build_environment import pyqt_sip_abi_version
+        from setup.build_environment import pyqt_bindings_dir, pyqt_sip_abi_version
 
         abi_version = ''
         if pyqt_sip_abi_version():
             abi_version = f'abi-version = "{pyqt_sip_abi_version()}"'
+        # Needed so that sip can find the PyQt .sip files when PyQt is not
+        # installed in the platlib directory, for example, in the user site
+        sip_include_dirs = ''
+        if bdir := pyqt_bindings_dir():
+            sip_include_dirs = f'sip-include-dirs = [{json.dumps(bdir)}]'
         sipf = ext.sip_files[0]
         needs_exceptions = 'true' if ext.needs_exceptions else 'false'
         with open(os.path.join(src_dir, 'pyproject.toml'), 'w') as f:
@@ -725,6 +734,7 @@ project-factory = "pyqtbuild:PyQtProject"
 [tool.sip.project]
 sip-files-dir = "."
 {abi_version}
+{sip_include_dirs}
 
 [project]
 name = "{ext.name}"

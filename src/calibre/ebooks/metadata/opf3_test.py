@@ -56,6 +56,7 @@ from calibre.ebooks.metadata.opf3 import (  # ruff: ignore[unused-import]
     set_title,
     set_user_categories,
     set_user_metadata,
+    set_uuid,
 )
 
 # This import is needed to prevent a test from running slowly
@@ -130,10 +131,31 @@ class TestOPF3(unittest.TestCase):
         root = self.get_opf(metadata=idt('i:1', iid='uid') + idt('r:1') + idt('o:1'))
         set_identifiers(root, read_prefixes(root), default_refines, {'i': '2', 'o': '2'}, force_identifiers=True)
         self.ae({'i': ['2', '1'], 'o': ['2']}, ri(root))
+        # removing the last non-package identifier
+        root = self.get_opf(metadata=idt('i:1', iid='uid') + idt('isbn:9780306406157'))
+        mi = read_metadata(root)
+        mi.set_identifiers({})
+        apply_metadata(root, mi, force_identifiers=True)
+        self.ae({'i': ['1']}, ri(root))
+        root = self.get_opf(metadata=idt('i:1', iid='uid') + idt('isbn:9780306406157'))
+        mi = read_metadata(root)
+        mi.set_identifiers({})
+        apply_metadata(root, mi)
+        self.ae({'i': ['1'], 'isbn': ['9780306406157']}, ri(root))
         root = self.get_opf(metadata=idt('i:1', iid='uid') + idt('r:1') + idt('o:1'))
         set_application_id(root, {}, default_refines, 'y')
         mi = read_metadata(root)
         self.ae(mi.application_id, 'y')
+        # no duplicate when the package identifier already has the value
+        root = self.get_opf(metadata=idt('uuid:x', iid='uid') + idt('uuid:x'))
+        set_uuid(root, {}, default_refines, 'x')
+        self.ae({'uuid': ['x']}, ri(root))
+        root = self.get_opf(metadata=idt('urn:uuid:x', iid='uid'))
+        set_uuid(root, {}, default_refines, 'x')
+        self.ae({'uuid': ['x']}, ri(root))
+        set_uuid(root, {}, default_refines, 'y')
+        self.ae({'uuid': ['y', 'x']}, ri(root))
+        self.ae(read_metadata(root).uuid, 'y')
 
     # }}}
 
@@ -668,6 +690,12 @@ class TestOPF3(unittest.TestCase):
         self.assertEqual(mi2.get('#tags'), nmi.get('#tags'))
         self.assertEqual(mi2.get('#commetns'), nmi.get('#commetns'))
         self.assertEqual(0, nmi.get('#number'))
+        # Only the null fields in null_fields are removed
+        self.assertTrue(mi2.get('#tags'))
+        apply_metadata(root, mi3, null_fields=('tags',))
+        nmi = read_metadata(root)
+        self.assertFalse(nmi.tags)
+        self.assertEqual(mi2.get('#tags'), nmi.get('#tags'))
         apply_metadata(root, mi3, apply_null=True)
         nmi = read_metadata(root)
         self.assertFalse(nmi.tags)

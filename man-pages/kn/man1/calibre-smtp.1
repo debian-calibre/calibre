@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SMTP" "1" "ಡಿಸೆಂಬರ್ 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SMTP" "1" "ಡಿಸೆಂಬರ್ 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-smtp \- calibre-smtp
 .INDENT 0.0
@@ -49,7 +49,9 @@ text is the body of the email message.
 If text is not specified, a complete email message is read from STDIN.
 from is the email address of the sender and to is the email address
 of the recipient. When a complete email is read from STDIN, from and to
-are only used in the SMTP negotiation, the message headers are not modified.
+are optional and are only used in the SMTP negotiation, the message headers
+are not modified. If they are not specified, the sender is read from the
+From header and the recipients from the To, Cc and Bcc headers of the message.
 .sp
 Whenever you pass arguments to \fBcalibre\-smtp\fP that have spaces in them, enclose the arguments in quotation marks. For example: \(dq/some path/with spaces\(dq
 .SH [ಆಯ್ಕೆಗಳು]
@@ -76,7 +78,7 @@ Path to maildir folder to store failed email messages in.
 .INDENT 0.0
 .TP
 .B \-\-timeout, \-t
-Timeout for connection
+Timeout for connection, in seconds. Default is to wait indefinitely.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -103,7 +105,7 @@ Options to compose an email. Ignored if text is not specified
 .UNINDENT
 .SS SMTP RELAY
 .sp
-Options to use an SMTP relay server to send mail. calibre will try to send the email directly unless \-\-relay is specified.
+Options to use an SMTP relay server to send mail. calibre will try to send the email directly unless \fB\-\-relay\fP is specified.
 .INDENT 0.0
 .TP
 .B \-\-cafile

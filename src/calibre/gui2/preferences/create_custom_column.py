@@ -135,6 +135,8 @@ class CreateCustomColumn(QDialog):
             self.column_type_box.addItem(str(self.column_types[t]['text']))
         self.column_type_box.currentIndexChanged.connect(self.datatype_changed)
         self.composite_in_comments_box.stateChanged.connect(self.composite_show_in_comments_clicked)
+        self.composite_in_comments_box.stateChanged.connect(self.update_web_search_template_state)
+        self.composite_contains_html.stateChanged.connect(self.update_web_search_template_state)
 
         if not self.editing_col:
             self.datatype_changed()
@@ -375,7 +377,8 @@ class CreateCustomColumn(QDialog):
             _(
                 "Show check marks in the GUI. Values of 'yes', 'checked', and 'true'\n"
                 "will show a green check. Values of 'no', 'unchecked', and 'false' will show a red X.\n"
-                "Everything else will show nothing. Note that the values of 'true' and 'false' don't\n"
+                "An integer shows a red X if it is zero and a green check otherwise. Any other\n"
+                "value is shown as text, without an icon. Note that the values of 'true' and 'false' don't\n"
                 "follow calibre's language settings and are always in English."
             )
         )
@@ -499,13 +502,20 @@ class CreateCustomColumn(QDialog):
         eb.setToolTip(
             _(
                 "A comma-separated list of permitted values. The empty value is always\n"
-                "included, and is the default. For example, the list 'one,two,three' has\n"
-                "four values, the first of them being the empty value."
+                "included, and is the default unless you specify a different default value.\n"
+                "For example, the list 'one,two,three' has four values, the first of them\n"
+                "being the empty value."
             )
         )
         self.enum_default_label = add_row(_('&Values:'), eb)
         self.enum_colors = ec = QLineEdit(self)
-        ec.setToolTip(_('A list of color names to use when displaying an item. The\nlist must be empty or contain a color for each value.'))
+        ec.setToolTip(
+            _(
+                'A list of color names to use when displaying an item. The\n'
+                'list must be empty or contain a color for each non-empty value,\n'
+                "in the same order. For example, for 'one,two,three' enter three colors."
+            )
+        )
         self.enum_colors_label = add_row(_('Colors:'), ec)
 
         # Rating allow half stars
@@ -606,7 +616,8 @@ class CreateCustomColumn(QDialog):
                 'library. For Date columns enter the word "Now", or the date as '
                 'yyyy-mm-dd. For Yes/No columns enter "Yes" or "No". For Text with '
                 'a fixed set of values enter one of the permitted values. For '
-                'Rating columns enter a number between 0 and 5.'
+                'Rating columns enter a whole number from 0 to 5. If "Allow half stars" '
+                'is selected, you can also enter half steps such as 3.5.'
             )
             + '</p>'
         )
@@ -627,7 +638,8 @@ class CreateCustomColumn(QDialog):
                 "automatically escaped for use in URLs. In '{1}', spaces are replaced by plus signs. In '{2}' "
                 "spaces are replaced by '%20'.</p><p> The template functions '{3}' (the easiest to use), "
                 "'{4}', '{5}', and '{6}' are useful for constructing the desired URL. There are examples in "
-                "the template function documentation."
+                "the template function documentation.</p><p>The search template is not used for "
+                "columns built from other columns that are shown as HTML or with comments in book details."
             ).format(
                 'item_value',
                 'item_value_quoted',
@@ -717,6 +729,15 @@ class CreateCustomColumn(QDialog):
             self.composite_heading_position_label.setEnabled(False)
             self.composite_heading_position.setCurrentIndex(0)
 
+    def update_web_search_template_state(self, *args: object) -> None:
+        try:
+            col_type = self.column_types[self.column_type_box.currentIndex()]['datatype']
+        except Exception:
+            col_type = None
+        enabled = col_type not in ('composite', '*composite') or not (self.composite_contains_html.isChecked() or self.composite_in_comments_box.isChecked())
+        for w in (self.web_search_label, self.web_search_template, self.web_search_toolbutton):
+            w.setEnabled(enabled)
+
     def datatype_changed(self, *args: object) -> None:
         try:
             col_type = self.column_types[self.column_type_box.currentIndex()]['datatype']
@@ -744,8 +765,8 @@ class CreateCustomColumn(QDialog):
                         '<li>MMMM : the long localized <b>month</b> name (e.g. "January" to "December").</li>'
                         '<li>yy   : the year as two digit number (00 to 99).</li>'
                         '<li>yyyy : the year as four digit number.</li>'
-                        '<li>h    : the hours without a leading 0 (0 to 11 or 0 to 23, depending on am/pm)</li>'
-                        '<li>hh   : the hours with a leading 0 (00 to 11 or 00 to 23, depending on am/pm)</li>'
+                        '<li>h    : the hours without a leading 0 (1 to 12 with am/pm or 0 to 23 without am/pm)</li>'
+                        '<li>hh   : the hours with a leading 0 (01 to 12 with am/pm or 00 to 23 without am/pm)</li>'
                         '<li>m    : the <b>minutes</b> without a leading 0 (0 to 59)</li>'
                         '<li>mm   : the <b>minutes</b> with a leading 0 (00 to 59)</li>'
                         '<li>s    : the seconds without a leading 0 (0 to 59)</li>'
@@ -756,7 +777,7 @@ class CreateCustomColumn(QDialog):
                         '</ul></p>'
                         '<p>For example:\n'
                         '<ul>\n'
-                        '<li>ddd, d MMM yyyy gives Mon, 5 Jan 2010</li>\n'
+                        '<li>ddd, d MMM yyyy gives Tue, 5 Jan 2010</li>\n'
                         '<li>dd MMMM yy gives 05 January 10</li>\n'
                         '</ul> '
                     )
@@ -775,8 +796,9 @@ class CreateCustomColumn(QDialog):
                     self.format_box.setToolTip(
                         '<p>'
                         + _(
-                            'Examples: The format <code>{0:0>4d}</code> '
-                            'gives a 4-digit number with leading zeros. The format '
+                            'Examples: The format <code>{0:04d}</code> '
+                            'pads the number with leading zeros to a width of 4 characters, '
+                            'including any minus sign, so 12 becomes 0012 and -12 becomes -012. The format '
                             '<code>{0:d}&nbsp;days</code> prints the number then the word "days"'
                         )
                         + '</p>'
@@ -832,6 +854,7 @@ class CreateCustomColumn(QDialog):
         self.web_search_label.setVisible(has_url_template)
         self.web_search_template.setVisible(has_url_template)
         self.web_search_toolbutton.setVisible(has_url_template)
+        self.update_web_search_template_state()
 
         self.allow_half_stars.setVisible(col_type == 'rating')
 
@@ -996,17 +1019,18 @@ class CreateCustomColumn(QDialog):
             display_dict['allow_half_stars'] = half_stars
             if default_val:
                 try:
-                    tv = int((float(default_val) if half_stars else int(default_val)) * 2)
-                except Exception:
-                    tv = -1
-                if tv < 0 or tv > 10:
+                    doubled = float(default_val) * 2
+                except ValueError:
+                    doubled = -1.0
+                # Ratings are stored as twice the number of stars
+                step = 1 if half_stars else 2
+                if not (0 <= doubled <= 10) or doubled != int(doubled) or int(doubled) % step:
                     if half_stars:
-                        self.simple_error(_('Invalid default value'), _('The default value must be a real number between 0 and 5.0'))
-                        return
+                        self.simple_error(_('Invalid default value'), _('The default value must be a whole number or a half step, such as 3.5, from 0 to 5'))
                     else:
-                        self.simple_error(_('Invalid default value'), _('The default value must be an integer between 0 and 5'))
-                        return
-                display_dict['default_value'] = tv
+                        self.simple_error(_('Invalid default value'), _('The default value must be a whole number from 0 to 5'))
+                    return
+                display_dict['default_value'] = int(doubled)
         elif col_type == 'bool':
             if default_val:
                 tv = {_('Yes'): True, _('No'): False}.get(default_val, None)
@@ -1113,8 +1137,11 @@ class CreateNewCustomColumn:
     list might be incorrect. As said above, the best way to get current values
     is to create a similar column and look at the values in 'display'.
       all types:
-        'default_value': a string representation of the default value for the
-                         column. Permitted values are type specific
+        'default_value': the default value for the column. The type is column
+                         type specific: True or False for bool columns, an
+                         int from 0 to 10 (twice the number of stars) for
+                         rating columns, a number for int and float columns
+                         and a string otherwise
         'description': a string containing the column's description
       comments columns:
         'heading_position': a string specifying where a comment heading goes:
@@ -1127,14 +1154,16 @@ class CreateNewCustomColumn:
         'make_category': True or False -- whether the column is shown in the tag browser
         'contains_html': True or False -- whether the column is interpreted as HTML
         'use_decorations': True or False -- should check marks be displayed
-        'search_template': a template used to construct a search URL for book details
+        'web_search_template': a template used to construct a search URL for book details
       datetime columns:
         'date_format': a string specifying the display format
       enumerated columns
-        'enum_values': a string containing comma-separated valid values for an enumeration
-        'enum_colors': a string containing comma-separated colors for an enumeration
+        'enum_values': a list of strings containing the valid values for an
+                       enumeration, for example ['one', 'two', 'three']
+        'enum_colors': a list of strings containing the colors for the values,
+                       for example ['blue', 'orange', 'pink']
         'use_decorations': True or False -- should check marks be displayed
-        'search_template': a template used to construct a search URL for book details
+        'web_search_template': a template used to construct a search URL for book details
       float columns:
         'decimals': the number of decimal digits to allow when editing (int). Range: 1 - 9
       float and int columns:
@@ -1142,11 +1171,11 @@ class CreateNewCustomColumn:
       rating columns:
         'allow_half_stars': True or False -- are half-stars allowed
       series columns:
-        'search_template': a template used to construct a search URL for book details
+        'web_search_template': a template used to construct a search URL for book details
       text columns:
         'is_names': True or False -- whether the items are comma or ampersand separated
         'use_decorations': True or False -- should check marks be displayed
-        'search_template': a template used to construct a search URL for book details
+        'web_search_template': a template used to construct a search URL for book details
 
     This method returns a tuple (Result.enum_value, message). If tuple[0] is
     Result.COLUMN_ADDED then the message is the lookup name including the '#'.

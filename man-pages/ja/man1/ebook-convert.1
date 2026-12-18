@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-CONVERT" "1" "12月 04, 2026" "9.20.0" "calibre"
+.TH "EBOOK-CONVERT" "1" "12月 18, 2026" "9.21.0" "calibre"
 .SH NAME
 ebook-convert \- ebook-convert
 .INDENT 0.0
@@ -68,10 +68,6 @@ ebook\-convert myfile.input_format myfile.output_format \-h
 入力形式と出力形式に固有のオプションです。
 .INDENT 0.0
 .IP \(bu 2
-入力オプション
-.IP \(bu 2
-出力オプション
-.IP \(bu 2
 外観
 .IP \(bu 2
 ヒューリスティック処理
@@ -85,6 +81,90 @@ ebook\-convert myfile.input_format myfile.output_format \-h
 書誌
 .IP \(bu 2
 デバッグ
+.IP \(bu 2
+AZW4 Input Options
+.IP \(bu 2
+CHM Input Options
+.IP \(bu 2
+Comic Input Options
+.IP \(bu 2
+DJVU Input Options
+.IP \(bu 2
+DOCX Input Options
+.IP \(bu 2
+EPUB Input Options
+.IP \(bu 2
+FB2 Input Options
+.IP \(bu 2
+HTLZ Input Options
+.IP \(bu 2
+HTML Input Options
+.IP \(bu 2
+LIT Input Options
+.IP \(bu 2
+LRF Input Options
+.IP \(bu 2
+MOBI Input Options
+.IP \(bu 2
+ODT Input Options
+.IP \(bu 2
+PDB Input Options
+.IP \(bu 2
+PDF Input Options
+.IP \(bu 2
+PML Input Options
+.IP \(bu 2
+RB Input Options
+.IP \(bu 2
+RTF Input Options
+.IP \(bu 2
+Recipe Input Options
+.IP \(bu 2
+SNB Input Options
+.IP \(bu 2
+TCR Input Options
+.IP \(bu 2
+TXT Input Options
+.IP \(bu 2
+AZW3 Output Options
+.IP \(bu 2
+DOCX Output Options
+.IP \(bu 2
+EPUB Output Options
+.IP \(bu 2
+FB2 Output Options
+.IP \(bu 2
+HTML Output Options
+.IP \(bu 2
+HTMLZ Output Options
+.IP \(bu 2
+KEPUB Output Options
+.IP \(bu 2
+LIT Output Options
+.IP \(bu 2
+LRF Output Options
+.IP \(bu 2
+MOBI Output Options
+.IP \(bu 2
+OEB Output Options
+.IP \(bu 2
+PDB Output Options
+.IP \(bu 2
+PDF Output Options
+.IP \(bu 2
+PML Output Options
+.IP \(bu 2
+RB Output Options
+.IP \(bu 2
+RTF Output Options
+.IP \(bu 2
+SNB Output Options
+.IP \(bu 2
+TCR Output Options
+.IP \(bu 2
+TXT Output Options
+.IP \(bu 2
+TXTZ Output Options
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -111,99 +191,23 @@ ebook\-convert myfile.input_format myfile.output_format \-h
 .B \-\-version
 プログラムのバージョン番号を表示して終了
 .UNINDENT
-.SH 入力オプション
-.sp
-入力ファイル mobi の処理制御オプション
-.INDENT 0.0
-.TP
-.B \-\-input\-encoding
-入力された文書の文字エンコーディングを指定します。このオプションを設定した場合、文書内で宣言されるエンコーディングは無視されます。特に、文書がエンコーディング宣言を行っていない場合や、エンコーディング宣言に問題がある場合に有効です。
-.UNINDENT
-.SH 出力オプション
-.sp
-epub出力処理をコントロールするためのオプション
-.INDENT 0.0
-.TP
-.B \-\-dont\-split\-on\-page\-breaks
-改ページでのファイル分割をしません。通常、入力ファイルは自動的に改ページの部分で2つのファイルに分割されます。これによりパースが速く、使用リソースの少ない電子書籍が出力されます。しかしながら分割作業は遅いので、ファイルに大量の改ページがある場合は改ページでの分割をしないでください。
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-flatten
-このオプションはFBReaderJでEPUBを見る場合のみに必要になります。EPUB内のファイルのレイアウトをフラットにし、すべてのファイルをトップレベルに配置します。
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-inline\-toc
-インラインの目次を本の本文の一部として挿入します。
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-max\-image\-size
-イメージ最大サイズ（幅 x 高さ）。値 profile では出力プロファイルのスクリーンサイズを使用します。値 none は最大サイズ無指定を示します。たとえば、値  100x200 はすべてのイメージを、幅 100\  ピクセル以下、高さ 200\  ピクセル以下にリサイズします。これは実際のイメージファイル自体のサイズにのみ影響することに注意してください。ドキュメント内で適用されたスタイルによっては、画像が別のサイズでレンダリングされる場合があります。
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-toc\-at\-end
-本の最初ではなく最後にインラインの目次を挿入します。
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-version
-生成するEPUBファイルのバージョンです。互換性が最も高いのはEPUB2です。EPUB3は、どうしてもそれが必要とわかっているときに限り指定してください。
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-extract\-to
-生成した本の内容を指定フォルダに抽出する。最初に指定フォルダの中身は削除されるので注意してください。
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-flow\-size
-指定した容量(KB)以上のHTMLファイルを分割します。大抵のEPUBリーダは大きなファイルサイズを扱えないのでこのオプションは重要です。デフォルトの 260KBは Adobe Digital Editions 向けのサイズです。0を設定すると分割を無効にします。
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-no\-default\-epub\-cover
-通常、入力ファイルに表紙がなく指定しなかった場合、タイトルや著者などからデフォルトの表紙が作成されます。このオプションでは表紙の生成を無効にします。
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-no\-svg\-cover
-SVGを本の表紙に使用しない。このオプションはiPhoneや JetBook LiteのようなSVGをサポートしないデバイスで使用する場合に使ってください。指定しないと、それらのデバイスでは表紙が白紙になってしまいます。
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-preserve\-cover\-aspect\-ratio
-SVGの表紙を使う場合、このオプションは縦横比を保ったまま、表紙を画面のサイズに広げます。これにより表紙の両端や上下に白い部分ができる事がありますが、表紙は歪みません。このオプションを使わないと表紙がいくらか歪みますが白い部分はできません。
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-pretty\-print
-指定した場合は、出力プラグインはできる限り人が読めるような出力を生成しようとします。一部の出力プラグインには、なにも効果がない可能性があります。
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-toc\-title
-生成したインラインの目次のタイトル
-.UNINDENT
 .SH 外観
 .sp
 出力の外観を調整するためのオプション
 .INDENT 0.0
 .TP
 .B \-\-asciiize
-Unicode文字をASCII表記に変換します。Unicode文字がASCIIで置き換わることになるため注意して使ってください。例えば \fB\(dq\fPPelé\fB\(dq\fP は \fB\(dq\fPPele\fB\(dq\fPに置換されます。また文字に複数の表記がある場合（例えば中国語と日本語で共有されている文字）、表記は現在のcalibreのインタフェース言語が使われます。
+Unicode文字をASCII表記に変換します。Unicode文字がASCIIで置き換わることになるため注意して使ってください。例えば \fB\(dq\fPPelé\fB\(dq\fP は \fB\(dq\fPPele\fB\(dq\fPに置換されます。変換されるのはテキストだけで、リンク先や ID などの属性値は変更されません。また文字に複数の表記がある場合（例えば中国語と日本語で共有されている文字）、表記は現在のcalibreのインタフェース言語が使われます。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-base\-font\-size
-The base font size in pts. All font sizes in the produced book will be rescaled based on this size. By choosing a larger size you can make the fonts in the output bigger and vice versa. By default, when the value is zero, the base font size is chosen based on the output profile you chose, except for PDF output, where the default font size from the PDF output options is used.
+基本フォントサイズ(単位はpt)。作成された本の中のすべてのフォントサイズは、ここで指定したフォントサイズに従って再指定されます。大きいサイズを指定すれば出力されたファイル中のフォントが大きくなり、逆に小さいサイズを指定すれば小さくなります。デフォルトの値である0を指定した場合には、基本フォントサイズは指定した出力プロファイルに従って自動的に選択されます。ただし PDF 出力では、PDF 出力のオプションのデフォルトのフォントサイズが使われます。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-change\-justification
-テキスト揃えを変更します。「左」に設定すると揃えるべきすべてのテキストを左寄せにします。「揃える」にすると揃っていないすべてのテキストを揃えます。「オリジナル」（デフォルト）にすると元ファイルの揃えを変えません。注: 一部の形式のみで揃えがサポートされている事に注意してください。
+Change text justification. A value of \fB\(dq\fPleft\fB\(dq\fP converts all justified text in the source to left aligned (i.e. unjustified) text. A value of \fB\(dq\fPjustify\fB\(dq\fP converts all left aligned text to justified. Text with other alignments, such as centered or right aligned text, is not changed. A value of \fB\(dq\fPoriginal\fB\(dq\fP (the default) does not change justification in the source file. Note that only some output formats support justification.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -243,12 +247,12 @@ CSSフォント名からポイントでのフォントサイズへのマッピ�
 .INDENT 0.0
 .TP
 .B \-\-insert\-blank\-line
-段落の間に空行を挿入します。入力ファイルが段落（<p>や<div>タグ）を使っていない場合は動作しません。
+段落の間に空行を挿入します。段落の上下のパディングと枠線は削除されます。入力ファイルが段落（<p>や<div>タグ）を使っていない場合は動作しません。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-insert\-blank\-line\-size
-挿入される空行の高さを設定（単位em）。段落の間の行高さはこの設定値の倍の高さになります。
+挿入される空行の高さを設定（単位em）。この値は各段落の上下のマージンとして使われます。隣接する段落のマージンは通常重なるため、段落の間隔は通常ここで設定した値になります。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -263,7 +267,7 @@ CSSフォント名からポイントでのフォントサイズへのマッピ�
 .INDENT 0.0
 .TP
 .B \-\-linearize\-tables
-一部のデザインの良くない文書では、ページのテキストレイアウトにテーブルを使用しているものがあります。こういった文書を変換すると、ページがはみ出したり乱れることがよくあります。このオプションを使うと、テーブルから内容を抜き出して直線的な配置に置き換えます。
+一部のデザインの良くない文書では、ページのテキストレイアウトにテーブルを使用しているものがあります。こういった文書を変換すると、ページがはみ出したり乱れることがよくあります。このオプションを使うと、テーブルから内容を抜き出して直線的な配置に置き換えます。MOBI 出力では、ファイルの古い MOBI 6 の部分にだけ影響し、新しい KF8 の部分ではテーブルがそのまま残ることに注意してください。KF8 の本でテーブルを直線的な配置に置き換えるには、AZW3 出力を使用してください。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -273,12 +277,12 @@ CSSフォント名からポイントでのフォントサイズへのマッピ�
 .INDENT 0.0
 .TP
 .B \-\-margin\-left
-左の余白をpt単位で指定。デフォルトは5.0。この値に0未満の数値を指定すると余白を設定しません (オリジナルのドキュメント内に設定された余白を使用します)。注: PDFやDOCXなど固定ページ形式では、その形式での指定が優先します。
+左の余白をpt単位で指定。デフォルトは5.0。この値に0未満の数値を指定すると余白を設定しません (オリジナルのドキュメント内に設定された余白を使用します)。注: PDFやDOCXなど固定ページ形式では、その形式での指定が優先します。ただし、PDF 出力では、PDF のページマージンに加えて、この余白もテキストに適用されます。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-margin\-right
-右の余白をpt単位で指定。デフォルトは5.0。この値に0未満の数値を指定すると余白を設定しません (オリジナルのドキュメント内に設定された余白を使用します)。注: PDFやDOCXなど固定ページ形式では、その形式での指定が優先します。
+右の余白をpt単位で指定。デフォルトは5.0。この値に0未満の数値を指定すると余白を設定しません (オリジナルのドキュメント内に設定された余白を使用します)。注: PDFやDOCXなど固定ページ形式では、その形式での指定が優先します。ただし、PDF 出力では、PDF のページマージンに加えて、この余白もテキストに適用されます。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -293,12 +297,12 @@ CSSフォント名からポイントでのフォントサイズへのマッピ�
 .INDENT 0.0
 .TP
 .B \-\-remove\-paragraph\-spacing
-段落の間の空白を取り除く。同時に段落のインデントを1.5emにします。この機能は入力ファイルが段落（<p>や<div>タグ）をサポートしない場合には動作しません。
+段落の間の空白を取り除く。同時に段落のインデントを1.5emにします (中央揃えと右揃えの段落を除く)。段落の上下のパディングと枠線も削除されます。この機能は入力ファイルが段落（<p>や<div>タグ）をサポートしない場合には動作しません。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-remove\-paragraph\-spacing\-indent\-size
-calibreがパラグラフ間の空白行を削除する時に、パラグラフを見えやすくするために自動的にパラグラフのインデントを設定します。このオプションはそのインデントの幅をコントロールします。（単位em）もしこの値を負にした場合、入力されたドキュメントで指定されたインデントを使います。つまりcalibreはインデントを変えません。
+calibreがパラグラフ間の空白行を削除する時に、パラグラフを見えやすくするために自動的にパラグラフのインデントを設定します。このオプションはそのインデントの幅をコントロールします。（単位em）もしこの値を負にした場合、入力されたドキュメントで指定されたインデントを使います。つまりcalibreはインデントを変えません。プレーンテキストの TXT 出力では、この設定にかかわらず、段落は常にタブでインデントされます。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -327,51 +331,55 @@ calibreがパラグラフ間の空白行を削除する時に、パラグラフ�
 .UNINDENT
 .SH ヒューリスティック処理
 .sp
-共通のパターンを使ってドキュメントのテキストと構造を修正します。デフォルトでは無効になっています。 \-\-enable\-heuristicsを使って有効にします。個々のアクションは、\-\-disable\-* オプションで無効にすることができます。
+共通のパターンを使ってドキュメントのテキストと構造を修正します。デフォルトでは無効になっています。 \fB\-\-enable\-heuristics\(ga\(gaを使って有効にします。個々のアクションは、\fP\-\-disable\-
+.nf
+*
+.fi
+\(ga\(ga オプションで無効にすることができます。
 .INDENT 0.0
 .TP
 .B \-\-disable\-dehyphenate
-ドキュメント中のハイフネーションされた単語を分析します。ドキュメント自身を辞書として使い、ハイフンをそのままにするか取り除くかを決定します。
+次の動作を無効にします: ドキュメント中のハイフネーションされた単語を分析します。ドキュメント自身を辞書として使い、ハイフンをそのままにするか取り除くかを決定します。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-delete\-blank\-paragraphs
-2つの段落に挟まれた、空白の段落を取り除きます。
+次の動作を無効にします: 2つの段落に挟まれた、空白の段落を取り除きます。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-fix\-indents
-複数の（改行しない）スペースで作られたインデントを、CSSのインデントへ変換します。
+次の動作を無効にします: 複数の（改行しない）スペースで作られたインデントを、CSSのインデントへ変換します。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-format\-scene\-breaks
-左寄せのシーン区切りマーカーを中央にします。複数行からなるソフト･シーン区切りを水平区切り線にします。
+次の動作を無効にします: 左寄せのシーン区切りマーカーを中央にします。複数行からなるソフト･シーン区切りを水平区切り線にします。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-italicize\-common\-cases
-イタリック体を示す常用句やパターンを検索して、イタリック体にします。
+次の動作を無効にします: イタリック体を示す常用句やパターンを検索して、イタリック体にします。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-markup\-chapter\-headings
-フォーマットされていない章タイトルやサブタイトルを見つけます。それらはh2とh3タグに変換されます。この設定だけでは目次を作りませんが、目次作成の機能と同時に使用することができます。
+次の動作を無効にします: フォーマットされていない章タイトルやサブタイトルを見つけます。それらはh2とh3タグに変換されます。この設定だけでは目次を作りませんが、目次作成の機能と同時に使用することができます。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-renumber\-headings
-連続する<h1>や<h2>タグがあるか探します。タグは章のヘッダの途中で分割されないように、再番号づけされます。
+次の動作を無効にします: 連続する<h1>や<h2>タグがあるか探します。タグは章のヘッダの途中で分割されないように、再番号づけされます。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-unwrap\-lines
-句読点やその他の形式要素によって、行折り返しを解除します。
+次の動作を無効にします: 句読点やその他の形式要素によって、行折り返しを解除します。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-enable\-heuristics
-ヒューリスティック処理を有効にします。このオプションはヒューリスティック処理を行う場合に設定します。
+ヒューリスティック処理を有効にします。このオプションはヒューリスティック処理を行う場合に設定します。本の中の HTML ファイルはひとつずつ個別に確認され、長い本であっても、50 語未満のファイルではヒューリスティック処理がスキップされることに注意してください。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -385,11 +393,11 @@ calibreがパラグラフ間の空白行を削除する時に、パラグラフ�
 .UNINDENT
 .SH 検索と置換
 .sp
-ユーザ定義のパターンを使って文章や構造を修正します。
+ユーザ定義のパターンを使って文章や構造を修正します。最初に \fB\-\-search\-replace\fP のルールが、ファイルに記述された順に実行されます。次に番号付きのルールが、コマンドラインでの位置にかかわらず 3、2、1 の順に実行されます。各ルールは、それより前のルールの結果に対して適用されます。
 .INDENT 0.0
 .TP
 .B \-\-search\-replace
-検索と置換の正規表現を含むファイルのパスを指定します。ファイルの内容は、検索の正規表現の行と、置換パターン(置換パターンは空行も可)の行が交互になるようにしてください。正規表現はPythonの文法に従い、ファイルのエンコーディングは UTF\-8 でなくてはいけません。
+検索と置換の正規表現を含むファイルのパスを指定します。ファイルの内容は、検索の正規表現の行と、置換パターン(置換パターンは空行も可)の行が交互になるようにしてください。正規表現があるべき位置の空行は無視されます。正規表現はPythonの文法に従い、ファイルのエンコーディングは UTF\-8 でなくてはいけません。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -432,7 +440,7 @@ calibreがパラグラフ間の空白行を削除する時に、パラグラフ�
 .INDENT 0.0
 .TP
 .B \-\-chapter
-章タイトルを検出するためのXPathの式。デフォルトでは、<h1> または <h2> タグのうち \fB\(dq\fPchapter\fB\(dq\fP, \fB\(dq\fPbook\fB\(dq\fP, \fB\(dq\fPsection\fB\(dq\fP, \fB\(dq\fPprologue\fB\(dq\fP, \fB\(dq\fPepilogue\fB\(dq\fP, \fB\(dq\fPpart\fB\(dq\fP を含むもの、および class=\fB\(dq\fPchapter\fB\(dq\fP のものを章タイトルとします。使用する式は、エレメントのリストを評価するものでなくてはなりません。章の検出を無効にするには、\fB\(dq\fP/\fB\(dq\fP 式を使用します。XPathのチュートリアルは、calibreのユーザマニュアルを参照してください。
+章タイトルを検出するためのXPathの式。デフォルトでは、<h1> または <h2> タグのうち \fB\(dq\fPchapter\fB\(dq\fP, \fB\(dq\fPbook\fB\(dq\fP, \fB\(dq\fPsection\fB\(dq\fP, \fB\(dq\fPprolog\fB\(dq\fP, \fB\(dq\fPprologue\fB\(dq\fP, \fB\(dq\fPepilogue\fB\(dq\fP, \fB\(dq\fPpart\fB\(dq\fP を単語全体として含むもの、および class=\fB\(dq\fPchapter\fB\(dq\fP のものを章タイトルとします。使用する式は、エレメントのリストを評価するものでなくてはなりません。章の検出を無効にするには、\fB\(dq\fP/\fB\(dq\fP 式を使用します。XPathのチュートリアルは、calibreのユーザマニュアルを参照してください。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -442,7 +450,7 @@ calibreがパラグラフ間の空白行を削除する時に、パラグラフ�
 .INDENT 0.0
 .TP
 .B \-\-disable\-remove\-fake\-margins
-いくつかの文章は、各段落に左右のマージンを指定することで、ページのマージンを指定しています。calibreはそれらのマージンを見つけて削除しようとしますが、たまに、これが原因で削除すべきでないマージンまで削除されてしまうことがあります。そのような場合、削除を無効にすることができます。
+次の動作を無効にします: いくつかの文章は、各段落に左右のマージンを指定することで、ページのマージンを指定しています。calibreはそれらのマージンを見つけて削除しようとしますが、たまに、これが原因で削除すべきでないマージンまで削除されてしまうことがあります。そのような場合、削除を無効にすることができます。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -452,7 +460,7 @@ calibreがパラグラフ間の空白行を削除する時に、パラグラフ�
 .INDENT 0.0
 .TP
 .B \-\-page\-breaks\-before
-XPath式を指定します。XPathで指定された要素の直前にページブレークが挿入されます。無効にするには、式: / を使用してください。
+XPath式を指定します。XPathで指定された要素の直前にページブレークが挿入されます。なお、<h1> または <h2> タグの直後に、空白だけを挟んで別の <h1> または <h2> タグが続く場合、後のタグの前にはページブレークは挿入されません。無効にするには、式: / を使用してください。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -495,7 +503,7 @@ XPath式を指定します。XPathで指定された要素の直前にページ�
 .INDENT 0.0
 .TP
 .B \-\-max\-toc\-links
-目次に入れられる最大のリンク数。0にすると無効になります。デフォルト: 50 。リンクは、検出された章の数がしきい値未満の場合にのみ追加されます。
+目次に入れられる最大のリンク数。正の値は追加するリンクの数を制限します。0 にするとリンクの数は無制限になります。リンクを集めないようにするには、章のしきい値を0にします。デフォルト: 50 。リンクは、検出された章の数がしきい値未満の場合にのみ追加されます。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -510,12 +518,12 @@ XPath式を指定します。XPathで指定された要素の直前にページ�
 .INDENT 0.0
 .TP
 .B \-\-toc\-threshold
-この数未満の章が見つかった場合、目次にリンクが追加されます。デフォルト: 6
+目次に追加された章の数がこの数より少ない場合、目次にリンクが追加されます。なお、見つかった章を目次に追加しない場合、章の数はゼロとして扱われます。デフォルト: 6
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-use\-auto\-toc
-元のファイルに目次がある場合、通常はそれが自動生成の目次より優先して使われます。このオプションは常に自動生成を行います。
+元のファイルに目次がある場合、通常はそれが自動生成の目次より優先して使われます。このオプションを指定すると、代わりに自動生成の目次が使われます。ただし、自動生成の目次の項目が2つ未満で、元の目次の項目が2つより多い場合は除きます。
 .UNINDENT
 .SH 書誌
 .sp
@@ -593,7 +601,7 @@ XPath式を指定します。XPathで指定された要素の直前にページ�
 .INDENT 0.0
 .TP
 .B \-\-timestamp
-本のタイムスタンプを設定（他では一切使われません）
+本のタイムスタンプを設定します。MOBI と AZW3 の出力では、出版日がない場合にこれが出版日として使用されます。出版日を明示的に指定するには \fB\-\-pubdate\fP を使用してください。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -611,12 +619,1148 @@ XPath式を指定します。XPathで指定された要素の直前にページ�
 .INDENT 0.0
 .TP
 .B \-\-debug\-pipeline, \-d
-変換パイプラインのさまざまなステージからの出力を指定されたフォルダに保存します。変換プロセスのどのステージでバグが発生しているかわからない場合に便利です。
+変換パイプラインのさまざまなステージからの出力を指定されたフォルダに保存します。変換プロセスのどのステージでバグが発生しているかわからない場合に便利です。新しい空のフォルダを使用してください。フォルダ内に既存の input、parsed、structure、processed サブフォルダがある場合は削除され、既存の README.txt ファイルは上書きされます。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-verbose, \-v
 デバッグ出力の量のレベル指定します。複数回指定すると、出力量が増えます。2回指定すると出力量が最大になります。1回が中程度の出力量で、指定しなければ一番少ない出力量になります。
+.UNINDENT
+.SH AZW4 INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+入力された文書の文字エンコーディングを指定します。このオプションを設定した場合、文書内で宣言されるエンコーディングは無視されます。特に、文書がエンコーディング宣言を行っていない場合や、エンコーディング宣言に問題がある場合に有効です。TXTZ の入力では無視され、常に UTF\-8 として読み込まれます。
+.UNINDENT
+.SH CHM INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+入力された文書の文字エンコーディングを指定します。このオプションを設定した場合、文書内で宣言されるエンコーディングは無視されます。特に、文書がエンコーディング宣言を行っていない場合や、エンコーディング宣言に問題がある場合に有効です。TXTZ の入力では無視され、常に UTF\-8 として読み込まれます。
+.UNINDENT
+.SH COMIC INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-colors
+画像中の色数を減らします。PNG出力形式を選択した場合にのみ有効です。ファイルサイズを小さくしたい場合に有用です。0 を設定すると無効になります。設定可能な最大値は256です。デフォルトでは無効に設定されています。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-comic\-image\-size
+画像サイズをピクセル単位で 幅 x 高さ の形式で指定します。例: 123x321 　通常、画像サイズは出力プロファイルから自動計算されますが、このオプションはそれを上書きします。なお、サイズ変更後の画像の幅または高さが 3000 ピクセル以上になる場合、画像のサイズは変更されません。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-despeckle
+Despeckleを有効にする。speckleノイズを低減させる。処理時間がかなり増える可能性があります。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-disable\-trim
+コミックスページのトリミングをしない。一部のコミックスでは、トリミングによって境界線だけでなく内容まで削除されてしまう可能性があります。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-add\-comic\-pages\-to\-toc
+CBCファイル（comic book collection）を変換する時に、各ページへのリンクを目次に入れない。注：これは目次に2つ以上のセクションがある時にのみ有効です。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-grayscale
+画像をグレースケール（白黒）に変換しない。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-normalize
+写真の色域を正規化しない（コントラストを強調）。デフォルト: 無効
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-sharpen
+シャープ化しない。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+入力された文書の文字エンコーディングを指定します。このオプションを設定した場合、文書内で宣言されるエンコーディングは無視されます。特に、文書がエンコーディング宣言を行っていない場合や、エンコーディング宣言に問題がある場合に有効です。TXTZ の入力では無視され、常に UTF\-8 として読み込まれます。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-aspect\-ratio
+画像の縦横比を維持します。デフォルトでは画面に合わせます。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-landscape
+横長イメージを二つの縦長イメージに分割しない。代わりに、反時計回りに 90 度回転します。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-process
+画像の処理をしない
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-sort
+コミックスのファイルを名前のアルファベット順で整列しない。代わりに、コミックスのアーカイブに格納されている更新日時の古い順に並べる。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-output\-format
+作成した電子書籍中の画像が変換される形式。どの形式が、あなたの機器で最適なサイズや見た目になるか、試すことができます。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-right2left
+漫画のような右から左への出版物の時に使用。横長のページを右、左の縦長のページに分割します。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-wide
+横長モードで表示する場合、画面の高さを画像の幅として利用することで、縦横比を保ったまま画像を拡大縮小します。なお、一部のデバイスのステータスバーを考慮して、画像の幅を計算するときに画面の高さに 25 ピクセルが加算されます。\fB\-\-keep\-aspect\-ratio\fP も設定されている場合は無視されます。
+.UNINDENT
+.SH DJVU INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+入力された文書の文字エンコーディングを指定します。このオプションを設定した場合、文書内で宣言されるエンコーディングは無視されます。特に、文書がエンコーディング宣言を行っていない場合や、エンコーディング宣言に問題がある場合に有効です。TXTZ の入力では無視され、常に UTF\-8 として読み込まれます。
+.UNINDENT
+.SH DOCX INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-docx\-inline\-subsup
+上付き文字と下付き文字を行の高さを変えないよう描画
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-cover
+通常、大きな画像が表紙のように文書の最初にあれば、それは文書から削除され、電子書籍が作成される際に表紙として使われます。このオプションそのような動作を停止します。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-pagebreaks\-between\-notes
+脚注や巻末注の後に改ページを挿入しません。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+入力された文書の文字エンコーディングを指定します。このオプションを設定した場合、文書内で宣言されるエンコーディングは無視されます。特に、文書がエンコーディング宣言を行っていない場合や、エンコーディング宣言に問題がある場合に有効です。TXTZ の入力では無視され、常に UTF\-8 として読み込まれます。
+.UNINDENT
+.SH EPUB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+入力された文書の文字エンコーディングを指定します。このオプションを設定した場合、文書内で宣言されるエンコーディングは無視されます。特に、文書がエンコーディング宣言を行っていない場合や、エンコーディング宣言に問題がある場合に有効です。TXTZ の入力では無視され、常に UTF\-8 として読み込まれます。
+.UNINDENT
+.SH FB2 INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+入力された文書の文字エンコーディングを指定します。このオプションを設定した場合、文書内で宣言されるエンコーディングは無視されます。特に、文書がエンコーディング宣言を行っていない場合や、エンコーディング宣言に問題がある場合に有効です。TXTZ の入力では無視され、常に UTF\-8 として読み込まれます。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-fb2\-toc
+目次を電子書籍の先頭に挿入しない
+.UNINDENT
+.SH HTLZ INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+入力された文書の文字エンコーディングを指定します。このオプションを設定した場合、文書内で宣言されるエンコーディングは無視されます。特に、文書がエンコーディング宣言を行っていない場合や、エンコーディング宣言に問題がある場合に有効です。TXTZ の入力では無視され、常に UTF\-8 として読み込まれます。
+.UNINDENT
+.SH HTML INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-allow\-local\-files\-outside\-root
+通常、HTMLファイルまたはその子ファイルからリンクされているリソースは、元のHTMLファイルのサブフォルダ内にある場合にのみ許可されます。しかし、このオプションを使用すると、コンピュータ上の任意の場所にあるローカルファイルを含めることができます。信頼できないHTMLファイルを変換し、変換結果を配布する予定がある場合、セキュリティリスクとなる可能性があります。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-breadth\-first
+HTMLファイルのリンク探索で、幅優先にする。通常は、深さを優先する。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-package
+通常この入力プラグインはすべての入力ファイルを通常のフォルダ階層に再アレンジします。このオプションは、後の変換パイプラインに種々のひどい副作用を起こす可能性があるので、何が起こるのかを理解している場合にのみ使用してください。このオプションは、入力が HTML ファイルではなく OPF ファイルの場合にのみ対応しています。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+入力された文書の文字エンコーディングを指定します。このオプションを設定した場合、文書内で宣言されるエンコーディングは無視されます。特に、文書がエンコーディング宣言を行っていない場合や、エンコーディング宣言に問題がある場合に有効です。TXTZ の入力では無視され、常に UTF\-8 として読み込まれます。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-levels
+HTMLファイルのリンクをたどる時の、最大のネスティングレベル。0 以上の値でなければなりません。０にするとルートのHTMLファイルからリンクがたどられません。デフォルトは5です。
+.UNINDENT
+.SH LIT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+入力された文書の文字エンコーディングを指定します。このオプションを設定した場合、文書内で宣言されるエンコーディングは無視されます。特に、文書がエンコーディング宣言を行っていない場合や、エンコーディング宣言に問題がある場合に有効です。TXTZ の入力では無視され、常に UTF\-8 として読み込まれます。
+.UNINDENT
+.SH LRF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+入力された文書の文字エンコーディングを指定します。このオプションを設定した場合、文書内で宣言されるエンコーディングは無視されます。特に、文書がエンコーディング宣言を行っていない場合や、エンコーディング宣言に問題がある場合に有効です。TXTZ の入力では無視され、常に UTF\-8 として読み込まれます。
+.UNINDENT
+.SH MOBI INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+入力された文書の文字エンコーディングを指定します。このオプションを設定した場合、文書内で宣言されるエンコーディングは無視されます。特に、文書がエンコーディング宣言を行っていない場合や、エンコーディング宣言に問題がある場合に有効です。TXTZ の入力では無視され、常に UTF\-8 として読み込まれます。
+.UNINDENT
+.SH ODT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+入力された文書の文字エンコーディングを指定します。このオプションを設定した場合、文書内で宣言されるエンコーディングは無視されます。特に、文書がエンコーディング宣言を行っていない場合や、エンコーディング宣言に問題がある場合に有効です。TXTZ の入力では無視され、常に UTF\-8 として読み込まれます。
+.UNINDENT
+.SH PDB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+入力された文書の文字エンコーディングを指定します。このオプションを設定した場合、文書内で宣言されるエンコーディングは無視されます。特に、文書がエンコーディング宣言を行っていない場合や、エンコーディング宣言に問題がある場合に有効です。TXTZ の入力では無視され、常に UTF\-8 として読み込まれます。
+.UNINDENT
+.SH PDF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+入力された文書の文字エンコーディングを指定します。このオプションを設定した場合、文書内で宣言されるエンコーディングは無視されます。特に、文書がエンコーディング宣言を行っていない場合や、エンコーディング宣言に問題がある場合に有効です。TXTZ の入力では無視され、常に UTF\-8 として読み込まれます。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-images
+ドキュメントからイメージを抽出しません。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-engine
+使用するPDFエンジン。ヘッダーとフッターの自動削除機能があるため\fB\(dq\fPcalibre\fB\(dq\fPエンジンが推奨です。\fB\(dq\fPimages\fB\(dq\fPエンジンはテキストを抽出せず、各ページを PDF での見た目のまま画像にします。テキストのないスキャンした本や、レイアウトを変えたくない本に使ってください。選択肢: calibre, pdftohtml, images
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-regex
+ページの最下部にある行を削除するための正規表現。これはページの最終行をテストし、一致して削除された場合は前の行もテストするため、ページの下部から最大2行まで削除できます。calibreのPDFエンジンでのみ機能します。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-skip
+ページの上端から測った垂直位置 (ピクセル単位) を指定し、テキストの上端がそれより下にあるものをスキップします。画像は削除されません。負の数はフッターを自動検出して削除することを、ゼロはフッターを削除しないことを、正の数はページの上端から指定されたピクセル数より下で始まるフッターを削除することを意味します。この機能はcalibreのPDFエンジンでのみ動作します。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-regex
+ページの最上部にある行を削除するための正規表現。これはページの開始行をテストし、一致して削除された場合は次の行もテストするため、ページの上部から最大2行まで削除できます。calibreのPDFエンジンでのみ機能します。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-skip
+ページの上端から測った位置 (ピクセル単位) を指定し、テキストの上端がそれより上にあるものをスキップします。画像は削除されません。負の数はヘッダーを自動検出して削除することを、ゼロはヘッダーを削除しないことを、正の数はページの上端から指定されたピクセル数よりも上に表示されるヘッダーを削除することを意味します。この機能は新しいPDFエンジンでのみ動作します。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-image\-size
+ページの画像の長辺のサイズ (ピクセル)。0 の場合、画像のサイズは PDF のページサイズによって決まります (1 インチあたり 150 ピクセル)。images エンジンでのみ有効です。デフォルト: 1600
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-unwrap\-factor
+行の自動改行を解除する長さを決めるための比率。有効な値は0から1までの数です。calibre エンジンでは、ページの幅 (段組みのページでは段の幅) に対する割合で、行がこれより長いと次の行とつなげられます。pdftohtml エンジンでは、行の長さの分布における位置で、0.5 が中央値です。デフォルトは0.45です。短い行もつなげるには値を小さくします。
+.UNINDENT
+.SH PML INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+入力された文書の文字エンコーディングを指定します。このオプションを設定した場合、文書内で宣言されるエンコーディングは無視されます。特に、文書がエンコーディング宣言を行っていない場合や、エンコーディング宣言に問題がある場合に有効です。TXTZ の入力では無視され、常に UTF\-8 として読み込まれます。
+.UNINDENT
+.SH RB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+入力された文書の文字エンコーディングを指定します。このオプションを設定した場合、文書内で宣言されるエンコーディングは無視されます。特に、文書がエンコーディング宣言を行っていない場合や、エンコーディング宣言に問題がある場合に有効です。TXTZ の入力では無視され、常に UTF\-8 として読み込まれます。
+.UNINDENT
+.SH RTF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-ignore\-wmf
+WMF画像を空白の画像に置換する代わりに無視する
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+入力された文書の文字エンコーディングを指定します。このオプションを設定した場合、文書内で宣言されるエンコーディングは無視されます。特に、文書がエンコーディング宣言を行っていない場合や、エンコーディング宣言に問題がある場合に有効です。TXTZ の入力では無視され、常に UTF\-8 として読み込まれます。
+.UNINDENT
+.SH RECIPE INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-download\-recipe
+calibreサーバから最新のビルトインレシピをダウンロードしない。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+入力された文書の文字エンコーディングを指定します。このオプションを設定した場合、文書内で宣言されるエンコーディングは無視されます。特に、文書がエンコーディング宣言を行っていない場合や、エンコーディング宣言に問題がある場合に有効です。TXTZ の入力では無視され、常に UTF\-8 として読み込まれます。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-lrf
+Optimize fetching for subsequent conversion to LRF.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-password
+コンテンツアクセスにログインが必要なサイトのパスワード
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-recipe\-specific\-option
+レシピ固有のオプション。構文はオプション名:値です。例: \fB\-\-recipe\-specific\-option\fP\fB=date:2030\-11\-30\fP。複数のオプションを設定するために、複数回指定できます。レシピで使用可能なすべてのオプションの一覧を表示するには、\fB\-\-recipe\-specific\-option\fP
+.nf
+\(ga\(ga
+.fi
+=list\(ga\(gaを使用します。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-test
+レシピの開発に有用です。max_articles_per_feed を 2 にし、最大で 2 フィードしかダウンロードしません。オプションの引数を与えることで、フィード数とフィード毎の記事のダウンロード数を変えることができます。例: \fB\-\-test\fP 3 1 最大で 3 フィード、フィード毎に 1 記事をダウンロードします。なお、フィード数の制限は、記事をダウンロードするフィードを制限するだけです。RSS フィードのリストを指定するレシピでは、リスト内のすべてのフィードが取得され、解析されます。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-username
+コンテンツアクセスにログインが必要なサイトのユーザ名
+.UNINDENT
+.SH SNB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+入力された文書の文字エンコーディングを指定します。このオプションを設定した場合、文書内で宣言されるエンコーディングは無視されます。特に、文書がエンコーディング宣言を行っていない場合や、エンコーディング宣言に問題がある場合に有効です。TXTZ の入力では無視され、常に UTF\-8 として読み込まれます。
+.UNINDENT
+.SH TCR INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+入力された文書の文字エンコーディングを指定します。このオプションを設定した場合、文書内で宣言されるエンコーディングは無視されます。特に、文書がエンコーディング宣言を行っていない場合や、エンコーディング宣言に問題がある場合に有効です。TXTZ の入力では無視され、常に UTF\-8 として読み込まれます。
+.UNINDENT
+.SH TXT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-formatting\-type
+ドキュメント内で使用される書式設定。 * auto: 整形の方式を自動判別 * plain: 整形しない * heuristic: 章見出しやイタリック文字などを自動判別 * textile: Textileマークアップ言語を使用する * markdown: Markdownマークアップ言語を使用 拡張子が .md、.markdown、.textile の入力ファイルでは、この設定にかかわらず、拡張子に対応する書式の種類が常に使用されます。このようなファイルをプレーンテキストとして扱うには、拡張子を .txt に変更してください。 Markdown の詳細については、\%<https://\:daringfireball\:.net/\:projects/\:markdown/> を参照してください。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+入力された文書の文字エンコーディングを指定します。このオプションを設定した場合、文書内で宣言されるエンコーディングは無視されます。特に、文書がエンコーディング宣言を行っていない場合や、エンコーディング宣言に問題がある場合に有効です。TXTZ の入力では無視され、常に UTF\-8 として読み込まれます。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-markdown\-extensions
+Markdown構文の拡張を有効にします。拡張機能は、標準のMarkdown形式の一部ではない形式です。デフォルトで有効になっている拡張機能: footnotes, tables, toc. meta 拡張機能は、ドキュメントの先頭からタイトルや著者などの書誌を読み取るため、常に有効です。ドキュメントが \fB\(dq\fPNote: Read this first\fB\(dq\fP のような行で始まる場合、その行を本文に残すには、前に空行を入れてください。 Markdown拡張機能の詳細については、\%<https://\:python-markdown\:.github\:.io/\:extensions>/を参照してください。 これを有効にするには、拡張機能をカンマで区切ったリストにする必要があります * abbr: 省略記法(Abbreviations) * admonition: 警句(Admonitions)のサポート * attr_list: HTMLタグに属性を追加 * codehilite: Pygments経由でのコードハイライトを追加 * def_list: 定義リスト * extra: 様々な一般的な拡張を有効にする * fenced_code: 標準とは別のコードブロック記法 * footnotes: 脚注 * legacy_attrs: レガシーエレメント属性を使用 * legacy_em: 連結語にレガシーな下線処理を使用 * meta: ドキュメントの書誌 * nl2br: 改行をハードブレイクとして扱う * sane_lists: リストタイプの混合を認めない * smarty: Markdownの内部 smartypants パーサーを使用する * tables: 表組み(Tables)のサポート * toc: 目次の生成 * wikilinks: Wiki形式のリンク
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-paragraph\-type
+段落構造をどのように扱うかを指定します。MarkdownやTextileで整形済みのドキュメントには「off」を指定してください。指定可能な値は次のとおり。* auto: 段落タイプの自動認識を試みる * block: 空行を段落の切れ目として扱う * single: すべての行を段落とみなす * print:  2個以上の空白またはタブで始まる行をすべて段落とみなす * unformatted: ほとんどの行に改行コードがあり、空行やインデントはほとんどなし * off: 段落の構造を修正しない
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-spaces
+Normally extra spaces are condensed into a single space. With this option all spaces will be displayed. Do not use this with Markdown that has indented code blocks, as they will no longer be recognized as code.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-in\-remove\-indents
+通常、行の始めの余分な空白はそのままにされます。このオプションはそれらを取り除きます。
+.UNINDENT
+.SH AZW3 OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-compress
+ファイル内容の圧縮を無効にします。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+指定したフォルダに生成された AZW3 ファイルの内容を解凍。フォルダの中身は最初に削除されるので、注意してください。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-toc\-at\-start
+本に目次を追加する場合、最後ではなく本の最初に付加する。（推奨しません）
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-toc
+本に目次を追加しない。本に独自の目次がある場合に便利です。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefer\-author\-sort
+指定すると、各著者の名前から並べ替え用の名前 (Jane Doe の場合は Doe, Jane など) を生成し、それを著者として使用します。著者読みフィールドの値は使用されません。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+指定した場合は、出力プラグインはできる限り人が読めるような出力を生成しようとします。一部の出力プラグインには、なにも効果がない可能性があります。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-share\-not\-sync
+Facebook等で本の内容をシェアする事を許可する。注意：この機能を使用すると、複数のデバイスで最後に読んだ場所を同期する事ができなくなります。（Amazon側の仕様）
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+生成したインラインの目次のタイトル
+.UNINDENT
+.SH DOCX OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-docx\-custom\-page\-size
+ドキュメントのカスタムサイズ。幅 x 高さ の形式で指定してください。例えば \fB\(aq\fP123x321\fB\(aq\fP のように幅と高さを (pt単位で) 指定します。他のページサイズ指定を上書きします。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-cover
+表紙をドキュメントの最初に画像として挿入しません。このオプションを使用すると、本の表紙は捨てられます。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-toc
+ドキュメントの最初に目次ページを挿入しない
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-notes
+脚注と巻末注の出力方法です。footnotes では Word の脚注に、endnotes では Word の巻末注に変換し、links では注の本文へのハイパーリンクのまま残します。注は、意味づけのマークアップがあればそれで、なければ注の本文から元の位置へリンクが戻っている上付き文字のリンクで検出します。デフォルトは footnotes です。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-bottom
+下ページマージンのサイズ、単位はpt。デフォルトは72ptです。0を指定しない限り、共通の下ページマージン設定を上書きします。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-left
+左ページマージンのサイズ、単位はpt。デフォルトは72ptです。0を指定しない限り、共通の左ページマージン設定を上書きします。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-right
+右ページマージンのサイズ、単位はpt。デフォルトは72ptです。0を指定しない限り、共通の右ページマージン設定を上書きします。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-top
+上ページマージンのサイズ、単位はpt。デフォルトは72ptです。0を指定しない限り、共通の上ページマージン設定を上書きします。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-size
+ページのサイズ。デフォルトは letter 。選択肢: [\fB\(aq\fPa0\fB\(aq\fP, \fB\(aq\fPa1\fB\(aq\fP, \fB\(aq\fPa2\fB\(aq\fP, \fB\(aq\fPa3\fB\(aq\fP, \fB\(aq\fPa4\fB\(aq\fP, \fB\(aq\fPa5\fB\(aq\fP, \fB\(aq\fPa6\fB\(aq\fP, \fB\(aq\fPb0\fB\(aq\fP, \fB\(aq\fPb1\fB\(aq\fP, \fB\(aq\fPb2\fB\(aq\fP, \fB\(aq\fPb3\fB\(aq\fP, \fB\(aq\fPb4\fB\(aq\fP, \fB\(aq\fPb5\fB\(aq\fP, \fB\(aq\fPb6\fB\(aq\fP, \fB\(aq\fPlegal\fB\(aq\fP, \fB\(aq\fPletter\fB\(aq\fP]
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+指定したフォルダに生成された DOCX ファイルの内容を解凍。フォルダの中身は最初に削除されるので、注意してください。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+表紙画像をページ全体に引き延ばさずに、縦横比を維持
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+指定した場合は、出力プラグインはできる限り人が読めるような出力を生成しようとします。一部の出力プラグインには、なにも効果がない可能性があります。
+.UNINDENT
+.SH EPUB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-split\-on\-page\-breaks
+改ページでのファイル分割をしません。通常、入力ファイルは自動的に改ページの部分で2つのファイルに分割されます。これによりパースが速く、使用リソースの少ない電子書籍が出力されます。しかしながら分割作業は遅いので、ファイルに大量の改ページがある場合は改ページでの分割をしないでください。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-flatten
+このオプションはFBReaderJでEPUBを見る場合のみに必要になります。EPUB内のファイルのレイアウトをフラットにし、すべてのファイルをトップレベルに配置します。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-inline\-toc
+インラインの目次を本の本文の一部として挿入します。すべての階層の項目を数えて、目次に少なくとも 2 つの項目がある場合にのみ挿入されます。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-max\-image\-size
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-toc\-at\-end
+本の最初ではなく最後にインラインの目次を挿入します。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-version
+生成するEPUBファイルのバージョンです。互換性が最も高いのはEPUB2です。EPUB3は、どうしてもそれが必要とわかっているときに限り指定してください。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+生成した本の内容を指定フォルダに抽出する。最初に指定フォルダの中身は削除されるので注意してください。パスがファイルを指している場合、変換は失敗し、ファイルは変更されません。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-flow\-size
+指定した容量(KB)以上のHTMLファイルを分割します。大抵のEPUBリーダは大きなファイルサイズを扱えないのでこのオプションは重要です。デフォルトの 260KBは Adobe Digital Editions 向けのサイズです。0を設定すると分割を無効にします。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-default\-epub\-cover
+通常、入力ファイルに表紙がなく指定しなかった場合、タイトルや著者などからデフォルトの表紙が作成されます。このオプションでは表紙の生成を無効にします。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-svg\-cover
+SVGを本の表紙に使用しない。このオプションはiPhoneや JetBook LiteのようなSVGをサポートしないデバイスで使用する場合に使ってください。指定しないと、それらのデバイスでは表紙が白紙になってしまいます。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+SVGの表紙を使う場合、このオプションは縦横比を保ったまま、表紙を画面のサイズに広げます。これにより表紙の両端や上下に白い部分ができる事がありますが、表紙は歪みません。このオプションを使わないと表紙がいくらか歪みますが白い部分はできません。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+指定した場合は、出力プラグインはできる限り人が読めるような出力を生成しようとします。一部の出力プラグインには、なにも効果がない可能性があります。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+生成したインラインの目次のタイトル
+.UNINDENT
+.SH FB2 OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-fb2\-genre
+本のジャンル。選択肢: sf_history, sf_action, sf_epic, sf_heroic, sf_detective, sf_cyberpunk, sf_space, sf_social, sf_horror, sf_humor, sf_fantasy, sf, det_classic, det_police, det_action, det_irony, det_history, det_espionage, det_crime, det_political, det_maniac, det_hard, thriller, detective, prose_classic, prose_history, prose_contemporary, prose_counter, prose_rus_classic, prose_su_classics, love_contemporary, love_history, love_detective, love_short, love_erotica, adv_western, adv_history, adv_indian, adv_maritime, adv_geo, adv_animal, adventure, child_tale, child_verse, child_prose, child_sf, child_det, child_adv, child_education, children, poetry, dramaturgy, antique_ant, antique_european, antique_russian, antique_east, antique_myths, antique, sci_history, sci_psychology, sci_culture, sci_religion, sci_philosophy, sci_politics, sci_business, sci_juris, sci_linguistic, sci_medicine, sci_phys, sci_math, sci_chem, sci_biology, sci_tech, science, comp_www, comp_programming, comp_hard, comp_soft, comp_db, comp_osnet, computers, ref_encyc, ref_dict, ref_ref, ref_guide, reference, nonf_biography, nonf_publicism, nonf_criticism, design, nonfiction, religion_rel, religion_esoterics, religion_self, religion, humor_anecdote, humor_prose, humor_verse, humor, home_cooking, home_pets, home_crafts, home_entertain, home_health, home_garden, home_diy, home_sport, home_sex, home  すべてのリストと詳細については以下のリンクを参照: \%<http://\:www\:.fictionbook\:.org/\:index\:.php/\:Eng:FictionBook_2\:.1_genres>
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+指定した場合は、出力プラグインはできる限り人が読めるような出力を生成しようとします。一部の出力プラグインには、なにも効果がない可能性があります。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sectionize
+章の作成法を指定します。  * nothing: 単一の章  * files: ファイルごとの章  * toc: 目次におけるエントリあたりの章 目次からの生成できなかった場合には、「構造検出」や「目次」の設定を調整してください。（「自動生成された目次を強制的に使用」にチェックしてください。）
+.UNINDENT
+.SH HTML OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+生成された内容のZIPファイルを指定したディレクトリに展開する。注：ディレクトリの前の内容は消去されます。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+指定した場合は、出力プラグインはできる限り人が読めるような出力を生成しようとします。一部の出力プラグインには、なにも効果がない可能性があります。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-css
+デフォルトの CSS の代わりに出力に使用される CSS ファイル。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-html
+デフォルトのテンプレートの代わりに、本のHTMLコンテンツを生成するために使用するテンプレート。Mustache形式です。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-html\-index
+デフォルトのテンプレートの代わりにHTMLインデックスファイルの生成に使用するテンプレート。Mustache形式です。
+.UNINDENT
+.SH HTMLZ OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-class\-style
+css\-type = \fB\(aq\fPclass\fB\(aq\fP を使用したときのCSSの扱い方を指定します。 デフォルトは external です。 external: 外部CSSファイルを使用 inline: HTMLファイル内で <style> タグを使用
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-css\-type
+CSSの扱い方を指定。デフォルトは「class」。class: CSSクラスを使用 inline: スタイル属性を使用 tag: 可能であればHTMLタグを使用
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-title\-filename
+このオプションを有効にすると、HTMLZ アーカイブ内のHTMLファイルの名前が、本のタイトルに基づいた名前になります。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+指定した場合は、出力プラグインはできる限り人が読めるような出力を生成しようとします。一部の出力プラグインには、なにも効果がない可能性があります。
+.UNINDENT
+.SH KEPUB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-split\-on\-page\-breaks
+改ページでのファイル分割をしません。通常、入力ファイルは自動的に改ページの部分で2つのファイルに分割されます。これによりパースが速く、使用リソースの少ない電子書籍が出力されます。しかしながら分割作業は遅いので、ファイルに大量の改ページがある場合は改ページでの分割をしないでください。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+生成した本の内容を指定フォルダに抽出する。最初に指定フォルダの中身は削除されるので注意してください。パスがファイルを指している場合、変換は失敗し、ファイルは変更されません。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-flow\-size
+このサイズ（KB単位）を超えるすべてのHTMLファイルを分割します。一部のデバイスでは大きなファイルサイズを処理できないため、この処理が必要です。サイズに基づく分割を無効にするには、0に設定してください。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-affect\-hyphenation
+この本のハイフネーション方法を調整します。ハイフネーションはすべての言語で適切に機能するとは限りません。デバイス上の辞書に依存しており、必ずしも最高の品質ではないためです。このオプションを指定しない場合、他のハイフネーションのオプションは効果がありません。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-disable\-hyphenation
+本のハイフネーション設定を上書きし、ハイフネーションを強制的に無効化します。ハイフネーションを調整するオプションも有効になっている場合にのみ機能します。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-limit\-lines
+ハイフンで区切られた連続行の最大数。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars
+ハイフンで区切る最小単語長（文字数）。ハイフネーションを調整するオプションも有効になっている場合にのみ機能します。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars\-after
+ハイフン後の最小文字数
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars\-before
+ハイフン前の最小文字数
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-max\-image\-size
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-prefer\-justification
+KoboのKEPUBレンダラーは、テキストの均等割り付けをオンにするとバグが発生します。テキストが正しく均等割り付けされないか、ハイライト表示時に隣接するハイライト部分の間に隙間が生じます。デフォルトでは、calibreはテキストの均等割り付けが悪くなる代わりに、ハイライト表示時の隙間を回避するKEPUBを生成します。このオプションは、そのトレードオフを逆転させます。Kobo端末で均等割り付けを使用して読書する場合は、このオプションを使用してください。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+指定した場合は、出力プラグインはできる限り人が読めるような出力を生成しようとします。一部の出力プラグインには、なにも効果がない可能性があります。
+.UNINDENT
+.SH LIT OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+指定した場合は、出力プラグインはできる限り人が読めるような出力を生成しようとします。一部の出力プラグインには、なにも効果がない可能性があります。
+.UNINDENT
+.SH LRF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-enable\-autorotation
+Rotate landscape images 90 degrees counterclockwise if they are wider than the available text area.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header
+すべてのページにタイトルと著者のヘッダを追加する。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header\-format
+ヘッダのフォーマットを設定する。%a は著者に変換され、%t はタイトルに変換されます。デフォルトは %t by %a です。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header\-separation
+追加の空間をヘッダの下に追加します。デフォルト: 0 ポイント
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-minimum\-indent
+パラグラフの最小のインデントポイント数（パラグラフの最初の行のインデント）。デフォルト: 0
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mono\-family
+埋め込む等幅フォント
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+指定した場合は、出力プラグインはできる限り人が読めるような出力を生成しようとします。一部の出力プラグインには、なにも効果がない可能性があります。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-render\-tables\-as\-images
+このオプションは何の動作もしません。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sans\-family
+埋め込む Sans\-serif フォント
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-serif\-family
+埋め込む Serif フォント
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-text\-size\-multiplier\-for\-rendered\-tables
+このオプションは何の動作もしません。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-wordspace
+単語間のスペースをポイントで設定します。12 ポイントより大きいテキストでは、代わりにフォントサイズの 4 分の 1 が使用されます。デフォルト: 2.5
+.UNINDENT
+.SH MOBI OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-compress
+ファイル内容の圧縮を無効にします。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+指定したフォルダに生成された MOBI ファイルの内容を解凍。フォルダの中身は最初に削除されるので、注意してください。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-file\-type
+calibreは、デフォルトでは古いMOBI 6形式のMOBIファイルを生成します。この形式はすべてのデバイスで表示できます。しかしながら、この設定を変えるとcalibreは新しいKF8形式のみ、もしくはMOBI 6とKF 8の両形式を含むMOBIファイルを生成することになります。KF 8にはMOBI 6より多くの機能がありますが、新しいKindleでしか使えません。指定可能な値: old, both, new
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-ignore\-margins
+入力ドキュメントの左余白が、MOBI 6 出力で blockquote のインデントに変換されないようにします。垂直方向の間隔は維持されます。このオプションは、本の KF8 部分には影響しません。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-keep\-original\-images
+calibreはデフォルトでMOBIファイル内の画像をJPEGへ変換します。これは古いMOBIビューアが他の画像形式をサポートしていない場合があるため、できる限り互換性を保つためにこのようになっています。このオプションを有効にすると、calibreは変換を行いません。これはドキュメント内にたくさんのGIF/PNG画像があり、JPEGに変換すると非常に大きくなる場合に便利です。なお、PNG 画像は Kindle との互換性のため GIF に変換されます。これにより、色数が 256 以下に減ることがあります。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-toc\-at\-start
+本に目次を追加する場合、最後ではなく本の最初に付加する。（推奨しません）
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-toc
+本に目次を追加しない。本に独自の目次がある場合に便利です。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-personal\-doc
+MOBIファイルをパーソナルドキュメントとしてマークするためのタグ。このオプションは変換には影響しません。MOBIファイルをデバイスに送信する場合にのみ使用されます。送信するファイルに指定されたタグが付いている場合、Kindleへの送信時にパーソナルドキュメントとしてマークされます。すべての本に一致するようにするには、値 * を使用してください。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefer\-author\-sort
+指定すると、各著者の名前から並べ替え用の名前 (Jane Doe の場合は Doe, Jane など) を生成し、それを著者として使用します。著者読みフィールドの値は使用されません。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+指定した場合は、出力プラグインはできる限り人が読めるような出力を生成しようとします。一部の出力プラグインには、なにも効果がない可能性があります。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-share\-not\-sync
+Facebook等で本の内容をシェアする事を許可する。注意：この機能を使用すると、複数のデバイスで最後に読んだ場所を同期する事ができなくなります。（Amazon側の仕様）
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+生成したインラインの目次のタイトル
+.UNINDENT
+.SH OEB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+指定した場合は、出力プラグインはできる限り人が読めるような出力を生成しようとします。一部の出力プラグインには、なにも効果がない可能性があります。
+.UNINDENT
+.SH PDB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-format, \-f
+PDBコンテナ内で使用するフォーマット。選択肢は以下:doc, ereader, ztxt
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+本の最初に目次を追加する。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdb\-output\-encoding
+出力ドキュメントの文字エンコーディングを指定します。デフォルトはcp1252です。注: このオプションはすべての形式で使われるとは限りません。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+指定した場合は、出力プラグインはできる限り人が読めるような出力を生成しようとします。一部の出力プラグインには、なにも効果がない可能性があります。
+.UNINDENT
+.SH PDF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-custom\-size
+ドキュメントのカスタムサイズ。幅x高さの書式、例: \fB\(dq\fP123x321\fB\(dq\fP、で指定します。ここでの設定は他の指定よりも優先して使用されます。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-paper\-size
+紙のサイズ。このサイズは、有効なカスタムサイズによって、または出力プロファイルのページサイズを使用するオプションが有効な場合はデフォルト以外の出力プロファイルのサイズによって上書きされます。デフォルトは’letter’です。選択肢は a0, a1, a2, a3, a4, a5, a6, b0, b1, b2, b3, b4, b5, b6, legal, letter です。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-add\-toc
+PDFの最後にページ番号を列挙した目次を追加します。PDFを印刷する場合に有用です。PDFを電子的に利用するのであれば、代わりにPDF Outlineを利用してください。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-default\-font\-size
+デフォルトのフォントサイズ (ピクセルで指定)。「外観」セクションの基本フォントサイズが 0 のときは、これが基本フォントサイズ、つまりドキュメントの大部分のテキストのサイズとして使われます。基本フォントサイズが設定されている場合は、テキストにはそちらが使われます。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-template
+全ページの フッタ の生成に使用するHTMLテンプレート。文字列 _PAGENUM_, _TITLE_, _AUTHOR_, _SECTION_ はそれぞれ現在の値に置換されます。表紙のページがある場合、そのページはスキップされてページ数にも数えられないため、表紙の次のページが 1 ページになります。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-template
+全ページの ヘッダ の生成に使用するHTMLテンプレート。文字列 _PAGENUM_, _TITLE_, _AUTHOR_, _SECTION_ はそれぞれ現在の値に置換されます。表紙のページがある場合、そのページはスキップされてページ数にも数えられないため、表紙の次のページが 1 ページになります。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-hyphenate
+行末で長い単語を区切ります。これにより、右マージンのテキストがより均一に見えるようになります。使用するフォントによっては、このオプションによってPDFファイルからのテキストのコピーが正しくできなくなる可能性があることに注意してください。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mark\-links
+すべてのリンクを赤枠で囲む、デバッグに便利です。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mono\-family
+monospace フォントの描画に使用するフォントです。システム全体でフォントが有効なときにのみ動作します。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mono\-font\-size
+等幅テキスト用のデフォルトのフォントサイズ (ピクセルで指定)
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-no\-cover
+表紙をドキュメントの最初に画像として挿入しません。このオプションを使用すると、本の表紙は捨てられます。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-odd\-even\-offset
+指定されたオフセット（ポイント単位）だけテキストを水平方向にシフトします。奇数ページでは右にシフトされ、偶数ページでは左にシフトされます。逆の効果には負の数を使用します。マージンが指定されたオフセットよりも小さいページでは、この設定は無視されることに注意してください。シフトはPDFCropBoxを設定することによって行われますが、すべてのソフトウェアがCropBoxを尊重するわけではありません。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-bottom
+下ページマージンのサイズ、単位はpt。デフォルトは72ptです。0を指定しない限り、共通の下ページマージン設定を上書きします。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-left
+左ページマージンのサイズ、単位はpt。デフォルトは72ptです。0を指定しない限り、共通の左ページマージン設定を上書きします。なお、このページマージンに加えて、共通の左マージンも本文に適用されます。このページマージンだけにするには、共通の左マージンを 0 に設定してください。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-right
+右ページマージンのサイズ、単位はpt。デフォルトは72ptです。0を指定しない限り、共通の右ページマージン設定を上書きします。なお、このページマージンに加えて、共通の右マージンも本文に適用されます。このページマージンだけにするには、共通の右マージンを 0 に設定してください。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-top
+上ページマージンのサイズ、単位はpt。デフォルトは72ptです。0を指定しない限り、共通の上ページマージン設定を上書きします。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-number\-map
+必要に応じてページ番号を調整します。JavaScriptの構文に従ってページ番号を指定します。例えば \fB\(dq\fPif (n < 3) 0; else n \- 3;\fB\(dq\fP のように指定し、この場合 n は現在のページ番号に置き換わります。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-numbers
+生成される PDF ファイルの、表紙を除くすべてのページの下部にページ番号を追加します。フッターのテンプレートを指定した場合は、そちらがこのオプションより優先されます。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-sans\-family
+sans\-serif フォントの描画に使用するフォントです。システム全体でフォントが有効なときにのみ動作します。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-serif\-family
+Serif フォントの描画に使用するフォントです。システム全体でフォントが有効なときにのみ動作します。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-standard\-font
+フォントファミリーが指定されていないフォントをレンダリングするために使用されるフォントファミリーの種類
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-use\-document\-margins
+@pageCSSルールを介して入力ドキュメントで指定されたページマージンを使用します。これにより、変換設定で指定されたマージンが無視されます。ドキュメントでページマージンが指定されていない場合、変換設定がフォールバックとして使用されます。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+生成されたPDFの最初のページ全体を埋めるために表紙を引き伸ばすのではなく、表紙の縦横比を維持します。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+指定した場合は、出力プラグインはできる限り人が読めるような出力を生成しようとします。一部の出力プラグインには、なにも効果がない可能性があります。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+生成された目次のタイトル
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-uncompressed\-pdf
+非圧縮の PDF を生成します。デバッグに便利です。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-unit, \-u
+ページサイズを指定する際の単位を指定します。デフォルトはインチです。選択肢は millimeter, centimeter, point, inch, pica, didot, cicero, devicepixel です。この指定は余白の指定には適用されないことに留意ください。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-profile\-size
+PDF出力オプションで指定された紙面サイズを使用する代わりに、現在の出力プロファイルに合わせた紙面サイズを使用します。生成したPDFを特定のデバイスで読みたいときに有用です。
+.UNINDENT
+.SH PML OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-full\-image\-depth
+画像のサイズやビット深度を減らさない。デフォルトでは、Dropbookのようにアプリケーション自身が画像を変換できないので、画像のサイズやビット深度を適当に減らします。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+本の最初に目次を追加する。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pml\-output\-encoding
+出力ドキュメントの文字エンコーディングを指定する。デフォルトはcp1252です。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+指定した場合は、出力プラグインはできる限り人が読めるような出力を生成しようとします。一部の出力プラグインには、なにも効果がない可能性があります。
+.UNINDENT
+.SH RB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+本の最初に目次を追加する。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+指定した場合は、出力プラグインはできる限り人が読めるような出力を生成しようとします。一部の出力プラグインには、なにも効果がない可能性があります。
+.UNINDENT
+.SH RTF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+指定した場合は、出力プラグインはできる限り人が読めるような出力を生成しようとします。一部の出力プラグインには、なにも効果がない可能性があります。
+.UNINDENT
+.SH SNB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+指定した場合は、出力プラグインはできる限り人が読めるような出力を生成しようとします。一部の出力プラグインには、なにも効果がない可能性があります。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-dont\-indent\-first\-line
+各段落の最初の行に、空白2文字のインデントを入れるかどうかを指定します。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-full\-screen
+画像の最大サイズとして、コミックス用の画面サイズの代わりに、出力プロファイルの全画面のサイズを使用します。縮小されるのは最大サイズより大きい画像だけです。そのため、出力プロファイルによっては、画像がかえって小さくなることがあります。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-hide\-chapter\-name
+各章の章タイトルを隠すかどうかを指定します。コミックスのようなイメージのみの場合に便利です。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-insert\-empty\-line
+2つの段落の間に何もない行を入れるかどうかを指定します。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-max\-line\-length
+一行の最大文字数。この値の前にある空白で改行されます。もし空白がない場合、行は値の後の空白で改行されます。そして、最小の設定は25文字です。0を設定すると改行機能は無効になります。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-output\-encoding
+このオプションは無視されます。SNB ファイルは常に UTF\-8 でエンコードされます。
+.UNINDENT
+.SH TCR OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+指定した場合は、出力プラグインはできる限り人が読めるような出力を生成しようとします。一部の出力プラグインには、なにも効果がない可能性があります。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-tcr\-output\-encoding
+出力ドキュメントの文字エンコーディングを指定する。デフォルトはutf\-8です。
+.UNINDENT
+.SH TXT OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-force\-max\-line\-length
+空白が無い場合、強制的に最大行文字数で改行します。それに加えて、最小以下の最大行文字数も許可されます。plain 書式にのみ適用され、Markdown と Textile の書式では無視されます。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+本の先頭に目次を追加します。プレーンの書式でのみ機能し、Markdown と Textile では無視されます。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-color
+フォント色を出力から取り除かない。これは「出力テキストの形式」オプションが「textile」のときのみ有効です。Textileはフォント色を指定できる唯一の形式です。このオプションが設定されない場合、指定されないテキストの色は表示するリーダによって変わります。（通常は黒）
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-image\-references
+Markdown または Textile 出力で画像参照を残します。たとえば、Markdown 出力には埋め込み画像への参照を含めることができます。画像ファイルをテキストと一緒にまとめるには TXTZ 出力を使用してください。プレーンテキストは画像参照に対応していません。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-links
+ドキュメント内のリンクを削除しないでください。プレーンテキスト出力では常にリンクが削除されるため、これは Markdown または Textile 出力の場合にのみ役立ちます。Markdown 書式では、文書内の位置へのリンクは保持できないため、外部 URL とメールアドレスへのリンクだけが残ります。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-line\-length
+1行あたりの最大文字数。指定した値より前の最初のスペースで分割します。スペースが見つからない場合は後ろのスペースで改行され、指定した値を超えます。また、最小値は25文字です。行の分割を無効にするには0を指定します。plain 書式にのみ適用され、Markdown と Textile の書式では無視されます。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-newline, \-n
+行末コードのタイプ。選択肢は [\fB\(aq\fPold_mac\fB\(aq\fP, \fB\(aq\fPsystem\fB\(aq\fP, \fB\(aq\fPunix\fB\(aq\fP, \fB\(aq\fPwindows\fB\(aq\fP]。デフォルトは \fB\(aq\fPsystem\fB\(aq\fP です。\fB\(aq\fPold_mac\fB\(aq\fP はMac OS 9以前のものと互換性を保つために使用します。macOSには \fB\(aq\fPunix\fB\(aq\fP を使用します。\fB\(aq\fPsystem\fB\(aq\fP を指定すると現在のOSでのデフォルトの行末コードを使用します。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+指定した場合は、出力プラグインはできる限り人が読めるような出力を生成しようとします。一部の出力プラグインには、なにも効果がない可能性があります。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-encoding
+出力ドキュメントの文字エンコーディングを指定します。デフォルトは utf\-8 です。なお、calibre は TXTZ ファイルを常に utf\-8 として読み込むため、calibre で変換する TXTZ ファイルにはデフォルトを使用してください。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-formatting
+ドキュメント内で使用する形式。* plain: プレーンテキスト * markdown: Markdown形式のテキスト * textile: Textile形式のテキスト
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-alt\-text\-for\-images
+alt属性に指定されたテキストで画像を置き換えます（存在する場合）。Markdown または Textile の出力では、画像参照を保持するオプションが指定されている場合は無視されます。画像参照をサポートしないプレーンテキストの出力では、常に適用されます。
+.UNINDENT
+.SH TXTZ OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-force\-max\-line\-length
+空白が無い場合、強制的に最大行文字数で改行します。それに加えて、最小以下の最大行文字数も許可されます。plain 書式にのみ適用され、Markdown と Textile の書式では無視されます。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+本の先頭に目次を追加します。プレーンの書式でのみ機能し、Markdown と Textile では無視されます。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-color
+フォント色を出力から取り除かない。これは「出力テキストの形式」オプションが「textile」のときのみ有効です。Textileはフォント色を指定できる唯一の形式です。このオプションが設定されない場合、指定されないテキストの色は表示するリーダによって変わります。（通常は黒）
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-image\-references
+Markdown または Textile 出力で画像参照を残します。たとえば、Markdown 出力には埋め込み画像への参照を含めることができます。画像ファイルをテキストと一緒にまとめるには TXTZ 出力を使用してください。プレーンテキストは画像参照に対応していません。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-links
+ドキュメント内のリンクを削除しないでください。プレーンテキスト出力では常にリンクが削除されるため、これは Markdown または Textile 出力の場合にのみ役立ちます。Markdown 書式では、文書内の位置へのリンクは保持できないため、外部 URL とメールアドレスへのリンクだけが残ります。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-line\-length
+1行あたりの最大文字数。指定した値より前の最初のスペースで分割します。スペースが見つからない場合は後ろのスペースで改行され、指定した値を超えます。また、最小値は25文字です。行の分割を無効にするには0を指定します。plain 書式にのみ適用され、Markdown と Textile の書式では無視されます。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-newline, \-n
+行末コードのタイプ。選択肢は [\fB\(aq\fPold_mac\fB\(aq\fP, \fB\(aq\fPsystem\fB\(aq\fP, \fB\(aq\fPunix\fB\(aq\fP, \fB\(aq\fPwindows\fB\(aq\fP]。デフォルトは \fB\(aq\fPsystem\fB\(aq\fP です。\fB\(aq\fPold_mac\fB\(aq\fP はMac OS 9以前のものと互換性を保つために使用します。macOSには \fB\(aq\fPunix\fB\(aq\fP を使用します。\fB\(aq\fPsystem\fB\(aq\fP を指定すると現在のOSでのデフォルトの行末コードを使用します。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+指定した場合は、出力プラグインはできる限り人が読めるような出力を生成しようとします。一部の出力プラグインには、なにも効果がない可能性があります。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-encoding
+出力ドキュメントの文字エンコーディングを指定します。デフォルトは utf\-8 です。なお、calibre は TXTZ ファイルを常に utf\-8 として読み込むため、calibre で変換する TXTZ ファイルにはデフォルトを使用してください。
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-formatting
+ドキュメント内で使用する形式。* plain: プレーンテキスト * markdown: Markdown形式のテキスト * textile: Textile形式のテキスト
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-alt\-text\-for\-images
+alt属性に指定されたテキストで画像を置き換えます（存在する場合）。Markdown または Textile の出力では、画像参照を保持するオプションが指定されている場合は無視されます。画像参照をサポートしないプレーンテキストの出力では、常に適用されます。
 .UNINDENT
 .SH Author
 Kovid Goyal

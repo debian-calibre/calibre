@@ -12,7 +12,7 @@ calibre's Create catalog feature enables you to create a catalog of your library
 Selecting books to catalog
 -------------------------------
 
-If you want *all* of your library cataloged, remove any search or filtering criteria in the main window. With a single book selected, all books in your library will be candidates for inclusion in the generated catalog. Individual books may be excluded by various criteria; see the :ref:`excluded_genres` section below for more information.
+If you want *all* of your library cataloged, remove any search or filtering criteria in the main window. With a single book selected, all books in your library will be candidates for inclusion in the generated catalog. Individual books may be excluded by various criteria; see the :ref:`excluded_books` section below for more information.
 
 If you want only *some* of your library cataloged, you have two options:
 
@@ -31,7 +31,7 @@ In :guilabel:`Catalog options`, select **AZW3, EPUB or MOBI** as the Catalog for
     :alt: Catalog: send to device automatically option
     :align: center
 
-Enabling :guilabel:`Send catalog to device automatically` will download the generated catalog to a connected device upon completion.
+Enabling :guilabel:`Send catalog to device automatically` will send the generated catalog to a connected device upon completion, or the next time you connect a device. This requires :guilabel:`Add catalog to library` to also be enabled. If :guilabel:`Add catalog to library` is disabled, calibre asks where to save the catalog and does not send it to the device.
 
 Included sections
 -------------------
@@ -46,7 +46,7 @@ Sections enabled by a checkmark will be included in the generated catalog:
     * :guilabel:`Titles` - all books, sorted by title, presented in a list format.
     * :guilabel:`Series` - all books that are part of a series, sorted by series, presented in a list format.
     * :guilabel:`Genres` - individual genres presented in a list, sorted by Author and Series.
-    * :guilabel:`Recently Added` - all books, sorted in reverse chronological order. List includes books added in the last 30 days, then a month-by-month listing of added books.
+    * :guilabel:`Recently Added` - a list of books added in the last 30 days, newest first, followed by a month-by-month listing of all books, starting with the most recent month. Within each month, books are grouped by author. Recently added books appear in both lists.
     * :guilabel:`Descriptions` - detailed description page for each book, including a cover thumbnail and comments. Sorted by author, with non-series books listed before series books.
 
 Prefixes
@@ -68,6 +68,8 @@ Three prefix rules have been specified in the example above:
 
 The first matching rule supplies the prefix. Disabled or incomplete rules are ignored.
 
+.. _excluded_books:
+
 Excluded books
 -----------------
 
@@ -84,6 +86,8 @@ Two exclusion rules have been specified in the example above:
     1. The :guilabel:`Catalogs` rule specifies that any book with a :guilabel:`Catalog` tag will be excluded from the generated catalog.
     2. The :guilabel:`Archived` Books rule specifies that any book with a value of :guilabel:`Archived` in the custom column :guilabel:`Status` will be excluded from the generated catalog.
 
+For a custom column, :guilabel:`Value` is a case-insensitive regular expression that can match part of the value. For example, the pattern ``Archived`` also matches ``Not archived``. To exclude only books whose :guilabel:`Status` is exactly ``Archived``, use ``^Archived$`` as the pattern.
+
 All rules are evaluated for every book. Disabled or incomplete rules are ignored.
 
 .. _excluded_genres:
@@ -97,9 +101,9 @@ Excluded genres
 
 When the catalog is generated, tags in your database are used as genres. For example, you may use the tags ``Fiction`` and ``Nonfiction``. These tags become genres in the generated catalog, with books listed under their respective genre lists based on their assigned tags. A book will be listed in every genre section for which it has a corresponding tag.
 
-You may be using certain tags for other purposes, perhaps a + to indicate a read book, or a bracketed tag like ``[Amazon Freebie]`` to indicate a book's source. The :guilabel:`Excluded genres` regex allows you to specify tags that you don't want used as genres in the generated catalog. The default exclusion regex pattern ``\[.+\]\+`` excludes any tags of the form ``[tag]``, as well as excluding ``+``, the default tag for read books, from being used as genres in the generated catalog.
+You may be using certain tags for other purposes, perhaps a + to indicate a read book, or a bracketed tag like ``[Amazon Freebie]`` to indicate a book's source. The :guilabel:`Excluded genres` regex allows you to specify tags that you don't want used as genres in the generated catalog. The default exclusion regex pattern ``\[.+\]|^\+$`` excludes any tags containing text in square brackets, such as ``[tag]``, as well as excluding ``+``, the default tag for read books, from being used as genres in the generated catalog.
 
-You can also use an exact tag name in a regex. For example, ``[Amazon Freebie]`` or ``[Project Gutenberg]``. If you want to list multiple exact tags for exclusion, put a pipe (vertical bar) character between them: ``[Amazon Freebie]|[Project Gutenberg]``.
+You can also use an exact tag name in a regex. Note that the regex matches anywhere in a tag, so to match only the exact tag, anchor the pattern with ``^`` and ``$``. Also, characters that have a special meaning in regular expressions, such as square brackets, must be escaped with a backslash. For example, ``^\[Amazon Freebie\]$`` or ``^\[Project Gutenberg\]$``. If you want to list multiple exact tags for exclusion, put a pipe (vertical bar) character between them: ``^\[(?:Amazon Freebie|Project Gutenberg)\]$``.
 
 :guilabel:`Results of regex` shows you which tags will be excluded when the catalog is built, based on the tags in your database and the regex pattern you enter. The results are updated as you modify the regex pattern.
 

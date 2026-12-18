@@ -10,7 +10,7 @@ import unicodedata
 from typing import IO, TYPE_CHECKING
 
 from calibre import prints
-from calibre.customize.ui import force_identifiers, metadata_readers, metadata_writers
+from calibre.customize.ui import apply_null_fields, force_identifiers, metadata_readers, metadata_writers
 from calibre.ebooks.lrf.meta import LRFMetaFile
 from calibre.ebooks.metadata import MetaInformation, authors_to_sort_string, string_to_authors, title_sort
 from calibre.ebooks.metadata.meta import get_metadata, set_metadata
@@ -35,6 +35,18 @@ Supported formats for writing metadata: {1}
 Different file types support different kinds of metadata. If you try to set
 some metadata on a file type that does not support it, the metadata will be
 silently ignored.
+
+To remove the comments, publisher, series, rating, tags, book producer,
+language or published date from a file, set them to an empty value, for
+example: --tags "". Not all file types support removing every field.
+
+Note that if an OPF file with the same base name as the e-book file is present
+in the same folder, for example book.opf next to book.epub, the metadata from
+it takes precedence over the metadata embedded in the e-book file. This applies
+when writing metadata as well, so changing one field can cause metadata from
+that OPF file to be written into the e-book file. To read or edit only the
+embedded metadata, work on a copy of the e-book file in a folder without the
+matching OPF file.
 ''')
 
 
@@ -80,7 +92,14 @@ def config() -> StringConfig:
     c.add_opt('language', ['-l', '--language'], help=_('Set the language.'))
     c.add_opt('pubdate', ['-d', '--date'], help=_('Set the published date.'))
 
-    c.add_opt('get_cover', ['--get-cover'], help=_('Get the cover from the e-book and save it at as the specified file.'))
+    c.add_opt(
+        'get_cover',
+        ['--get-cover'],
+        help=_(
+            'Get the cover from the e-book and save it as the specified file.'
+            ' If the e-book has no cover, a message is printed and the specified file is not created or modified.'
+        ),
+    )
     c.add_opt(
         'disallow_rendered_cover',
         ['--disallow-rendered-cover'],
@@ -95,12 +114,29 @@ def config() -> StringConfig:
         help=_(
             'Read metadata from the specified OPF file and use it to '
             'set metadata in the e-book. Metadata specified on the '
-            'command line will override metadata read from the OPF file'
+            'command line will override metadata read from the OPF file. '
+            'Note that tags from the OPF file are merged with the existing tags '
+            'in the e-book. To replace the existing tags, specify the complete '
+            'list of tags with --tags as well.'
         ),
     )
 
     c.add_opt('lrf_bookid', ['--lrf-bookid'], help=_('Set the BookID in LRF files'))
     return c
+
+
+#: The options that clear a field when set to an empty value, and the names of
+#: the fields in Metadata
+CLEARABLE_FIELDS = {
+    'comments': 'comments',
+    'publisher': 'publisher',
+    'series': 'series',
+    'rating': 'rating',
+    'tags': 'tags',
+    'book_producer': 'book_producer',
+    'language': 'languages',
+    'pubdate': 'pubdate',
+}
 
 
 def filetypes() -> set[str]:
@@ -134,7 +170,18 @@ def do_set_metadata(opts: Values, mi: Metadata, stream: IO[bytes], stream_type: 
         with open(from_opf, 'rb') as f:
             opf_mi = OPF(f).to_book_metadata()
         mi.smart_update(opf_mi)
+        # Generate the sort values for a title or authors from the OPF that have
+        # no sort value, so that the sort values for the old title or authors are not kept
+        if not opf_mi.is_null('title') and opf_mi.is_null('title_sort'):
+            mi.title_sort = title_sort(mi.title)
+        if not opf_mi.is_null('authors') and opf_mi.is_null('author_sort'):
+            mi.author_sort = authors_to_sort_string(mi.authors)
 
+    # Fields set to an empty value on the command line are removed from the
+    # file. Other fields that are null keep the values in the file, as they
+    # can be null only because they could not be read.
+    null_fields = {field for name, field in CLEARABLE_FIELDS.items() if isinstance(val := getattr(opts, name, None), str) and not val.strip()}
+    old_identifiers = mi.get_identifiers()
     for pref in config().option_set.preferences:
         if pref.name in (
             'to_opf',
@@ -163,12 +210,14 @@ def do_set_metadata(opts: Values, mi: Metadata, stream: IO[bytes], stream_type: 
     elif getattr(opts, 'title', None) is not None:
         mi.title_sort = title_sort(opts.title)
     if getattr(opts, 'tags', None) is not None:
-        mi.tags = [t.strip() for t in opts.tags.split(',')]
+        mi.tags = [t for t in (t.strip() for t in opts.tags.split(',')) if t]
     if getattr(opts, 'series', None) is not None:
         mi.series = opts.series.strip()
     if getattr(opts, 'series_index', None) is not None:
         mi.series_index = float(opts.series_index.strip())
-    if getattr(opts, 'rating', None) is not None:
+    if 'rating' in null_fields:
+        mi.rating = None
+    elif getattr(opts, 'rating', None) is not None:
         try:
             rating = float(opts.rating.strip())
         except ValueError:
@@ -177,22 +226,31 @@ def do_set_metadata(opts: Values, mi: Metadata, stream: IO[bytes], stream_type: 
             raise SystemExit(_('The rating must be between 0.5 and 5, not: {}').format(opts.rating))
         # The rating is specified in stars, calibre stores ratings out of 10
         mi.rating = rating * 2
-    if getattr(opts, 'pubdate', None) is not None:
+    if 'pubdate' in null_fields:
+        mi.pubdate = None
+    elif getattr(opts, 'pubdate', None) is not None:
         mi.pubdate = parse_date(opts.pubdate, assume_utc=False, as_utc=False)
     if getattr(opts, 'identifiers', None):
-        val = {k.strip(): v.strip() for k, v in (x.partition(':')[0::2] for x in opts.identifiers)}
-        if val:
-            orig = mi.get_identifiers()
-            orig.update(val)
-            val = {k: v for k, v in orig.items() if k and v}
-            mi.set_identifiers(val)
+        # Work on a copy so the identifiers of the metadata passed in are not changed
+        mi.set_identifiers(mi.get_identifiers())
+        for x in opts.identifiers:
+            typ, val = x.partition(':')[0::2]
+            # set_identifier() normalizes the type and removes the identifier if the value is empty
+            mi.set_identifier(typ, val.strip())
+    if getattr(opts, 'isbn', None) is not None or getattr(opts, 'identifiers', None):
+        # Formats that store the ISBN separately need it to be cleared as well
+        identifiers = mi.get_identifiers()
+        if 'isbn' in old_identifiers and 'isbn' not in identifiers:
+            null_fields.add('isbn')
+        if not identifiers:
+            null_fields.add('identifiers')
 
     if getattr(opts, 'cover', None) is not None:
         ext = os.path.splitext(opts.cover)[1].replace('.', '').upper()
         with open(opts.cover, 'rb') as f:
             mi.cover_data = (ext, f.read())
 
-    with force_identifiers:
+    with force_identifiers, apply_null_fields(null_fields):
         set_metadata(stream, mi, stream_type)
 
 
@@ -273,7 +331,7 @@ def main(args: list[str] = sys.argv) -> int:
 
     trying_to_set = False
     for pref in config().option_set.preferences:
-        if pref.name in ('to_opf', 'get_cover'):
+        if pref.name in ('to_opf', 'get_cover', 'disallow_rendered_cover'):
             continue
         if getattr(opts, pref.name) is not None:
             trying_to_set = True
@@ -299,7 +357,8 @@ def main(args: list[str] = sys.argv) -> int:
                 if opts.lrf_bookid is not None:
                     lrf = LRFMetaFile(stream)
                     lrf.book_id = opts.lrf_bookid
-            mi = get_metadata(stream, stream_type, force_read_metadata=True)
+            with epub_metadata_settings(allow_rendered_cover=not opts.disallow_rendered_cover):
+                mi = get_metadata(stream, stream_type, force_read_metadata=True)
         prints('\n' + _('Changed metadata') + '::')
         metadata = str(mi)
         metadata = '\t' + '\n\t'.join(metadata.split('\n'))

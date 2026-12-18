@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "WEB2DISK" "1" "décembre 04, 2026" "9.20.0" "calibre"
+.TH "WEB2DISK" "1" "décembre 18, 2026" "9.21.0" "calibre"
 .SH NAME
 web2disk \- web2disk
 .INDENT 0.0
@@ -67,7 +67,7 @@ Encodage des caractères pour les sites web que vous essayer de télécharger. P
 .INDENT 0.0
 .TP
 .B \-\-filter\-regexp
-N’importe quel lien correspondant à cette expression régulière sera ignoré. Cette option peut\-être activée plusieurs fois, auquel cas n’importe quel lien sera ignoré aussi longtemps qu’il correspond à une expression régulière. Par défaut, aucun lien n’est ignoré. Si l’expression régulière filtre et correspondance sont spécifiées, alors l’expression régulière filtre est appliquée en premier.
+Tout lien correspondant à cette expression régulière sera ignoré. Cette option peut être spécifiée plusieurs fois, dans ce cas, dès qu\fB\(aq\fPune expression régulière correspond à un lien, celui\-ci sera ignoré. Par défaut, aucun lien n\fB\(aq\fPest ignoré. Si une expression régulière de filtrage et une expression régulière de correspondance sont toutes deux spécifiées, c\fB\(aq\fPest l\fB\(aq\fPexpression régulière de filtrage qui est appliquée en premier. Les liens relatifs sont convertis en URL complètes avant la recherche de correspondance, l\fB\(aq\fPexpression régulière peut correspondre à n\fB\(aq\fPimporte quel élément de l\fB\(aq\fPURL et la recherche de correspondance n\fB\(aq\fPest pas sensible à la casse. L\fB\(aq\fPURL de départ est toujours téléchargée.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -77,12 +77,12 @@ affiche ce message d\fB\(aq\fPaide et quitte
 .INDENT 0.0
 .TP
 .B \-\-match\-regexp
-Seuls les liens correspondant à cette expression régulière seront suivis. Cette option peut être spécifiée plusieurs fois auquel cas tout lien qui correspondra à cette expression sera suivi. Par défaut, tous les liens sont suivis.
+Seuls les liens correspondant à cette expression régulière seront suivis. Cette option peut être spécifiée plusieurs fois, dans ce cas, dès lors qu\fB\(aq\fPun lien correspond à l\fB\(aq\fPune quelconque des expressions régulières, il sera suivi. Par défaut, tous les liens sont suivis. Les liens relatifs sont convertis en URL complètes avant la recherche de correspondance, l\fB\(aq\fPexpression régulière peut correspondre à n\fB\(aq\fPimporte quel élément de l\fB\(aq\fPURL et la recherche de correspondance ne tient pas compte de la casse. L\fB\(aq\fPURL de départ est toujours téléchargée.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-files, \-n
-Nombre maximum de fichiers à télécharger. Ceci ne sera valable que pour les fichiers à partir des balises <a href>.Par défaut : 9223372036854775807
+Nombre maximum de fichiers à télécharger. Ceci ne sera valable que pour les fichiers à partir des balises <a href>, l\fB\(aq\fPURL de départ n\fB\(aq\fPest pas prise en compte. Par défaut\ : 9223372036854775807
 .UNINDENT
 .INDENT 0.0
 .TP

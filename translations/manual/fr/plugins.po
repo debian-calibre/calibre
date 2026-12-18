@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-12 07:53+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:35+0000\n"
 "Last-Translator: un_pogaz, 2026\n"
 "Language-Team: French (http://app.transifex.com/calibre/calibre/language/fr/)\n"
@@ -172,9 +172,12 @@ msgstr "L'auteur de cette extension"
 msgid ""
 "When more than one plugin exists for a filetype, the plugins are run in "
 "order of decreasing priority. Plugins with higher priority will be run "
-"first. The highest possible priority is ``sys.maxsize``. Default priority is"
-" 1."
-msgstr "Quand plus d'une extension existe pour un type de fichier, les extensions sont exécutées dans l'ordre de priorité décroissant. Les extensions avec la priorité la plus haute seront exécutées en premier. La priorité la plus haute possible est ``sys.maxsize``. La priorité par défaut est de 1."
+"first. For :class:`FileTypePlugin`, plugins registered for the specific file"
+" type are run first, followed by plugins registered for all file types "
+"(``'*'``). Within each group, plugins are run in order of decreasing "
+"priority. The highest possible priority is ``sys.maxsize``. Default priority"
+" is 1."
+msgstr "Quand plus d'une extension existe pour un type de fichier, les extensions sont exécutées dans l'ordre de priorité décroissant. Les extensions avec la priorité la plus haute seront exécutées en premier. Pour la classe :class:`FileTypePlugin`, les extensions enregistrés pour un type de fichier spécifique sont exécutés en premier, puis viennent les extensions enregistrés pour tous les types de fichiers (``'*'``). Au sein de chaque groupe, les extensions sont exécutés par ordre décroissant de priorité. La priorité la plus haute possible est ``sys.maxsize``. La priorité par défaut est de 1."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.Plugin.minimum_calibre_version:1
@@ -401,8 +404,10 @@ msgstr "Une extension qui est associée à un ensemble particulier de types de f
 #: calibre.customize.FileTypePlugin.file_types:1
 msgid ""
 "Set of file types for which this plugin should be run. Use '*' for all file "
-"types. For example: ``{'lit', 'mobi', 'prc'}``"
-msgstr "Ensemble de types de fichiers pour lesquels cette extension devrait fonctionner. Utilisez '*' pour tous les types de fichiers. Par exemple : ``{'lit', 'mobi', 'prc'}``"
+"types. Plugins registered for '*' are run after plugins registered for the "
+"specific file type, regardless of :attr:`Plugin.priority`. For example: "
+"``{'lit', 'mobi', 'prc'}``"
+msgstr "Ensemble des types de fichiers pour lesquels ce plugin doit être exécuté. Utilisez '*' pour tous les types de fichiers. Les extensions enregistrés pour '*' sont exécutés après ceux enregistrés pour un type de fichier spécifique, quelle que soit la valeur de :attr:`Plugin.priority`. Par exemple : ``{'lit', 'mobi', 'prc'}``"
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.FileTypePlugin.on_import:1
@@ -489,7 +494,7 @@ msgid ""
 msgstr "post import est appelée, c-à-d après que le fichier de livre ait été ajouté à la base de donnée. Notez que ceci est différent de :meth:`postadd` qui est appelée lorsque les données du livre sont créées pour la première fois. Cette méthode est appelée à chaque fois qu'un nouveau fichier est ajouté à un livre enregistré. Elle est utile pour modifier les données du livre se basant sur le contenu du fichier nouvellement ajouté."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
-#: calibre.customize.FileTypePlugin.postadd:8
+#: calibre.customize.FileTypePlugin.postadd:10
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.FileTypePlugin.postconvert:5
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
@@ -543,11 +548,13 @@ msgid ""
 "file has been added to a book. postadd() is called only when an entire book "
 "record with possibly more than one book file has been created for the first "
 "time. This is useful if you wish to modify the book record in the database "
-"when the book is first added to calibre."
-msgstr "post add est appelée, c-à-d après qu'un livre ait été ajouté à la base de donnée. Notez que ceci est différent de :meth:`postimport`, qui est appelée lorsque un fichier de livre est ajouté à un livre existant. postadd() est appelée uniquement lorsqu'un dossier entier de livre avec éventuellement plus d'un fichier de livre a été créé pour la première fois. Ceci est utile si vous souhaitez modifier les données d'un livre dans la base de donnée lorsque le livre est initialement ajouté à calibre. "
+"when the book is first added to calibre. It is called once for every newly "
+"created book record, regardless of :attr:`file_types` and the formats the "
+"book has, which can be none."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
-#: calibre.customize.FileTypePlugin.postadd:9
+#: calibre.customize.FileTypePlugin.postadd:11
 msgid ""
 "Map of file format to path from which the file format was added. Note that "
 "this might or might not point to an actual existing file, as sometimes files"
@@ -556,7 +563,7 @@ msgid ""
 msgstr "Le chemin de l'emplacement du format du fichier à partir duquel le format a été ajouté. Notez que ceci pourrait ne pas indiquer un fichier existant, vu que parfois certains fichier sont ajoutés en tant que flux. Dans ce cas on pourrait avoir une valeur fausse ou un chemin inexistant."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
-#: calibre.customize.FileTypePlugin.postadd:13
+#: calibre.customize.FileTypePlugin.postadd:15
 msgid "Library database"
 msgstr "Base de donnée de la bibliothèque"
 
@@ -566,8 +573,6 @@ msgstr "Les extensions métadonnées"
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.MetadataReaderPlugin:1
-#: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
-#: calibre.customize.MetadataWriterPlugin:1
 msgid "A plugin that implements reading metadata from a set of file types."
 msgstr "Une extension qui implémente les métadonnées de lecture à partir d'un ensemble de types de fichier."
 
@@ -600,18 +605,41 @@ msgstr "Le type de fichier. Garanti d'être l'une des entrées dans :attr:`file_
 #: calibre.customize.MetadataReaderPlugin.get_metadata:7
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.MetadataWriterPlugin.set_metadata:7
-msgid "A :class:`calibre.ebooks.metadata.book.Metadata` object"
-msgstr "Un objet :class:`calibre.ebooks.metadata.book.Metadata`"
+msgid "A :class:`calibre.ebooks.metadata.book.base.Metadata` object"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
+#: calibre.customize.MetadataWriterPlugin:1
+msgid "A plugin that implements writing metadata to a set of file types."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
+#: calibre.customize.MetadataWriterPlugin.null_fields:1
+msgid ""
+"The fields to remove from the file if they are null in the metadata being "
+"written, as with apply_null but only for these fields. See "
+":func:`calibre.ebooks.metadata.null_remover`."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.MetadataWriterPlugin.set_metadata:1
 msgid ""
 "Set metadata for the file represented by stream (a file like object that "
-"supports reading). Raise an exception when there is an error with the input "
-"data."
-msgstr "Règle les métadonnées pour le fichier représenté par le flux (un objet-fichier qui supporte la lecture). Renvoie une exception lorsqu'il y a une erreur avec les données d'entrée."
+"supports reading, writing and seeking). Raise an exception when there is an "
+"error with the input data."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:54
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/__init__.pydocstring
+#: of calibre.ebooks.metadata.null_remover:1
+msgid ""
+"Return a function that tells metadata writers if a field that is null in the"
+" metadata being written is removed from the file, instead of keeping the "
+"value in the file. With apply_null all null fields are removed, otherwise "
+"only those in null_fields, which uses the names of the fields in Metadata, "
+"such as comments, tags or languages."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/plugins.rst:56
 msgid "Catalog plugins"
 msgstr "Extension de catalogue"
 
@@ -631,18 +659,13 @@ msgstr "Le type de fichier de sortie pour lesquels l'extension devrait être ex�
 #: calibre.customize.CatalogPlugin.cli_options:1
 msgid ""
 "CLI parser options specific to this plugin, declared as `namedtuple` "
-"`Option`:"
-msgstr "Les options d'analyseur de CLI spécifiques pour cette extension, déclarée en tant qu'`Option` `namedtuple`:: "
+"`Option`::"
+msgstr "Les options d'analyseur de CLI spécifiques pour cette extension, déclarée en tant qu'`Option` `namedtuple` ::"
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
-#: calibre.customize.CatalogPlugin.cli_options:3
-msgid ""
-"from collections import namedtuple Option = namedtuple('Option', 'option, "
-"default, dest, help') cli_options = [Option('--catalog-title', default = 'My"
-" Catalog', dest = 'catalog_title', help = (_('Title of generated catalog. "
-"\\nDefault:') + \" '\" + '%default' + \"'\"))] cli_options parsed in "
-"calibre.db.cli.cmd_catalog:option_parser()"
-msgstr "from collections import namedtuple Option = namedtuple('Option', 'option, default, dest, help') cli_options = [Option('--catalog-title', default = 'My Catalog', dest = 'catalog_title', help = (_('Title of generated catalog. \\nDefault:') + \" '\" + '%default' + \"'\"))] cli_options parsed in calibre.db.cli.cmd_catalog:option_parser()"
+#: calibre.customize.CatalogPlugin.cli_options:9
+msgid "cli_options are parsed in calibre.db.cli.cmd_catalog:option_parser()"
+msgstr "cli_options est analysées dans calibre.db.cli.cmd_catalog:option_parser()"
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.CatalogPlugin.initialize:1
@@ -655,35 +678,50 @@ msgstr "Si l'extension n'est pas native, copier les fichiers .ui et .py de l'ext
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.CatalogPlugin.run:1
 msgid ""
-"Run the plugin. Must be implemented in subclasses. It should generate the "
-"catalog in the format specified in file_types, returning the absolute path "
-"to the generated catalog file. If an error is encountered it should raise an"
-" Exception."
-msgstr "Exécute l'extension. Doit être implémenté dans les sous-classes. Cela devrait généré le catalogue dans le format spécifié dans file_types, renvoyant le chemin absolu vers le fichier catalogue généré. SI un erreur est rencontrée, cela devrait faire apparaître une Exception."
+"Run the plugin. Must be implemented in subclasses. It must generate the "
+"catalog in the format specified in file_types and write the finished catalog"
+" to ``path_to_output``. If an error is encountered it should raise an "
+"Exception."
+msgstr "Exécutez le plugin. Doit être implémenté dans les sous-classes. Il doit générer le catalogue au format spécifié dans file_types et enregistrer le catalogue finalisé dans ``path_to_output``. En cas d'erreur, il doit lever une exception."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.CatalogPlugin.run:7
 msgid ""
-"The generated catalog file should be created with the :meth:`temporary_file`"
-" method."
-msgstr "Le fichier catalogue généré devrait être créer avec la méthode :meth:`temporary_file`."
-
-#: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
-#: calibre.customize.CatalogPlugin.run:10
-msgid "Absolute path to the generated catalog file."
-msgstr "Chemin absolu vers le fichier catalogue généré."
+"You can use the :meth:`temporary_file` method to create intermediate files, "
+"but the finished catalog must be written to ``path_to_output``."
+msgstr "Vous pouvez utiliser la méthode :meth:`temporary_file` pour créer des fichiers intermédiaires, mais le catalogue final doit être enregistré dans ``path_to_output``."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.CatalogPlugin.run:11
-msgid "A dictionary of keyword arguments"
-msgstr "Un dictionnaire d'arguments mot-clef"
+msgid ""
+"Return None on success. In the GUI, a non-empty return value is interpreted "
+"as a list of diagnostic messages, the first entry being the title of the "
+"dialog used to display the remaining messages."
+msgstr "Retourne None en cas de réussite. Dans l'interface graphique, une valeur de retour non vide est interprétée comme une liste de messages de diagnostic, dont le premier élément correspond au titre de la boîte de dialogue utilisée pour afficher les messages restants."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
-#: calibre.customize.CatalogPlugin.run:12
-msgid "A LibraryDatabase2 object"
-msgstr "Un objet BaseDeDonnéeLibrairie2"
+#: calibre.customize.CatalogPlugin.run:16
+msgid "Absolute path to which the generated catalog must be written."
+msgstr "Chemin d'accès absolu vers lequel le catalogue généré doit être enregistré."
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:64
+#: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
+#: calibre.customize.CatalogPlugin.run:17
+msgid ""
+"An options object, with the options available as attributes, for example: "
+"``opts.verbose``"
+msgstr "Un objet options, dont les options sont disponibles sous forme d'attributs, par exemple : ``opts.verbose``"
+
+#: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
+#: calibre.customize.CatalogPlugin.run:18
+msgid "A LibraryDatabase object"
+msgstr "Un objet LibraryDatabase"
+
+#: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
+#: calibre.customize.CatalogPlugin.run:19
+msgid "A callable used to report progress"
+msgstr "Une fonction appelée permettant de rendre compte de l'avancement"
+
+#: ../../../__w/calibre/calibre/manual/plugins.rst:66
 msgid "Metadata download plugins"
 msgstr "Extension de téléchargement de métadonnées"
 
@@ -1046,26 +1084,34 @@ msgstr "Préfère les résultats avec la même langue que la langue de l'interfa
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:14
-msgid "Prefer results that are an exact title match to the query"
-msgstr "Préfère des résultats qui ont exactement le même titre que la recherche"
+msgid ""
+"Prefer results whose title matches the query title, after both are "
+"normalized by lowercasing, removing a leading \"the\", \"a\", \"an\", \"of\""
+" or \"and\", removing a trailing parenthesized suffix and collapsing "
+"whitespace. So, for example, \"The Moon\" and \"Moon (Workbook)\" are "
+"considered to match. Authors are not compared."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:15
-msgid "Prefer results with longer comments (greater than 10% longer)"
-msgstr "Préfère des résultats qui ont des plus longs commentaires (plus de 10% plus grand)"
+#: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:19
+msgid ""
+"Prefer results with longer comments. Comment lengths are grouped into bands "
+"that are about 10% wide, so that small differences in length are ignored. "
+"Results with no comments come last."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:16
+#: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:22
 msgid ""
 "Use the relevance of the result as reported by the metadata source's search"
 msgstr "Utilise la pertinence du résultat comme reporté dans la recherche de source de métadonnées"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:17
+#: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:23
 msgid "engine"
 msgstr "machine"
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:76
+#: ../../../__w/calibre/calibre/manual/plugins.rst:78
 msgid "Conversion plugins"
 msgstr "Extension de conversion"
 
@@ -1301,6 +1347,19 @@ msgstr "Peut être utilisé pour modifier les valeurs des options de conversion,
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/conversion.pydocstring
 #: of
+#: calibre.customize.conversion.OutputFormatPlugin.renderer_base_font_size:1
+msgid ""
+"The font size, in pts, that the renderer for this output format uses for "
+"text with no specified font size. Return None, the default, if it is the "
+"base font size of the output profile, as is the case for e-book readers. "
+"When not None and the user has not specified a base font size, this is the "
+"size of the bulk of the text in the output. When the user has specified a "
+"base font size, font sizes in the output are made relative to this size so "
+"that the bulk of the text is rendered at the specified base font size."
+msgstr "La taille de police, en pts, que le moteur de rendu de ce format de sortie utilise pour le texte dont la taille de police n'est pas spécifiée. Retourne None, la valeur par défaut, si il s'agit de la taille de police de base du profil de sortie, comme c'est le cas pour les liseuses. Lorsque la valeur n'est pas None et que l'utilisateur n'a pas spécifié de taille de police de base, il s'agit de la taille de la majeure partie du texte dans la sortie. Lorsque l'utilisateur a spécifié une taille de police de base, les tailles de police dans la sortie sont calculées par rapport à cette taille, de sorte que la majeure partie du texte soit affichée à la taille de police de base spécifiée."
+
+#: ../../../__w/calibre/calibre/src/calibre/customize/conversion.pydocstring
+#: of
 #: calibre.customize.conversion.OutputFormatPlugin.specialize_css_for_output:1
 msgid ""
 "Can be used to make changes to the CSS during the CSS flattening process."
@@ -1329,11 +1388,11 @@ msgid ""
 "builtin output plugins for examples."
 msgstr "Appelé pour créer un widget utilisé pour configurer cette extension dans le GUI de calibre. Le widget doit être une manipulation de la classe PluginWidget. Voir la création d'extensions d'origines pour des exemples."
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:91
+#: ../../../__w/calibre/calibre/manual/plugins.rst:93
 msgid "Device drivers"
 msgstr "Pilotes de périphérique"
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:95
+#: ../../../__w/calibre/calibre/manual/plugins.rst:97
 msgid ""
 "The base class for all device drivers is :class:`DevicePlugin`. However, if "
 "your device exposes itself as a USBMS drive to the operating system, you "
@@ -1601,15 +1660,16 @@ msgstr "Si True, le paquet envoyé ou reçu au périphérique est mis au registr
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/device.pydocstring
 #: of calibre.devices.usbms.device.Device.set_progress_reporter:3
 msgid ""
-"Function that is called with a % progress (number between 0 and 100) for "
-"various tasks. If it is called with -1 that means that the task does not "
-"have any progress information"
-msgstr "Une fonction qui est appelée avec un % de progression (un nombre en 0 et 100) pour différentes tâches. Si on utilise -1 cela veut dire que la tâche n'a aucune information de progression"
+"Function that is called as ``report_progress(fraction, message)`` to report "
+"progress for various tasks. ``fraction`` is a number between 0.0 and 1.0, "
+"for example, 0.5 for 50% and 1.0 for completion, and ``message`` is a status"
+" message. Use 0 if the task does not have any progress information."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
-#: calibre.devices.interface.DevicePlugin.reset:7
+#: calibre.devices.interface.DevicePlugin.reset:10
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/device.pydocstring
-#: of calibre.devices.usbms.device.Device.reset:7
+#: of calibre.devices.usbms.device.Device.reset:10
 msgid "Device information from the device scanner"
 msgstr "Les informations de périphérique recueilient par l'analyse de périphérique"
 
@@ -1836,8 +1896,10 @@ msgstr "Carte B"
 #: of calibre.devices.usbms.device.Device.free_space:6
 msgid ""
 "A 3 element list with free space in bytes of (1, 2, 3). If a particular "
-"device doesn't have any of these locations it should return -1."
-msgstr "Une liste à 3 éléments avec des espaces entier en bit de (1, 2, 3). Si un périphérique particulier n'a pas l'une de ces locations, il devrait retourner à -1."
+"device doesn't have any of these locations it should return -1 or 0 for it. "
+"The builtin USBMS and MTP drivers return 0. Use :meth:`card_prefix` to tell "
+"a missing card (whose prefix is None) from a full one."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.books:1
@@ -1896,21 +1958,23 @@ msgstr "Une liste de noms que les livres devraient avoir une fois envoyé au pé
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.upload_books:10
 msgid ""
-"If not None, it is a list of :class:`Metadata` objects. The idea is to use "
-"the metadata to determine where on the device to put the book. len(metadata)"
-" == len(files). Apart from the regular cover (path to cover), there may also"
-" be a thumbnail attribute, which should be used in preference. The thumbnail"
-" attribute is of the form (width, height, cover_data as jpeg)."
-msgstr "Si n'est pas None, est une liste d'objets :class:`Métadonnées`. L'idée est d'utiliser la métadonnée pour déterminer où mettre le livre sur le périphérique. len(metadata) == len(files). En plus de la couverture habituelle(chemin vers la couverture), il peut aussi y avoir un attribut d'aperçu, qui devrait être utilisée préférentiellement. L'attribut d'aperçu est de la form (largeur, hauteur, cover_data en jpeg)."
+"A list of :class:`Metadata` objects, calibre always passes it. The idea is "
+"to use the metadata to determine where on the device to put the book. "
+"len(metadata) == len(files). Apart from the regular cover (path to cover), "
+"there may also be a thumbnail attribute, which should be used in preference."
+" The thumbnail attribute is of the form (width, height, cover_data as jpeg)."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.upload_books:17
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.upload_books:17
 msgid ""
-"A list of 3-element tuples. The list is meant to be passed to "
-":meth:`add_books_to_metadata`."
-msgstr "Une liste d'ensemble de tuples à 3 éléments. La liste est faite pour être passée à :meth:`add_books_to_metadata`."
+"A list of driver specific locations, one per uploaded file, in the same "
+"order as ``files``. The list is meant to be passed to "
+":meth:`add_books_to_metadata`. For example, the USBMS driver returns "
+"``(path, on_card)`` pairs."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.add_books_to_metadata:1
@@ -1925,8 +1989,8 @@ msgstr "Ajoute des emplacements à la liste de livres. cette fonction ne doit pa
 #: calibre.devices.interface.DevicePlugin.add_books_to_metadata:4
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.add_books_to_metadata:4
-msgid "Result of a call to L{upload_books}"
-msgstr "Résultat d'un appel à L{upload_books}"
+msgid "Result of a call to :meth:`upload_books`"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.add_books_to_metadata:5
@@ -1939,18 +2003,15 @@ msgstr "Liste d'objets :class:`Métadonénes`, même chose que :meth:`upload_boo
 #: calibre.devices.interface.DevicePlugin.add_books_to_metadata:7
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.remove_books_from_metadata:5
-#: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
-#: calibre.devices.interface.DevicePlugin.sync_booklists:3
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.add_books_to_metadata:7
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.remove_books_from_metadata:5
-#: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
-#: of calibre.devices.usbms.driver.USBMS.sync_booklists:3
 msgid ""
-"A tuple containing the result of calls to (:meth:`books(oncard=None)`, "
-":meth:`books(oncard='carda')`, :meth`books(oncard='cardb')`)."
-msgstr "En tuple contenant le résultat d'appels à (:meth:`books(oncard=None)`, :meth:`books(oncard='carda')`, :meth`books(oncard='cardb')`)."
+"A tuple containing the results of calls to :meth:`books` for main memory "
+"(``oncard=None``), card A (``oncard='carda'``) and card B "
+"(``oncard='cardb'``), in that order."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.delete_books:1
@@ -1981,6 +2042,17 @@ msgstr "les chemins vers les livres sur le périphérique."
 #: of calibre.devices.usbms.driver.USBMS.sync_booklists:1
 msgid "Update metadata on device."
 msgstr "Met à jour les métadonnées sur le périphérique."
+
+#: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
+#: calibre.devices.interface.DevicePlugin.sync_booklists:3
+#: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
+#: of calibre.devices.usbms.driver.USBMS.sync_booklists:3
+msgid ""
+"A tuple containing the results of calls to :meth:`books` for main memory "
+"(``oncard=None``), card A (``oncard='carda'``) and card B "
+"(``oncard='cardb'``), in that order. During a partial sync, an entry can be "
+"None if that location is not being updated."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.get_file:1
@@ -2340,11 +2412,11 @@ msgstr "La liste de livre est triée par titre, sauf pour les collections créé
 msgid "A list of attributes of the Book object"
 msgstr "Un liste d'attribut du livre"
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:110
+#: ../../../__w/calibre/calibre/manual/plugins.rst:112
 msgid "USB Mass Storage based devices"
 msgstr "Périphérique basé sur du stockage de masse USB"
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:112
+#: ../../../__w/calibre/calibre/manual/plugins.rst:114
 msgid ""
 "The base class for such devices is "
 ":class:`calibre.devices.usbms.driver.USBMS`. This class in turn inherits "
@@ -2521,11 +2593,11 @@ msgstr "Relisez les métadonnées du livre si la taille de son fichier a changé
 msgid "The size of the file, if already known, to avoid a stat() call."
 msgstr "La taille du fichier, si elle est déjà connue, afin d'éviter un appel à la fonction stat()."
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:157
+#: ../../../__w/calibre/calibre/manual/plugins.rst:161
 msgid "User interface actions"
 msgstr "Actions interface utilisateur"
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:159
+#: ../../../__w/calibre/calibre/manual/plugins.rst:163
 msgid ""
 "If you are adding your own plugin in a ZIP file, you should subclass both "
 "InterfaceActionBase and InterfaceAction. The :meth:`load_actual_plugin` "
@@ -2672,8 +2744,8 @@ msgstr "Type d'action. 'current' signifie qu'il agit sur la vue courante, 'globa
 msgid ""
 "If True, then this InterfaceAction will have the opportunity to interact "
 "with drag and drop events. See the methods, :meth:`accept_enter_event`, "
-":meth`:accept_drag_move_event`, :meth:`drop_event` for details."
-msgstr "Si True, alors cette InterfaceAction aura l'opportunité d’interagir avec les événements glisser-déposer. Voir les méthodes :meth:`accept_enter_event`, :meth`:accept_drag_move_event`, :meth:`drop_event` pour plus de détails."
+":meth:`accept_drag_move_event`, :meth:`drop_event` for details."
+msgstr "Si True, alors cette InterfaceAction aura l'opportunité d'interagir avec les événements glisser-déposer. Voir les méthodes :meth:`accept_enter_event`, :meth`:accept_drag_move_event`, :meth:`drop_event` pour plus de détails."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
 #: of calibre.gui2.actions.InterfaceAction.accept_drag_move_event:1
@@ -2701,36 +2773,38 @@ msgstr "Cette méthode devrait effectuer des actions utiles et renvoyer True ssi
 msgid ""
 "Convenience method to easily add actions to a QMenu. Returns the created "
 "QAction. This action has one extra attribute calibre_shortcut_unique_name "
-"which if not None refers to the unique name under which this action is "
-"registered with the keyboard manager."
-msgstr "Une méthode commode pour ajouter facilement des actions à un QMenu. Renvoie la QAction créée. Cette action a un attribut de plus, calibre_shortcut_unique_name qui s'il n'est pas None réfère à un nom unique sous lequel cette action est enregistrée dans le gestionnaire du clavier."
+"which holds the unique name generated for this action. It is set even when "
+"``shortcut`` is False, in which case the action is not registered with the "
+"keyboard manager. To check whether the action was registered, test whether "
+"this name is in ``self.gui.keyboard.shortcuts``."
+msgstr "Méthode pratique permettant d'ajouter facilement des actions à un QMenu. Renvoie le QAction créée. Cette action possède un attribut supplémentaire, calibre_shortcut_unique_name, qui contient le nom unique généré pour cette action. Il est défini même lorsque ``shortcut`` est à False, auquel cas l'action n'est pas enregistrée auprès du gestionnaire de raccourcis. Pour vérifier si l'action a bien été enregistrée, vérifiez si ce nom figure dans ``self.gui.keyboard.shortcuts``."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:6
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:9
 msgid "The QMenu the newly created action will be added to"
 msgstr "Le QMenu auquel la nouvelle action créée sera ajouté"
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:7
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:10
 msgid ""
 "A unique name for this action, this must be globally unique, so make it as "
 "descriptive as possible. If in doubt, add an UUID to it."
 msgstr "Un nom unique pour cette action, ceci doit être globalement unique, donc faites en sorte qu'il soit le plus descriptif possible. Dans le doute, ajoutez-y un UUID"
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:10
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:13
 msgid "The text of the action."
 msgstr "Le texte de l'action."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:11
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:14
 msgid ""
 "Either a QIcon or a file name. The file name is passed to the QIcon.ic() "
 "builtin, so you do not need to pass the full path to the images folder."
 msgstr "Soit une QIcon ou un nom de fichier. Le nom de fichier est passé aux QIcon.ic() intégré, donc vous ne devez pas passer le chemin absolu vers le dossier d'images."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:14
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:17
 msgid ""
 "A string, a list of strings, None or False. If False, no keyboard shortcut "
 "is registered for this action. If None, a keyboard shortcut with no default "
@@ -2739,25 +2813,25 @@ msgid ""
 msgstr "Une chaîne, un ensemble de chaînes, None ou False. Si False, aucun raccourci clavier ne sera enregistré pour cette action. Si None, un raccourci clavier sans touche par défaut est enregistré. La chaîne et la liste de chaîne enregistre un raccourci avec une touche par défaut comme spécifié."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:18
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:21
 msgid "A description for this action. Used to set tooltips."
 msgstr "Une description pour cette action. Utilisée pour fixer les infobulles."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:20
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:23
 msgid ""
 "A callable which is connected to the triggered signal of the created action."
 msgstr "Un appelable qui est connecté au signal déclenché de l'action créée."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:22
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:25
 msgid ""
 "The text displayed to the user when customizing the keyboard shortcuts for "
 "this action. By default it is set to the value of ``text``."
 msgstr "Le texte affiché à l'utilisateur lors de la personnalisation des raccourcis clavier pour cette action. Par défaut il est fixer à une valeur ``text``."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
-#: of calibre.gui2.actions.InterfaceAction.create_menu_action:25
+#: of calibre.gui2.actions.InterfaceAction.create_menu_action:28
 msgid ""
 "Shortcuts for actions that don't always appear, or are library dependent, "
 "may disappear when other keyboard shortcuts are edited unless "
@@ -2783,8 +2857,8 @@ msgstr "Paramètre cette extension. Uniquement appelé une fois lors de l'initia
 #: of calibre.gui2.actions.InterfaceAction.location_selected:1
 msgid ""
 "Called whenever the book list being displayed in calibre changes. Currently "
-"values for loc are: ``library, main, card and cardb``."
-msgstr "Appelé dès que la liste de livre étant affichée dans calibre change. Actuellement, les valeur pour loc sont: ``library, main, card and cardb``."
+"values for loc are: ``'library'``, ``'main'``, ``'carda'`` and ``'cardb'``."
+msgstr "Appelé dès que la liste de livre étant affichée dans calibre change. Actuellement, les valeur pour loc sont : ``'library'``, ``'main'``, ``'carda'`` et ``'cardb'``."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
 #: of calibre.gui2.actions.InterfaceAction.location_selected:4
@@ -2834,10 +2908,10 @@ msgstr "Appelée un fois par action lorsque l'initiation du GUI principal est co
 msgid ""
 "Called when displaying the context menu in the Tag browser. ``index`` is the"
 " QModelIndex that points to the Tag browser item that was right clicked. "
-"Test it for validity with index.valid() and get the underlying TagTreeItem "
-"object with index.data(Qt.ItemDataRole.UserRole). Any action objects yielded"
-" by this method will be added to the context menu."
-msgstr "Appelé lors de l'affichage du menu contextuel dans le Navigateur d'étiquettes. ``index`` est le QModelIndex qui pointe vers l'élément du Navigateur d'étiquettes qui a été cliqué avec le bouton droit. Testez sa validité avec index.valid() et obtenez l'objet TagTreeItem sous-jacent avec index.data(Qt.ItemDataRole.UserRole). Tout objet d'action produit par cette méthode sera ajouté au menu contextuel."
+"Test it for validity with index.isValid() and get the underlying TagTreeItem"
+" object with index.data(Qt.ItemDataRole.UserRole). Any action objects "
+"yielded by this method will be added to the context menu."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
 #: of calibre.gui2.actions.InterfaceAction.shutting_down:1
@@ -2857,7 +2931,7 @@ msgstr "Chemin d'importation de la classe d'action de l'interface en question so
 msgid "This method must return the actual interface action plugin object."
 msgstr "Cette méthode doit renvoyer l'extension d'action interface correspondante. "
 
-#: ../../../__w/calibre/calibre/manual/plugins.rst:175
+#: ../../../__w/calibre/calibre/manual/plugins.rst:179
 msgid "Preferences plugins"
 msgstr "Extensions préférences"
 

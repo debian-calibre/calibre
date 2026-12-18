@@ -269,7 +269,12 @@ class ImagesPanel(QWidget):
         la.setAlignment(Qt.AlignmentFlag.AlignTop)
         pl.addWidget(la, stretch=10)
         self.apply_to_all_button = b = QPushButton(_('&Use for all uses of this image'), p)
-        b.setToolTip(_('Use the description of the current image for every other place in the book where the same image is used'))
+        b.setToolTip(
+            _(
+                'Use the description of the current image for every other place in the book where the same image is used.'
+                ' Inline SVG images are not changed, as they can contain more than the image.'
+            )
+        )
         b.clicked.connect(self.apply_to_all_uses)
         pl.addWidget(b)
         s.addWidget(p)
@@ -389,12 +394,13 @@ class ImagesPanel(QWidget):
 
     def apply_filter(self) -> None:
         only_missing = self.only_missing.isChecked()
-        for row, use in enumerate(self.uses):
-            self.table.setRowHidden(row, only_missing and use.alt is not None)
+        for row in range(len(self.uses)):
+            self.table.setRowHidden(row, only_missing and self.alt_for_row(row) is not None)
 
     def current_changed(self, row: int, *a: int) -> None:
         use = self.uses[row] if 0 <= row < len(self.uses) else None
-        self.apply_to_all_button.setEnabled(use is not None and use.image_name is not None)
+        # An inline SVG image can show more than the image it links to, so it is not matched by image
+        self.apply_to_all_button.setEnabled(use is not None and use.image_name is not None and not use.is_svg)
         if use is None:
             self.preview.clear()
             self.image_name_label.clear()
@@ -421,7 +427,7 @@ class ImagesPanel(QWidget):
         image_name = self.uses[row].image_name
         decorative, text = self.is_decorative(row), self.description(row)
         for other, use in enumerate(self.uses):
-            if other != row and use.image_name == image_name:
+            if other != row and use.image_name == image_name and not use.is_svg:
                 self.set_row(other, decorative, text)
         self.update_summary()
 
@@ -629,6 +635,10 @@ class MetadataPanel(QScrollArea):
             elif prop == SUMMARY:
                 if values == [' '.join(original)] or (not values and not original):
                     continue
+            elif prop in (CONFORMS_TO, CERTIFIED_BY):
+                # Only the first value is displayed, so compare against that
+                if values == original[:1]:
+                    continue
             elif values == original:
                 continue
             ans[prop] = values
@@ -656,14 +666,17 @@ class Accessibility(Dialog):
         self.images_panel = ImagesPanel(c, t)
         t.addTab(self.images_panel, QIcon.ic('view-image.png'), _('&Image descriptions'))
         self.metadata_panel: MetadataPanel | None = None
-        if c.book_type == 'epub' and c.opf_version_parsed.major > 2:
+        is_epub = c.book_type in ('epub', 'kepub')
+        if is_epub and c.opf_version_parsed.major > 2:
             self.metadata_panel = MetadataPanel(c, t)
             t.addTab(self.metadata_panel, QIcon.ic('metadata.png'), _('Accessibility &metadata'))
         else:
-            la = QLabel(
-                _('Accessibility metadata is only supported for EPUB 3 books. You can convert this book to EPUB 3 using Tools->Upgrade book internals.'),
-                t,
-            )
+            msg = _('Accessibility metadata is only supported for EPUB 3 books.') + ' '
+            if is_epub:
+                msg += _('You can convert this book to EPUB 3 using Tools->Upgrade book internals.')
+            else:
+                msg += _('Convert this book to EPUB with the EPUB version set to 3 and edit the resulting EPUB instead.')
+            la = QLabel(msg, t)
             la.setWordWrap(True)
             la.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
             la.setContentsMargins(10, 10, 10, 10)

@@ -62,7 +62,7 @@ from calibre.gui2.tweak_book.function_replace import functions as replace_functi
 from calibre.gui2.widgets import BusyCursor
 from calibre.gui2.widgets2 import FlowLayout, HistoryComboBox
 from calibre.startup import connect_lambda
-from calibre.utils.icu import primary_contains
+from calibre.utils.icu import primary_contains, utf16_length
 from calibre.utils.localization import _
 from polyglot.builtins import error_message
 
@@ -121,18 +121,19 @@ class PushButton(AnimatablePushButton):
 
 
 def expand_template(line_edit: QLineEdit) -> bool:
-    pos = line_edit.cursorPosition()
-    text = line_edit.text()[:pos]
+    ft = line_edit.text()
+    # The cursor position is in UTF-16 code units, convert it to an index into the Python string
+    pos = len(ft.encode('utf-16-le')[: line_edit.cursorPosition() * 2].decode('utf-16-le'))
+    text = ft[:pos]
     if text:
         snip, trigger = find_matching_snip(text)
         if snip is None:
             error_dialog(line_edit, _('No snippet found'), _('No matching snippet was found'), show=True)
             return False
         text, tab_stops = parse_template(snip['template'])
-        ft = line_edit.text()
-        l = string_length(trigger)
-        line_edit.setText(ft[: pos - l] + text + ft[pos:])
-        line_edit.setCursorPosition(pos - l + string_length(text))
+        prefix = ft[: pos - string_length(trigger)] + text
+        line_edit.setText(prefix + ft[pos:])
+        line_edit.setCursorPosition(utf16_length(prefix))
         return True
     return False
 
@@ -1315,8 +1316,11 @@ class SavedSearches(QWidget):
                 return  # no saved searches
             cs = '✓' if search.get('case_sensitive', SearchWidget.DEFAULT_STATE['case_sensitive']) else '✗'
             da = '✓' if search.get('dot_all', SearchWidget.DEFAULT_STATE['dot_all']) else '✗'
-            if search.get('mode', SearchWidget.DEFAULT_STATE['mode']) in ('regex', 'function'):
+            mode = search.get('mode', SearchWidget.DEFAULT_STATE['mode'])
+            if mode in ('regex', 'function'):
                 ts = _('(Case sensitive: {0} Dot all: {1})').format(cs, da)
+            elif mode == 'fuzzy':
+                ts = _('(Case sensitive: {0} [Fuzzy search])').format(cs)
             else:
                 ts = _('(Case sensitive: {0} [Normal search])').format(cs)
             self.description.set_text(
@@ -1613,10 +1617,14 @@ def run_search(
     def do_replace() -> bool:
         if editor is None:
             return no_replace()
+        if marked and not editor.selection_is_in_marked_text():
+            return no_replace(_('The currently selected text is not inside the marked text.'))
         for p, repl in compiled_searches:
             repl_is_func = isinstance(repl, Function)
             if repl_is_func:
-                repl.init_env(current_editor_name or '')
+                # The file name is empty when searching in marked text, matching
+                # the behavior of Replace all in marked text
+                repl.init_env('' if marked else (current_editor_name or ''))
             if editor.replace(p, repl, saved_match='gui'):
                 if repl_is_func:
                     repl.end()
@@ -1678,7 +1686,9 @@ def run_search(
             raw_data[n] = raw
 
         for search_name, (p, repl) in zip(search_names, compiled_searches):
-            repl_is_func = isinstance(repl, Function)
+            # When only counting, the replacement function is never called, so
+            # do not initialize it or make its final call
+            repl_is_func = replace and isinstance(repl, Function)
             file_iterator = lfiles
             if repl_is_func:
                 repl.init_env()

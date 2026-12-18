@@ -318,6 +318,7 @@ class ViewerBridge(Bridge):
     scrollbar_context_menu = from_js(object, object, object)
     close_prep_finished = from_js(object)
     highlights_changed = from_js(object)
+    highlights_unanchored = from_js(object)
     open_url = from_js(object)
     speak_simple_text = from_js(object)
     tts = from_js(object, object)
@@ -556,6 +557,7 @@ class WebView(QWebEngineView):
     scrollbar_context_menu = pyqtSignal(object, object, object)
     close_prep_finished = pyqtSignal(object)
     highlights_changed = pyqtSignal(object)
+    highlights_unanchored = pyqtSignal(object)
     update_reading_rates = pyqtSignal(object)
     reset_reading_rates = pyqtSignal()
     book_storage_changed = pyqtSignal(object, object)
@@ -627,6 +629,7 @@ class WebView(QWebEngineView):
         self.bridge.scrollbar_context_menu.connect(self.scrollbar_context_menu)
         self.bridge.close_prep_finished.connect(self.close_prep_finished)
         self.bridge.highlights_changed.connect(self.highlights_changed)
+        self.bridge.highlights_unanchored.connect(self.highlights_unanchored)
         self.bridge.update_reading_rates.connect(self.update_reading_rates)
         self.bridge.reset_reading_rates.connect(self.reset_reading_rates)
         self.bridge.book_storage_changed.connect(self.book_storage_changed)
@@ -830,20 +833,6 @@ class WebView(QWebEngineView):
 
     def notify_full_screen_state_change(self, in_fullscreen_mode: bool) -> None:
         self.execute_when_ready('full_screen_state_changed', in_fullscreen_mode)
-
-    def adjust_font_size_by_fraction(self, frac: float) -> bool:
-        sd = vprefs['session_data']
-        fs = sd.get('standalone_font_settings', {})
-        if (mfs := fs.get('minimum_font_size')) is None:
-            mfs = 8
-        bfs = sd.get('base_font_size')
-        nbfs = max(mfs, min(round(frac * bfs), 72))
-        if nbfs != bfs:
-            sd['base_font_size'] = nbfs
-            vprefs['session_data'] = sd
-            apply_font_settings(self)
-            return True
-        return False
 
     def set_session_data(self, key: str | dict[str, object], val: object) -> None:
         fonts_changed = paged_mode_changed = standalone_misc_settings_changed = update_vprefs = False

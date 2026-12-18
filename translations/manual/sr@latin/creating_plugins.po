@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-08 02:41+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:35+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Serbian (Latin) (http://app.transifex.com/calibre/calibre/language/sr@latin/)\n"
@@ -87,11 +87,12 @@ msgstr "Možete preuzeti Hello World dodatak sa :download_file:`helloworld_plugi
 
 #: ../../../__w/calibre/calibre/manual/creating_plugins.rst:45
 msgid ""
-"Every time you use calibre to convert a book, the plugin's :meth:`run` "
-"method will be called and the converted book will have its publisher set to "
-"\"Hello World\". This is a trivial plugin, let's move on to a more complex "
-"example that actually adds a component to the user interface."
-msgstr "Svaki put kada koristite calibre za konverziju knjige, metoda :meth:`run` dodatka će biti pozvana i konvertovana knjiga će imati izdavača postavljenog na \"Hello World\". Ovo je trivijalan dodatak, pređimo na složeniji primer koji zapravo dodaje komponentu korisničkom interfejsu."
+"Every time you use calibre to convert a book, the plugin's "
+":meth:`~calibre.customize.FileTypePlugin.run` method will be called and the "
+"converted book will have its publisher set to \"Hello World\". This is a "
+"trivial plugin, let's move on to a more complex example that actually adds a"
+" component to the user interface."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/creating_plugins.rst:50
 msgid "A User Interface plugin"
@@ -126,13 +127,13 @@ msgstr "**plugin-import-name-interface_demo.txt**"
 msgid ""
 "An empty text file used to enable the multi-file plugin magic. This file "
 "must be present in all plugins that use more than one .py file. It should be"
-" empty and its filename must be of the form: ``plugin-import-"
-"name-**some_name**.txt``. The presence of this file allows you to import "
-"code from the .py files present inside the ZIP file, using a statement "
-"like::"
-msgstr "Prazan tekstualni fajl koji omogućava da dodatak sadrži više fajlova. Mora da postoji u svakom dodatku koji koristi više od jednog .py fajla. Mora ostati prazan, a naziv mora imati oblik ``plugin-import-name-**some_name**.txt``. Zahvaljujući njemu, kod iz .py fajlova u ZIP arhivi možete da uvezete naredbom poput ove::"
+" empty and its filename must be of the form: ``plugin-import-name-"
+"some_name.txt``, where ``some_name`` is the Python import name of your "
+"plugin. The presence of this file allows you to import code from the .py "
+"files present inside the ZIP file, using a statement like::"
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:71
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:72
 msgid ""
 "The prefix ``calibre_plugins`` must always be present. ``some_name`` comes "
 "from the filename of the empty text file. ``some_module`` refers to "
@@ -143,131 +144,132 @@ msgid ""
 "work\"."
 msgstr "Prefiks ``calibre_plugins`` mora uvek da bude prisutan. ``some_name`` potiče iz naziva praznog tekstualnog fajla, a ``some_module`` označava fajl :file:`some_module.py` u ZIP arhivi. Ovaj uvoz ima iste mogućnosti kao običan Python uvoz. U arhivi možete praviti pakete i potpakete .py modula na uobičajen način (definisanjem __init__.py u svakom podfolderu) i sve bi trebalo da radi."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:76
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:77
 msgid ""
 "The name you use for ``some_name`` enters a global namespace shared by all "
 "plugins, **so make it as unique as possible**. But remember that it must be "
 "a valid Python identifier (only alphabets, numbers and the underscore)."
 msgstr "Naziv koji izaberete za ``some_name`` ulazi u globalni imenski prostor koji dele svi dodaci, **zato neka bude što jedinstveniji**. Mora da bude važeći Python identifikator (samo slova, brojevi i donja crta)."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:79
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:80
 msgid "**__init__.py**"
 msgstr "**__init__.py**"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:80
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:81
 msgid "As before, the file that defines the plugin class"
 msgstr "Kao i ranije, datoteka koja definiše klasu dodatka"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:82
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:83
 msgid "**main.py**"
 msgstr "**main.py**"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:83
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:84
 msgid "This file contains the actual code that does something useful"
 msgstr "Ova datoteka sadrži stvarni kôd koji radi nešto korisno"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:85
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:86
 msgid "**ui.py**"
 msgstr "**ui.py**"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:86
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:87
 msgid "This file defines the interface part of the plugin"
 msgstr "Ova datoteka definiše deo interfejsa dodatka"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:88
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:89
 msgid "**images/icon.png**"
 msgstr "**images/icon.png**"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:89
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:90
 msgid "The icon for this plugin"
 msgstr "Ikona za ovaj dodatak"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:91
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:92
 msgid "**about.txt**"
 msgstr "**about.txt**"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:92
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:93
 msgid "A text file with information about the plugin"
 msgstr "Tekstualna datoteka sa informacijama o dodatku"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:94
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:95
 msgid "**translations**"
 msgstr "**translations**"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:95
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:96
 msgid ""
 "A folder containing .mo files with the translations of the user interface of"
 " your plugin into different languages. See below for details."
 msgstr "Fascikla koja sadrži .mo datoteke sa prevodima korisničkog interfejsa vašeg dodatka na različite jezike. Pogledajte ispod za detalje."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:99
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:100
 msgid "Now let's look at the code."
 msgstr "Sada pogledajmo kod."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:102
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:103
 msgid "__init__.py"
 msgstr "__init__.py"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:104
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:105
 msgid "First, the obligatory ``__init__.py`` to define the plugin metadata:"
 msgstr "Prvo, obavezni ``__init__.py`` za definisanje metapodataka dodatka:"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:109
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:110
 msgid ""
-"The only noteworthy feature is the field :attr:`actual_plugin`. Since "
-"calibre has both command line and GUI interfaces, GUI plugins like this one "
-"should not load any GUI libraries in __init__.py. The actual_plugin field "
-"does this for you, by telling calibre that the actual plugin is to be found "
-"in another file inside your ZIP archive, which will only be loaded in a GUI "
+"The only noteworthy feature is the field "
+":attr:`~calibre.customize.InterfaceActionBase.actual_plugin`. Since calibre "
+"has both command line and GUI interfaces, GUI plugins like this one should "
+"not load any GUI libraries in __init__.py. The actual_plugin field does this"
+" for you, by telling calibre that the actual plugin is to be found in "
+"another file inside your ZIP archive, which will only be loaded in a GUI "
 "context."
-msgstr "Posebno je važno polje :attr:`actual_plugin`. Pošto calibre ima interfejs komandne linije i grafički interfejs, dodaci za grafički interfejs ne treba da učitavaju njegove biblioteke u fajlu __init__.py. Poljem actual_plugin govorite programu calibre da se pravi dodatak nalazi u drugom fajlu ZIP arhive, koji će biti učitan samo u grafičkom interfejsu."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:114
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:115
 msgid ""
 "Remember that for this to work, you must have a plugin-import-name-"
 "some_name.txt file in your plugin ZIP file, as discussed above."
 msgstr "Da bi ovo radilo, ZIP arhiva dodatka mora da sadrži fajl plugin-import-name-some_name.txt, kao što je prethodno objašnjeno."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:117
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:118
 msgid ""
 "Also there are a couple of methods for enabling user configuration of the "
 "plugin. These are discussed below."
 msgstr "Takođe postoji nekoliko metoda za omogućavanje korisničke konfiguracije dodatka. O njima se raspravlja u nastavku."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:120
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:121
 msgid "ui.py"
 msgstr "ui.py"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:122
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:123
 msgid ""
 "Now let's look at ui.py which defines the actual GUI plugin. The source code"
 " is heavily commented and should be self explanatory:"
 msgstr "Sada pogledajmo ui.py koji definiše stvarni GUI dodatak. Izvorni kod je detaljno komentarisan i trebalo bi da bude jasan sam po sebi:"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:128
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:220
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:129
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:221
 msgid "main.py"
 msgstr "main.py"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:130
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:131
 msgid "The actual logic to implement the Interface Plugin Demo dialog."
 msgstr "Stvarna logika za implementaciju dijaloga Interface Plugin Demo."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:136
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:137
 msgid "Getting resources from the plugin ZIP file"
 msgstr "Pristup resursima iz ZIP arhive dodatka"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:138
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:139
 msgid ""
 "calibre's plugin loading system defines a couple of built-in functions that "
 "allow you to conveniently get files from the plugin ZIP file."
 msgstr "Sistem za učitavanje dodataka u programu calibre definiše nekoliko ugrađenih funkcija koje olakšavaju pristup fajlovima iz ZIP arhive dodatka."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:140
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:141
 msgid "**get_resources(name_or_list_of_names)**"
 msgstr "**get_resources(name_or_list_of_names)**"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:141
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:142
 msgid ""
 "This function should be called with a list of paths to files inside the ZIP "
 "file. For example to access the file :file:`icon.png` in the folder images "
@@ -279,11 +281,11 @@ msgid ""
 " it will not be present in the returned dictionary."
 msgstr "Ovu funkciju treba pozvati sa listom putanja do datoteka unutar ZIP datoteke. Na primer, da biste pristupili datoteci :file:`icon.png` u fascikli images u ZIP datoteci, koristili biste: ``images/icon.png``. Uvek koristite kosu crtu kao separator putanje, čak i na Windows-u. Kada prosledite jedno ime, funkcija će vratiti sirove bajtove te datoteke ili None ako ime nije pronađeno u ZIP datoteci. Ako prosledite više od jednog imena, onda vraća rečnik koji mapira imena u bajtove. Ako ime nije pronađeno, neće biti prisutno u vraćenom rečniku."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:150
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:151
 msgid "**get_icons(name_or_list_of_names, plugin_name='')**"
 msgstr "**get_icons(name_or_list_of_names, plugin_name='')**"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:151
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:152
 msgid ""
 "A wrapper for get_resources() that creates QIcon objects from the raw bytes "
 "returned by get_resources. If a name is not found in the ZIP file the "
@@ -293,64 +295,64 @@ msgid ""
 "preferentially."
 msgstr "Omotač za get_resources() koji od dobijenih bajtova pravi QIcon objekte. Ako naziv nije pronađen u ZIP arhivi, odgovarajući QIcon biće prazan. Da bi bile podržane teme ikona, prosledite čitljiv naziv dodatka kao ``plugin_name``. Ako korisnikova tema sadrži ikone za vaš dodatak, one će imati prednost."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:160
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:161
 msgid "Enabling user configuration of your plugin"
 msgstr "Omogućavanje korisničke konfiguracije vašeg dodatka"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:162
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:163
 msgid ""
 "To allow users to configure your plugin, you must define three methods in "
 "your base plugin class, **is_customizable**, **config_widget** and "
 "**save_settings** as shown below:"
 msgstr "Da biste omogućili korisnicima da konfigurišu vaš dodatak, morate definisati tri metode u vašoj osnovnoj klasi dodatka, **is_customizable**, **config_widget** i **save_settings** kao što je prikazano ispod:"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:173
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:174
 msgid ""
 "calibre has many different ways to store configuration data (a legacy of its"
 " long history). The recommended way is to use the **JSONConfig** class, "
 "which stores your configuration information in a .json file."
 msgstr "calibre ima mnogo različitih načina za skladištenje konfiguracionih podataka (nasleđe njegove duge istorije). Preporučeni način je korišćenje klase **JSONConfig**, koja skladišti vaše konfiguracione informacije u .json datoteci."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:175
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:176
 msgid ""
 "The code to manage configuration data in the demo plugin is in config.py:"
 msgstr "Kod za upravljanje konfiguracionim podacima u demo dodatku nalazi se u config.py:"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:180
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:181
 msgid ""
 "The ``prefs`` object is now available throughout the plugin code by a "
 "simple::"
 msgstr "Objekat ``prefs`` je sada dostupan u celom kodu dodatka jednostavnim::"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:185
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:186
 msgid "You can see the ``prefs`` object being used in main.py:"
 msgstr "Možete videti da se objekat ``prefs`` koristi u main.py:"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:192
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:193
 msgid "Edit book plugins"
 msgstr "Dodaci za uređivanje knjiga"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:194
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:195
 msgid ""
 "Now let's change gears for a bit and look at creating a plugin to add tools "
 "to the calibre book editor. The plugin is available here: "
 ":download_file:`editor_demo_plugin.zip`."
 msgstr "Pogledajmo sada kako da napravite dodatak koji dodaje alate uređivaču knjiga u programu calibre. Primer dodatka možete preuzeti ovde: :download_file:`editor_demo_plugin.zip`."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:198
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:199
 msgid ""
 "The first step, as for all plugins is to create the import name empty txt "
 "file, as described :ref:`above <import_name_txt>`. We shall name the file "
 "``plugin-import-name-editor_plugin_demo.txt``."
 msgstr "Prvi korak, kao i za sve dodatke, jeste kreiranje prazne txt datoteke sa imenom za uvoz, kao što je opisano :ref:`iznad <import_name_txt>`. Nazvaćemo datoteku ``plugin-import-name-editor_plugin_demo.txt``."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:202
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:203
 msgid ""
 "Now we create the mandatory ``__init__.py`` file that contains metadata "
 "about the plugin -- its name, author, version, etc."
 msgstr "Sada kreiramo obaveznu datoteku ``__init__.py`` koja sadrži metapodatke o dodatku -- njegovo ime, autora, verziju, itd."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:208
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:209
 msgid ""
 "A single editor plugin can provide multiple tools each tool corresponds to a"
 " single button in the toolbar and entry in the :guilabel:`Plugins` menu in "
@@ -358,7 +360,7 @@ msgid ""
 "actions."
 msgstr "Jedan dodatak za uređivač može pružiti više alata, svaki alat odgovara jednom dugmetu na traci sa alatkama i stavci u meniju :guilabel:`Dodaci` u uređivaču. Oni mogu imati podmenije u slučaju da alat ima više povezanih akcija."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:212
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:213
 msgid ""
 "The tools must all be defined in the file ``main.py`` in your plugin. Every "
 "tool is a class that inherits from the "
@@ -368,28 +370,35 @@ msgid ""
 ":class:`calibre.gui2.tweak_book.plugin.Tool` class for more details."
 msgstr "Svi alati moraju biti definisani u datoteci ``main.py`` u vašem dodatku. Svaki alat je klasa koja nasleđuje klasu :class:`calibre.gui2.tweak_book.plugin.Tool`. Hajde da pogledamo ``main.py`` iz demo dodatka, izvorni kod je detaljno komentarisan i trebalo bi da bude jasan sam po sebi. Pročitajte API dokumentaciju klase :class:`calibre.gui2.tweak_book.plugin.Tool` za više detalja."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:222
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:223
 msgid ""
 "Here we will see the definition of a single tool that will multiply all font"
-" sizes in the book by a number provided by the user. This tool demonstrates "
-"various important concepts that you will need in developing your own "
-"plugins, so you should read the (heavily commented) source code carefully."
-msgstr "Ovde ćemo videti definiciju jednog alata koji će pomnožiti sve veličine fontova u knjizi brojem koji unese korisnik. Ovaj alat demonstrira različite važne koncepte koji će vam biti potrebni u razvoju sopstvenih dodataka, pa bi trebalo pažljivo da pročitate (detaljno komentarisan) izvorni kod."
+" sizes specified in absolute units, such as ``px`` or ``pt``, in the book by"
+" a number provided by the user. This tool demonstrates various important "
+"concepts that you will need in developing your own plugins, so you should "
+"read the (heavily commented) source code carefully."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:230
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:232
 msgid ""
 "Let's break down ``main.py``. We see that it defines a single tool, named "
 "*Magnify fonts*. This tool will ask the user for a number and multiply all "
-"font sizes in the book by that number."
-msgstr "Pogledajmo ``main.py``. U njemu je definisan jedan alat, *Magnify fonts*, koji od korisnika traži broj, pa njime množi sve veličine fonta u knjizi."
+"font sizes in the book by that number. Note that it only changes the "
+"declared values of font sizes specified in absolute units. Relative sizes, "
+"such as ``150%`` or ``1.2em``, are left alone, since they are relative to "
+"the font size of the parent element, which may itself have been magnified, "
+"so multiplying them as well would compound the factor for nested elements. "
+"This means that a book that uses only relative font sizes is left unchanged,"
+" a real tool would need to handle that case as well."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:234
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:242
 msgid ""
 "The first important thing is the tool name which you must set to some "
 "relatively unique string as it will be used as the key for this tool."
 msgstr "Prva važna stvar je ime alata koje morate postaviti na neki relativno jedinstven string jer će se koristiti kao ključ za ovaj alat."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:237
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:245
 msgid ""
 "The next important entry point is the "
 ":meth:`calibre.gui2.tweak_book.plugin.Tool.create_action`. This method "
@@ -400,7 +409,7 @@ msgid ""
 "runs the magnification code."
 msgstr "Sledeća važna ulazna tačka je :meth:`calibre.gui2.tweak_book.plugin.Tool.create_action`. Ova metoda pravi QAction objekte koji se prikazuju na traci sa alatkama i u meniju dodataka. Po potrebi dodeljuje i prečicu na tastaturi, koju korisnik može da prilagodi. Signal QAction objekta povezan je s metodom ask_user(), koja traži faktor uvećanja fonta, a zatim pokreće odgovarajući kod."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:245
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:253
 msgid ""
 "The magnification code is well commented and fairly simple. The main things "
 "to note are that you get a reference to the editor window as ``self.gui`` "
@@ -409,7 +418,7 @@ msgid ""
 "documented in the :class:`calibre.gui2.tweak_book.boss.Boss` class."
 msgstr "Kod za uveličavanje je dobro komentarisan i prilično jednostavan. Glavne stvari koje treba primetiti su da dobijate referencu na prozor uređivača kao ``self.gui`` i *Boss* uređivača kao ``self.boss``. *Boss* je objekat koji kontroliše korisnički interfejs uređivača. Ima mnogo korisnih metoda, koji su dokumentovani u klasi :class:`calibre.gui2.tweak_book.boss.Boss`."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:251
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:259
 msgid ""
 "Finally, there is ``self.current_container`` which is a reference to the "
 "book being edited as a "
@@ -420,23 +429,23 @@ msgid ""
 "plugin code are documented in :ref:`polish_api`."
 msgstr "Na kraju, ``self.current_container`` predstavlja knjigu koja se uređuje kao objekat klase :class:`calibre.ebooks.oeb.polish.container.Container`. Knjiga je predstavljena skupom HTML, CSS i slikovnih fajlova, a ovaj objekat nudi pomoćne metode za mnoge zadatke. Objekat Container i druge pomoćne funkcije koje možete koristiti u svom dodatku opisani su u :ref:`polish_api`."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:259
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:267
 msgid "Adding translations to your plugin"
 msgstr "Dodavanje prevoda u vaš dodatak"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:261
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:269
 msgid ""
 "You can have all the user interface strings in your plugin translated and "
 "displayed in whatever language is set for the main calibre user interface."
 msgstr "Možete imati sve stringove korisničkog interfejsa u vašem dodatku prevedene i prikazane na jeziku koji je postavljen za glavni korisnički interfejs calibre-a."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:264
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:272
 msgid ""
 "The first step is to go through your plugin's source code and mark all user "
 "visible strings as translatable, by surrounding them in _(). For example::"
 msgstr "Prvi korak je da prođete kroz izvorni kod vašeg dodatka i označite sve stringove vidljive korisniku kao prevodive, okružujući ih sa _(). Na primer::"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:269
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:277
 msgid ""
 "Then use some program to generate .po files from your plugin source code. "
 "There should be one .po file for every language you want to translate into. "
@@ -444,17 +453,17 @@ msgid ""
 "`Poedit <https://poedit.net/>`_ program for this."
 msgstr "Zatim koristite neki program za generisanje .po datoteka iz izvornog koda vašeg dodatka. Trebalo bi da postoji jedna .po datoteka za svaki jezik na koji želite da prevedete. Na primer: de.po za nemački, fr.po za francuski i tako dalje. Za ovo možete koristiti program `Poedit <https://poedit.net/>`_."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:274
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:282
 msgid ""
 "Send these .po files to your translators. Once you get them back, compile "
 "them into .mo files. You can again use Poedit for that, or just do::"
 msgstr "Pošaljite ove .po datoteke vašim prevodiocima. Kada ih dobijete nazad, kompajlirajte ih u .mo datoteke. Možete ponovo koristiti Poedit za to, ili samo uraditi::"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:279
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:287
 msgid "Put the .mo files into the ``translations`` folder in your plugin."
 msgstr "Stavite .mo fajlove u fasciklu ``translations`` u vašem dodatku."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:281
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:289
 msgid ""
 "The last step is to simply call the function `load_translations()` at the "
 "top of your plugin's .py files. For performance reasons you should only call"
@@ -463,30 +472,34 @@ msgid ""
 "``ui.py`` but not ``__init__.py``."
 msgstr "Poslednji korak je da jednostavno pozovete funkciju `load_translations()` na vrhu .py fajlova vašeg dodatka. Iz razloga performansi, ovu funkciju bi trebalo da pozivate samo u onim .py fajlovima koji zapravo imaju prevodive stringove. Dakle, u tipičnom dodatku korisničkog interfejsa pozvali biste je na vrhu ``ui.py``, ali ne i u ``__init__.py``."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:287
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:295
 msgid ""
 "You can test the translations of your plugins by changing the user interface"
 " language in calibre under :guilabel:`Preferences->Interface->Look & feel` "
 "or by running calibre with the ``CALIBRE_OVERRIDE_LANG`` environment "
-"variable set. For example::"
-msgstr "Prevod dodatka možete proveriti tako što ćete promeniti jezik interfejsa u programu calibre preko :guilabel:`Podešavanja->Interfejs->Izgled i ponašanje` ili pokrenuti calibre sa podešenom promenljivom okruženja ``CALIBRE_OVERRIDE_LANG``. Na primer::"
+"variable set. For example, on Linux and macOS, with calibre closed, run::"
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:293
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:302
+msgid "On Windows, run the following in a command prompt::"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:307
 msgid ""
 "Replace ``de`` with the language code of the language you want to test."
 msgstr "Zamenite ``de`` kodom jezika koji želite da testirate."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:295
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:309
 msgid ""
 "For translations with plurals, use the ``ngettext()`` function instead of "
 "``_()``. For example::"
 msgstr "Za prevode sa množinom, koristite funkciju ``ngettext()`` umesto ``_()``. Na primer::"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:301
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:315
 msgid "The plugin API"
 msgstr "API dodatka"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:303
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:317
 msgid ""
 "As you may have noticed above, a plugin in calibre is a class. There are "
 "different classes for the different types of plugins in calibre. Details on "
@@ -494,36 +507,36 @@ msgid ""
 ":ref:`plugins`."
 msgstr "Kao što ste možda primetili iznad, dodatak u calibre-u je klasa. Postoje različite klase za različite tipove dodataka u calibre-u. Detalji o svakoj klasi, uključujući osnovnu klasu svih dodataka, mogu se naći u :ref:`plugins`."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:306
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:320
 msgid ""
 "Your plugin is almost certainly going to use code from calibre. To learn how"
 " to find various bits of functionality in the calibre code base, read the "
 "section on the calibre :ref:`code_layout`."
 msgstr "Vaš dodatak će gotovo sigurno koristiti kod iz calibre-a. Da biste naučili kako da pronađete različite delove funkcionalnosti u bazi koda calibre-a, pročitajte odeljak o calibre :ref:`code_layout`."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:311
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:325
 msgid "Debugging plugins"
 msgstr "Otklanjanje grešaka u dodacima"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:313
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:327
 msgid ""
 "The first, most important step is to run calibre in debug mode. You can do "
 "this from the command line with::"
 msgstr "Prvi, najvažniji korak je pokretanje calibre-a u režimu za otklanjanje grešaka. To možete uraditi iz komandne linije sa::"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:317
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:331
 msgid ""
 "Or from within calibre by right-clicking the :guilabel:`Preferences` button "
 "or using the :kbd:`Ctrl+Shift+R` keyboard shortcut."
 msgstr "Ili u samom programu calibre: kliknite desnim tasterom miša na dugme :guilabel:`Podešavanja` ili pritisnite :kbd:`Ctrl+Shift+R`."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:319
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:333
 msgid ""
 "When running from the command line, debug output will be printed to the "
 "console, when running from within calibre the output will go to a txt file."
 msgstr "Kada se pokreće iz komandne linije, izlaz za otklanjanje grešaka će biti odštampan na konzoli, kada se pokreće iz calibre-a izlaz će ići u txt datoteku."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:321
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:335
 msgid ""
 "You can insert print statements anywhere in your plugin code, they will be "
 "output in debug mode. Remember, this is Python, you really shouldn't need "
@@ -531,33 +544,33 @@ msgid ""
 "using just this debugging technique."
 msgstr "Možete ubaciti print naredbe bilo gde u kodu vašeg dodatka, one će biti ispisane u režimu za otklanjanje grešaka. Zapamtite, ovo je Python, zaista vam ne bi trebalo ništa više od print naredbi za otklanjanje grešaka ;) Razvio sam ceo calibre koristeći samo ovu tehniku otklanjanja grešaka."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:323
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:337
 msgid ""
 "You can quickly test changes to your plugin by using the following command "
 "line::"
 msgstr "Možete brzo testirati promene u vašem dodatku koristeći sledeću komandnu liniju::"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:328
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:342
 msgid ""
 "This will shutdown a running calibre, wait for the shutdown to complete, "
 "then update your plugin in calibre and relaunch calibre."
 msgstr "Ova naredba zatvara pokrenuti calibre, čeka da se zatvaranje završi, zatim ažurira dodatak i ponovo pokreće calibre."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:331
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:345
 msgid "More plugin examples"
 msgstr "Više primera dodataka"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:333
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:347
 msgid ""
 "You can find a list of many sophisticated calibre plugins `here "
 "<https://www.mobileread.com/forums/showthread.php?t=118764>`_."
 msgstr "Možete pronaći listu mnogih sofisticiranih calibre dodataka `ovde <https://www.mobileread.com/forums/showthread.php?t=118764>`_."
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:336
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:350
 msgid "Sharing your plugins with others"
 msgstr "Deljenje vaših dodataka sa drugima"
 
-#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:338
+#: ../../../__w/calibre/calibre/manual/creating_plugins.rst:352
 msgid ""
 "If you would like to share the plugins you have created with other users of "
 "calibre, post your plugin in a new thread in the `calibre plugins forum "

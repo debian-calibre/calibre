@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 03:11+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-07-05 16:49+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Tamil (http://app.transifex.com/calibre/calibre/language/ta/)\n"
@@ -136,8 +136,12 @@ msgid ""
 "Returns a pair of lists: :code:`ids, duplicates`. ``ids`` contains the book "
 "ids for all newly created books in the database. ``duplicates`` contains the"
 " :code:`(mi, format_map)` for all books that already exist in the database "
-"as per the simple duplicate detection heuristic used by :meth:`has_book`."
-msgstr "ஒரு இணை பட்டியல்களை வழங்குகிறது :: குறியீடு: `ஐடிஎச், நகல்கள்`. `` ஐடிஎச்`` தரவுத்தளத்தில் புதிதாக உருவாக்கப்பட்ட அனைத்து புத்தகங்களுக்கும் புத்தக ஐடிகள் உள்ளன. `` நகல்கள்`` ஐக் கொண்டுள்ளது: குறியீடு: `(எம்ஐ, வடிவம்_மாப்)` ஏற்கனவே தரவுத்தளத்தில் இருக்கும் அனைத்து புத்தகங்களுக்கும் எளிய நகல் கண்டறிதல் ஊரிச்டிக் பயன்படுத்தியபடி: மெத்: `அச்_புக்`."
+"as per the simple duplicate detection heuristic used by :meth:`has_book`. "
+"Note that ``duplicates`` is only populated when ``add_duplicates`` is False,"
+" in which case such books are skipped. With the default "
+"``add_duplicates=True``, matching books are added as new records and are "
+"included in ``ids``."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.add_custom_book_data:1
@@ -148,8 +152,33 @@ msgstr "val_map என்பது மதிப்புகளுக்கு bo
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.add_extra_files:1
-msgid "Add extra data files"
-msgstr "கூடுதல் தரவு கோப்புகளைச் சேர்க்கவும்"
+msgid ""
+"Add extra data files. ``map_of_relpath_to_stream_or_path`` maps relative "
+"paths inside the book folder to a readable stream or the path to a file. "
+"Returns a map of the requested relative paths to True if the file was added "
+"and False otherwise."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/db_api.rst:0
+msgid "Parameters"
+msgstr "அளவுருக்கள்"
+
+#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
+#: calibre.db.cache.Cache.add_extra_files:6
+msgid ""
+"If True (the default), an existing file at the requested path is "
+"overwritten, regardless of the value of ``auto_rename``."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
+#: calibre.db.cache.Cache.add_extra_files:8
+msgid ""
+"Only used when ``replace`` is False. If True and a file already exists at "
+"the requested path, the new file is added under a ``merge conflict`` sub-"
+"folder instead. If False, the file is not added. To keep both files, pass "
+"``replace=False, auto_rename=True`` and use :meth:`list_extra_files` to find"
+" the actual path of the renamed file."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.add_format:1
@@ -157,10 +186,6 @@ msgid ""
 "Add a format to the specified book. Return True if the format was added "
 "successfully."
 msgstr "குறிப்பிட்ட புத்தகத்தில் ஒரு வடிவமைப்பைச் சேர்க்கவும். வடிவம் வெற்றிகரமாக சேர்க்கப்பட்டால் உண்மை திரும்பவும்."
-
-#: ../../../__w/calibre/calibre/manual/db_api.rst:0
-msgid "Parameters"
-msgstr "அளவுருக்கள்"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.add_format:3
@@ -190,6 +215,16 @@ msgid ""
 msgstr "இந்த தரவுத்தளத்தில் சில நடவடிக்கைகள் எடுக்கப்பட்ட பின்னர் அழைக்கப்படும் ஒரு கால்பேக் செயல்பாட்டை பதிவு செய்யுங்கள். செயல்பாடு மூன்று வாதங்களை எடுக்க வேண்டும்: (: வகுப்பு: `eventtype`, library_id, event_type_specific_data)"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
+#: calibre.db.cache.Cache.add_listener:5
+msgid ""
+"Note that only a weak reference to the callback is stored, so you must keep "
+"a reference to the exact callback object for as long as you want it to be "
+"called. In particular, for bound methods, store the method itself, as every "
+"access of a method on an object creates a new bound method object, for "
+"example::"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.add_notes_resource:1
 msgid ""
 "Add the specified resource so it can be referenced by notes and return its "
@@ -198,7 +233,10 @@ msgstr "குறிப்பிட்ட வளத்தைச் சேர்�
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.all_annotation_styles:1
-msgid "Return a tuple of all built-in annotation styles."
+msgid ""
+"Return a dictionary mapping style names to style definitions. It includes "
+"all built-in annotation styles as well as custom styles used by highlights "
+"that have not been removed."
 msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
@@ -267,11 +305,13 @@ msgstr "சிறுகுறிப்பு வகையின் வரைப�
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.author_data:1
-msgid "Return author data as a dictionary with keys: name, sort, link"
-msgstr "விசைகள் கொண்ட அகராதியாக எழுத்தாளர் தரவைத் தரவும்: பெயர், வரிசை, இணைப்பு"
+msgid ""
+"Return a dictionary mapping each matching author id to a dictionary with the"
+" keys: name, sort, link"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
-#: calibre.db.cache.Cache.author_data:3
+#: calibre.db.cache.Cache.author_data:4
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.author_sorts:3
 msgid ""
@@ -325,8 +365,15 @@ msgstr "திரும்பிய மதிப்பு என்பது ப
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.books_in_virtual_library:1
-msgid "Return the set of books in the specified virtual library"
-msgstr "குறிப்பிட்ட மெய்நிகர் நூலகத்தில் புத்தகங்களின் தொகுப்பைத் திருப்பி விடுங்கள்"
+msgid ""
+"Return the set of books in the specified virtual library, further restricted"
+" by ``search_restriction``, if specified. The virtual library is looked up "
+"by its exact, case sensitive, name. If ``vl`` is None or is not the name of "
+"an existing virtual library, it is ignored and all books in the library "
+"(matching ``search_restriction``, if any) are returned. To guard against "
+"this, check that ``vl`` is in ``cache.pref('virtual_libraries', {})`` before"
+" using the result."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.compress_covers:1
@@ -347,10 +394,11 @@ msgstr "முன்னேற்ற கால்பேக் புக்_ஐட
 #: calibre.db.cache.Cache.copy_cover_to:1
 msgid ""
 "Copy the cover to the file like object ``dest``. Returns False if no cover "
-"exists or dest is the same file as the current cover. dest can also be a "
-"path in which case the cover is copied to it if and only if the path is "
-"different from the current path (taking case sensitivity into account)."
-msgstr "பொருள் `` dest`` போன்ற கோப்பில் அட்டையை நகலெடுக்கவும். எந்தவொரு கவர் இல்லை என்றால் அல்லது டெச்ட் என்பது தற்போதைய அட்டையின் அதே கோப்பாக இருந்தால் தவறானது. தற்போதைய பாதையிலிருந்து பாதை வேறுபட்டிருந்தால் மட்டுமே (வழக்கு உணர்திறனை கணக்கில் எடுத்துக்கொள்வது) கவர் நகலெடுக்கப்பட்டால், டெச்ட் ஒரு பாதையாக இருக்கலாம்."
+"exists or dest is the same file as the current cover (for file objects this "
+"is detected using their file descriptor). dest can also be a path in which "
+"case the cover is copied to it if and only if the path is different from the"
+" current path (taking case sensitivity into account)."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.copy_format_to:1
@@ -365,11 +413,13 @@ msgstr "`` fmt`` வடிவத்தை பொருள் `` dest`` போன
 #: calibre.db.cache.Cache.cover:1
 msgid ""
 "Return the cover image or None. By default, returns the cover as a "
-"bytestring."
-msgstr "கவர் படத்தைத் திருப்பித் தரவும் அல்லது எதுவும் இல்லை. இயல்பாக, அட்டையை ஒரு பைட்டெச்ட்ரிங்காக வழங்குகிறது."
+"bytestring. With as_image=True or as_pixmap=True, a missing cover returns a "
+"null QImage or QPixmap rather than None. Use isNull() to check whether the "
+"returned object contains a cover."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
-#: calibre.db.cache.Cache.cover:4
+#: calibre.db.cache.Cache.cover:6
 msgid ""
 "WARNING: Using as_path will copy the cover to a temp file and return the "
 "path to the temp file. You should delete the temp file when you are done "
@@ -377,23 +427,27 @@ msgid ""
 msgstr "எச்சரிக்கை: as_path ஐப் பயன்படுத்துவது அட்டையை ஒரு தற்காலிக கோப்பில் நகலெடுத்து, பாதையை தற்காலிக கோப்பிற்கு அனுப்பும். தற்காலிக கோப்பை நீங்கள் முடிந்ததும் நீக்க வேண்டும்."
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
-#: calibre.db.cache.Cache.cover:8
+#: calibre.db.cache.Cache.cover:10
 msgid ""
 "If True return the image as an open file object (a SpooledTemporaryFile)"
 msgstr "உண்மை என்றால் படத்தை ஒரு திறந்த கோப்பு பொருளாக (ஒரு ச்பூலெட் டெமர்டுஃபைல்) திரும்பவும்"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
-#: calibre.db.cache.Cache.cover:9
-msgid "If True return the image as a QImage object"
-msgstr "உண்மை என்றால் படத்தை ஒரு கிமேச் பொருளாக திருப்பி விடுங்கள்"
-
-#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
-#: calibre.db.cache.Cache.cover:10
-msgid "If True return the image as a QPixmap object"
-msgstr "உண்மை என்றால் படத்தை qpixmap பொருளாக திருப்பி விடுங்கள்"
-
-#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.cover:11
+msgid ""
+"If True return the image as a QImage object, a null QImage if there is no "
+"cover"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
+#: calibre.db.cache.Cache.cover:12
+msgid ""
+"If True return the image as a QPixmap object, a null QPixmap if there is no "
+"cover"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
+#: calibre.db.cache.Cache.cover:13
 msgid "If True return the image as a path pointing to a temporary file"
 msgstr "உண்மை என்றால் ஒரு தற்காலிக கோப்பை சுட்டிக்காட்டும் பாதையாக படத்தை திருப்பி விடுங்கள்"
 
@@ -423,6 +477,14 @@ msgid ""
 "Delete data for name. By default deletes all data, if you only want to "
 "delete data for some book ids, pass in a list of book ids."
 msgstr "பெயருக்கான தரவை நீக்கு. இயல்பாகவே எல்லா தரவையும் நீக்குகிறது, நீங்கள் சில புத்தக ஐடிகளுக்கான தரவை மட்டுமே நீக்க விரும்பினால், புத்தக ஐடிகளின் பட்டியலில் அனுப்பவும்."
+
+#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
+#: calibre.db.cache.Cache.delete_custom_book_data:4
+msgid ""
+"Note that passing an empty collection of book ids also deletes the data for "
+"name for every book. If you build the list of book ids from a selection or "
+"search that could be empty, check it first, for example::"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.delete_trash_entry:1
@@ -469,8 +531,8 @@ msgstr "`` book_id`` ஆல் அடையாளம் காணப்பட்
 msgid ""
 "``default_value`` is not used for title, title_sort, authors, author_sort "
 "and series_index. This is because these always have values in the db. "
-"``default_value`` is used for all custom columns."
-msgstr "`` default_value`` தலைப்பு, தலைப்பு_சார்ட், ஆசிரியர்கள், ஆசிரியர்_சார்ட் மற்றும் சீரிச்_இண்டெக்ச் ஆகியவற்றிற்கு பயன்படுத்தப்படவில்லை. ஏனென்றால் இவை எப்போதும் டி.பியில் மதிப்புகளைக் கொண்டுள்ளன. அனைத்து தனிப்பயன் நெடுவரிசைகளுக்கும் `` default_value`` பயன்படுத்தப்படுகிறது."
+"``default_value`` is used for all custom columns, except is_multiple ones."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.field_for:10
@@ -491,6 +553,18 @@ msgid ""
 msgstr "`` book_id`` ஆல் அடையாளம் காணப்பட்ட புத்தகத்தில் `` பெயர்`` வைத்திருக்கும் மதிப்புகளுக்கு ஐடிகளை (ஒரு டப்பிள் என) திருப்பித் தரவும். மதிப்புகள் இல்லை, அல்லது அத்தகைய நூல் இல்லை, அல்லது அத்தகைய புலம் இல்லை என்றால், வெற்று டூப்பிள் திரும்பப் பெறப்படுகிறது."
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
+#: calibre.db.cache.Cache.field_ids_for:5
+msgid ""
+"This is meant for fields whose values have numeric item ids, such as "
+"authors, tags, series, publisher and many-one or many-many custom columns. "
+"For one-one fields, such as title, the item id is the book id itself. The "
+"``formats`` and ``identifiers`` fields have no item ids, for them this "
+"returns a tuple of format names and a dict mapping identifier types to "
+"values, respectively. Use :meth:`field_for` to get the format names or "
+"identifiers of a book."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.field_supports_notes:1
 msgid ""
 "Return True iff the specified field supports notes. If field is None return "
@@ -501,15 +575,20 @@ msgstr "உண்மையான iff ஐத் திருப்பி கு�
 #: calibre.db.cache.Cache.find_identical_books:1
 msgid ""
 "Finds books that have a superset of the authors in mi and the same title "
-"(title is fuzzy matched). See also :meth:`data_for_find_identical_books`."
-msgstr "mi இல் ஆசிரியர்களின் சூப்பர்செட்டைக் கொண்ட புத்தகங்களையும் அதே தலைப்பையும் காண்கிறது (தலைப்பு தெளிவில்லாதது). மேலும் காண்க: மெத்: `data_for_find_identical_books`."
+"(title is fuzzy matched). In addition, if both mi and the book have "
+"languages, the languages must be the same, in the same order. The language "
+"codes in mi are normalized and undefined languages are ignored before the "
+"comparison. If either has no languages, the languages are not compared. See "
+"also :meth:`data_for_find_identical_books`."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.format:1
 msgid ""
 "Return the e-book format as a bytestring or `None` if the format doesn't "
-"exist, or we don't have permission to write to the e-book file."
-msgstr "மின் புத்தக வடிவமைப்பை ஒரு பைட்டெச்ட்ரிங்காக திருப்பி அனுப்புங்கள் அல்லது வடிவம் இல்லை என்றால் `எதுவுமில்லை ', அல்லது மின் புத்தகக் கோப்பில் எழுத எங்களுக்கு இசைவு இல்லை."
+"exist, its file is missing, or we don't have permission to write to the "
+"e-book file."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.format:4
@@ -529,9 +608,9 @@ msgstr "வடிவமைப்பு கோப்பை ஒரு தற்க
 #: calibre.db.cache.Cache.format:10
 msgid ""
 "If True and returning a path the filename is the same as that used in the "
-"library. Note that using this means that repeated calls yield the same temp "
-"file (which is re-created each time)"
-msgstr "உண்மை மற்றும் ஒரு பாதையைத் திருப்பித் தருவது கோப்பு பெயர் நூலகத்தில் பயன்படுத்தப்பட்டதைப் போன்றது. இதைப் பயன்படுத்துவதால், மீண்டும் அழைப்புகள் ஒரே தற்காலிக கோப்பை அளிக்கின்றன (இது ஒவ்வொரு முறையும் மீண்டும் உருவாக்கப்படுகிறது)"
+"library. Note that using this means that repeated calls for the same book "
+"yield the same temp file (which is re-created each time)"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.format_abspath:1
@@ -612,9 +691,9 @@ msgstr "book_id ஆல் அடையாளம் காணப்பட்ட �
 msgid ""
 "Example: Assume author A has link X, author B has link Y, tag S has link F, "
 "and tag T has link G. If book 1 has author A and tag T, this method returns "
-"{'authors':{'A':'X'}, 'tags':{'T', 'G'}}. If book 2's author is neither A "
-"nor B and has no tags, this method returns {}."
-msgstr "எடுத்துக்காட்டு: எழுத்தாளர் a க்கு இணைப்பு ஃச் உள்ளது, ஆசிரியர் b க்கு இணைப்பு ஒய் உள்ளது, குறிச்சொல்லுக்கு இணைப்பு f உள்ளது, மற்றும் டேக் டி இணைப்பு g. ஐக் கொண்டுள்ளது. நூல் 1 க்கு ஆசிரியர் a மற்றும் tag t இருந்தால், இந்த முறை {'ஆசிரியர்கள்': {'a' : 'x'}, 'குறிச்சொற்கள்': {'t', 'g'}}. நூல் 2 இன் ஆசிரியர் a அல்லது b மற்றும் குறிச்சொற்கள் இல்லை என்றால், இந்த முறை {} திரும்பும்."
+"{'authors':{'A':'X'}, 'tags':{'T':'G'}}. If book 2's author is neither A nor"
+" B and has no tags, this method returns {}."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.get_all_link_maps_for_book:9
@@ -628,9 +707,11 @@ msgstr "வருமானம்"
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.get_all_link_maps_for_book:11
 msgid ""
-"{field: {field_value, link_value}, ...  for all fields with a field_value "
-"having a non-empty link value for that book"
-msgstr "{புலம்: {field_value, link_value}, ... அந்த புத்தகத்திற்கான வெற்று அல்லாத இணைப்பு மதிப்பைக் கொண்ட ஒரு புலம்_ மதிப்புள்ள அனைத்து துறைகளுக்கும்"
+"A dictionary mapping each field name to a dictionary of item names and their"
+" non-empty links, of the form {field: {field_value: link_value, ...}, ...}, "
+"for all fields having a field_value with a non-empty link value for that "
+"book"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.get_book_path:1
@@ -650,8 +731,11 @@ msgstr "குறிச்சொல் உலாவியை செயல்ப�
 msgid ""
 "Get data for name. By default returns data for all book_ids, pass in a list "
 "of book ids if you only want some data. Returns a map of book_id to values. "
-"If a particular value could not be decoded, uses default for it."
-msgstr "பெயருக்கான தரவைப் பெறுங்கள். முன்னிருப்பாக அனைத்து புத்தக_ஐடிகளுக்கும் தரவை வழங்குகிறது, நீங்கள் சில தரவை மட்டுமே விரும்பினால் புத்தக ஐடிகளின் பட்டியலில் தேர்ச்சி பெறவும். book_id இன் வரைபடத்தை மதிப்புகளுக்கு வழங்குகிறது. ஒரு குறிப்பிட்ட மதிப்பை டிகோட் செய்ய முடியாவிட்டால், அதற்கான இயல்புநிலையைப் பயன்படுத்துகிறது."
+"If a particular value could not be decoded, uses default for it. Note that "
+"books that have no data for name are not present in the returned map, except"
+" when a single book id is passed in, in which case it is mapped to default. "
+"Use ``ans.get(book_id, default)`` to handle missing data."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.get_id_map:1
@@ -678,8 +762,10 @@ msgstr "உருப்படி_பெயருக்கான உருப்�
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.get_item_ids:1
-msgid "Return a dict mapping item_name to the item id or None"
-msgstr "உருப்படி ஐடியுக்கு ஒரு கட்டளை மேப்பிங் உருப்படி_பெயரைத் திருப்பி விடுங்கள் அல்லது எதுவுமில்லை"
+msgid ""
+"Return a dict mapping each of the specified item_names to the item id or "
+"None"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.get_item_name:1
@@ -783,6 +869,22 @@ msgid "Return True iff the specified book_id exists in the db"
 msgstr "உண்மையாகத் திரும்புகையில் குறிப்பிட்ட புத்தகம்_ஐடி டி.பியில் உள்ளது"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
+#: calibre.db.cache.Cache.hierarchy_separator:1
+msgid ""
+"Return the separator between the levels of items in the specified field. "
+"Fields that are not hierarchical use the default separator, the period, in "
+"hierarchical searches."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
+#: calibre.db.cache.Cache.hierarchy_separators:1
+msgid ""
+"Return a map of the keys of the hierarchical categories to the separator "
+"between the levels of their items. Only the categories in the "
+"``categories_using_hierarchy`` preference are hierarchical."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.import_note:1
 msgid ""
 "Import a previously exported note or an arbitrary HTML file as the note for "
@@ -843,7 +945,11 @@ msgstr "குறிப்பிட்ட வடிவத்துடன் ப�
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.mark_for_pages_recount:1
-msgid "Mark all books for recount of pages"
+msgid ""
+"Mark the specified book for a recount of pages. If ``book_id`` is zero or "
+"omitted, all books with existing page count records are marked. This only "
+"sets the flag indicating that a scan is needed, use :meth:`queue_pages_scan`"
+" to actually start a scan."
 msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
@@ -1009,11 +1115,13 @@ msgstr "குறிச்சொற்கள் அல்லது தொடர�
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.rename_items:3
 msgid ""
-"When renaming in a series-like field also change the series_index values."
-msgstr "தொடர் போன்ற துறையில் மறுபெயரிடும்போது தொடர்_இண்டெக்ச் மதிப்புகளையும் மாற்றவும்."
+"When renaming in a series-like field, if the books are moved into an already"
+" existing series, change their series_index values according to the "
+"series_index_auto_increment tweak."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
-#: calibre.db.cache.Cache.rename_items:4
+#: calibre.db.cache.Cache.rename_items:5
 msgid ""
 "An optional set of book ids for which the rename is to be performed, "
 "defaults to all books."
@@ -1031,8 +1139,16 @@ msgstr "கோப்பு முறைமையில் ஏற்கனவே 
 msgid ""
 "Restore the specified format from the previously saved ORIGINAL_FORMAT, if "
 "any. Return True on success. The ORIGINAL_FORMAT is deleted after a "
-"successful restore."
-msgstr "முன்னர் சேமிக்கப்பட்ட அசல்_ஃபார்மட்டிலிருந்து குறிப்பிட்ட வடிவமைப்பை மீட்டெடுக்கவும். வெற்றியில் உண்மையாக திரும்பவும். வெற்றிகரமான மீட்டெடுப்புக்குப் பிறகு அசல்_ஃபார்மாட் நீக்கப்படுகிறது."
+"successful restore. Note that ``original_fmt`` must be the name of the saved"
+" copy, not of the format to restore, for example::"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
+#: calibre.db.cache.Cache.restore_original_format:9
+msgid ""
+"Returns False without changing anything if ``original_fmt`` does not start "
+"with ``ORIGINAL_``."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.safe_read_lock:1
@@ -1200,8 +1316,10 @@ msgid ""
 "force_changes is true. You must ensure that mi contains the values you want "
 "the book to have. Covers are always changed if a new cover is provided, but "
 "are never deleted. Also note that force_changes has no effect on setting "
-"title or authors."
-msgstr "force_changes = உண்மை mi வெற்று மதிப்புகளைக் கொண்டிருந்தாலும் புலங்களைப் புதுப்பிக்க set_metadata ஐ கட்டாயப்படுத்தும். இந்த விசயத்தில், 'எதுவுமில்லை' 'வெற்று' என்பதிலிருந்து வேறுபடுகிறது. mi.xxx ஒன்றும் இல்லை என்றால், xxx மாற்றப்படாது, இல்லையெனில் அது. குறிச்சொற்கள், அடையாளங்காட்டிகள் மற்றும் கவர் பண்புக்கூறுகள் சிறப்பு வழக்குகள். குறிச்சொற்கள் மற்றும் அடையாளங்காட்டிகளை எதுவும் அமைக்க முடியாது, எனவே ஃபோர்ச்_சேஞ்சுகள் உண்மையாக இருந்தால் அவை எப்போதும் மாற்றப்படும். நீங்கள் புத்தகத்தை வைத்திருக்க விரும்பும் மதிப்புகள் mi ஐக் கொண்டுள்ளன என்பதை உறுதிப்படுத்த வேண்டும். ஒரு புதிய கவர் வழங்கப்பட்டால் கவர்கள் எப்போதும் மாற்றப்படும், ஆனால் ஒருபோதும் நீக்கப்படாது. தலைப்பு அல்லது ஆசிரியர்களை அமைப்பதில் ஃபோர்ச்_சேஞ்ச்ச் எந்த விளைவையும் ஏற்படுத்தாது என்பதையும் நினைவில் கொள்க."
+"title or authors. Custom columns are also special, since None is how an "
+"empty custom column value is represented, custom columns present in mi are "
+"always replaced if force_changes is True, even if the value is None."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.set_notes_for:1
@@ -1281,7 +1399,10 @@ msgid ""
 "Set the per book storage for the specified book_id, format, user_type and "
 "user, unless the existing storage is newer than entry. Returns the storage "
 "in effect after the update. Clear the storage by passing an entry with empty"
-" data."
+" data. The keys and values in the data must be strings and their total size "
+"must be at most :data:`calibre.db.book_storage.MAX_BOOK_STORAGE_SIZE` UTF-16"
+" code units, otherwise :class:`calibre.db.book_storage.InvalidBookStorage` "
+"is raised and the existing storage is left unchanged."
 msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of

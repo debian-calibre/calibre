@@ -13,7 +13,9 @@
 # $Revision: 1.41 $
 # $Date: 2006/03/24 23:50:07 $
 import os
+import shutil
 import sys
+from typing import IO
 
 from calibre.ebooks.rtf2xml import (
     add_brackets,
@@ -54,8 +56,6 @@ from calibre.ebooks.rtf2xml import (
     tokenize,
 )
 from calibre.ebooks.rtf2xml.old_rtf import OldRtf
-
-from . import open_for_read, open_for_write
 
 '''
 Here is an example script using the ParseRTF module directly
@@ -246,6 +246,7 @@ class ParseRtf:
             copy=self.__copy,
             run_level=self.__run_level,
             replace_illegals=self.__replace_illegals,
+            default_code_page=default_encoding.DefaultEncoding.ENCODINGS.get(self.__default_encoding, '1252'),
         )
         return_value = line_obj.fix_endings()  # calibre return what?
         self.__return_code(return_value)
@@ -599,11 +600,17 @@ class ParseRtf:
         if int(num) > self.__exit_level:
             self.__exit_level = num
 
-    def __make_temp_file(self, file: str) -> str:
+    def __make_temp_file(self, file: str | bytes | IO[str] | IO[bytes]) -> str:
         """Make a temporary file to parse"""
         write_file = 'rtf_write_file'
-        read_obj = file if hasattr(file, 'read') else open_for_read(file)
-        with open_for_write(write_file) as write_obj:
-            for line in read_obj:
-                write_obj.write(line)
+        if isinstance(file, (str, bytes)):
+            # Copy the bytes unchanged, raw 8-bit text is decoded later with
+            # the code page of the document
+            shutil.copyfile(file, write_file)
+        else:
+            # Text from a stream opened in text mode is already decoded, write
+            # it as UTF-8, which is kept as is
+            data = file.read()
+            with open(write_file, 'wb') as write_obj:
+                write_obj.write(data if isinstance(data, bytes) else data.encode('utf-8'))
         return write_file

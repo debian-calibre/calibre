@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SERVER" "1" "december 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SERVER" "1" "december 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-server \- calibre-server
 .INDENT 0.0
@@ -44,7 +44,7 @@ Elindítja el a Calibre tartalomkiszolgálót. A Calibre tartalomszerver az inte
 elérhetővé teszi a Calibre könyvtárait. Megadhatja a könyvtár mappáinak elérési útját \fBcalibre\-server\fP\&. argumentumaként.
 Ha nem ad meg egyetlen elérési utat sem, akkor a program minden olyan könyvtárat használ, amelyről a fő Calibre program tud.
 .sp
-Amikor olyan argumentumokat ad át \fBcalibre\-server\fP\-nak, amelyekben szóköz van, tegye idézőjelek közé az argumentumokat. Például: \(dq/some path/with spaces\(dq
+Amikor olyan argumentumokat ad át calibre\-server\-nak, amelyekben szóköz van, tegye idézőjelek közé az argumentumokat. Például: \(dq/some path/with spaces\(dq
 .SH [BEÁLLÍTÁSOK]
 .INDENT 0.0
 .TP
@@ -99,7 +99,7 @@ Folyamat futtatása a háttérben \fB\(dq\fPdaemon\fB\(dq\fP\-ként (csak Linuxo
 .INDENT 0.0
 .TP
 .B \-\-displayed\-fields
-A felhasználó által definiált mezők megjelenítésének korlátozása.   A tartalomszerver által az /opds és /mobile nézetben megjelenített, felhasználó által definiált metaadatmezők vesszővel tagolt listája. Ha megadja ezt a lehetőséget, a listában nem szereplő mezők nem jelennek meg. Például: my_rating,my_tags
+A felhasználó által definiált mezők megjelenítésének korlátozása.   A tartalomszerver által az /opds és /mobile nézetben megjelenített, felhasználó által definiált metaadatmezők vesszővel tagolt listája. Ha megadja ezt a lehetőséget, a listában nem szereplő mezők nem jelennek meg. Például: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -114,7 +114,7 @@ Jelszó alapú hitelesítés a szerver eléréséhez.      Általában a szerver
 .INDENT 0.0
 .TP
 .B \-\-enable\-fallback\-to\-detected\-interface, \-\-disable\-fallback\-to\-detected\-interface
-Visszatérés az automatikusan észlelt interfészhez.  Ha a szerver valamilyen oknál fogva nem tud kapcsolódni a listen_on opcióban megadott interfészhez, akkor megpróbál egy olyan interfészt észlelni, amelyik a külvilághoz csatlakozik, és ehhez kötődik. Alapértelmezésben ez a lehetőség engedélyezett.
+Visszatérés az automatikusan észlelt interfészhez.  If for some reason the server is unable to bind to the interface specified in the listen_on option, then it will try to detect an interface that connects to the outside world and bind to that. Note that this can expose the server on interfaces you did not intend, for example, when you set listen_on to 127.0.0.1 to restrict access to the local machine. Has no effect when listen_on is not set. Alapértelmezésben ez a lehetőség nem engedélyezett.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -144,7 +144,7 @@ súgó megjelenítése és kilépés
 .INDENT 0.0
 .TP
 .B \-\-ignored\-fields
-A felhasználó által definiált metaadatmezők figyelmen kívül hagyása.        Vesszővel tagolt lista a felhasználó által definiált metaadatmezőkről, amelyeket a tartalomkiszolgáló nem jelenít meg az /opds és /mobile nézetben. Például: my_rating,my_tags
+A felhasználó által definiált metaadatmezők figyelmen kívül hagyása.        Vesszővel tagolt lista a felhasználó által definiált metaadatmezőkről, amelyeket a tartalomkiszolgáló nem jelenít meg az /opds és /mobile nézetben. Például: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -184,12 +184,12 @@ Naplófájl max. mérete (MB).         A szerver által generált naplófájlok 
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-items
-A könyvek maximális száma az OPDS\-hírcsatornákban.  A könyvek maximális száma, amelyet a szerver egyetlen OPDS adatgyűjtési hírfolyamban visszaküld.
+A könyvek maximális száma az OPDS\-hírcsatornákban.  The maximum number of books that the server will return in a single OPDS acquisition feed. This also limits the number of entries, such as authors, tags or first letter groups, in a single page of category feeds.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-ungrouped\-items
-A csoportosítatlan elemek maximális száma az OPDS\-hírcsatornákban.  Csoportosítsa az elemeket kategóriákba (például szerző/címkék) az első betű szerint, ha ennél több elem van. A letiltáshoz állítsa nullára.
+A csoportosítatlan elemek maximális száma az OPDS\-hírcsatornákban.  Group items in categories such as author/tags by first letter when there are more than this number of items. Set to zero to disable grouping.
 .UNINDENT
 .INDENT 0.0
 .TP

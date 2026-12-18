@@ -217,9 +217,19 @@ details and examples.
         usage = usage.replace('%prog', 'calibredb').splitlines()
         cmdline = '    ' + usage[0]
         usage = usage[1:]
-        usage = [re.sub(rf'({cmd})([^a-zA-Z0-9])', r':command:`\1`\2', i) for i in usage]
         lines += ['.. code-block:: none', '', cmdline, '']
-        lines += usage
+        for line in usage:
+            if line.startswith(('    calibredb ', 'calibredb ')):
+                # Render example command lines literally so that they can be
+                # copied without smartquotes changing the quotes and dashes
+                lines += ['', '.. code-block:: none', '', '    ' + line.lstrip(), '']
+            else:
+                # Render option names as literals so that their double hyphens
+                # are not turned into dashes by smartquotes
+                parts = re.split(r'((?<![\w`-])--[a-zA-Z0-9_-]+)', line)
+                lines.append(
+                    ''.join(('``' + part + '``') if i % 2 else re.sub(rf'({cmd})([^a-zA-Z0-9])', r':command:`\1`\2', part) for i, part in enumerate(parts))
+                )
         groups = [(None, None, parser.option_list)]
         lines += ['']
         lines += render_options('calibredb ' + cmd, groups, False)
@@ -239,8 +249,12 @@ details and examples.
 
 def generate_ebook_convert_help(preamble, app):
     from calibre.customize.ui import input_format_plugins, output_format_plugins
-    from calibre.ebooks.conversion.cli import create_option_parser, manual_index_strings
+    from calibre.ebooks.conversion.cli import create_option_parser, group_titles, manual_index_strings
     from calibre.utils.logging import default_log
+
+    # The option group titles are translated, so compare against the
+    # translated titles, not the English ones
+    input_title, output_title = group_titles()
 
     preamble = re.sub(r'http.*\.html', ':ref:`conversion`', preamble)
 
@@ -248,7 +262,7 @@ def generate_ebook_convert_help(preamble, app):
     parser, plumber = create_option_parser(['ebook-convert', 'dummyi.mobi', 'dummyo.epub', '-h'], default_log)
     groups = [(None, None, parser.option_list)]
     for grp in parser.option_groups:
-        if grp.title not in {'INPUT OPTIONS', 'OUTPUT OPTIONS'}:
+        if grp.title not in {input_title, output_title}:
             groups.append((titlecase(app, grp.title), grp.description, grp.option_list))
     options = '\n'.join(render_options('ebook-convert', groups, False))
 
@@ -257,12 +271,12 @@ def generate_ebook_convert_help(preamble, app):
     raw += '\n\n' + options
     for pl in sorted(input_format_plugins(), key=lambda x: x.name):
         parser, plumber = create_option_parser(['ebook-convert', 'dummyi.' + min(pl.file_types), 'dummyo.epub', '-h'], default_log)
-        groups = [(pl.name + ' Options', '', g.option_list) for g in parser.option_groups if g.title == 'INPUT OPTIONS']
+        groups = [(pl.name + ' Options', '', g.option_list) for g in parser.option_groups if g.title == input_title]
         prog = 'ebook-convert-' + (pl.name.lower().replace(' ', '-'))
         raw += '\n\n' + '\n'.join(render_options(prog, groups, False, True))
     for pl in sorted(output_format_plugins(), key=lambda x: x.name):
         parser, plumber = create_option_parser(['ebook-convert', 'd.epub', 'dummyi.' + pl.file_type, '-h'], default_log)
-        groups = [(pl.name + ' Options', '', g.option_list) for g in parser.option_groups if g.title == 'OUTPUT OPTIONS']
+        groups = [(pl.name + ' Options', '', g.option_list) for g in parser.option_groups if g.title == output_title]
         prog = 'ebook-convert-' + (pl.name.lower().replace(' ', '-'))
         raw += '\n\n' + '\n'.join(render_options(prog, groups, False, True))
 
@@ -293,6 +307,26 @@ def update_cli_doc(name, raw, language):
             f.write(raw.encode('utf-8'))
 
 
+quoted_option_pat = re.compile(r'''--[a-zA-Z0-9_-]+=(?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')''')
+
+
+def format_option_help(help: str, default: object) -> str:
+    # Render quoted option assignments such as --display="{...}" as a single
+    # literal, so that they can be copied as is
+    literals: list[str] = []
+
+    def protect(m: re.Match[str]) -> str:
+        literals.append(m.group())
+        return f'\x00{len(literals) - 1}\x00'
+
+    help = quoted_option_pat.sub(protect, help)
+    help = help.replace('*', '\\*').replace('%default', str(default))
+    help = help.replace('"', r'\ ``"``\ ')
+    help = help.replace("'", r"\ ``'``\ ")
+    help = mark_options(help)
+    return re.sub(r'\x00(\d+)\x00', lambda m: '``' + literals[int(m.group(1))] + '``', help)
+
+
 def render_options(cmd, groups, options_header=True, add_program=True, header_level='~'):
     lines = ['']
     if options_header:
@@ -304,13 +338,12 @@ def render_options(cmd, groups, options_header=True, add_program=True, header_le
             lines.extend([title, header_level * (len(title) + 4)])
             lines.append('')
         if desc:
+            # Render option names as literals so that their double hyphens are
+            # not turned into dashes and wildcards are not treated as markup
+            desc = re.sub(r'(?<![\w`-])--[a-zA-Z0-9_-]+\*?', lambda m: '``' + m.group() + '``', desc)
             lines.extend([desc, ''])
         for opt in sorted(options, key=lambda x: x.get_opt_string()):
-            help = opt.help or ''
-            help = help.replace('\n', ' ').replace('*', '\\*').replace('%default', str(opt.default))
-            help = help.replace('"', r'\ ``"``\ ')
-            help = help.replace("'", r"\ ``'``\ ")
-            help = mark_options(help)
+            help = format_option_help((opt.help or '').replace('\n', ' '), opt.default)
             opt_strings = (x.strip() for x in tuple(opt._long_opts or ()) + tuple(opt._short_opts or ()))
             opt = '.. option:: ' + ', '.join(opt_strings)
             lines.extend([opt, '', '    ' + help, ''])
@@ -318,18 +351,24 @@ def render_options(cmd, groups, options_header=True, add_program=True, header_le
 
 
 def mark_options(raw):
-    raw = re.sub(r'(\s+)--(\s+)', r'\1``--``\2', raw)
+    # Mark standalone -- separators, including ones at the end of a line, as
+    # literals so they are not converted to dashes by smartquotes
+    raw = re.sub(r'(?<!\S)--(?!\S)', '``--``', raw)
 
     def sub(m):
-        opt = m.group()
+        opt = m.group(1)
         a, b = opt.partition('=')[::2]
-        if a in ('--option1', '--option2'):
+        # Keep an empty argument such as --tags "" literal so that smartquotes
+        # does not turn the quotes into curly quotes
+        if a in ('--option1', '--option2') or m.group(2):
             return '``' + m.group() + '``'
         a = ':option:`' + a + '`'
-        b = (' = ``' + b + '``') if b else ''
+        # Keep the value attached to the option so the example can be copied
+        b = ('\\ ``=' + b + '``') if b else ''
         return a + b
 
-    raw = re.sub(r'(--[|()a-zA-Z0-9_=,-]+)', sub, raw)
+    # Values may contain colons, as in --recipe-specific-option=date:2030-11-30
+    raw = re.sub(r'(--[|()a-zA-Z0-9_-]+(?:=[|()a-zA-Z0-9_=,:-]*[|()a-zA-Z0-9_=,-])?)( "")?', sub, raw)
     return raw
 
 
@@ -371,7 +410,10 @@ def cli_docs(language):
         usage = [mark_options(i) for i in parser.usage.replace('%prog', cmd).splitlines()]
         cmdline = usage[0]
         usage = usage[1:]
-        usage = [i.replace(cmd, f':command:`{cmd}`') for i in usage]
+        # Only mark standalone command names, not inflected words such as the
+        # Swedish genitive calibres, as the role would not parse there
+        cmd_pat = re.compile(r'(?<![\w-])' + re.escape(cmd) + r'(?![\w-])')
+        usage = [cmd_pat.sub(f':command:`{cmd}`', i) for i in usage]
         usage = '\n'.join(usage)
         preamble = CLI_PREAMBLE.format(cmd=cmd, cmdref=cmd + '-' + language, cmdline=cmdline, usage=usage)
         if cmd == 'ebook-convert':
@@ -434,6 +476,43 @@ def fix_builtin_type_refs(app, doctree: nodes.document) -> None:
             del node['refspecific']
 
 
+def localize_generated_doc_refs(app, doctree: nodes.document) -> None:
+    # Links to generated pages use generated/en/ in the source, and
+    # translations must keep that target, as Sphinx warns about translated
+    # messages whose reference targets differ from the original. Point them
+    # at the generated pages for the language being built, after translation.
+    language = app.config.language
+    prefix = f'generated/{language}/'
+    for node in doctree.findall(addnodes.pending_xref):
+        if node.get('refdomain') == 'std' and node.get('reftype') == 'doc':
+            target = node.get('reftarget', '')
+            if target.startswith('generated/') and not target.startswith(prefix):
+                node['reftarget'] = re.sub(r'^generated/[^/]+/', prefix, target)
+
+
+def use_string_annotations() -> None:
+    # On Python 3.14+ Sphinx gets signatures using the FORWARDREF annotation
+    # format, which replaces the names in annotations that cannot be resolved
+    # at runtime, such as those imported only when TYPE_CHECKING, with
+    # placeholders like __annotationlib_name_1__. Use the source text of the
+    # annotations instead. Sphinx still resolves annotations that can be
+    # resolved using get_type_hints().
+    try:
+        import annotationlib
+    except ImportError:
+        return
+    from sphinx.util import inspect as sphinx_inspect
+
+    if 'annotation_format' in sphinx_inspect.signature_kwds:
+        sphinx_inspect.signature_kwds['annotation_format'] = annotationlib.Format.STRING
+
+
+def check_signature_placeholders(app, what: str, name: str, obj: object, options: object, signature: str | None, return_annotation: str | None) -> None:
+    for x in (signature, return_annotation):
+        if x and '__annotationlib_name_' in x:
+            warn(f'The signature of {name} contains unresolved annotation placeholders: {x}')
+
+
 def setup_man_pages(app):
     documented_cmds = get_cli_docs()[0]
     man_pages = []
@@ -446,6 +525,7 @@ def setup_man_pages(app):
 def setup(app):
     from docutils.parsers.rst import roles
 
+    use_string_annotations()
     setup_man_pages(app)
     generate_docs(app.config.language)
     app.add_css_file('custom.css')
@@ -453,4 +533,6 @@ def setup(app):
     app.connect('source-read', source_read_handler)
     app.connect('html-page-context', add_html_context)
     app.connect('doctree-read', fix_builtin_type_refs)
+    app.connect('doctree-read', localize_generated_doc_refs)
+    app.connect('autodoc-process-signature', check_signature_placeholders)
     roles.register_local_role('guilabel', guilabel_role)

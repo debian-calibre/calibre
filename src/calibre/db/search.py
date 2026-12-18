@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING, cast
 import regex
 
 from calibre.constants import DEBUG, preferred_encoding
+from calibre.db.categories import DEFAULT_HIERARCHY_SEPARATOR
 from calibre.db.utils import force_to_bool
 from calibre.utils.config_base import prefs
 from calibre.utils.date import UNDEFINED_DATE, dt_as_local, local_tz, now, parse_date
@@ -21,7 +22,7 @@ from calibre.utils.localization import _, canonicalize_lang, lang_map
 from calibre.utils.search_query_parser import ParseException, SearchQueryParser
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Collection, Iterable, Iterator
+    from collections.abc import Callable, Collection, Iterable, Iterator, Mapping
     from typing import Protocol
 
     from calibre.db.cache import Cache
@@ -70,8 +71,18 @@ def _matchkind(query: str, case_sensitive: bool = False) -> tuple[int, str]:
     return matchkind, query
 
 
-def _match(query: str, value: Iterable[str], matchkind: int, use_primary_find_in_search: bool = True, case_sensitive: bool = False) -> bool:
-    if query.startswith('..'):
+def _match(
+    query: str,
+    value: Iterable[str],
+    matchkind: int,
+    use_primary_find_in_search: bool = True,
+    case_sensitive: bool = False,
+    hierarchy_separator: str = DEFAULT_HIERARCHY_SEPARATOR,
+) -> bool:
+    # In equality matches a leading period means a hierarchical match, whatever
+    # the separator between the levels of the values is. A query of ".x"
+    # matches x and all its children, "..x" matches values having x as any level.
+    if matchkind == EQUALS_MATCH and query.startswith('..'):
         query = query[1:]
         sq = query[1:]
         internal_match_ok = True
@@ -89,17 +100,19 @@ def _match(query: str, value: Iterable[str], matchkind: int, use_primary_find_in
                 return True
         return False
     for t in value:
-        if not case_sensitive:
+        # Regular expressions are matched with IGNORECASE instead, so that
+        # inline groups such as (?-i:...) can still see the original case
+        if not case_sensitive and matchkind != REGEXP_MATCH:
             t = icu_lower(t)
         if matchkind == EQUALS_MATCH:
             if internal_match_ok:
                 if query == t:
                     return True
-                return sq in (c.strip() for c in t.split('.') if c.strip())
+                return sq in (c.strip() for c in t.split(hierarchy_separator) if c.strip())
             elif query[0] == '.':
                 if t.startswith(query[1:]):
                     ql = len(query) - 1
-                    if len(t) == ql or t[ql : ql + 1] == '.':
+                    if len(t) == ql or t.startswith(hierarchy_separator, ql):
                         return True
             elif query == t:
                 return True
@@ -359,7 +372,7 @@ class NumericSearch:  # {{{
                     query = query[len(k) :]
                     break
             else:
-                relop = self.operators['=']
+                k, relop = '=', self.operators['=']
 
             cast: Callable[..., int | float]
             if dt == 'rating':
@@ -389,7 +402,9 @@ class NumericSearch:  # {{{
                 q = cast(query) * mult
             except Exception:
                 raise ParseException(_('Non-numeric value in query: {0}').format(query))
-            if dt == 'half-rating':
+            if dt == 'half-rating' and k in ('=', '!='):
+                # Equality matches the nearest half star, ordering comparisons
+                # use the exact value so that, for example, >3.4 matches 3.5
                 try:
                     q = round(q * 2)
                     cast = int
@@ -397,6 +412,8 @@ class NumericSearch:  # {{{
                     # nan or inf cannot be rounded, compare them as floats so
                     # that nan matches nothing and inf compares as expected
                     q *= 2
+            elif dt == 'half-rating':
+                q *= 2
 
         qfalse = query == 'false'
         for val, book_ids in field_iter():
@@ -493,20 +510,31 @@ class BooleanSearch:  # {{{
 
 
 class KeyPairSearch:  # {{{
-    def __call__(self, query: str, field_iter: FieldIter, candidates: set[int], use_primary_find: bool) -> set[int]:
+    def __call__(self, query: str, field_iter: FieldIter, candidates: set[int], use_primary_find: bool, case_sensitive: bool = False) -> set[int]:
+        # Identifier types are always stored in lower case, so case
+        # sensitivity applies only to the values
         matches: set[int] = set()
         if ':' in query:
             q = [q.strip() for q in query.partition(':')[0::2]]
             keyq, valq = q
             keyq_mkind, keyq = _matchkind(keyq)
-            valq_mkind, valq = _matchkind(valq)
+            valq_mkind, valq = _matchkind(valq, case_sensitive=case_sensitive)
         else:
             keyq = keyq_mkind = ''
-            valq_mkind, valq = _matchkind(query)
+            valq_mkind, valq = _matchkind(query, case_sensitive=case_sensitive)
 
-        if valq in {'true', 'false'}:
+        # Only a bare true or false is a presence test, an explicit = or ~
+        # prefix means the user wants to match the value itself
+        if valq_mkind == CONTAINS_MATCH and icu_lower(valq) in {'true', 'false'}:
             found: set[int] = set()
-            if keyq:
+            if keyq and keyq_mkind == REGEXP_MATCH:
+                for val, book_ids in field_iter():
+                    if val and any(
+                        v and _match(keyq, (k,), keyq_mkind, use_primary_find_in_search=use_primary_find)
+                        for k, v in val.items()  # ty: ignore[missing-attribute]
+                    ):
+                        found |= book_ids
+            elif keyq:
                 for val, book_ids in field_iter():
                     if val and val.get(keyq, False):  # ty: ignore[missing-attribute]
                         found |= book_ids
@@ -514,13 +542,13 @@ class KeyPairSearch:  # {{{
                 for val, book_ids in field_iter():
                     if val:
                         found |= book_ids
-            return found if valq == 'true' else candidates - found
+            return found if icu_lower(valq) == 'true' else candidates - found
 
         for m, book_ids in field_iter():
             for key, val in m.items():  # ty: ignore[missing-attribute]
                 if keyq and not _match(keyq, (key,), keyq_mkind, use_primary_find_in_search=use_primary_find):  # ty: ignore[invalid-argument-type]
                     continue
-                if valq and not _match(valq, (val,), valq_mkind, use_primary_find_in_search=use_primary_find):
+                if valq and not _match(valq, (val,), valq_mkind, use_primary_find_in_search=use_primary_find, case_sensitive=case_sensitive):
                     continue
                 matches |= book_ids
                 break
@@ -618,8 +646,10 @@ class Parser(SearchQueryParser):  # {{{
         lookup_saved_search: Callable[[str], str | None],
         parse_cache: LRUCache[str, ParseTree],
         allow_templates: bool = True,
+        hierarchy_separators: Mapping[str, str] | None = None,
     ) -> None:
         self.allow_templates = allow_templates
+        self.hierarchy_separators: Mapping[str, str] = hierarchy_separators or {}
         self.dbcache, self.all_book_ids = dbcache, all_book_ids
         self.all_search_locations = frozenset(locations)
         self.grouped_search_terms = gst
@@ -781,9 +811,10 @@ class Parser(SearchQueryParser):  # {{{
             # is a special case within the case
             if fm.get('is_csp', False):
                 field_iter = partial(self.field_iter, location, candidates)
+                cs = prefs['case_sensitive']
                 if location == 'identifiers' and original_location == 'isbn':
-                    return self.keypair_search('=isbn:' + query, field_iter, candidates, upf)
-                return self.keypair_search(query, field_iter, candidates, upf)
+                    return self.keypair_search('=isbn:' + query, field_iter, candidates, upf, cs)
+                return self.keypair_search(query, field_iter, candidates, upf, cs)
 
         # check for user categories
         if len(location) >= 2 and location.startswith('@'):
@@ -973,7 +1004,14 @@ class Parser(SearchQueryParser):  # {{{
                     if val is not None:
                         if isinstance(val, (str, bytes)):
                             val = (val,)
-                        if _match(q, val, matchkind, use_primary_find_in_search=upf, case_sensitive=case_sensitive):  # ty: ignore[invalid-argument-type]
+                        if _match(
+                            q,
+                            val,  # ty: ignore[invalid-argument-type]
+                            matchkind,
+                            use_primary_find_in_search=upf,
+                            case_sensitive=case_sensitive,
+                            hierarchy_separator=self.hierarchy_separators.get(location, DEFAULT_HIERARCHY_SEPARATOR),
+                        ):
                             matches |= book_ids
 
             if location == 'series_sort':
@@ -1085,9 +1123,6 @@ class Search:
         self.cache: LRUCache[str, set[int]] = LRUCache()
         self.parse_cache: LRUCache[str, ParseTree] = LRUCache(limit=100)
 
-    def get_saved_searches(self) -> SavedSearchQueries:
-        return self.saved_searches
-
     def change_locations(self, newlocs: Collection[str]) -> None:
         if frozenset(newlocs) != frozenset(self.all_search_locations):
             self.clear_caches()
@@ -1147,6 +1182,7 @@ class Search:
             self.saved_searches.lookup,
             self.parse_cache,
             allow_templates=allow_templates,
+            hierarchy_separators=dbcache._hierarchy_separators(),
         )
 
     def __call__(

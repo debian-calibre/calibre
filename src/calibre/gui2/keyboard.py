@@ -344,11 +344,17 @@ class ConfigModel(SearchQueryParser, QAbstractItemModel):
         for node in self.all_shortcuts:
             sc = cast('Shortcut', node.data)
             shortcut_map[sc['unique_name']] = sc
-        shortcuts = OrderedDict([(un, shortcut_map[un]) for un in self.keyboard.shortcuts])
+        # Use copies without actions so that the live actions are not changed
+        # until the user actually applies the changes
+        shortcuts: OrderedDict[str, Shortcut] = OrderedDict()
+        for un in self.keyboard.shortcuts:
+            sc = shortcuts[un] = shortcut_map[un].copy()
+            sc['action'] = None
         keys_map = finalize(shortcuts)
         for node in self.all_shortcuts:
             s = cast('Shortcut', node.data)
             s['keys'] = tuple(keys_map[s['unique_name']])
+            s['set_to_default'] = shortcuts[s['unique_name']]['set_to_default']
         for r in range(self.rowCount()):
             group = self.index(r, 0)
             num = self.rowCount(group)
@@ -461,12 +467,6 @@ class ConfigModel(SearchQueryParser, QAbstractItemModel):
                 return self.index(i, 0)
         return None
 
-    @property
-    def group_names(self) -> Iterator[str]:
-        for i in range(self.rowCount()):
-            node = self.root_nodes[i]
-            yield cast('str', node.data)
-
 
 # }}}
 
@@ -536,7 +536,7 @@ class Editor(QFrame):  # {{{
         default = ', '.join([str(k.toString(QKeySequence.SequenceFormat.NativeText)) for k in self.default_keys])
         if not default:
             default = _('None')
-        current = ', '.join([str(k.toString(QKeySequence.SequenceFormat.NativeText)) for k in self.current_keys])
+        current = ', '.join([str(k.toString(QKeySequence.SequenceFormat.NativeText)) for k in self.default_keys if self.dup_check(k) is None])
         if not current:
             current = _('None')
 

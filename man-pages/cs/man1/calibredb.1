@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBREDB" "1" "prosince 04, 2026" "9.20.0" "calibre"
+.TH "CALIBREDB" "1" "prosince 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibredb \- calibredb
 .INDENT 0.0
@@ -214,7 +214,7 @@ Seřadit výsledky ve vzestupném pořadí
 .INDENT 0.0
 .TP
 .B \-\-fields, \-f
-Zobrazená pole při výpisu knih v databázi. Měl by to být čárkami oddělený seznam polí. Dostupná pole: author_sort, authors, comments, cover, formats, identifiers, isbn, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, template, timestamp, title, uuid Výchozí: title,authors. Pro výběr všech polí může být použito speciální pole „all“. Kromě výše uvedených polí jsou také dostupná vlastní pole, jako například *field_name, pro vlastní pole #rating použijte název *rating
+Zobrazená pole při výpisu knih v databázi. Měl by to být čárkami oddělený seznam polí. Dostupná pole: author_sort, authors, comments, cover, formats, identifiers, isbn, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, template, timestamp, title, title_sort, uuid Výchozí: title,authors. Pro výběr všech polí může být použito speciální pole „all“. Kromě výše uvedených polí jsou také dostupná vlastní pole, jako například *field_name, pro vlastní pole #rating použijte název *rating
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -234,7 +234,7 @@ Maximální šířka jednoho řádku ve výstupu. Výchozí nastavení pro rozpo
 .INDENT 0.0
 .TP
 .B \-\-prefix
-Předpona pro všechny cesty k souborům. Výchozí je absolutní cesta do složky knihovny.
+Předpona všech cest k souborům, která nahrazuje cestu ke složce knihovny. Výchozí hodnotou je absolutní cesta ke složce knihovny. Při připojení k serveru calibre se tato volba ignoruje.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -249,17 +249,17 @@ Filtrovat výsledky podle vyhledávacího dotazu. Pro formát vyhledávacího do
 .INDENT 0.0
 .TP
 .B \-\-sort\-by
-Pole, podle kterého seřadit výsledky. Můžete zadat více polí oddělených čárkami. Dostupná pole: author_sort, authors, comments, cover, formats, identifiers, isbn, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, template, timestamp, title, uuid Výchozí: id. Kromě výše uvedených vestavěných polí jsou dostupná také vlastní pole jako *field_name, například pro vlastní pole #rating použijte název: *rating
+Pole, podle kterého seřadit výsledky. Můžete zadat více polí oddělených čárkami. Dostupná pole: author_sort, authors, comments, cover, formats, identifiers, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, timestamp, title, title_sort, uuid Výchozí: id. Kromě výše uvedených vestavěných polí jsou dostupná také vlastní pole jako *field_name, například pro vlastní pole #rating použijte název: *rating
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-template
-Šablona, která se spustí, pokud je „template“ v seznamu polí. Pamatujte, že šablony jsou při připojování k serveru Calibre ignorovány. Výchozí: Žádná
+The template to run if \fB\(dq\fPtemplate\fB\(dq\fP or \fB\(dq\fPall\fB\(dq\fP is in the field list. This option requires a local library path. Using it when connecting to a calibre server causes the command to exit with an error. Default: None
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-template_file, \-t
-Cesta k souboru obsahujícímu šablonu, kterou spustit, pokud je „template“ v seznamu polí. Výchozí: Žádná
+Path to a file containing the template to run if \fB\(dq\fPtemplate\fB\(dq\fP or \fB\(dq\fPall\fB\(dq\fP is in the field list. This option requires a local library path. Using it when connecting to a calibre server causes the command to exit with an error. Default: None
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -271,12 +271,15 @@ Záhlaví sloupce šablony. Výchozí: %dvýchozí. Tato volba je ignorována, p
 .INDENT 3.5
 .sp
 .EX
-calibredb add [options] file1 file2 file3...
+calibredb add [options] file1 file2 file3 ...
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Přidat zadané soubory jako knihy do databáze. Můžete také zadat složky, podívejte se na volby související s následující složkou.
+Přidá zadané soubory do databáze jako knihy. Lze zadat i složky; příslušné volby
+jsou uvedeny níže. Volby pro nastavení metadat, jako jsou \fB\-\-title\fP, \fB\-\-authors\fP,
+\fB\-\-tags\fP a \fB\-\-languages\fP, se u knih přidaných ze složek ignorují. Chcete\-li
+nastavit metadata, zadejte jednotlivé soubory.
 .sp
 Kdykoliv předáváte parametry pro calibredb, který mají mezery, uzavřete parametry uvozovkami. Například: „/some path/with spaces
 .INDENT 0.0
@@ -287,7 +290,7 @@ Nastavit autory přidaných knih
 .INDENT 0.0
 .TP
 .B \-\-automerge, \-m
-Pokud jsou nalezeny knihy s podobnými názvy a autory, automaticky sloučit příchozí formáty (soubory) do existujících záznamů knih. Hodnota „ignore“ znamená, že duplicitní formáty jsou zahozeny. Hodnota „overwrite“ znamená, že duplicitní formáty v knihovně jsou přepsány nově přidanými soubory. Hodnota „new_record“ znamená, že duplicitní formáty jsou umístěny do nového záznamu knihy.
+If books with similar titles and authors are found, merge the incoming formats (files) automatically into existing book records. A value of \fB\(dq\fPignore\fB\(dq\fP means duplicate formats are discarded. A value of \fB\(dq\fPoverwrite\fB\(dq\fP means duplicate formats in the library are overwritten with the newly added files. A value of \fB\(dq\fPnew_record\fB\(dq\fP means that if any of the incoming formats already exist in the matching book record, a new book record is created containing all the incoming formats. Incoming formats that are not already present are also added to the existing book record.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -302,7 +305,7 @@ Přidat knihy do databáze, i když již existují. Srovnání je prováděno na
 .INDENT 0.0
 .TP
 .B \-\-empty, \-e
-Přidat prázdnou knihu (kniha bez formátů)
+Add an empty book (a book with no formats). This always creates a new book record, even if a book with the same title and authors already exists. The \fB\-\-duplicates\fP and \fB\-\-automerge\fP options have no effect with \fB\-\-empty\fP\&.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -322,12 +325,12 @@ Nastavit ISBN přidaných knih
 .INDENT 0.0
 .TP
 .B \-\-series, \-s
-Nastavit série přidaných knih
+Set the series of the added book(s). If you omit \fB\-\-series\-index\fP, the series number defaults to 1, replacing any series number in the file.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-series\-index, \-S
-Nastavit číslo série přidaných knih
+Set the series number of the added book(s). This option only takes effect when you also specify \fB\-\-series\fP, even if the file already contains a series name.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -445,18 +448,19 @@ calibredb set_metadata [options] book_id [/path/to/metadata.opf]
 .UNINDENT
 .UNINDENT
 .sp
-Nastavit metadata uložená v databázi Calibre pro knihu identifikovanou
-pomocí book_id ze souboru OPF metadata.opf. book_id je identifikační
-číslo knihy z příkazu search. Můžete získat rychlé chování pro formát OPF
-pomocí přepínače \-\-as\-opf příkazu show_metadata. Můžete také nastavit
-metadata jednotlivých polí pomocí volby \-\-field. Pokud použijete volbu \-\-field,
-není potřeba zadávat soubor OPF.
+Set the metadata stored in the calibre database for the book identified by
+book_id from the OPF file metadata.opf. book_id is a book id number from the
+search command. You can get a quick feel for the OPF format by using the
+\fB\-\-as\-opf\fP switch to the show_metadata command. You can also set the metadata of
+individual fields with the \fB\-\-field\fP option. If you use the \fB\-\-field\fP option, there
+is no need to specify an OPF file. If you specify both, the metadata from the
+OPF file is applied first and then the specified fields override it.
 .sp
 Kdykoliv předáváte parametry pro calibredb, který mají mezery, uzavřete parametry uvozovkami. Například: „/some path/with spaces
 .INDENT 0.0
 .TP
 .B \-\-field, \-f
-Pole k nastavení. Formát je field_name:value, například : \fB\-\-field\fP tags:tag1,tag2. Použijte \fB\-\-list\-fields\fP pro získání seznamu všech názvů polí. Tuto volbu můžete zadat vícekrát pro nastavení více polí. Poznámka: Pro jazyky musíte použít kódy jazyka ISO639 (např. cs pro češtinu, en pro angličtinu, fr pro francouzštinu atd.). Pro identifikátory je syntaxe \fB\-\-field\fP identifiers:isbn:XXXX,doi:YYYYY. Pro pole logických hodnot (ano/ne) použijte pravda a nepravda nebo ano a ne.
+The field to set. Format is field_name:value, for example: \fB\-\-field\fP tags:tag1,tag2. Use \fB\-\-list\-fields\fP to get a list of all field names. You can specify this option multiple times to set multiple fields. Note: For languages you must use the ISO639 language codes (e.g. en or eng for English, fr or fra for French and so on). For identifiers, the syntax is \fB\-\-field\fP identifiers:isbn:XXXX,doi:YYYYY. For boolean (yes/no) fields use true and false or yes and no. For rating fields use a number of stars from 0 to 5, note that this is different from the set_custom command.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -473,10 +477,13 @@ calibredb export [options] ids
 .UNINDENT
 .UNINDENT
 .sp
-Exportovat knihy zadané identifikátory (čárkami oddělený seznam) do systému
-souborů. Operace exportu ukládá všechny formáty knihy, její obálku a metadata
-(v souboru OPF). Jakákoliv dodatečná data přidružená ke knize jsou také uložena
-Identifikační čísla můžete získat z příkazu search.
+Export the books specified by ids (a comma separated list) to the filesystem.
+The \fBexport\fP operation saves all formats of the book, its cover and metadata (in
+an OPF file). Any extra data files associated with the book are also saved.
+You can get id numbers from the search command. Note that if the filename
+template produces the same path for different books, for example because of the
+conversion of non\-English characters to ASCII, the files of later books will
+overwrite earlier ones. Include {id} in the template to avoid this.
 .sp
 Kdykoliv předáváte parametry pro calibredb, který mají mezery, uzavřete parametry uvozovkami. Například: „/some path/with spaces
 .INDENT 0.0
@@ -512,7 +519,7 @@ Obyčejně Calibre zapíše metadata do samostatného souboru OPF společně se 
 .INDENT 0.0
 .TP
 .B \-\-formats
-Čárkami oddělený seznam formátů pro uložení pro každou knihu. Ve výchozím nastavení jsou ukládány všechny dostupné formáty.
+Comma separated list of formats to save for each book. By default all available formats are saved. Formats that a book does not have are skipped, no conversion is done. The cover, metadata and extra files of the book are still saved even if it has none of the specified formats.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -527,7 +534,7 @@ Nahradit prázdné znaky podtržítky.
 .INDENT 0.0
 .TP
 .B \-\-single\-dir
-Exportovat všechny knihy do jedné složky
+Exportovat všechny knihy do jedné složky. Datové soubory přidružené ke knize se uloží do podsložky se stejným názvem, jaký mají soubory knihy.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -562,7 +569,7 @@ calibredb catalog /path/to/destination.(csv|epub|mobi|xml...) [options]
 Exportovat katalog ve formátu zadaném rozšířením path/to/destination.
 Volby určují, jak jsou položky v generovaném výstupním katalogu zobrazeny.
 Pamatujte, že různé formáty katalogu podporují různé sady voleb. Pro
-zobrazení různých voleb zadejte název výstupního soubor a pak volbu \-\-help.
+zobrazení různých voleb zadejte název výstupního soubor a pak volbu \fB\-\-help\fP\&.
 .sp
 Kdykoliv předáváte parametry pro calibredb, který mají mezery, uzavřete parametry uvozovkami. Například: „/some path/with spaces
 .INDENT 0.0
@@ -604,37 +611,37 @@ Regulární výraz popisující štítky, které vyloučit jako žánry. Výchoz
 .INDENT 0.0
 .TP
 .B \-\-exclusion\-rules
-Určuje pravidla použitá pro vyloučení knih z generovaného katalogu. Model pro pravidlo vyloučení je buď (\fB\(aq\fP<název pravidla>\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fP<čárkami oddělený seznam štítků>\fB\(aq\fP) nebo (\fB\(aq\fP<název pravidla>\fB\(aq\fP,\fB\(aq\fP<vlastní sloupec>\fB\(aq\fP,\fB\(aq\fP<vzor>\fB\(aq\fP). Například: ((\fB\(aq\fPArchivované knihy\fB\(aq\fP,\fB\(aq\fP#stav\fB\(aq\fP,\fB\(aq\fPArchivováno\fB\(aq\fP),) vyloučí knihu s hodnotou \fB\(aq\fPArchivováno\fB\(aq\fP ve vlastním sloupci \fB\(aq\fPstav\fB\(aq\fP\&. Pokud je definováno více pravidel, budou použita všechna pravidla. Výchozí:  \fB\(dq\fP((\fB\(aq\fPCatalogs\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fPCatalog\fB\(aq\fP),)\fB\(dq\fP Použije se na výstupní formáty AZW3, EPUB, MOBI
+Specifies the rules used to exclude books from the generated catalog. The model for an exclusion rule is either (\fB\(aq\fP<rule name>\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fP<comma\-separated list of tags>\fB\(aq\fP) or (\fB\(aq\fP<rule name>\fB\(aq\fP,\fB\(aq\fP<custom column>\fB\(aq\fP,\fB\(aq\fP<pattern>\fB\(aq\fP). For example: ((\fB\(aq\fPArchived books\fB\(aq\fP,\fB\(aq\fP#status\fB\(aq\fP,\fB\(aq\fP^Archived$\fB\(aq\fP),) will exclude a book with a value of \fB\(aq\fPArchived\fB\(aq\fP in the custom column \fB\(aq\fPstatus\fB\(aq\fP\&. For custom columns, the pattern is a case\-insensitive regular expression that can match part of the value, so the pattern \fB\(aq\fPArchived\fB\(aq\fP would also match \fB\(aq\fPNot archived\fB\(aq\fP\&. When multiple rules are defined, all rules will be applied. Default:  \fB\(dq\fP((\fB\(aq\fPCatalogs\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fPCatalog\fB\(aq\fP),)\fB\(dq\fP Applies to: AZW3, EPUB, MOBI output formats
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-authors
-Zahrnout oddíl \fB\(aq\fPAutoři\fB\(aq\fP do katalogu. Výchozí: \fB\(aq\fPFalse\fB\(aq\fP Použije se na: výstupní formáty AZW3, EPUB, MOBI
+Zahrnout do katalogu oddíl „Autoři“. Pokud nezadáte žádný přepínač pro jednotlivé oddíly, zahrnou se všechny oddíly. Chcete\-li zahrnout jen některé, zadejte přepínače požadovaných oddílů. Výchozí: \fB\(aq\fPFalse\fB\(aq\fP Platí pro výstupní formáty AZW3, EPUB a MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-descriptions
-Zahrnout oddíl \fB\(aq\fPPopisy\fB\(aq\fP do katalogu. Výchozí: \fB\(aq\fPFalse\fB\(aq\fP Použije se na: výstupní formáty AZW3, EPUB, MOBI
+Zahrnout do katalogu oddíl „Popisy“. Pokud nezadáte žádný přepínač pro jednotlivé oddíly, zahrnou se všechny oddíly. Chcete\-li zahrnout jen některé, zadejte přepínače požadovaných oddílů. Výchozí: \fB\(aq\fPFalse\fB\(aq\fP Platí pro výstupní formáty AZW3, EPUB a MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-genres
-Zahrnout oddíl \fB\(aq\fPŽánry\fB\(aq\fP do katalogu. Výchozí: \fB\(aq\fPFalse\fB\(aq\fP Použije se na: výstupní formáty AZW3, EPUB, MOBI
+Zahrnout do katalogu oddíl „Žánry“. Pokud nezadáte žádný přepínač pro jednotlivé oddíly, zahrnou se všechny oddíly. Chcete\-li zahrnout jen některé, zadejte přepínače požadovaných oddílů. Výchozí: \fB\(aq\fPFalse\fB\(aq\fP Platí pro výstupní formáty AZW3, EPUB a MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-recently\-added
-Zahrnout oddíl \fB\(aq\fPNedávno přidané\fB\(aq\fP do katalogu. Výchozí: \fB\(aq\fPFalse\fB\(aq\fP Použije se na: výstupní formáty AZW3, EPUB, MOBI
+Zahrnout do katalogu oddíl „Nedávno přidané“. Pokud nezadáte žádný přepínač pro jednotlivé oddíly, zahrnou se všechny oddíly. Chcete\-li zahrnout jen některé, zadejte přepínače požadovaných oddílů. Výchozí: \fB\(aq\fPFalse\fB\(aq\fP Platí pro výstupní formáty AZW3, EPUB a MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-series
-Zahrnout oddíl \fB\(aq\fPSérie\fB\(aq\fP do katalogu. Výchozí: \fB\(aq\fPFalse\fB\(aq\fP Použije se na: výstupní formáty AZW3, EPUB, MOBI
+Zahrnout do katalogu oddíl „Série“. Pokud nezadáte žádný přepínač pro jednotlivé oddíly, zahrnou se všechny oddíly. Chcete\-li zahrnout jen některé, zadejte přepínače požadovaných oddílů. Výchozí: \fB\(aq\fPFalse\fB\(aq\fP Platí pro výstupní formáty AZW3, EPUB a MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-titles
-Zahrnout oddíl \fB\(aq\fPNázvy\fB\(aq\fP do katalogu. Výchozí: \fB\(aq\fPFalse\fB\(aq\fP Použije se na: výstupní formáty AZW3, EPUB, MOBI
+Zahrnout do katalogu oddíl „Názvy“. Pokud nezadáte žádný přepínač pro jednotlivé oddíly, zahrnou se všechny oddíly. Chcete\-li zahrnout jen některé, zadejte přepínače požadovaných oddílů. Výchozí: \fB\(aq\fPFalse\fB\(aq\fP Platí pro výstupní formáty AZW3, EPUB a MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -669,12 +676,12 @@ Použít pojmenovanou předvolbu vytvořenou Nástrojem pro sestavení katalogu 
 .INDENT 0.0
 .TP
 .B \-\-thumb\-width
-Nápověda velikosti (v palcích) pro obálky knih v katalogu. Rozsah: 1,0 \- 2,0 Výchozí: \fB\(aq\fP1.0\fB\(aq\fP Použije se na výstupní formáty AZW3, EPUB, MOBI
+Doporučená velikost obálek knih v katalogu (v palcích). Rozsah: 1.0 až 3.0 Výchozí: \fB\(aq\fP1.0\fB\(aq\fP Platí pro výstupní formáty AZW3, EPUB a MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-use\-existing\-cover
-Nahradit existující obálku při generování katalogu. Výchozí: \fB\(aq\fPFalse\fB\(aq\fP Použije se na: výstupní formáty AZW3, EPUB, MOBI
+Použít znovu obálku odpovídajícího katalogu v knihovně. Pokud se stávající obálka nenajde, vytvořit novou. Výchozí: \fB\(aq\fPFalse\fB\(aq\fP Platí pro výstupní formáty AZW3, EPUB a MOBI
 .UNINDENT
 .SH SAVED_SEARCHES
 .INDENT 0.0
@@ -686,20 +693,47 @@ calibredb saved_searches [options] [list|add|remove]
 .UNINDENT
 .UNINDENT
 .sp
-Spravuje uložená hledání v této databázi. Pokud se pokusíte
-přidat dotaz s názvem, který již existuje, bude nahrazen.
+Manage the saved searches stored in this database.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Syntaxe pro výpis (výchozí akce):
+.EX
+calibredb saved_searches list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBsaved_searches\fP list
+List the saved searches, the default action.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Syntaxe pro přidání:
+.EX
+calibredb saved_searches add search_name search_expression
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBsaved_searches\fP add search_name search_expression
+Add a saved search with the specified expression. If a saved search
+with that name already exists, it is replaced. Quote the search expression
+if it contains spaces, for example:
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Syntaxe pro odebrání:
+.EX
+calibredb saved_searches add pick \(aqtitle:Amber or title:Blue\(aq
+.EE
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBsaved_searches\fP remove search_name
+.EX
+calibredb saved_searches remove search_name
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Remove the saved search.
 .sp
 Kdykoliv předáváte parametry pro calibredb, který mají mezery, uzavřete parametry uvozovkami. Například: „/some path/with spaces
 .SH ADD_CUSTOM_COLUMN
@@ -712,20 +746,22 @@ calibredb add_custom_column [options] label name datatype
 .UNINDENT
 .UNINDENT
 .sp
-Vytvořit vlastní sloupec. label je název sloupce vhodný pro stroje. Neměl by
-obsahovat mezery nebo dvojtečky. name je název sloupce vhodný pro lidi.
-datatype je jeden z: bool, comments, composite, datetime, enumeration, float, int, rating, series, text
+Create a custom column. label is the machine friendly name of the column. It must
+start with a letter and contain only lower case letters, digits and underscores.
+It must not end with _index.
+name is the human friendly name of the column, it can contain spaces.
+datatype is one of: bool, comments, composite, datetime, enumeration, float, int, rating, series, text
 .sp
 Kdykoliv předáváte parametry pro calibredb, který mají mezery, uzavřete parametry uvozovkami. Například: „/some path/with spaces
 .INDENT 0.0
 .TP
 .B \-\-display
-Slovník voleb pro přizpůsobení, jak budou data v tomto sloupci interpretována. Toto je řetězec JSON. Pro sloupce výčtu použijte \fB\-\-display\fP\fB\(dq\fP{\e \fB\(dq\fPenum_values\e \fB\(dq\fP:[\e \fB\(dq\fPval1\e \fB\(dq\fP, \e \fB\(dq\fPval2\e \fB\(dq\fP]}\fB\(dq\fP Je mnoho voleb, které mohou přijít do proměnné display. Volby podle typu sloupce jsou: složené: composite_template, composite_sort, make_category,contains_html, use_decorations datum a čas: date_format výčet: enum_values, enum_colors, use_decorations celá část, plovoucí: number_format text: is_names, use_decorations  Nejlepší způsob jak najít zákonité kombinace, je vytvořit v grafickém rozhraní vlastní sloupec vhodného typu, pak vyhledat v záložním OPF knihu (ujistěte se, že byl vytvořen nový OPF od přidání sloupce). Uvidíte JSON pro \fB\(dq\fPdisplay\fB\(dq\fP pro nový sloupec v OPF.
+Slovník voleb pro přizpůsobení, jak budou data v tomto sloupci interpretována. Toto je řetězec JSON. Pro sloupce výčtu použijte \fB\-\-display=\(dq{\e\(dqenum_values\e\(dq:[\e\(dqval1\e\(dq, \e\(dqval2\e\(dq]}\(dq\fP Je mnoho voleb, které mohou přijít do proměnné display. Volby podle typu sloupce jsou: složené: composite_template, composite_sort, make_category,contains_html, use_decorations datum a čas: date_format výčet: enum_values, enum_colors, use_decorations celá část, plovoucí: number_format text: is_names, use_decorations  Nejlepší způsob jak najít zákonité kombinace, je vytvořit v grafickém rozhraní vlastní sloupec vhodného typu, pak vyhledat v záložním OPF knihu (ujistěte se, že byl vytvořen nový OPF od přidání sloupce). Uvidíte JSON pro \fB\(dq\fPdisplay\fB\(dq\fP pro nový sloupec v OPF.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-is\-multiple
-Tento sloupec ukládá štítky jako data (tj. více čárkami oddělených hodnot). Použije se, pouze pokud je datový typ text.
+This column stores tag like data (i.e. multiple comma separated values). Only applies if datatype is text or composite. For text columns with is_names set in \fB\-\-display\fP, the values are separated by & instead, like authors.
 .UNINDENT
 .SH CUSTOM_COLUMNS
 .INDENT 0.0
@@ -774,9 +810,18 @@ calibredb set_custom [options] column id value
 .UNINDENT
 .UNINDENT
 .sp
-Nastavit hodnotu vlastního sloupce pro knihu identifikovanou identifikátorem.
-Seznam identifikátorů můžete získat pomocí příkazu search.
-Seznam názvů vlastních sloupců můžete získat pomocí příkazu custom_columns.
+Set the value of a custom column for the book identified by id.
+You can get a list of ids using the search command.
+You can get a list of custom column names using the custom_columns
+command. Note that for rating columns, the value is a number from 0 to 10,
+in units of half stars, so to set a rating of three stars use 6. This is
+different from the set_metadata command, which uses a number of stars from
+0 to 5. For columns that store multiple values, separate the values with
+commas, or with & for columns that store names, like authors. For series
+columns, you can specify the series index in square brackets after the series
+name, for example: \(dqSeries name [5]\(dq. If you do not, the index is calculated
+using the preferences for series numbering, which means that setting the same
+series again can change it.
 .sp
 Kdykoliv předáváte parametry pro calibredb, který mají mezery, uzavřete parametry uvozovkami. Například: „/some path/with spaces
 .INDENT 0.0
@@ -794,18 +839,20 @@ calibredb restore_database [options]
 .UNINDENT
 .UNINDENT
 .sp
-Obnoví tuto databázi z metadat uložených v souborech OPF v jednotlivých
-složkách knihovny calibre. To je užitečné, pokud byl váš soubor metadata.db
-poškozen.
+Restore this database from the metadata stored in OPF files in each
+folder of the calibre library. This is useful if your metadata.db file
+has been corrupted.
 .sp
-VAROVÁNÍ: Tento příkaz zcela znovu vytvoří vaši databázi. Ztratíte všechna
-uložená hledání, uživatelské kategorie, zásuvné panely, uložená nastavení
-převodu pro jednotlivé knihy a vlastní předpisy. Obnovená metadata budou
-pouze tak přesná jako údaje nalezené v souborech OPF.
+WARNING: This command completely regenerates your database. You will lose
+all stored per\-book conversion settings and custom recipes. Library preferences
+such as saved searches, user categories and plugboards are restored from the
+metadata_db_prefs_backup.json file in the library folder, which the calibre
+program updates when it shuts down. Changes made after that backup was written, or all
+such preferences if no usable backup exists, will be lost. Restored metadata
+will only be as accurate as what is found in the OPF files.
 .sp
-Návratový kód je 0, pokud obnova proběhla úspěšně, 1, pokud zcela selhala,
-a 2, pokud byla databáze obnovena, ale některé knihy nebo jiná data se
-obnovit nepodařilo.
+The exit status is 0 if the restore succeeded, 1 if it failed completely and
+2 if the database was restored but some books or other data could not be.
 .sp
 Kdykoliv předáváte parametry pro calibredb, který mají mezery, uzavřete parametry uvozovkami. Například: „/some path/with spaces
 .INDENT 0.0
@@ -823,8 +870,10 @@ calibredb check_library [options]
 .UNINDENT
 .UNINDENT
 .sp
-Provést některé kontroly souborového systému představujícího knihovnu.
-Hlášení jsou invalid_titles, extra_titles, invalid_authors, extra_authors, missing_formats, extra_formats, extra_files, missing_covers, extra_covers, malformed_formats, malformed_paths, failed_folders
+Perform some checks on the filesystem representing a library. Reports are invalid_titles, extra_titles, invalid_authors, extra_authors, missing_formats, extra_formats, extra_files, missing_covers, extra_covers, malformed_formats, malformed_paths, failed_folders
+.sp
+Before checking, the library and notes databases are vacuumed, which can take
+some time for large libraries.
 .sp
 Kdykoliv předáváte parametry pro calibredb, který mají mezery, uzavřete parametry uvozovkami. Například: „/some path/with spaces
 .INDENT 0.0
@@ -835,12 +884,12 @@ Výstup v CSV
 .INDENT 0.0
 .TP
 .B \-\-ignore_extensions, \-e
-Čárkami oddělený seznam ignorovaných přípon. Výchozí: vše
+Čárkami oddělený seznam přípon, které se mají ignorovat. Ve výchozím nastavení se žádné další přípony souborů neignorují
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-ignore_names, \-n
-Čárkami oddělený seznam ignorovaných názvů. Výchozí: vše
+Čárkami oddělený seznam názvů, které se mají ignorovat. Ve výchozím nastavení se žádné další názvy souborů neignorují
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -862,14 +911,15 @@ calibredb list_categories [options]
 .UNINDENT
 .UNINDENT
 .sp
-Vytvořit hlášení informací o kategoriích v databázi. Informace
-je ekvivalentem toho, co je zobrazeno v Prohlížeči štítků.
+Vytvoří přehled kategorií v databázi. Odpovídá údajům v Prohlížeči štítků
+s výjimkou uživatelských kategorií a uložených hledání. K výpisu uložených
+hledání použijte příkaz saved_searches.
 .sp
 Kdykoliv předáváte parametry pro calibredb, který mají mezery, uzavřete parametry uvozovkami. Například: „/some path/with spaces
 .INDENT 0.0
 .TP
 .B \-\-categories, \-r
-Čárkami oddělený seznam kategorií názvů vyhledávání. Výchozí: vše
+Čárkami oddělený seznam názvů kategorií pro vyhledávání. Uživatelské kategorie ani uložená hledání nejsou podporovány. Výchozí: všechny podporované kategorie
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -901,12 +951,15 @@ calibredb backup_metadata [options]
 .UNINDENT
 .UNINDENT
 .sp
-Zálohovat metadata uložená v databázi do jednotlivých souborů OPF v každé
-složce knih. Toto se normálně děje automaticky, ale můžete tento příkaz spustit
-s volbou \-\-all, abyste vynutili opětovné vygenerování souborů OPF.
+Zálohuje metadata z databáze do jednotlivých souborů OPF ve složkách knih.
+Obvykle se to děje automaticky, ale pomocí volby \fB\-\-all\fP můžete vynutit
+opětovné vytvoření souborů OPF.
 .sp
-Pamatujte, že normálně není vůbec potřeba toto dělat, protože soubory OPF
-jsou zálohovány automaticky pokaždé, když se změní metadata.
+Běžně příkaz spouštět nemusíte: soubory OPF se automaticky zálohují při
+každé změně metadat.
+.sp
+Pokud se u některých knih soubory OPF nepodaří zapsat, zbývající knihy se
+přesto zpracují a příkaz skončí s nenulovým návratovým kódem.
 .sp
 Kdykoliv předáváte parametry pro calibredb, který mají mezery, uzavřete parametry uvozovkami. Například: „/some path/with spaces
 .INDENT 0.0
@@ -942,20 +995,25 @@ calibredb embed_metadata [options] book_id
 .UNINDENT
 .UNINDENT
 .sp
-Aktualizovat metadata ve skutečných souborech knih uložená v knihovně Calibre
-z metadat v databázi Calibre. Normálně jsou metadata aktualizována pouze při
-exportování souborů z Calibre, tento příkaz je užitečný, pokud chcete, aby
-byla metadata aktualizována na místě. Pamatujte, že různé formáty souborů
-podporují různá množství metadat. K aktualizaci metadat ve všech knihách
-můžete pro book_id použít speciální hodnotu \(aqall\(aq. Můžete také zadat mnoho
-identifikátorů knih oddělených mezerami a rozsahů identifikátorů oddělených
-spojovníky. Například: calibredb \fBembed_metadata\fP 1 2 10\-15 23
+Update the metadata in the actual book files stored in the calibre library from
+the metadata in the calibre database.  Normally, metadata is updated only when
+exporting files from calibre, this command is useful if you want the files to
+be updated in place. Note that different file formats support different amounts
+of metadata. You can use the special value \(aqall\(aq for book_id to update metadata
+in all books. You can also specify many book ids separated by spaces and id ranges
+separated by hyphens. When specifying a range, the last number in the range is
+not included. For example: calibredb \fBembed_metadata\fP 1 2 10\-15 23 processes the ids
+1, 2, 10 through 14 and 23. Use 10\-16 to include id 15.
+.sp
+The \(dqProcessed\(dq message is printed for every book, even if none of its files
+could be updated, for example, because calibre cannot write metadata to any
+of its formats.
 .sp
 Kdykoliv předáváte parametry pro calibredb, který mají mezery, uzavřete parametry uvozovkami. Například: „/some path/with spaces
 .INDENT 0.0
 .TP
 .B \-\-only\-formats, \-f
-Aktualizovat metadata pouze  v souborech zadaného formátu. Zadejte vícekrát pro více formátů. Ve výchozím nastavení jsou aktualizovány všechny formáty.
+Only update metadata in files of the specified format. Specify it multiple times for multiple formats. By default, all formats are updated. Note that only formats for which calibre has a metadata writer are updated, other formats are silently left unchanged.
 .UNINDENT
 .SH SEARCH
 .INDENT 0.0
@@ -967,12 +1025,19 @@ calibredb search [options] search expression
 .UNINDENT
 .UNINDENT
 .sp
-Vyhledat v knihovně zadaný hledaný výraz vracející čárkami oddělený seznam
-identifikátorů knih odpovídající hledanému výrazu. Výstupní formát je užitečný
-pro zásobení jiných příkazů, které přijímají seznam identifikátorů jako vstup.
+Vyhledá v knihovně zadaný výraz a vrátí čárkami oddělená ID odpovídajících knih.
+Tento formát výstupu lze předat jiným příkazům, které přijímají seznam ID.
 .sp
-Hledaný výraz může být cokoliv z výkonného jazyka vyhledávacích dotazů Calibre,
-například: calibredb \fBsearch\fP author:asimov \(aqtitle:\(dqi robot\(dq\(aq
+Vyhledávací výraz může využívat celý jazyk vyhledávacích dotazů calibre,
+například:
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb search author:asimov \(aqtitle:\(dqi robot\(dq\(aq
+.EE
+.UNINDENT
+.UNINDENT
 .sp
 Kdykoliv předáváte parametry pro calibredb, který mají mezery, uzavřete parametry uvozovkami. Například: „/some path/with spaces
 .INDENT 0.0
@@ -985,36 +1050,61 @@ Maximální počet výsledků k navrácení. Výchozí je všechny výsledky.
 .INDENT 3.5
 .sp
 .EX
-calibredb fts_index [volby] enable/disable/status/reindex
+calibredb fts_index [options] enable/disable/status/reindex
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Řídí proces indexování pro fulltextové vyhledávání.
+Control the Full text search indexing process.
 .INDENT 0.0
-.TP
-.B enable
-Zapne indexování FTS pro tuto knihovnu
-.TP
-.B disable
-Vypne indexování FTS pro tuto knihovnu
-.TP
-.B status
-Zobrazí aktuální stav indexování
-.TP
-.B reindex
-Slouží k přeindexování konkrétních knih nebo
-celé knihovny. Chcete\-li přeindexovat konkrétní knihy,
-zadejte ID knih jako další argumenty za příkazem
-reindex. Pokud nejsou zadána žádná ID knih,
-přeindexuje se celá knihovna.
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index enable
+.EE
 .UNINDENT
+.UNINDENT
+.sp
+Turn on FTS indexing for this library.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index disable
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Turn off FTS indexing for this library.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index status
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Show the current indexing status.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index reindex [book_id ...]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Re\-index either particular books or the entire library. To re\-index
+particular books specify the book ids as additional arguments after the
+reindex command. If no book ids are specified the entire library is
+re\-indexed.
 .sp
 Kdykoliv předáváte parametry pro calibredb, který mají mezery, uzavřete parametry uvozovkami. Například: „/some path/with spaces
 .INDENT 0.0
 .TP
 .B \-\-indexing\-speed
-Rychlost indexování. Použijte rychlé pro rychlé indexování využívající všechny zdroje vašeho počítače a pomalé pro indexování méně náročné na zdroje. Pamatujte, že rychlost se po každém vyvolání obnoví na pomalou.
+The speed of indexing. Use fast for fast indexing using all your computers resources and slow for less resource intensive indexing. Note that the speed is reset to slow after every invocation. This option only has an effect when used together with \fB\-\-wait\-for\-completion\fP\&.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1026,12 +1116,21 @@ Rychlost indexování. Použijte rychlé pro rychlé indexování využívajíc�
 .INDENT 3.5
 .sp
 .EX
-calibredb fts_search [volby] vyhledávací výraz
+calibredb fts_search [options] search expression
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Provede fulltextové vyhledávání v celé knihovně nebo její podmnožině.
+Do a full text search on the entire library or a subset of it. If full text
+searching is not enabled for the library, enable it first with:
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index enable \-\-wait\-for\-completion
+.EE
+.UNINDENT
+.UNINDENT
 .sp
 Kdykoliv předáváte parametry pro calibredb, který mají mezery, uzavřete parametry uvozovkami. Například: „/some path/with spaces
 .INDENT 0.0
@@ -1042,7 +1141,7 @@ Porovnávat pouze přesná slova, nikoliv související slova. Takže oprava se 
 .INDENT 0.0
 .TP
 .B \-\-include\-snippets
-Zahrnout úryvky textu obklopující každou shodu. Pamatujte, že to výrazně zpomaluje vyhledávání.
+Include a short snippet of the text surrounding the matches for each matching book format. A snippet may not show every occurrence of the matched words in the format. Note that this makes searching much slower.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1079,41 +1178,78 @@ calibredb notes [options] [list|search|show|set|remove]
 .UNINDENT
 .UNINDENT
 .sp
-Spravuje poznámky připojené k položkám, jako jsou autoři, série, štítky
-a vydavatelé. FIELD je název vyhledávání pole, například authors, series,
-tags, publisher nebo #mycolumn. ITEM je název položky, například jméno
-autora. Při hledání položek se nerozlišují velká a malá písmena.
+Manage the \fBnotes\fP attached to items such as authors, series, tags and
+publishers. FIELD is the lookup name of the field, for example: authors,
+series, tags, publisher or #mycolumn. ITEM is the name of the item, for
+example the name of an author. Items are matched case insensitively.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Vypíše položky, které mají poznámky, případně pouze položky v zadaném
-poli. Toto je výchozí akce:
+.EX
+calibredb notes list [FIELD]
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBnotes\fP list [FIELD]
+List the items that have \fBnotes\fP, optionally only those in the specified field.
+This is the default action.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Prohledá text poznámek pomocí stejné syntaxe fulltextového vyhledávání
-SQLite jako nástroj Procházet poznámky v calibre. Pro každou shodu vypíše
-pole, název položky a úryvek. Volbou \-\-field omezíte hledání pouze na
-poznámky v určitém poli:
+.EX
+calibredb notes search \(dqsearch expression\(dq
+.EE
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP search \(dqsearch expression\(dq
-calibredb \fBnotes\fP search \-\-field authors \(dqsearch expression\(dq
+.EX
+calibredb notes search \-\-field authors \(dqsearch expression\(dq
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Vypíše poznámku k položce jako text ve formátu Markdown, nebo
-s přepínačem \-\-as\-html jako dokument HTML s vloženými obrázky, vhodný
-pro použití s akcí set:
+Search the text of \fBnotes\fP using the same SQLite full text search syntax as
+the Browse \fBnotes\fP tool in calibre. Print the field, item name and an excerpt
+for each match. Use \fB\-\-field\fP to search only the \fBnotes\fP in a particular field.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP show FIELD ITEM
+.EX
+calibredb notes show FIELD ITEM
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Nahradí poznámku k položce obsahem souboru HTML. Pro načtení HTML
-ze standardního vstupu použijte \-. Obrázky vložené pomocí adres URL se
-schématem data: a kódováním base64 se do poznámky přidají jak u místních,
-tak u vzdálených knihoven. Při použití místní knihovny a načítání ze souboru
-se přidají také obrázky odkazované cestami relativními k tomuto souboru:
+Print the note for an item as Markdown formatted text, or with \fB\-\-as\-html\fP as
+an HTML document with any images embedded, suitable for use with set.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP set FIELD ITEM FILE
+.EX
+calibredb notes set FIELD ITEM FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Odstraní poznámku k položce:
+Replace the note for an item with the contents of an HTML file. Use \- to
+read the HTML from standard input. Images embedded as base64\-encoded data:
+URLs are added to the note for both local and remote libraries. When using a
+local library and reading from a file, images in the folder containing the
+file or in its sub\-folders, referenced by paths relative to the file, are added
+as well. Images outside that folder are not added. To include them, embed them
+as data: URLs or move them into the folder.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP remove FIELD ITEM
+.EX
+calibredb notes remove FIELD ITEM
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Remove the note for an item.
 .sp
 Kdykoliv předáváte parametry pro calibredb, který mají mezery, uzavřete parametry uvozovkami. Například: „/some path/with spaces
 .INDENT 0.0
@@ -1136,21 +1272,44 @@ calibredb items [options] (rename|remove) FIELD ITEM ...
 .UNINDENT
 .UNINDENT
 .sp
-Přejmenuje nebo odstraní položky, jako jsou autoři, štítky, série a vydavatelé, ve všech knihách, stejně jako akce Spravovat autory, štítky atd. v rozhraní calibre. FIELD je název vyhledávání pole, například authors, tags, series, publisher nebo #mycolumn. Při hledání položek se nerozlišují velká a malá písmena.
+Rename or remove \fBitems\fP such as authors, tags, series and publishers in all
+books, the same as the Manage authors, tags, etc. actions in the calibre
+interface. FIELD is the lookup name of the field, for example: authors, tags,
+series, publisher or #mycolumn. Items are matched case insensitively.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Přejmenuje položku. Pokud již existuje položka s názvem NEW_NAME, obě položky se sloučí. U polí s více hodnotami může NEW_NAME obsahovat více hodnot oddělených oddělovačem daného pole, například čárkou u štítků. Položka se pak nahradí všemi těmito hodnotami:
+.EX
+calibredb items rename FIELD ITEM NEW_NAME
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBitems\fP rename FIELD ITEM NEW_NAME
+Rename an item. If an item named NEW_NAME already exists, the two \fBitems\fP are
+merged. For fields that contain multiple values, NEW_NAME can contain more
+than one value, separated by the separator for the field, for example a comma
+for tags. The item is then replaced by all the values. When renaming a series
+to the name of an existing series, the books being moved into the existing
+series may get new series numbers, depending on the series_index_auto_increment
+tweak. By default, they are numbered after the highest existing number in the
+series. When renaming an author, the author sort of the affected books is
+recalculated, replacing any custom author sort values.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Odstraní jednu nebo více položek ze všech knih. Autory nelze odstranit:
+.EX
+calibredb items remove FIELD ITEM [ITEM ...]
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBitems\fP remove FIELD ITEM [ITEM ...]
+Remove one or more \fBitems\fP from all books. Authors cannot be removed.
 .sp
 Kdykoliv předáváte parametry pro calibredb, který mají mezery, uzavřete parametry uvozovkami. Například: „/some path/with spaces
 .INDENT 0.0
 .TP
 .B \-\-search, \-s
-Upravovat pouze knihy odpovídající zadanému vyhledávacímu výrazu, například: tags:\fB\(dq\fP=Fiction\fB\(dq\fP
+Only change books that match the specified search expression, for example: tags:\fB\(dq\fP=Fiction\fB\(dq\fP\&. Note that an item has a single spelling across the library, so if the new name differs only in case from an existing item, the case is changed for all books that have that item and they are included in the count of changed books.
 .UNINDENT
 .SH VIRTUAL_LIBRARIES
 .INDENT 0.0
@@ -1162,32 +1321,58 @@ calibredb virtual_libraries [options] [list|add|rename|remove]
 .UNINDENT
 .UNINDENT
 .sp
-Spravuje virtuální knihovny této knihovny. Virtuální knihovna je hledání,
-při kterém se knihovna chová, jako by obsahovala pouze knihy, které mu
-odpovídají. Pro výpis nebo vyhledání knih ve virtuální knihovně použijte:
-calibredb search \(aqvl:\(dqname\(dq\(aq
+Manage the Virtual libraries of this library. A Virtual library is a search
+that behaves as though the library contains only the books it matches. To list
+or search the books in a Virtual library, use: calibredb search \(aqvl:\(dqname\(dq\(aq
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Vypíše virtuální knihovny včetně jejich hledání a počtu knih. Toto je výchozí akce:
+.EX
+calibredb virtual_libraries list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBvirtual_libraries\fP list
+List the Virtual libraries, with their searches and number of books. This is the
+default action.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Vytvoří virtuální knihovnu z hledání:
+.EX
+calibredb virtual_libraries add name search_expression
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBvirtual_libraries\fP add name search_expression
+Create a Virtual library from a search.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Přejmenuje virtuální knihovnu:
+.EX
+calibredb virtual_libraries rename name new_name
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBvirtual_libraries\fP rename name new_name
+Rename a Virtual library. The searches of other Virtual libraries that refer to
+it with vl: still use the old name, update them using the add action with the
+\fB\-\-replace\fP option.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Odebere virtuální knihovny; knihy v nich se nezmění:
+.EX
+calibredb virtual_libraries remove name ...
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBvirtual_libraries\fP remove name ...
+Remove Virtual libraries, the books in them are not changed.
 .sp
 Kdykoliv předáváte parametry pro calibredb, který mají mezery, uzavřete parametry uvozovkami. Například: „/some path/with spaces
 .INDENT 0.0
 .TP
 .B \-\-for\-machine
-Vytvořit výstup ve formátu JSON, který je vhodnější pro strojové zpracování
+Generate output in JSON format, which is more suitable for machine parsing. Only affects the list action, the other actions do not produce JSON output.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1204,54 +1389,86 @@ calibredb annotations [options] [list|search|export|import|remove]
 .UNINDENT
 .UNINDENT
 .sp
-Spravuje anotace knih, tedy zvýraznění a záložky vytvořené v Prohlížeči e\-knih
-calibre nebo synchronizované z jiných aplikací.
+Manage the \fBannotations\fP, that is the highlights and bookmarks, of books, as
+created in the calibre E\-book viewer or synced from other applications.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Vypíše anotace včetně jejich ID. Toto je výchozí akce:
+.EX
+calibredb annotations list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP list
+List the \fBannotations\fP, with their ids. This is the default action.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Prohledá zvýrazněný text, poznámky k anotacím a názvy záložek pomocí
-stejné syntaxe fulltextového vyhledávání SQLite jako nástroj Procházet anotace.
-Výsledky jsou seřazeny podle relevance a zahrnují ID anotací, názvy knih
-a odpovídající úryvky. Volbou \-\-search omezíte knihy, volbou \-\-type typ anotace,
-volbami \-\-user\-type a \-\-annotation\-user uživatele a volbou \-\-no\-stemming
-vyhledáte přesné slovní tvary. Volbou \-\-format json získáte pole JSON s výsledky
-včetně dat anotací a úryvků:
+.EX
+calibredb annotations search \(dqsearch expression\(dq
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP search \(dqsearch expression\(dq
+Search highlighted text, annotation notes and bookmark titles using the same
+SQLite full text search syntax as the Browse \fBannotations\fP tool. Results are
+ordered by relevance and include annotation ids, book titles and matching
+excerpts. Use \fB\-\-search\fP to restrict the books, \fB\-\-type\fP to restrict the annotation
+type, \fB\-\-user\-type\fP and \fB\-\-annotation\-user\fP to restrict the user, \fB\-\-no\-stemming\fP to
+match exact word forms, or \fB\-\-format\fP json for a JSON array of results including
+the annotation data and excerpts.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Exportuje anotace jako prostý text, Markdown nebo JSON, seskupené podle
-knih. JSON má stejnou podobu kolekce anotací calibre jako při exportu tlačítkem
-Exportovat v nástroji Procházet anotace:
+.EX
+calibredb annotations export
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP export
+Export the \fBannotations\fP as plain text or Markdown, grouped by book, or as JSON.
+The JSON is the same calibre annotation collection as created by the Export
+button in the Browse \fBannotations\fP tool. In it, the \fBannotations\fP of a book are not
+necessarily consecutive, use their book_id to group them.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Importuje kolekci anotací calibre exportovanou jako JSON tímto příkazem nebo
-nástrojem Procházet anotace. Kolekce musí obsahovat anotace pouze z jedné
-knihy. BOOK_ID je ID cílové knihy, nikoli ID uložené v souboru. Importují se pouze
-anotace formátu FORMAT, anotace ostatních formátů se přeskočí. Formát FORMAT
-musí být v cílové knize k dispozici. Aby pozice odpovídaly, použijte stejné vydání knihy:
+.EX
+calibredb annotations import BOOK_ID FORMAT FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP import BOOK_ID FORMAT FILE
+Import a calibre annotation collection exported as JSON by this command or
+the Browse \fBannotations\fP tool. The collection must contain \fBannotations\fP from
+only one book, including the \fBannotations\fP of formats that are skipped. BOOK_ID is the destination book id, not the id stored in the
+file. Only the \fBannotations\fP of the format FORMAT are imported, \fBannotations\fP of
+other formats are skipped. FORMAT must exist in the destination book. Use the
+same edition of the book so positions match.
 .sp
-Pro načtení ze standardního vstupu použijte místo FILE znak \-. Před importem se
-ověří celá kolekce. Anotace se sloučí se stávajícími podle pravidel prohlížeče:
-zvýraznění se přiřazují podle UUID a záložky podle názvu, přičemž přednost má
-novější časové razítko. Opakované importy nevytvářejí duplicity. Nesouvisející
-anotace a pozice čtení zůstávají zachovány.
+Use \- for FILE to read from standard input. The entire collection is
+validated before importing. Annotations are merged with existing ones using
+the viewer\(aqs rules: highlights are matched by UUID and bookmarks by title,
+and the newer timestamp wins. Repeated imports do not create duplicates.
+Unrelated \fBannotations\fP and reading positions are preserved.
 .sp
-Ve výchozím nastavení se anotace importují mezi anotace Prohlížeče e\-knih
-calibre. Chcete\-li je místo toho importovat mezi anotace uživatele Serveru
-s obsahem, použijte \-\-user\-type web \-\-annotation\-user USER. Exportované
-kolekce zaznamenávají uživatele, kterému anotace patří, a pokud kolekce
-obsahuje anotace více než jednoho uživatele, je odmítnuta. Při exportu použijte
-volby \-\-user\-type a \-\-annotation\-user, abyste exportovali anotace jediného
-uživatele.
+By default \fBannotations\fP are imported into those of the calibre E\-book viewer.
+Use \fB\-\-user\-type\fP web \fB\-\-annotation\-user\fP USER to import them into those of a
+Content server user instead. Exported collections record the user the
+\fBannotations\fP belong to, and if the \fBannotations\fP of the format FORMAT in a
+collection belong to more than one user, it is rejected. The users of
+\fBannotations\fP of other formats are ignored. Use the \fB\-\-user\-type\fP and \fB\-\-annotation\-user\fP
+options when exporting, to export the \fBannotations\fP of a single user.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Trvale odebere anotace se zadanými ID zobrazenými příkazem list:
+.EX
+calibredb annotations remove ID ...
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP remove ID ...
+Permanently remove the \fBannotations\fP with the specified ids, as shown by list.
 .sp
 Kdykoliv předáváte parametry pro calibredb, který mají mezery, uzavřete parametry uvozovkami. Například: „/some path/with spaces
 .INDENT 0.0
@@ -1294,23 +1511,57 @@ calibredb trash [options] (list|restore|delete|empty) [ids]
 .UNINDENT
 .UNINDENT
 .sp
-Spravuje knihy a formáty, které byly odebrány a přesunuty do koše. Položky v koši se po několika dnech automaticky trvale odstraní. ids je čárkami oddělený seznam ID knih stejně jako u příkazu remove, například: 23,34,57\-85 (při zadání rozsahu se poslední číslo rozsahu nezahrnuje).
+Manage the books and formats that have been removed and placed in the \fBtrash\fP bin.
+Entries in the \fBtrash\fP bin are permanently deleted automatically after some days.
+ids is a comma separated list of book ids, as for the remove command, for
+example: 23,34,57\-85 (when specifying a range, the last number in the range is
+not included).
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Vypíše odebrané knihy a formáty, nejnověji odebrané jako první, včetně času odebrání v místním čase. Odebrané formáty knih, které už neexistují, jsou označeny jako neobnovitelné a lze je pouze odstranit. S volbou \-\-for\-machine jsou časy v UTC:
+.EX
+calibredb trash list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBtrash\fP list
+List the removed books and formats, most recently removed first, with the
+times they were removed in local time. Removed formats of books that no longer
+exist are marked as not restorable, they can only be deleted. With
+\fB\-\-for\-machine\fP, the times are in UTC.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Obnoví odebrané knihy, nebo s volbou \-\-formats odebrané formáty knih:
+.EX
+calibredb trash restore ids
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBtrash\fP restore ids
+Restore removed books, or with \fB\-\-formats\fP, all the removed formats of books.
+If a book already has a format with the same name as a restored format, the
+existing file is replaced without confirmation and is not placed in the trash
+bin.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Trvale odstraní položky z koše:
+.EX
+calibredb trash delete ids
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBtrash\fP delete ids
+Permanently delete entries from the \fBtrash\fP bin.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Trvale odstraní vše z koše:
+.EX
+calibredb trash empty
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBtrash\fP empty
+Permanently delete everything in the \fBtrash\fP bin.
 .sp
 Kdykoliv předáváte parametry pro calibredb, který mají mezery, uzavřete parametry uvozovkami. Například: „/some path/with spaces
 .INDENT 0.0
@@ -1333,48 +1584,76 @@ calibredb data_files [options] (list|add|get|rename|remove) BOOK_ID ...
 .UNINDENT
 .UNINDENT
 .sp
-Spravuje dodatečné datové soubory přidružené ke knize v místních nebo
-vzdálených knihovnách. Názvy jsou relativní k datové složce knihy. Pro
-podsložky používejte /, přijímá se také . Soubory, jejichž názvy obsahují ,
-se vypisují, ale jinak je nelze spravovat. Tímto příkazem nelze přistupovat
-k formátům e\-knih, obálkám ani souboru metadata.opf. Vzdálené knihovny
-vyžadují účet s oprávněním k zápisu, stejně jako ostatní příkazy pro správu,
-a nepodporují účty s omezením hledání pro jednotlivé knihovny.
+Manage the extra data files associated with a book, in local or remote libraries.
+Names are relative to the book\(aqs data directory. Use a forward slash (/) or a
+backslash as the separator for subdirectories. Files whose names contain a
+literal backslash are listed, but cannot otherwise be managed.
+E\-book formats, covers and metadata.opf cannot be accessed with this command.
+Remote libraries require an account with write access, as for other management
+commands, and do not support accounts with per\-library search restrictions.
+With remote libraries, each file is transferred in a single request, so very
+large files need enough memory on both the client and the server, and uploads
+are limited by the maximum request size of the server.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Vypíše názvy souborů, velikosti v bajtech a časy změny (v sekundách od
-unixové epochy). Pro výstup JSON použijte \-\-for\-machine:
+.EX
+calibredb data_files list BOOK_ID
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBdata_files\fP list BOOK_ID
+List file names, sizes in bytes and modification times (seconds since the Unix
+epoch). Use \fB\-\-for\-machine\fP for JSON output.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Přidá soubor pod jeho samotným názvem bez cesty; volbou \-\-name lze
-zadat název nebo podsložku. Stávající soubory se nenahrazují, pokud není
-zadána volba \-\-replace. Tato možnost je dostupná také prostřednictvím
-add_format \-\-as\-extra\-data\-file:
+.EX
+calibredb data_files add BOOK_ID FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBdata_files\fP add BOOK_ID FILE
+Add a file, using its basename, or \fB\-\-name\fP to specify a name or subdirectory.
+Existing files are not replaced unless \fB\-\-replace\fP is specified.
 .sp
-Uloží jeden datový soubor do cíle určeného volbou \-\-output na místním
-počítači. Stávající výstupní soubory se nenahrazují, pokud není zadána
-volba \-\-replace:
+To add a file by its basename and preserve an existing file using add_format,
+use: calibredb add_format \fB\-\-as\-extra\-data\-file\fP \fB\-\-dont\-replace\fP BOOK_ID FILE
+Omitting \fB\-\-dont\-replace\fP allows add_format to overwrite an existing file.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBdata_files\fP get BOOK_ID NAME \-\-output FILE
+.EX
+calibredb data_files get BOOK_ID NAME \-\-output FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Přejmenuje soubor. Stávající cíle se nenahrazují, pokud není nastavena
-volba \-\-replace:
+Save one data file to \fB\-\-output\fP on the local machine. Existing output files
+are not replaced unless \fB\-\-replace\fP is specified.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBdata_files\fP rename BOOK_ID NAME NEW_NAME
+.EX
+calibredb data_files rename BOOK_ID NAME NEW_NAME
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Přesune soubor do koše operačního systému. S volbou \-\-permanent jej
-místo toho trvale odstraní. U vzdálených knihoven se tato operace provádí
-na serveru:
+Rename a file. Existing destinations are not replaced unless \fB\-\-replace\fP is set.
+Directories left empty by the rename are deleted.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBdata_files\fP remove BOOK_ID NAME
+.EX
+calibredb data_files remove BOOK_ID NAME
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Složky, které po akcích rename a remove zůstanou prázdné, se odstraní.
-U vzdálených knihoven se každý soubor přenáší v jediném požadavku, takže
-velmi velké soubory vyžadují dostatek paměti na klientovi i na serveru
-a velikost odesílaných souborů je omezena maximální velikostí požadavku
-serveru.
+Remove a file to the operating system\(aqs recycle bin. With \fB\-\-permanent\fP, delete
+it permanently instead. For remote libraries this happens on the server.
+Directories left empty by the removal are deleted.
 .sp
 Kdykoliv předáváte parametry pro calibredb, který mají mezery, uzavřete parametry uvozovkami. Například: „/some path/with spaces
 .INDENT 0.0

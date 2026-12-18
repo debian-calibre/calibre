@@ -24,7 +24,7 @@ from functools import wraps
 from threading import Event, RLock, Thread
 from typing import IO, TYPE_CHECKING, Concatenate, TypedDict, cast
 
-from calibre import prints
+from calibre import prints, sanitize_file_name
 from calibre.constants import DEBUG, cache_dir, numeric_version
 from calibre.devices.errors import ControlError, InitialConnectionError, OpenFailed, OpenFeedback, PacketError, TimeoutError, UserFeedback
 from calibre.devices.interface import DevicePlugin, currently_connected_device
@@ -343,7 +343,10 @@ class SMART_DEVICE_APP(DeviceConfig, DevicePlugin):
         '',
         _('Security password') + ':::<p>' + _('Enter a password that the device app must use to connect to calibre') + '</p>',
         '',
-        _('Use fixed network port') + ':::<p>' + _('If checked, use the port number in the "Port" box, otherwise the driver will pick a random port') + '</p>',
+        _('Use fixed network port')
+        + ':::<p>'
+        + _('If checked, use the port number in the "Port" box, otherwise the driver will use port 9090, or a random port if 9090 is not available')
+        + '</p>',
         _('Port number: ') + ':::<p>' + _('Enter the port number the driver is to use if the "fixed port" box is checked') + '</p>',
         _('Print extra debug information') + ':::<p>' + _('Check this box if requested when reporting problems') + '</p>',
         '',
@@ -403,9 +406,9 @@ class SMART_DEVICE_APP(DeviceConfig, DevicePlugin):
         _('Use metadata cache')
         + ':::<p>'
         + _(
-            'Setting this option allows calibre to keep a copy of metadata '
-            'on the device, speeding up device connections. Unsetting this '
-            'option disables keeping the copy, forcing the device to send '
+            'Setting this option allows calibre to use a cached copy of the '
+            'metadata of books on the device, speeding up device connections. '
+            'Unsetting this option forces the device to send all '
             'metadata to calibre on every connect. Unset this option if '
             'you think that the cache might not be operating correctly.'
         )
@@ -946,7 +949,7 @@ class SMART_DEVICE_APP(DeviceConfig, DevicePlugin):
         except Exception:
             pass
 
-        cache_file_name = os.path.join(cache_dir(), 'wireless_device_' + self.device_uuid + '_metadata_cache.json')
+        cache_file_name = os.path.join(cache_dir(), 'wireless_device_' + sanitize_file_name(self.device_uuid) + '_metadata_cache.json')
         self.device_book_cache = defaultdict(dict)
         self.known_metadata = {}
         try:
@@ -990,7 +993,7 @@ class SMART_DEVICE_APP(DeviceConfig, DevicePlugin):
         try:
             purged = 0
             count = 0
-            prefix = os.path.join(cache_dir(), 'wireless_device_' + self.device_uuid + '_metadata_cache')
+            prefix = os.path.join(cache_dir(), 'wireless_device_' + sanitize_file_name(self.device_uuid) + '_metadata_cache')
             with open(prefix + '.tmp', mode='wb') as fd:
                 for key, book in self.device_book_cache.items():
                     if (now_ - book['last_used']).days > self.PURGE_CACHE_ENTRIES_DAYS:

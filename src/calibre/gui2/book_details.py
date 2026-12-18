@@ -68,6 +68,7 @@ from calibre.utils.config import tweaks
 from calibre.utils.img import blend_image, image_from_x
 from calibre.utils.localization import _, is_rtl, langnames_to_langcodes
 from calibre.utils.resources import get_path as P
+from calibre.utils.search_query_parser import exact_match_search
 from calibre.utils.serialize import json_loads
 from polyglot.binary import from_hex_bytes
 
@@ -360,20 +361,20 @@ def init_find_in_grouped_search(menu: QMenu, field: str, value: str, book_info: 
         m.addAction(
             QIcon.ic(get_icon_path(field, '')),
             _('in category %s') % escape_for_menu(field_name),
-            lambda g=field: book_info.search_requested.emit('{}:"={}"'.format(g, value.replace('"', r'\"')), ''),
+            lambda g=field: book_info.search_requested.emit(exact_match_search(g, value), ''),
         )
         for gst in gsts_to_show:
             icon_path = get_icon_path(gst, '@')
             m.addAction(
                 QIcon.ic(icon_path),
                 _('in grouped search %s') % gst,
-                lambda g=gst: book_info.search_requested.emit('{}:"={}"'.format(g, value.replace('"', r'\"')), ''),
+                lambda g=gst: book_info.search_requested.emit(exact_match_search(g, value), ''),
             )
     else:
         menu.addAction(
             QIcon.ic('search.png'),
             _('Search calibre for {val} in category {name}').format(val=escape_for_menu(value), name=escape_for_menu(field_name)),
-            lambda g=field: book_info.search_requested.emit('{}:"={}"'.format(g, value.replace('"', r'\"')), ''),
+            lambda g=field: book_info.search_requested.emit(exact_match_search(g, value), ''),
         )
 
 
@@ -799,7 +800,8 @@ def create_copy_links(menu: QMenu, data: ActionData | None = None) -> None:
                 field = 'authors'
             if (field and field in ('tags', 'series', 'publisher', 'authors')) or is_category(field):
                 name = data['name' if data['type'] == 'author' else 'value']
-                eq = f'{field}:"={name}"'.encode().hex()
+                assert field is not None  # is_category() is False for None
+                eq = exact_match_search(field, name).encode().hex()
                 link_action(
                     _('Link to show books matching {} in calibre').format(name),
                     f'calibre://search/{library_id}?eq={eq}',
@@ -1731,8 +1733,7 @@ class BookDetails(DetailsLayout, DropMixin):  # {{{
             if mods & Qt.KeyboardModifier.ControlModifier:
                 append = 'AND' if mods & Qt.KeyboardModifier.ShiftModifier else 'OR'
 
-            fmt = '{}:{}' if is_boolean(field) else '{}:"={}"'
-            self.search_requested.emit(fmt.format(field, val.replace('"', '\\"')), append)
+            self.search_requested.emit(f'{field}:{val}' if is_boolean(field) else exact_match_search(field, val), append)
 
         def browse(url: str) -> None:
             if url.startswith(DATA_DIR_NAME + '/') and self.last_data.get('book_id'):

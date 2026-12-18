@@ -122,6 +122,20 @@ authors_split_regex = r'(?i),?\s+(and|with)\s+'
 categories_use_field_for_author_name = 'author'
 categories_use_field_for_series_name = 'series'
 
+#: Sort and group authors by name in the Tag browser
+# By default, authors (and custom columns containing names) in the Tag browser
+# and Content server are sorted, and grouped when partitioning by first
+# letter, using the author sort value, typically the last name. Set this to
+# True to use the author name instead, so that, for example, "John Smith" is
+# sorted and grouped under "J" rather than "S". This also affects the values
+# available as first.sort and last.sort in categories_collapsed_name_template.
+# This tweak is ignored if categories_use_field_for_author_name is set to
+# 'author_sort'.
+# Examples:
+#   categories_sort_authors_by_name = False
+#   categories_sort_authors_by_name = True
+categories_sort_authors_by_name = False
+
 #: Control partitioning of Tag browser
 # When partitioning the Tag browser, the format of the subcategory label is
 # controlled by a template: categories_collapsed_name_template if sorting by
@@ -167,8 +181,8 @@ sort_columns_at_startup = None
 #  MMMM  the long localized month name (e.g. 'January' to 'December')
 #  yy    the year as two digit number (00-99)
 #  yyyy  the year as four digit number
-#  h     the hours without a leading 0 (0 to 11 or 0 to 23, depending on am/pm)
-#  hh    the hours with a leading 0 (00 to 11 or 00 to 23, depending on am/pm)
+#  h     the hours without a leading 0 (1 to 12 with am/pm or 0 to 23 without am/pm)
+#  hh    the hours with a leading 0 (01 to 12 with am/pm or 00 to 23 without am/pm)
 #  m     the minutes without a leading 0 (0 to 59)
 #  mm    the minutes with a leading 0 (00 to 59)
 #  s     the seconds without a leading 0 (0 to 59)
@@ -405,12 +419,12 @@ cover_trim_fuzz_value = 10
 # You can control the behavior of double clicks and pressing Enter on the books
 # list. Choices: open_viewer, do_nothing, show_book_details,
 # show_locked_book_details, edit_cell, edit_metadata. Selecting anything other
-# than open_viewer, show_book_details, or show_locked_book_details has the side
-# effect of disabling editing a field using a single click.
-# Default: open_viewer.
+# than open_viewer, show_book_details, or show_locked_book_details for double
+# clicks has the side effect of disabling editing a field using a single click.
+# Default: open_viewer for double clicks and do_nothing for Enter.
 # Example: doubleclick_on_library_view = 'do_nothing'
-# You can also control whether the book list scrolls per item or
-# per pixel. Default is per item.
+# You can also control whether the book list scrolls per column/row or
+# per pixel. Default is per pixel.
 doubleclick_on_library_view = 'open_viewer'
 enter_key_behavior = 'do_nothing'
 horizontal_scrolling_per_column = False

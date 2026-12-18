@@ -114,7 +114,9 @@ class Rules(RulesBase):
         ' when auto-adding. Click the "Add Rule" button'
         ' below to get started. The rules will be processed in order for every file until either an'
         ' "add" or an "ignore" rule matches. If no rules match, the file will be added only'
-        ' if its file extension is of a known e-book type.'
+        ' if its file extension is of a known e-book type. When automatically adding, a matching rule'
+        ' takes precedence over the list of extensions to ignore, and if no rules match, the settings for'
+        ' automatic adding decide whether the file is added.'
     )
 
 
@@ -131,7 +133,8 @@ class Tester(TesterBase):
         if allowed is None:
             self.result_widget.setText(_('The filename %s did not match any rules') % filename)
         else:
-            self.result_widget.setText(_('The filename {0} will be {1}').format(filename, _('added' if allowed else 'ignored')))
+            msg = _('The filename {} will be added') if allowed else _('The filename {} will be ignored')
+            self.result_widget.setText(msg.format(filename))
 
 
 class RulesDialog(RulesDialogBase):

@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-08 13:52+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:34+0000\n"
 "Last-Translator: Junghee Lee <daemul72@gmail.com>, 2022-2023,2026\n"
 "Language-Team: Korean (http://app.transifex.com/calibre/calibre/language/ko/)\n"
@@ -41,8 +41,8 @@ msgid ""
 "criteria in the main window. With a single book selected, all books in your "
 "library will be candidates for inclusion in the generated catalog. "
 "Individual books may be excluded by various criteria; see the "
-":ref:`excluded_genres` section below for more information."
-msgstr "라이브러리의 *모든* 책을 카탈로그에 포함하려면 기본 창에서 검색 또는 필터링 기준을 모두 제거하세요. 한 권의 책만 선택된 상태에서 라이브러리의 모든 책이 생성될 카탈로그에 포함될 후보가 됩니다. 개별 책은 다양한 기준으로 제외할 수 있습니다. 자세한 내용은 아래 :ref:`excluded_genres` 섹션을 참조하세요."
+":ref:`excluded_books` section below for more information."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:17
 msgid ""
@@ -89,9 +89,12 @@ msgstr "카탈로그: 장치에 자동으로 보내기 옵션"
 
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:34
 msgid ""
-"Enabling :guilabel:`Send catalog to device automatically` will download the "
-"generated catalog to a connected device upon completion."
-msgstr ":guilabel:`카탈로그를 장치에 자동으로 보내기`를 활성화하면 완료 시 생성된 카탈로그가 연결된 장치에 다운로드됩니다."
+"Enabling :guilabel:`Send catalog to device automatically` will send the "
+"generated catalog to a connected device upon completion, or the next time "
+"you connect a device. This requires :guilabel:`Add catalog to library` to "
+"also be enabled. If :guilabel:`Add catalog to library` is disabled, calibre "
+"asks where to save the catalog and does not send it to the device."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:37
 msgid "Included sections"
@@ -131,10 +134,11 @@ msgstr ":guilabel:`장르` - 개별 장르가 저자 및 시리즈순으로 정�
 
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:49
 msgid ""
-":guilabel:`Recently Added` - all books, sorted in reverse chronological "
-"order. List includes books added in the last 30 days, then a month-by-month "
-"listing of added books."
-msgstr ":guilabel:`최근 추가됨` - 모든 책이 시간 역순으로 정렬됩니다. 최근 30일 이내에 추가된 책이 먼저 표시되고, 그 이후에 월별로 추가된 책 목록이 포함됩니다."
+":guilabel:`Recently Added` - a list of books added in the last 30 days, "
+"newest first, followed by a month-by-month listing of all books, starting "
+"with the most recent month. Within each month, books are grouped by author. "
+"Recently added books appear in both lists."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:50
 msgid ""
@@ -196,19 +200,19 @@ msgid ""
 "are ignored."
 msgstr "첫 번째로 일치하는 규칙이 접두사를 결정합니다. 비활성화되거나 불완전한 규칙은 무시됩니다."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:72
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:74
 msgid "Excluded books"
 msgstr "제외된 책"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:74
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:76
 msgid "Excluded books in catalog"
 msgstr "카탈로그에서 제외된 책"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:78
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:80
 msgid "Exclusion rules allow you to specify books that will not be cataloged."
 msgstr "제외 규칙을 사용하면 카탈로그에 포함되지 않을 책을 지정할 수 있습니다."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:80
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:82
 msgid ""
 "The checkbox in the first column enables the rule. :guilabel:`Name` is a "
 "rule name that you provide. :guilabel:`Field` is either :guilabel:`Tags` or "
@@ -217,38 +221,47 @@ msgid ""
 "will be excluded from the generated catalog."
 msgstr "첫 번째 열의 체크박스는 규칙을 활성화합니다. :guilabel:`이름`은 사용자가 지정하는 규칙 이름입니다. :guilabel:`필드`는 :guilabel:`태그` 또는 라이브러리의 사용자 정의 열입니다. :guilabel:`값`은 일치시킬 :guilabel:`필드`의 내용입니다. 제외 규칙이 충족되면 해당 책은 생성된 카탈로그에서 제외됩니다."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:82
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:84
 msgid "Two exclusion rules have been specified in the example above:"
 msgstr "위 예시에서는 두 개의 제외 규칙이 지정되었습니다:"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:84
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:86
 msgid ""
 "The :guilabel:`Catalogs` rule specifies that any book with a "
 ":guilabel:`Catalog` tag will be excluded from the generated catalog."
 msgstr ":guilabel:`카탈로그` 규칙은 :guilabel:`카탈로그` 태그가 있는 모든 책이 생성된 카탈로그에서 제외되도록 지정합니다."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:85
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:87
 msgid ""
 "The :guilabel:`Archived` Books rule specifies that any book with a value of "
 ":guilabel:`Archived` in the custom column :guilabel:`Status` will be "
 "excluded from the generated catalog."
 msgstr ":guilabel:`보관됨` 책 규칙은 사용자 정의 열 :guilabel:`상태`의 값이 :guilabel:`보관됨`인 모든 책이 생성된 카탈로그에서 제외되도록 지정합니다."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:87
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:89
+msgid ""
+"For a custom column, :guilabel:`Value` is a case-insensitive regular "
+"expression that can match part of the value. For example, the pattern "
+"``Archived`` also matches ``Not archived``. To exclude only books whose "
+":guilabel:`Status` is exactly ``Archived``, use ``^Archived$`` as the "
+"pattern."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:91
 msgid ""
 "All rules are evaluated for every book. Disabled or incomplete rules are "
 "ignored."
 msgstr "모든 규칙은 각 책에 대해 평가됩니다. 비활성화되거나 불완전한 규칙은 무시됩니다."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:92
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:96
 msgid "Excluded genres"
 msgstr "제외된 장르"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:94
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:98
 msgid "Excluded genres in catalog"
 msgstr "카탈로그에서 제외된 장르"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:98
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:102
 msgid ""
 "When the catalog is generated, tags in your database are used as genres. For"
 " example, you may use the tags ``Fiction`` and ``Nonfiction``. These tags "
@@ -257,41 +270,45 @@ msgid ""
 "in every genre section for which it has a corresponding tag."
 msgstr "카탈로그가 생성될 때 데이터베이스의 태그가 장르로 사용됩니다. 예를 들어 ``소설``과 ``비소설`` 태그를 사용할 수 있습니다. 이 태그는 생성된 카탈로그에서 장르가 되며, 책은 지정된 태그에 따라 해당 장르 목록 아래에 나열됩니다. 책은 해당하는 태그가 있는 모든 장르 섹션에 나열됩니다."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:100
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:104
 msgid ""
 "You may be using certain tags for other purposes, perhaps a + to indicate a "
 "read book, or a bracketed tag like ``[Amazon Freebie]`` to indicate a book's"
 " source. The :guilabel:`Excluded genres` regex allows you to specify tags "
 "that you don't want used as genres in the generated catalog. The default "
-"exclusion regex pattern ``\\[.+\\]\\+`` excludes any tags of the form "
-"``[tag]``, as well as excluding ``+``, the default tag for read books, from "
-"being used as genres in the generated catalog."
-msgstr "특정 태그를 다른 목적으로 사용하는 경우가 있습니다. 예를 들어 +로 읽은 책을 표시하거나 ``[Amazon Freebie]``와 같은 괄호 태그로 책의 출처를 나타낼 수 있습니다. :guilabel:`제외할 장르` 정규 표현식을 사용하면 생성된 카탈로그에서 장르로 사용하지 않을 태그를 지정할 수 있습니다. 기본 제외 정규 표현식 패턴 ``\\[.+\\]\\+``은 ``[tag]`` 형태의 태그와 읽은 책의 기본 태그인 ``+``를 생성된 카탈로그에서 장르로 사용되지 않도록 제외합니다."
+"exclusion regex pattern ``\\[.+\\]|^\\+$`` excludes any tags containing text"
+" in square brackets, such as ``[tag]``, as well as excluding ``+``, the "
+"default tag for read books, from being used as genres in the generated "
+"catalog."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:102
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:106
 msgid ""
-"You can also use an exact tag name in a regex. For example, ``[Amazon "
-"Freebie]`` or ``[Project Gutenberg]``. If you want to list multiple exact "
-"tags for exclusion, put a pipe (vertical bar) character between them: "
-"``[Amazon Freebie]|[Project Gutenberg]``."
-msgstr "정규 표현식에서 정확한 태그 이름을 사용할 수도 있습니다. 예를 들어 ``[Amazon Freebie]`` 또는 ``[Project Gutenberg]``. 여러 정확한 태그를 제외 목록에 추가하려면 파이프(|) 문자로 구분하세요: ``[Amazon Freebie]|[Project Gutenberg]``."
+"You can also use an exact tag name in a regex. Note that the regex matches "
+"anywhere in a tag, so to match only the exact tag, anchor the pattern with "
+"``^`` and ``$``. Also, characters that have a special meaning in regular "
+"expressions, such as square brackets, must be escaped with a backslash. For "
+"example, ``^\\[Amazon Freebie\\]$`` or ``^\\[Project Gutenberg\\]$``. If you"
+" want to list multiple exact tags for exclusion, put a pipe (vertical bar) "
+"character between them: ``^\\[(?:Amazon Freebie|Project Gutenberg)\\]$``."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:104
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:108
 msgid ""
 ":guilabel:`Results of regex` shows you which tags will be excluded when the "
 "catalog is built, based on the tags in your database and the regex pattern "
 "you enter. The results are updated as you modify the regex pattern."
 msgstr ":guilabel:`정규 표현식 결과`는 데이터베이스의 태그와 입력한 정규 표현식 패턴을 기반으로 카탈로그가 빌드될 때 어떤 태그가 제외되는지 보여줍니다. 정규 표현식 패턴을 수정하면 결과가 업데이트됩니다."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:107
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:111
 msgid "Other options"
 msgstr "기타 옵션"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:109
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:113
 msgid "Other options for catalog"
 msgstr "카탈로그의 기타 옵션"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:113
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:117
 msgid ""
 ":guilabel:`Catalog cover` specifies whether to generate a new cover or use "
 "an existing cover. It is possible to create a custom cover for your catalogs"
@@ -300,7 +317,7 @@ msgid ""
 "existing cover`. Otherwise, select :guilabel:`Generate new cover`."
 msgstr ":guilabel:`카탈로그 표지`는 새 표지를 생성할 것인지 기존 표지를 사용할 것인지 지정합니다. 카탈로그에 사용자 정의 표지를 만들 수 있습니다 - 자세한 내용은 :ref:`custom_catalog_covers`를 참조하세요. 재사용할 사용자 정의 표지를 만든 경우 :guilabel:`기존 표지 사용`을 선택하세요. 그렇지 않으면 :guilabel:`새 표지 생성`을 선택하세요."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:115
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:119
 msgid ""
 ":guilabel:`Extra Description note` specifies a custom column's contents to "
 "be inserted into the Description page, next to the cover thumbnail. For "
@@ -310,7 +327,7 @@ msgid ""
 "<https://www.mobileread.com/forums/showpost.php?p=1335767&postcount=395>`_."
 msgstr ":guilabel:`추가 설명 메모`는 설명 페이지의 표지 썸네일 옆에 삽입할 사용자 정의 열의 내용을 지정합니다. 예를 들어 :guilabel:`마지막으로 읽은 날짜` 사용자 정의 열을 사용하여 마지막으로 책을 읽은 날짜를 표시할 수 있습니다. 설명 메모 기능의 고급 사용법은 `캘리버 포럼의 이 게시물 <https://www.mobileread.com/forums/showpost.php?p=1335767&postcount=395>`_을 참조하세요."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:117
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:121
 msgid ""
 ":guilabel:`Thumb width` specifies a width preference for cover thumbnails "
 "included with Descriptions pages. Thumbnails are cached to improve "
@@ -321,7 +338,7 @@ msgid ""
 "catalog will take advantage of the thumbnail cache."
 msgstr ":guilabel:`썸네일 너비`는 설명 페이지에 포함될 표지 썸네일의 너비 기본값을 지정합니다. 썸네일은 성능 향상을 위해 캐시됩니다. 다양한 너비를 실험해 보려면 원하는 너비를 결정할 때까지 몇 권의 책만으로 카탈로그를 생성해 본 다음 전체 카탈로그를 생성하세요. 새로운 썸일 너비로 처음 카탈로그를 생성하면 성능이 느려지지만, 이후 카탈로그 빌드는 썸네일 캐시를 활용합니다."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:119
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:123
 msgid ""
 ":guilabel:`Merge with comments` specifies a custom column whose content will"
 " be non-destructively merged with the comments metadata during catalog "
@@ -333,11 +350,11 @@ msgid ""
 "composite``."
 msgstr ":guilabel:`설명과 병합`은 카탈로그 생성 중 설명 메타데이터와 비파괴적으로 병합될 사용자 정의 열의 내용을 지정합니다. 예를 들어 설명 메타데이터에 추가하려는 :guilabel:`저자 소개` 사용자 정의 열이 있을 수 있습니다. 사용자 정의 열 내용을 설명 섹션 *앞이나 뒤에* 삽입하도록 선택할 수 있으며, 선택적으로 추가된 내용을 수평선 구분 기호로 구분할 수 있습니다. 사용 가능한 사용자 정의 열 유형에는 ``텍스트, 설명, 복합``이 포함됩니다."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:124
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:128
 msgid "Custom catalog covers"
 msgstr "사용자 정의 카탈로그 표지"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:128
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:132
 msgid ""
 "|cc| With the `Generate Cover plugin "
 "<https://www.mobileread.com/forums/showthread.php?t=124219>`_ installed, you"
@@ -345,15 +362,15 @@ msgid ""
 ":guilabel:`Preferences > Advanced > Plugins > Get new plugins`."
 msgstr "|cc| `Generate Cover 플러그인 <https://www.mobileread.com/forums/showthread.php?t=124219>`_을 설치하면 카탈로그에 사용자 정의 표지를 만들 수 있습니다. 플러그인을 설치하려면 :guilabel:`환경설정 > 고급 > 플러그인 > 새 플러그인 가져오기`로 이동하세요."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:126
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:130
 msgid "cc"
 msgstr "cc"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:132
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:136
 msgid "Additional help resources"
 msgstr "추가 도움말 자료"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:134
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:138
 msgid ""
 "For more information on calibre's Catalog feature, see the MobileRead forum "
 "sticky `Creating Catalogs - Start here "
@@ -362,7 +379,7 @@ msgid ""
 "submit a bug report."
 msgstr "캘리버 카탈로그 기능에 대한 자세한 내용은 MobileRead 포럼 고정 게시글 `카탈로그 만들기 - 여기서 시작하세요 <https://www.mobileread.com/forums/showthread.php?t=118556>`_를 참조하세요. 카탈로그 템플릿을 사용자 정의하는 방법과 버그 보고서를 제출하는 방법에 대한 정보를 찾을 수 있습니다."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:136
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:140
 msgid ""
 "To ask questions or discuss calibre's Catalog feature with other users, "
 "visit the MobileRead forum `Library Management "

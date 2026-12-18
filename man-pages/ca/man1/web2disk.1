@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "WEB2DISK" "1" "de desembre 04, 2026" "9.20.0" "calibre"
+.TH "WEB2DISK" "1" "de desembre 18, 2026" "9.21.0" "calibre"
 .SH NAME
 web2disk \- web2disk
 .INDENT 0.0
@@ -67,7 +67,7 @@ La codificació de caràcters de les pàgines web que esteu intentant baixar. Pe
 .INDENT 0.0
 .TP
 .B \-\-filter\-regexp
-S\fB\(aq\fPignorarà qualsevol enllaç que coincideixi amb aquesta expressió regular. Es pot especificar aquesta opció diversos cops; en aquest cas s\fB\(aq\fPignorarà sempre que una expressió regular coincideixi amb un enllaç. Per defecte no s\fB\(aq\fPignora cap enllaç. Si s\fB\(aq\fPespecifiquen expressions regulars de filtre i de coincidència s\fB\(aq\fPaplica primer l\fB\(aq\fPexpressió regular de filtre.
+Any link that matches this regular expression will be ignored. This option can be specified multiple times, in which case as long as any regexp matches a link, it will be ignored. By default, no links are ignored. If both filter regexp and match regexp are specified, then filter regexp is applied first. Relative links are resolved to full URLs before matching, the regexp can match anywhere in the URL and matching is case insensitive. The starting URL is always downloaded.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -77,12 +77,12 @@ mostra aquest missatge d\fB\(aq\fPajuda i surt
 .INDENT 0.0
 .TP
 .B \-\-match\-regexp
-Només se segueixen els enllaços que coincideixen amb l\fB\(aq\fPexpressió regular. Aquesta opció es pot especificar diverses vegades. En aquest cas un enllaç se seguirà si coincideix amb qualsevol expressió regular. Per defecte se segueixen tots els enllaços.
+Only links that match this regular expression will be followed. This option can be specified multiple times, in which case as long as a link matches any one regexp, it will be followed. By default all links are followed. Relative links are resolved to full URLs before matching, the regexp can match anywhere in the URL and matching is case insensitive. The starting URL is always downloaded.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-files, \-n
-El nombre màxim de fitxers a baixar. Només s\fB\(aq\fPaplica als fitxers de les etiquetes <a href>. Per defecte 9223372036854775807
+The maximum number of files to download. This only applies to files from <a href> tags, the starting URL is not counted. Default is 9223372036854775807
 .UNINDENT
 .INDENT 0.0
 .TP

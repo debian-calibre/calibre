@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-12 19:09+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:37+0000\n"
 "Last-Translator: nin hum <ninhum@gmx.com>, 2025-2026\n"
 "Language-Team: Galician (http://app.transifex.com/calibre/calibre/language/gl/)\n"
@@ -88,8 +88,11 @@ msgid ""
 "``CALIBRE_OVERRIDE_DATABASE_PATH`` - allows you to specify the full path to "
 "metadata.db. Using this variable you can have metadata.db be in a location "
 "other than the library folder. Useful if your library folder is on a "
-"networked drive that does not support file locking."
-msgstr "``CALIBRE_OVERRIDE_DATABASE_PATH`` - permíteche especificar a ruta completa a metadata.db. Usando esta variable, podes facer que metadata.db estea nunha localización diferente ao cartafol da biblioteca. Útil se o cartafol da biblioteca está nunha unidade de rede que non admite o bloqueo de ficheiros."
+"networked drive that does not support file locking. Note that the existing "
+"metadata.db is not moved or copied, you must do that yourself, otherwise a "
+"new, empty database is created. Switching libraries is disabled while this "
+"variable is set."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/customize.rst:42
 msgid ""
@@ -140,9 +143,11 @@ msgstr "``CALIBRE_USE_SYSTEM_THEME`` - por defecto, en Linux, Calibre usa o seu 
 
 #: ../../../__w/calibre/calibre/manual/customize.rst:54
 msgid ""
-"``CALIBRE_SHOW_DEPRECATION_WARNINGS`` - causes calibre to print deprecation "
-"warnings to stdout. Useful for calibre developers."
-msgstr "``CALIBRE_SHOW_DEPRECATION_WARNINGS`` - fai que Calibre imprima avisos de desaprobación na saída estándar. Útil para desenvolvedores de Calibre."
+"``CALIBRE_SHOW_DEPRECATION_WARNINGS`` - leaves the handling of deprecation "
+"warnings to Python's warning filters, instead of calibre ignoring them. "
+"Warnings that are displayed normally go to stderr. Useful for calibre "
+"developers."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/customize.rst:55
 msgid ""

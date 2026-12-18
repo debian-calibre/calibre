@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBREDB" "1" "december 04, 2026" "9.20.0" "calibre"
+.TH "CALIBREDB" "1" "december 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibredb \- calibredb
 .INDENT 0.0
@@ -204,7 +204,7 @@ Sortera resultaten i stigande ordning
 .INDENT 0.0
 .TP
 .B \-\-fields, \-f
-Fält som ska visas när böcker listas i databasen. Ska vara en kommaseparerad lista med fält. Tillgängliga fält: author_sort, authors, comments, cover, formats, identifiers, isbn, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, template, timestamp, title, uuid Standard: title,authors. Specialfältet \fB\(dq\fPall\fB\(dq\fP kan användas för att välja alla fält. Förutom de inbyggda fälten ovan är anpassade fält också tillgängliga som *field_name, till exempel för ett anpassat fält #rating, använd namnet: *rating
+Fält som ska visas när böcker listas i databasen. Ska vara en kommaseparerad lista med fält. Tillgängliga fält: author_sort, authors, comments, cover, formats, identifiers, isbn, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, template, timestamp, title, title_sort, uuid Standard: title,authors. Specialfältet \fB\(dq\fPall\fB\(dq\fP kan användas för att välja alla fält. Förutom de inbyggda fälten ovan är anpassade fält också tillgängliga som *field_name, till exempel för ett anpassat fält #rating, använd namnet: *rating
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -219,17 +219,17 @@ Högsta antalet resultat att visa. Standard: alla
 .INDENT 0.0
 .TP
 .B \-\-line\-width, \-w
-Största bredd på en enskild rad i utmatning. Standardinställningen är att upptäcka skärmstorlek.
+Största tillåtna radbredd i utmatningen. Som standard bestäms bredden automatiskt utifrån skärmstorleken.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-prefix
-Prefixet för alla sökvägar. Standard är den absoluta sökvägen till biblioteksmappen.
+Prefix för alla filsökvägar, som ersätter sökvägen till biblioteksmappen. Som standard används den absoluta sökvägen till biblioteksmappen. Ignoreras vid anslutning till en calibre\-server.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-search, \-s
-Filtrera resultat efter sökförfrågan. För information om sökformatet, se sökrelaterad dokumentation i användarmanualen. Standard är att inte filtrera.
+Filtrera resultaten med sökfrågan. Sökfrågornas format beskrivs i avsnittet om sökning i användarhandboken. Som standard filtreras inte resultaten.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -239,22 +239,22 @@ Sträng som används för att separera fält. Standard är blanksteg.
 .INDENT 0.0
 .TP
 .B \-\-sort\-by
-Fältet som resultaten ska sorteras efter. Du kan ange flera fält genom att separera dem med kommatecken. Tillgängliga fält: author_sort, authors, comments, cover, formats, identifiers, isbn, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, template, timestamp, title, uuid Standard: id. Utöver de inbyggda fälten ovan finns även anpassade fält tillgängliga som *field_name, till exempel för ett anpassat fält #rating, använd namnet: *rating
+Fältet som resultaten ska sorteras efter. Du kan ange flera fält genom att separera dem med kommatecken. Tillgängliga fält: author_sort, authors, comments, cover, formats, identifiers, languages, last_modified, pubdate, publisher, rating, series, series_index, size, tags, timestamp, title, title_sort, uuid Standard: id. Utöver de inbyggda fälten ovan finns även anpassade fält tillgängliga som *field_name, till exempel för ett anpassat fält #rating, använd namnet: *rating
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-template
-Mallen som ska köras om \fB\(dq\fPtemplate\fB\(dq\fP finns i fältlistan. Observera att mallar ignoreras när du ansluter till en calibre\-server. Standard: Ingen
+Mallen som ska köras om \fB\(dq\fPtemplate\fB\(dq\fP eller \fB\(dq\fPall\fB\(dq\fP finns i fältlistan. Alternativet kräver en sökväg till ett lokalt bibliotek. Om det används vid anslutning till en calibre\-server avslutas kommandot med ett fel. Standardvärdet är None.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-template_file, \-t
-Sökväg till en fil som innehåller mallen som ska köras om \fB\(dq\fPtemplate\fB\(dq\fP finns i fältlistan. Standard: Ingen
+Sökväg till en fil med mallen som ska köras om \fB\(dq\fPtemplate\fB\(dq\fP eller \fB\(dq\fPall\fB\(dq\fP finns i fältlistan. Alternativet kräver en sökväg till ett lokalt bibliotek. Om det används vid anslutning till en calibre\-server avslutas kommandot med ett fel. Standardvärdet är None.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-template_heading
-Rubrik till mallkolumnen. Standard: template. Det här alternativet ignoreras om alternativet \fB\-\-for\-machine\fP är inställt
+Rubrik för mallkolumnen. Standardvärdet är template. Det här alternativet ignoreras om du anger \fB\-\-for\-machine\fP
 .UNINDENT
 .SH ADD
 .INDENT 0.0
@@ -266,34 +266,36 @@ calibredb add [options] file1 file2 file3 ...
 .UNINDENT
 .UNINDENT
 .sp
-Lägg till de angivna filerna som böcker i databasen. Du kan även ange mappar, se
-mapprelaterade alternativ nedan.
+Lägg till de angivna filerna som böcker i databasen. Du kan också ange mappar.
+Se alternativen för mappar nedan. Alternativ som anger metadata, till exempel
+\fB\-\-title\fP, \fB\-\-authors\fP, \fB\-\-tags\fP och \fB\-\-languages\fP, ignoreras för böcker som läggs till
+från mappar. Ange de enskilda filerna om du vill ange metadata.
 .sp
 När du skickar argument som innehåller blanksteg till calibredb ska du omge argumenten med citattecken. Till exempel: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-authors, \-a
-Ange författarna för den tillagda boken eller de tillagda böckerna
+Ange författare för de böcker som läggs till
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-automerge, \-m
-Om böcker med liknande titlar och författare hittas, slå samman de inkommande formaten (filer) automatiskt med befintliga bokposter. Värdet \fB\(dq\fPignore\fB\(dq\fP betyder att dubblettformat ignoreras. Värdet \fB\(dq\fPoverwrite\fB\(dq\fP betyder att dubblettformat i biblioteket skrivs över med de nyligen tillagda filerna. Värdet \fB\(dq\fPnew_record\fB\(dq\fP betyder att dubblettformat placeras i en ny bokpost.
+Slå automatiskt samman inkommande format (filer) med befintliga bokposter om böcker med liknande titlar och författare hittas. Med ”ignore” ignoreras format som redan finns. Med ”overwrite” ersätts befintliga format i biblioteket med de nya filerna. Med ”new_record” skapas en ny bokpost med samtliga inkommande format om minst ett av dem redan finns i den matchande bokposten. De format som saknas i den befintliga posten läggs även till där.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-cover, \-c
-Sökväg till omslaget att använda för den tillagda boken
+Sökväg till omslaget för boken som läggs till
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-duplicates, \-d
-Lägg till böcker i databasen även om de redan finns. Jämförelse görs baserat på boktitlar och författare. Observera att alternativet \fB\-\-automerge\fP har företräde.
+Lägg till böcker i databasen även om de redan finns där. Böckerna jämförs utifrån titel och författare. Alternativet \fB\-\-automerge\fP har företräde.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-empty, \-e
-Lägg till en tom bok (en bok utan format)
+Lägg till en tom bok (en bok utan format). En ny bokpost skapas alltid, även om det redan finns en bok med samma titel och författare. Alternativen \fB\-\-duplicates\fP och \fB\-\-automerge\fP har ingen effekt när du använder \fB\-\-empty\fP\&.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -303,50 +305,50 @@ Ange identifierare för den här boken, t.ex. \-I asin:XXX \-I isbn:YYY
 .INDENT 0.0
 .TP
 .B \-\-isbn, \-i
-Ange ISBN för den tillagda boken eller de tillagda böckerna
+Ange ISBN för de böcker som läggs till
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-languages, \-l
-En kommaseparerad lista med språk (bäst att använda ISO639\-språkkoder, även om vissa språknamn kanske också känns igen)
+En kommaseparerad lista med språk. Använd helst språkkoder enligt ISO 639, även om vissa språknamn också kan kännas igen.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-series, \-s
-Ange serie för den tillagda boken eller de tillagda böckerna
+Ange serie för de böcker som läggs till. Om du utelämnar \fB\-\-series\-index\fP får böckerna serienumret 1, som ersätter eventuella serienummer i filerna.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-series\-index, \-S
-Ange serienummer för den tillagda boken eller de tillagda böckerna
+Ange serienummer för de böcker som läggs till. För att alternativet ska få effekt måste du också ange \fB\-\-series\fP även om filen redan innehåller ett serienamn.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-tags, \-T
-Ange taggar i den tillagda boken eller de tillagda böckerna
+Ange taggar för de böcker som läggs till
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-title, \-t
-Ange titel för den tillagda boken eller de tillagda böckerna
+Ange titel för de böcker som läggs till
 .UNINDENT
 .SS LÄGGA TILL FRÅN MAPPAR
 .sp
-Alternativ för att anpassa tilläggning av böcker från mappar. Som standard läggs endast filer som har ändelser av kända e\-boksfiltyper till.
+Alternativ som styr hur böcker läggs till från mappar. Som standard läggs bara filer med filändelser för kända e\-boksformat till.
 .INDENT 0.0
 .TP
 .B \-\-add
-Ett filnamnsmönster (glob), filer som matchar det här mönstret kommer att läggas till vid skanning av mappar efter filer, även om de inte är av en känd e\-boksfiltyp. Kan anges flera gånger för flera mönster.
+Lägg till filer vars namn matchar det angivna globmönstret när mappar genomsöks, även om filtypen inte är ett känt e\-boksformat. Ange alternativet flera gånger för att använda flera mönster.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-ignore
-Ett filnamnsmönster (glob), filer som matchar det här mönstret ignoreras vid skanning av mappar efter filer. Kan anges flera gånger för flera mönster. Till exempel: *.pdf ignorerar alla PDF\-filer
+Ignorera filer vars namn matchar det angivna globmönstret när mappar genomsöks. Ange alternativet flera gånger för att använda flera mönster. Med *.pdf ignoreras till exempel alla PDF\-filer.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-one\-book\-per\-directory, \-1
-Antag att varje mapp endast har en enda logisk bok och att alla filer i den är olika e\-boksformat av den boken
+Utgå från att varje mapp innehåller en enda bok och att filerna i mappen är olika e\-boksformat av samma bok
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -436,17 +438,19 @@ calibredb set_metadata [options] book_id [/path/to/metadata.opf]
 .UNINDENT
 .UNINDENT
 .sp
-Ställ in metadata som lagras i calibre\-databasen för den bok som identifieras med
-book_id från OPF\-filen metadata.opf. book_id är ett bok\-id\-nummer från
-sökkommandot. Du kan få en snabb känsla för OPF\-formatet genom att använda
-omkopplaren \-\-as\-opf till kommandot show_metadata. Du kan också ställa in metadata för
-enskilda fält med flaggan \-\-field. Om du använder flaggan \-\-field behöver du inte ange en OPF\-fil.
+Uppdatera metadata i calibres databas med uppgifter från OPF\-filen
+metadata.opf. Ange bokens id som book_id. Du hittar det med kommandot
+search. Prova kommandot show_metadata med alternativet \fB\-\-as\-opf\fP för att
+se hur OPF\-formatet ser ut. Om du använder \fB\-\-field\fP för att ange metadata
+för enskilda fält behöver du inte ange någon OPF\-fil. Om du anger både
+\fB\-\-field\fP och en OPF\-fil används först metadata från filen. Därefter
+ersätts värdena i de fält som du har angett.
 .sp
 När du skickar argument som innehåller blanksteg till calibredb ska du omge argumenten med citattecken. Till exempel: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-field, \-f
-Fältet som ska anges. Formatet är field_name:value, till exempel: \fB\-\-field\fP tags:tag1,tag2. Använd \fB\-\-list\-fields\fP för att få en lista över alla fältnamn. Du kan ange alternativet flera gånger för att ställa in flera fält. Observera att du för språk måste använda ISO 639\-språkkoder (t.ex. en för engelska och fr för franska). För identifierare är syntaxen \fB\-\-field\fP identifiers:isbn:XXXX,doi:YYYYY. För booleska fält (ja/nej) använder du true och false eller yes och no.
+Fältet som ska anges. Använd formatet field_name:value, till exempel \fB\-\-field\fP tags:tag1,tag2. Använd \fB\-\-list\-fields\fP för att visa alla fältnamn. Du kan ange alternativet flera gånger för att ställa in flera fält. För språk måste du använda språkkoder enligt ISO 639, till exempel en eller eng för engelska och fr eller fra för franska. För identifierare är syntaxen \fB\-\-field\fP identifiers:isbn:XXXX,doi:YYYYY. För booleska fält (ja/nej) använder du true och false eller yes och no. För betygsfält anger du antalet stjärnor från 0 till 5. Observera att kommandot set_custom använder en annan skala.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -463,10 +467,13 @@ calibredb export [options] ids
 .UNINDENT
 .UNINDENT
 .sp
-Exportera böckerna som anges av identifierare (en kommaseparerad lista) till filsystemet.
-Exporten sparar alla format av boken, dess omslag och metadata (i
-en OPF\-fil). Eventuella extra datafiler som är kopplade till boken sparas också.
-Du kan få id\-nummer från sökkommandot.
+Exportera de angivna böckerna till filsystemet. Ange en kommaseparerad lista
+med bok\-id som ids. För varje bok sparas alla format, omslaget, metadata
+(i en OPF\-fil) och eventuella extra datafiler. Använd kommandot search för
+att ta reda på böckernas id. Om filnamnsmallen ger samma sökväg för flera
+böcker skriver de filer som exporteras senare över de tidigare filerna.
+Det kan till exempel hända när tecken utanför det engelska alfabetet
+omvandlas till ASCII. Ta med {id} i mallen för att undvika detta.
 .sp
 När du skickar argument som innehåller blanksteg till calibredb ska du omge argumenten med citattecken. Till exempel: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -502,7 +509,7 @@ Normalt kommer calibre att skriva metadata i en separat OPF\-fil tillsammans med
 .INDENT 0.0
 .TP
 .B \-\-formats
-Kommaseparerad lista med format att spara för varje bok. Som standard sparas alla tillgängliga format.
+Kommaseparerad lista över format som ska sparas för varje bok. Som standard sparas alla tillgängliga format. Format som boken saknar hoppas över. Ingen konvertering görs. Omslag, metadata och extra filer sparas även om boken inte finns i något av de angivna formaten.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -517,7 +524,7 @@ Ersätt blanktecken med understreck.
 .INDENT 0.0
 .TP
 .B \-\-single\-dir
-Exportera alla böcker till en enda mapp
+Exportera alla böcker till en enda mapp. Eventuella datafiler som hör till en bok sparas i en undermapp med samma namn som bokfilerna.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -553,18 +560,18 @@ Exportera en katalog i det format som anges av filändelsen i path/to/destinatio
 Alternativen styr hur poster visas i den genererade katalogen.
 Olika katalogformat stöder olika uppsättningar alternativ. För att
 se de olika alternativen anger du utmatningsfilens namn och sedan
-alternativet \-\-help.
+alternativet \fB\-\-help\fP\&.
 .sp
 När du skickar argument som innehåller blanksteg till calibredb ska du omge argumenten med citattecken. Till exempel: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-ids, \-i
-Kommaseparerad lista över databas\-ID:n som ska ingå i katalogen. Om listan anges ignoreras \fB\-\-search\fP\&. Standard: alla
+Kommaseparerad lista över databas\-id för de böcker som ska ingå i katalogen. Om du anger en lista ignoreras alternativet \fB\-\-search\fP Standard: alla
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-search, \-s
-Filtrera resultat efter sökförfrågan. För information om sökformatet, se sökrelaterad dokumentation i användarmanualen. Standard: Ingen filtrering
+Filtrera resultaten med sökfrågan. Sökfrågornas format beskrivs i avsnittet om sökning i användarhandboken. Standard: ingen filtrering
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -595,37 +602,37 @@ Regex som beskriver taggar som ska exkluderas som genrer. Standard: \fB\(aq\fP[.
 .INDENT 0.0
 .TP
 .B \-\-exclusion\-rules
-Anger de regler som används för att exkludera böcker från den genererade katalogen. Modellen för en undantagsregel är antingen (\fB\(aq\fP<rule name>\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fP<comma\-separated list of tags>\fB\(aq\fP) eller (\fB\(aq\fP<rule name>\fB\(aq\fP,\fB\(aq\fP<custom column>\fB\(aq\fP,\fB\(aq\fP<pattern>\fB\(aq\fP). Till exempel: ((\fB\(aq\fPArchived books\fB\(aq\fP,\fB\(aq\fP#status\fB\(aq\fP,\fB\(aq\fPArchived\fB\(aq\fP),) exkluderar en bok med värdet \fB\(aq\fPArchived\fB\(aq\fP i den anpassade kolumnen \fB\(aq\fPstatus\fB\(aq\fP\&. När flera regler har definierats tillämpas alla regler. Standard:  \fB\(dq\fP((\fB\(aq\fPCatalogs\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fPCatalog\fB\(aq\fP),)\fB\(dq\fP Gäller: AZW3\-, EPUB\-, MOBI\-utmatningsformat
+Ange regler för vilka böcker som ska uteslutas ur den genererade katalogen. En uteslutningsregel har något av följande format: (\fB\(aq\fP<rule name>\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fP<comma\-separated list of tags>\fB\(aq\fP) eller (\fB\(aq\fP<rule name>\fB\(aq\fP,\fB\(aq\fP<custom column>\fB\(aq\fP,\fB\(aq\fP<pattern>\fB\(aq\fP). Exempel på en regel: ((\fB\(aq\fPArchived books\fB\(aq\fP,\fB\(aq\fP#status\fB\(aq\fP,\fB\(aq\fP^Archived$\fB\(aq\fP),) Den utesluter böcker med värdet \fB\(aq\fPArchived\fB\(aq\fP i den anpassade kolumnen \fB\(aq\fPstatus\fB\(aq\fP\&. För anpassade kolumner är mönstret ett reguljärt uttryck som inte skiljer mellan stora och små bokstäver och som kan matcha en del av värdet. Mönstret \fB\(aq\fPArchived\fB\(aq\fP skulle därför även matcha \fB\(aq\fPNot archived\fB\(aq\fP\&. Om flera regler anges tillämpas alla. Standardvärde: \fB\(dq\fP((\fB\(aq\fPCatalogs\fB\(aq\fP,\fB\(aq\fPTags\fB\(aq\fP,\fB\(aq\fPCatalog\fB\(aq\fP),)\fB\(dq\fP Gäller utmatningsformaten AZW3, EPUB och MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-authors
-Inkludera sektionen \fB\(aq\fPFörfattare\fB\(aq\fP i katalogen. Standard: \fB\(aq\fPFalse\fB\(aq\fP Gäller: AZW3\-, EPUB\-, MOBI\-utmatningsformat
+Ta med avsnittet ”Författare” i katalogen. Om inga avsnitt anges med alternativen tas alla avsnitt med. Om du bara vill ta med vissa avsnitt anger du alternativen för just dem. Standard: \fB\(aq\fPFalse\fB\(aq\fP Gäller för utdataformaten AZW3, EPUB och MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-descriptions
-Inkludera sektionen \fB\(aq\fPBeskrivningar\fB\(aq\fP i katalogen. Standard: \fB\(aq\fPFalse\fB\(aq\fP Gäller: AZW3\-, EPUB\-, MOBI\-utmatningsformat
+Ta med avsnittet ”Beskrivningar” i katalogen. Om inga avsnitt anges med alternativen tas alla avsnitt med. Om du bara vill ta med vissa avsnitt anger du alternativen för just dem. Standard: \fB\(aq\fPFalse\fB\(aq\fP Gäller för utdataformaten AZW3, EPUB och MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-genres
-Inkludera sektionen \fB\(aq\fPGenrer\fB\(aq\fP i katalogen. Standard: \fB\(aq\fPFalse\fB\(aq\fP Gäller: AZW3\-, EPUB\-, MOBI\-utmatningsformat
+Ta med avsnittet ”Genrer” i katalogen. Om inga avsnitt anges med alternativen tas alla avsnitt med. Om du bara vill ta med vissa avsnitt anger du alternativen för just dem. Standard: \fB\(aq\fPFalse\fB\(aq\fP Gäller för utdataformaten AZW3, EPUB och MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-recently\-added
-Inkludera sektionen \fB\(aq\fPNyligen tillagda\fB\(aq\fP i katalogen. Standard: \fB\(aq\fPFalse\fB\(aq\fP Gäller: AZW3\-, EPUB\-, MOBI\-utmatningsformat
+Ta med avsnittet ”Nyligen tillagda” i katalogen. Om inga avsnitt anges med alternativen tas alla avsnitt med. Om du bara vill ta med vissa avsnitt anger du alternativen för just dem. Standard: \fB\(aq\fPFalse\fB\(aq\fP Gäller för utdataformaten AZW3, EPUB och MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-series
-Inkludera sektionen \fB\(aq\fPSerier\fB\(aq\fP i katalogen. Standard: \fB\(aq\fPFalse\fB\(aq\fP  Gäller: AZW3\-, EPUB\-, MOBI\-utmatningsformat
+Ta med avsnittet ”Serier” i katalogen. Om inga avsnitt anges med alternativen tas alla avsnitt med. Om du bara vill ta med vissa avsnitt anger du alternativen för just dem. Standard: \fB\(aq\fPFalse\fB\(aq\fP Gäller för utdataformaten AZW3, EPUB och MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-generate\-titles
-Inkludera sektionen \fB\(aq\fPTitlar\fB\(aq\fP i katalogen. Standard: \fB\(aq\fPFalse\fB\(aq\fP  Gäller: AZW3\-, EPUB\-, MOBI\-utmatningsformat
+Ta med avsnittet ”Titlar” i katalogen. Om inga avsnitt anges med alternativen tas alla avsnitt med. Om du bara vill ta med vissa avsnitt anger du alternativen för just dem. Standard: \fB\(aq\fPFalse\fB\(aq\fP Gäller för utdataformaten AZW3, EPUB och MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -660,12 +667,12 @@ Använd en namngiven förinställning som skapats med katalogbyggaren i det graf
 .INDENT 0.0
 .TP
 .B \-\-thumb\-width
-Riktvärde för storleken (i tum) på bokomslag i katalogen. Intervall: 1.0 \- 2.0 Standard: \fB\(aq\fP1.0\fB\(aq\fP Gäller: AZW3\-, EPUB\-, MOBI\-utmatningsformat
+Riktvärde för bokomslagens storlek i katalogen, i tum. Intervall: 1.0–3.0 Standard: \fB\(aq\fP1.0\fB\(aq\fP Gäller för utdataformaten AZW3, EPUB och MOBI
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-use\-existing\-cover
-Ersätt befintliga omslag när du skapar katalog.  Standard: \fB\(aq\fPFalse\fB\(aq\fP  Gäller: AZW3\-, EPUB\-, MOBI\-utmatningsformat
+Återanvänd omslaget från en matchande katalog i biblioteket. Skapa ett nytt omslag om inget befintligt omslag hittas. Standard: \fB\(aq\fPFalse\fB\(aq\fP Gäller för utdataformaten AZW3, EPUB och MOBI
 .UNINDENT
 .SH SAVED_SEARCHES
 .INDENT 0.0
@@ -677,21 +684,47 @@ calibredb saved_searches [options] [list|add|remove]
 .UNINDENT
 .UNINDENT
 .sp
-Hantera de sparade sökningarna i den här databasen.
-Om du försöker lägga till en sökfråga med ett namn som redan finns
-ersätts den befintliga sökningen.
+Hantera sökningarna som har sparats i den här databasen.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Syntax för att lista, vilket är standardåtgärden:
+.EX
+calibredb saved_searches list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBsaved_searches\fP list
+Lista de sparade sökningarna. Detta är standardåtgärden.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Syntax för att lägga till:
+.EX
+calibredb saved_searches add search_name search_expression
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBsaved_searches\fP add search_name search_expression
+Lägg till en sparad sökning med det angivna uttrycket. Om det redan finns en
+sparad sökning med samma namn ersätts den. Sätt sökuttrycket inom
+citattecken om det innehåller mellanslag, som i följande exempel:
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Syntax för att ta bort:
+.EX
+calibredb saved_searches add pick \(aqtitle:Amber or title:Blue\(aq
+.EE
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBsaved_searches\fP remove search_name
+.EX
+calibredb saved_searches remove search_name
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Ta bort den sparade sökningen.
 .sp
 När du skickar argument som innehåller blanksteg till calibredb ska du omge argumenten med citattecken. Till exempel: \(dq/some path/with spaces\(dq
 .SH ADD_CUSTOM_COLUMN
@@ -704,20 +737,22 @@ calibredb add_custom_column [options] label name datatype
 .UNINDENT
 .UNINDENT
 .sp
-Skapa en anpassad kolumn. label är det maskinvänliga namnet på kolumnen. Får
-inte innehålla blanksteg eller kolon. name är det människovänliga namnet på kolumnen.
-datatype är en av: bool, comments, composite, datetime, enumeration, float, int, rating, series, text
+Skapa en anpassad kolumn. label är kolumnens interna namn. Det måste börja
+med en bokstav och får bara innehålla små bokstäver, siffror och
+understreck. Det får inte sluta med _index.
+name är namnet som visas för användaren och kan innehålla mellanslag.
+Ange ett av följande värden för datatype: bool, comments, composite, datetime, enumeration, float, int, rating, series, text
 .sp
 När du skickar argument som innehåller blanksteg till calibredb ska du omge argumenten med citattecken. Till exempel: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-display
-En uppslagstabell med alternativ för att anpassa hur data i den här kolumnen ska tolkas. Det här är en JSON\-sträng. För uppräkningskolumner, använd \fB\-\-display\fP\fB\(dq\fP{\e \fB\(dq\fPenum_values\e \fB\(dq\fP:[\e \fB\(dq\fPval1\e \fB\(dq\fP, \e \fB\(dq\fPval2\e \fB\(dq\fP]}\fB\(dq\fP Variabeln display kan innehålla många alternativ. Alternativen per kolumntyp är: composite: composite_template, composite_sort, make_category,contains_html, use_decorations datetime: date_format enumeration: enum_values, enum_colors, use_decorations int, float: number_format text: is_names, use_decorations  Det bästa sättet att hitta giltiga kombinationer är att skapa en anpassad kolumn av lämplig typ i gränssnittet och sedan titta på OPF\-säkerhetskopian för en bok (se till att en ny OPF har skapats sedan kolumnen lades till). I OPF\-filen ser du JSON\-värdet för \fB\(dq\fPdisplay\fB\(dq\fP för den nya kolumnen.
+En uppslagstabell med alternativ för att anpassa hur data i den här kolumnen ska tolkas. Det här är en JSON\-sträng. För uppräkningskolumner, använd \fB\-\-display=\(dq{\e\(dqenum_values\e\(dq:[\e\(dqval1\e\(dq, \e\(dqval2\e\(dq]}\(dq\fP Variabeln display kan innehålla många alternativ. Alternativen per kolumntyp är: composite: composite_template, composite_sort, make_category,contains_html, use_decorations datetime: date_format enumeration: enum_values, enum_colors, use_decorations int, float: number_format text: is_names, use_decorations  Det bästa sättet att hitta giltiga kombinationer är att skapa en anpassad kolumn av lämplig typ i gränssnittet och sedan titta på OPF\-säkerhetskopian för en bok (se till att en ny OPF har skapats sedan kolumnen lades till). I OPF\-filen ser du JSON\-värdet för \fB\(dq\fPdisplay\fB\(dq\fP för den nya kolumnen.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-is\-multiple
-Den här kolumnen lagrar taggliknande data (dvs. flera kommaseparerade värden). Gäller endast om datatypen är text.
+Kolumnen lagrar data på samma sätt som taggar, alltså flera kommaseparerade värden. Gäller bara om datatype är text eller composite. I textkolumner där is_names har angetts i \fB\-\-display\fP avgränsas värdena i stället med &, precis som för författare.
 .UNINDENT
 .SH CUSTOM_COLUMNS
 .INDENT 0.0
@@ -766,10 +801,17 @@ calibredb set_custom [options] column id value
 .UNINDENT
 .UNINDENT
 .sp
-Ange värdet i en anpassad kolumn för boken som identifieras av id.
-Du kan få en lista med ID:n med kommandot search.
-Du kan få en lista med anpassade kolumnnamn med
-kommandot custom_columns.
+Ange värdet i en anpassad kolumn för boken med angivet id. Kommandot search
+listar bok\-id och kommandot custom_columns visar namnen på de anpassade
+kolumnerna. För betygskolumner anges antalet halva stjärnor med ett tal från
+0 till 10. Ange till exempel 6 för tre stjärnor. Kommandot set_metadata
+använder däremot antalet stjärnor på en skala från 0 till 5.
+Om kolumnen innehåller flera värden avgränsar du dem med kommatecken.
+I kolumner för namn, till exempel författare, använder du & som avgränsare.
+I seriekolumner kan du ange serienumret inom hakparenteser efter seriens
+namn, till exempel \(dqSeriens namn [5]\(dq. Om du utelämnar numret beräknas det
+utifrån inställningarna för serienumrering. Serienumret kan därför ändras
+om du anger samma serie igen.
 .sp
 När du skickar argument som innehåller blanksteg till calibredb ska du omge argumenten med citattecken. Till exempel: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -787,18 +829,23 @@ calibredb restore_database [options]
 .UNINDENT
 .UNINDENT
 .sp
-Återställ den här databasen från metadata som lagras i OPF\-filer i varje
-mapp i calibre\-biblioteket. Det är användbart om filen metadata.db har
+Återställ databasen med hjälp av metadata från OPF\-filerna i respektive
+bokmapp i calibre\-biblioteket. Det är användbart om filen metadata.db har
 skadats.
 .sp
-VARNING: Det här kommandot återskapar databasen fullständigt. Du förlorar
-alla sparade sökningar, användarkategorier, metadatakopplingar, sparade
-konverteringsinställningar för enskilda böcker och anpassade recept.
-Återställd metadata är bara så korrekt som innehållet i OPF\-filerna.
+VARNING: Kommandot bygger om hela databasen. Alla sparade
+konverteringsinställningar för enskilda böcker och alla anpassade recept
+går förlorade. Biblioteksinställningar som sparade sökningar, användarkategorier
+och metadatakopplingar återställs från filen metadata_db_prefs_backup.json
+i biblioteksmappen. calibre uppdaterar filen när programmet avslutas.
+Ändringar som gjorts efter den senaste säkerhetskopieringen går förlorade.
+Om det inte finns någon användbar säkerhetskopia går alla dessa inställningar
+förlorade. De metadata som återställs är bara så tillförlitliga som
+uppgifterna i OPF\-filerna.
 .sp
 Avslutningsstatusen är 0 om återställningen lyckades, 1 om den misslyckades
-helt och 2 om databasen återställdes men vissa böcker eller andra data
-inte kunde återställas.
+helt och 2 om databasen återställdes men vissa böcker eller andra data inte
+kunde återställas.
 .sp
 När du skickar argument som innehåller blanksteg till calibredb ska du omge argumenten med citattecken. Till exempel: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -816,7 +863,10 @@ calibredb check_library [options]
 .UNINDENT
 .UNINDENT
 .sp
-Utför kontroller av filsystemet som representerar ett bibliotek. Rapporterna är invalid_titles, extra_titles, invalid_authors, extra_authors, missing_formats, extra_formats, extra_files, missing_covers, extra_covers, malformed_formats, malformed_paths, failed_folders
+Kontrollera bibliotekets filer och mappar. Tillgängliga rapporter är invalid_titles, extra_titles, invalid_authors, extra_authors, missing_formats, extra_formats, extra_files, missing_covers, extra_covers, malformed_formats, malformed_paths, failed_folders
+.sp
+Före kontrollen komprimeras databaserna för biblioteket och anteckningarna.
+Det kan ta en stund för stora bibliotek.
 .sp
 När du skickar argument som innehåller blanksteg till calibredb ska du omge argumenten med citattecken. Till exempel: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -827,12 +877,12 @@ Utmatning i CSV
 .INDENT 0.0
 .TP
 .B \-\-ignore_extensions, \-e
-Kommaseparerad lista över filändelser att ignorera. Standard: alla
+Kommaseparerad lista över filändelser att ignorera. Som standard ignoreras inga ytterligare filändelser
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-ignore_names, \-n
-Kommaseparerad lista över namn att ignorera. Standard: Alla
+Kommaseparerad lista över filnamn att ignorera. Som standard ignoreras inga ytterligare filnamn
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -842,7 +892,7 @@ Kommaseparerad lista över rapporter. Standard: Alla
 .INDENT 0.0
 .TP
 .B \-\-vacuum\-fts\-db
-Komprimera databasen för fulltextsökning. Detta kan vara mycket långsamt och minneskrävande, beroende på databasens storlek.
+Komprimera databasen för fulltextsökning. Beroende på databasens storlek kan det ta lång tid och kräva mycket minne.
 .UNINDENT
 .SH LIST_CATEGORIES
 .INDENT 0.0
@@ -854,14 +904,15 @@ calibredb list_categories [options]
 .UNINDENT
 .UNINDENT
 .sp
-Skapa en rapport om kategoriinformationen i databasen.
-Informationen motsvarar vad som visas i taggbläddraren.
+Skapa en rapport om kategorierna i databasen. Informationen motsvarar det
+som visas i taggbläddraren, med undantag för användarkategorier och sparade
+sökningar. Lista sparade sökningar med kommandot saved_searches.
 .sp
 När du skickar argument som innehåller blanksteg till calibredb ska du omge argumenten med citattecken. Till exempel: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-categories, \-r
-Kommaseparerad lista över kategoriuppslagsnamn. Standard: Alla
+Kommaseparerad lista över kategoriernas uppslagsnamn. Användarkategorier och sparade sökningar stöds inte. Standard: alla kategorier som stöds
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -881,7 +932,7 @@ Mata endast ut antalet poster i en kategori i stället för antalet per post ino
 .INDENT 0.0
 .TP
 .B \-\-width, \-w
-Största bredd på en enskild rad i utmatning. Standardinställningen är att upptäcka skärmstorlek.
+Största tillåtna radbredd i utmatningen. Som standard bestäms bredden automatiskt utifrån skärmstorleken.
 .UNINDENT
 .SH BACKUP_METADATA
 .INDENT 0.0
@@ -893,18 +944,21 @@ calibredb backup_metadata [options]
 .UNINDENT
 .UNINDENT
 .sp
-Säkerhetskopiera metadata från databasen till separata OPF\-filer i varje
-bokmapp. Det sker normalt automatiskt, men du kan köra det här
-kommandot med alternativet \-\-all för att tvinga fram nya OPF\-filer.
+Säkerhetskopiera metadata från databasen till en separat OPF\-fil i varje
+boks mapp. Detta sker normalt automatiskt, men med alternativet \fB\-\-all\fP kan
+du köra kommandot för att tvinga fram nya OPF\-filer för alla böcker.
 .sp
-Det behövs normalt inte, eftersom OPF\-filerna säkerhetskopieras
-automatiskt varje gång metadata ändras.
+Det är sällan nödvändigt eftersom OPF\-filerna uppdateras automatiskt varje
+gång metadata ändras.
+.sp
+Om OPF\-filen inte kan skrivas för någon bok behandlas de återstående
+böckerna ändå och kommandot avslutas med en statuskod som inte är noll.
 .sp
 När du skickar argument som innehåller blanksteg till calibredb ska du omge argumenten med citattecken. Till exempel: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-all
-Normalt fungerar det här kommandot endast på böcker som har inaktuella OPF\-filer. Det här alternativet gör att det fungerar på alla böcker.
+Normalt bearbetas bara böcker med inaktuella OPF\-filer. Med det här alternativet bearbetas alla böcker.
 .UNINDENT
 .SH CLONE
 .INDENT 0.0
@@ -932,19 +986,25 @@ calibredb embed_metadata [options] book_id
 .UNINDENT
 .UNINDENT
 .sp
-Uppdatera metadata i själva bokfilerna som är lagrade i calibre\-biblioteket från
-metadata i calibre\-databasen. Normalt uppdateras metadata endast vid
-export av filer från calibre, det här kommandot är användbart om du vill att filerna ska
-uppdateras på plats. Observera att olika filformat stöder olika mängder
-metadata. Du kan använda specialvärdet \(aqall\(aq för book_id för att uppdatera metadata
-i alla böcker. Du kan också ange många bokidentifierare åtskilda med blanksteg och id\-intervall
-åtskilda med bindestreck. Till exempel: calibredb \fBembed_metadata\fP 1 2 10\-15 23
+Uppdatera metadata i själva bokfilerna i calibre\-biblioteket med metadata
+från calibres databas. Normalt uppdateras filernas metadata först när
+filerna exporteras från calibre. Använd det här kommandot för att uppdatera
+dem direkt i biblioteket. Olika filformat stöder olika mycket metadata.
+Ange specialvärdet \(aqall\(aq för book_id för att uppdatera alla böckers metadata.
+Du kan också ange flera bok\-id:n åtskilda med mellanslag och id\-intervall
+med bindestreck. Den övre gränsen i ett intervall ingår inte. Till exempel
+behandlar calibredb \fBembed_metadata\fP 1 2 10\-15 23 böckerna med id 1, 2, 10 till
+och med 14 samt 23. Ange 10\-16 om även id 15 ska ingå.
+.sp
+Meddelandet ”Bearbetat” visas för varje bok, även om ingen av bokens
+filer kunde uppdateras. Det kan till exempel hända när calibre inte kan
+skriva metadata i något av bokens format.
 .sp
 När du skickar argument som innehåller blanksteg till calibredb ska du omge argumenten med citattecken. Till exempel: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-only\-formats, \-f
-Uppdatera endast metadata i filer med det angivna formatet. Ange alternativet flera gånger för flera format. Som standard uppdateras alla format.
+Uppdatera bara metadata i filer med det angivna formatet. Ange alternativet flera gånger för att välja flera format. Som standard uppdateras alla format som calibre kan skriva metadata till. Övriga format lämnas oförändrade utan något meddelande.
 .UNINDENT
 .SH SEARCH
 .INDENT 0.0
@@ -956,12 +1016,19 @@ calibredb search [options] sökuttryck
 .UNINDENT
 .UNINDENT
 .sp
-Sök i biblioteket efter den angivna söktermen och returnera en kommaseparerad
-lista med bokidentifierare som matchar sökuttrycket. Utmatningsformatet är användbart
-som inmatning till andra kommandon som accepterar en lista med identifierare.
+Sök i biblioteket och returnera en kommaseparerad lista med id:n för de
+böcker som matchar sökuttrycket. Resultatet kan användas som indata till
+andra kommandon som tar emot en lista med id:n.
 .sp
-Sökuttrycket kan vara vad som helst från calibres kraftfulla sökfrågespråk,
-till exempel: calibredb \fBsearch\fP author:asimov \(aqtitle:\(dqi robot\(dq\(aq
+Du kan använda hela calibres sökspråk i uttrycket, till exempel:
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb search author:asimov \(aqtitle:\(dqi robot\(dq\(aq
+.EE
+.UNINDENT
+.UNINDENT
 .sp
 När du skickar argument som innehåller blanksteg till calibredb ska du omge argumenten med citattecken. Till exempel: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -979,31 +1046,55 @@ calibredb fts_index [options] enable/disable/status/reindex
 .UNINDENT
 .UNINDENT
 .sp
-Styr indexeringsprocessen för fulltextsökning.
+Styr indexeringen för fulltextsökning.
 .INDENT 0.0
-.TP
-.B enable
-Aktiverar FTS\-indexering för det här biblioteket
-.TP
-.B disable
-Inaktiverar FTS\-indexering för det här biblioteket
-.TP
-.B status
-Visar aktuell indexeringsstatus
-.TP
-.B reindex
-Kan användas för att återindexera antingen vissa böcker eller
-hela biblioteket. För att återindexera vissa böcker,
-ange bok\-ID:n som ytterligare argument efter
-kommandot reindex. Om inga bokidentifierare anges
-återindexeras hela biblioteket.
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index enable
+.EE
 .UNINDENT
+.UNINDENT
+.sp
+Aktivera indexering för fulltextsökning i det här biblioteket.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index disable
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Inaktivera indexering för fulltextsökning i det här biblioteket.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index status
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Visa aktuell indexeringsstatus.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index reindex [book_id ...]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Indexera om vissa böcker eller hela biblioteket. Ange böckernas id som
+ytterligare argument efter kommandot reindex för att indexera om enskilda
+böcker. Om du inte anger några bok\-id indexeras hela biblioteket om.
 .sp
 När du skickar argument som innehåller blanksteg till calibredb ska du omge argumenten med citattecken. Till exempel: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-indexing\-speed
-Indexeringshastigheten. Använd fast för snabb indexering som använder datorns alla resurser och slow för mindre resurskrävande indexering. Observera att hastigheten återställs till slow efter varje anrop.
+Indexeringshastighet. Använd fast för snabb indexering som utnyttjar datorns alla resurser eller slow för mindre resurskrävande indexering. Hastigheten återställs till slow efter varje körning. Det här alternativet har bara effekt tillsammans med \fB\-\-wait\-for\-completion\fP\&.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1015,12 +1106,22 @@ Vänta tills alla böcker har indexerats och visa indexeringsförloppet med jäm
 .INDENT 3.5
 .sp
 .EX
-calibredb fts_search [options] sökuttryck
+calibredb fts_search [options] search expression
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Gör en fulltextsökning i hela biblioteket eller en delmängd av det.
+Gör en fulltextsökning i hela biblioteket eller en del av det. Om
+fulltextsökning inte är aktiverad i biblioteket aktiverar du den först med
+följande kommando:
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb fts_index enable \-\-wait\-for\-completion
+.EE
+.UNINDENT
+.UNINDENT
 .sp
 När du skickar argument som innehåller blanksteg till calibredb ska du omge argumenten med citattecken. Till exempel: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -1031,7 +1132,7 @@ Matcha endast exakta ord, inte besläktade ord. Då matchar correction inte corr
 .INDENT 0.0
 .TP
 .B \-\-include\-snippets
-Inkludera utdrag ur texten runt varje träff. Observera att detta gör sökningen mycket långsammare.
+Ta med ett kort utdrag ur texten runt träffarna för varje bokformat med träffar. Utdraget visar inte nödvändigtvis alla förekomster av sökorden i det formatet. Det här alternativet gör sökningen mycket långsammare.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1068,42 +1169,81 @@ calibredb notes [options] [list|search|show|set|remove]
 .UNINDENT
 .UNINDENT
 .sp
-Hantera anteckningar som hör till objekt som författare, serier, taggar
-och utgivare. FIELD är fältets söknamn, till exempel authors, series,
-tags, publisher eller #mycolumn. ITEM är objektets namn, till exempel
-en författares namn. Objekten matchas utan hänsyn till skiftläge.
+Hantera anteckningar som hör till objekt som författare, serier, taggar och
+utgivare. FIELD är fältets uppslagsnamn, till exempel authors, series, tags,
+publisher eller #mycolumn. ITEM är objektets namn, till exempel en
+författares namn. Objekten matchas utan hänsyn till skiftläge.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Lista objekten som har anteckningar, eventuellt bara i det angivna fältet.
-Detta är standardåtgärden:
+.EX
+calibredb notes list [FIELD]
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBnotes\fP list [FIELD]
+Lista objekt som har anteckningar. Du kan begränsa listan till det angivna
+fältet. Detta är standardåtgärden.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Sök i anteckningarnas text med samma syntax för SQLite\-fulltextsökning
-som verktyget Bläddra bland anteckningar i calibre. Skriv ut fältet,
-objektnamnet och ett utdrag för varje träff. Använd \-\-field för att bara
-söka i anteckningar i ett visst fält:
+.EX
+calibredb notes search \(dqsearch expression\(dq
+.EE
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP search \(dqsearch expression\(dq
-calibredb \fBnotes\fP search \-\-field authors \(dqsearch expression\(dq
+.EX
+calibredb notes search \-\-field authors \(dqsearch expression\(dq
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Skriv ut ett objekts anteckning som Markdown\-formaterad text, eller med
-\-\-as\-html som ett HTML\-dokument med eventuella bilder inbäddade,
-lämpligt för användning med set:
+Sök i anteckningarnas text med samma syntax för fulltextsökning i SQLite som
+i verktyget Bläddra bland anteckningar i calibre. Visa fältet, objektets
+namn och ett utdrag för varje träff. Använd \fB\-\-field\fP för att bara söka i
+anteckningarna för ett visst fält.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP show FIELD ITEM
+.EX
+calibredb notes show FIELD ITEM
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Ersätt ett objekts anteckning med innehållet i en HTML\-fil. Använd \- för
-att läsa HTML\-koden från standardinmatning. Bilder som är inbäddade som
-base64\-kodade \%<data:-URL:er> läggs till i anteckningen för både lokala
-bibliotek och fjärrbibliotek. När ett lokalt bibliotek används och
-innehållet läses från en fil läggs även bilder till som anges med
-sökvägar relativa till filen:
+Visa anteckningen för ett objekt som Markdown\-formaterad text eller använd
+\fB\-\-as\-html\fP för att få ett HTML\-dokument med eventuella bilder inbäddade.
+Dokumentet kan användas med set.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP set FIELD ITEM FILE
+.EX
+calibredb notes set FIELD ITEM FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Ta bort anteckningen för ett objekt:
+Ersätt anteckningen för ett objekt med innehållet i en HTML\-fil. Använd \-
+för att läsa HTML från standardinmatningen. Bilder som bäddats in som
+base64\-kodade \%<data:-webbadresser> läggs till i anteckningen i både lokala
+bibliotek och fjärrbibliotek. När du läser från en fil i ett lokalt bibliotek
+läggs även bilder till om de finns i samma mapp som filen eller i någon av
+dess undermappar och sökvägarna är relativa till filen. Bilder utanför
+mappen läggs inte till. Om du vill ta med dem kan du bädda in dem som
+\%<data:-webbadresser> eller flytta dem till mappen.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBnotes\fP remove FIELD ITEM
+.EX
+calibredb notes remove FIELD ITEM
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Ta bort anteckningen för ett objekt.
 .sp
 När du skickar argument som innehåller blanksteg till calibredb ska du omge argumenten med citattecken. Till exempel: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -1126,28 +1266,44 @@ calibredb items [options] (rename|remove) FIELD ITEM ...
 .UNINDENT
 .UNINDENT
 .sp
-Byt namn på eller ta bort objekt, som författare, taggar, serier och
-utgivare, i alla böcker, på samma sätt som åtgärderna Hantera författare,
-taggar osv. i calibres gränssnitt. FIELD är fältets söknamn, till exempel
-authors, tags, series, publisher eller #mycolumn. Objekten matchas utan
-hänsyn till skiftläge.
+Rename or remove \fBitems\fP such as authors, tags, series and publishers in all
+books, the same as the Manage authors, tags, etc. actions in the calibre
+interface. FIELD is the lookup name of the field, for example: authors, tags,
+series, publisher or #mycolumn. Items are matched case insensitively.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Byt namn på ett objekt. Om ett objekt med namnet NEW_NAME redan finns
-slås de båda objekten ihop. För fält som innehåller flera värden kan
-NEW_NAME innehålla mer än ett värde, åtskilda av fältets avgränsare,
-till exempel ett kommatecken för taggar. Objektet ersätts då av alla värden:
+.EX
+calibredb items rename FIELD ITEM NEW_NAME
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBitems\fP rename FIELD ITEM NEW_NAME
+Rename an item. If an item named NEW_NAME already exists, the two \fBitems\fP are
+merged. For fields that contain multiple values, NEW_NAME can contain more
+than one value, separated by the separator for the field, for example a comma
+for tags. The item is then replaced by all the values. When renaming a series
+to the name of an existing series, the books being moved into the existing
+series may get new series numbers, depending on the series_index_auto_increment
+tweak. By default, they are numbered after the highest existing number in the
+series. When renaming an author, the author sort of the affected books is
+recalculated, replacing any custom author sort values.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Ta bort ett eller flera objekt från alla böcker. Författare kan inte tas bort:
+.EX
+calibredb items remove FIELD ITEM [ITEM ...]
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBitems\fP remove FIELD ITEM [ITEM ...]
+Remove one or more \fBitems\fP from all books. Authors cannot be removed.
 .sp
 När du skickar argument som innehåller blanksteg till calibredb ska du omge argumenten med citattecken. Till exempel: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-search, \-s
-Ändra endast böcker som matchar det angivna sökuttrycket, till exempel: tags:\fB\(dq\fP=Fiction\fB\(dq\fP
+Ändra bara böcker som matchar det angivna sökuttrycket, till exempel tags:\fB\(dq\fP=Fiction\fB\(dq\fP\&. Ett objekt har samma stavning i hela biblioteket. Om det nya namnet bara skiljer sig från ett befintligt namn genom stora och små bokstäver ändras därför skiftläget i alla böcker som har objektet. Alla dessa böcker räknas då som ändrade.
 .UNINDENT
 .SH VIRTUAL_LIBRARIES
 .INDENT 0.0
@@ -1159,33 +1315,67 @@ calibredb virtual_libraries [options] [list|add|rename|remove]
 .UNINDENT
 .UNINDENT
 .sp
-Hantera det här bibliotekets virtuella bibliotek. Ett virtuellt bibliotek
-är en sökning som får biblioteket att fungera som om det bara innehöll
-de böcker som matchar sökningen. För att lista eller söka efter böckerna
-i ett virtuellt bibliotek använder du: calibredb search \(aqvl:\(dqname\(dq\(aq
+Hantera de virtuella biblioteken i det här biblioteket. Ett virtuellt
+bibliotek är en sökning som får biblioteket att fungera som om det bara
+innehöll de böcker som matchar sökningen. Använd följande kommando för att
+lista eller söka bland böckerna i ett virtuellt bibliotek:
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Lista de virtuella biblioteken med deras sökningar och antal böcker.
-Detta är standardåtgärden:
+.EX
+calibredb search \(aqvl:\(dqname\(dq\(aq
+.EE
+.UNINDENT
+.UNINDENT
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBvirtual_libraries\fP list
+.EX
+calibredb virtual_libraries list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Skapa ett virtuellt bibliotek från en sökning:
+Lista de virtuella biblioteken med tillhörande sökningar och antal böcker.
+Detta är standardåtgärden.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBvirtual_libraries\fP add name search_expression
+.EX
+calibredb virtual_libraries add name search_expression
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Byt namn på ett virtuellt bibliotek:
+Skapa ett virtuellt bibliotek från en sökning.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBvirtual_libraries\fP rename name new_name
+.EX
+calibredb virtual_libraries rename name new_name
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Ta bort virtuella bibliotek; böckerna i dem ändras inte:
+Byt namn på ett virtuellt bibliotek. Sökningar i andra virtuella bibliotek
+som hänvisar till det med vl: använder fortfarande det gamla namnet.
+Uppdatera dem med åtgärden add och alternativet \fB\-\-replace\fP\&.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBvirtual_libraries\fP remove name ...
+.EX
+calibredb virtual_libraries remove name ...
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Ta bort virtuella bibliotek. Böckerna i dem påverkas inte.
 .sp
 När du skickar argument som innehåller blanksteg till calibredb ska du omge argumenten med citattecken. Till exempel: \(dq/some path/with spaces\(dq
 .INDENT 0.0
 .TP
 .B \-\-for\-machine
-Generera utdata i JSON\-format, som lämpar sig bättre för maskintolkning
+Visa resultatet i JSON\-format för enklare maskinell bearbetning. Det här alternativet påverkar bara åtgärden list. Övriga åtgärder ger inga JSON\-utdata.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -1202,56 +1392,91 @@ calibredb annotations [options] [list|search|export|import|remove]
 .UNINDENT
 .UNINDENT
 .sp
-Hantera böckers noteringar, det vill säga markeringar och bokmärken, som
+Hantera noteringar i böcker, det vill säga markeringar och bokmärken som har
 skapats i calibres e\-bokvisare eller synkroniserats från andra program.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Lista noteringarna med deras id. Detta är standardåtgärden:
+.EX
+calibredb annotations list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBannotations\fP list
+Lista noteringarna och deras id. Detta är standardåtgärden.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Sök i markerad text, anteckningar till noteringar och bokmärkestitlar med
-samma syntax för SQLite\-fulltextsökning som verktyget Bläddra bland
+.EX
+calibredb annotations search \(dqsearch expression\(dq
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Sök i markerad text, tillhörande anteckningar och bokmärkenas titlar med
+samma syntax för fulltextsökning i SQLite som i verktyget Bläddra bland
 noteringar. Resultaten sorteras efter relevans och innehåller noteringarnas
-id, boktitlar och matchande utdrag. Använd \-\-search för att begränsa
-böckerna, \-\-type för att begränsa typen av notering, \-\-user\-type och
-\-\-annotation\-user för att begränsa till en användare, \-\-no\-stemming för att
-matcha exakta ordformer eller \-\-format json för en JSON\-array med
-resultat som innehåller noteringsdata och utdrag:
+id, boktitlar och matchande utdrag. Använd \fB\-\-search\fP för att välja böcker och
+\fB\-\-type\fP för att välja typen av notering. Med \fB\-\-user\-type\fP och \fB\-\-annotation\-user\fP
+väljer du användare. Använd \fB\-\-no\-stemming\fP för att matcha exakta ordformer
+eller \fB\-\-format\fP json för att få en JSON\-array med noteringsdata och utdrag
+för varje träff.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBannotations\fP search \(dqsearch expression\(dq
+.EX
+calibredb annotations export
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Exportera noteringarna som vanlig text, Markdown eller JSON, grupperade
-efter bok. JSON\-formatet är samma noteringssamling för calibre som skapas
-av knappen Exportera i verktyget Bläddra bland noteringar:
+Exportera noteringarna som vanlig text eller Markdown, grupperade efter bok,
+eller som JSON. JSON\-filen innehåller en noteringssamling i samma format som
+skapas med knappen Exportera i verktyget Bläddra bland noteringar.
+Noteringarna för en och samma bok ligger inte nödvändigtvis i följd i
+JSON\-filen. Använd book_id för att gruppera dem.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBannotations\fP export
+.EX
+calibredb annotations import BOOK_ID FORMAT FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Importera en noteringssamling för calibre som exporterats som JSON med
-detta kommando eller verktyget Bläddra bland noteringar. Samlingen får
-endast innehålla noteringar från en bok. BOOK_ID är målbokens id, inte det
-id som lagrats i filen. Endast noteringar för formatet FORMAT importeras;
-noteringar för andra format hoppas över. FORMAT måste finnas i målboken.
-Använd samma utgåva av boken så att positionerna stämmer överens:
+Importera en noteringssamling som har exporterats som JSON med det här
+kommandot eller med verktyget Bläddra bland noteringar i calibre. Alla
+noteringar i samlingen måste komma från samma bok. Det gäller även
+noteringar för format som hoppas över. Ange målbokens id som BOOK_ID även om
+filen innehåller ett annat id. Bara noteringar för formatet FORMAT importeras.
+Övriga format hoppas över. FORMAT måste finnas i målboken. Använd samma
+utgåva av boken så att positionerna stämmer.
 .sp
-calibredb \fBannotations\fP import BOOK_ID FORMAT FILE
+Ange \- som FILE för att läsa från standardinmatningen. Hela samlingen
+kontrolleras före importen. Noteringarna slås ihop med befintliga noteringar
+enligt e\-bokvisarens regler. Markeringar matchas efter UUID och bokmärken
+efter titel. Den senaste tidsstämpeln gäller. Upprepade importer skapar inga
+dubbletter. Övriga noteringar och läspositioner bevaras.
 .sp
-Använd \- som FILE för att läsa från standardinmatning. Hela samlingen valideras
-före importen. Noteringarna slås ihop med befintliga enligt e\-bokvisarens
-regler: markeringar matchas efter UUID och bokmärken efter titel, och den
-nyare tidsstämpeln gäller. Upprepad import skapar inte dubbletter.
-Orelaterade noteringar och läspositioner bevaras.
+Som standard läggs de importerade noteringarna till bland noteringarna i
+calibres e\-bokvisare. Använd \fB\-\-user\-type\fP web \fB\-\-annotation\-user\fP USER för att
+i stället importera dem till en användare av innehållsservern. I exporterade
+samlingar anges vem noteringarna tillhör. Samlingen avvisas om noteringarna
+för formatet FORMAT tillhör fler än en användare. Det spelar ingen roll vem
+som äger noteringarna för andra format. Använd \fB\-\-user\-type\fP och
+\fB\-\-annotation\-user\fP vid export för att bara exportera en användares
+noteringar.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Som standard importeras noteringar till dem som hör till calibres
-e\-bokvisare. Använd \-\-user\-type web \-\-annotation\-user USER för att i
-stället importera dem till en användare av innehållsservern. Exporterade
-samlingar anger vilken användare noteringarna tillhör. Om en samling
-innehåller noteringar från mer än en användare avvisas den. Använd
-alternativen \-\-user\-type och \-\-annotation\-user vid export för att
-exportera en enda användares noteringar.
+.EX
+calibredb annotations remove ID ...
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Ta permanent bort noteringarna med angivna id, som visas av list:
-.sp
-calibredb \fBannotations\fP remove ID ...
+Ta bort noteringarna med de angivna id\-numren permanent. Använd list för
+att visa id\-numren.
 .sp
 När du skickar argument som innehåller blanksteg till calibredb ska du omge argumenten med citattecken. Till exempel: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -1295,29 +1520,55 @@ calibredb trash [options] (list|restore|delete|empty) [ids]
 .UNINDENT
 .sp
 Hantera böcker och format som har tagits bort och lagts i papperskorgen.
-Poster i papperskorgen raderas automatiskt permanent efter några dagar.
-ids är en kommaseparerad lista över bok\-id, precis som för kommandot
-remove, till exempel: 23,34,57\-85 (när ett intervall anges ingår inte
-det sista talet i intervallet).
+Poster i papperskorgen raderas automatiskt och permanent efter några dagar.
+Precis som för kommandot remove är ids en kommaseparerad lista med bok\-id,
+till exempel 23,34,57\-85. Det sista talet i ett intervall ingår inte.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Lista de borttagna böckerna och formaten, med de senast borttagna först,
-och tidpunkten då de togs bort, angiven i lokal tid. Borttagna format för
-böcker som inte längre finns markeras som omöjliga att återställa; de kan
-bara raderas. Med \-\-for\-machine anges tiderna i UTC:
+.EX
+calibredb trash list
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBtrash\fP list
+Lista borttagna böcker och format med de senast borttagna först. Tidpunkten
+för borttagningen visas i lokal tid. Borttagna format för böcker som inte
+längre finns markeras som omöjliga att återställa och kan bara raderas. Med
+\fB\-\-for\-machine\fP anges tiderna i UTC.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Återställ borttagna böcker eller, med \-\-formats, böckernas borttagna format:
+.EX
+calibredb trash restore ids
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBtrash\fP restore ids
+Återställ borttagna böcker eller använd \fB\-\-formats\fP för att återställa
+böckernas alla borttagna format. Om en bok redan har ett format med samma
+namn som det som återställs ersätts den befintliga filen utan bekräftelse.
+Den ersatta filen hamnar inte i papperskorgen.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Radera poster från papperskorgen permanent:
+.EX
+calibredb trash delete ids
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBtrash\fP delete ids
+Radera poster permanent från papperskorgen.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Radera allt i papperskorgen permanent:
+.EX
+calibredb trash empty
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBtrash\fP empty
+Radera allt i papperskorgen permanent.
 .sp
 När du skickar argument som innehåller blanksteg till calibredb ska du omge argumenten med citattecken. Till exempel: \(dq/some path/with spaces\(dq
 .INDENT 0.0
@@ -1340,43 +1591,87 @@ calibredb data_files [options] (list|add|get|rename|remove) BOOK_ID ...
 .UNINDENT
 .UNINDENT
 .sp
-Hantera de extra datafiler som hör till en bok i lokala bibliotek eller
-fjärrbibliotek. Namnen är relativa till bokens datamapp. Använd / för
-undermappar; accepteras också. Filer vars namn innehåller ett listas,
-men kan inte hanteras på annat sätt.
-E\-boksformat, omslag och metadata.opf kan inte nås med detta kommando.
-Fjärrbibliotek kräver ett konto med skrivåtkomst, liksom andra
-hanteringskommandon, och stöder inte konton med sökbegränsningar per bibliotek.
+Hantera extra datafiler som hör till en bok i ett lokalt bibliotek eller ett
+fjärrbibliotek. Filnamnen anges i förhållande till bokens datamapp. Använd
+snedstreck (/) eller omvänt snedstreck som avgränsare för undermappar. Filer
+vars namn innehåller ett omvänt snedstreck visas i listan men kan inte
+hanteras på annat sätt. Kommandot ger inte åtkomst till e\-boksformat, omslag
+eller metadata.opf. För fjärrbibliotek krävs ett konto med skrivbehörighet,
+precis som för andra administrationskommandon. Konton med sökbegränsningar
+per bibliotek stöds inte. I fjärrbibliotek överförs varje fil i en enda
+begäran. För mycket stora filer måste det därför finnas tillräckligt med
+minne på både klienten och servern. Serverns gräns för hur stor en begäran
+får vara begränsar även uppladdningarnas storlek.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Lista filnamn, storlekar i byte och ändringstider (sekunder sedan
-Unix\-epoken). Använd \-\-for\-machine för JSON\-utdata:
+.EX
+calibredb data_files list BOOK_ID
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBdata_files\fP list BOOK_ID
+Lista filnamn, filstorlekar i byte och ändringstider i sekunder sedan
+Unix\-epoken. Använd \fB\-\-for\-machine\fP för att få resultatet i JSON\-format.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-Lägg till en fil med dess basnamn, eller använd \-\-name för att ange ett
-namn eller en undermapp. Befintliga filer ersätts inte om inte \-\-replace
-anges. Detta kan också göras med add_format \-\-as\-extra\-data\-file:
+.EX
+calibredb data_files add BOOK_ID FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-calibredb \fBdata_files\fP add BOOK_ID FILE
+Lägg till en fil med dess befintliga filnamn eller använd \fB\-\-name\fP för att
+ange ett namn eller en undermapp. Befintliga filer ersätts bara om du anger
+\fB\-\-replace\fP\&.
 .sp
-Spara en datafil till \-\-output på den lokala datorn. Befintliga
-utdatafiler ersätts inte om inte \-\-replace anges:
+Använd följande kommando för att lägga till en fil med dess befintliga
+filnamn och behålla en eventuell fil med samma namn:
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBdata_files\fP get BOOK_ID NAME \-\-output FILE
+.EX
+calibredb add_format \-\-as\-extra\-data\-file \-\-dont\-replace BOOK_ID FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Byt namn på en fil. Befintliga mål ersätts inte om inte \-\-replace anges:
+Utan \fB\-\-dont\-replace\fP kan add_format skriva över en befintlig fil.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBdata_files\fP rename BOOK_ID NAME NEW_NAME
+.EX
+calibredb data_files get BOOK_ID NAME \-\-output FILE
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Flytta en fil till operativsystemets papperskorg. Med \-\-permanent raderas
-den permanent i stället. För fjärrbibliotek sker detta på servern:
+Spara en datafil på den lokala datorn i den fil som anges med \fB\-\-output\fP\&.
+Befintliga utdatafiler ersätts bara om du anger \fB\-\-replace\fP\&.
+.INDENT 0.0
+.INDENT 3.5
 .sp
-calibredb \fBdata_files\fP remove BOOK_ID NAME
+.EX
+calibredb data_files rename BOOK_ID NAME NEW_NAME
+.EE
+.UNINDENT
+.UNINDENT
 .sp
-Mappar som lämnas tomma av rename och remove tas bort. För fjärrbibliotek
-överförs varje fil i en enda begäran, så mycket stora filer kräver
-tillräckligt med minne både på klienten och servern. Uppladdningar begränsas
-av serverns maximala storlek för en begäran.
+Byt namn på en fil. En befintlig målfil ersätts bara om du anger \fB\-\-replace\fP\&.
+Mappar som blir tomma vid namnbytet tas bort.
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibredb data_files remove BOOK_ID NAME
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Flytta en fil till operativsystemets papperskorg. Använd \fB\-\-permanent\fP för att
+radera den permanent. För fjärrbibliotek utförs åtgärden på servern. Mappar
+som blir tomma när filen tas bort raderas.
 .sp
 När du skickar argument som innehåller blanksteg till calibredb ska du omge argumenten med citattecken. Till exempel: \(dq/some path/with spaces\(dq
 .INDENT 0.0

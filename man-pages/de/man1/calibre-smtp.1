@@ -28,26 +28,30 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SMTP" "1" "Dezember 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SMTP" "1" "Dezember 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-smtp \- calibre-smtp
 .INDENT 0.0
 .INDENT 3.5
 .sp
 .EX
-calibre\-smtp [Optionen] [Absender Empfänger Text]
+calibre\-smtp [options] [from to text]
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Senden von E\-Mail\-Nachrichten über das SMTP\-Protokoll. \fBcalibre\-smtp\fP  kennt zwei Betriebsmodi.
-Im \(dqVerfassen\(dq\-Modus geben Sie Absender, Empfänger und Text an, und diese Angaben werden dazu verwendet, eine E\-Mail\-Nachricht zu erstellen und zu versenden.
-Im \(dqFilter\(dq\-Modus liest \fBcalibre\-smtp\fP eine vollständige E\-Mail\-Nachricht über die Standardeingabe STDIN ein und versendet diese.
+Send mail using the SMTP protocol. \fBcalibre\-smtp\fP has two modes of operation. In the
+compose mode you specify from to and text and these are used to build and
+send an email message. In the filter mode, \fBcalibre\-smtp\fP reads a complete email
+message from STDIN and sends it.
 .sp
-\(dqText\(dq ist der Textkörper der E\-Mail\-Nachricht.
-Falls Text nicht angegeben ist, wird eine vollständige E\-Mail\-Nachricht von der Standardeingabe STDIN eingelesen.
-\(dqAbsender\(dq ist die E\-Mail\-Adresse des Absenders und \(dqEmpfänger\(dq ist die E\-Mail\-Adresse des Empfängers.
-Wurde eine vollständige E\-Mail von STDIN eingelesen, dienen Absender und Empfänger nur zum Aushandeln des SMTP\-Protokolls, die Nachrichtenkopfzeilen werden nicht verändert.
+text is the body of the email message.
+If text is not specified, a complete email message is read from STDIN.
+from is the email address of the sender and to is the email address
+of the recipient. When a complete email is read from STDIN, from and to
+are optional and are only used in the SMTP negotiation, the message headers
+are not modified. If they are not specified, the sender is read from the
+From header and the recipients from the To, Cc and Bcc headers of the message.
 .sp
 Wann immer Sie Argumente mit Leerzeichen an \fBcalibre\-smtp\fP weitergeben, müssen diese Argumente in Anführungsstriche gesetzt werden. Zum Beispiel: \(dq/some path/with spaces\(dq
 .SH [OPTIONEN]
@@ -74,7 +78,7 @@ Pfad zum maildir\-Ordner zum Speichern fehlgeschlagener E\-Mails.
 .INDENT 0.0
 .TP
 .B \-\-timeout, \-t
-Zeitüberschreitung für die Verbindung
+Timeout for connection, in seconds. Default is to wait indefinitely.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -101,7 +105,7 @@ Betreff der E\-Mail
 .UNINDENT
 .SS SMTP RELAY
 .sp
-Optionen für die Verwendung eines SMTP\-Servers zum Versenden von E\-Mails. Solange über \-\-relay kein SMTP\-Server angegeben ist, wird Calibre versuchen, eine E\-Mail direkt zu versenden.
+Optionen für die Verwendung eines SMTP\-Servers zum Versenden von E\-Mails. Solange über \fB\-\-relay\fP kein SMTP\-Server angegeben ist, wird Calibre versuchen, eine E\-Mail direkt zu versenden.
 .INDENT 0.0
 .TP
 .B \-\-cafile

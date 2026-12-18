@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SERVER" "1" "12月 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SERVER" "1" "12月 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-server \- calibre-server
 .INDENT 0.0
@@ -100,7 +100,7 @@ calibreのコンテンツサーバを開始。コンテンツサーバはcalibre
 .INDENT 0.0
 .TP
 .B \-\-displayed\-fields
-表示するユーザ定義フィールドを限定.  コンテンツサーバ /opds および /mobile ビューで表示させるユーザ定義の書誌フィールドを、カンマ区切りで指定。このオプションを指定したとき、リストにないフィールドは表示されなくなります。例: my_rating,my_tags
+表示するユーザ定義フィールドを限定.  コンテンツサーバ /opds および /mobile ビューで表示させるユーザ定義の書誌フィールドを、カンマ区切りで指定。このオプションを指定したとき、リストにないフィールドは表示されなくなります。例: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -115,7 +115,7 @@ calibreのコンテンツサーバを開始。コンテンツサーバはcalibre
 .INDENT 0.0
 .TP
 .B \-\-enable\-fallback\-to\-detected\-interface, \-\-disable\-fallback\-to\-detected\-interface
-自動認識したインタフェースにフォールバック.      何らかの理由によりlisten_onオプションで指定されたインタフェースにサーバがバインドできない場合、外部に接続するインタフェースを検出してバインドしようと試みます。 デフォルトでは、このオプションは有効に設定されています。
+自動認識したインタフェースにフォールバック.      何らかの理由によりlisten_onオプションで指定されたインタフェースにサーバがバインドできない場合、外部に接続するインタフェースを検出してバインドしようと試みます。なお、これにより意図しないインタフェースでサーバが公開されることがあります。たとえば、ローカルマシンからのアクセスに限るために listen_on を 127.0.0.1 に設定した場合などです。listen_on が設定されていない場合は効果がありません。 デフォルトでは、このオプションは無効に設定されています。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -145,7 +145,7 @@ BonJour経由でOPDSフィードを公開する.    BonJourサービス経由で
 .INDENT 0.0
 .TP
 .B \-\-ignored\-fields
-無視するユーザ定義書誌フィールド.   コンテンツサーバに /opds および /mobile ビューで表示させないユーザ定義の書誌フィールドを、カンマ区切りで指定。例: my_rating,my_tags
+無視するユーザ定義書誌フィールド.   コンテンツサーバに /opds および /mobile ビューで表示させないユーザ定義の書誌フィールドを、カンマ区切りで指定。例: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -185,7 +185,7 @@ BonJour経由でOPDSフィードを公開する.    BonJourサービス経由で
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-items
-OPDSフィード中の最大冊数.     サーバが単一のOPDSフィード内に返す本の最大数
+OPDSフィード中の最大冊数.     The maximum number of books that the server will return in a single OPDS acquisition feed. This also limits the number of entries, such as authors, tags or first letter groups, in a single page of category feeds.
 .UNINDENT
 .INDENT 0.0
 .TP

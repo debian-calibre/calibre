@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: calibre 9.20.0\n"
+"Project-Id-Version: calibre 9.21.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 08:45+0530\n"
+"POT-Creation-Date: 2026-12-18 08:37+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -37,11 +37,11 @@ msgid "Switch to a specific library"
 msgstr ""
 
 #: ../../../home/kovid/work/calibre/manual/url_scheme.rst:28
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:47
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:77
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:91
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:122
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:133
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:57
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:87
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:101
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:134
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:145
 msgid "The URL syntax is::"
 msgstr ""
 
@@ -53,94 +53,98 @@ msgstr ""
 msgid "Where the part after the ``_hex_-`` prefix is the library name encoded as UTF-8 and every byte represented by two hexadecimal characters."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:45
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:43
+msgid "If two library folders have the same name after replacing spaces with underscores, for example, :file:`My Books` and :file:`My_Books`, a number is added to the end of the name of one of them, giving ``My_Books`` and ``My_Books1``. Which library gets the plain name depends on how frequently the libraries are used, so it can change when calibre is restarted and links to these libraries can then point to the other library. Hex encoding does not prevent this, as it encodes the same name. For links that always point to the same library, use library folder names that remain different after replacing spaces with underscores."
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:55
 msgid "Show a specific book in calibre"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:51
-msgid "This will show the book with ``book_id`` (a number) in calibre. The ids for books can be seen in the calibre interface by hovering over the :guilabel:`Click to open` link in the :guilabel:`Book details` panel, it is the number in brackets at the end of the path to the book folder."
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:61
+msgid "This will show the book with ``book_id`` (a number) in calibre. The ids for books can be seen in the calibre interface by hovering over the :guilabel:`Book files` link in the :guilabel:`Book details` panel, it is the number in brackets at the end of the path to the book folder."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:56
-msgid "You can copy a link to the current book displayed in calibre by right clicking the :guilabel:`Book details` panel and choosing :guilabel:`Copy link to book`."
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:66
+msgid "You can copy a link to the current book displayed in calibre by right clicking the :guilabel:`Book details` panel and choosing :guilabel:`Copy->Link to show book in calibre`."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:59
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:69
 msgid "If a search is active and the book is not matched by the search then the search is cleared."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:61
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:71
 msgid "If a Virtual library is selected, calibre will use it when showing the book. If the book isn't found in that virtual library then the virtual library is cleared."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:64
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:74
 msgid "If you want to switch to a particular Virtual library when showing the book, use::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:70
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:80
 msgid "replacing spaces in the Virtual library name by ``%20``. If the book isn't found in that virtual library then the virtual library is ignored."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:75
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:85
 msgid "Open a specific book in the E-book viewer at a specific position"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:81
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:91
 msgid "Here, ``book_format`` is the format of the book, for example, ``EPUB`` or ``MOBI`` and the ``location`` is an optional location inside the book. The easiest way to get these links is to open a book in the viewer, then in the viewer controls select :guilabel:`Go to->Location` and there such a link will be given that you can copy/paste elsewhere."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:89
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:99
 msgid "Searching for books"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:96
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:106
 msgid "Here query is any valid :ref:`search expression <search_interface>`. If the search expression is complicated, :ref:`encode it as a hex string <hex_encoding>` and use ``eq`` instead. Leaving out the query will cause the current search to be cleared."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:101
-msgid "By default, if a Virtual library is selected, calibre will clear it before doing the search to ensure all books are found. If you want to preserve the Virtual library, use::"
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:111
+msgid "By default, if a Virtual library is selected, calibre will clear it before doing the search. However, if an :guilabel:`Additional restriction` is active in the current library, it still applies, so some matching books may not be shown. To search the entire library, clear the additional restriction before opening the link. If you want to preserve the Virtual library, use::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:107
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:119
 msgid "If you want to switch to a particular Virtual library, use::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:113
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:125
 msgid "replacing spaces in the Virtual library name by ``%20``."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:115
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:127
 msgid "If you perform a search in calibre and want to generate a link for it you can do so by right clicking the search bar and choosing :guilabel:`Copy search as URL`."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:120
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:132
 msgid "Open a book details window on a book in some library"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:126
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:138
 msgid "This opens a book details window on the specified book from the specified library without changing the current library or the selected book."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:131
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:143
 msgid "Open the notes associated with an author/series/etc."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:137
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:149
 msgid "This opens a window showing the notes of the specified item. The easiest way to create such URLs is to show the notes you want in calibre and click the :guilabel:`Copy URL` button to copy the URL to the clipboard and paste it wherever you need."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:142
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:154
 msgid "Here ``Field_Name`` is the name of the columns such as ``authors`` or ``tags``. For user created columns, replace the leading ``#`` in the field name with an underscore, so ``#mytags`` becomes ``_mytags``."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:146
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:158
 msgid "In addition to specifying items by id using ``Item_Id`` you can also specify them by name using either ``val_Item_Name`` or ``hex_Hex_Encoded_Item_Name``. For example::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:156
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:168
 msgid "Hex encoding of URL parameters"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:158
+#: ../../../home/kovid/work/calibre/manual/url_scheme.rst:170
 msgid "Hex encoding of URL parameters is done by first encoding the parameter as UTF-8 bytes, and then replacing each byte by two hexadecimal characters representing the byte. For example, the string ``abc`` is the bytes ``0x61 0x62 and 0x63`` in UTF-8, so the encoded version is the string: ``616263``."
 msgstr ""

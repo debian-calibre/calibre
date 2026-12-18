@@ -40,6 +40,7 @@ from calibre.utils.config import tweaks
 from calibre.utils.date import now
 from calibre.utils.icu import sort_key
 from calibre.utils.localization import _, localize_user_manual_link
+from calibre.utils.search_query_parser import escape_search_value
 
 box_values = {}
 last_matchkind = CONTAINS_MATCH
@@ -81,6 +82,22 @@ def create_msg_label(self: SearchDialog) -> QFrame:
     la.setOpenExternalLinks(True)
     l.addWidget(la)
     return f
+
+
+def parse_template_search(text: str) -> tuple[str, str, str] | None:
+    """Return the template, the comparison type and the value if text is a
+    single template search, otherwise None."""
+    text = text.strip()
+    if m := re.fullmatch(r'template:"""((?:(?!""").)*)"""', text, flags=re.DOTALL):
+        expr = m.group(1)
+    elif m := re.fullmatch(r'template:"((?:[^"\\]|\\.)*)"', text, flags=re.DOTALL):
+        expr = re.sub(r'\\(.)', r'\1', m.group(1), flags=re.DOTALL)
+    else:
+        return None
+    parts = re.split(r'#@#:([tdnb]):', expr, flags=re.IGNORECASE)
+    if len(parts) != 3:
+        return None
+    return parts[0], parts[1], parts[2]
 
 
 def create_match_kind(self: SearchDialog) -> QHBoxLayout:
@@ -336,12 +353,12 @@ def create_template_tab(self: SearchDialog) -> None:
         '<p>'
         + _(
             'Right click to open a template editor. <br>'
-            'Technical note: the set of book ids already matched by '
-            'previous search terms in the search expression is passed '
-            'to the template in the global variables dictionary with the '
-            'key "{0}". You can use the set to limit any work the '
-            'template does to the set of books already matched, possibly '
-            'improving performance.'
+            'Technical note: the set of book ids to be checked by this '
+            'search term is passed to the template in the global variables '
+            'dictionary with the key "{0}". After AND these are the books '
+            'matched by the previous search terms, after OR the books not '
+            'matched by them. You can use the set to limit any work the '
+            'template does, possibly improving performance.'
         ).format('_candidates')
         + '</p>'
     )
@@ -400,7 +417,7 @@ class SearchDialog(QDialog):
     template_program_box: TemplateLineEditor
     template_value_box: QLineEdit
     template_test_type_box: QComboBox
-    current_search_text: str
+    current_template_search: tuple[str, str, str] | None
     copy_current_template_search_button: QPushButton
     edit_template_button: QToolButton
     date_tab: QWidget
@@ -453,20 +470,18 @@ class SearchDialog(QDialog):
             self.template_program_box.setText(gprefs.get('advanced_search_template_tab_program_field', ''))
             self.template_value_box.setText(gprefs.get('advanced_search_template_tab_value_field', ''))
             self.template_test_type_box.setCurrentIndex(int(gprefs.get('advanced_search_template_tab_test_field', '0')))
-        self.current_search_text = get_gui(fail_if_absent=True).search.current_text
-        if self.current_search_text.startswith('template:'):
-            self.current_search_text = self.current_search_text[len('template:') :]
-            if self.current_search_text.startswith('"""'):
-                self.current_search_text = self.current_search_text[3:-3]
-            elif self.current_search_text.startswith('"'):
-                # This is a hack to try to compensate for template searches
-                # that were surrounded with quotes not docstrings. If there is
-                # escaping in the quoted string it won't be right because the
-                # final output will be docstring encoded.
-                self.current_search_text = self.current_search_text[1:-1]
-            self.copy_current_template_search_button.setEnabled(True)
-        else:
-            self.copy_current_template_search_button.setEnabled(False)
+        self.current_template_search = parse_template_search(get_gui(fail_if_absent=True).search.current_text)
+        b = self.copy_current_template_search_button
+        b.setEnabled(self.current_template_search is not None)
+        if self.current_template_search is None:
+            b.setToolTip(
+                b.toolTip()
+                + '. '
+                + _(
+                    'Only available when the current search is a single template search.'
+                    ' Searches that combine a template search with other searches can be edited in the search bar.'
+                )
+            )
         self.copy_current_template_search_button.clicked.connect(self.retrieve_template_search)
         self.edit_template_button.clicked.connect(self.open_template_program_box_editor)
         self.resize(self.sizeHint())
@@ -475,7 +490,9 @@ class SearchDialog(QDialog):
         self.template_program_box.open_editor()
 
     def retrieve_template_search(self) -> None:
-        template, sep, query = re.split(r'#@#:([tdnb]):', self.current_search_text, flags=re.IGNORECASE)
+        if self.current_template_search is None:
+            return
+        template, sep, query = self.current_template_search
         self.template_value_box.setText(query)
         cb = self.template_test_type_box
         for idx in range(cb.count()):
@@ -556,7 +573,13 @@ class SearchDialog(QDialog):
             return ans
         if self.sel_daysago.isChecked():
             val = self.date_daysago.value()
-            val *= {0: 1, 1: 7, 2: 30, 3: 365}[self.date_ago_type.currentIndex()]
+            # Months and years use calendar months and years, like the Last month and Last year choices
+            idx = self.date_ago_type.currentIndex()
+            if idx == 2:
+                return f'{prefix}{val}monthsago'
+            if idx == 3:
+                return f'{prefix}{val}yearsago'
+            val *= 7 if idx == 1 else 1
             return f'{prefix}{val}daysago'
         return '{}{}'.format(prefix, str(self.date_human.itemData(self.date_human.currentIndex()) or ''))
 
@@ -578,7 +601,7 @@ class SearchDialog(QDialog):
         none = ' and not '.join(none)
         ans = ''
         if phrase:
-            ans += f'"{phrase}"'
+            ans += f'"{self.mc}{escape_search_value(phrase)}"'
         if all:
             ans += (' and ' if ans else '') + all
         if none:
@@ -606,21 +629,21 @@ class SearchDialog(QDialog):
         title = str(self.title_box.text()).strip()
         self.box_last_values['title_box'] = title
         if title:
-            ans.append('title:"' + self.mc + title + '"')
+            ans.append('title:"' + self.mc + escape_search_value(title) + '"')
         author = str(self.authors_box.text()).strip()
         self.box_last_values['authors_box'] = author
         if author:
-            ans.append('author:"' + self.mc + author + '"')
+            ans.append('author:"' + self.mc + escape_search_value(author) + '"')
         series = str(self.series_box.text()).strip()
         self.box_last_values['series_box'] = series
         if series:
-            ans.append('series:"' + self.mc + series + '"')
+            ans.append('series:"' + self.mc + escape_search_value(series) + '"')
 
         tags = str(self.tags_box.text())
         self.box_last_values['tags_box'] = tags
         tags = [t.strip() for t in tags.split(',') if t.strip()]
         if tags:
-            tags = ['tags:"' + self.mc + t + '"' for t in tags]
+            tags = ['tags:"' + self.mc + escape_search_value(t) + '"' for t in tags]
             ans.append('(' + ' or '.join(tags) + ')')
         general = str(self.general_box.text())
         self.box_last_values['general_box'] = general
@@ -631,7 +654,7 @@ class SearchDialog(QDialog):
         box_values = copy.deepcopy(self.box_last_values)
         last_matchkind = mk
         if general:
-            ans.append(str(self.general_combo.currentText()) + ':"' + self.mc + general + '"')
+            ans.append(str(self.general_combo.currentText()) + ':"' + self.mc + escape_search_value(general) + '"')
         if ans:
             return ' and '.join(ans)
         return ''

@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "WEB2DISK" "1" "decembra 04, 2026" "9.20.0" "calibre"
+.TH "WEB2DISK" "1" "decembra 18, 2026" "9.21.0" "calibre"
 .SH NAME
 web2disk \- web2disk
 .INDENT 0.0
@@ -67,7 +67,7 @@ Kódovanie znakov použité na webových lokalitách, ktoré chcete prebrať. Š
 .INDENT 0.0
 .TP
 .B \-\-filter\-regexp
-Všetky odkazy vyhovujúce tomuto regulárnemu výrazu sa budú ignorovať. Táto voľba môže byť zadaná viac krát a v takom prípade ak odkaz bude vyhovovať ktorémukoľvek regulárnemu výrazu z nich, bude sa ignorovať. Štandardne sa neignorujú žiadne odkazy. Ak sú zadané regulárne výrazy pre vyradenie aj zaradenie súčasne, výraz pre vyradenie sa aplikuje ako prvý.
+Any link that matches this regular expression will be ignored. This option can be specified multiple times, in which case as long as any regexp matches a link, it will be ignored. By default, no links are ignored. If both filter regexp and match regexp are specified, then filter regexp is applied first. Relative links are resolved to full URLs before matching, the regexp can match anywhere in the URL and matching is case insensitive. The starting URL is always downloaded.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -77,12 +77,12 @@ zobraziť túto nápovedu a skončiť
 .INDENT 0.0
 .TP
 .B \-\-match\-regexp
-Budú nasledované len tie odkazy, ktoré sa zhodujú s týmto regulárnym výrazom. Táto možnosť sa dá použiť niekoľko krát, pričom budú nasladované odkazy, ktoré sa zhodujú minimálne s jedným z výrazov. Štandardne budú nasledované všetky odkazy.
+Only links that match this regular expression will be followed. This option can be specified multiple times, in which case as long as a link matches any one regexp, it will be followed. By default all links are followed. Relative links are resolved to full URLs before matching, the regexp can match anywhere in the URL and matching is case insensitive. The starting URL is always downloaded.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-files, \-n
-Maximálny počet prebratých súborov. Táto hodnota sa vzťahuje len na súbory v tagoch <a href>. Štandardne 9223372036854775807
+The maximum number of files to download. This only applies to files from <a href> tags, the starting URL is not counted. Default is 9223372036854775807
 .UNINDENT
 .INDENT 0.0
 .TP

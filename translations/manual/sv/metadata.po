@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-16 15:05+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:37+0000\n"
 "Last-Translator: Merarom <merarom@yahoo.es>, 2014,2017\n"
 "Language-Team: Swedish (http://app.transifex.com/calibre/calibre/language/sv/)\n"
@@ -36,10 +36,11 @@ msgstr "Innehåll"
 msgid ""
 "E-books come in all shapes and sizes and more often than not, their metadata"
 " (things like title/author/series/publisher) is incomplete or incorrect. The"
-" simplest way to change metadata in calibre is to simply double click on an "
-"entry and type in the correct replacement. For more sophisticated, \"power "
-"editing\" use the edit metadata tools discussed below."
-msgstr "E-böcker finns i alla former och storlekar, och deras metadata (till exempel titel, författare, serie och utgivare) är ofta ofullständiga eller felaktiga. Det enklaste sättet att ändra metadata i calibre är att dubbelklicka på en post och skriva in rätt uppgifter. För mer avancerad redigering använder du verktygen för metadataredigering som beskrivs nedan."
+" simplest way to change metadata in calibre is to select the cell in the "
+"book list and press :kbd:`F2` (:kbd:`Enter` on macOS), then type in the "
+"correct replacement. For more sophisticated, \"power editing\" use the edit "
+"metadata tools discussed below."
+msgstr "E-böcker finns i alla former och storlekar. Deras metadata, till exempel titel, författare, serie och utgivare, är ofta ofullständiga eller felaktiga. Det enklaste sättet att ändra metadata i calibre är att markera cellen i boklistan, trycka på :kbd:`F2` (:kbd:`Enter` på macOS) och skriva in rätt uppgift. För mer avancerad redigering kan du använda verktygen för metadataredigering som beskrivs nedan."
 
 #: ../../../__w/calibre/calibre/manual/metadata.rst:15
 msgid "Editing the metadata of one book at a time"
@@ -76,10 +77,11 @@ msgstr "Du kan klicka på knappen bredvid taggarna för att öppna :guilabel:`Ta
 
 #: ../../../__w/calibre/calibre/manual/metadata.rst:22
 msgid ""
-"The \"Ids\" box can be used to enter an ISBN (and many other types of id), "
-"it will have a red background if you enter an invalid ISBN. It will be green"
-" for valid ISBNs."
-msgstr "Rutan \"Identifierare\" kan användas för att ange ett ISBN-nummer och många andra typer av identifierare. Bakgrunden blir röd om du anger ett ogiltigt ISBN-nummer och grön om numret är giltigt."
+"The :guilabel:`Ids` box can be used to enter an ISBN (and many other types "
+"of id), with the ``isbn:`` prefix, for example: ``isbn:9780306406157``. A "
+"status icon and tooltip indicate whether the ISBN is valid or invalid, and "
+"the border of the box changes color accordingly."
+msgstr "I fältet :guilabel:`Identifierare` kan du ange ISBN och många andra typer av identifierare. För ISBN använder du prefixet ``isbn:``, till exempel ``isbn:9780306406157``. En statusikon och ett verktygstips visar om numret är giltigt. Även färgen på fältets kant ändras."
 
 #: ../../../__w/calibre/calibre/manual/metadata.rst:23
 msgid ""
@@ -103,12 +105,14 @@ msgstr "Den bästa funktionen i dialogrutan för metadataredigering är möjligh
 #: ../../../__w/calibre/calibre/manual/metadata.rst:30
 msgid ""
 "To use the download, fill in the title and author fields and click the "
-":guilabel:`Fetch metadata` button. calibre will present you with a list of "
-"books that most closely match the title and author. If you fill in the ISBN "
-"field first, it will be used in preference to the title and author. If no "
-"matches are found, try making your search a little less specific by "
-"including only some key words in the title and only the author last name."
-msgstr "Fyll i titel- och författarfälten och klicka på knappen :guilabel:`Hämta metadata`. calibre visar en lista över de böcker som bäst matchar titeln och författaren. Om du först fyller i ISBN-fältet prioriteras det framför titel och författare. Om inga träffar hittas kan du göra sökningen mindre specifik genom att bara ta med några nyckelord ur titeln och endast författarens efternamn."
+":guilabel:`Download metadata` button. calibre will present you with a list "
+"of books that most closely match the title and author. If you know the ISBN,"
+" enter it in the :guilabel:`Ids` box with the ``isbn:`` prefix, for example "
+"``isbn:9780306406157``, it will be used in preference to the title and "
+"author. If no matches are found, try making your search a little less "
+"specific by including only some key words in the title and only the author "
+"last name."
+msgstr "Fyll i titel- och författarfälten och klicka på :guilabel:`Hämta metadata`. calibre visar en lista över de böcker som bäst matchar titeln och författaren. Om du känner till bokens ISBN anger du det i fältet :guilabel:`Identifierare` med prefixet ``isbn:``, till exempel ``isbn:9780306406157``. Då används numret i första hand vid sökningen. Om du inte får några träffar kan du bredda sökningen genom att bara ange några nyckelord ur titeln och författarens efternamn."
 
 #: ../../../__w/calibre/calibre/manual/metadata.rst:33
 msgid "Managing book formats"
@@ -132,12 +136,15 @@ msgstr "Allt om omslag"
 
 #: ../../../__w/calibre/calibre/manual/metadata.rst:40
 msgid ""
-"You can ask calibre to download book covers for you, provided the book has a"
-" known ISBN. Alternatively you can specify a file on your computer to use as"
-" the cover. calibre can even generate a default cover with basic metadata on"
-" it for you. You can drag and drop images onto the cover to change it and "
-"also right click to copy/paste cover images."
-msgstr "Du kan be calibre att hämta bokomslag åt dig, förutsatt att boken har ett känt ISBN-nummer. Alternativt kan du ange en fil på din dator som ska användas som omslag. calibre kan till och med generera ett standardomslag med grundläggande metadata åt dig. Du kan dra och släppa bilder på omslaget för att ändra det och även högerklicka för att kopiera/klistra in omslagsbilder."
+"You can ask calibre to download book covers for you, by clicking the "
+":guilabel:`Download cover` button to search the enabled cover sources. You "
+"can search by title and author even if the book has no ISBN. An ISBN can "
+"help sources that support it find the right edition. Alternatively you can "
+"specify a file on your computer to use as the cover. calibre can even "
+"generate a default cover with basic metadata on it for you. You can drag and"
+" drop images onto the cover to change it and also right click to copy/paste "
+"cover images."
+msgstr "Du kan låta calibre hämta bokomslag genom att klicka på :guilabel:`Hämta omslag`. Då genomsöks de aktiverade omslagskällorna. Det går att söka på titel och författare även om boken saknar ISBN. Hos källor som stöder ISBN kan numret hjälpa dig att hitta rätt utgåva. Du kan också välja en fil på datorn som omslag eller låta calibre skapa ett standardomslag med grundläggande metadata. Dra och släpp en bild på omslaget för att byta ut det. Du kan också högerklicka för att kopiera eller klistra in en omslagsbild."
 
 #: ../../../__w/calibre/calibre/manual/metadata.rst:42
 msgid ""
@@ -224,10 +231,18 @@ msgid "`Upper case` -- change all the characters in the field to upper case"
 msgstr "`Versaler` -- ändra alla tecken i fältet till versaler"
 
 #: ../../../__w/calibre/calibre/manual/metadata.rst:67
-msgid "`Title case` -- capitalize each word in the result."
-msgstr "`Inledande versaler` -- skriv varje ord i resultatet med inledande versal."
+msgid ""
+"`Title case` -- apply title capitalization rules to the result. Short words "
+"such as `of` and `the` stay lower case inside a title."
+msgstr "`Varje ord med stor begynnelsebokstav` -- tillämpa reglerna för stora och små bokstäver i titlar på resultatet. Trots namnet behåller korta ord som `of` och `the` liten begynnelsebokstav inne i en titel."
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:69
+#: ../../../__w/calibre/calibre/manual/metadata.rst:68
+msgid ""
+"`Capitalize` -- change the first character in the field to upper case and "
+"the rest to lower case"
+msgstr "`Inled med stor bokstav` -- gör det första tecknet i fältet till en versal och resten till gemener"
+
+#: ../../../__w/calibre/calibre/manual/metadata.rst:70
 msgid ""
 "The `Your test` box is provided for you to enter text to check that "
 "search/replace is doing what you want. In the majority of cases the book "
@@ -236,27 +251,28 @@ msgid ""
 "test`."
 msgstr "I rutan `Ditt test` kan du skriva in text för att kontrollera att sök och ersätt fungerar som avsett. I de flesta fall räcker boktestrutorna, men det kan finnas ett fall som du vill kontrollera och som inte visas där. Skriv i så fall in det i `Ditt test`."
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:71
+#: ../../../__w/calibre/calibre/manual/metadata.rst:72
 msgid ""
 "Regular expression mode has some differences from character mode, beyond (of"
 " course) using regular expressions. The first is that functions are applied "
 "to the parts of the string matched by the search string, not the entire "
 "field. The second is that functions apply to the replacement string, not to "
 "the entire field."
-msgstr "Läget för reguljära uttryck skiljer sig på några sätt från teckenläget, utöver att det förstås använder reguljära uttryck. För det första tillämpas funktionerna på de delar av strängen som matchas av sökuttrycket, inte på hela fältet. För det andra tillämpas funktionerna på ersättningssträngen, inte på hela fältet."
+msgstr "Förutom att du kan använda reguljära uttryck finns det några andra skillnader jämfört med teckenmatchning. För det första bearbetas varje träff för sig. För det andra tillämpas den valda funktionen bara på ersättningstexten för träffen. Resten av fältet lämnas oförändrat."
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:73
+#: ../../../__w/calibre/calibre/manual/metadata.rst:74
 msgid ""
 "The third and most important is that the replace string can make reference "
-"to parts of the search string by using backreferences. A backreference is "
-"``\\\\n`` where n is an integer that refers to the n'th parenthesized group "
-"in the search expression. For example, given the same example as above, `a "
-"bad cat`, a search expression `a (...) (...)`, and a replace expression `a "
-"\\\\2 \\\\1`, the result will be `a cat bad`. Please see the "
-":ref:`regexptutorial` for more information on backreferences."
-msgstr "Den tredje och viktigaste skillnaden är att ersättningssträngen kan hänvisa till delar av sökuttrycket med hjälp av bakåtreferenser. En bakåtreferens skrivs ``\\\\n``, där n är ett heltal som anger den n:te parentesgruppen i sökuttrycket. Med exemplet ovan, `a bad cat`, sökuttrycket `a (...) (...)` och ersättningsuttrycket `a \\\\2 \\\\1` blir resultatet `a cat bad`. Mer information om bakåtreferenser finns i :ref:`regexptutorial`."
+"to parts of the search string by using backreferences. A backreference is a "
+"backslash followed by an integer n, which refers to the n'th parenthesized "
+"group in the search expression, for example, ``\\1`` refers to the first "
+"group. For example, given the same example as above, `a bad cat`, a search "
+"expression ``a (...) (...)``, and a replace expression ``a \\2 \\1``, the "
+"result will be `a cat bad`. Please see the :ref:`regexptutorial` for more "
+"information on backreferences."
+msgstr "Den tredje och viktigaste skillnaden är att ersättningssträngen kan hänvisa till delar av söksträngen med hjälp av bakåtreferenser. En bakåtreferens består av ett omvänt snedstreck följt av ett heltal n som anger den n:te parentesgruppen i sökuttrycket. Till exempel hänvisar ``\\1`` till den första gruppen. Med samma exempel som ovan, `a bad cat`, ger sökuttrycket ``a (...) (...)`` och ersättningsuttrycket ``a \\2 \\1`` resultatet `a cat bad`. Mer information om bakåtreferenser finns i :ref:`regexptutorial`."
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:75
+#: ../../../__w/calibre/calibre/manual/metadata.rst:76
 msgid ""
 "One useful pattern: assume you want to change the case of an entire field. "
 "The easiest way to do this is to use character mode, but let's further "
@@ -265,18 +281,32 @@ msgid ""
 " change function should be selected."
 msgstr "Ett användbart mönster: Anta att du vill ändra skiftläget i ett helt fält. Det enklaste är att använda teckenläget, men anta att du vill använda läget för reguljära uttryck. Sökuttrycket ska då vara `(^.*$)`, ersättningsuttrycket `\\\\1`, och den önskade funktionen för skiftlägesändring ska vara vald."
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:77
+#: ../../../__w/calibre/calibre/manual/metadata.rst:78
 msgid ""
 "Finally, in regular expression mode you can copy values from one field to "
 "another. Simply make the source and destination field different. The copy "
 "can replace the destination field, prepend to the field (add to the front), "
-"or append to the field (add at the end). The 'use comma' checkbox tells "
+"or append to the field (add at the end). The :guilabel:`Split result` "
+"checkbox has different effects depending on the destination field. If the "
+"destination is a multiple value field (e.g., tags), checking it splits each "
+"result into multiple values at the separator of the destination field (a "
+"comma for tags, an ampersand for authors), while unchecking it keeps each "
+"result as a single value, removing any commas in it. For example, copying "
+"the title `History, Fiction` into tags gives the two tags `History` and "
+"`Fiction` when it is checked and the single tag `History Fiction` when it is"
+" unchecked. If the destination is a single value field, the checkbox tells "
 "calibre to (or not to) add a comma between the text and the destination "
-"field in prepend and append modes. If the destination is multiple (e.g., "
-"tags), then you cannot uncheck this box."
-msgstr "I läget för reguljära uttryck kan du slutligen kopiera värden från ett fält till ett annat. Välj helt enkelt olika käll- och målfält. Kopian kan ersätta målfältet, läggas till i början av fältet eller läggas till i slutet. Kryssrutan \"använd kommatecken\" anger om calibre ska infoga ett kommatecken mellan texten och målfältet när text läggs till i början eller slutet. Om målfältet är ett flervärdesfält, till exempel taggar, kan du inte avmarkera rutan."
+"field in prepend and append modes."
+msgstr "I läget för reguljära uttryck kan du också kopiera värden mellan fält genom att välja olika käll- och målfält. Kopian kan ersätta målfältets innehåll eller läggas till före eller efter den befintliga texten. Kryssrutan :guilabel:`Dela upp resultat` har olika effekt beroende på målfältet. Om fältet kan innehålla flera värden, som i fallet med taggar, delas varje resultat upp vid målfältets avgränsare när rutan är markerad. Avgränsaren är ett kommatecken för taggar och ett et-tecken (&) för författare. Om rutan är avmarkerad behålls varje resultat som ett enda värde och eventuella kommatecken tas bort. Om du exempelvis kopierar titeln `History, Fiction` till taggfältet och rutan är markerad får du två taggar, `History` och `Fiction`. Är rutan avmarkerad får du en enda tagg, `History Fiction`. Om målfältet bara kan innehålla ett värde avgör kryssrutan om calibre lägger in ett kommatecken mellan den kopierade texten och målfältets befintliga innehåll när du lägger till text före eller efter detta."
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:79
+#: ../../../__w/calibre/calibre/manual/metadata.rst:80
+msgid ""
+"If the destination is the built-in rating field, the result must be empty or"
+" an even number between 0 and 10, since each star is two units. Use 2, 4, 6,"
+" 8 or 10 for one to five stars and 0 or an empty value to clear the rating."
+msgstr "Om målfältet är det inbyggda betygsfältet måste resultatet vara tomt eller ett jämnt tal mellan 0 och 10, eftersom varje stjärna motsvarar två enheter. Använd 2, 4, 6, 8 eller 10 för en till fem stjärnor och 0 eller ett tomt värde för att ta bort betyget."
+
+#: ../../../__w/calibre/calibre/manual/metadata.rst:82
 msgid ""
 "Search and replace is done after all the other metadata changes in the other"
 " tabs are applied. This can lead to some confusion, because the test boxes "
@@ -285,22 +315,22 @@ msgid ""
 "going to happen, do not mix search/replace with other changes."
 msgstr "Sök och ersätt görs efter att alla andra metadataändringar i de andra flikarna har tillämpats. Det här kan leda till viss förvirring, eftersom testrutorna visar informationen före de andra ändringarna, men åtgärden kommer att tillämpas efter de andra ändringarna. Om du har några tvivel om vad som kommer att hända, blanda inte sök/ersätt med andra ändringar."
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:82
+#: ../../../__w/calibre/calibre/manual/metadata.rst:85
 msgid "Bulk downloading of metadata"
 msgstr "Masshämtning av metadata"
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:84
+#: ../../../__w/calibre/calibre/manual/metadata.rst:87
 msgid ""
 "If you want to download the metadata for multiple books at once, right-click"
 " the :guilabel:`Edit metadata` button and select :guilabel:`Download "
 "metadata`. You can choose to download only metadata, only covers, or both."
 msgstr "Om du vill hämta metadata för flera böcker samtidigt högerklickar du på knappen :guilabel:`Redigera metadata` och väljer :guilabel:`Hämta metadata`. Du kan välja att hämta endast metadata, endast omslag eller båda."
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:90
+#: ../../../__w/calibre/calibre/manual/metadata.rst:93
 msgid "Adding extra data files to a book"
 msgstr "Lägga till extra datafiler i en bok"
 
-#: ../../../__w/calibre/calibre/manual/metadata.rst:92
+#: ../../../__w/calibre/calibre/manual/metadata.rst:95
 msgid ""
 "calibre can store any number of extra data files associated with a book. "
 "These can be alternate covers, supplementary material, etc. They cannot be "

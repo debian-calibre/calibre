@@ -133,9 +133,12 @@ as a shebang in scripts, like this:
         help=_(
             'Explode the book into the specified folder.\nUsage: '
             '-x file.epub output_dir\n'
-            'Exports the book as a collection of HTML '
-            'files and metadata, which you can edit using standard HTML '
-            'editing tools. Works with EPUB, AZW3, HTMLZ and DOCX files.'
+            'Unpacks the book into the specified folder for editing. The files '
+            'depend on the input format. For EPUB, AZW3 and HTMLZ files, these are HTML '
+            'files and metadata, which you can edit using standard HTML editing tools. '
+            'For DOCX files, edit the WordprocessingML in word/document.xml.'
+            ' Use an empty folder, as when imploding, all files in the folder are'
+            ' included in the book, even ones the book does not reference.'
         ),
     )
     parser.add_option(
@@ -147,7 +150,8 @@ as a shebang in scripts, like this:
             'Implode a previously exploded book.\nUsage: -i output_dir file.epub\n'
             'Imports the book from the files in output_dir which must have'
             ' been created by a previous call to --explode-book. Be sure to'
-            ' specify the same file type as was used when exploding.'
+            ' specify the same file type as was used when exploding. Note that'
+            ' all files in output_dir are included in the book.'
         ),
     )
     parser.add_option(
@@ -219,7 +223,10 @@ as a shebang in scripts, like this:
         '--kepubify',
         default=False,
         action='store_true',
-        help=_('Convert the specified EPUB file to KEPUB without doing a full conversion. This is what the Kobo driver does when sending files to the device.'),
+        help=_(
+            'Convert the specified EPUB file to KEPUB without doing a full conversion. This is what the Kobo driver does when sending files to the device.'
+            ' The output is saved next to the input, for example, book.epub is converted to book.kepub.epub. An existing output file is replaced.'
+        ),
     )
     parser.add_option(
         '--un-kepubify',
@@ -227,6 +234,7 @@ as a shebang in scripts, like this:
         action='store_true',
         help=_(
             'Convert the specified KEPUB file to EPUB without doing a full conversion. This is what the Kobo driver does when importing files from the device.'
+            ' The output is saved next to the input, for example, book.kepub.epub is converted to book.epub. An existing output file is replaced.'
         ),
     )
     parser.add_option(

@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-META" "1" "12月 04, 2026" "9.20.0" "calibre"
+.TH "EBOOK-META" "1" "12月 18, 2026" "9.21.0" "calibre"
 .SH NAME
 ebook-meta \- ebook-meta
 .INDENT 0.0
@@ -42,13 +42,24 @@ ebook\-meta ebook_file [options]
 .sp
 電子書籍ファイルの書誌を読み書きします。
 .sp
-書誌を読める形式: azw, azw1, azw3, azw4, cb7, cbc, cbr, cbz, chm, docx, epub, fb2, fbz, html, htmlz, imp, kepub, lit, lrf, lrx, mobi, odt, oebzip, opf, pdb, pdf, pml, pmlz, pobi, prc, rar, rb, rtf, snb, tpz, txt, txtz, updb, zip
+書誌を読める形式: azw, azw1, azw3, azw4, cb7, cbc, cbr, cbz, chm, djv, djvu, docx, epub, fb2, fbz, html, htmlz, imp, kepub, lit, lrf, lrx, mobi, odt, oebzip, opf, pdb, pdf, pml, pmlz, pobi, prc, rar, rb, rtf, snb, tpz, txt, txtz, updb, zip
 .sp
 書誌を書ける形式: azw, azw1, azw3, azw4, docx, epub, fb2, fbz, htmlz, kepub, lrf, mobi, odt, pdb, pdf, prc, rtf, tpz, txtz
 .sp
 異なるファイル形式は異なる種類の書誌をサポートします。
 そのファイル形式がサポートしていない書誌を設定しようとすると、
 書誌は単純に無視されます。
+.sp
+コメント、発行者、シリーズ、評価、タグ、本の製作者、言語、発行日をファイルから
+削除するには、空の値を設定します。例: \fB\-\-tags \(dq\(dq\fP
+すべてのファイル形式で、すべてのフィールドを削除できるわけではありません。
+.sp
+なお、電子書籍ファイルと同じベース名の OPF ファイルが同じフォルダにある場合
+(たとえば book.epub の隣の book.opf)、その書誌は電子書籍ファイルに埋め込まれた
+書誌よりも優先されます。これは書誌を書き込むときも同じで、1 つのフィールドを変更すると、
+その OPF ファイルの書誌が電子書籍ファイルに書き込まれることがあります。
+埋め込まれた書誌だけを読んだり編集したりするには、対応する OPF ファイルのない
+フォルダで電子書籍ファイルのコピーを操作してください。
 .sp
 スペースを含む引数を \fBebook\-meta\fP に渡す場合には、クォーテーションマークでくくってください。例: \(dq/some path/with spaces\(dq
 .SH [OPTIONS]
@@ -95,12 +106,12 @@ EPUBのような、レンダリングされた最初のページを *デフォ�
 .INDENT 0.0
 .TP
 .B \-\-from\-opf
-OPFファイルから書誌を読み出し、電子書籍に書誌として設定。コマンドラインで指定した書誌は、OPFファイルからのものより優先されます。
+OPFファイルから書誌を読み出し、電子書籍に書誌として設定。コマンドラインで指定した書誌は、OPFファイルからのものより優先されます。OPFファイルのタグは電子書籍の既存のタグに追加されます。既存のタグを置き換えるには、\fB\-\-tags\fP でもタグの完全なリストを指定してください。
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-get\-cover
-電子書籍から表紙を取りだし、指定されたファイルに保存
+電子書籍から表紙を取りだし、指定されたファイルに保存します。電子書籍に表紙がない場合はメッセージが表示され、指定したファイルは作成も変更もされません。
 .UNINDENT
 .INDENT 0.0
 .TP

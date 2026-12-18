@@ -32,7 +32,7 @@ from calibre.utils.zipfile import ZipFile
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable
 
-    from calibre.customize.conversion import ConversionOption, InputFormatPlugin, OutputFormatPlugin
+    from calibre.customize.conversion import InputFormatPlugin, OutputFormatPlugin
     from calibre.customize.profiles import InputProfile, OutputProfile
     from calibre.ebooks.conversion.plugins.recipe_input import RecipeInput
     from calibre.ebooks.metadata.book.base import Metadata
@@ -181,7 +181,9 @@ class Plumber:
                     'Save the output from different stages of the conversion '
                     'pipeline to the specified '
                     'folder. Useful if you are unsure at which stage '
-                    'of the conversion process a bug is occurring.'
+                    'of the conversion process a bug is occurring. Use a new, empty folder, as '
+                    'any existing input, parsed, structure and processed sub-folders in it '
+                    'will be deleted and any existing README.txt file will be overwritten.'
                 ),
             ),
             OptionRecommendation(
@@ -215,7 +217,7 @@ class Plumber:
             ),
             OptionRecommendation(
                 name='base_font_size',
-                recommended_value=0,
+                recommended_value=0.0,
                 level=OptionRecommendation.LOW,
                 help=_(
                     'The base font size in pts. All font sizes in the produced book '
@@ -319,7 +321,9 @@ class Plumber:
                     'layout of text on the page. When converted these documents '
                     'often have text that runs off the page and other artifacts. '
                     'This option will extract the content from the tables and '
-                    'present it in a linear fashion.'
+                    'present it in a linear fashion. Note that for MOBI output, this '
+                    'only affects the old MOBI 6 part of the file, tables are kept '
+                    'in the newer KF8 part. Use AZW3 output to linearize tables in KF8 books.'
                 ),
             ),
             OptionRecommendation(
@@ -363,7 +367,9 @@ class Plumber:
                 help=_(
                     'Normally, if the source file already has a Table of '
                     'Contents, it is used in preference to the auto-generated one. '
-                    'With this option, the auto-generated one is always used.'
+                    'With this option, the auto-generated one is used instead, '
+                    'unless it has fewer than two entries and the original '
+                    'one has more than two entries.'
                 ),
             ),
             OptionRecommendation(
@@ -376,15 +382,20 @@ class Plumber:
                 name='toc_threshold',
                 recommended_value=6,
                 level=OptionRecommendation.LOW,
-                help=_('If fewer than this number of chapters is detected, then links are added to the Table of Contents. Default: %default'),
+                help=_(
+                    'If fewer than this number of chapters is added to the Table of Contents, then links are added to the Table of Contents.'
+                    ' Note that if detected chapters are not added to the Table of Contents, this count is zero. Default: %default'
+                ),
             ),
             OptionRecommendation(
                 name='max_toc_links',
                 recommended_value=50,
                 level=OptionRecommendation.LOW,
                 help=_(
-                    'Maximum number of links to insert into the TOC. Set to 0 '
-                    'to disable. Default is: %default. Links are only added to the '
+                    'Maximum number of links to insert into the TOC. A positive value '
+                    'limits how many links are added. Zero allows any number of links. '
+                    'To skip link collection, set the chapter threshold to zero. '
+                    'Default is: %default. Links are only added to the '
                     'TOC if less than the threshold number of chapters were detected.'
                 ),
             ),
@@ -412,13 +423,13 @@ class Plumber:
             OptionRecommendation(
                 name='chapter',
                 recommended_value="//*[((name()='h1' or name()='h2') and "
-                r"re:test(., '\s*((chapter|book|section|part)\s+)|((prolog|prologue|epilogue)(\s+|$))', 'i')) or @class "
+                r"re:test(., '\b(chapter|book|section|part|prolog|prologue|epilogue)\b', 'i')) or @class "
                 "= 'chapter']",
                 level=OptionRecommendation.LOW,
                 help=_(
                     'An XPath expression to detect chapter titles. The default '
-                    'is to consider <h1> or <h2> tags that contain the words '
-                    '"chapter", "book", "section", "prologue", "epilogue" or "part" as chapter titles as '
+                    'is to consider <h1> or <h2> tags that contain '
+                    'the whole words "chapter", "book", "section", "prolog", "prologue", "epilogue" or "part" as chapter titles as '
                     'well as any tags that have class="chapter". The expression '
                     'used must evaluate to a list of elements. To disable chapter '
                     'detection, use the expression "/". See the XPath Tutorial '
@@ -506,7 +517,11 @@ class Plumber:
                 name='page_breaks_before',
                 recommended_value="//*[name()='h1' or name()='h2']",
                 level=OptionRecommendation.LOW,
-                help=_('An XPath expression. Page breaks are inserted before the specified elements. To disable use the expression: /'),
+                help=_(
+                    'An XPath expression. Page breaks are inserted before the specified elements.'
+                    ' Note that no page break is inserted before an <h1> or <h2> tag that immediately follows'
+                    ' another <h1> or <h2> tag with only whitespace between them. To disable use the expression: /'
+                ),
             ),
             OptionRecommendation(
                 name='remove_fake_margins',
@@ -564,7 +579,8 @@ class Plumber:
                     'Setting this to less than zero will cause no margin to be set '
                     '(the margin setting in the original document will be preserved). '
                     'Note: Page oriented formats such as PDF and DOCX have their own'
-                    ' margin settings that take precedence.'
+                    ' margin settings that take precedence. However, for PDF output, this margin'
+                    ' is still applied to the text, in addition to the PDF page margin.'
                 ),
             ),
             OptionRecommendation(
@@ -576,7 +592,8 @@ class Plumber:
                     'Setting this to less than zero will cause no margin to be set '
                     '(the margin setting in the original document will be preserved). '
                     'Note: Page oriented formats such as PDF and DOCX have their own'
-                    ' margin settings that take precedence.'
+                    ' margin settings that take precedence. However, for PDF output, this margin'
+                    ' is still applied to the text, in addition to the PDF page margin.'
                 ),
             ),
             OptionRecommendation(
@@ -588,7 +605,8 @@ class Plumber:
                     'Change text justification. A value of "left" converts all'
                     ' justified text in the source to left aligned (i.e. '
                     'unjustified) text. A value of "justify" converts all '
-                    'unjustified text to justified. A value of "original" '
+                    'left aligned text to justified. Text with other alignments, '
+                    'such as centered or right aligned text, is not changed. A value of "original" '
                     '(the default) does not change justification in the '
                     'source file. Note that only some output formats support '
                     'justification.'
@@ -600,7 +618,8 @@ class Plumber:
                 level=OptionRecommendation.LOW,
                 help=_(
                     'Remove spacing between paragraphs. Also sets an indent on '
-                    'paragraphs of 1.5em. Spacing removal will not work '
+                    'paragraphs of 1.5em, except for centered and right aligned paragraphs. '
+                    'The top and bottom padding and borders of paragraphs are also removed. Spacing removal will not work '
                     'if the source file does not use paragraphs (<p> or <div> tags).'
                 ),
             ),
@@ -613,7 +632,9 @@ class Plumber:
                     'sets a paragraph indent, to ensure that paragraphs can be easily '
                     'distinguished. This option controls the width of that indent (in em). '
                     'If you set this value negative, then the indent specified in the input '
-                    'document is used, that is, calibre does not change the indentation.'
+                    'document is used, that is, calibre does not change the indentation. '
+                    'For plain TXT output, paragraphs are always indented with a tab, '
+                    'regardless of this setting.'
                 ),
             ),
             OptionRecommendation(
@@ -626,13 +647,19 @@ class Plumber:
                 name='insert_blank_line',
                 recommended_value=False,
                 level=OptionRecommendation.LOW,
-                help=_('Insert a blank line between paragraphs. Will not work if the source file does not use paragraphs (<p> or <div> tags).'),
+                help=_(
+                    'Insert a blank line between paragraphs. The top and bottom padding and borders of paragraphs are removed.'
+                    ' Will not work if the source file does not use paragraphs (<p> or <div> tags).'
+                ),
             ),
             OptionRecommendation(
                 name='insert_blank_line_size',
                 recommended_value=0.5,
                 level=OptionRecommendation.LOW,
-                help=_('Set the height of the inserted blank lines (in em). The height of the lines between paragraphs will be twice the value set here.'),
+                help=_(
+                    'Set the height of the inserted blank lines (in em). This is used as the top and bottom margins of every paragraph. '
+                    'As the margins of adjacent paragraphs normally overlap, the space between paragraphs will usually be the value set here.'
+                ),
             ),
             OptionRecommendation(
                 name='remove_first_image',
@@ -685,7 +712,8 @@ class Plumber:
                         'Transliterate Unicode characters to an ASCII '
                         'representation. Use with care because this will replace '
                         'Unicode characters with ASCII. For instance it will replace "{0}" '
-                        'with "{1}". Also, note that in '
+                        'with "{1}". Only text is transliterated, attribute values such as '
+                        'link targets and IDs are left unchanged. Also, note that in '
                         'cases where there are multiple representations of a character '
                         '(characters shared by Chinese and Japanese for instance) the '
                         'representation based on the current calibre interface language will be '
@@ -789,13 +817,21 @@ class Plumber:
                 name='timestamp',
                 recommended_value=None,
                 level=OptionRecommendation.LOW,
-                help=_('Set the book timestamp (no longer used anywhere)'),
+                help=_(
+                    'Set the book timestamp. For MOBI and AZW3 output, this is used as the'
+                    ' publication date if no publication date is available. Use --pubdate'
+                    ' to specify the publication date explicitly.'
+                ),
             ),
             OptionRecommendation(
                 name='enable_heuristics',
                 recommended_value=False,
                 level=OptionRecommendation.LOW,
-                help=_('Enable heuristic processing. This option must be set for any heuristic processing to take place.'),
+                help=_(
+                    'Enable heuristic processing. This option must be set for any heuristic processing to take place.'
+                    ' Note that each HTML file in the book is checked separately and heuristic processing is skipped'
+                    ' for files with fewer than 50 words, even in a longer book.'
+                ),
             ),
             OptionRecommendation(
                 name='markup_chapter_headings',
@@ -918,6 +954,7 @@ class Plumber:
                     'Path to a file containing search and replace regular expressions. '
                     'The file must contain alternating lines of regular expression '
                     'followed by replacement pattern (which can be an empty line). '
+                    'Empty lines where a regular expression is expected are ignored. '
                     'The regular expression must be in the Python regex syntax and '
                     'the file must be UTF-8 encoded.'
                 ),
@@ -996,13 +1033,6 @@ class Plumber:
         if merge_plugin_recs:
             self.merge_plugin_recommendations()
 
-    def get_all_options(self) -> dict[ConversionOption, object]:
-        ans = {}
-        for group in (self.input_options, self.pipeline_options, self.output_options, self.all_format_options):
-            for rec in group:
-                ans[rec.option] = rec.recommended_value
-        return ans
-
     def get_option_by_name(self, name: str) -> OptionRecommendation | None:
         for group in (self.input_options, self.pipeline_options, self.output_options, self.all_format_options):
             for rec in group:
@@ -1062,13 +1092,16 @@ class Plumber:
             return a == b
 
         for name, val, level in recommendations:
-            rec = self.get_option_by_name(name)
-            if rec is not None and rec.level <= level and rec.level < rec.HIGH:
-                changed = not eq(name, rec.recommended_value, val)
-                rec.recommended_value = val
-                rec.level = level
-                if changed:
-                    self.changed_options.add(rec)
+            # The same option name can be used by both the input and output
+            # plugins, for example, docx_no_cover, so apply to all matches
+            for group in (self.input_options, self.pipeline_options, self.output_options, self.all_format_options):
+                for rec in group:
+                    if rec.option == name and rec.level <= level and rec.level < rec.HIGH:
+                        changed = not eq(name, rec.recommended_value, val)
+                        rec.recommended_value = val
+                        rec.level = level
+                        if changed:
+                            self.changed_options.add(rec)
 
     def opts_to_mi(self, mi: Metadata) -> None:
         from calibre.ebooks.metadata import string_to_authors
@@ -1261,7 +1294,7 @@ class Plumber:
         accelerators = {}
 
         tdir = PersistentTemporaryDirectory('_plumber')
-        stream = self.input if self.input_fmt == 'recipe' else open(self.input, 'rb')  # ruff: ignore[open-file-with-context-handler]
+        stream = self.input if self.input_fmt == 'recipe' else open(self.input, 'rb')  # ruff: ignore[open-file-without-context-manager]
         if self.input_fmt == 'recipe':
             self.opts.original_recipe_input_arg = self.original_input_arg
 

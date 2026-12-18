@@ -48,7 +48,7 @@ APPNAME, VERSION = calibre_constants['appname'], calibre_constants['version']
 basenames, main_modules, main_functions = calibre_constants['basenames'], calibre_constants['modules'], calibre_constants['functions']
 ARCH_FLAGS = '-arch x86_64 -arch arm64'.split()
 EXPECTED_ARCHES = {'x86_64', 'arm64'}
-MINIMUM_SYSTEM_VERSION = '14.0.0'
+MINIMUM_SYSTEM_VERSION = '15.0.0'
 
 
 def generate_icns(light_iconset: str, dark_iconset: str, output_path: str) -> None:
@@ -558,7 +558,7 @@ class Freeze:
             self.fix_dependencies_in_lib(dest)
 
         for x in (
-            'usb-1.0.0', 'mtp.9', 'chm.0', 'sqlite3', 'hunspell-1.7.0',
+            'usb-1.0.0', 'mtp.9', 'sqlite3', 'hunspell-1.7.0',
             'icudata.79', 'icui18n.79', 'icuio.79', 'icuuc.79', 'hyphen.0', 'uchardet.0',
             'stemmer.0', 'xslt.1', 'exslt.0', 'xml2.16', 'z.1', 'unrar', 'lzma.5',
             'brotlicommon.1', 'brotlidec.1', 'brotlienc.1', 'zstd.1', 'jbig.2.2', 'tiff.6',

@@ -28,23 +28,30 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SMTP" "1" "ديسمبر 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SMTP" "1" "ديسمبر 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-smtp \- calibre-smtp
 .INDENT 0.0
 .INDENT 3.5
 .sp
 .EX
-calibre\-smtp [خيارات] [من إلى نص]
+calibre\-smtp [options] [from to text]
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-إرسال البريد باستخدام بروتوكول SMTP. \fBcalibre\-smtp\fP لديه وضعان للتشغيل. في وضع الإنشاء، تحدد من إلى ونص ويتم استخدامها لبناء وإرسال رسالة بريد إلكتروني. في وضع التصفية، يقرأ \fBcalibre\-smtp\fP رسالة بريد إلكتروني كاملة من STDIN ويرسلها.
+Send mail using the SMTP protocol. \fBcalibre\-smtp\fP has two modes of operation. In the
+compose mode you specify from to and text and these are used to build and
+send an email message. In the filter mode, \fBcalibre\-smtp\fP reads a complete email
+message from STDIN and sends it.
 .sp
-النص هو نص رسالة البريد الإلكتروني.
-إذا لم يتم تحديد النص، يتم قراءة رسالة بريد إلكتروني كاملة من STDIN.
-من هو عنوان البريد الإلكتروني للمرسل وإلى هو عنوان البريد الإلكتروني للمستلم. عندما يتم قراءة بريد إلكتروني كامل من STDIN، يتم استخدام من وإلى فقط في تفاوض SMTP، ولا يتم تعديل رؤوس الرسالة.
+text is the body of the email message.
+If text is not specified, a complete email message is read from STDIN.
+from is the email address of the sender and to is the email address
+of the recipient. When a complete email is read from STDIN, from and to
+are optional and are only used in the SMTP negotiation, the message headers
+are not modified. If they are not specified, the sender is read from the
+From header and the recipients from the To, Cc and Bcc headers of the message.
 .sp
 عندما تمرر وسائط إلى \fBcalibre\-smtp\fP تحتوي على مسافات، ضع الوسائط بين علامتي اقتباس. على سبيل المثال: \(dq/some path/with spaces\(dq
 .SH [خيارات]
@@ -71,7 +78,7 @@ calibre\-smtp [خيارات] [من إلى نص]
 .INDENT 0.0
 .TP
 .B \-\-timeout, \-t
-مهلة الاتصال
+Timeout for connection, in seconds. Default is to wait indefinitely.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -99,7 +106,7 @@ calibre\-smtp [خيارات] [من إلى نص]
 .SS SMTP RELAY
 .sp
 خيارات لاستخدام خادم ترحيل SMTP لإرسال البريد. سيحاول calibre إرسال
-البريد الإلكتروني مباشرة ما لم يتم تحديد \-\-relay.
+البريد الإلكتروني مباشرة ما لم يتم تحديد \fB\-\-relay\fP\&.
 .INDENT 0.0
 .TP
 .B \-\-cafile

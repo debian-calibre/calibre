@@ -11,9 +11,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: calibre 9.14.0\n"
+"Project-Id-Version: calibre 9.20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-16 15:05+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2017-12-15 03:02+0000\n"
 "Last-Translator: Jonatan Nyberg, 2026\n"
 "Language-Team: Swedish (https://app.transifex.com/calibre/teams/19337/sv/)\n"
@@ -57,14 +57,14 @@ msgid "Examples:"
 msgstr "Exempel:"
 
 #: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:21
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:52
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:241
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:271
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:54
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:265
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:295
 msgid "**Representation**"
 msgstr "**Notation**"
 
 #: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:21
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:52
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:54
 msgid "**Class**"
 msgstr "**Klass**"
 
@@ -140,67 +140,88 @@ msgstr ""
 msgid "Example::"
 msgstr "Exempel::"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:49
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:51
 msgid "Shorthand character classes"
 msgstr "Förkortade teckenklasser"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:55
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:57
 msgid "``\\d``"
 msgstr "``\\d``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:55
-msgid "A digit (same as ``[0-9]``)"
-msgstr "En siffra (samma som ``[0-9]``)"
-
 #: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:57
+msgid "A Unicode decimal digit. Use ``[0-9]`` to match only ASCII digits"
+msgstr ""
+"En decimalsiffra i Unicode. Använd ``[0-9]`` om du bara vill matcha ASCII-"
+"siffror"
+
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:59
 msgid "``\\D``"
 msgstr "``\\D``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:57
-msgid "Any non-numeric character (same as ``[^0-9]``)"
-msgstr "Ett valfritt icke-numeriskt tecken (samma som ``[^0-9]``)"
-
 #: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:59
+msgid "Any character that is not a Unicode decimal digit"
+msgstr "Ett tecken som inte är en decimalsiffra i Unicode"
+
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:61
 msgid "``\\w``"
 msgstr "``\\w``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:59
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:61
 msgid ""
-"An alphanumeric character (``[a-zA-Z0-9]``) including characters with accent"
-" mark and ligatures"
+"A Unicode word character, including letters, decimal digits, combining marks"
+" and connector punctuation such as the underscore. Use ``[a-zA-Z0-9_]`` to "
+"match only ASCII word characters"
 msgstr ""
-"Ett alfanumeriskt tecken (``[a-zA-Z0-9]``), inklusive bokstäver med "
-"accenttecken och ligaturer"
+"Ett ordtecken i Unicode. Hit hör bokstäver, decimalsiffror, kombinerande "
+"tecken och sammanbindande skiljetecken som understreck. Använd "
+"``[a-zA-Z0-9_]`` om du bara vill matcha ASCII-ordtecken"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:62
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:65
 msgid "``\\W``"
 msgstr "``\\W``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:62
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:65
 msgid "Any “non-word” character"
 msgstr "Ett valfritt tecken som inte är ett ordtecken"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:64
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:67
 msgid "``\\s``"
 msgstr "``\\s``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:64
-msgid "Space, non-breaking space, tab, carriage return"
-msgstr "Mellanslag, fast mellanslag, tabb, vagnretur"
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:67
+msgid ""
+"Any whitespace character, including space, non-breaking space, tab, carriage"
+" return and line feed (newline)"
+msgstr ""
+"Ett valfritt blanktecken, till exempel mellanslag, fast mellanslag, tabb, "
+"vagnretur eller radmatning (ny rad)"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:66
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:70
 msgid "``\\S``"
 msgstr "``\\S``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:66
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:70
 msgid "Any “non-whitespace” character"
 msgstr "Ett valfritt tecken som inte är ett blanktecken"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:68
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:72
+msgid "``\\h``"
+msgstr "``\\h``"
+
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:72
+msgid ""
+"Horizontal whitespace, such as space, non-breaking space and tab, but not "
+"line breaks. Useful to replace spaces while preserving line breaks"
+msgstr ""
+"Ett horisontellt blanktecken, till exempel mellanslag, fast mellanslag eller"
+" tabb. Radbrytningar ingår inte. Användbart om du vill ersätta mellanslag "
+"och behålla radbrytningarna"
+
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:75
 msgid "``.``"
 msgstr "``.``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:68
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:75
 msgid ""
 "Any character except newline. Use the “dot all” checkbox or the ``(?s)`` "
 "regexp modifier to include the newline character."
@@ -208,80 +229,80 @@ msgstr ""
 "Ett valfritt tecken utom nyrad. Använd kryssrutan ”Punkt matchar allt” eller"
 " regexp-modifieraren ``(?s)`` för att även matcha nyradstecken."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:73
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:80
 msgid "The quantifiers"
 msgstr "Kvantifierare"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:76
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:83
 msgid "**Quantifier**"
 msgstr "**Kvantifierare**"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:76
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:83
 msgid "**Number of occurrences of the expression preceding the quantifier**"
 msgstr "**Antal förekomster av uttrycket som föregår kvantifieraren**"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:79
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:86
 msgid "``?``"
 msgstr "``?``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:79
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:86
 msgid "0 or 1 occurrence of the expression. Same as ``{0,1}``"
 msgstr "0 eller 1 förekomst av uttrycket. Samma som ``{0,1}``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:81
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:88
 msgid "``+``"
 msgstr "``+``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:81
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:88
 msgid "1 or more occurrences of the expression. Same as ``{1,}``"
 msgstr "1 eller flera förekomster av uttrycket. Samma som ``{1,}``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:83
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:90
 msgid "``*``"
 msgstr "``*``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:83
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:90
 msgid "0, 1 or more occurrences of the expression. Same as ``{0,}``"
 msgstr "0, 1 eller flera förekomster av uttrycket. Samma som ``{0,}``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:85
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:92
 msgid "``{n}``"
 msgstr "``{n}``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:85
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:92
 msgid "Exactly n occurrences of the expression"
 msgstr "Exakt n förekomster av uttrycket"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:87
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:94
 msgid "``{min,max}``"
 msgstr "``{min,max}``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:87
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:94
 msgid "Number of occurrences between the minimum and maximum values included"
 msgstr ""
 "Antal förekomster mellan minimi- och maximivärdet, inklusive båda gränserna"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:89
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:96
 msgid "``{min,}``"
 msgstr "``{min,}``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:89
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:96
 msgid "Number of occurrences between the minimum value included and infinity"
 msgstr "Minst det angivna antalet förekomster, utan övre gräns"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:91
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:98
 msgid "``{,max}``"
 msgstr "``{,max}``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:91
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:98
 msgid "Number of occurrences between 0 and the maximum value included"
 msgstr "Antal förekomster mellan 0 och maximivärdet, inklusive båda gränserna"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:97
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:104
 msgid "Greed"
 msgstr "Girighet"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:99
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:106
 msgid ""
 "By default, with quantifiers, the regular expression engine is greedy: it "
 "extends the selection as much as possible. This often causes surprises, at "
@@ -294,7 +315,7 @@ msgstr ""
 "lat. Undvik att använda två sådana i samma uttryck, eftersom resultatet kan "
 "vara oförutsägbart."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:104
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:111
 msgid ""
 "Beware of nesting quantifiers, for example, the pattern ``(a*)*``, as it "
 "exponentially increases processing time."
@@ -302,11 +323,11 @@ msgstr ""
 "Se upp med nästlade kvantifierare, till exempel mönstret ``(a*)*``, eftersom"
 " de kan öka bearbetningstiden exponentiellt."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:108
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:115
 msgid "Alternation"
 msgstr "Alternering"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:110
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:117
 msgid ""
 "The ``|`` character in a regular expression is a logical ``OR``. It means "
 "that either the preceding or the following expression can match."
@@ -314,52 +335,70 @@ msgstr ""
 "Tecknet ``|`` i ett reguljärt uttryck är ett logiskt ``OR``. Det betyder att"
 " antingen föregående eller följande uttryck kan matcha."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:114
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:121
 msgid "Exclusion"
 msgstr "Uteslutning"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:116
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:123
 msgid "Method 1"
 msgstr "Metod 1"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:118
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:125
 msgid "``pattern_to_exclude(*SKIP)(*FAIL)|pattern_to_select``"
 msgstr "``pattern_to_exclude(*SKIP)(*FAIL)|pattern_to_select``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:120
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:127
 msgid "Example:"
 msgstr "Exempel:"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:122
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:129
 msgid "``\"Blabla\"(*SKIP)(*FAIL)|Blabla``"
 msgstr "``\"Blabla\"(*SKIP)(*FAIL)|Blabla``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:124
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:132
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:131
 msgid ""
 "selects Blabla, in the strings Blabla or \"Blabla or Blabla\", but not in "
 "\"Blabla\"."
 msgstr ""
-"väljer Blabla, i strängarna Blabla eller \"Blabla eller Blabla\", men inte i"
-" \"Blabla\"."
+"matchar Blabla i strängarna Blabla och \"Blabla or Blabla\", men inte i "
+"\"Blabla\"."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:126
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:133
 msgid "Method 2"
 msgstr "Metod 2"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:128
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:135
 msgid "``pattern_to_exclude\\K|(pattern_to_select)``"
 msgstr "``pattern_to_exclude\\K|(pattern_to_select)``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:130
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:137
 msgid "``\"Blabla\"\\K|(Blabla)``"
 msgstr "``\"Blabla\"\\K|(Blabla)``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:135
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:139
+msgid ""
+"captures Blabla, in the strings Blabla or \"Blabla or Blabla\", but not in "
+"\"Blabla\". Note that, unlike Method 1, the first alternative still produces"
+" a match: ``\\K`` resets the start of the match to its end, leaving an empty"
+" match right after the excluded text. So this method is not suitable for "
+"replacing text. For example, using :guilabel:`Replace all` with ``X`` on the"
+" text ``\"Blabla\" Blabla`` gives ``\"Blabla\"X X`` rather than ``\"Blabla\""
+" X``. Use Method 1 to exclude text from replacement."
+msgstr ""
+"Fångar Blabla i strängarna Blabla och \"Blabla or Blabla\", men inte i "
+"\"Blabla\". Till skillnad från i metod 1 ger det första alternativet ändå en"
+" träff: ``\\K`` flyttar träffens början till dess slut. Det ger en tom träff"
+" direkt efter den undantagna texten. Metoden lämpar sig därför inte för "
+"textersättning. Om du till exempel väljer :guilabel:`Ersätt alla` och "
+"ersätter träffarna med ``X`` i texten ``\"Blabla\" Blabla`` blir resultatet "
+"``\"Blabla\"X X`` i stället för ``\"Blabla\" X``. Använd metod 1 för att "
+"undanta text från ersättningen."
+
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:148
 msgid "Anchors"
 msgstr "Ankare"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:137
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:150
 msgid ""
 "An anchor is a way to match a logical location in a string, rather than a "
 "character. The most useful anchors for text processing are:"
@@ -367,41 +406,46 @@ msgstr ""
 "Ett ankare är ett sätt att matcha en logisk position i en sträng i stället "
 "för ett tecken. De användbaraste ankarna för textbehandling är:"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:140
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:153
 msgid "``\\b``"
 msgstr "``\\b``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:141
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:154
 msgid ""
-"Designates a word boundary, i.e. a transition from space to non-space "
-"character. For example, you can use ``\\bsurd`` to match ``the surd`` but "
-"not ``absurd``."
+"Designates a word boundary, i.e. a transition between a word character (see "
+"``\\w`` above) and a non-word character such as a space or punctuation, "
+"without consuming any character. For example, you can use ``\\bsurd`` to "
+"match ``the surd`` or ``(surd)`` but not ``absurd``. To require a preceding "
+"whitespace character, use ``(?<=\\s)surd``."
 msgstr ""
-"Betecknar en ordgräns, dvs. en övergång från blanktecken till icke-"
-"blanktecken. Du kan till exempel använda ``\\bsurd`` för att matcha ``the "
-"surd`` men inte ``absurd``."
+"Markerar en ordgräns utan att förbruka något tecken. En ordgräns är "
+"övergången mellan ett ordtecken (se ``\\w`` ovan) och ett tecken som inte är"
+" ett ordtecken, till exempel ett mellanslag eller ett skiljetecken. "
+"Uttrycket ``\\bsurd`` hittar till exempel surd i ``the surd`` och "
+"``(surd)``, men inte i ``absurd``. Använd ``(?<=\\s)surd`` om det måste "
+"finnas ett blanktecken före ordet."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:145
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:160
 msgid "``^``"
 msgstr "``^``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:146
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:161
 msgid "Matches the start of a line (in multi-line mode, which is the default)"
 msgstr "Matchar början av en rad (i flerradsläge, vilket är standard)"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:149
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:164
 msgid "``$``"
 msgstr "``$``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:150
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:165
 msgid "Matches the end of a line (in multi-line mode, which is the default)"
 msgstr "Matchar slutet av en rad (i flerradsläge, vilket är standard)"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:152
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:167
 msgid "``\\K``"
 msgstr "``\\K``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:153
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:168
 msgid ""
 "Resets the start position of the selection to its position in the pattern. "
 "Some regexp engines (but not calibre) do not allow lookbehind of variable "
@@ -409,21 +453,22 @@ msgid ""
 "engines, it also allows you to get rid of this limit by writing the "
 "equivalent of a positive lookbehind of variable length."
 msgstr ""
-"Återställer matchningens startposition till den aktuella positionen i "
-"mönstret. Vissa regexp-motorer (men inte calibres) tillåter inte lookbehind "
-"av varierande längd, särskilt med kvantifierare. Om dessa motorer stöder "
-"``\\K`` kan du kringgå begränsningen genom att skriva motsvarigheten till en"
-" positiv lookbehind av varierande längd."
+"Flyttar matchningens startpunkt till den aktuella positionen. Vissa motorer "
+"för reguljära uttryck tillåter inte bakåtblickar av varierande längd, "
+"särskilt om de innehåller kvantifierare. I calibre finns ingen sådan "
+"begränsning. Om de andra motorerna stöder ``\\K`` kan du kringgå "
+"begränsningen genom att skriva motsvarigheten till en positiv bakåtblick av "
+"varierande längd."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:160
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:175
 msgid "Groups"
 msgstr "Grupper"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:162
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:177
 msgid "``(expression)``"
 msgstr "``(expression)``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:163
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:178
 msgid ""
 "Capturing group, which stores the selection and can be recalled later in the"
 " *search* or *replace* patterns with ``\\n``, where ``n`` is the sequence "
@@ -433,19 +478,21 @@ msgstr ""
 "eller *ersättningsmönstret* med ``\\n``, där ``n`` är fångstgruppens "
 "ordningsnummer (från 1 i läsordning)."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:167
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:182
 msgid "``(?:expression)``"
 msgstr "``(?:expression)``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:168
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:183
 msgid "Group that does not capture the selection"
-msgstr "Grupp som inte fångar markeringen"
+msgstr ""
+"Icke-fångande grupp: gruppen matchar texten utan att spara den som en "
+"separat fångst."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:170
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:185
 msgid "``(?>expression)``"
 msgstr "``(?>expression)``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:171
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:186
 msgid ""
 "Atomic Group: As soon as the expression is satisfied, the regexp engine "
 "passes, and if the rest of the pattern fails, it will not backtrack to try "
@@ -455,22 +502,22 @@ msgstr ""
 "mönstret sedan misslyckas går den inte tillbaka in i atomgruppen för att "
 "prova andra kombinationer. Atomgrupper fångar inte."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:176
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:191
 msgid "``(?|expression)``"
 msgstr "``(?|expression)``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:177
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:192
 msgid ""
 "Branch reset group: the branches of the alternations included in the "
 "expression share the same group numbers"
 msgstr ""
 "Grenåterställningsgrupp: alternativen i uttrycket delar samma gruppnummer"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:180
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:195
 msgid "``(?<name>expression)``"
 msgstr "``(?<name>expression)``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:181
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:196
 msgid ""
 "Group named “name”. The selection can be recalled later in the *search* "
 "pattern by ``(?P=name)`` and in the *replace* by ``\\g<name>``. Two "
@@ -480,52 +527,52 @@ msgstr ""
 "*sökmönstret* med ``(?P=name)`` och i *ersättningsmönstret* med "
 "``\\g<name>``. Två olika grupper kan använda samma namn."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:187
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:202
 msgid "Lookarounds"
-msgstr "Lookarounds"
+msgstr "Framåt- och bakåtblickar"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:190
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:205
 msgid "**Lookaround**"
-msgstr "**Lookaround**"
+msgstr "**Framåt- eller bakåtblick**"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:190
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:241
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:205
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:265
 msgid "**Meaning**"
 msgstr "**Betydelse**"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:193
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:208
 msgid "``?=``"
 msgstr "``?=``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:193
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:208
 msgid "Positive lookahead (to be placed after the selection)"
-msgstr "Positiv lookahead (placeras efter markeringen)"
+msgstr "Positiv framåtblick (placeras efter det som ska matchas)"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:196
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:211
 msgid "``?!``"
 msgstr "``?!``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:196
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:211
 msgid "Negative lookahead (to be placed after the selection)"
-msgstr "Negativ lookahead (placeras efter markeringen)"
+msgstr "Negativ framåtblick (placeras efter det som ska matchas)"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:199
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:214
 msgid "``?<=``"
 msgstr "``?<=``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:199
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:214
 msgid "Positive lookbehind (to be placed before the selection)"
-msgstr "Positiv lookbehind (placeras före markeringen)"
+msgstr "Positiv bakåtblick (placeras före det som ska matchas)"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:202
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:217
 msgid "``?<!``"
 msgstr "``?<!``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:202
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:217
 msgid "Negative lookbehind (to be placed before the selection)"
-msgstr "Negativ lookbehind (placeras före markeringen)"
+msgstr "Negativ bakåtblick (placeras före det som ska matchas)"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:206
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:221
 msgid ""
 "Lookaheads and lookbehinds do not consume characters, they are zero length "
 "and do not capture. They are atomic groups: as soon as the assertion is "
@@ -537,7 +584,7 @@ msgstr ""
 "fortsätter motorn, och om resten av mönstret misslyckas söker den inte bakåt"
 " inne i villkoret efter andra kombinationer."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:211
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:226
 msgid ""
 "When looking for multiple matches in a string, at the starting position of "
 "each match attempt, a lookbehind can inspect the characters before the "
@@ -546,20 +593,26 @@ msgid ""
 "other hand, ``\\d\\K\\d`` can only select 2, because the starting position "
 "after the first selection is immediately before 3, and there are not enough "
 "digits for a second match. Similarly, ``\\d(\\d)`` only captures 2. In "
-"calibre's regexp engine practice, the positive lookbehind behaves in the "
-"same way, and selects only 2, contrary to theory."
+"practice, in the calibre editor, successive forward :guilabel:`Find` "
+"operations with the positive lookbehind select only 2. However, when the "
+"full text is searched at once, as with :guilabel:`Count` or "
+":guilabel:`Replace all`, the lookbehind matches both 2 and 3, as in theory. "
+"For example, replacing all matches of ``(?<=\\d)\\d`` with X gives 1XX, "
+"while doing the same with ``\\d\\K\\d`` gives 1X3."
 msgstr ""
-"När du söker efter flera matchningar i en sträng kan en lookbehind vid varje"
-" matchningsförsök undersöka tecknen före den aktuella startpositionen. I "
-"strängen 123 bör därför mönstret ``(?<=\\d)\\d`` (en siffra som föregås av "
-"en siffra) i teorin matcha 2 och 3. Däremot kan ``\\d\\K\\d`` bara matcha 2,"
-" eftersom startpositionen efter den första matchningen är omedelbart före 3,"
-" och det inte finns tillräckligt med siffror för en andra matchning. På "
-"samma sätt fångar ``\\d(\\d)`` bara 2. I praktiken beter sig positiv "
-"lookbehind på samma sätt i calibres regexp-motor och matchar endast 2, i "
-"motsats till teorin."
+"När ett mönster söks flera gånger i en sträng kan en bakåtblick vid varje "
+"nytt sökförsök kontrollera tecken före den aktuella positionen. I strängen "
+"123 bör därför ``(?<=\\d)\\d`` (en siffra som föregås av en siffra) i teorin"
+" matcha både 2 och 3. Uttrycket ``\\d\\K\\d`` kan däremot bara matcha 2. "
+"Nästa sökning börjar direkt före 3, och där återstår bara en siffra. På "
+"samma sätt fångar ``\\d(\\d)`` bara 2. Om du söker framåt med "
+":guilabel:`Hitta` flera gånger i calibres redigerare hittar även mönstret "
+"med positiv bakåtblick bara 2. Om hela texten söks igenom på en gång, som "
+"med :guilabel:`Antal` eller :guilabel:`Ersätt alla`, matchar bakåtblicken "
+"både 2 och 3. Ersätter du alla träffar för ``(?<=\\d)\\d`` med X blir "
+"resultatet 1XX. Med ``\\d\\K\\d`` blir det 1X3."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:221
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:240
 msgid ""
 "Groups can be placed inside lookarounds, but capture is rarely useful. "
 "Nevertheless, if it is useful, it will be necessary to be very careful in "
@@ -568,60 +621,74 @@ msgid ""
 "``\\K`` rather than a positive lookbehind when you have a quantifier (or "
 "worse, several) in a capturing group of the positive lookbehind."
 msgstr ""
-"Grupper kan placeras i lookaround-uttryck, men fångst är sällan användbar. "
-"Om det ändå behövs måste du vara mycket försiktig med kvantifierare i ett "
-"lookbehind-uttryck: girigheten i kombination med avsaknaden av backtracking "
-"kan ge oväntade fångster. Använd därför ``\\K`` i stället för en positiv "
-"lookbehind när en fångstgrupp i lookbehind-uttrycket innehåller en eller "
-"flera kvantifierare."
+"Du kan placera grupper i framåt- och bakåtblickar, men det är sällan "
+"användbart att fånga text i dem. Om du ändå behöver göra det ska du vara "
+"försiktig med kvantifierare i bakåtblickar. En girig matchning kan ge "
+"oväntade fångster eftersom motorn inte går tillbaka och provar andra "
+"alternativ. Använd därför ``\\K`` i stället för en positiv bakåtblick när en"
+" fångstgrupp i bakåtblicken innehåller en eller flera kvantifierare."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:228
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:247
 msgid "Example of negative lookahead:"
-msgstr "Exempel på negativ lookahead:"
+msgstr "Exempel på en negativ framåtblick:"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:230
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:249
 msgid "``(?![^<>{}]*[>}])``"
 msgstr "``(?![^<>{}]*[>}])``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:232
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:251
 msgid ""
-"Placed at the end of the pattern prevents selecting within a tag or a style "
-"embedded in the file."
+"Placed at the end of the pattern, it tries to prevent selecting within a tag"
+" or a style embedded in the file. Note that this is only a heuristic: an "
+"opening curly brace stops the lookahead before it reaches the closing "
+"delimiter. For example, with ``red(?![^<>{}]*[>}])``, the word ``red`` is "
+"still matched in the CSS selector ``.red { font-weight: bold; }`` and in the"
+" attribute of ``<p title=\"red {sample}\">``. So check the matches before "
+"using :guilabel:`Replace all` on a whole file. To replace words only in "
+"prose, you can mark the text to search in, and search only within the "
+":guilabel:`Marked text`."
 msgstr ""
-"Placering i slutet av mönstret förhindrar markering inom en tagg eller ett "
-"format som är inbäddat i filen."
+"När uttrycket placeras sist i mönstret försöker det förhindra träffar inuti "
+"taggar eller inbäddad CSS. Det fungerar inte i alla lägen: en inledande "
+"klammerparentes stoppar framåtblicken innan den når slutavgränsaren. "
+"Exempelvis matchar ``red(?![^<>{}]*[>}])`` fortfarande ordet ``red`` i CSS-"
+"selektorn ``.red { font-weight: bold; }`` och i attributet i ``<p "
+"title=\"red {sample}\">``. Kontrollera därför träffarna innan du använder "
+":guilabel:`Ersätt alla` i en hel fil. Om du bara vill ersätta ord i "
+"löptexten kan du markera det område du vill söka i och välja "
+":guilabel:`Markerad text`."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:234
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:258
 msgid ""
 "Whenever possible, it is always better to \"anchor\" the lookarounds, to "
 "reduce the number of steps necessary to obtain the result."
 msgstr ""
-"När det är möjligt är det alltid bättre att \"förankra\" lookarounds, för "
-"att minska antalet steg som krävs för att få resultatet."
+"Förankra om möjligt mönster med framåt- eller bakåtblickar så att sökmotorn "
+"behöver färre steg för att hitta träffarna."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:238
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:262
 msgid "Recursion"
 msgstr "Rekursion"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:244
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:268
 msgid "``(?R)``"
 msgstr "``(?R)``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:244
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:268
 msgid "Recursion of the entire pattern"
 msgstr "Rekursion av hela mönstret"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:247
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:271
 msgid "``(?1)``"
 msgstr "``(?1)``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:247
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:271
 msgid ""
 "Recursion of the only pattern of the numbered capturing group, here group 1"
 msgstr ""
 "Rekursion av enbart mönstret i den numrerade fångstgruppen, här grupp 1"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:251
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:275
 msgid ""
 "Recursion is calling oneself. This is useful for balanced queries, such as "
 "quoted strings, which can contain embedded quoted strings. Thus, if during "
@@ -635,7 +702,7 @@ msgstr ""
 " av en sträng mellan dubbla citattecken stöter på början av en ny sådan "
 "sträng, kan vi anropa samma mönster igen. Då får vi ett mönster som::"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:259
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:283
 msgid ""
 "To select a string between double quotation marks without stopping on an "
 "embedded string::"
@@ -643,7 +710,7 @@ msgstr ""
 "För att välja en sträng mellan dubbla citattecken utan att stanna på en "
 "inbäddad sträng::"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:263
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:287
 msgid ""
 "This template can also be used to modify pairs of tags that can be embedded,"
 " such as ``<div>`` tags."
@@ -651,51 +718,51 @@ msgstr ""
 "Denna mall kan också användas för att ändra taggpar som kan nästlas, till "
 "exempel ``<div>``-taggar."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:268
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:292
 msgid "Special characters"
 msgstr "Specialtecken"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:271
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:295
 msgid "**Character**"
 msgstr "**Tecken**"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:274
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:298
 msgid "``\\t``"
 msgstr "``\\t``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:274
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:298
 msgid "tabulation"
 msgstr "tabulering"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:277
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:301
 msgid "``\\n``"
 msgstr "``\\n``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:277
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:301
 msgid "line break"
 msgstr "radbrytning"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:280
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:304
 msgid "``\\x20``"
 msgstr "``\\x20``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:280
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:304
 msgid "(breakable) space"
 msgstr "(brytbart) mellanslag"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:283
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:307
 msgid "``\\xa0``"
 msgstr "``\\xa0``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:283
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:307
 msgid "no-break space"
 msgstr "fast mellanslag"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:288
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:312
 msgid "Meta-characters"
 msgstr "Metatecken"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:290
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:314
 msgid ""
 "Meta-characters are those that have a special meaning for the regexp engine."
 " Of these, twelve must be preceded by an escape character, the backslash "
@@ -706,7 +773,7 @@ msgstr ""
 "föregås av ett escape-tecken, bakstrecket (``\\``), för att förlora sin "
 "särskilda betydelse och bli vanliga tecken igen::"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:296
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:320
 msgid ""
 "Seven other meta-characters do not need to be preceded by a backslash (but "
 "can be without any other consequence)::"
@@ -714,7 +781,17 @@ msgstr ""
 "Sju andra metatecken behöver inte föregås av ett bakstreck, men kan göra det"
 " utan att betydelsen ändras::"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:302
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:325
+msgid ""
+"The exception is when curly braces form a repetition count. In ``x{2}``, the"
+" braces specify a repetition count and the pattern matches ``xx``. To search"
+" for the literal text ``x{2}``, use ``x\\{2\\}``."
+msgstr ""
+"Undantaget är när klammerparenteser anger antalet upprepningar. I ``x{2}`` "
+"anger de att x ska upprepas två gånger, så mönstret matchar ``xx``. Använd "
+"``x\\{2\\}`` för att söka efter den bokstavliga texten ``x{2}``."
+
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:330
 msgid ""
 "Special characters lose their status if they are used inside a class "
 "(between brackets ``[]``). The closing bracket and the dash have a special "
@@ -727,7 +804,7 @@ msgstr ""
 "bindestrecket ett vanligt tecken, medan den avslutande hakparentesen förblir"
 " ett metatecken."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:307
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:335
 msgid ""
 "The slash (/) and the number sign (or hash character) (#) are not meta-"
 "characters, they don’t need to be escaped."
@@ -735,34 +812,34 @@ msgstr ""
 "Snedstreck (/) och nummertecken (eller hashtecken) (#) är inte metatecken, "
 "de behöver inte föregås av ett escape-tecken."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:310
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:338
 msgid ""
 "In some tools, like regex101.com with the Python engine, double quotes have "
 "the special status of separator, and must be escaped, or the options "
 "changed. This is not the case in the editor of calibre."
 msgstr ""
-"I vissa verktyg, som regex101.com med Python-motorn, har dubbla citattecken "
-"den speciella statusen för avskiljare och måste föregås av omvänt "
-"snedstreck, eller alternativen ändras. Detta är inte fallet i redigeraren "
-"för calibre."
+"I vissa verktyg, till exempel regex101.com med Python-motorn, fungerar "
+"dubbla citattecken som avgränsare. Då måste du sätta ett omvänt snedstreck "
+"framför dem eller ändra inställningarna. Det behövs inte i calibres "
+"redigerare."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:315
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:343
 msgid "Modes"
 msgstr "Lägen"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:317
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:345
 msgid "``(?s)``"
 msgstr "``(?s)``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:318
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:346
 msgid "Causes the dot (``.``) to match newline characters as well"
 msgstr "Gör att punkten (``.``) även matchar nyradstecken"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:320
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:348
 msgid "``(?m)``"
 msgstr "``(?m)``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:321
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:349
 msgid ""
 "Makes the ``^`` and ``$`` anchors match the start and end of lines instead "
 "of the start and end of the entire string."

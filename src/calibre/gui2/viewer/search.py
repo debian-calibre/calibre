@@ -121,7 +121,7 @@ def words_and_interval_for_near(expr: str, default_interval: int = 60) -> tuple[
     interval = default_interval
 
     for i, q in enumerate(parts):
-        if q is parts[-1] and q.isdigit() and i > 1:
+        if i == len(parts) - 1 and q.isdigit() and i > 1:
             interval = int(q)
         else:
             words.append(text_to_regex(q))
@@ -548,41 +548,45 @@ def chapter_scope_for_toc_node(toc_data: ToCData, node_id: int) -> ChapterScope 
     return ChapterScope(chapter_node['id'], chapter_node.get('title') or _('Unknown'), spine_indices_for_chapter(toc_data, chapter_node))
 
 
-def search_in_name(name: str, search_query: Search, ctx_size: int = 75) -> Iterator[tuple[str, str, str, int]]:
-    raw = searchable_text_for_name(name)[0]
+def near_match_spans(raw: str, word_pats: tuple[RegexPattern, ...], full_pat: RegexPattern) -> Iterator[tuple[int, int]]:
+    # A word repeated in the query must occur that many times in the match
+    required: dict[str, tuple[RegexPattern, int]] = {}
+    for word_pat in word_pats:
+        key = word_pat.pattern.lower() if word_pat.flags & regex.IGNORECASE else word_pat.pattern
+        pat, count = required.get(key, (word_pat, 0))
+        required[key] = pat, count + 1
+    pos = 0
+    while (match := full_pat.search(raw, pos)) is not None:
+        text = match.group()
+        start, end = match.span()
+        if all((word_pat.search(text) if count == 1 else len(word_pat.findall(text)) >= count) for word_pat, count in required.values()):
+            yield start, end
+            pos = end
+        else:
+            # A later word in the rejected candidate can start a valid match
+            pos = start + 1
 
+
+def match_spans(raw: str, search_query: Search) -> Iterator[tuple[int, int]]:
     if search_query.mode == 'near':
         word_pats, full_pat = search_query.near_search_data
-
-        def miter() -> Iterable[tuple[int, int]]:
-            for match in full_pat.finditer(raw):
-                text = match.group()
-                for word_pat in word_pats:
-                    if not word_pat.search(text):
-                        break
-                else:
-                    yield match.span()
-
+        yield from near_match_spans(raw, word_pats, full_pat)
     elif search_query.mode == 'regex' or search_query.case_sensitive:
-
-        def miter() -> Iterable[tuple[int, int]]:
-            for match in search_query.regex.finditer(raw):
-                yield match.span()
-
-    else:
+        for match in search_query.regex.finditer(raw):
+            yield match.span()
+    elif raw:
         spans: list[tuple[int, int]] = []
 
-        def miter() -> Iterable[tuple[int, int]]:
-            return spans
+        def a(s: int, l: int) -> None:
+            return spans.append((s, s + l))
 
-        if raw:
+        primary_collator_without_punctuation().find_all(search_query.text, raw, a, search_query.mode == 'word')
+        yield from spans
 
-            def a(s: int, l: int) -> None:
-                return spans.append((s, s + l))
 
-            primary_collator_without_punctuation().find_all(search_query.text, raw, a, search_query.mode == 'word')
-
-    for start, end in miter():
+def search_in_name(name: str, search_query: Search, ctx_size: int = 75) -> Iterator[tuple[str, str, str, int]]:
+    raw = searchable_text_for_name(name)[0]
+    for start, end in match_spans(raw, search_query):
         before = raw[max(0, start - ctx_size) : start]
         after = raw[end : end + ctx_size]
         yield before, raw[start:end], after, start
@@ -654,7 +658,8 @@ class SearchInput(QWidget):  # {{{
                 ' For example: <i>calibre cool</i> will find places in the text where the words <i>calibre</i> and <i>cool</i>'
                 ' occur within 60 characters of each other. To change the number of characters add the number to the end of'
                 ' the list of words, for example: <i>calibre cool awesome 120</i> will search for <i>calibre</i>, <i>cool</i>'
-                ' and <i>awesome</i> within 120 characters of each other.'
+                ' and <i>awesome</i> with at most 120 characters between each word and the next one in the text.'
+                ' The words can occur in the text in any order.'
                 '<li><b>Regex</b> will interpret the text as a regular expression.'
             )
         )
@@ -688,6 +693,7 @@ class SearchInput(QWidget):  # {{{
                 '<li><b>Entire book</b> will search the whole book.'
                 '<li><b>Current chapter</b> will search only the chapter you are reading, including its sub-sections, as defined'
                 ' by the top level entry in the Table of Contents that contains the current position.'
+                ' If there is only a single top level entry, its children are used instead.'
             )
         )
         idx = ss.findData(vprefs.get(f'viewer-{self.panel_name}-scope', 'book') or 'book')
@@ -951,11 +957,6 @@ class Results(QTreeWidget):  # {{{
         self.clear()
         self.count_changed.emit(-1)
 
-    def select_first_result(self) -> None:
-        if self.number_of_results:
-            item = self.item_map[0]
-            self.setCurrentItem(item)
-
     def ensure_current_result_visible(self) -> None:
         item = self.currentItem()
         if item is not None:
@@ -1027,13 +1028,19 @@ class SearchPanel(QWidget):  # {{{
     def update_current_toc_nodes(self, current_toc_leaves: Iterable[int] | None) -> None:
         self.current_toc_leaves = tuple(current_toc_leaves or ())
 
-    def chapter_for_search(self, current_name: str) -> ChapterScope | None:
+    def chapter_for_search(self, current_name: str, search_query: Search) -> ChapterScope | None:
         toc_data = get_toc_data()
         cs = self.current_search
-        if cs is not None and cs.chapter is not None:
+        if (
+            cs is not None
+            and cs.chapter is not None
+            and (cs.text, cs.mode, cs.case_sensitive) == (search_query.text, search_query.mode, search_query.case_sensitive)
+        ):
             # Keep the chapter of the current search while the reader is in one
             # of its files, which is always the case after jumping to one of its
             # results, so that find next keeps stepping through those results.
+            # This is only done when continuing the same search, as a chapter
+            # can include the file containing the start of the next chapter.
             # The visible ToC nodes cannot be used for this, as near the end of
             # a chapter they are the nodes of the next chapter.
             idx = toc_data['spine_idx_map'].get(current_name, -1)
@@ -1058,7 +1065,7 @@ class SearchPanel(QWidget):  # {{{
     def start_search(self, search_query: Search, current_name: str) -> None:
         if search_query.scope == 'chapter':
             try:
-                search_query.chapter = self.chapter_for_search(current_name)
+                search_query.chapter = self.chapter_for_search(current_name, search_query)
             except Exception:
                 import traceback
 
@@ -1265,5 +1272,32 @@ def find_tests() -> TestSuite:
             b.chapter = ChapterScope(2, 'two', (0,))
             self.assertNotEqual(a, b)
             self.assertNotEqual(Search('x', 'normal', False, False), Search('x', 'normal', False, False, 'chapter'))
+
+        def test_near_search(self) -> None:
+            def spans(text: str, query: str) -> list[str]:
+                word_pats, full_pat = Search(query, 'near', False, False).near_search_data
+                return [text[s:e] for s, e in near_match_spans(text, word_pats, full_pat)]
+
+            text = 'I like tea and tea is good.'
+            self.assertEqual(spans(text, 'tea good 4'), ['tea is good'])
+            self.assertEqual(spans(text, 'tea good 5'), ['tea is good'])
+            self.assertEqual(spans('tea is good, good is tea', 'tea good 4'), ['tea is good', 'good is tea'])
+            self.assertEqual(spans(text, 'like good 4'), [])
+            # A repeated query word must occur that many times
+            self.assertEqual(spans('one one two', 'one one two 1'), ['one one two'])
+            self.assertEqual(spans('two one one', 'one one two 1'), ['two one one'])
+            self.assertEqual(spans('one two two', 'one one two 1'), [])
+            self.assertEqual(spans('one two', 'one one two 1'), [])
+            self.assertEqual(spans('One one two', 'one ONE two 1'), ['One one two'])
+
+        def test_near_interval(self) -> None:
+            def wi(expr: str) -> tuple[int, int]:
+                words, interval = words_and_interval_for_near(expr)
+                return len(words), interval
+
+            self.assertEqual(wi('Book Chapter 1 1'), (3, 1))
+            self.assertEqual(wi('Book Chapter 1 01'), (3, 1))
+            self.assertEqual(wi('Book 1 Chapter'), (3, 60))
+            self.assertEqual(wi('a b 120'), (2, 120))
 
     return unittest.TestLoader().loadTestsFromTestCase(SearchScopeTest)

@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-CONVERT" "1" "Aralık 04, 2026" "9.20.0" "calibre"
+.TH "EBOOK-CONVERT" "1" "Aralık 18, 2026" "9.21.0" "calibre"
 .SH NAME
 ebook-convert \- ebook-convert
 .INDENT 0.0
@@ -68,10 +68,6 @@ Aşağıda tüm dönüştürmeler için ortak seçenekler ve her girdi ve çıkt
 seçenekler bulunabilir.
 .INDENT 0.0
 .IP \(bu 2
-GİRDİ AYARLARI
-.IP \(bu 2
-ÇIKTI AYARLARI
-.IP \(bu 2
 GÖR ve HİSSET
 .IP \(bu 2
 SEZGİSEL İŞLEME
@@ -85,6 +81,90 @@ YAPI ALGILAMA
 ÜSTBİLGİ
 .IP \(bu 2
 HATA AYIKLA
+.IP \(bu 2
+AZW4 Input Options
+.IP \(bu 2
+CHM Input Options
+.IP \(bu 2
+Comic Input Options
+.IP \(bu 2
+DJVU Input Options
+.IP \(bu 2
+DOCX Input Options
+.IP \(bu 2
+EPUB Input Options
+.IP \(bu 2
+FB2 Input Options
+.IP \(bu 2
+HTLZ Input Options
+.IP \(bu 2
+HTML Input Options
+.IP \(bu 2
+LIT Input Options
+.IP \(bu 2
+LRF Input Options
+.IP \(bu 2
+MOBI Input Options
+.IP \(bu 2
+ODT Input Options
+.IP \(bu 2
+PDB Input Options
+.IP \(bu 2
+PDF Input Options
+.IP \(bu 2
+PML Input Options
+.IP \(bu 2
+RB Input Options
+.IP \(bu 2
+RTF Input Options
+.IP \(bu 2
+Recipe Input Options
+.IP \(bu 2
+SNB Input Options
+.IP \(bu 2
+TCR Input Options
+.IP \(bu 2
+TXT Input Options
+.IP \(bu 2
+AZW3 Output Options
+.IP \(bu 2
+DOCX Output Options
+.IP \(bu 2
+EPUB Output Options
+.IP \(bu 2
+FB2 Output Options
+.IP \(bu 2
+HTML Output Options
+.IP \(bu 2
+HTMLZ Output Options
+.IP \(bu 2
+KEPUB Output Options
+.IP \(bu 2
+LIT Output Options
+.IP \(bu 2
+LRF Output Options
+.IP \(bu 2
+MOBI Output Options
+.IP \(bu 2
+OEB Output Options
+.IP \(bu 2
+PDB Output Options
+.IP \(bu 2
+PDF Output Options
+.IP \(bu 2
+PML Output Options
+.IP \(bu 2
+RB Output Options
+.IP \(bu 2
+RTF Output Options
+.IP \(bu 2
+SNB Output Options
+.IP \(bu 2
+TCR Output Options
+.IP \(bu 2
+TXT Output Options
+.IP \(bu 2
+TXTZ Output Options
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -111,89 +191,13 @@ Yerleşik tarif adlarını listeleyin. Yerleşik bir tariften şu şekilde bir e
 .B \-\-version
 programın sürüm numarasını göster ve çık
 .UNINDENT
-.SH GİRDİ AYARLARI
-.sp
-Girdi dosyası mobi \(aqiın işlenme sürecinin kontrol seçenekleri
-.INDENT 0.0
-.TP
-.B \-\-input\-encoding
-Girdi dökümanındaki dil kodlamasını belirtin. Belirtilirse, bu seçenek dökümanın kendisinde belirtilmiş herhangi bir kodlamanın üzerine yazar. Bilhassa kodlama belirtmeyen veya hatalı kodlama belirtilmiş dökümanlar için kullanışlıdır.
-.UNINDENT
-.SH ÇIKTI AYARLARI
-.sp
-Çıktı dosyası epub \(aqnın işlenme sürecinin kontrol seçenekleri
-.INDENT 0.0
-.TP
-.B \-\-dont\-split\-on\-page\-breaks
-Sayfa sonlarında bölmeyi kapatın. Normalde, giriş dosyaları her sayfa sonunda otomatik olarak iki dosyaya bölünür. Bu, daha hızlı ve daha az kaynakla ayrıştırılabilen bir e\-kitap çıktısı verir. Ancak, bölme yavaştır ve kaynak dosyanız çok sayıda sayfa sonu içeriyorsa, sayfa sonlarında bölmeyi kapatmalısınız.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-flatten
-EPUB dosyasını FBReaderJ ile kullanmayı düşünüyorsanız bu özellik gereklidir. Böylece tüm dosyaları, dosya sisteminin en üst seviyesine koyarak düz bir dosya sistemi yaratır.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-inline\-toc
-Ana kitap içeriğinin parçası olarak görünecek bir satır arası İçindekiler ekle.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-max\-image\-size
-Maksimum görüntü boyutu (genişlik x yükseklik). profile değeri, çıktı profilindeki ekran boyutunu kullanmak anlamına gelir. none değeri, maksimum boyutun belirtilmediği anlamına gelir. Örneğin, 100x200 değeri, tüm görüntülerin yeniden boyutlandırılmasına neden olur, böylece genişlikleri 100 pikselden ve yükseklikleri 200 pikselden fazla olamaz. Bunun yalnızca gerçek görüntü dosyalarının boyutunu etkilediğini unutmayın. Herhangi bir görüntü, belgede kendisine uygulanan stile bağlı olarak farklı bir boyutta işlenebilir.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-toc\-at\-end
-Eklenen satır arası içindekileri kitabın başı yerine sonuna koy.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-version
-Oluşturulacak EPUB dosyasının sürümü. EPUB 2 en geniş uyumlu olanıdır, EPUB 3\fB\(aq\fPü yalnızca gerçekten ihtiyacınız olduğunu biliyorsanız kullanın.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-extract\-to
-Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-flow\-size
-Bu boyutttan büyük bütün HTML dosyalarını küçük parçalara böl (KB olarak). Çoğu ePUB okuyucu büyük boyuttaki dosyaları okuyamadığı için bu gereklidir.  Öntanımlı 260KB boyutu Adobe Digital Edition\fB\(aq\fPlar için gereklidir. Boyut temelli bölmeyi devre dışı bırakmak için 0 olarak ayarlayın.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-no\-default\-epub\-cover
-Normal şartlarda, eklediğiniz kitabın kapağı yoksa ve siz de ayrıca bir kapak belirlemediyseniz; kitap adı ve yazar adı vs bilgilerden bir öntanımlı kapak oluşturulur. Bu ayar öntanımlı kapak oluşturmayı devre dışı bırakır.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-no\-svg\-cover
-Kitap kapağı için SVG kullanma. Bu seçeneği yalnızca EPUB\fB\(aq\fPınızı iPhone ya da JetBook Lite gibi SVG desteklemeyen bir cihazda kullanacaksanız seçin. Bu seçenek seçili değilse, bu cihazlar kitap kapağı yerine boş bir sayfa görüntüleyecektir.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-preserve\-cover\-aspect\-ratio
-Kitap kapağı olarak SVG kullandığınızda bu seçenek, kitap kapağının müsait ekran alanına en/boy oranının korunarak ölçeklenmesini sağlar. Yani bazı durumlarda resmin kenarlarında beyaz alanlar bulunabilir ancak resim asla bozulmaz. Bu seçenek seçili değilse resim bir miktar bozulabilir ama kenarlarda beyaz alanlar olmaz.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-pretty\-print
-Eğer belirtilirse, çıktı ektentisi en okunabilir şekilde bir çıktı yaratmaya çalışacaktır. Bazı çıktı eklentilerinde hiç bir etkisi olmayabilir.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-toc\-title
-Title for any generated inline table of contents.
-.UNINDENT
 .SH GÖR VE HİSSET
 .sp
 Çıktı dosyasının görünümünü ayarlamak için kullanılabilecek ayarlar
 .INDENT 0.0
 .TP
 .B \-\-asciiize
-Transliterate Unicode characters to an ASCII representation. Use with care because this will replace Unicode characters with ASCII. For instance it will replace \fB\(dq\fPPelé\fB\(dq\fP with \fB\(dq\fPPele\fB\(dq\fP\&. Also, note that in cases where there are multiple representations of a character (characters shared by Chinese and Japanese for instance) the representation based on the current calibre interface language will be used.
+Transliterate Unicode characters to an ASCII representation. Use with care because this will replace Unicode characters with ASCII. For instance it will replace \fB\(dq\fPPelé\fB\(dq\fP with \fB\(dq\fPPele\fB\(dq\fP\&. Only text is transliterated, attribute values such as link targets and IDs are left unchanged. Also, note that in cases where there are multiple representations of a character (characters shared by Chinese and Japanese for instance) the representation based on the current calibre interface language will be used.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -203,7 +207,7 @@ The base font size in pts. All font sizes in the produced book will be rescaled 
 .INDENT 0.0
 .TP
 .B \-\-change\-justification
-Metnin yaslama ayarlarını değiştir. \fB\(dq\fPleft\fB\(dq\fP değeri tüm çift tarafa da dayalı (justified) yazıyı sola dayalı yapar. \fB\(dq\fPjustify\fB\(dq\fP ise çift tarafa dayalı olmayan yazıları çift tarafa dayalı yapar. \fB\(dq\fPoriginal\fB\(dq\fP değeri ise kaynak dosyadaki değeri korur. Tüm çıktı formatlarının çift tarafa dayalı formatı desteklemediiğini unutmayın.
+Change text justification. A value of \fB\(dq\fPleft\fB\(dq\fP converts all justified text in the source to left aligned (i.e. unjustified) text. A value of \fB\(dq\fPjustify\fB\(dq\fP converts all left aligned text to justified. Text with other alignments, such as centered or right aligned text, is not changed. A value of \fB\(dq\fPoriginal\fB\(dq\fP (the default) does not change justification in the source file. Note that only some output formats support justification.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -243,12 +247,12 @@ CSS yazı tipi isimlerinden yazı tipi boyutlarına nokta olarak haritalama. Ör
 .INDENT 0.0
 .TP
 .B \-\-insert\-blank\-line
-Paragraflar arasına boş satır ekle. Eğer kaynak dosyası paragraf (<p> or <div> etiketlerini) içermiyorsa çalışmaz
+Insert a blank line between paragraphs. The top and bottom padding and borders of paragraphs are removed. Will not work if the source file does not use paragraphs (<p> or <div> tags).
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-insert\-blank\-line\-size
-Eklenen boşlukların yüksekliğini \fB\(dq\fPem\fB\(dq\fP cinsinden ayarlayın. Parağraf arası boşluklar ise buradaki değerin iki katı olarak ayarlanacaktır.
+Set the height of the inserted blank lines (in em). This is used as the top and bottom margins of every paragraph. As the margins of adjacent paragraphs normally overlap, the space between paragraphs will usually be the value set here.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -263,7 +267,7 @@ Sayı olarak satır yüksekliği. Ardı ardına gelen satırlar arasındaki boş
 .INDENT 0.0
 .TP
 .B \-\-linearize\-tables
-Bazı kötü dizayn edilmiş dökümanlar sayfadaki metnin düzenlemesini kontrol için tablo kullanırlar. Bu sayfalar dönüştürüldüğünde sıklıkla metin sayfadan ve taşıyor ve başka hatalar çıkıyor. Bu seçenek içeriği tablodan çıkaracak ve onu bildiğimiz şekilde sunacak.
+Some badly designed documents use tables to control the layout of text on the page. When converted these documents often have text that runs off the page and other artifacts. This option will extract the content from the tables and present it in a linear fashion. Note that for MOBI output, this only affects the old MOBI 6 part of the file, tables are kept in the newer KF8 part. Use AZW3 output to linearize tables in KF8 books.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -273,12 +277,12 @@ Alt kenar boşluğunu pt olarak ayarlayın. Varsayılan %darsayılandır. Bunu s
 .INDENT 0.0
 .TP
 .B \-\-margin\-left
-Sol kenar boşluğunu pt olarak ayarlayın. Varsayılan %darsayılandır. Bunu sıfırdan küçük bir değere ayarlamak, kenar boşluğunun ayarlanmamasına neden olur (orijinal belgedeki kenar boşluğu ayarı korunur). Not: PDF ve DOCX gibi sayfa odaklı formatların öncelikli olan kendi kenar boşluğu ayarları vardır.
+Set the left margin in pts. Default is 5.0. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: Page oriented formats such as PDF and DOCX have their own margin settings that take precedence. However, for PDF output, this margin is still applied to the text, in addition to the PDF page margin.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-margin\-right
-Set the right margin in pts. Default is 5.0. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: Page oriented formats such as PDF and DOCX have their own margin settings that take precedence.
+Set the right margin in pts. Default is 5.0. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: Page oriented formats such as PDF and DOCX have their own margin settings that take precedence. However, for PDF output, this margin is still applied to the text, in addition to the PDF page margin.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -293,12 +297,12 @@ Unsurların hesaplanmış font büyüklüğünün yüzdesi olarak, minimum satı
 .INDENT 0.0
 .TP
 .B \-\-remove\-paragraph\-spacing
-Paragraflar arası boşlukları kaldır. Ayrıca paragrafların girintilerini 1,5em olarak ayarla. Eğer kaynak dosyası paragraları(<p> or <div> etiketleri) kullanmamışsa boşluk kaldırma çalışmayacaktır.
+Remove spacing between paragraphs. Also sets an indent on paragraphs of 1.5em, except for centered and right aligned paragraphs. The top and bottom padding and borders of paragraphs are also removed. Spacing removal will not work if the source file does not use paragraphs (<p> or <div> tags).
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-remove\-paragraph\-spacing\-indent\-size
-Calibre paragraflar arasındaki boş satırları kaldırdığında, paragrafların kolayca ayırt edilebilmesi için otomatik olarak bir paragraf girintisi yapar. Bu seçenek, o girintinin genişliğini (em cinsinden) kontrol eder. Bu değeri negatif olarak ayarlarsanız girdi belgesinde belirlenen paragraf girintisi kullanılır. Yani Calibre paragraf girintisini değiştirmez.
+When calibre removes blank lines between paragraphs, it automatically sets a paragraph indent, to ensure that paragraphs can be easily distinguished. This option controls the width of that indent (in em). If you set this value negative, then the indent specified in the input document is used, that is, calibre does not change the indentation. For plain TXT output, paragraphs are always indented with a tab, regardless of this setting.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -327,51 +331,51 @@ Süslü tırnak, tire ve üç nokta işaretlerini düz versiyonlarına çevir.
 .UNINDENT
 .SH SEZGİSEL İŞLEME
 .sp
-Genel tanımlı motifleri kullanarak dökümanın yazılarını ve yapısını değiştirin. Default olarak pasif durumdadır. Aktifleştirmek için \-\-enable\-heuristics kullanın.  Komutları tek tek pasifleştirmek için  \-\-disable\-* ayarını kullanabilirsiniz.
+Genel tanımlı motifleri kullanarak dökümanın yazılarını ve yapısını değiştirin. Default olarak pasif durumdadır. Aktifleştirmek için \fB\-\-enable\-heuristics\fP kullanın.  Komutları tek tek pasifleştirmek için  \fB\-\-disable\-*\fP ayarını kullanabilirsiniz.
 .INDENT 0.0
 .TP
 .B \-\-disable\-dehyphenate
-Belgedeki tirelenmiş kelimeleri analiz et.  Belge tirelerin kalması veya gitmesi gerekliliğini belirlemek için sözlük olarak kullanılır.
+Disable the following action: Belgedeki tirelenmiş kelimeleri analiz et.  Belge tirelerin kalması veya gitmesi gerekliliğini belirlemek için sözlük olarak kullanılır.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-delete\-blank\-paragraphs
-Eğer tüm paragraflar arasında boş paragraflar varsa dökümandan bunları çıkar
+Disable the following action: Eğer tüm paragraflar arasında boş paragraflar varsa dökümandan bunları çıkar
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-fix\-indents
-Birden çok kesintisiz boşluk girdilerinden oluşan girintiyi CSS girintilerine çevir.
+Disable the following action: Birden çok kesintisiz boşluk girdilerinden oluşan girintiyi CSS girintilerine çevir.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-format\-scene\-breaks
-Sola dayalı sahne bitiş işaretçileri ortalanır. Birden çok boş satır kullanan yumuşak sahne kesicileri yatay kurallarla değiştir.
+Disable the following action: Sola dayalı sahne bitiş işaretçileri ortalanır. Birden çok boş satır kullanan yumuşak sahne kesicileri yatay kurallarla değiştir.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-italicize\-common\-cases
-İtalik olacak ortak kelimelere ve modellere bak, ve bunları italikleştir.
+Disable the following action: İtalik olacak ortak kelimelere ve modellere bak, ve bunları italikleştir.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-markup\-chapter\-headings
-Biçimlendirilmemiş bölüm başlıklarını ve altbaşlıklarını algıla. Onları h2 ve h3 etiketlerine çevir. Bu ayar içindekiler yaratmayacak ama oluşturulurken yapı algılama ile bağlantılı kullanılabilecek.
+Disable the following action: Biçimlendirilmemiş bölüm başlıklarını ve altbaşlıklarını algıla. Onları h2 ve h3 etiketlerine çevir. Bu ayar içindekiler yaratmayacak ama oluşturulurken yapı algılama ile bağlantılı kullanılabilecek.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-renumber\-headings
-Ardarda gelen <h1> veya <h2> etiketleri olup olmadığına bakar. Etiketler bölüm başlıklarının ortasında parçalanmanın önüne geçmek için yeniden numaralandırılır.
+Disable the following action: Ardarda gelen <h1> veya <h2> etiketleri olup olmadığına bakar. Etiketler bölüm başlıklarının ortasında parçalanmanın önüne geçmek için yeniden numaralandırılır.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-unwrap\-lines
-Noktalama işaretleri ve diğer biçim işaretlerini kullanırken satırları bölme
+Disable the following action: Noktalama işaretleri ve diğer biçim işaretlerini kullanırken satırları bölme
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-enable\-heuristics
-Heuristic işlemeyi etkinleştir. Bu seçenek gerçekleşecek herhangi bir heurostic işleme için ayarlanmalıdır.
+Enable heuristic processing. This option must be set for any heuristic processing to take place. Note that each HTML file in the book is checked separately and heuristic processing is skipped for files with fewer than 50 words, even in a longer book.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -385,11 +389,11 @@ Sahne kesicileri belirtilen metinle değiştir. Varsayılan olarak, girdi belges
 .UNINDENT
 .SH BUL VE DEĞİŞTİR
 .sp
-Kullanıcı tanımlı motifleri kullanarak dökümanın yazılarını ve yapısını değiştir.
+Modify the document text and structure using user defined patterns. The rules from \fB\-\-search\-replace\fP are run first, in the order they appear in the file. Then the numbered rules are run in the order 3, 2, 1, regardless of their position on the command line. Each rule acts on the result of the preceding rules.
 .INDENT 0.0
 .TP
 .B \-\-search\-replace
-Path to a file containing search and replace regular expressions. The file must contain alternating lines of regular expression followed by replacement pattern (which can be an empty line). The regular expression must be in the Python regex syntax and the file must be UTF\-8 encoded.
+Path to a file containing search and replace regular expressions. The file must contain alternating lines of regular expression followed by replacement pattern (which can be an empty line). Empty lines where a regular expression is expected are ignored. The regular expression must be in the Python regex syntax and the file must be UTF\-8 encoded.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -432,7 +436,7 @@ When an <img> tag has no alt attribute, check the associated image file for meta
 .INDENT 0.0
 .TP
 .B \-\-chapter
-An XPath expression to detect chapter titles. The default is to consider <h1> or <h2> tags that contain the words \fB\(dq\fPchapter\fB\(dq\fP, \fB\(dq\fPbook\fB\(dq\fP, \fB\(dq\fPsection\fB\(dq\fP, \fB\(dq\fPprologue\fB\(dq\fP, \fB\(dq\fPepilogue\fB\(dq\fP or \fB\(dq\fPpart\fB\(dq\fP as chapter titles as well as any tags that have class=\fB\(dq\fPchapter\fB\(dq\fP\&. The expression used must evaluate to a list of elements. To disable chapter detection, use the expression \fB\(dq\fP/\fB\(dq\fP\&. See the XPath Tutorial in the calibre User Manual for further help on using this feature.
+An XPath expression to detect chapter titles. The default is to consider <h1> or <h2> tags that contain the whole words \fB\(dq\fPchapter\fB\(dq\fP, \fB\(dq\fPbook\fB\(dq\fP, \fB\(dq\fPsection\fB\(dq\fP, \fB\(dq\fPprolog\fB\(dq\fP, \fB\(dq\fPprologue\fB\(dq\fP, \fB\(dq\fPepilogue\fB\(dq\fP or \fB\(dq\fPpart\fB\(dq\fP as chapter titles as well as any tags that have class=\fB\(dq\fPchapter\fB\(dq\fP\&. The expression used must evaluate to a list of elements. To disable chapter detection, use the expression \fB\(dq\fP/\fB\(dq\fP\&. See the XPath Tutorial in the calibre User Manual for further help on using this feature.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -442,7 +446,7 @@ Tesbit edilen bölümlerin nasıl işaretleneceğini belirleyin. \fB\(dq\fPpageb
 .INDENT 0.0
 .TP
 .B \-\-disable\-remove\-fake\-margins
-Bazı dökümanlar sayfa kenar boşluklarını (margin) her bir paragraf için sağ ve sol boşlukları belirleyerek ayarlar. Calibre bu ayarları bulup iptal etmeye çalışır. Bu bazen kaldırılmaması gereken boşluk ayarlarının da kaldırılmasına neden olur. Böyle bir durumda bu boşlukların kaldırılması işlemini iptal edebilirsiniz.
+Disable the following action: Bazı dökümanlar sayfa kenar boşluklarını (margin) her bir paragraf için sağ ve sol boşlukları belirleyerek ayarlar. Calibre bu ayarları bulup iptal etmeye çalışır. Bu bazen kaldırılmaması gereken boşluk ayarlarının da kaldırılmasına neden olur. Böyle bir durumda bu boşlukların kaldırılması işlemini iptal edebilirsiniz.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -452,7 +456,7 @@ Insert the book metadata at the start of the book. This is useful if your e\-boo
 .INDENT 0.0
 .TP
 .B \-\-page\-breaks\-before
-Bir XPath ifadesi. Sayfa kesmeleri belirtilen ögelerden önce yerleştirilir. İfadenin kullanımını kapatmak için bunu kullanın: /
+An XPath expression. Page breaks are inserted before the specified elements. Note that no page break is inserted before an <h1> or <h2> tag that immediately follows another <h1> or <h2> tag with only whitespace between them. To disable use the expression: /
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -495,7 +499,7 @@ Birinci seviyede İçindekilere eklenmesi gereken tüm etiketleri belirten XPath
 .INDENT 0.0
 .TP
 .B \-\-max\-toc\-links
-İçindekilere eklenecek maksimum link sayısı. Devre dışı bırakmak için 0\fB\(aq\fPa ayarlayın. Varsayılan 50. Eğer eşik sayısından az bölüm algılanırsa linkler sadece içindekilere eklenir
+Maximum number of links to insert into the TOC. A positive value limits how many links are added. Zero allows any number of links. To skip link collection, set the chapter threshold to zero. Default is: 50. Links are only added to the TOC if less than the threshold number of chapters were detected.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -510,12 +514,12 @@ Belirtilen kurallı ifadeyle eşleşen İçindekiler başlıklarını, İçindek
 .INDENT 0.0
 .TP
 .B \-\-toc\-threshold
-Eğer bu sayıdan daha az bölüm algılanırsa linkler İçindekiler kısmına eklenir. Varsayılan: 6
+If fewer than this number of chapters is added to the Table of Contents, then links are added to the Table of Contents. Note that if detected chapters are not added to the Table of Contents, this count is zero. Default: 6
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-use\-auto\-toc
-Normalde kaynak içindekiler bilgisine sahipse otomatik üretilene tercihen bu bilgi kullanılır. Bu seçenek ile her zaman otomatik üretilen kullanılır
+Normally, if the source file already has a Table of Contents, it is used in preference to the auto\-generated one. With this option, the auto\-generated one is used instead, unless it has fewer than two entries and the original one has more than two entries.
 .UNINDENT
 .SH ÜSTBİLGİ
 .sp
@@ -593,7 +597,7 @@ Kitap için etiketleri ayarla. Virgül ile ayrılmış liste olmalı.
 .INDENT 0.0
 .TP
 .B \-\-timestamp
-Kitap zamandamgasını tanımla(Artık kullanılmıyor)
+Set the book timestamp. For MOBI and AZW3 output, this is used as the publication date if no publication date is available. Use \fB\-\-pubdate\fP to specify the publication date explicitly.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -611,12 +615,1144 @@ Dönüştürme  hatalarını bulmak için yardım seçenekleri
 .INDENT 0.0
 .TP
 .B \-\-debug\-pipeline, \-d
-Dönüşüm hattının farklı aşamalarındaki çıktıyı belirtilen klasöre kaydedin. Dönüştürme sürecinin hangi aşamasında bir hatanın oluştuğundan emin değilseniz kullanışlıdır.
+Save the output from different stages of the conversion pipeline to the specified folder. Useful if you are unsure at which stage of the conversion process a bug is occurring. Use a new, empty folder, as any existing input, parsed, structure and processed sub\-folders in it will be deleted and any existing README.txt file will be overwritten.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-verbose, \-v
 Ayrıntı seviyesi. Daha fazla ayrıntı için birden fazla belirtin. İki kere belirtmek tam ayrıntıya sebep olur, bir kere belirtmen orta seviye ayrıntı ve hiç belirtmemek en az ayrıntıya.
+.UNINDENT
+.SH AZW4 INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH CHM INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH COMIC INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-colors
+Resimde kullanılan renk sayısını azaltın. Bu, yalnızca PNG çıktı biçimini seçerseniz çalışır. Dosya boyutlarını küçültmekte faydalıdır. Kapatmak için sıfıra ayarlayın. Maksimum değer 256\fB\(aq\fPdır. Varsayılan olarak kapalıdır.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-comic\-image\-size
+Specify the image size as width x height pixels, for example: 123x321. Normally, an image size is automatically calculated from the output profile, this option overrides it. Note that images are not resized if either dimension of the resized image would be 3000 pixels or larger.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-despeckle
+Çilsizleştirme (Despeckle)\fB\(aq\fPyi aktifleştirin. Bu işlem benek gürültüsü (speckle noise)\fB\(aq\fPnü azaltır. İşlem süresini ciddi oranda arttırabilir.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-disable\-trim
+Çizgi roman sayfalarında ince ayarı devre dışı bırak. Bazı çizgi romanlarda, ince ayar sınırları sildiği gibi içeriği de silebiliyor.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-add\-comic\-pages\-to\-toc
+Bir CBC çevirirken her bir sayfadan içindekiler(TOC)\fB\(aq\fPe link ekleme. Bu seçenek sadece birden fazla bölüm varsa uygulanır.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-grayscale
+Resmi gri renklere dönüştürme ( Siyah ve beyaz)
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-normalize
+Resimler için renk çeşitliliğini normalleştirmeyi (kontrastı geliştir) kapat. Varsayılan: kapalı
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-sharpen
+Keskinleştirmeyi  kapat.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-aspect\-ratio
+Resim boyoranını koru. Varsayılan olarak ekranı kapla.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-landscape
+Don\fB\(aq\fPt split landscape images into two portrait images. Instead, rotate them 90 degrees counterclockwise.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-process
+Resim üzerinde hiçbir işlem yapma
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-sort
+Don\fB\(aq\fPt sort the files found in the comic alphabetically by name. Instead sort them by their modification time as stored in the comic archive, oldest first.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-output\-format
+Oluşturulan e\-kitaptaki görsellerin dönüştürüldüğü format. Cihazınızda hangi biçimin size en uygun boyutu ve görünümü verdiğini görmek için deneme yapabilirsiniz.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-right2left
+Manga gibi yayımlarda sağdan sola kullanmak için. Yatık sayfaların sağdan sola dikey sayfalar şeklinde bölünmesine yol açar
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-wide
+Keep aspect ratio and scale image using screen height as image width for viewing in landscape mode. Note that 25 pixels are added to the screen height when calculating the image width, to account for the status bar on some devices. Ignored if \fB\-\-keep\-aspect\-ratio\fP is also set.
+.UNINDENT
+.SH DJVU INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH DOCX INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-docx\-inline\-subsup
+Satır yüksekliğini etkilememeleri için üstindisleri ve altindisleri işle
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-cover
+Normalde, belgenin başında kapak gibi görünen büyük bir resim varsa, belgeden kaldırılacak ve oluşturulan e\-kitap için kapak olarak kullanılacaktır. Bu seçenek, bu davranışı kapatır.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-pagebreaks\-between\-notes
+Do not insert a page break after every footnote or endnote.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH EPUB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH FB2 INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-fb2\-toc
+Kitabın başına İçindekiler bölümü ekleme
+.UNINDENT
+.SH HTLZ INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH HTML INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-allow\-local\-files\-outside\-root
+Normalde, HTML dosyası veya onun alt öğeleri tarafından bağlanan kaynaklara yalnızca orijinal HTML dosyasının bir alt klasöründe olmaları durumunda izin verilir. Bu seçenek, bilgisayarınızdaki herhangi bir konumdan yerel dosyaların dahil edilmesine olanak tanır. Güvenilmeyen HTML\fB\(aq\fPyi dönüştürüyorsanız ve dönüşümün sonucunu dağıtmayı bekliyorsanız, bu bir güvenlik riski oluşturabilir.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-breadth\-first
+HTML linkleri arasındaki geçişleri breadth\-first şeklinde yap. Normalde geçişler depth\-first şeklinde.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-package
+Normally this input plugin re\-arranges all the input files into a standard folder hierarchy. Only use this option if you know what you are doing as it can result in various nasty side effects in the rest of the conversion pipeline. This option is only supported when the input is an OPF file, not an HTML file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-levels
+HTML linklerini takip ederken maksimum özyineleme sayısı. Bu değer sıfırın altında olmamalı. Değerin 0 olması HTML dosyasındaki hiç bir linkin takip edilmeyeceği manasına geliyor. Normalde bu değer 5.
+.UNINDENT
+.SH LIT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH LRF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH MOBI INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH ODT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH PDB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH PDF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-images
+Resimleri belgeden çıkartma
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-engine
+The PDF engine to use, the \fB\(dq\fPcalibre\fB\(dq\fP engine is recommended as it has automatic header and footer removal. The \fB\(dq\fPimages\fB\(dq\fP engine does not extract any text, instead it turns every page into an image, as it looks in the PDF. Use it for scanned books that have no text, or whose layout should not change. Choices: calibre, pdftohtml, images
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-regex
+Regular expression to remove lines at the bottom of a page. This tests the last line of a page. If it matches and is removed, the previous line is also tested, so up to two lines at the bottom of a page can be removed. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-skip
+Skip text whose top edge is below the specified vertical position, in pixels, measured from the top of a page. Images are not removed. Negative numbers mean auto\-detect and remove footers, zero means do not remove footers and positive numbers mean remove footers that start below that many pixels from the top of the page. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-regex
+Regular expression to remove lines at the top of a page. This tests the first line of a page. If it matches and is removed, the next line is also tested, so up to two lines at the top of a page can be removed. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-skip
+Skip text whose top edge is above the specified position, in pixels, measured from the top of a page. Images are not removed. Negative numbers mean auto\-detect and remove headers, zero means do not remove headers and positive numbers mean remove headers that appear above that many pixels from the top of the page. Works only with the new PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-image\-size
+The size, in pixels, of the longer side of the images of the pages. Zero means that the size of the images depends on the size of the pages in the PDF, at 150 pixels per inch. Works only with the images engine. Default: 1600
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-unwrap\-factor
+Scale used to determine the length at which a line should be unwrapped. Valid values are a decimal between 0 and 1. With the calibre engine, it is a fraction of the page width, or of the column width on pages split into columns, a line must be longer than this to be joined to the next line. With the pdftohtml engine, it is a position in the distribution of line lengths, with 0.5 being the median. The default is 0.45. Lower it to unwrap shorter lines.
+.UNINDENT
+.SH PML INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH RB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH RTF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-ignore\-wmf
+WMF görüntülerini yer tutucu simgeleriyle değiştirmek yerine yoksay.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH RECIPE INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-download\-recipe
+Calibre sunucusundan yerleşik tarifin son sürümünü indirmeyin.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-lrf
+Optimize fetching for subsequent conversion to LRF.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-password
+İçeriğe erişmek için giriş yapılması gereken siteler için şifre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-recipe\-specific\-option
+Recipe specific options. Syntax is option_name:value. For example: \fB\-\-recipe\-specific\-option\fP\fB=date:2030\-11\-30\fP\&. Can be specified multiple times to set different options. To see a list of all available options for a recipe, use \fB\-\-recipe\-specific\-option\fP\fB=list\fP\&.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-test
+Useful for recipe development. Forces max_articles_per_feed to 2 and downloads at most 2 feeds. You can change the number of feeds and articles by supplying optional arguments. For example: \fB\-\-test\fP 3 1 will download at most 3 feeds and only 1 article per feed. Note that the feed limit only restricts which feeds articles are downloaded from. For recipes that specify a list of RSS feeds, every feed in the list is still fetched and parsed.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-username
+İçeriğe erişmek için giriş yapılması gereken siteler için kullanıcı adı.
+.UNINDENT
+.SH SNB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH TCR INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH TXT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-formatting\-type
+Formatting used within the document. * auto: Hangi biçimlendirme işlemcisinin kullanılacağına otomatik olarak karar verin * plain: Biçimlendirme yok * heuristic: Bölüm başlıklarını, italik yazıları vb. belirlemek için buluşsal yöntemleri kullanın. * textile: Use the Textile markup language * markdown: Markdown işaretleme dilini kullanın Note that for input files with the extensions .md, .markdown and .textile, the formatting type associated with the extension is always used, regardless of this setting. To treat such a file as plain text, rename it to have the .txt extension. To learn more about Markdown see \%<https://\:daringfireball\:.net/\:projects/\:markdown/>
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-markdown\-extensions
+Enable extensions to Markdown syntax. Extensions are formatting that is not part of the standard Markdown format. The extensions enabled by default: footnotes, tables, toc. The meta extension is always enabled, to read book metadata such as the title and authors from the start of the document. If your document starts with a line such as \fB\(dq\fPNote: Read this first\fB\(dq\fP, put a blank line before it to keep it in the text of the book. To learn more about Markdown extensions, see \%<https://\:python-markdown\:.github\:.io/\:extensions/> This should be a comma separated list of extensions to enable: * abbr: Kısaltmalar * admonition: Uyarıları destekle * attr_list: HTML etiketlerine öznitelik ekle * codehilite: Pigmentler aracılığıyla kod vurgulama ekleyin * def_list: Tanım listeleri * extra: Bir çok ortak uzantıyı etkinleştirir * fenced_code: Diğer kod bloğu söz dizimi * footnotes: Dipnotlar * legacy_attrs: Eski öğe niteliklerini kullan * legacy_em: Bağlantılı kelimeler için eski alt çizgi işlemeyi kullanın * meta: Belgenin üstbilgisi * nl2br: Yeni satırları zorlu aralar olarak değerlendirin * sane_lists: Liste türlerinin karıştırılmasına izin verme * smarty: Markdown\fB\(aq\fPın dahili smartypants ayrıştırıcısını kullanın * tables: Tabloları destekle * toc: İçindekiler tablosu oluştur * wikilinks: Wiki tarzı linkler
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-paragraph\-type
+Paragraph structure to assume. The value of \fB\(dq\fPoff\fB\(dq\fP is useful for formatted documents such as Markdown or Textile. Choices are: * auto: Paragraf türünü otomatik olarak algılamayı dene * block: Boş bir satırı paragraf sonu olarak değerlendirin * single: Her satırın bir paragraf olduğunu varsay * print:  2\fB\(aq\fPden fazla boşlukla başlayan her satırın veya bir sekmenin bir paragrafla başladığını varsayalım * unformatted: Çoğu satırda sert satır sonları var, çok az/hiç boş satır veya girinti yok * off: Paragraf yapısını değiştirmeyin
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-spaces
+Normally extra spaces are condensed into a single space. With this option all spaces will be displayed. Do not use this with Markdown that has indented code blocks, as they will no longer be recognized as code.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-in\-remove\-indents
+Normalde satırın başındaki fazladan olan boşluklar oldukları gibi bırakılırlar. Bu seçeneğin seçilmesi ile bunlar silinecek.
+.UNINDENT
+.SH AZW3 OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-compress
+Dosya içeriklerinin sıkıştırılmasını engelle.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Oluşturulan AZW3 dosyasının içeriğini belirtilen klasöre çıkarın. Önce klasörün içeriği silinir, bu yüzden dikkatli olun.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-toc\-at\-start
+İçindekileri (TOC) kitabın sonuna değil başına ekleyin (eklenecekse).  Önerilmez.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-toc
+Kitaba İçindekiler (TOC) ekleme. Eğer kitap içeriğinde zaten bir İçindekiler bölümü varsa bu seçeneği kullanabilirsiniz.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefer\-author\-sort
+When present, generate a sort name from the name of each author, such as Doe, Jane for Jane Doe, and use it as the author. The value of the author sort field is not used.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Eğer belirtilirse, çıktı ektentisi en okunabilir şekilde bir çıktı yaratmaya çalışacaktır. Bazı çıktı eklentilerinde hiç bir etkisi olmayabilir.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-share\-not\-sync
+Kindle üzerinden Facebook vs. aracılığıyla kitap içeriği paylaşımını etkinleştir. DİKKAT: Bu özelliğin kullanılması, birçok cihazda kitabın son okunan yere otomatik olarak senkronize edilmeyeceği anlamına gelir. Şikayetlerinizi Amazon\fB\(aq\fPa bildirin.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Title for any generated inline table of contents.
+.UNINDENT
+.SH DOCX OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-docx\-custom\-page\-size
+Belgenin özel boyutu. Genişlik ve yüksekliği (pikseller cinsinden) belirtmek için genişlik x yükseklik formunu kullanın, örneğin: \fB\(dq\fP123x321\fB\(dq\fP\&. Bu, belirtilmiş herhangi bir sayfa boyutunu geçersiz kılar.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-cover
+Kitabın kapağını belgenin başlangıcına bir resim olarak ekleme. Bu seçeneği seçerseniz kitap kapağı çıkartılacaktır.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-toc
+İçindekiler tablosunu belgenin başlangıcına bir sayfa olarak ekleme.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-notes
+How to output footnotes and endnotes. With footnotes they are converted into native Word footnotes, with endnotes into native Word endnotes and with links they are left as hyperlinks to the notes text. Notes are detected using semantic markup, if present, or else superscripted links whose destination links back to them. Default is footnotes.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-bottom
+Alt sayfa kenar boşluğunun punto cinsinden boyutu. Varsayılan 72 puntodır. Sıfıra ayarlanmadıkça ortak alt sayfa kenar boşluğu ayarını geçersiz kılar.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-left
+The size of the left page margin, in pts. Default is 72pt. Overrides the common left page margin setting, unless set to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-right
+Sağ sayfa kenar boşluğunun punto cinsinden boyutu. Varsayılan 72 puntodır. Sıfıra ayarlanmadıkça ortak sağ sayfa boşluğu ayarını geçersiz kılar.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-top
+Üst sayfa kenar boşluğunun punto cinsinden boyutu. Varsayılan 72 puntodur. Sıfır olarak ayarlanmadığı sürece ortak üst sayfa boşluğu ayarını geçersiz kılar.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-size
+Sayfanın boyutu. Varsayılan mektuptur. Seçenekler [\fB\(aq\fPa0\fB\(aq\fP, \fB\(aq\fPa1\fB\(aq\fP, \fB\(aq\fPa2\fB\(aq\fP, \fB\(aq\fPa3\fB\(aq\fP, \fB\(aq\fPa4\fB\(aq\fP, \fB\(aq\fPa5\fB\(aq\fP, \fB\(aq\fPa6\fB\(aq\fP, \fB\(aq\fPb0\fB\(aq\fP, \fB\(aq\fPb1\fB\(aq\fP, \fB\(aq\fPb2\fB\(aq\fP, \fB\(aq\fPb3\fB\(aq\fP, \fB\(aq\fPb4\fB\(aq\fP, \fB\(aq\fPb5\fB\(aq\fP, \fB\(aq\fPb6\fB\(aq\fP, \fB\(aq\fPlegal\fB\(aq\fP, \fB\(aq\fPletter\fB\(aq\fP]
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Oluşturulan DOCX dosyasının içeriğini belirtilen klasöre çıkarın. Önce klasörün içeriği silinir, bu yüzden dikkatli olun.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+Tüm sayfayı kaplayacak şekilde uzatmak yerine kapak görüntüsünün en boy oranını koruyun.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Eğer belirtilirse, çıktı ektentisi en okunabilir şekilde bir çıktı yaratmaya çalışacaktır. Bazı çıktı eklentilerinde hiç bir etkisi olmayabilir.
+.UNINDENT
+.SH EPUB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-split\-on\-page\-breaks
+Sayfa sonlarında bölmeyi kapatın. Normalde, giriş dosyaları her sayfa sonunda otomatik olarak iki dosyaya bölünür. Bu, daha hızlı ve daha az kaynakla ayrıştırılabilen bir e\-kitap çıktısı verir. Ancak, bölme yavaştır ve kaynak dosyanız çok sayıda sayfa sonu içeriyorsa, sayfa sonlarında bölmeyi kapatmalısınız.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-flatten
+EPUB dosyasını FBReaderJ ile kullanmayı düşünüyorsanız bu özellik gereklidir. Böylece tüm dosyaları, dosya sisteminin en üst seviyesine koyarak düz bir dosya sistemi yaratır.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-inline\-toc
+Insert an inline Table of Contents that will appear as part of the main book content. It is only inserted if the Table of Contents has at least two entries, counting entries at all levels.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-max\-image\-size
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-toc\-at\-end
+Eklenen satır arası içindekileri kitabın başı yerine sonuna koy.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-version
+Oluşturulacak EPUB dosyasının sürümü. EPUB 2 en geniş uyumlu olanıdır, EPUB 3\fB\(aq\fPü yalnızca gerçekten ihtiyacınız olduğunu biliyorsanız kullanın.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful. If the path points to a file, the conversion fails without changing the file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-flow\-size
+Bu boyutttan büyük bütün HTML dosyalarını küçük parçalara böl (KB olarak). Çoğu ePUB okuyucu büyük boyuttaki dosyaları okuyamadığı için bu gereklidir.  Öntanımlı 260KB boyutu Adobe Digital Edition\fB\(aq\fPlar için gereklidir. Boyut temelli bölmeyi devre dışı bırakmak için 0 olarak ayarlayın.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-default\-epub\-cover
+Normal şartlarda, eklediğiniz kitabın kapağı yoksa ve siz de ayrıca bir kapak belirlemediyseniz; kitap adı ve yazar adı vs bilgilerden bir öntanımlı kapak oluşturulur. Bu ayar öntanımlı kapak oluşturmayı devre dışı bırakır.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-svg\-cover
+Kitap kapağı için SVG kullanma. Bu seçeneği yalnızca EPUB\fB\(aq\fPınızı iPhone ya da JetBook Lite gibi SVG desteklemeyen bir cihazda kullanacaksanız seçin. Bu seçenek seçili değilse, bu cihazlar kitap kapağı yerine boş bir sayfa görüntüleyecektir.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+Kitap kapağı olarak SVG kullandığınızda bu seçenek, kitap kapağının müsait ekran alanına en/boy oranının korunarak ölçeklenmesini sağlar. Yani bazı durumlarda resmin kenarlarında beyaz alanlar bulunabilir ancak resim asla bozulmaz. Bu seçenek seçili değilse resim bir miktar bozulabilir ama kenarlarda beyaz alanlar olmaz.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Eğer belirtilirse, çıktı ektentisi en okunabilir şekilde bir çıktı yaratmaya çalışacaktır. Bazı çıktı eklentilerinde hiç bir etkisi olmayabilir.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Title for any generated inline table of contents.
+.UNINDENT
+.SH FB2 OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-fb2\-genre
+Kitabın türü. Seçim: sf_history, sf_action, sf_epic, sf_heroic, sf_detective, sf_cyberpunk, sf_space, sf_social, sf_horror, sf_humor, sf_fantasy, sf, det_classic, det_police, det_action, det_irony, det_history, det_espionage, det_crime, det_political, det_maniac, det_hard, thriller, detective, prose_classic, prose_history, prose_contemporary, prose_counter, prose_rus_classic, prose_su_classics, love_contemporary, love_history, love_detective, love_short, love_erotica, adv_western, adv_history, adv_indian, adv_maritime, adv_geo, adv_animal, adventure, child_tale, child_verse, child_prose, child_sf, child_det, child_adv, child_education, children, poetry, dramaturgy, antique_ant, antique_european, antique_russian, antique_east, antique_myths, antique, sci_history, sci_psychology, sci_culture, sci_religion, sci_philosophy, sci_politics, sci_business, sci_juris, sci_linguistic, sci_medicine, sci_phys, sci_math, sci_chem, sci_biology, sci_tech, science, comp_www, comp_programming, comp_hard, comp_soft, comp_db, comp_osnet, computers, ref_encyc, ref_dict, ref_ref, ref_guide, reference, nonf_biography, nonf_publicism, nonf_criticism, design, nonfiction, religion_rel, religion_esoterics, religion_self, religion, humor_anecdote, humor_prose, humor_verse, humor, home_cooking, home_pets, home_crafts, home_entertain, home_health, home_garden, home_diy, home_sport, home_sex, home   Bakınız: \%<http://\:www\:.fictionbook\:.org/\:index\:.php/\:Eng:FictionBook_2\:.1_genres> Tanımları ile birlikte tam liste için
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Eğer belirtilirse, çıktı ektentisi en okunabilir şekilde bir çıktı yaratmaya çalışacaktır. Bazı çıktı eklentilerinde hiç bir etkisi olmayabilir.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sectionize
+Bölümlerin nasıl oluşturulduğunu belirtin: * hiçbir şey: Tek bir bölüm * dosyalar: Dosya başına bölüm * İçindekiler: İçindekiler bölümündeki girdi başına bölüm İçindekiler tabanlı oluşturma başarısız olursa, \fB\(dq\fPYapı algılama\fB\(dq\fP ve/veya \fB\(dq\fPİçindekiler\fB\(dq\fP ayarlarını yapın (\fB\(dq\fPOtomatik oluşturulan İçindekiler\fB\(aq\fPin kullanımını zorla\fB\(dq\fP seçeneğini açın).
+.UNINDENT
+.SH HTML OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Oluşturulan ZIP dosyasının içeriğini belirtilen klasöre çıkar. UYARI: Klasörün içeriği silinecektir.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Eğer belirtilirse, çıktı ektentisi en okunabilir şekilde bir çıktı yaratmaya çalışacaktır. Bazı çıktı eklentilerinde hiç bir etkisi olmayabilir.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-css
+CSS file used for the output instead of the default CSS.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-html
+Template used for the generation of the HTML contents of the book instead of the default template. In Mustache format.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-html\-index
+Template used for generation of the HTML index file instead of the default template. In Mustache format.
+.UNINDENT
+.SH HTMLZ OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-class\-style
+css\-type = \fB\(aq\fPclass\fB\(aq\fP kullanılırken CSS nasıl kullanılır? Varsayılan haricidir. harici: Harici CSS dosyası kullan satır içi: HTML dosyasında bir <style> etiket kullan
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-css\-type
+CSS\fB\(aq\fPnin işlemesini belirtin. Varsayılan sınıftır. sınıf: CSS sınıfları kullan satır içi: Sitil özelliğini kullan etiket: Mümkün olan her yerde HTML etiketlerini kullan
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-title\-filename
+Bu seçenek ayarlanırsa, HTMLZ arşivi içindeki HTML dosyasının dosya adının kitap başlığını baz almasına neden olur.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Eğer belirtilirse, çıktı ektentisi en okunabilir şekilde bir çıktı yaratmaya çalışacaktır. Bazı çıktı eklentilerinde hiç bir etkisi olmayabilir.
+.UNINDENT
+.SH KEPUB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-split\-on\-page\-breaks
+Sayfa sonlarında bölmeyi kapatın. Normalde, giriş dosyaları her sayfa sonunda otomatik olarak iki dosyaya bölünür. Bu, daha hızlı ve daha az kaynakla ayrıştırılabilen bir e\-kitap çıktısı verir. Ancak, bölme yavaştır ve kaynak dosyanız çok sayıda sayfa sonu içeriyorsa, sayfa sonlarında bölmeyi kapatmalısınız.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful. If the path points to a file, the conversion fails without changing the file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-flow\-size
+Split all HTML files larger than this size (in KB). This is necessary as some devices cannot handle large file sizes. Set to 0 to disable size based splitting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-affect\-hyphenation
+Modify how hyphenation is performed for this book. Note that hyphenation does not perform well for all languages, as it depends on the dictionaries present on the device, which are not always of the highest quality. Without this option, the other hyphenation options have no effect.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-disable\-hyphenation
+Override all hyphenation settings in book, forcefully disabling hyphenation completely. Only works if the option to modify hyphenation is also enabled.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-limit\-lines
+Maximum consecutive hyphenated lines.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars
+Minimum word length to hyphenate, in characters. Only works if the option to modify hyphenation is also enabled.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars\-after
+Minimum characters after hyphens.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars\-before
+Minimum characters before hyphens.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-max\-image\-size
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-prefer\-justification
+The KEPUB renderer on the Kobo has a bug when text justification is turned on. It will either not justify text properly or when highlighting there will be gaps between neighboring highlighted parts of text. By default, calibre generates KEPUB that avoid the highlighting gaps at the expense of worse text justification. This option reverses that tradeoff. Use this option if you use justification when reading on your Kobo device.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Eğer belirtilirse, çıktı ektentisi en okunabilir şekilde bir çıktı yaratmaya çalışacaktır. Bazı çıktı eklentilerinde hiç bir etkisi olmayabilir.
+.UNINDENT
+.SH LIT OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Eğer belirtilirse, çıktı ektentisi en okunabilir şekilde bir çıktı yaratmaya çalışacaktır. Bazı çıktı eklentilerinde hiç bir etkisi olmayabilir.
+.UNINDENT
+.SH LRF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-enable\-autorotation
+Rotate landscape images 90 degrees counterclockwise if they are wider than the available text area.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header
+isim ve yazarlı tüm sayfalara başlık ekle.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header\-format
+Başlığın formatını belirleyin. ifadenizdeki %a yazar ismiyle ve %t kitap başlığıyla değiştirilecek. Varsayılan format:  %t by %a
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header\-separation
+Başlığın altına fazladan boşluk ekle. Varsayılan pt olarak 0 .
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-minimum\-indent
+Pts değerinde minimum paragraf girintisi(paragrafın ilk satırının girintisi). Varsayılan: 0
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mono\-family
+İçe alınacak monospace ailesinden fontlar
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Eğer belirtilirse, çıktı ektentisi en okunabilir şekilde bir çıktı yaratmaya çalışacaktır. Bazı çıktı eklentilerinde hiç bir etkisi olmayabilir.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-render\-tables\-as\-images
+Bu seçeneğin hiçbir etkisi yoktur
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sans\-family
+İçe alınacak sans\-sefif ailesiden fontlar
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-serif\-family
+İçe alınacak serif ailesinden fontlar.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-text\-size\-multiplier\-for\-rendered\-tables
+Bu seçeneğin hiçbir etkisi yoktur
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-wordspace
+Set the space between words in pts. For text larger than 12pt, one quarter of the font size is used instead. Default is 2.5
+.UNINDENT
+.SH MOBI OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-compress
+Dosya içeriklerinin sıkıştırılmasını engelle.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Oluşturulan MOBI dosyasının içeriğini belirtilen klasöre çıkarın. Önce klasörün içeriği silinir, bu yüzden dikkatli olun.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-file\-type
+Calibre varsayılan olarak eski MOBI 6 formatını içeren MOBI dosyaları üretir. Bu format tüm cihazlarla uyumludur. Ancak, bu ayarı değiştirerek calibre\fB\(aq\fPye hem MOBI 6 hem de yeni KF8 formatını veya sadece yeni KF8 formatını içeren MOBI dosyaları oluşturmasını söyleyebilirsiniz. KF8, MOBI 6\fB\(aq\fPdan daha fazla özelliğe sahiptir, ancak yalnızca daha yeni Kindle\fB\(aq\fPlarla çalışır. İzin verilen değerler: old, both, new
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-ignore\-margins
+Prevent left margins in the input document from being converted to blockquote indentation in the MOBI 6 output. Vertical spacing is still preserved. This option has no effect on the KF8 part of the book.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-keep\-original\-images
+By default calibre converts all images to JPEG format in the output MOBI file. This is for maximum compatibility as some older MOBI viewers have problems with other image formats. This option tells calibre not to do this. Useful if your document contains lots of GIF/PNG images that become very large when converted to JPEG. Note that PNG images are still converted to GIF for Kindle compatibility, which can reduce the number of colors in them to 256 or fewer.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-toc\-at\-start
+İçindekileri (TOC) kitabın sonuna değil başına ekleyin (eklenecekse).  Önerilmez.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-toc
+Kitaba İçindekiler (TOC) ekleme. Eğer kitap içeriğinde zaten bir İçindekiler bölümü varsa bu seçeneği kullanabilirsiniz.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-personal\-doc
+Tag for MOBI files to be marked as personal documents. This option has no effect on the conversion. It is used only when sending MOBI files to a device. If the file being sent has the specified tag, it will be marked as a personal document when sent to the Kindle. Use the value * to match all books.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefer\-author\-sort
+When present, generate a sort name from the name of each author, such as Doe, Jane for Jane Doe, and use it as the author. The value of the author sort field is not used.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Eğer belirtilirse, çıktı ektentisi en okunabilir şekilde bir çıktı yaratmaya çalışacaktır. Bazı çıktı eklentilerinde hiç bir etkisi olmayabilir.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-share\-not\-sync
+Kindle üzerinden Facebook vs. aracılığıyla kitap içeriği paylaşımını etkinleştir. DİKKAT: Bu özelliğin kullanılması, birçok cihazda kitabın son okunan yere otomatik olarak senkronize edilmeyeceği anlamına gelir. Şikayetlerinizi Amazon\fB\(aq\fPa bildirin.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Title for any generated inline table of contents.
+.UNINDENT
+.SH OEB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Eğer belirtilirse, çıktı ektentisi en okunabilir şekilde bir çıktı yaratmaya çalışacaktır. Bazı çıktı eklentilerinde hiç bir etkisi olmayabilir.
+.UNINDENT
+.SH PDB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-format, \-f
+Format to use inside the PDB container. Choices are: doc, ereader, ztxt
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Kitabın girişine İçerik Tablosı ekle .
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdb\-output\-encoding
+Çıktı için kullanılacak karakter kodlama türünü seçin.  Varsayılan ayar: cp1252 . Not: Bu ayar tüm formatları desteklemez.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Eğer belirtilirse, çıktı ektentisi en okunabilir şekilde bir çıktı yaratmaya çalışacaktır. Bazı çıktı eklentilerinde hiç bir etkisi olmayabilir.
+.UNINDENT
+.SH PDF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-custom\-size
+Özel belge boyutu. Formu genişlik x yükseklik şeklinde kullanın, örn. Genişliği ve yüksekliği belirtmek için \fB\(dq\fP123x321\fB\(dq\fP\&. Bu, belirtilen kağıt boyu ayarlarını geçersiz kılar.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-paper\-size
+The size of the paper. This size will be overridden by a valid custom size or, when the option to use the page size of the output profile is enabled, by the size of a non default output profile. Default is letter. Choices are a0, a1, a2, a3, a4, a5, a6, b0, b1, b2, b3, b4, b5, b6, legal, letter
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-add\-toc
+PDF dosyasının sonuna sayfa numaralarını listeleyen bir İçindekiler Tablosu ekle. PDF\fB\(aq\fPyi yazdırmak isterseniz faydalı olabilir. Bu PDF dosyasını elektronik ortamda kullanmak için oluşturuyorsanız PDF Anahattını kullanmanız iyi olacaktır.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-default\-font\-size
+The default font size (in pixels). When the base font size in the Look & feel section is zero, this is used as the base font size, i.e. the size of the bulk of the text in the document. When the base font size is set, it is used for the text instead.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-template
+An HTML template used to generate dipnotlar on every page. The strings _PAGENUM_, _TITLE_, _AUTHOR_ and _SECTION_ will be replaced by their current values. The cover page, if any, is skipped and not counted, so the first page after it is page 1.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-template
+An HTML template used to generate başlıklar on every page. The strings _PAGENUM_, _TITLE_, _AUTHOR_ and _SECTION_ will be replaced by their current values. The cover page, if any, is skipped and not counted, so the first page after it is page 1.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-hyphenate
+Satır sonlarında uzun sözcükleri bölün. Bu, sağ kenardaki metne daha düzgün bir görünüm verebilir. Kullanılan yazı tiplerine bağlı olarak bu seçeneğin PDF dosyasından metin kopyalamayı bozabileceğini unutmayın.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mark\-links
+Tüm bağlantıları kırmızı kutu içine al, hata ayıklamak için yararlıdır.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mono\-family
+Monospace yazı tiplerini görüntülemek için kullanılan yazı tipi ailesi. Yalnızca yazı tipi sistem genelinde mevcutsa çalışır.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mono\-font\-size
+Tek aralıklı metin için varsayılan yazı tipi boyutu (piksel olarak)
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-no\-cover
+Kitabın kapağını belgenin başlangıcına bir resim olarak ekleme. Bu seçeneği seçerseniz kitap kapağı çıkartılacaktır.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-odd\-even\-offset
+Metni belirtilen uzaklığa göre (pts cinsinden) yatay olarak kaydırın. Tek sayılı sayfalarda sağa, çift sayılı sayfalarda ise sola kaydırılır. Ters etki için negatif sayıları kullanın. Kenar boşluklarının belirtilen uzaklıktan küçük olduğu sayfalarda bu ayarın göz ardı edildiğini unutmayın. Değiştirme, PDF CropBox ayarlanarak yapılır; tüm yazılımlar CropBox\fB\(aq\fPa uymaz.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-bottom
+Alt sayfa kenar boşluğunun punto cinsinden boyutu. Varsayılan 72 puntodır. Sıfıra ayarlanmadıkça ortak alt sayfa kenar boşluğu ayarını geçersiz kılar.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-left
+The size of the left page margin, in pts. Default is 72pt. Overrides the common left page margin setting, unless set to zero. Note that the common left margin is still applied to the body of the text, in addition to this page margin. To have only this page margin, set the common left margin to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-right
+The size of the right page margin, in pts. Default is 72pt. Overrides the common right page margin setting, unless set to zero. Note that the common right margin is still applied to the body of the text, in addition to this page margin. To have only this page margin, set the common right margin to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-top
+Üst sayfa kenar boşluğunun punto cinsinden boyutu. Varsayılan 72 puntodur. Sıfır olarak ayarlanmadığı sürece ortak üst sayfa boşluğu ayarını geçersiz kılar.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-number\-map
+Sayfa numaralarını gerektiği gibi ayarlayın. Sözdizimi, sayfa numarası için bir JavaScript ifadesidir. Örneğin, \fB\(dq\fPif (n < 3) 0; else n \- 3;\fB\(dq\fP; burada n, geçerli sayfa numarasıdır.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-numbers
+Add page numbers to the bottom of every page in the generated PDF file, except the cover. If you specify a footer template, it will take precedence over this option.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-sans\-family
+Sans\-serif yazı tiplerini görüntülemek için kullanılan yazı tipi ailesi. Yalnızca yazı tipi sistem genelinde mevcutsa çalışır.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-serif\-family
+Serif yazı tiplerini görüntülemek için kullanılan yazı tipi ailesi. Yalnızca yazı tipi sistem genelinde mevcutsa çalışır.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-standard\-font
+Herhangi bir yazı tipi ailesi belirtilmemiş yazı tipini oluşturmak için kullanılan yazı tipi ailesinin türü
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-use\-document\-margins
+Girdi belgesinde @page CSS kuralları aracılığıyla belirtilen sayfa kenar boşluklarını kullanın. Bu, dönüştürme ayarlarında belirtilen kenar boşluklarının dikkate alınmamasına neden olur. Belge sayfa kenar boşluklarını belirtmiyorsa, dönüştürme ayarları yedek ayar olarak kullanılacaktır.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+Oluşturulan PDF\fB\(aq\fPnin ilk sayfasının tamamını dolduracak şekilde genişletmek yerine kapağın en boy oranını koruyun.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Eğer belirtilirse, çıktı ektentisi en okunabilir şekilde bir çıktı yaratmaya çalışacaktır. Bazı çıktı eklentilerinde hiç bir etkisi olmayabilir.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Oluşturulan \fB\(dq\fPİçindekiler\fB\(dq\fP tablosunun başlığı
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-uncompressed\-pdf
+Sıkıştırılmamış bir PDF oluşturun, hata ayıklama için kullanışlıdır.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-unit, \-u
+Sayfa boyutları için ölçü birimi. Varsayılan inçtir. Seçenekler millimeter, centimeter, point, inch, pica, didot, cicero, devicepixel Not: Bu, kenar boşlukları birim ayarını değiştirmez!
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-profile\-size
+PDF Çıktısı seçeneklerinde belirtilen kağıt boyutunu kullanmak yerine geçerli çıktı profiline karşılık gelen bir kağıt boyutu kullanın. Belirli bir cihazda görüntülemek üzere bir PDF oluşturmak istiyorsanız kullanışlıdır.
+.UNINDENT
+.SH PML OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-full\-image\-depth
+Resimlerin boyutunu ya da renk derinliğini azaltmayın. Resimlerin boyut ve renk derinlikleri, Dropbook gibi resimleri kendisi dönüştüremeyen uygulamaların kullanabilmesi için, azaltılmış durumdadır.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Kitabın girişine İçerik Tablosı ekle .
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pml\-output\-encoding
+Belge çıktısının karakter kodlamasını belirle. Varsayılan cp1252.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Eğer belirtilirse, çıktı ektentisi en okunabilir şekilde bir çıktı yaratmaya çalışacaktır. Bazı çıktı eklentilerinde hiç bir etkisi olmayabilir.
+.UNINDENT
+.SH RB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Kitabın girişine İçerik Tablosı ekle .
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Eğer belirtilirse, çıktı ektentisi en okunabilir şekilde bir çıktı yaratmaya çalışacaktır. Bazı çıktı eklentilerinde hiç bir etkisi olmayabilir.
+.UNINDENT
+.SH RTF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Eğer belirtilirse, çıktı ektentisi en okunabilir şekilde bir çıktı yaratmaya çalışacaktır. Bazı çıktı eklentilerinde hiç bir etkisi olmayabilir.
+.UNINDENT
+.SH SNB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Eğer belirtilirse, çıktı ektentisi en okunabilir şekilde bir çıktı yaratmaya çalışacaktır. Bazı çıktı eklentilerinde hiç bir etkisi olmayabilir.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-dont\-indent\-first\-line
+Her paragrafın ilk satırında satır başı yapmak için iki boş karakter eklenip eklenmeyeceğini belirle.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-full\-screen
+Use the full screen size of the output profile instead of the comic screen size as the maximum size of images. Only images larger than the maximum size are shrunk, so depending on the output profile, this can result in smaller images.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-hide\-chapter\-name
+Her bölümün bölüm başlığını saklayıp saklamamayı belirtin. Sadece resim içeren çıktılarda faydalıdır (çizgi roman gibi)
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-insert\-empty\-line
+İki paragraf arasına boş bir satır eklenip eklenmeyeceğini belirle.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-max\-line\-length
+Satır başına en fazla karakter sayısı. Bu belirtilen değerden önceki son boşluktan ayırır. Eğer belirtilen değerden önce hiç boşluk bulunmazsa bulunan boşluktan sonra satır bölünür. Alt sınır 25 karakterdir. Satır bölmeyi iptal etmek için 0 kullanın.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-output\-encoding
+This option is ignored. SNB files are always encoded in UTF\-8.
+.UNINDENT
+.SH TCR OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Eğer belirtilirse, çıktı ektentisi en okunabilir şekilde bir çıktı yaratmaya çalışacaktır. Bazı çıktı eklentilerinde hiç bir etkisi olmayabilir.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-tcr\-output\-encoding
+Belge çıktısının karakter kodlamasını belirle. Varsayılan utf\-8.
+.UNINDENT
+.SH TXT OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-force\-max\-line\-length
+Force splitting on the max\-line\-length value when no space is present. Also allows max\-line\-length to be below the minimum. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Add Table of Contents to beginning of the book. Only works with plain formatting, it is ignored for Markdown and Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-color
+Yazı tipi rengini çıktıdan kaldırmayın. Bu yalnızca TXT çıktı formatı tekstil olarak ayarlandığında kullanışlıdır. Tekstil, yazı tipi rengini ayarlamayı destekleyen tek biçimlendirmedir. Bu seçenek belirtilmezse yazı tipi rengi ayarlanmaz ve varsayılan olarak okuyucu tarafından görüntülenen renge ayarlanır (genellikle bu siyahtır).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-image\-references
+Keep image references in Markdown or Textile output. For example, Markdown output can include a reference to an embedded image. Use TXTZ output to package the image files with the text. Plain text does not support image references.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-links
+Do not remove links within the document. This is only useful with Markdown or Textile output because links are always removed with plain text output. With Markdown formatting, only links to external URLs and email addresses are kept, as links to locations inside the document cannot be preserved.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-line\-length
+The maximum number of characters per line. This splits on the first space before the specified value. If no space is found the line will be broken at the space after and will exceed the specified value. Also, there is a minimum of 25 characters. Use 0 to disable line splitting. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-newline, \-n
+Type of newline to use. Options are [\fB\(aq\fPold_mac\fB\(aq\fP, \fB\(aq\fPsystem\fB\(aq\fP, \fB\(aq\fPunix\fB\(aq\fP, \fB\(aq\fPwindows\fB\(aq\fP]. Default is \fB\(aq\fPsystem\fB\(aq\fP\&. Use \fB\(aq\fPold_mac\fB\(aq\fP for compatibility with Mac OS 9 and earlier. For macOS use \fB\(aq\fPunix\fB\(aq\fP\&. \fB\(aq\fPsystem\fB\(aq\fP will default to the newline type used by this OS.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Eğer belirtilirse, çıktı ektentisi en okunabilir şekilde bir çıktı yaratmaya çalışacaktır. Bazı çıktı eklentilerinde hiç bir etkisi olmayabilir.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-encoding
+Specify the character encoding of the output document. The default is utf\-8. Note that calibre always reads TXTZ files as utf\-8, so use the default for TXTZ files that you want to convert with calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-formatting
+Formatting used within the document. * plain: Düz metin * markdown: Markdown biçimli metin * textile: Textile formatted text
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-alt\-text\-for\-images
+Replace images with the text from the alt attribute, if any. With Markdown or Textile output, this is ignored if the option to keep image references is specified. With plain text output, which does not support image references, it always applies.
+.UNINDENT
+.SH TXTZ OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-force\-max\-line\-length
+Force splitting on the max\-line\-length value when no space is present. Also allows max\-line\-length to be below the minimum. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Add Table of Contents to beginning of the book. Only works with plain formatting, it is ignored for Markdown and Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-color
+Yazı tipi rengini çıktıdan kaldırmayın. Bu yalnızca TXT çıktı formatı tekstil olarak ayarlandığında kullanışlıdır. Tekstil, yazı tipi rengini ayarlamayı destekleyen tek biçimlendirmedir. Bu seçenek belirtilmezse yazı tipi rengi ayarlanmaz ve varsayılan olarak okuyucu tarafından görüntülenen renge ayarlanır (genellikle bu siyahtır).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-image\-references
+Keep image references in Markdown or Textile output. For example, Markdown output can include a reference to an embedded image. Use TXTZ output to package the image files with the text. Plain text does not support image references.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-links
+Do not remove links within the document. This is only useful with Markdown or Textile output because links are always removed with plain text output. With Markdown formatting, only links to external URLs and email addresses are kept, as links to locations inside the document cannot be preserved.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-line\-length
+The maximum number of characters per line. This splits on the first space before the specified value. If no space is found the line will be broken at the space after and will exceed the specified value. Also, there is a minimum of 25 characters. Use 0 to disable line splitting. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-newline, \-n
+Type of newline to use. Options are [\fB\(aq\fPold_mac\fB\(aq\fP, \fB\(aq\fPsystem\fB\(aq\fP, \fB\(aq\fPunix\fB\(aq\fP, \fB\(aq\fPwindows\fB\(aq\fP]. Default is \fB\(aq\fPsystem\fB\(aq\fP\&. Use \fB\(aq\fPold_mac\fB\(aq\fP for compatibility with Mac OS 9 and earlier. For macOS use \fB\(aq\fPunix\fB\(aq\fP\&. \fB\(aq\fPsystem\fB\(aq\fP will default to the newline type used by this OS.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Eğer belirtilirse, çıktı ektentisi en okunabilir şekilde bir çıktı yaratmaya çalışacaktır. Bazı çıktı eklentilerinde hiç bir etkisi olmayabilir.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-encoding
+Specify the character encoding of the output document. The default is utf\-8. Note that calibre always reads TXTZ files as utf\-8, so use the default for TXTZ files that you want to convert with calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-formatting
+Formatting used within the document. * plain: Düz metin * markdown: Markdown biçimli metin * textile: Textile formatted text
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-alt\-text\-for\-images
+Replace images with the text from the alt attribute, if any. With Markdown or Textile output, this is ignored if the option to keep image references is specified. With plain text output, which does not support image references, it always applies.
 .UNINDENT
 .SH Author
 Kovid Goyal

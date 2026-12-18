@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 11:20+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-07-05 16:50+0000\n"
 "Last-Translator: Tamara Najman <yavanna.green@gmail.com>, 2022\n"
 "Language-Team: Serbian (Latin) (http://app.transifex.com/calibre/calibre/language/sr@latin/)\n"
@@ -194,8 +194,12 @@ msgstr "Vratite veličinu u bajtovima fajla predstavljenog navedenim kanonskim i
 #: of calibre.ebooks.oeb.polish.container.Container.generate_item:1
 msgid ""
 "Add an item to the manifest with href derived from the given name. Ensures "
-"uniqueness of href and id automatically. Returns generated item."
-msgstr "Dodajte stavku u manifest sa href izvedenim iz datog imena. Automatski osigurava jedinstvenost href i id. Vraća generisanu stavku."
+"uniqueness of href and id automatically. Returns generated item. An empty "
+"file is created for the item, replacing any existing file with the same name"
+" when ``unique_href`` is False, so write the contents of the file only after"
+" calling this method, using the name of the returned item. To add a file "
+"along with its contents, use :meth:`add_file` instead."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of
@@ -241,10 +245,15 @@ msgstr "Ako ovaj kontejner predstavlja otpakovanu knjigu (direktorijum)"
 msgid ""
 "Iterate over all links in name. If get_line_numbers is True the yields "
 "results of the form (link, line_number, offset). Where line_number is the "
-"line_number at which the link occurs and offset is the number of characters "
-"from the start of the line. Note that offset could actually encompass "
-"several lines if not zero."
-msgstr "Iteriraj preko svih veza u name. Ako je get_line_numbers True, daje rezultate u obliku (link, line_number, offset). Gde je line_number broj linije na kojoj se veza pojavljuje, a offset je broj znakova od početka linije. Imajte na umu da offset zapravo može obuhvatiti nekoliko linija ako nije nula."
+"line_number at which the link occurs. The meaning of offset depends on the "
+"file type and link syntax. For stylesheets, it is the number of characters "
+"from the start of the line. For links in (X)HTML attributes, such as href, "
+"and in the OPF, NCX and SMIL files, it is always zero, regardless of the "
+"position of the link in the line. For links in srcset attributes and in CSS "
+"inside (X)HTML, it is the number of characters from the start of the "
+"attribute value or element text, which could encompass several lines. So do "
+"not use it as a column number in the source."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.make_name_unique:1
@@ -409,12 +418,15 @@ msgstr "Vraća sirove podatke koji odgovaraju fajlu navedenom po imenu"
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.raw_data:3
 msgid ""
-"If True and the file has a text based MIME type, decode it and return a "
-"unicode object instead of raw bytes."
-msgstr "Ako je True i fajl ima tekstualni MIME tip, dekodira ga i vraća unicode objekat umesto sirovih bajtova."
+"If True and the file is an HTML file, a stylesheet, plain text "
+"(:code:`text/plain`) or XML (a MIME type ending in :code:`+xml` or "
+":code:`/xml`), decode it and return a unicode object instead of raw bytes. "
+"Other files, including other text based MIME types such as "
+":code:`text/javascript` and :code:`text/csv`, are always returned as bytes."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
-#: of calibre.ebooks.oeb.polish.container.Container.raw_data:4
+#: of calibre.ebooks.oeb.polish.container.Container.raw_data:7
 msgid ""
 "If True the returned unicode object is normalized to the NFC normal form as "
 "is required for the EPUB and AZW3 file formats."
@@ -431,10 +443,16 @@ msgstr "Konvertuje apsolutnu putanju (sa OS separatorima) u putanju relativnu u 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.remove_from_spine:1
 msgid ""
-"Remove the specified items (by canonical name) from the spine. If "
+"Remove the specified items from the spine. ``spine_items`` must be an "
+"iterable of ``(name, remove)`` pairs, in the same order as the items in the "
+"current spine, as returned by :attr:`spine_names`, where ``name`` is the "
+"canonical name of the item and ``remove`` is True if the item should be "
+"removed. Items are matched by position, so a pair whose name does not match "
+"the spine item at the same position is ignored. If "
 "``remove_if_no_longer_in_spine`` is True, the items are also deleted from "
-"the book, not just from the spine."
-msgstr "Uklanja navedene stavke (po kanonskom imenu) iz spine-a. Ako je ``remove_if_no_longer_in_spine`` True, stavke se takođe brišu iz knjige, a ne samo iz spine-a."
+"the book, not just from the spine. For example, to remove only "
+":file:`second.xhtml` from the spine, while keeping the file in the book::"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.remove_from_xml:1
@@ -491,8 +509,9 @@ msgstr "U HTML datotekama zamenjuju se i atributi koji se pomoću identifikatora
 #: of calibre.ebooks.oeb.polish.container.Container.replace_links:12
 msgid ""
 "Links in SVG images, such as the href of <image> elements, are replaced with"
-" file_type set to 'svg'."
-msgstr "Veze u SVG slikama, kao što je atribut href elemenata <image>, zamenjuju se uz parametar file_type postavljen na 'svg'."
+" file_type set to 'svg'. Links in EPUB 3 media overlays are replaced with "
+"file_type set to 'smil'."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.serialize_item:1
@@ -512,25 +531,40 @@ msgstr "Postavite spine da bude spine_items gde je spine_items iterabilan u obli
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.spine_items:1
 msgid ""
-"An iterator yielding the path for every item in the books' spine. See also: "
-":attr:`spine_iter` and :attr:`spine_items`."
-msgstr "Iterator koji daje putanju za svaku stavku u spine knjige. Pogledajte takođe: :attr:`spine_iter` i :attr:`spine_items`."
+"An iterator yielding the path for every item in the books' spine. Linear "
+"items are yielded first, followed by non-linear items, each in their order "
+"in the spine, so the position of an item may differ from its position in the"
+" OPF. To get the items in OPF order, iterate over "
+":code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` and use "
+":attr:`manifest_id_map` to get the names. See also: :attr:`spine_iter` and "
+":attr:`spine_names`."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.spine_iter:1
 msgid ""
 "An iterator that yields item, name is_linear for every item in the books' "
 "spine. item is the lxml element, name is the canonical file name and "
-"is_linear is True if the item is linear. See also: :attr:`spine_names` and "
+"is_linear is True if the item is linear. Linear items are yielded first, "
+"followed by non-linear items, each in their order in the spine, so the "
+"position of an item may differ from its position in the OPF. To get the "
+"items in OPF order, iterate over "
+":code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` and use "
+":attr:`manifest_id_map` to get the names. See also: :attr:`spine_names` and "
 ":attr:`spine_items`."
-msgstr "Iterator koji daje item, name is_linear za svaku stavku u spine knjige. item je lxml element, name je kanonsko ime datoteke, a is_linear je True ako je stavka linearna. Pogledajte takođe: :attr:`spine_names` i :attr:`spine_items`."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.spine_names:1
 msgid ""
 "An iterator yielding name and is_linear for every item in the books' spine. "
-"See also: :attr:`spine_iter` and :attr:`spine_items`."
-msgstr "Iterator koji daje name i is_linear za svaku stavku u spine knjige. Pogledajte takođe: :attr:`spine_iter` i :attr:`spine_items`."
+"Linear items are yielded first, followed by non-linear items, each in their "
+"order in the spine, so the position of an item may differ from its position "
+"in the OPF. To get the items in OPF order, iterate over "
+":code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` and use "
+":attr:`manifest_id_map` to get the names. See also: :attr:`spine_iter` and "
+":attr:`spine_items`."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/polish.rst:36
 msgid "Parsed files and stylesheets"
@@ -624,11 +658,17 @@ msgstr "Mapiranje starog kanonskog imena u novo kanonsko ime. Na primer: :code:`
 msgid ""
 "A callable that takes two arguments ``(name, anchor)`` and returns a new "
 "anchor. This is useful if you need to change the anchors in HTML files. By "
-"default, it does nothing."
-msgstr "Funkcija koja prima dva argumenta, ``(name, anchor)``, i vraća novo sidro. Korisna je kada treba promeniti sidra u HTML fajlovima. Podrazumevano se ništa ne menja."
+"default, it does nothing. For links that are only a fragment, such as "
+"``#anchor``, it is called with the name of the file containing the link. For"
+" links that include a file name, it is called with the canonical name of the"
+" target file, but only if that name is in ``link_map``. To change such "
+"anchors without renaming the target file, map its name to itself, for "
+"example: :code:`{'text/chapter.html': 'text/chapter.html'}`. To change "
+"anchors without renaming any files, :func:`replace_ids` is simpler."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/replace.pydocstring
-#: of calibre.ebooks.oeb.polish.replace.replace_links:7
+#: of calibre.ebooks.oeb.polish.replace.replace_links:13
 msgid "If False, links are not replaced in the OPF file."
 msgstr "Ako je False, veze se ne menjaju u OPF datoteci."
 
@@ -661,16 +701,22 @@ msgstr "Ulepšavanje koda i automatsko popravljanje grešaka pri parsiranju"
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/pretty.pydocstring
 #: of calibre.ebooks.oeb.polish.pretty.fix_html:1
 msgid ""
-"Fix any parsing errors in the HTML represented as a string in raw. Fixing is"
-" done using the HTML5 parsing algorithm."
-msgstr "Popravlja sve greške pri parsiranju u HTML-u predstavljenom kao string u raw. Popravljanje se vrši pomoću HTML5 algoritma za parsiranje."
+"Fix any parsing errors in the HTML represented as a string in raw. The HTML "
+"is first parsed as XML. If that fails or the root element is not ``<html>`` "
+"in the XHTML namespace, the HTML5 parsing algorithm is used instead. This "
+"means that markup that is well-formed XML but invalid HTML, such as nested "
+"paragraphs, is not fixed."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/pretty.pydocstring
 #: of calibre.ebooks.oeb.polish.pretty.fix_all_html:1
 msgid ""
-"Fix any parsing errors in all HTML files in the container. Fixing is done "
-"using the HTML5 parsing algorithm."
-msgstr "Popravlja sve greške pri parsiranju u svim HTML datotekama u kontejneru. Popravljanje se vrši pomoću HTML5 algoritma za parsiranje."
+"Fix any parsing errors in all HTML files in the container. The HTML is first"
+" parsed as XML. If that fails or the root element is not ``<html>`` in the "
+"XHTML namespace, the HTML5 parsing algorithm is used instead. This means "
+"that markup that is well-formed XML but invalid HTML, such as nested "
+"paragraphs, is not fixed."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/pretty.pydocstring
 #: of calibre.ebooks.oeb.polish.pretty.pretty_html:1
@@ -727,10 +773,10 @@ msgstr "Deli fajl naveden po imenu na poziciji navedenoj sa loc_or_xpath. Deljen
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/split.pydocstring
 #: of calibre.ebooks.oeb.polish.split.split:5
 msgid ""
-"Should be an XPath expression such as //h:div[@id=\"split_here\"]. Can also "
+"Should be an XPath expression such as ``//*[@id=\"split_here\"]``. Can also "
 "be a *loc* which is used internally to implement splitting in the preview "
 "panel."
-msgstr "Treba da bude XPath izraz kao što je //h:div[@id=\"split_here\"]. Može takođe biti *loc* koji se koristi interno za implementaciju deljenja u panelu za pregled."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/split.pydocstring
 #: of calibre.ebooks.oeb.polish.split.split:8
@@ -811,10 +857,11 @@ msgstr "Opcioni poziv koji uzima jedan argument. Biće pozvan sa informacijama o
 msgid ""
 "None or a dictionary that controls how the cover is set. The dictionary can "
 "have entries: **keep_aspect**: True or False  (Preserve aspect ratio of "
-"covers in EPUB) **no_svg**: True or False  (Use an SVG cover wrapper in the "
-"EPUB titlepage) **existing**: True or False  (``cover_path`` refers to an "
-"existing image in the book)"
-msgstr "None ili rečnik koji kontroliše kako se postavljaju korice. Rečnik može imati unose: **keep_aspect**: True ili False (Očuvaj razmeru korica u EPUB-u) **no_svg**: True ili False (Koristi SVG omotač korica na naslovnoj strani EPUB-a) **existing**: True ili False (``cover_path`` se odnosi na postojeću sliku u knjizi)"
+"covers in EPUB) **no_svg**: True or False  (If True, use a HTML img element "
+"for the cover in the EPUB titlepage, otherwise wrap the cover image in SVG) "
+"**existing**: True or False  (``cover_path`` refers to an existing image in "
+"the book)"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/cover.pydocstring
 #: of calibre.ebooks.oeb.polish.cover.mark_as_cover:1
@@ -925,12 +972,14 @@ msgstr "Napravite sadržaj iz fajlova u knjizi."
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/toc.pydocstring
 #: of calibre.ebooks.oeb.polish.toc.create_inline_toc:1
 msgid ""
-"Create an inline (HTML) Table of Contents from an existing NCX Table of "
-"Contents."
-msgstr "Napravite ugrađeni (HTML) sadržaj iz postojećeg NCX sadržaja."
+"Create an inline (HTML) Table of Contents from the existing Table of "
+"Contents of the book. For EPUB 2 books, this is the NCX. For EPUB 3 books, "
+"the navigation document is used, falling back to the NCX if the navigation "
+"document has no entries."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/toc.pydocstring
-#: of calibre.ebooks.oeb.polish.toc.create_inline_toc:3
+#: of calibre.ebooks.oeb.polish.toc.create_inline_toc:6
 msgid "The title for this table of contents."
 msgstr "Naslov za ovaj sadržaj."
 
@@ -1077,7 +1126,7 @@ msgid ""
 msgstr "Kreira QAction koji će biti dodat na traku sa alatkama dodataka ili u meni dodataka u zavisnosti od ``for_toolbar``. Na primer::"
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/plugin.pydocstring
-#: of calibre.gui2.tweak_book.plugin.Tool.create_action:19
+#: of calibre.gui2.tweak_book.plugin.Tool.create_action:20
 msgid "Method :meth:`register_shortcut`."
 msgstr "Metod :meth:`register_shortcut`."
 
@@ -1139,12 +1188,15 @@ msgstr "Otvorite fajl naveden po imenu u uređivaču"
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/boss.pydocstring
 #: of calibre.gui2.tweak_book.boss.Boss.edit_file:3
 msgid ""
-"The media type of the file, for example, ``'text/html'``. If not specified "
-"it is guessed from the file extension."
-msgstr "Medijski tip fajla, na primer, ``'text/html'``. Ako nije naveden, pogađa se iz ekstenzije fajla."
+"The editor syntax to use for the file, one of ``'html'``, ``'css'``, "
+"``'xml'``, ``'javascript'``, ``'text'`` or ``'raster_image'``. A media type,"
+" for example, ``'text/html'`` is also accepted and converted to the "
+"corresponding syntax. If not specified it is guessed from the file "
+"extension."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/boss.pydocstring
-#: of calibre.gui2.tweak_book.boss.Boss.edit_file:4
+#: of calibre.gui2.tweak_book.boss.Boss.edit_file:7
 msgid "A template to initialize the opened editor with"
 msgstr "Šablon za inicijalizaciju otvorenog uređivača"
 

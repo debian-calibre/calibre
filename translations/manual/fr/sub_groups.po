@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-17 16:44+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:37+0000\n"
 "Last-Translator: un_pogaz, 2026\n"
 "Language-Team: French (http://app.transifex.com/calibre/calibre/language/fr/)\n"
@@ -180,39 +180,52 @@ msgid ""
 msgstr "Une hiérarchie de 'choses' est construite en créant un élément consistant en expressions séparées par des points. En continuant l'exemple genre, ces éléments seraient \"History.Military\", \"Mysteries.Vampire\", \"Science Fiction.Space Opera\", etc. Donc pour créer un nouveau genre, vous prenez un livre qui devrait avoir ce genre, éditez ses métadonnées, et entrez le nouveau genre dans la colonne que vous avez créée. En continuant notre exemple, si vous voulez attribuer un nouveau genre \"Comics\" avec un sous genre \"Superheroes\" à un livre, vous devrez 'éditer les métadonnées' pour ce livre(bande dessinée), choisir l'onglet Métadonnées personnalisées, et entrer \"Comics.Superheroes\" comme affiché ici (ignorez les autres colonnes personnalisées) :"
 
 #: ../../../__w/calibre/calibre/manual/sub_groups.rst:74
+msgid ""
+"The period is the default separator between the levels of a hierarchy. If "
+"the names of your genres contain periods, for example "
+"\"Biography.Leaders.U.S.A.\", or you use a hierarchy that is written with "
+"another separator, such as the BISAC subject headings \"FICTION / Fantasy / "
+"Urban\", you can choose a different separator for the column in "
+":guilabel:`Preferences -> Look & feel -> Tag browser -> Hierarchy and "
+"searching`, below the list of hierarchical categories. The separator is used"
+" everywhere the hierarchy matters: in the Tag browser, the completion of "
+"values when editing metadata, hierarchical searches and the Content server."
+msgstr "Le point est le séparateur par défaut entre les niveaux d'une hiérarchie. Si les noms de vos genres contiennent des points, par exemple « Biographie. Dirigeant.U.S.A. », ou si vous utilisez une hiérarchie écrite avec un autre séparateur, comme les rubriques thématiques BISAC « FICTION / Fantasy / Urban », vous pouvez choisir un autre séparateur pour la colonne dans :guilabel:`Préférences->Apparence->Navigateur d'étiquettes->Hiérarchie et recherche`, sous la liste des catégories hiérarchiques. Le séparateur est utilisé partout où la hiérarchie entre en jeu : dans le navigateur de balises, lors de la suggestion de valeurs lors de la modification des métadonnées, dans les recherches hiérarchiques et sur le serveur de contenu."
+
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:84
 msgid "After doing the above, you see in the Tag browser:"
 msgstr "Après avoir fait ce qui est indiqué plus haut, vous voyez dans le Navigateur d'étiquettes :"
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:79
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:89
 msgid ""
 "From here on, to apply this new genre to a book (a comic book, presumably), "
 "you can either drag the book onto the genre, or add it to the book using "
 "edit metadata in exactly the same way as done above."
 msgstr "A partir d'ici, pour appliquer ce nouveau genre à un livre (une bande dessinée, vraisemblablement), vous pouvez soit déposer le livre sur le genre, ou l'ajouter au livre en utilisant éditer les métadonnées exactement de la même manière que plus haut."
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:83
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:93
 msgid ""
 "Hierarchical display only works if the Tag browser is set to sort items by "
 "name. This is the default and can be checked by clicking the "
 ":guilabel:`Configure` button at the bottom of the Tag browser."
 msgstr "L'affichage hiérarchique fonctionne uniquement si le Navigateur d'étiquettes est paramétré pour trier les éléments par nom. C'est l'option par défaut et elle peut être vérifiée en cliquant le bouton :guilabel:`Configurer` en bas du Navigateur d'étiquettes."
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:88
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:98
 msgid "Searching"
 msgstr "Recherche"
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:93
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:103
 msgid ""
 "The easiest way to search for genres is using the Tag browser, clicking on "
-"the genre you wish to see. Clicking on a genre with children will show you "
-"books with that genre and all child genres. However, this might bring up a "
-"question. Just because a genre has children doesn't mean that it isn't a "
+"the genre you wish to see. With the default search order, clicking a genre "
+"name once finds books assigned that exact genre. Clicking it again includes "
+"all its sub-genres. If books are assigned only to sub-genres, the first "
+"click can find no books. This is because a genre with children is still a "
 "genre in its own right. For example, a book can have the genre \"History\" "
-"but not \"History.Military\". How do you search for books with only "
-"\"History\"?"
-msgstr "La meilleure façon de chercher des genres est d'utiliser le navigateur d’étiquettes, de cliquer sur le genre que vous souhaitez voir. En cliquant sur un genre qui a des descendants, vous verrez tous les livres contenus dans ce genre et dans tous les descendants de ce genre. Cependant, ceci peut évoquer une question. Juste parce qu'un genre a des descendants ne signifie pas que ce n'est pas un genre de son propre chef. Par exemple, un livre peut avoir le genre \"History\" mais pas \"History.Military\". Comment recherchez-vous des livres avec seulement \"History\" ?"
+"but not \"History.Military\"."
+msgstr "Le moyen le plus simple de rechercher des genres consiste à utiliser le navigateur Navigateur d'étiquettes, en cliquant sur le genre que vous souhaitez consulter. Avec l'ordre de recherche par défaut, un premier clic sur le nom d'un genre permet de trouver les livres classés dans ce genre précis. En cliquant une deuxième fois, vous incluez tous ses sous-genres. Si les livres ne sont classés que dans des sous-genres, le premier clic ne donnera aucun résultat. En effet, un genre comportant des sous-genres reste un genre à part entière. Par exemple, un livre peut appartenir au genre « Histoire », mais pas au genre « Histoire.Militaire »."
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:95
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:105
 msgid ""
 "The Tag browser search mechanism knows if an item has children. If it does, "
 "clicking on the item cycles through 5 searches instead of the normal three. "
@@ -225,32 +238,50 @@ msgid ""
 "no mark, meaning no search."
 msgstr "Le mécanisme de recherche du Navigateur d’étiquettes sait si un élément a des sous éléments. S'il le fait, cliquer sur l'élément permet d'accéder à 5 variations de recherche au lieu de trois. Le premier est le plus vert normal, qui vous affiche les livres avec ce genre uniquement (par ex. History). Le second est le double plus (montré plus haut), qui vous affiche les livres avec ce genre et tous les sous genres (par ex. History et History.Military). Le troisième est le moins rouge normal, qui vous affiche les livres qui n'ont pas ce genre avec exactitude, Le quatrième un double moins, qui montre les livres sans ce genre ou les sous genres. Le cinquième est revenir au début, pas de marque, signifie pas de recherche."
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:98
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:108
 msgid "Restrictions"
 msgstr "Restrictions"
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:100
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:110
 msgid ""
-"If you search for a genre then create a saved search for it, you can use the"
-" 'restrict to' box to create a Virtual library of books with that genre. "
-"This is useful if you want to do other searches within the genre or to "
-"manage/update metadata for books in the genre. Continuing our example, you "
-"can create a Saved search named 'History.Japanese' by first clicking on the "
-"genre Japanese in the Tag browser to get a search into the search field, "
-"entering History.Japanese into the saved search field, then pushing the "
-"\"Save search\" button (the green box with the white plus, on the right-hand"
-" side)."
-msgstr "Si vous recherchez un genre, créez une recherche sauvegardée pour celui-ci, vous pouvez utiliser la fonction Restriction pour créer une bibliothèque virtuelle contenant les livres de ce genre. C'est très utile si vous voulez faire d'autres recherches à l'intérieur du genre ou gérer/mettre à jour les métadonnées des livres dans le genre. Poursuivant notre exemple, vous pouvez créer une recherche sauvegardée nommée  'History.Japanese' en cliquant d'abord sur le sous-genre Japanese dans le Navigateur d'étiquettes pour obtenir une recherche dans la barre de recherche, puis en entrant History.Japanese dans la boîte de Recherches sauvegardées, puis en appuyant sur le bouton \"Enregistrer la recherche\" (le carré vert avec un signe plus blanc du côté droit)."
+"If you search for a genre then create a saved search for it, you can use it "
+"as an additional restriction on the current Virtual library. This is useful "
+"if you want to do other searches within the genre or to manage/update "
+"metadata for books in the genre. Continuing our example, you can create a "
+"Saved search named 'History.Japanese' as follows:"
+msgstr "Si vous recherchez un genre, créez une recherche sauvegardée pour celui-ci, vous pouvez l'utiliser comme critère de restriction supplémentaire pour la bibliothèque virtuelle actuelle. C'est très utile si vous voulez faire d'autres recherches à l'intérieur du genre ou gérer/mettre à jour les métadonnées des livres dans le genre. Poursuivant notre exemple, vous pouvez créer une recherche sauvegardée nommée \"Histoire.Japonais\" comme suit :"
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:105
-msgid "After creating the saved search, you can use it as a restriction."
-msgstr "Après avoir créé la recherche sauvegardée, vous pouvez l'utiliser comme restriction."
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:116
+msgid ""
+"Click on the genre Japanese in the Tag browser to get a search into the "
+"search field."
+msgstr "Cliquez d'abord sur le sous-genre Japonais dans le Navigateur d'étiquettes pour obtenir une recherche dans la barre de recherche"
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:111
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:117
+msgid ""
+"Click the :guilabel:`Saved searches` button next to the Search bar and "
+"choose :guilabel:`Add Saved search`."
+msgstr "Cliquez sur le bouton :guilabel:`Recherches sauvegardées` situé à côté de la barre de recherche, puis sélectionnez :guilabel:`Ajouter une Recherche sauvegardée`."
+
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:118
+msgid ""
+"Enter History.Japanese as the name, check the search expression and click "
+":guilabel:`OK`."
+msgstr "Saisissez « Histoire.Japonais » dans la boîte de Recherches sauvegardées, vérifiez l'expression de recherche, puis cliquez sur :guilabel:`OK`."
+
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:120
+msgid ""
+"After creating the saved search, you can use it as a restriction by clicking"
+" the :guilabel:`Virtual library` button, choosing :guilabel:`Additional "
+"restriction` and then the saved search. See :ref:`virtual_libraries` for "
+"details."
+msgstr "Aprée avoir créée la recherches sauvegardées, vous pouvez l'utiliser comme critère de filtrage en cliquant sur le bouton :guilabel:`Bibliothèque virtuelle`, en sélectionnant :guilabel:`Restriction supplémentaire`, puis en choisissant la recherche sauvegardées. Pour plus de détails, consultez :ref:`virtual_libraries`."
+
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:125
 msgid "Useful template functions"
 msgstr "Modèles de fonctions utiles"
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:113
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:127
 msgid ""
 "You might want to use the genre information in a template, such as with save"
 " to disk or send to device. The question might then be \"How do I get the "
@@ -258,7 +289,7 @@ msgid ""
 "provided to make doing this easier."
 msgstr "Vous pourriez vouloir employer l'information de genre dans un modèle, comme avec Enregistrer sous ou Envoyer au périphérique . La question pourrait alors être « Comment est-ce que j'obtiens le nom ou les noms périphériques de ce genre ? » Un modèle de fonction calibre, sous-articles, est fournie pour faire cela facilement."
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:115
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:129
 msgid ""
 "For example, assume you want to add the outermost genre level to the save-"
 "to-disk template to make genre folders, as in \"History/The Gathering Storm "
@@ -267,8 +298,15 @@ msgid ""
 "should make a folder. The template below accomplishes this::"
 msgstr "Par exemple, supposons que vous voulez ajouter le niveau de genre le plus périphérique au modèle save-to-disk pour faire des répertoires genre, comme dans \"History/The Gathering Storm - Churchill, Winston\". Pour faire cela, vous devez extraire le premier niveau de la hiérarchie et l'ajouter au début avec une barre oblique pour indiquer qu'il devra en faire un répertoire. Le modéle ci-dessous accomplis cela::"
 
-#: ../../../__w/calibre/calibre/manual/sub_groups.rst:119
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:133
+msgid ""
+"If the column uses a separator other than the period, give it as the fourth "
+"argument, as in ``{#genre:subitems(0,1, / )||/}`` or, in General Program "
+"Mode, ``subitems($#genre, 0, 1, ' / ')``."
+msgstr "Si la colonne utilise un séparateur autre que le point, indiquez-le comme quatrième argument, comme dans ``{#genre:subitems(0,1, / )||/}`` ou, en mode de programmation générale, ``subitems($#genre, 0, 1, ' / ')``."
+
+#: ../../../__w/calibre/calibre/manual/sub_groups.rst:137
 msgid ""
 "See :ref:`The template language <templatelangcalibre>` for more information "
-"about templates and the :func:`subitems` function."
-msgstr "Voir :ref:`Le langage des modèles <templatelangcalibre>` pour plus d'informations sur les modèles et la fonction :func:`subitems`."
+"about templates and the :ref:`ff_subitems` function."
+msgstr "Voir :ref:`Le langage des modèles <templatelangcalibre>` pour plus d'informations sur les modèles et la fonction :ref:`ff_subitems`."

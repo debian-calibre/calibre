@@ -51,13 +51,17 @@ class TXTOutput(OutputFormatPlugin):
             name='txt_output_encoding',
             recommended_value='utf-8',
             level=OptionRecommendation.LOW,
-            help=_('Specify the character encoding of the output document. The default is utf-8.'),
+            help=_(
+                'Specify the character encoding of the output document. The default is utf-8.'
+                ' Note that calibre always reads TXTZ files as utf-8, so use the default for TXTZ'
+                ' files that you want to convert with calibre.'
+            ),
         ),
         OptionRecommendation(
             name='inline_toc',
             recommended_value=False,
             level=OptionRecommendation.LOW,
-            help=_('Add Table of Contents to beginning of the book.'),
+            help=_('Add Table of Contents to beginning of the book. Only works with plain formatting, it is ignored for Markdown and Textile.'),
         ),
         OptionRecommendation(
             name='max_line_length',
@@ -68,14 +72,18 @@ class TXTOutput(OutputFormatPlugin):
                 'the first space before the specified value. If no space is found '
                 'the line will be broken at the space after and will exceed the '
                 'specified value. Also, there is a minimum of 25 characters. '
-                'Use 0 to disable line splitting.'
+                'Use 0 to disable line splitting. Only applies to plain formatting,'
+                ' it is ignored for Markdown and Textile formatting.'
             ),
         ),
         OptionRecommendation(
             name='force_max_line_length',
             recommended_value=False,
             level=OptionRecommendation.LOW,
-            help=_('Force splitting on the max-line-length value when no space is present. Also allows max-line-length to be below the minimum'),
+            help=_(
+                'Force splitting on the max-line-length value when no space is present. Also allows max-line-length to be below the minimum.'
+                ' Only applies to plain formatting, it is ignored for Markdown and Textile formatting.'
+            ),
         ),
         OptionRecommendation(
             name='txt_output_formatting',
@@ -91,8 +99,10 @@ class TXTOutput(OutputFormatPlugin):
             level=OptionRecommendation.LOW,
             help=_(
                 'Do not remove links within the document. This is only '
-                'useful when paired with a TXT output formatting option that '
-                'is not none because links are always removed with plain text output.'
+                'useful with Markdown or Textile output '
+                'because links are always removed with plain text output.'
+                ' With Markdown formatting, only links to external URLs and email addresses'
+                ' are kept, as links to locations inside the document cannot be preserved.'
             ),
         ),
         OptionRecommendation(
@@ -100,16 +110,20 @@ class TXTOutput(OutputFormatPlugin):
             recommended_value=False,
             level=OptionRecommendation.LOW,
             help=_(
-                'Do not remove image references within the document. This is only '
-                'useful when paired with a TXT output formatting option that '
-                'is not none because links are always removed with plain text output.'
+                'Keep image references in Markdown or Textile output. For example, Markdown'
+                ' output can include a reference to an embedded image. Use TXTZ output to'
+                ' package the image files with the text. Plain text does not support image references.'
             ),
         ),
         OptionRecommendation(
             name='use_alt_text_for_images',
             recommended_value=False,
             level=OptionRecommendation.LOW,
-            help=_('Replace images with the text from the alt attribute, if any. Ignored if the option to keep image references is specified.'),
+            help=_(
+                'Replace images with the text from the alt attribute, if any. With Markdown or Textile output,'
+                ' this is ignored if the option to keep image references is specified. With plain text output,'
+                ' which does not support image references, it always applies.'
+            ),
         ),
         OptionRecommendation(
             name='keep_color',

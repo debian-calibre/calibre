@@ -1055,6 +1055,10 @@ def field_from_string(field: str, raw: str, field_metadata: FieldMetadataDict) -
             val = False
         else:
             raise ValueError(f'Unknown value for {field}: {raw}')
+    elif dt == 'enumeration':
+        allowed = field_metadata['display']['enum_values']
+        if raw and raw not in allowed:
+            raise ValueError(f'Unknown value for {field}: {raw}. Valid values: {", ".join(allowed)}')
     elif dt == 'text':
         ism = field_metadata['is_multiple']
         if ism:
@@ -1064,8 +1068,14 @@ def field_from_string(field: str, raw: str, field_metadata: FieldMetadataDict) -
             elif field == 'languages':
                 from calibre.utils.localization import canonicalize_lang
 
-                val = [canonicalize_lang(x) for x in val]
-                val = [x for x in val if x]
+                langs = []
+                for x in val:
+                    if x:
+                        lc = canonicalize_lang(x)
+                        if not lc:
+                            raise ValueError(f'Unknown language code for {field}: {x}')
+                        langs.append(lc)
+                val = langs
     if val is object:
         val = raw
     return val

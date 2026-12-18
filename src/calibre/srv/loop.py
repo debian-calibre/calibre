@@ -34,7 +34,7 @@ from calibre.utils.localization import _
 from calibre.utils.logging import ThreadSafeLog
 from calibre.utils.mdns import get_external_ip
 from calibre.utils.monotonic import monotonic
-from calibre.utils.network import get_fallback_server_addr
+from calibre.utils.network import format_addr_for_url, get_fallback_server_addr
 from calibre.utils.socket_inheritance import set_socket_inherit
 
 if TYPE_CHECKING:
@@ -153,6 +153,49 @@ class ReadBuffer:  # {{{
 
 class BadIPSpec(ValueError):
     pass
+
+
+class IncompleteSSLConfig(ValueError):
+    pass
+
+
+class InvalidSSLConfig(ValueError):
+    pass
+
+
+def check_ssl_config(certfile: str | None, keyfile: str | None) -> None:
+    # Refuse to start with only one of the certificate and key set, as
+    # otherwise the server would silently fall back to plain HTTP
+    if certfile and not keyfile:
+        raise IncompleteSSLConfig(
+            _(
+                'An SSL certificate file is set but no SSL private key file is set (the ssl_keyfile option).'
+                ' Either set the private key file as well or remove the certificate file, to use HTTPS both must be set.'
+            )
+        )
+    if keyfile and not certfile:
+        raise IncompleteSSLConfig(
+            _(
+                'An SSL private key file is set but no SSL certificate file is set (the ssl_certfile option).'
+                ' Either set the certificate file as well or remove the private key file, to use HTTPS both must be set.'
+            )
+        )
+
+
+def create_ssl_context(certfile: str, keyfile: str) -> ssl.SSLContext:
+    # Load the certificate and private key, raising InvalidSSLConfig with a
+    # readable message if they cannot be read or do not match
+    ctx = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)
+    try:
+        ctx.load_cert_chain(certfile=certfile, keyfile=keyfile)
+    except OSError as e:  # ssl.SSLError is a subclass of OSError
+        raise InvalidSSLConfig(
+            _(
+                'Failed to load the SSL certificate file: {0} and private key file: {1}.'
+                ' Make sure both files exist, are in PEM format and that the private key matches the certificate. Error: {2}'
+            ).format(certfile, keyfile, as_unicode(e))
+        ) from e
+    return ctx
 
 
 def parse_trusted_ips(spec: str | bytes) -> Iterator[IPSpec]:
@@ -443,6 +486,7 @@ class ServerLoop:
         self.ready = False
         self.handler = handler
         self.opts: Options = opts if opts is not None else Options()
+        check_ssl_config(self.opts.ssl_certfile, self.opts.ssl_keyfile)
         self.log: Log = log or ThreadSafeLog(level=ThreadSafeLog.DEBUG)
         self.jobs_manager = JobsManager(self.opts, self.log)
         self.access_log = access_log
@@ -456,9 +500,8 @@ class ServerLoop:
         self.connection_map: dict[int, Connection] = {}
 
         self.ssl_context = None
-        if self.opts.ssl_certfile is not None and self.opts.ssl_keyfile is not None:
-            self.ssl_context = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)
-            self.ssl_context.load_cert_chain(certfile=self.opts.ssl_certfile, keyfile=self.opts.ssl_keyfile)
+        if self.opts.ssl_certfile and self.opts.ssl_keyfile:
+            self.ssl_context = create_ssl_context(self.opts.ssl_certfile, self.opts.ssl_keyfile)
             self.ssl_context.set_servername_callback(self.on_ssl_servername)  # ty: ignore[invalid-argument-type] typeshed has the wrong type for the third argument
 
         self.pre_activated_socket: socket.socket | None = None
@@ -490,8 +533,8 @@ class ServerLoop:
             r, w = os.pipe()
             os.set_blocking(r, False)
             os.set_blocking(w, True)
-            self.control_in = open(w, 'wb')  # ruff: ignore[open-file-with-context-handler]
-            self.control_out = open(r, 'rb')  # ruff: ignore[open-file-with-context-handler]
+            self.control_in = open(w, 'wb')  # ruff: ignore[open-file-without-context-manager]
+            self.control_out = open(r, 'rb')  # ruff: ignore[open-file-without-context-manager]
 
     def close_control_connection(self) -> None:
         with suppress(Exception):
@@ -542,13 +585,27 @@ class ServerLoop:
             try:
                 self.do_bind()
             except OSError as err:
+                host, port = self.bind_address
+                failure = f'Failed to bind to {format_addr_for_url(str(host))}:{port} with error: {as_unicode(err)}'
+                # Only fall back when the user has explicitly specified an
+                # interface and opted in to fallback. Falling back without
+                # consent could expose the server on interfaces the user
+                # intended to keep it off, such as when listening only on
+                # 127.0.0.1 behind a reverse proxy. When no interface is
+                # specified we bind to all interfaces, so there is nothing
+                # to fall back to.
+                if not self.opts.listen_on:
+                    raise OSError(failure) from err
                 if not self.opts.fallback_to_detected_interface:
-                    raise
+                    raise OSError(
+                        f'{failure}. Not falling back to an auto-detected interface as the'
+                        ' "Fallback to auto-detected interface" (fallback_to_detected_interface) option is not enabled.'
+                    ) from err
                 ip = get_external_ip()
-                if ip == self.bind_address[0]:
-                    raise
-                self.log.warn(f'Failed to bind to {self.bind_address[0]} with error: {as_unicode(err)}. Trying to bind to the default interface: {ip} instead')
-                self.bind_address = (ip, self.bind_address[1])
+                if ip == host:
+                    raise OSError(failure) from err
+                self.log.warn(f'{failure}. Trying to bind to the auto-detected interface: {ip} instead')
+                self.bind_address = (ip, port)
                 self.do_bind()
         else:
             self.socket = self.pre_activated_socket
@@ -557,8 +614,6 @@ class ServerLoop:
             self.setup_socket()
 
     def serve(self) -> None:
-        from calibre.utils.network import format_addr_for_url
-
         self.connection_map = {}
         assert self.socket is not None
         if not self.socket_was_preactivated:

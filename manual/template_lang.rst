@@ -16,7 +16,7 @@ The language is built around the notion of a `template`, which specifies which b
 Basic templates
 ---------------
 
-A basic template consists of one or more ``template expressions``. A ``template expression`` consists of text and names in curly brackets (``{}``) that is replaced by the corresponding metadata from the book being processed. For example, the default template in calibre used for saving books to device has 4 ``template expressions``::
+A basic template consists of one or more ``template expressions``. A ``template expression`` consists of text and names in curly brackets (``{}``) that is replaced by the corresponding metadata from the book being processed. For example, the default template in calibre used for saving books to disk has 4 ``template expressions``::
 
     {author_sort}/{title}/{title} - {authors}
 
@@ -70,7 +70,7 @@ However, if a book has no series the template will produce `- - the title`, whic
 
   ``{field:|prefix_text|suffix_text}``
 
-This ``template expression`` says that if ``field`` has the value `XXXX` then the result will be `prefix_textXXXXXsuffix_text`. If ``field`` is empty (has no value) then the result will be the empty string (nothing) because the prefix and suffix are ignored. The prefix and suffix can contain blanks.
+This ``template expression`` says that if ``field`` has the value `XXXX` then the result will be `prefix_textXXXXsuffix_text`. If ``field`` is empty (has no value) then the result will be the empty string (nothing) because the prefix and suffix are ignored. The prefix and suffix can contain blanks.
 
 **Do not use subtemplates (`{ ... }`) or functions (see below) in the prefix or the suffix.**
 
@@ -120,11 +120,11 @@ Note: You cannot edit the data displayed in a composite column. Instead you edit
 Templates and plugboards
 ---------------------------
 
-Plugboards are used for changing the metadata written into books during send-to-device and save-to-disk operations. A plugboard permits you to specify a template to provide the data to write into the book's metadata. You can use plugboards to modify the following fields: authors, author_sort, language, publisher, tags, title, title_sort. This feature helps people who want to use different metadata in books on devices to solve sorting or display issues.
+Plugboards are used for changing the metadata written into books during send-to-device and save-to-disk operations. A plugboard permits you to specify a template to provide the data to write into the book's metadata. You can use plugboards to modify the following fields: authors, author_sort, comments, language, publisher, series, series_index, tags, title, title_sort. This feature helps people who want to use different metadata in books on devices to solve sorting or display issues.
 
 When you create a plugboard, you specify the format and device for which the plugboard is to be used. A special device is provided, ``save_to_disk``, that is used when saving formats (as opposed to sending them to a device). Once you have chosen the format and device, you choose the metadata fields to change, providing templates to supply the new values. These templates are `connected` to their destination fields, hence the name `plugboards`. You can of course use composite columns in these templates.
 
-Plugboards are quite flexible and can be written in Single Function Mode, Template Program Mode, General Program Mode, or Python Template mode.
+Plugboards are quite flexible and can be written in Single Function Mode, Template Program Mode or General Program Mode. Python Template Mode cannot be used in plugboards.
 
 When a plugboard might apply (Content server, save to disk, or send to device), calibre searches the
 defined plugboards to choose the correct one for the given format and device. For example, to find the appropriate plugboard for an EPUB book being sent to an ANDROID device, calibre searches
@@ -158,7 +158,7 @@ The syntax for using functions is one of::
   {lookup_name:function(arguments)|prefix|suffix}
   {lookup_name:format:function(arguments)|prefix|suffix}
 
-Function names must always be followed by opening and closing parentheses. Some functions require extra values (arguments), and these go inside the parentheses. Arguments are separated by commas. Literal commas (commas as text, not argument separators) must be preceded by a backslash (``\``) . The last (or only) argument cannot contain a textual closing parenthesis.
+Function names must always be followed by opening and closing parentheses. Some functions require extra values (arguments), and these go inside the parentheses. Arguments are separated by commas. Literal commas (commas as text, not argument separators) must be preceded by a backslash (``\``), as in ``{tags:list_item(1,\,)}``. The last argument cannot contain a textual closing parenthesis. The exception is functions that take only one argument in addition to the field value, such as ``list_count`` and ``ifempty``. For these the text between the parentheses is used unchanged, so commas and closing parentheses must not be escaped, as in ``{tags:list_count(,)}``.
 
 Functions are evaluated before format specifications and the prefix/suffix. See further down for an example of using both a format and a function.
 
@@ -226,7 +226,7 @@ The following functions are usable in Single Function Mode because their first p
 
 **Using functions and formatting in the same template**
 
-Suppose you have an integer custom column ``#myint`` that you want displayed with leading zeros, as in ``003``. One way to do this is to use a format of ``0>3s``. However, by default if a number (integer or float) equals zero then the value is displayed as the empty string so zero values will produce the empty string, not ``000``. If you want to see ``000`` values then you use both the format string and the ``ifempty`` function to change the empty value back to a zero. The template would be::
+Suppose you have an integer custom column ``#myint`` that you want displayed with leading zeros, as in ``003``. One way to do this is to use a format of ``0>3s``, as in ``{#myint:0>3s}``. This displays a zero value as ``000`` and leaves books with no value empty. However, when saving to disk or sending to device, a number (integer or float) that equals zero is converted to the empty string before formatting, so zero values will produce the empty string, not ``000``. If you want to see ``000`` in that case, or for books with no value, then use both the format string and the ``ifempty`` function to change the empty value to a zero. The template would be::
 
     {#myint:0>3s:ifempty(0)}
 
@@ -258,16 +258,17 @@ General Program Mode
     times_div_op    ::= '*' | '/'
     unary_op_expr   ::= [ add_sub_op unary_op_expr ]* | expression
     expression      ::= identifier | constant | function | assignment | field_reference |
-                        if_expr | for_expr | break_expr | continue_expr | return_stmt
-                        '(' expression_list ')' | function_def
+                        if_expr | for_expr | with_expr | break_expr | continue_expr |
+                        return_stmt | '(' expression_list ')' | function_def
     field_reference ::= '$' [ '$' ] [ '#' ] identifier
     identifier      ::= id_start [ id_rest ]*
     id_start        ::= letter | underscore
     id_rest         ::= id_start | digit
     constant        ::= " string " | ' string ' | number
-    function        ::= identifier '(' expression_list [ ',' expression_list ]* ')'
-    function_def    ::= 'def' identifier '(' top_expression [ ',' top_expression ]* ')' ':'
+    function        ::= identifier '(' [ expression_list [ ',' expression_list ]* ] ')'
+    function_def    ::= 'def' identifier '(' [ parameter [ ',' parameter ]* ] ')' ':'
                         expression_list 'fed'
+    parameter       ::= identifier [ '=' top_expression ]
     assignment      ::= identifier '=' top_expression
     if_expr         ::= 'if' condition 'then' expression_list
                         [ elif_expr ] [ 'else' expression_list ] 'fi'
@@ -284,7 +285,7 @@ General Program Mode
     break_expr      ::= 'break'
     continue_expr   ::= 'continue'
     return_stmt     ::= 'return' top_expression
-    separator_expr  ::= top_expression
+    separator_expr  ::= expression
     start_expr      ::= top_expression
     stop_expr       ::= top_expression
     step_expr       ::= top_expression
@@ -344,7 +345,7 @@ Nested ``if`` example::
 
   program:
     if field('series') then
-      if check_yes_no(field('#mybool'), '', '', '1') then
+      if check_yes_no('#mybool', 0, 0, 1) then
         'yes'
       else
         'no'
@@ -365,7 +366,7 @@ For example, this program returns the value of the ``series`` column if the book
 
 **For expressions**
 
-The ``for`` expression iterates over a list of values, processing them one at a time. The ``list_expression`` must evaluate either to a metadata field ``lookup name`` e.g., ``tags`` or ``#genre``, or to a list of values. The :ref:`ff_range` generates a list of numbers. If the result is a valid ``lookup name`` then the field's value is fetched and the separator specified for that field type is used. If the result isn't a valid lookup name then it is assumed to be a list of values. The list is assumed to be separated by commas unless the optional keyword ``separator`` is supplied, in which case the list values must be separated by the result of evaluating the ``separator_expr``. A separator cannot be used if the list is generated by ``range()``. Each value in the list is assigned to the specified variable then the ``expression_list`` is evaluated. You can use ``break`` to jump out of the loop, and ``continue`` to jump to the beginning of the loop for the next iteration.
+The ``for`` expression iterates over a list of values, processing them one at a time. The ``list_expression`` must evaluate either to a metadata field ``lookup name`` e.g., ``tags`` or ``#genre``, or to a list of values. The :ref:`ff_range` generates a list of numbers. If the result is a valid ``lookup name`` then the field's value is fetched and the separator specified for that field type is used. For ``identifiers`` the values are the identifier types such as ``isbn``, without the identifiers themselves. Use ``$identifiers`` as the ``list_expression`` to get ``type:value`` pairs. If the result isn't a valid lookup name then it is assumed to be a list of values. The list is assumed to be separated by commas unless the optional keyword ``separator`` is supplied, in which case the list values must be separated by the result of evaluating the ``separator_expr``. The ``separator_expr`` is a single expression, so an expression using operators must be enclosed in parentheses, as in ``separator (':' & ':')``. A separator cannot be used if the list is generated by ``range()``. Each value in the list is assigned to the specified variable then the ``expression_list`` is evaluated. You can use ``break`` to jump out of the loop, and ``continue`` to jump to the beginning of the loop for the next iteration.
 
 Example: This template removes the first hierarchical name for each value in Genre (``#genre``), constructing a list with the new names::
 
@@ -373,7 +374,7 @@ Example: This template removes the first hierarchical name for each value in Gen
       new_tags = '';
       for i in '#genre':
         j = re(i, '^.*?\.(.*)$', '\1');
-        new_tags = list_union(new_tags, j, ',')
+        new_tags = list_join(', ', new_tags, ',', j, ',')
       rof;
       new_tags
 
@@ -392,6 +393,10 @@ The ``with`` expression:
 
 The ``with`` expression returns the result of the last ``top_expression`` in the evaluated
 ``expression_list``, or the empty string if no expression list was evaluated.
+
+The ``with`` expression does not check that a book with the id exists. If it doesn't, the ``expression_list`` is still
+evaluated and the fields have default values, for example the title is ``Unknown``. If the id might refer to a
+deleted book, check that it exists first, for example with ``book_count('id:' & id, 0)``.
 
 For example, this template returns a list of the titles of each book selected in the GUI::
 
@@ -413,7 +418,7 @@ Return the value of the ``expression``. If executed in a function then it return
 
 If you have repeated code in a template then you can put that code into a local function. The ``def`` keyword starts the definition. It is followed by the function name, the argument list, then the code in the function. The function definition ends with the ``fed`` keyword.
 
-Arguments are positional. When a function is called the supplied arguments are matched left to right against the defined parameters, with the value of the argument assigned to the parameter. It is an error to provide more arguments than defined parameters. Parameters can have default values, such as ``a = 25``. If an argument is not supplied for that parameter then the default value is used, otherwise the parameter is set to the empty string.
+Arguments are positional. When a function is called the supplied arguments are matched left to right against the defined parameters, with the value of the argument assigned to the parameter. It is an error to provide more arguments than defined parameters. Parameters can have default values, such as ``a = 25``. If an argument is not supplied for a parameter then the parameter is set to its default value, or to the empty string if it has no default value.
 
 The ``return`` statement can be used in a local function.
 
@@ -519,7 +524,7 @@ A PTM template begins with:
      # globals: the template global variable dictionary.
      # arguments: is a list of arguments if the template is called by a GPM template, otherwise None.
      # funcs: used to call Built-in/User functions and Stored GPM/Python templates.
-     # Example: context.funcs.list_re_group()
+     # Example: context.funcs.list_re_group('A1,B2,A3', ',', '^A', '^A([0-9])$')
 
      # your Python code goes here
      return 'a string'
@@ -532,8 +537,8 @@ The ``context.funcs`` attribute allows calling Built-in and User template functi
 
 .. code-block:: python
 
- context.funcs.list_re_group()
- context.funcs.assert_()
+ context.funcs.list_re_group('A1,B2,A3', ',', '^A', '^A([0-9])$')
+ context.funcs.and_('x', 'y')
 
 Here is an example of a PTM template that produces a list of all the authors for a series. The list is stored in a `Column built from other columns, behaves like tags`. It shows in :guilabel:`Book details` and has the :guilabel:`on separate lines` checked (in :guilabel:`Preferences->Look & feel->Book details`). That option requires the list to be comma-separated. To satisfy that requirement the template converts commas in author names to semicolons then builds a comma-separated list of authors. The authors are then sorted, which is why the template uses author_sort.
 
@@ -546,7 +551,8 @@ Here is an example of a PTM template that produces a list of all the authors for
         db = context.db.new_api
         ans = set()
         # Get the list of books in the series
-        ids = db.search(f'series:"={book.series}"', '')
+        series_id = db.get_item_id('series', book.series)
+        ids = db.books_for_field('series', series_id) if series_id is not None else set()
         if ids:
             # Get all the author_sort values for the books in the series
             author_sorts = (v for v in db.all_field_for('author_sort', ids).values())
@@ -587,7 +593,7 @@ There are several ways to construct the URL. The following use Wikipedia as an e
 
 The simplest is a basic template::
 
-  https://en.wikipedia.org/w/index.php?search={item_value_encoded}
+  https://en.wikipedia.org/w/index.php?search={item_value_quoted}
 
 In some cases you might want to do more processing. There are four template functions you can use, depending on the complexity of the processing.
 
@@ -661,7 +667,7 @@ to construct some of the URLs. See :doc:`url_scheme` for details on the URLs ava
 
     calibre://search/_hex_-4c6962726172792e746573745f736d616c6c?eq=746167733a223d2e414122
 
-  Here is an example of the same URL built using the :ref:``ff_make_url_extended`` function instead of :ref:`ff_strcat`::
+  Here is an example of the same URL built using the :ref:`ff_make_url_extended` function instead of :ref:`ff_strcat`::
 
     program: make_url_extended('calibre', '', 'search/_hex_-' & to_hex(current_library_name()),
                                'eq', to_hex('tags:"=.AA"'))
@@ -680,8 +686,8 @@ to construct some of the URLs. See :doc:`url_scheme` for details on the URLs ava
 
 * Open the notes associated with an author/series/etc. The syntax of the URL is::
 
-    calibre://book-details/Library_Name/Field_Name/id_Item_Id
-    calibre://book-details/Library_Name/Field_Name/hex_Hex_Encoded_Item_Name
+    calibre://show-note/Library_Name/Field_Name/id_Item_Id
+    calibre://show-note/Library_Name/Field_Name/hex_Hex_Encoded_Item_Name
 
   ``Field_Name`` is the lookup name of the field. If the field is a custom column then replace the ``#`` character
   with an underscore (``_``). ``Item_Id`` is the internal numeric ID of the value in the field. There isn't a template
@@ -819,7 +825,7 @@ In the Content server:
 Special notes for save/send templates
 ---------------------------------------
 
-Special processing is applied when a template is used in a :guilabel:`Save to disk` or :guilabel:`Send to device` template. The values of the fields are cleaned, replacing characters that are special to file systems with underscores, including slashes. This means that field text cannot be used to create folders. However, slashes are not changed in prefix or suffix strings, so slashes in these strings will cause folders to be created. Because of this, you can create variable-depth folder structure.
+Special processing is applied when a template is used in a :guilabel:`Save to disk` or :guilabel:`Send to device` template. The values of the fields are cleaned, replacing characters that are special to file systems with underscores, including slashes. This means that field text cannot be used to create folders. This cleaning is not done for values obtained with :ref:`ff_raw_field` or its ``$$`` shorthand, so slashes in those values will cause folders to be created. To prevent this, replace the slashes, for example with ``re(raw_field('title'), '/', '_')``. However, slashes are not changed in prefix or suffix strings, so slashes in these strings will cause folders to be created. Because of this, you can create variable-depth folder structure.
 
 For example, assume we want the folder structure `series/series_index - title`, with the caveat that if series does not exist, then the title should be in the top folder. The template to do this is::
 

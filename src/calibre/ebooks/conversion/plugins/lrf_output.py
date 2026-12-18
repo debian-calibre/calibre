@@ -125,13 +125,13 @@ class LRFOutput(OutputFormatPlugin):
         OptionRecommendation(
             name='enable_autorotation',
             recommended_value=False,
-            help=_('Enable auto-rotation of images that are wider than the screen width.'),
+            help=_('Rotate landscape images 90 degrees counterclockwise if they are wider than the available text area.'),
         ),
         OptionRecommendation(
             name='wordspace',
             recommended_value=2.5,
             level=OptionRecommendation.LOW,
-            help=_('Set the space between words in pts. Default is %default'),
+            help=_('Set the space between words in pts. For text larger than 12pt, one quarter of the font size is used instead. Default is %default'),
         ),
         OptionRecommendation(name='header', recommended_value=False, help=_('Add a header to all the pages with title and author.')),
         OptionRecommendation(
@@ -150,11 +150,7 @@ class LRFOutput(OutputFormatPlugin):
             help=_('Minimum paragraph indent (the indent of the first line of a paragraph) in pts. Default: %default'),
         ),
         OptionRecommendation(name='render_tables_as_images', recommended_value=False, help=_('This option has no effect')),
-        OptionRecommendation(
-            name='text_size_multiplier_for_rendered_tables',
-            recommended_value=1.0,
-            help=_('Multiply the size of text in rendered tables by this factor. Default is %default'),
-        ),
+        OptionRecommendation(name='text_size_multiplier_for_rendered_tables', recommended_value=1.0, help=_('This option has no effect')),
         OptionRecommendation(name='serif_family', recommended_value=None, help=_('The serif family of fonts to embed')),
         OptionRecommendation(name='sans_family', recommended_value=None, help=_('The sans-serif family of fonts to embed')),
         OptionRecommendation(name='mono_family', recommended_value=None, help=_('The monospace family of fonts to embed')),

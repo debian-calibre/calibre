@@ -6,6 +6,7 @@ import re
 import shutil
 import textwrap
 import weakref
+from contextlib import nullcontext
 from datetime import date, datetime
 from typing import TYPE_CHECKING, Protocol, cast
 
@@ -42,11 +43,11 @@ from qt.core import (
 
 from calibre import strftime
 from calibre.constants import iswindows
-from calibre.customize.ui import run_plugins_on_import
+from calibre.customize.ui import quick_metadata, run_plugins_on_import
 from calibre.db import SPOOL_SIZE
 from calibre.ebooks import BOOK_EXTENSIONS
 from calibre.ebooks.metadata import authors_to_sort_string, check_isbn, string_to_authors, title_sort
-from calibre.ebooks.metadata.meta import get_metadata
+from calibre.ebooks.metadata.meta import PAGE_COVER_FORMATS, get_metadata
 from calibre.gui2 import choose_files_and_remember_all_files, choose_images, error_dialog, file_icon_provider, gprefs, qapplication_or_fail
 from calibre.gui2.comments_editor import Editor
 from calibre.gui2.complete2 import EditWithComplete
@@ -750,8 +751,7 @@ class SeriesEdit(EditWithComplete, ToMetadataMixinComboBox):
 
     def initialize(self, db: LibraryDatabase, id_: int) -> None:
         self.books_to_refresh = set()
-        if 'series' in db.new_api.pref('categories_using_hierarchy', default=()):
-            self.set_hierarchy_separator('.')
+        self.set_hierarchy_separator(db.new_api.hierarchy_separators().get('series', ''))
         self.update_items_cache(db.new_api.all_field_names('series'))
         series = db.new_api.field_for('series', id_)
         self.current_val = self.original_val = series or ''
@@ -1261,7 +1261,7 @@ class FormatsManager(QWidget):
                     return db.format(id_, ext, as_path=True, index_is_id=True)
                 return f.path
 
-    def get_selected_format_metadata(self, db: LibraryDatabase, id_: int) -> tuple[Metadata, str] | tuple[None, None]:
+    def get_selected_format_metadata(self, db: LibraryDatabase, id_: int, cover: bool = True) -> tuple[Metadata, str] | tuple[None, None]:
         old = prefs['read_file_metadata']
         if not old:
             prefs['read_file_metadata'] = True
@@ -1279,11 +1279,14 @@ class FormatsManager(QWidget):
             if fmt.path is None:
                 stream = db.format(id_, ext, as_file=True, index_is_id=True)
             else:
-                stream = open(fmt.path, 'rb')  # ruff: ignore[open-file-with-context-handler]
+                stream = open(fmt.path, 'rb')  # ruff: ignore[open-file-without-context-manager]
             try:
                 # inside the try so that a missing format file results in the error dialog below
                 assert stream is not None
-                with stream:
+                # The cover of a format such as DjVu is its first page,
+                # rendered in a worker process, slow to make for nothing
+                quick = not cover and ext in PAGE_COVER_FORMATS
+                with stream, quick_metadata if quick else nullcontext():
                     mi = get_metadata(stream, ext)
                 return mi, ext
             except Exception:
@@ -1712,8 +1715,7 @@ class TagsEdit(EditWithComplete, ToMetadataMixinComboBox):  # {{{
 
     def initialize(self, db: LibraryDatabase, id_: int) -> None:
         self.books_to_refresh = set()
-        if 'tags' in db.new_api.pref('categories_using_hierarchy', default=()):
-            self.set_hierarchy_separator('.')
+        self.set_hierarchy_separator(db.new_api.hierarchy_separators().get('tags', ''))
         tags = db.tags(id_, index_is_id=True)
         tags = tags.split(',') if tags else []
         self.current_val = tags
@@ -1935,7 +1937,8 @@ class IdentifiersEdit(QLineEdit, ToMetadataMixinLineEdit, LineEditIndicators):
                 if v is not None:
                     val[k] = v
         ids = sorted(val.items(), key=keygen)
-        txt = ', '.join([f'{k.lower()}:{vl}' for k, vl in ids])
+        # Commas separate identifiers, so represent commas inside a value with |
+        txt = ', '.join([f'{k.lower()}:{vl.replace(",", "|")}' for k, vl in ids])
         if self.allow_undo:
             self.selectAll(), self.insert(txt.strip())
         else:
@@ -2233,6 +2236,7 @@ class DateEdit(make_undoable(DateTimeEdit), ToMetadataMixinLineEdit):  # ty: ign
         self.setToolTip(self.TOOLTIP)
         self.setWhatsThis(self.TOOLTIP)
         self.dateTimeChanged.connect(self.data_changed)
+        self.dateTimeChanged.connect(self.update_tooltip)
         fmt = tweaks[self.TWEAK]
         if fmt is None:
             fmt = self.FMT
@@ -2256,11 +2260,19 @@ class DateEdit(make_undoable(DateTimeEdit), ToMetadataMixinLineEdit):  # ty: ign
     def current_val(self, val: datetime | None) -> None:
         if val is None or is_date_undefined(val):
             val = UNDEFINED_DATE
-            self.setToolTip(self.TOOLTIP)
         else:
             val = as_local_time(val)
-            self.setToolTip(self.TOOLTIP + ' ' + _('Exact time: {}').format(val))
         self.set_spinbox_value(val)
+        self.set_tooltip(val)
+
+    def set_tooltip(self, val: datetime) -> None:
+        if is_date_undefined(val):
+            self.setToolTip(self.TOOLTIP)
+        else:
+            self.setToolTip(self.TOOLTIP + ' ' + _('Exact time: {}').format(as_local_time(val)))
+
+    def update_tooltip(self) -> None:
+        self.set_tooltip(self.current_val)
 
     def initialize(self, db: LibraryDatabase, id_: int) -> None:
         self.current_val = getattr(db, self.ATTR)(id_, index_is_id=True)

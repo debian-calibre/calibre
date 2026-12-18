@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 from qt.core import QDialog, QFormLayout, QInputDialog, Qt, QVBoxLayout
 
 from calibre.gui2 import choose_dir, error_dialog, gprefs, question_dialog
-from calibre.gui2.auto_add import AUTO_ADDED
+from calibre.gui2.auto_add import AUTO_ADDED, blocked_auto_formats, normalize_extension
 from calibre.gui2.preferences import AbortCommit, CommaSeparatedList, ConfigWidgetBase, test_widget
 from calibre.gui2.preferences.adding_ui import Ui_Form
 from calibre.gui2.widgets import FilenamePattern
@@ -35,7 +35,7 @@ class ConfigWidget(ConfigWidgetBase, Ui_Form):
         choices = [
             (_('Ignore duplicate incoming formats'), 'ignore'),
             (_('Overwrite existing duplicate formats'), 'overwrite'),
-            (_('Create new record for each duplicate format'), 'new record'),
+            (_('Create new record if there are duplicate formats'), 'new record'),
         ]
         r('automerge', gprefs, choices=choices)
         r('new_book_tags', prefs, setting=CommaSeparatedList)
@@ -48,6 +48,7 @@ class ConfigWidget(ConfigWidgetBase, Ui_Form):
         r('auto_convert_same_fmt', gprefs)
 
         self.filename_pattern = FilenamePattern(self)
+        self.filename_pattern.get_swap_author_names = self.opt_swap_author_names.isChecked
         mb_layout = QVBoxLayout(self.metadata_box)
         mb_layout.insertWidget(0, self.filename_pattern)
         self.filename_pattern.changed_signal.connect(self.changed_signal.emit)
@@ -122,7 +123,7 @@ class ConfigWidget(ConfigWidgetBase, Ui_Form):
             fmts = gprefs.defaults['blocked_auto_formats']
         else:
             fmts = gprefs['blocked_auto_formats']
-        self.set_blocked_auto_formats(set(fmts))
+        self.set_blocked_auto_formats(blocked_auto_formats(fmts))
 
     def set_blocked_auto_formats(self, fmts: Collection[str]) -> None:
         exts = set(AUTO_ADDED) | set(fmts)
@@ -138,9 +139,12 @@ class ConfigWidget(ConfigWidgetBase, Ui_Form):
         viewer.blockSignals(False)
 
     def add_another_ignored_format(self) -> None:
-        fmt, ok = QInputDialog.getText(self, _('Add a file extension to ignore'), _('The file extension to ignore:'))
+        fmt, ok = QInputDialog.getText(self, _('Add a file extension to ignore'), _('The file extension to ignore (for example: abc or .abc):'))
         if ok:
-            fmt = fmt.lower()
+            fmt = normalize_extension(fmt)
+            if not fmt:
+                error_dialog(self, _('No file extension'), _('You must specify a file extension to ignore.'), show=True)
+                return
             viewer = self.opt_blocked_auto_formats
             existing = set(self.current_blocked_auto_formats)
             existing.add(fmt)
@@ -208,7 +212,12 @@ class ConfigWidget(ConfigWidgetBase, Ui_Form):
                 if not question_dialog(
                     self,
                     _('Are you sure?'),
-                    _('<b>WARNING:</b> Any files you place in %s will be automatically deleted after being added to calibre. Are you sure?') % path,
+                    _(
+                        '<b>WARNING:</b> Any files you place in %s will be automatically deleted after being added to calibre.'
+                        ' This includes files you choose not to add when asked about duplicates.'
+                        ' Place only copies of your files in this folder. Are you sure?'
+                    )
+                    % path,
                 ):
                     return False
         pattern = self.filename_pattern.commit()

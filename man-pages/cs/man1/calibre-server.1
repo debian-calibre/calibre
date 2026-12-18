@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SERVER" "1" "prosince 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SERVER" "1" "prosince 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-server \- calibre-server
 .INDENT 0.0
@@ -100,7 +100,7 @@ Spustit proces na pozadí jako démon (pouze Linux).
 .INDENT 0.0
 .TP
 .B \-\-displayed\-fields
-Omezit zobrazená uživatelem definovaná pole.        Čárkami oddělený seznam uživatelem definovaných polí metadat, která budou zobrazena Serverem s obsahem v zobrazeních /opds a /mobilní. Pokud zadáte tuto volbu, nebudou zobrazena žádná pole, která nejsou v tomto seznamu. Například: my_rating,my_tags
+Omezit zobrazená uživatelem definovaná pole.        Čárkami oddělený seznam uživatelem definovaných polí metadat, která budou zobrazena Serverem s obsahem v zobrazeních /opds a /mobilní. Pokud zadáte tuto volbu, nebudou zobrazena žádná pole, která nejsou v tomto seznamu. Například: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -115,7 +115,7 @@ Ověřování na základě hesla pro přístup k serveru.   Obyčejně je server
 .INDENT 0.0
 .TP
 .B \-\-enable\-fallback\-to\-detected\-interface, \-\-disable\-fallback\-to\-detected\-interface
-Použít automaticky zjištěné rozhraní jako záložní.  Pokud se server z nějakého důvodu nemůže navázat na rozhraní zadané volbou listen_on, pokusí se zjistit rozhraní, které se připojuje k vnějšímu světu, a navázat se na něj. Ve výchozím nastavení je tato volba povolena.
+Použít automaticky zjištěné rozhraní jako záložní.  Pokud server z nějakého důvodu nemůže naslouchat na rozhraní zadaném volbou listen_on, pokusí se zjistit rozhraní s připojením k vnější síti a naslouchat na něm. Server tak může být dostupný i na rozhraních, na kterých jste ho zpřístupnit nechtěli, například pokud jste hodnotu listen_on nastavili na 127.0.0.1, abyste omezili přístup na místní počítač. Pokud není nastavena volba listen_on, nemá tato volba žádný účinek. Ve výchozím nastavení je tato volba zakázána.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -145,7 +145,7 @@ zobrazit tuto zprávu nápovědy a ukončit
 .INDENT 0.0
 .TP
 .B \-\-ignored\-fields
-Ignorovaná uživatelem definovaná pole metadat.      Čárkami oddělený seznam uživatelem definovaných polí metadat, která nebudou zobrazena Serverem s obsahem v zobrazeních /opds a /mobilní. Například: my_rating,my_tags
+Ignorovaná uživatelem definovaná pole metadat.      Čárkami oddělený seznam uživatelem definovaných polí metadat, která nebudou zobrazena Serverem s obsahem v zobrazeních /opds a /mobilní. Například: #my_rating,#my_tags
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -185,12 +185,12 @@ Max. velikost souboru protokolu (v MB).     Maximální velikost souborů protok
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-items
-Maximální počet knih v informačních kanálech OPDS.  Maximální počet knih, které server vrátí v jednom získaném informačním kanálu OPDS.
+Maximální počet knih v informačních kanálech OPDS.  The maximum number of books that the server will return in a single OPDS acquisition feed. This also limits the number of entries, such as authors, tags or first letter groups, in a single page of category feeds.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-max\-opds\-ungrouped\-items
-Maximální počet neseskupených položek v informačních kanálech OPDS.         Seskupit položky do kategorií jako jsou autor nebo štítek podle prvního písmene, když je více než tento počet položek. Nastavte na nula pro zakázání.
+Maximální počet neseskupených položek v informačních kanálech OPDS.         Seskupit položky v kategoriích, jako jsou autoři nebo štítky, podle prvního písmene, pokud počet položek překročí tuto hodnotu. Hodnota nula seskupování vypne.
 .UNINDENT
 .INDENT 0.0
 .TP

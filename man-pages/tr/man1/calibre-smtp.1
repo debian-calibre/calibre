@@ -28,25 +28,30 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SMTP" "1" "Aralık 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SMTP" "1" "Aralık 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-smtp \- calibre-smtp
 .INDENT 0.0
 .INDENT 3.5
 .sp
 .EX
-calibre\-smtp [seçenekler] [kimden kime metin]
+calibre\-smtp [options] [from to text]
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-SMTP protokolü kullanarak e\-posta gönder. \fBcalibre\-smtp\fP iki işlem kipine sahiptir. Derleme kipinde kimden kime ve metni belirtirsiniz, bunlar e\-posta iletisi göndermek için inşa edilir ve kullanılırlar. Filtre kipinde, \fBcalibre\-smtp\fP e\-posta iletisini STDIN\(aqden okur ve gönderir.
+Send mail using the SMTP protocol. \fBcalibre\-smtp\fP has two modes of operation. In the
+compose mode you specify from to and text and these are used to build and
+send an email message. In the filter mode, \fBcalibre\-smtp\fP reads a complete email
+message from STDIN and sends it.
 .sp
-metin e\-posta iletisinin gövdesidir.
-metin belirtilmemişse, e\-posta iletisi tamamen STDIN\(aqden okunur.
-kimden gönderecinin, kime ise alıcının e\-posta adresidir. STDIN\(aqden tam bir
-e\-posta okunduğunda, kimden ve kime yalnızca SMTP görüşmesinde kullanılır, ileti
-başlıkları değiştirilmez.
+text is the body of the email message.
+If text is not specified, a complete email message is read from STDIN.
+from is the email address of the sender and to is the email address
+of the recipient. When a complete email is read from STDIN, from and to
+are optional and are only used in the SMTP negotiation, the message headers
+are not modified. If they are not specified, the sender is read from the
+From header and the recipients from the To, Cc and Bcc headers of the message.
 .sp
 Whenever you pass arguments to \fBcalibre\-smtp\fP that have spaces in them, enclose the arguments in quotation marks. For example: \(dq/some path/with spaces\(dq
 .SH [SEÇENEKLER]
@@ -73,7 +78,7 @@ Başarısız epostaların saklanacağı maildir klasörünün yolu.
 .INDENT 0.0
 .TP
 .B \-\-timeout, \-t
-Bağlantı için zaman aşımı
+Timeout for connection, in seconds. Default is to wait indefinitely.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -100,7 +105,7 @@ Epostanın konusu
 .UNINDENT
 .SS SMTP RELAY
 .sp
-Bir SMTP sunucusunu posta göndermek için kullanma seçenekleri. Calibre \-\-relay seçeneği kullanılmadığı durumlarda postayı doğrudan göndermeye çalışacaktır
+Bir SMTP sunucusunu posta göndermek için kullanma seçenekleri. Calibre \fB\-\-relay\fP seçeneği kullanılmadığı durumlarda postayı doğrudan göndermeye çalışacaktır
 .INDENT 0.0
 .TP
 .B \-\-cafile

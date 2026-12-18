@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-08 02:41+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:36+0000\n"
 "Last-Translator: vladimirjendrol <vlado@jendrol.sk>, 2020\n"
 "Language-Team: Slovak (http://app.transifex.com/calibre/calibre/language/sk/)\n"
@@ -169,10 +169,15 @@ msgstr "Stiahnite a predspracujte všetky články z kanálov v tomto recepte. T
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.extract_readable_article:1
 msgid ""
-"Extracts main article content from 'html', cleans up and returns as a "
-"(article_html, extracted_title) tuple. Based on the original readability "
-"algorithm by Arc90."
-msgstr "Extrahuje hlavný obsah článku z 'html', vyčistí ho a vráti ako n-ticu (article_html, extracted_title). Na základe pôvodného algoritmu čitateľnosti od Arc90."
+"Extracts main article content from 'html', cleans it up and returns it as a "
+"single string containing the cleaned article HTML. The extracted title is "
+"included in the HTML. For example::"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
+#: calibre.web.feeds.news.BasicNewsRecipe.extract_readable_article:7
+msgid "Based on the original readability algorithm by Arc90."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.get_article_url:1
@@ -221,11 +226,13 @@ msgstr "V predvolenom nastavení vráti `self.extra_css`. Prepíšte, ak chcete 
 #: calibre.web.feeds.news.BasicNewsRecipe.get_feeds:1
 msgid ""
 "Return a list of :term:`RSS` feeds to fetch for this profile. Each element "
-"of the list must be a 2-element tuple of the form (title, url). If title is "
-"None or an empty string, the title from the feed is used. This method is "
-"useful if your recipe needs to do some processing to figure out the list of "
-"feeds to download. If so, override in your subclass."
-msgstr "Vráti zoznam :term:`RSS` kanálov, ktoré sa majú načítať pre tento profil. Každý prvok zoznamu musí byť 2-prvková n-tica v tvare (title, url). Ak je title None alebo prázdny reťazec, použije sa názov z kanála. Táto metóda je užitočná, ak váš recept potrebuje vykonať nejaké spracovanie na zistenie zoznamu kanálov na stiahnutie. Ak áno, prepíšte ju vo svojej podtriede."
+"of the list can be either a feed URL or a 2-element tuple of the form "
+"(title, url). A bare URL uses the title from the feed. A tuple lets the "
+"recipe override the title. If title is None or an empty string, the title "
+"from the feed is used. This method is useful if your recipe needs to do some"
+" processing to figure out the list of feeds to download. If so, override in "
+"your subclass."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.get_masthead_title:1
@@ -239,9 +246,10 @@ msgid ""
 "default it returns the value of the member `self.masthead_url` which is "
 "normally `None`. If you want your recipe to download a masthead for the "
 "e-book override this method in your subclass, or set the member variable "
-"`self.masthead_url` before this method is called. Masthead images are used "
-"in Kindle MOBI files."
-msgstr "Vráti :term:`URL` obrázka hlavičky pre toto vydanie alebo `None`. V predvolenom nastavení vráti hodnotu člena `self.masthead_url`, ktorá je zvyčajne `None`. Ak chcete, aby váš recept stiahol hlavičku pre e-knihu, prepíšte túto metódu vo svojej podtriede alebo nastavte členskú premennú `self.masthead_url` pred zavolaním tejto metódy. Obrázky hlavičky sa používajú v súboroch Kindle MOBI."
+"`self.masthead_url` before this method is called. Masthead images are "
+"displayed at the top of the generated issue index, including in EPUB output,"
+" and are also used as the masthead for Kindle periodicals."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.get_obfuscated_article:1
@@ -249,16 +257,19 @@ msgid ""
 "If you set `articles_are_obfuscated` this method is called with every "
 "article URL. It should return the path to a file on the filesystem that "
 "contains the article HTML. That file is processed by the recursive HTML "
-"fetching engine, so it can contain links to pages/images on the web. "
+"fetching engine, so it can contain links to pages/images on the web. Note "
+"that calibre reads and then deletes the file at the returned path. So only "
+"return a temporary file that calibre may remove. To keep an existing file, "
+"return its contents using the ``data`` key instead, as described below. "
 "Alternately, you can return a dictionary of the form: {'data': <HTML data>, "
 "'url': <the resolved URL of the article>}. This avoids needing to create "
 "temporary files. The `url` key in the dictionary is useful if the effective "
 "URL of the article is different from the URL passed into this method, for "
 "example, because of redirects. It can be omitted if the URL is unchanged."
-msgstr "Ak nastavíte `articles_are_obfuscated`, táto metóda sa zavolá s každou URL adresou článku. Mala by vrátiť cestu k súboru v súborovom systéme, ktorý obsahuje HTML článku. Tento súbor spracúva rekurzívny engine na načítavanie HTML, takže môže obsahovať odkazy na stránky alebo obrázky na webe. Prípadne môžete vrátiť slovník v tvare: {'data': <HTML dáta>, 'url': <vyriešená URL adresa článku>}. Tým sa vyhnete potrebe vytvárať dočasné súbory. Kľúč `url` v slovníku je užitočný, ak sa efektívna URL adresa článku líši od URL adresy odovzdanej do tejto metódy, napríklad kvôli presmerovaniam. Možno ho vynechať, ak sa URL adresa nezmenila."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
-#: calibre.web.feeds.news.BasicNewsRecipe.get_obfuscated_article:11
+#: calibre.web.feeds.news.BasicNewsRecipe.get_obfuscated_article:15
 msgid ""
 "This method is typically useful for sites that try to make it difficult to "
 "access article content automatically."
@@ -294,6 +305,29 @@ msgstr "Pomocná metóda, ktorá vezme URL adresu indexovej stránky a vráti je
 #: calibre.web.feeds.news.BasicNewsRecipe.index_to_soup:5
 msgid "`url_or_raw`: Either a URL or the downloaded index page as a string"
 msgstr "`url_or_raw`: buď URL adresa, alebo stiahnutá indexová stránka ako reťazec"
+
+#: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
+#: calibre.web.feeds.news.BasicNewsRecipe.index_to_soup:7
+msgid ""
+"`raw`: If True, return the downloaded data (or `url_or_raw` itself if it is "
+"not a URL) as is, without decoding, saving or parsing it. In this case "
+"`save_raw` is ignored. To preserve the original bytes of a downloaded page, "
+"use `raw=True` and write the result to a file yourself."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
+#: calibre.web.feeds.news.BasicNewsRecipe.index_to_soup:12
+msgid ""
+"`as_tree`: If True, return an lxml tree instead of a BeautifulSoup object."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
+#: calibre.web.feeds.news.BasicNewsRecipe.index_to_soup:14
+msgid ""
+"`save_raw`: Path to a file in which to save the decoded and cleaned up HTML,"
+" encoded as UTF-8, just before it is parsed. Note that encoding declarations"
+" will have been removed from it."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.is_link_wanted:1
@@ -342,14 +376,16 @@ msgid "Each list of articles must contain dictionaries of the form::"
 msgstr "Každý zoznam článkov musí obsahovať slovníky v tvare::"
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
-#: calibre.web.feeds.news.BasicNewsRecipe.parse_index:23
+#: calibre.web.feeds.news.BasicNewsRecipe.parse_index:29
 msgid ""
 "For an example, see the recipe for downloading `The Atlantic`. In addition, "
-"you can add 'author' for the author of the article."
-msgstr "Príklad nájdete v recepte na sťahovanie `The Atlantic`. Okrem toho môžete pridať 'author' pre autora článku."
+"you can add 'author' for the author of the article and 'id' for a unique "
+"identifier for the article. If two articles in the same section have the "
+"same id, only the first one is used."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
-#: calibre.web.feeds.news.BasicNewsRecipe.parse_index:26
+#: calibre.web.feeds.news.BasicNewsRecipe.parse_index:34
 msgid ""
 "If you want to abort processing for some reason and have calibre show the "
 "user a simple message instead of an error, call "
@@ -495,9 +531,15 @@ msgstr "`index`: Zoznam názvov."
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.sort_index_by:6
 msgid ""
-"`weights`: A dictionary that maps weights to titles. If any titles in index "
-"are not in weights, they are assumed to have a weight of 0."
-msgstr "`weights`: slovník, ktorý priraďuje váhy k názvom. Ak nejaké názvy v indexe nie sú vo weights, predpokladá sa, že majú váhu 0."
+"`weights`: A dictionary that maps each title to its numeric weight. Titles "
+"in index that are not in weights are assumed to have a weight of 0. Titles "
+"with lower weights come first. For example::"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
+#: calibre.web.feeds.news.BasicNewsRecipe.sort_index_by:12
+msgid "returns ``['News', 'Other', 'Sport']``."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.warmup_excluded_domains:1
@@ -530,6 +572,21 @@ msgid ""
 "Specify elements that the auto cleanup algorithm should never remove. The "
 "syntax is a XPath expression. For example::"
 msgstr "Určite prvky, ktoré by algoritmus automatického čistenia nikdy nemal odstrániť. Syntax je výraz XPath. Napríklad::"
+
+#: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
+#: calibre.web.feeds.news.BasicNewsRecipe.auto_cleanup_keep:12
+msgid ""
+"Note that a matching element can still be lost if the cleanup algorithm "
+"removes one of its ancestors. In that case, match the ancestor instead, for "
+"example, to keep a section that contains the image div as a direct child::"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
+#: calibre.web.feeds.news.BasicNewsRecipe.auto_cleanup_keep:18
+msgid ""
+"For more complex layouts, use :attr:`keep_only_tags` and :attr:`remove_tags`"
+" instead of automatic cleanup."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.browser_type:1
@@ -567,12 +624,14 @@ msgstr "Ak je True, navigačná lišta je zarovnaná na stred, inak je zarovnan�
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.compress_news_images:1
 msgid ""
-"Set this to False to ignore all scaling and compression parameters and pass "
-"images through unmodified. If True and the other compression parameters are "
-"left at their default values, images will be scaled to fit in the screen "
-"dimensions set by the output profile and compressed to size at most (w * "
-"h)/16 where w x h are the scaled image dimensions."
-msgstr "Nastavte na False, ak chcete ignorovať všetky parametre zmenšovania a kompresie a preniesť obrázky nezmenené. Ak je True a ostatné parametre kompresie zostanú na predvolených hodnotách, obrázky sa zmenšia tak, aby sa zmestili do rozmerov obrazovky nastavených výstupným profilom, a skomprimujú sa na veľkosť najviac (w * h)/16, kde w x h sú rozmery zmenšeného obrázka."
+"Set this to False to ignore all scaling and compression parameters. Note "
+"that images that are not in the PNG or JPEG formats are always converted, "
+"for example, animated GIF images are saved as static PNG images, regardless "
+"of this setting. If True and the other compression parameters are left at "
+"their default values, images will be scaled to fit in the screen dimensions "
+"set by the output profile and compressed to size at most (w * h)/16 where w "
+"x h are the scaled image dimensions."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.compress_news_images_auto_size:1
@@ -612,13 +671,13 @@ msgstr "Možnosti špecifické pre recept na ovládanie konverzie stiahnutého o
 msgid ""
 "By default, the cover image returned by get_cover_url() will be used as the "
 "cover for the periodical.  Overriding this in your recipe instructs calibre "
-"to render the downloaded cover into a frame whose width and height are "
-"expressed as a percentage of the downloaded cover. cover_margins = (10, 15, "
-"'#ffffff') pads the cover with a white margin 10px on the left and right, "
-"15px on the top and bottom. Color names are defined `here "
+"to render the downloaded cover into a frame, specified as (horizontal margin"
+" in pixels, vertical margin in pixels, border color). cover_margins = (10, "
+"15, '#ffffff') pads the cover with a white margin 10px on the left and "
+"right, 15px on the top and bottom. Color names are defined `here "
 "<https://www.imagemagick.org/script/color.php>`_. Note that for some reason,"
 " white does not always work in Windows. Use #ffffff instead"
-msgstr "V predvolenom nastavení sa obrázok obálky vrátený funkciou get_cover_url() použije ako obálka periodika.  Prepísanie tohto vo vašom recepte dá calibre pokyn vykresliť stiahnutú obálku do rámu, ktorého šírka a výška sú vyjadrené ako percento stiahnutej obálky. cover_margins = (10, 15, '#ffffff') obalí obálku bielym okrajom 10px vľavo a vpravo, 15px hore a dole. Názvy farieb sú definované `tu <https://www.imagemagick.org/script/color.php>`_. Upozorňujeme, že z nejakého dôvodu biela vo Windows vždy nefunguje. Namiesto toho použite #ffffff"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.delay:1
@@ -650,11 +709,15 @@ msgstr "Zadajte prepisujúce kódovanie pre stránky, ktoré majú nesprávnu š
 msgid ""
 "Specify any extra :term:`CSS` that should be added to downloaded "
 ":term:`HTML` files. It will be inserted into `<style>` tags, just before the"
-" closing `</head>` tag thereby overriding all :term:`CSS` except that which "
-"is declared using the style attribute on individual :term:`HTML` tags. Note "
-"that if you want to programmatically generate the extra_css override the "
-":meth:`get_extra_css()` method instead. For example::"
-msgstr "Zadajte akékoľvek extra :term:`CSS`, ktoré sa má pridať do stiahnutých :term:`HTML` súborov. Vloží sa do značiek `<style>` tesne pred zatváraciu značku `</head>`, čím prepíše všetky :term:`CSS` okrem tých, ktoré sú deklarované pomocou atribútu style na jednotlivých :term:`HTML` značkách. Upozorňujeme, že ak chcete programovo generovať extra_css, prepíšte namiesto toho metódu :meth:`get_extra_css()`. Napríklad::"
+" closing `</head>` tag. The normal CSS cascade rules still apply, so it will"
+" override only those rules in the downloaded :term:`HTML` that have the same"
+" or lower specificity. For example, a rule using a class selector in "
+"extra_css will not override a rule for the same element using an id "
+"selector. Styles declared using the style attribute on individual "
+":term:`HTML` tags are also not overridden. Note that if you want to "
+"programmatically generate the extra_css override the :meth:`get_extra_css()`"
+" method instead. For example::"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.feeds:1
@@ -680,9 +743,13 @@ msgstr "odstráni všetky URL adresy, ktoré obsahujú `ads.doubleclick.net`."
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.match_regexps:9
 msgid ""
-"Only one of :attr:`BasicNewsRecipe.match_regexps` or "
-":attr:`BasicNewsRecipe.filter_regexps` should be defined."
-msgstr "Mala by byť definovaná iba jedna z možností :attr:`BasicNewsRecipe.match_regexps` alebo :attr:`BasicNewsRecipe.filter_regexps`."
+"You can use both :attr:`BasicNewsRecipe.match_regexps` and "
+":attr:`BasicNewsRecipe.filter_regexps` together. In that case, "
+":attr:`BasicNewsRecipe.filter_regexps` is checked first and any link that "
+"matches it is excluded. Of the remaining links, all are followed if "
+":attr:`BasicNewsRecipe.match_regexps` is empty, otherwise only links that "
+"match at least one of its patterns are followed."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.handle_gzip:1
@@ -694,18 +761,21 @@ msgstr "Nastavte na False, ak nechcete používať prenosy s gzip v prehliadači
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.ignore_duplicate_articles:1
 msgid ""
-"Ignore duplicates of articles that are present in more than one section. A "
-"duplicate article is an article that has the same title and/or URL. To "
-"ignore articles with the same title, set this to::"
-msgstr "Ignorujte duplikáty článkov, ktoré sa nachádzajú vo viac ako jednej sekcii. Duplikovaný článok je článok, ktorý má rovnaký názov alebo URL adresu. Ak chcete ignorovať články s rovnakým názvom, nastavte to na::"
+"Ignore duplicate articles, both within a single section and across sections."
+" A duplicate article is an article that has the same title and/or URL. Only "
+"the first occurrence of an article is kept and each article is compared only"
+" with the articles that have been kept. If different articles can share a "
+"title, use ``{'url'}`` to compare only URLs. To ignore articles with the "
+"same title, set this to::"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
-#: calibre.web.feeds.news.BasicNewsRecipe.ignore_duplicate_articles:7
+#: calibre.web.feeds.news.BasicNewsRecipe.ignore_duplicate_articles:10
 msgid "To use URLs instead, set it to::"
 msgstr "Ak chcete namiesto toho použiť URL adresy, nastavte to na::"
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
-#: calibre.web.feeds.news.BasicNewsRecipe.ignore_duplicate_articles:11
+#: calibre.web.feeds.news.BasicNewsRecipe.ignore_duplicate_articles:14
 msgid "To match on title or URL, set it to::"
 msgstr "Ak chcete porovnávať podľa názvu alebo URL adresy, nastavte to na::"
 
@@ -722,8 +792,11 @@ msgstr "Ponechajte iba určené značky a ich potomkov. Formát na určenie zna�
 #: calibre.web.feeds.news.BasicNewsRecipe.keep_only_tags:8
 msgid ""
 "will keep only tags that have an `id` attribute of `\"content\"` or "
-"`\"heading\"`."
-msgstr "ponechá iba značky, ktoré majú atribút `id` s hodnotou `\"content\"` alebo `\"heading\"`."
+"`\"heading\"`. Note that every matching tag is moved into the new `<body>` "
+"individually, so the example assumes the two tags are not nested. If the "
+"heading is inside the content tag, it will be moved out of it and end up "
+"after the content. In that case, select only the outer tag, for example::"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.language:1
@@ -735,9 +808,11 @@ msgstr "Jazyk, v ktorom sú správy. Musí to byť kód ISO-639 s dĺžkou dvoch
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.masthead_url:1
 msgid ""
-"By default, calibre will use a default image for the masthead (Kindle only)."
-" Override this in your recipe to provide a URL to use as a masthead."
-msgstr "V predvolenom nastavení calibre použije predvolený obrázok pre hlavičku (iba Kindle). Prepíšte to vo svojom recepte, ak chcete poskytnúť URL adresu na použitie ako hlavičku."
+"By default, calibre will use a default image for the masthead. The masthead "
+"is displayed at the top of the generated issue index, including in EPUB "
+"output. It is also used as the masthead for Kindle periodicals. Override "
+"this in your recipe to provide a URL to use as a masthead."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.match_regexps:1
@@ -945,8 +1020,12 @@ msgstr "Počet simultánnych sťahovaní. Nastavte na 1, ak je server vyberavý.
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.summary_length:1
-msgid "Max number of characters in the short description"
-msgstr "Maximálny počet znakov v krátkom popise"
+msgid ""
+"Approximate maximum number of characters in the short description. To avoid "
+"truncating in the middle of an HTML entity or tag, the description can "
+"extend up to 50 characters past this length to end at a nearby semicolon or "
+"closing angle bracket. An ellipsis is appended when text is omitted."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/web/feeds/news.pydocstring of
 #: calibre.web.feeds.news.BasicNewsRecipe.template_css:1

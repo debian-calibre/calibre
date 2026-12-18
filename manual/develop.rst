@@ -7,7 +7,9 @@ calibre is completely open source, licensed under the `GNU GPL v3 <https://www.g
 This means that you are free to download and modify the program to your heart's content. In this section,
 you will learn how to get a calibre development environment set up on the operating system of your choice.
 calibre is written primarily in `Python <https://www.python.org>`_ with some C/C++ code for speed and system interfacing.
-Note that calibre requires at least Python 3.8.
+Note that running calibre from source requires a recent version of Python, see the
+``requires-python`` setting in `pyproject.toml <https://github.com/kovidgoyal/calibre/blob/master/pyproject.toml>`_
+for the minimum version required.
 
 .. contents:: Contents
   :depth: 2
@@ -134,6 +136,7 @@ for inclusion into the main calibre repository:
   * In a Terminal do::
 
         git clone git@github.com:<username>/calibre.git
+        cd calibre
         git remote add upstream https://github.com/kovidgoyal/calibre.git
 
     Replace <username> above with your GitHub username. That will get your fork checked out locally.
@@ -144,7 +147,9 @@ for inclusion into the main calibre repository:
     and go to ``https://github.com/<username>/calibre`` and click the :guilabel:`Pull Request` button to generate a pull request that can be merged.
   * You can update your local copy with code from the main repo at any time by doing::
 
-        git pull upstream
+        git pull --ff-only upstream master
+
+    while on your local ``master`` branch.
 
 
 You should also keep an eye on the calibre `development forum

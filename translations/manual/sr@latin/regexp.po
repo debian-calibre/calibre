@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-08 02:41+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:35+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Serbian (Latin) (http://app.transifex.com/calibre/calibre/language/sr@latin/)\n"
@@ -226,33 +226,39 @@ msgid "``\\d``"
 msgstr "``\\d``"
 
 #: ../../../__w/calibre/calibre/manual/regexp.rst:70
-msgid "is equivalent to ``[0-9]``"
-msgstr "je ekvivalentno sa ``[0-9]``"
+msgid ""
+"matches any Unicode decimal digit, such as ``0`` or ``٣``. Use ``[0-9]`` if "
+"you want to match only the ASCII digits."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:72
+#: ../../../__w/calibre/calibre/manual/regexp.rst:73
 msgid "``\\w``"
 msgstr "``\\w``"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:73
-msgid "is equivalent to ``[a-zA-Z0-9_]``"
-msgstr "je ekvivalentno sa ``[a-zA-Z0-9_]``"
+#: ../../../__w/calibre/calibre/manual/regexp.rst:74
+msgid ""
+"matches any Unicode word character, including letters, decimal digits, "
+"combining marks and connector punctuation such as the underscore, in any "
+"script, for example ``a``, ``å`` or ``_``. Use ``[a-zA-Z0-9_]`` if you want "
+"to match only ASCII word characters."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:76
+#: ../../../__w/calibre/calibre/manual/regexp.rst:80
 msgid "``\\s``"
 msgstr "``\\s``"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:77
+#: ../../../__w/calibre/calibre/manual/regexp.rst:81
 msgid "is equivalent to any whitespace"
 msgstr "odgovara bilo kom belom znaku"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:80
+#: ../../../__w/calibre/calibre/manual/regexp.rst:84
 msgid ""
 "\"Whitespace\" is a term for anything that won't be printed. These "
 "characters include space, tabulator, line feed, form feed, carriage return, "
 "non-breaking spaces, etc."
 msgstr "Beli znak je znak koji se ne štampa. Tu spadaju razmak, tabulator, znak za novi red, znak za novu stranicu, povratak na početak reda, nerazdvojivi razmak i drugi slični znakovi."
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:83
+#: ../../../__w/calibre/calibre/manual/regexp.rst:87
 msgid ""
 "The upper and lower case sets may match both upper and lowercase if the "
 "setting to make searches case insensitive is enabled. Such settings are "
@@ -261,28 +267,29 @@ msgid ""
 " :guilabel:`Edit book` tool."
 msgstr "Skupovi velikih i malih slova mogu se podudarati i sa velikim i sa malim slovima ako je omogućena postavka da pretrage ne razlikuju velika i mala slova. Takve postavke se nalaze, na primer, u Podešavanja->Pretraga u samom calibre-u i na panelu za pretragu u calibre :guilabel:`E-book viewer`-u, kao i u calibre alatu :guilabel:`Edit book`."
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:89
+#: ../../../__w/calibre/calibre/manual/regexp.rst:93
 msgid ""
 "As a last note on sets, you can also define a set as any character *but* "
 "those in the set. You do that by including the character ``\"^\"`` as the "
 "*very first character in the set*. Thus, ``[^a]`` would match any character "
 "excluding \"a\". That's called complementing the set. Those escape sequence "
 "shorthands we saw earlier can also be complemented: ``\"\\D\"`` means any "
-"non-number character, thus being equivalent to ``[^0-9]``. The other "
-"shorthands can be complemented by, you guessed it, using the respective "
-"uppercase letter instead of the lowercase one. So, going back to the example"
-" ``<p[^>]*>`` from the previous section, now you can see that the character "
-"set it's using tries to match any character except for a closing angle "
-"bracket."
-msgstr "Kao poslednja napomena o skupovima, takođe možete definisati skup kao bilo koji karakter *osim* onih u skupu. To radite tako što uključite karakter ``\"^\"`` kao *potpuno prvi karakter u skupu*. Tako bi se ``[^a]`` poklapao sa bilo kojim karakterom osim \"a\". To se zove komplementiranje skupa. Te prečice za izlazne sekvence koje smo ranije videli takođe mogu biti komplementirane: ``\"\\D\"`` znači bilo koji karakter koji nije broj, što je ekvivalentno sa ``[^0-9]``. Ostale prečice mogu biti komplementirane, pogađate, korišćenjem odgovarajućeg velikog slova umesto malog. Dakle, vraćajući se na primer ``<p[^>]*>`` iz prethodnog odeljka, sada možete videti da skup karaktera koji koristi pokušava da se poklopi sa bilo kojim karakterom osim zatvorene ugaone zagrade."
+"character that is not a Unicode decimal digit. Note that it is not "
+"equivalent to ``[^0-9]``, which also matches digits from other scripts, such"
+" as ``٣``. The other shorthands can be complemented by, you guessed it, "
+"using the respective uppercase letter instead of the lowercase one. So, "
+"going back to the example ``<p[^>]*>`` from the previous section, now you "
+"can see that the character set it's using tries to match any character "
+"except for a closing angle bracket."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:94
+#: ../../../__w/calibre/calibre/manual/regexp.rst:98
 msgid ""
 "But if I had a few varying strings I wanted to match, things get "
 "complicated?"
 msgstr "Ali ako bih imao nekoliko različitih stringova koje želim da poklopim, stvari postaju komplikovane?"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:96
+#: ../../../__w/calibre/calibre/manual/regexp.rst:100
 msgid ""
 "Fear not, life still is good and easy. Consider this example: The book "
 "you're converting has \"Title\" written on every odd page and \"Author\" "
@@ -298,7 +305,7 @@ msgid ""
 "the even pages). Well, wasn't that easy?"
 msgstr "Ne bojte se, život je i dalje dobar i lak. Razmotrite ovaj primer: Knjiga koju konvertujete ima napisano \"Title\" na svakoj neparnoj stranici i \"Author\" na svakoj parnoj stranici. Izgleda odlično u štampi, zar ne? Ali u e-knjigama, to je iritantno. Možete grupisati cele izraze u obične zagrade, a karakter ``\"|\"`` će vam omogućiti da poklopite *ili* izraz sa njegove desne strane *ili* onaj sa leve. Kombinujte to i gotovi ste. Prebrzo za vas? U redu, prvo, grupišemo izraze za neparne i parne stranice, dobijajući tako ``(Title)(Author)`` kao naša dva potrebna izraza. Sada pojednostavljujemo stvari korišćenjem vertikalne crte (``\"|\"`` se zove karakter vertikalne crte): Ako koristite izraz ``(Title|Author)`` dobićete poklapanje za \"Title\" (na neparnim stranicama) ili ćete poklopiti \"Author\" (na parnim stranicama). Pa, zar to nije bilo lako?"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:98
+#: ../../../__w/calibre/calibre/manual/regexp.rst:102
 msgid ""
 "You can, of course, use the vertical bar without using grouping parentheses,"
 " as well. Remember when I said that quantifiers repeat the element preceding"
@@ -314,11 +321,11 @@ msgid ""
 "short: If in doubt, use grouping together with the vertical bar."
 msgstr "Možete, naravno, koristiti vertikalnu crtu i bez korišćenja zagrada za grupisanje. Sećate se kada sam rekao da kvantifikatori ponavljaju element koji im prethodi? Pa, vertikalna crta radi malo drugačije: Izraz \"Title|Author\" će se takođe poklopiti ili sa stringom \"Title\" ili sa stringom \"Author\", baš kao u gornjem primeru sa grupisanjem. *Vertikalna crta bira između celog izraza koji joj prethodi i koji sledi*. Dakle, ako biste želeli da poklopite stringove \"Calibre\" i \"calibre\" i želeli da birate samo između velikog i malog slova \"c\", morali biste da koristite izraz ``(c|C)alibre``, gde grupisanje osigurava da će samo \"c\" biti izabrano. Ako biste koristili ``c|Calibre``, dobili biste poklapanje sa stringom \"c\" ili sa stringom \"Calibre\", što nije ono što smo želeli. Ukratko: Ako ste u nedoumici, koristite grupisanje zajedno sa vertikalnom crtom."
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:101
+#: ../../../__w/calibre/calibre/manual/regexp.rst:105
 msgid "You missed..."
 msgstr "Propustili ste..."
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:103
+#: ../../../__w/calibre/calibre/manual/regexp.rst:107
 msgid ""
 "... wait just a minute, there's one last, really neat thing you can do with "
 "groups. If you have a group that you previously matched, you can use "
@@ -329,13 +336,13 @@ msgid ""
 "match the whole string!"
 msgstr "... sačekajte samo minut, postoji još jedna, zaista sjajna stvar koju možete uraditi sa grupama. Ako imate grupu koju ste prethodno uparili, možete koristiti reference na tu grupu kasnije u izrazu: Grupe su numerisane počevši od 1, a na njih upućujete tako što ispred broja grupe stavite obrnutu kosu crtu, tako bi se peta grupa referencirala kao ``\\5``. Dakle, ako ste tražili ``([^ ]+) \\1`` u nizu \"Test Test\", pronašli biste podudaranje za ceo niz!"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:107
+#: ../../../__w/calibre/calibre/manual/regexp.rst:111
 msgid ""
 "In the beginning, you said there was a way to make a regular expression case"
 " insensitive?"
 msgstr "Na početku ste rekli da postoji način da se regularni izraz učini neosetljivim na velika i mala slova?"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:109
+#: ../../../__w/calibre/calibre/manual/regexp.rst:113
 msgid ""
 "Yes, I did, thanks for paying attention and reminding me. You can tell "
 "calibre how you want certain things handled by using something called flags."
@@ -346,7 +353,7 @@ msgid ""
 "\"Test\", \"tEst\", \"TEst\" and any case variation you could think of."
 msgstr "Da, jesam, hvala što ste obratili pažnju i podsetili me. Možete reći calibre-u kako želite da se određene stvari obrađuju koristeći nešto što se zove zastavice (flags). Zastavice uključujete u svoj izraz koristeći specijalnu konstrukciju ``(?flags go here)`` gde biste, očigledno, zamenili \"flags go here\" sa specifičnim zastavicama koje želite. Za ignorisanje veličine slova, zastavica je ``i``, tako da uključujete ``(?i)`` u svoj izraz. Tako bi ``(?i)test`` uparilo \"Test\", \"tEst\", \"TEst\" i bilo koju varijaciju veličine slova koje biste mogli da se setite."
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:111
+#: ../../../__w/calibre/calibre/manual/regexp.rst:115
 msgid ""
 "Another useful flag lets the dot match any character at all, *including* the"
 " newline, the flag ``s``. If you want to use multiple flags in an "
@@ -355,17 +362,17 @@ msgid ""
 "``(?si)`` would be equivalent to the above."
 msgstr "Još jedna korisna zastavica omogućava da tačka odgovara bilo kom karakteru, *uključujući* novi red, zastavica ``s``. Ako želite da koristite više zastavica u izrazu, samo ih stavite u isti iskaz: ``(?is)`` bi ignorisalo veličinu slova i učinilo da tačka odgovara svemu. Nije bitno koju zastavicu navedete prvu, ``(?si)`` bi bilo ekvivalentno gore navedenom."
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:114
+#: ../../../__w/calibre/calibre/manual/regexp.rst:118
 msgid ""
 "I think I'm beginning to understand these regular expressions now... how do "
 "I use them in calibre?"
 msgstr "Mislim da počinjem da razumem ove regularne izraze sada... kako da ih koristim u calibre-u?"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:117
+#: ../../../__w/calibre/calibre/manual/regexp.rst:121
 msgid "Conversions"
 msgstr "Konverzije"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:119
+#: ../../../__w/calibre/calibre/manual/regexp.rst:123
 msgid ""
 "Let's begin with the conversion settings, which is really neat. In the "
 ":guilabel:`Search & replace` part, you can input a regexp (short for regular"
@@ -381,7 +388,7 @@ msgid ""
 "convert. Be careful if your conversion source has tags like this example::"
 msgstr "Počnimo sa podešavanjima konverzije, što je zaista sjajno. U delu :guilabel:`Search & replace`, možete uneti regexp (skraćenica za regularni izraz) koji opisuje string koji će biti zamenjen tokom konverzije. Sjajan deo je čarobnjak. Kliknite na štap čarobnjaka i dobićete pregled onoga što calibre \"vidi\" tokom procesa konverzije. Pomerite se naniže do stringa koji želite da uklonite, izaberite ga i kopirajte, nalepite ga u regexp polje na vrhu prozora. Ako postoje promenljivi delovi, kao što su brojevi stranica ili slično, koristite skupove i kvantifikatore da ih pokrijete, i dok ste već tu, ne zaboravite da posebne znakove označite obrnutom kosom crtom, ako ih ima. Pritisnite dugme sa oznakom :guilabel:`Test` i calibre će istaći delove koje bi zamenio da koristite taj regexp. Kada ste zadovoljni, pritisnite OK i konvertujte. Budite oprezni ako vaš izvor konverzije ima tagove kao u ovom primeru::"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:129
+#: ../../../__w/calibre/calibre/manual/regexp.rst:133
 msgid ""
 "(shamelessly ripped out of `this thread "
 "<https://www.mobileread.com/forums/showthread.php?t=75594\">`_). You'd have "
@@ -397,22 +404,25 @@ msgid ""
 "enclosed text in bold print), and it's a fair bet that we'll remove portions"
 " of the book in this way. Instead, include the beginning of the enclosed "
 "string as well, making the regular expression "
-"``<b.*?>\\s*Generated\\s+by\\s+ABC\\s+Amber\\s+LIT.*?</b>`` The ``\\s`` with"
-" quantifiers are included here instead of explicitly using the spaces as "
-"seen in the string to catch any variations of the string that might occur. "
-"Remember to check what calibre will remove to make sure you don't remove any"
-" portions you want to keep if you test a new expression. If you only check "
-"one occurrence, you might miss a mismatch somewhere else in the text. Also "
-"note that should you accidentally remove more or fewer tags than you "
-"actually wanted to, calibre tries to repair the damaged code after doing the"
-" removal."
-msgstr "(besramno izvučeno iz `ove teme <https://www.mobileread.com/forums/showthread.php?t=75594\">`_). Moraćete da uklonite i neke od oznaka. U ovom primeru, preporučio bih da počnete sa oznakom ``<b class=\"calibre2\">``, sada morate da završite sa odgovarajućom zatvarajućom oznakom (otvarajuće oznake su ``<tag>``, zatvarajuće oznake su ``</tag>``), što je jednostavno sledeće ``</b>`` u ovom slučaju. (Pogledajte dobar HTML priručnik ili pitajte na forumu ako vam ovo nije jasno). Otvarajuća oznaka se može opisati koristeći ``<b.*?>``, zatvarajuća oznaka koristeći ``</b>``, tako da bismo mogli da uklonimo sve između tih oznaka koristeći ``<b.*?>.*?</b>``. Ali korišćenje ovog izraza bi bila loša ideja, jer uklanja sve što je obuhvaćeno <b>- oznakama (koje, usput, prikazuju obuhvaćeni tekst podebljano), i velika je verovatnoća da ćemo na ovaj način ukloniti delove knjige. Umesto toga, uključite i početak obuhvaćenog niza, čineći regularni izraz ``<b.*?>\\s*Generated\\s+by\\s+ABC\\s+Amber\\s+LIT.*?</b>`` ``\\s`` sa kvantifikatorima su uključeni ovde umesto eksplicitnog korišćenja razmaka kao što se vidi u nizu da bi se uhvatile sve varijacije niza koje bi se mogle pojaviti. Ne zaboravite da proverite šta će calibre ukloniti da biste bili sigurni da nećete ukloniti delove koje želite da zadržite ako testirate novi izraz. Ako proverite samo jedno pojavljivanje, možda ćete propustiti nepoklapanje negde drugde u tekstu. Takođe imajte na umu da ako slučajno uklonite više ili manje oznaka nego što ste zapravo želeli, calibre pokušava da popravi oštećeni kôd nakon uklanjanja."
+"``(?s)<b\\b[^>]*>\\s*Generated\\s+by\\s+ABC\\s+Amber\\s+LIT.*?</b>`` The "
+"``\\s`` with quantifiers are included here instead of explicitly using the "
+"spaces as seen in the string to catch any variations of the string that "
+"might occur. The ``(?s)`` flag at the start allows ``.`` to match line "
+"breaks as well, which is needed because the text being removed spans "
+"multiple lines, and ``[^>]*`` ensures the match for the opening tag stays "
+"within a single tag. Remember to check what calibre will remove to make sure"
+" you don't remove any portions you want to keep if you test a new "
+"expression. If you only check one occurrence, you might miss a mismatch "
+"somewhere else in the text. Also note that should you accidentally remove "
+"more or fewer tags than you actually wanted to, calibre tries to repair the "
+"damaged code after doing the removal."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:132
+#: ../../../__w/calibre/calibre/manual/regexp.rst:136
 msgid "Adding books"
 msgstr "Dodavanje knjiga"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:134
+#: ../../../__w/calibre/calibre/manual/regexp.rst:138
 msgid ""
 "Another thing you can use regular expressions for is to extract metadata "
 "from filenames. You can find this feature in the \"Adding books\" part of "
@@ -432,14 +442,19 @@ msgid ""
 "the field actually matches. And also note that, when using the test field "
 "calibre provides, you need to add the file extension to your testing "
 "filename, otherwise you won't get any matches at all, despite using a "
-"working expression."
-msgstr "Još jedna stvar za koju možete koristiti regularne izraze je izdvajanje metapodataka iz imena datoteka. Ovu funkciju možete pronaći u delu \"Dodavanje knjiga\" u podešavanjima. Ovde postoji posebna funkcija: Možete koristiti imena polja za polja metapodataka, na primer ``(?P<title>)`` bi označavalo da calibre koristi ovaj deo niza kao naslov knjige. Dozvoljena imena polja su navedena u prozorima, zajedno sa još jednim lepim poljem za testiranje. Primer: Recimo da želite da uvezete gomilu datoteka sa imenima poput ``Classical Texts: The Divine Comedy by Dante Alighieri.mobi``. (Očigledno, ovo je već u vašoj biblioteci, pošto svi volimo klasičnu italijansku poeziju) ili ``Science Fiction epics: The Foundation Trilogy by Isaac Asimov.epub``. Ovo je očigledno šema imenovanja iz koje calibre neće izvući nikakve smislene podatke - njegov standardni izraz za izdvajanje metapodataka je ``(?P<title>.+) - (?P<author>[^_]+)``. Regularni izraz koji bi ovde radio bio bi ``[a-zA-Z]+: (?P<title>.+) by (?P<author>.+)``. Imajte na umu da, unutar grupe za polje metapodataka, morate koristiti izraze da opišete šta polje zapravo poklapa. Takođe imajte na umu da, kada koristite polje za testiranje koje calibre pruža, morate dodati ekstenziju datoteke vašem imenu datoteke za testiranje, inače nećete dobiti nikakva poklapanja, uprkos korišćenju ispravnog izraza."
+"working expression. Note that when actually adding books, if your expression"
+" does not match a filename, calibre tries the expression ``^(?P<title>.+) - "
+"(?P<author>[^-]+)$``, which matches the filenames calibre itself creates "
+"when saving books, so a file named ``Notes - Ada Reader.txt`` will still get"
+" the title ``Notes`` and the author ``Ada Reader``. The test field does not "
+"use this fallback expression."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:138
+#: ../../../__w/calibre/calibre/manual/regexp.rst:147
 msgid "Bulk editing metadata"
 msgstr "Grupno uređivanje metapodataka"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:140
+#: ../../../__w/calibre/calibre/manual/regexp.rst:149
 msgid ""
 "The last part is regular expression :guilabel:`Search and replace` in "
 "metadata fields. You can access this by selecting multiple books in the "
@@ -455,17 +470,20 @@ msgid ""
 "\\d+ - .*`` in the title field and replacing it with ``\\1`` in the series "
 "field. See what I did there? That's a reference to the first group you're "
 "replacing the series field with. Now that you have the series all set, you "
-"only need to do another search for ``.*? -`` in the title field and replace "
-"it with ``\"\"`` (an empty string), again in the title field, and your "
-"metadata is all neat and tidy. Isn't that great? By the way, instead of "
+"only need to do another search for ``^Dune\\s+\\d+\\s+-\\s+`` in the title "
+"field and replace it with ``\"\"`` (an empty string), again in the title "
+"field, and your metadata is all neat and tidy. Anchoring the expression to "
+"the start of the title with ``^`` ensures that only the numbered series "
+"prefix is removed, so a title such as ``Dune 2 - Dune Messiah - Illustrated "
+"Edition`` keeps its subtitle. Isn't that great? By the way, instead of "
 "replacing the entire field, you can also append or prepend to the field, so,"
 " if you *wanted* the book title to be prepended with series info, you could "
 "do that as well. As you by now have undoubtedly noticed, there's a checkbox "
 "labeled :guilabel:`Case sensitive`, so you won't have to use flags to select"
 " behaviour here."
-msgstr "Poslednji deo je regularni izraz :guilabel:`Search and replace` u poljima metapodataka. Ovome možete pristupiti tako što ćete izabrati više knjiga u biblioteci i koristiti grupno uređivanje metapodataka. Budite veoma oprezni kada koristite ovu poslednju funkciju, jer može učiniti **veoma loše stvari** vašoj biblioteci! Dvaput proverite da li vaši izrazi rade ono što želite koristeći polja za testiranje, i označite samo knjige koje zaista želite da promenite! U režimu pretrage regularnih izraza, možete pretraživati u jednom polju, zameniti tekst nečim i čak upisati rezultat u drugo polje. Praktičan primer: Recimo da vaša biblioteka sadrži knjige iz serijala Dina Frenka Herberta, nazvane na način ``Dune 1 - Dune``, ``Dune 2 - Dune Messiah`` i tako dalje. Sada želite da dobijete ``Dune`` u polju serijala. To možete uraditi pretraživanjem ``(.*?) \\d+ - .*`` u polju naslova i zamenom sa ``\\1`` u polju serijala. Vidite šta sam tu uradio? To je referenca na prvu grupu kojom zamenjujete polje serijala. Sada kada ste podesili serijal, potrebno je samo da uradite još jednu pretragu za ``.*? -`` u polju naslova i zamenite ga sa ``\"\"`` (prazan niz), ponovo u polju naslova, i vaši metapodaci su uredni i čisti. Zar to nije sjajno? Usput, umesto da zamenite celo polje, možete takođe dodati na kraj ili početak polja, tako da, ako ste *želeli* da naslovu knjige bude dodat info o serijalu na početku, mogli biste i to da uradite. Kao što ste do sada nesumnjivo primetili, postoji polje za potvrdu sa oznakom :guilabel:`Case sensitive`, tako da nećete morati da koristite zastavice da biste izabrali ponašanje ovde."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:142
+#: ../../../__w/calibre/calibre/manual/regexp.rst:151
 msgid ""
 "Well, that just about concludes the very short introduction to regular "
 "expressions. Hopefully I'll have shown you enough to at least get you "
@@ -474,7 +492,7 @@ msgid ""
 "<https://docs.python.org/library/re.html>`_."
 msgstr "Pa, to bi otprilike zaključilo veoma kratak uvod u regularne izraze. Nadam se da sam vam pokazao dovoljno da barem počnete i da vam omogućim da nastavite učenje sami - dobra polazna tačka bi bila `Python dokumentacija za regularne izraze <https://docs.python.org/library/re.html>`_."
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:144
+#: ../../../__w/calibre/calibre/manual/regexp.rst:153
 msgid ""
 "One last word of warning, though: Regexps are powerful, but also really easy"
 " to get wrong. calibre provides really great testing possibilities to see if"
@@ -484,47 +502,47 @@ msgid ""
 "learn from it."
 msgstr "Još jedna poslednja reč upozorenja: Regularni izrazi su moćni, ali je takođe veoma lako pogrešiti. calibre pruža zaista odlične mogućnosti testiranja da vidite da li se vaši izrazi ponašaju onako kako očekujete. Koristite ih. Pokušajte da ne pucate sebi u nogu. (Bože, obožavam taj izraz...). Ali ako, uprkos upozorenju, povredite nogu (ili bilo koji drugi deo tela), pokušajte da naučite iz toga."
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:148
+#: ../../../__w/calibre/calibre/manual/regexp.rst:157
 msgid "Quick reference"
 msgstr "Kratak pregled"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:156
+#: ../../../__w/calibre/calibre/manual/regexp.rst:165
 msgid "Credits"
 msgstr "Zasluge"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:158
+#: ../../../__w/calibre/calibre/manual/regexp.rst:167
 msgid "Thanks for helping with tips, corrections and such:"
 msgstr "Hvala na pomoći sa savetima, ispravkama i slično:"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:160
+#: ../../../__w/calibre/calibre/manual/regexp.rst:169
 msgid "ldolse"
 msgstr "ldolse"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:161
+#: ../../../__w/calibre/calibre/manual/regexp.rst:170
 msgid "kovidgoyal"
 msgstr "kovidgoyal"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:162
+#: ../../../__w/calibre/calibre/manual/regexp.rst:171
 msgid "chaley"
 msgstr "chaley"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:163
+#: ../../../__w/calibre/calibre/manual/regexp.rst:172
 msgid "dwanthny"
 msgstr "dwanthny"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:164
+#: ../../../__w/calibre/calibre/manual/regexp.rst:173
 msgid "kacir"
 msgstr "kacir"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:165
+#: ../../../__w/calibre/calibre/manual/regexp.rst:174
 msgid "Starson17"
 msgstr "Starson17"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:166
+#: ../../../__w/calibre/calibre/manual/regexp.rst:175
 msgid "Orpheu"
 msgstr "Orpheu"
 
-#: ../../../__w/calibre/calibre/manual/regexp.rst:168
+#: ../../../__w/calibre/calibre/manual/regexp.rst:177
 msgid ""
 "For more about regexps see `The Python User Manual "
 "<https://docs.python.org/library/re.html>`_. The actual regular expression "

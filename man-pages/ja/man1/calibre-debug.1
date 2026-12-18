@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-DEBUG" "1" "12月 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-DEBUG" "1" "12月 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-debug \- calibre-debug
 .INDENT 0.0
@@ -43,25 +43,17 @@ calibre\-debug [options]
 calibreのデバッグに役立つさまざまなコマンドラインインタフェース。オプションを指定しない場合、このコマンドは組み込みのPythonインタープリタを起動します。メインのcalibre GUI、calibre電子書籍ビューア、calibreエディタをデバッグモードで実行することもできます。
 .sp
 また、フォントのサブセット化、Eブックのdiffツールなど、専用のコマンドラインツールがないcalibreのさまざまな部分へのインタフェースも含まれています。
-:command:
-.nf
-\(ga
-.fi
-calibre\-debug\(gaを使用してスタンドアロンスクリプトを実行することもできます。そのためには、次のように使用します。
+calibre\-debugを使用してスタンドアロンスクリプトを実行することもできます。そのためには、次のように使用します。
 .INDENT 0.0
 .INDENT 3.5
 \fBcalibre\-debug\fP \-e myscript.py \fB\-\-\fP \fB\-\-option1\fP \fB\-\-option2\fP file1 file2 ...
 .UNINDENT
 .UNINDENT
 .sp
-\-\- 以降のすべてがスクリプトに渡されます。:command:
-.nf
-\(ga
-.fi
-calibre\-debug\(gaをスクリプトのshebangとして使用することもできます。例:
+\fB\-\-\fP 以降のすべてがスクリプトに渡されます。calibre\-debugをスクリプトのshebangとして使用することもできます。例:
 .INDENT 0.0
 .INDENT 3.5
-#!/usr/bin/env \-S \fBcalibre\-debug\fP \-e \fB\-\-\fP \-\-
+#!/usr/bin/env \-S \fBcalibre\-debug\fP \-e \fB\-\-\fP \fB\-\-\fP
 .UNINDENT
 .UNINDENT
 .sp
@@ -90,7 +82,7 @@ Pythonコードを実行
 .INDENT 0.0
 .TP
 .B \-\-default\-programs
-Windows の既定のプログラムに登録/登録解除 \fB\-\-default\-programs\fP = \fB(register|unregister)\fP
+Windows の既定のプログラムに登録/登録解除 \fB\-\-default\-programs\fP\fB=(register|unregister)\fP
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -110,7 +102,7 @@ calibreの \fB\(dq\fP本の編集\fB\(dq\fP ツールをデバッグモードで
 .INDENT 0.0
 .TP
 .B \-\-explode\-book, \-x
-指定されたディレクトリに本を分解。 使用例: \-x file.epub output_dir 本をHTMLファイルと書誌のまとまりとしてエクスポートし、標準的なHTML編集ツールで編集できるようにします。EPUB, AZW3, HTMLZ, DOCX に利用可能です。
+指定されたフォルダに本を分解。 使用例: \-x file.epub output_dir 編集できるように、本を指定されたフォルダに展開します。展開されるファイルは入力形式によって異なります。EPUB, AZW3, HTMLZ の場合は HTML ファイルと書誌で、標準的な HTML 編集ツールで編集できます。DOCX の場合は word/document.xml の WordprocessingML を編集します。空のフォルダを使用してください。連結するときに、本から参照されていないファイルも含め、フォルダ内のすべてのファイルが本に含まれるためです。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -139,7 +131,7 @@ calibreのすべてのデータ（本、設定、プラグイン）をエクス�
 .nf
 \(ga
 .fi
-\-\-explode\-book\(gaにより分割されたファイルの置かれた output_dir を読み込んで連結し、本にします。必ず分割したときと同じファイルタイプを指定してください。
+\-\-explode\-book\(gaにより分割されたファイルの置かれた output_dir を読み込んで連結し、本にします。必ず分割したときと同じファイルタイプを指定してください。なお、output_dir 内のすべてのファイルが本に含まれます。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -154,7 +146,7 @@ calibreのすべてのデータ（本、設定、プラグイン）をエクス�
 .INDENT 0.0
 .TP
 .B \-\-kepubify
-指定されたEPUBファイルを、完全な変換を行わずにKEPUBに変換します。これは、Koboドライバがデバイスにファイルを送信する際に行う処理です。
+指定されたEPUBファイルを、完全な変換を行わずにKEPUBに変換します。これは、Koboドライバがデバイスにファイルを送信する際に行う処理です。出力は入力ファイルと同じ場所に保存されます。たとえば、book.epub は book.kepub.epub に変換されます。既存の出力ファイルは置き換えられます。
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -194,7 +186,7 @@ DEBUGフラグを設定して実行しないでください
 .INDENT 0.0
 .TP
 .B \-\-un\-kepubify
-指定されたKEPUBファイルを、フル変換を行わずにEPUBに変換します。これは、Koboドライバがデバイスからファイルをインポートする際に行う処理です。
+指定されたKEPUBファイルを、フル変換を行わずにEPUBに変換します。これは、Koboドライバがデバイスからファイルをインポートする際に行う処理です。出力は入力ファイルと同じ場所に保存されます。たとえば、book.kepub.epub は book.epub に変換されます。既存の出力ファイルは置き換えられます。
 .UNINDENT
 .INDENT 0.0
 .TP

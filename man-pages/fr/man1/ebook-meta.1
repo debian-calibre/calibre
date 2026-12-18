@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-META" "1" "décembre 04, 2026" "9.20.0" "calibre"
+.TH "EBOOK-META" "1" "décembre 18, 2026" "9.21.0" "calibre"
 .SH NAME
 ebook-meta \- ebook-meta
 .INDENT 0.0
@@ -40,15 +40,30 @@ ebook\-meta ebook_file [options]
 .UNINDENT
 .UNINDENT
 .sp
-Lire/Écrire des métadonnées de/vers des fichiers de livre numérique.
+Lire/écrire des métadonnées depuis/vers des fichiers de livres numériques.
 .sp
-Formats pris en charge pour la lecture des métadonnées: azw, azw1, azw3, azw4, cb7, cbc, cbr, cbz, chm, docx, epub, fb2, fbz, html, htmlz, imp, kepub, lit, lrf, lrx, mobi, odt, oebzip, opf, pdb, pdf, pml, pmlz, pobi, prc, rar, rb, rtf, snb, tpz, txt, txtz, updb, zip
+Formats pris en charge pour la lecture des métadonnées\ : azw, azw1, azw3, azw4, cb7, cbc, cbr, cbz, chm, djv, djvu, docx, epub, fb2, fbz, html, htmlz, imp, kepub, lit, lrf, lrx, mobi, odt, oebzip, opf, pdb, pdf, pml, pmlz, pobi, prc, rar, rb, rtf, snb, tpz, txt, txtz, updb, zip
 .sp
-Formats pris en charge pour l’écriture des métadonnées:  azw, azw1, azw3, azw4, docx, epub, fb2, fbz, htmlz, kepub, lrf, mobi, odt, pdb, pdf, prc, rtf, tpz, txtz
+Formats pris en charge pour l\(aqécriture des métadonnées\ : azw, azw1, azw3, azw4, docx, epub, fb2, fbz, htmlz, kepub, lrf, mobi, odt, pdb, pdf, prc, rtf, tpz, txtz
 .sp
-Différents types de fichiers prennent en charge différentes sortes de métadonnées. Si vous essayer de définir
-certaines métadonnées sur un type de fichier qui ne le prend pas en charge, les métadonnées seront
-ignorées sans avertissement.
+Les différents types de fichiers prennent en charge différents types de métadonnées.
+Si vous essayez de définir des métadonnées sur un type de fichier qui ne
+les prend pas en charge, celles\-ci seront ignorées sans message d\(aqerreur.
+.sp
+Pour supprimer les commentaires, l\(aqéditeur, la série, la note, les étiquettes,
+le producteur du livre, la langue ou la date de publication d\(aqun fichier,
+attribuez\-leur une valeur vide, par exemple\ : \fB\-\-tags \(dq\(dq\fP\&. Tous les types
+de fichiers ne permettent pas de supprimer tous les champs.
+.sp
+Notez que si un fichier OPF portant le même nom de base que le fichier
+de livre numérique est présent dans le même dossier, par exemple
+book.opf à côté de book.epub, les métadonnées qu\(aqil contient ont
+priorité sur celles intégrées au fichier de livre numérique. Cela s\(aqapplique
+également lors de l\(aqécriture de métadonnées, ainsi, la modification d\(aqun
+champ peut entraîner l\(aqécriture des métadonnées provenant de ce fichier
+OPF dans le fichier de livre numérique. Pour lire ou modifier uniquement
+les métadonnées intégrées, travaillez sur une copie du fichier de livre
+numérique dans un dossier ne contenant pas le fichier OPF correspondant.
 .sp
 Chaque fois que vous passez à \fBebook\-meta\fP des arguments comportant des espaces,  entourez l’argument à l’aide de guillemets. Par exemple: \(dq/some path/with spaces\(dq
 .SH [OPTIONS]
@@ -95,12 +110,12 @@ Pour les formats comme EPUB qui utilisent une «\ couverture par défaut\ » de 
 .INDENT 0.0
 .TP
 .B \-\-from\-opf
-Lire les métadonnées à partir du fichier OPF spécifié et les utiliser pour indiquer les méta\-données du livre numérique. Les métadonnées spécifiées en ligne de commande écraseront les métadonnées lues à partir du fichier OPF.
+Lire les métadonnées à partir du fichier OPF spécifié et les utiliser pour indiquer les méta\-données du livre numérique. Les métadonnées spécifiées en ligne de commande écraseront les métadonnées lues à partir du fichier OPF. Notez que les étiquettes du fichier OPF sont fusionnées avec celles déjà présentes dans le livre numérique. Pour remplacer les balises existantes, indiquez également la liste complète des étiquettes à l\fB\(aq\fPaide de l\fB\(aq\fPoption \fB\-\-tags\fP\&.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-get\-cover
-Obtenir la couverture du livre numérique et l’enregistrer sous le fichier spécifié.
+Obtenir la couverture du livre numérique et l\fB\(aq\fPenregistré dans le fichier indiqué. Si le livre numérique ne comporte pas de couverture, un message s\fB\(aq\fPaffiche et le fichier indiqué n\fB\(aq\fPest ni créé ni modifié.
 .UNINDENT
 .INDENT 0.0
 .TP

@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 11:20+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-07-05 16:50+0000\n"
 "Last-Translator: Jonatan Nyberg, 2026\n"
 "Language-Team: Swedish (http://app.transifex.com/calibre/calibre/language/sv/)\n"
@@ -159,7 +159,7 @@ msgstr "Sökvägen som den sparade e-boksfilen ska skrivas till. Om värdet är 
 #: of calibre.ebooks.oeb.polish.container.Container.commit:4
 msgid ""
 "If True the parsed representations of committed items are kept in the cache."
-msgstr "Om True behålls de analyserade representationerna av de sparade posterna i cachen."
+msgstr "Om värdet är True behålls de analyserade representationerna av de sparade posterna i cachen."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.commit_item:1
@@ -197,8 +197,12 @@ msgstr "Returnera filstorleken i byte för filen med det angivna kanoniska namne
 #: of calibre.ebooks.oeb.polish.container.Container.generate_item:1
 msgid ""
 "Add an item to the manifest with href derived from the given name. Ensures "
-"uniqueness of href and id automatically. Returns generated item."
-msgstr "Lägg till en post i manifestet med ett href-värde som härleds från det angivna namnet. Säkerställer automatiskt att href och id är unika. Returnerar den skapade posten."
+"uniqueness of href and id automatically. Returns generated item. An empty "
+"file is created for the item, replacing any existing file with the same name"
+" when ``unique_href`` is False, so write the contents of the file only after"
+" calling this method, using the name of the returned item. To add a file "
+"along with its contents, use :meth:`add_file` instead."
+msgstr "Lägg till en post i manifestet med ett href-värde som härleds från det angivna namnet. Metoden ser automatiskt till att href och id är unika och returnerar den skapade posten. En tom fil skapas för posten. Om ``unique_href`` är False ersätter filen en eventuell befintlig fil med samma namn. Skriv därför filens innehåll först efter att du har anropat metoden och använd namnet på den returnerade posten. Om du vill lägga till en fil med dess innehåll använder du i stället :meth:`add_file`."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of
@@ -244,10 +248,15 @@ msgstr "Om denna behållare representerar en uppackad bok (en katalog)"
 msgid ""
 "Iterate over all links in name. If get_line_numbers is True the yields "
 "results of the form (link, line_number, offset). Where line_number is the "
-"line_number at which the link occurs and offset is the number of characters "
-"from the start of the line. Note that offset could actually encompass "
-"several lines if not zero."
-msgstr "Iterera över alla länkar i name. Om get_line_numbers är True returneras resultat på formen (link, line_number, offset), där line_number är radnumret där länken finns och offset är antalet tecken från radens början. Observera att offset kan sträcka sig över flera rader om värdet inte är noll."
+"line_number at which the link occurs. The meaning of offset depends on the "
+"file type and link syntax. For stylesheets, it is the number of characters "
+"from the start of the line. For links in (X)HTML attributes, such as href, "
+"and in the OPF, NCX and SMIL files, it is always zero, regardless of the "
+"position of the link in the line. For links in srcset attributes and in CSS "
+"inside (X)HTML, it is the number of characters from the start of the "
+"attribute value or element text, which could encompass several lines. So do "
+"not use it as a column number in the source."
+msgstr "Iterera över alla länkar i name. Om get_line_numbers är True returneras resultat på formen (link, line_number, offset), där line_number är numret på raden där länken finns. Vad offset avser beror på filtypen och länkens syntax. För stilmallar är det antalet tecken från radens början. För länkar i (X)HTML-attribut som href och i OPF-, NCX- och SMIL-filer är värdet alltid noll, oavsett var på raden länken finns. För länkar i srcset-attribut och i CSS-kod inuti (X)HTML är det antalet tecken från början av attributvärdet eller elementets text, som kan sträcka sig över flera rader. Använd därför inte offset som kolumnnummer i källkoden."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.make_name_unique:1
@@ -412,12 +421,15 @@ msgstr "Returnera rådata motsvarande filen som anges med namn"
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.raw_data:3
 msgid ""
-"If True and the file has a text based MIME type, decode it and return a "
-"unicode object instead of raw bytes."
-msgstr "Om värdet är True och filen har en textbaserad MIME-typ avkodas den och ett Unicode-objekt returneras i stället för råa byte."
+"If True and the file is an HTML file, a stylesheet, plain text "
+"(:code:`text/plain`) or XML (a MIME type ending in :code:`+xml` or "
+":code:`/xml`), decode it and return a unicode object instead of raw bytes. "
+"Other files, including other text based MIME types such as "
+":code:`text/javascript` and :code:`text/csv`, are always returned as bytes."
+msgstr "Om värdet är True och filen är en HTML-fil, en stilmall, oformaterad text (:code:`text/plain`) eller XML (en MIME-typ som slutar med :code:`+xml` eller :code:`/xml`) avkodas filen och ett Unicode-objekt returneras i stället för råa byte. Övriga filer, även de med andra textbaserade MIME-typer som :code:`text/javascript` och :code:`text/csv`, returneras alltid som byte."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
-#: of calibre.ebooks.oeb.polish.container.Container.raw_data:4
+#: of calibre.ebooks.oeb.polish.container.Container.raw_data:7
 msgid ""
 "If True the returned unicode object is normalized to the NFC normal form as "
 "is required for the EPUB and AZW3 file formats."
@@ -434,10 +446,16 @@ msgstr "Konvertera en absolut sökväg, med operativsystemets sökvägsavgränsa
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.remove_from_spine:1
 msgid ""
-"Remove the specified items (by canonical name) from the spine. If "
+"Remove the specified items from the spine. ``spine_items`` must be an "
+"iterable of ``(name, remove)`` pairs, in the same order as the items in the "
+"current spine, as returned by :attr:`spine_names`, where ``name`` is the "
+"canonical name of the item and ``remove`` is True if the item should be "
+"removed. Items are matched by position, so a pair whose name does not match "
+"the spine item at the same position is ignored. If "
 "``remove_if_no_longer_in_spine`` is True, the items are also deleted from "
-"the book, not just from the spine."
-msgstr "Ta bort de angivna posterna (identifierade med kanoniska namn) från läsordningen. Om ``remove_if_no_longer_in_spine`` är True tas posterna även bort från boken, inte bara från läsordningen."
+"the book, not just from the spine. For example, to remove only "
+":file:`second.xhtml` from the spine, while keeping the file in the book::"
+msgstr "Ta bort de angivna posterna från läsordningen. ``spine_items`` måste vara en itererbar följd av par av typen ``(name, remove)``, i samma ordning som posterna i den aktuella läsordningen enligt :attr:`spine_names`. Här är ``name`` postens kanoniska namn och ``remove`` är True om posten ska tas bort. Paren matchas efter position. Om namnet i ett par inte stämmer med posten på samma position i läsordningen ignoreras paret. Om ``remove_if_no_longer_in_spine`` är True tas posterna även bort från boken. Så här tar du bort enbart :file:`second.xhtml` från läsordningen men behåller filen i boken::"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.remove_from_xml:1
@@ -494,8 +512,9 @@ msgstr "I HTML-filer ersätts även attribut som refererar till element i samma 
 #: of calibre.ebooks.oeb.polish.container.Container.replace_links:12
 msgid ""
 "Links in SVG images, such as the href of <image> elements, are replaced with"
-" file_type set to 'svg'."
-msgstr "Länkar i SVG-bilder, till exempel href-attributet i <image>-element, ersätts med file_type satt till 'svg'."
+" file_type set to 'svg'. Links in EPUB 3 media overlays are replaced with "
+"file_type set to 'smil'."
+msgstr "Länkar i SVG-bilder, till exempel href-attributet i <image>-element, ersätts med file_type satt till 'svg'. För länkar i EPUB 3-böckers medieöverlägg används i stället värdet 'smil'."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.serialize_item:1
@@ -515,25 +534,40 @@ msgstr "Ersätt läsordningen med spine_items, som är ett itererbart objekt med
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.spine_items:1
 msgid ""
-"An iterator yielding the path for every item in the books' spine. See also: "
-":attr:`spine_iter` and :attr:`spine_items`."
-msgstr "En iterator som returnerar sökvägen för varje post i bokens läsordning. Se även: :attr:`spine_iter` och :attr:`spine_items`."
+"An iterator yielding the path for every item in the books' spine. Linear "
+"items are yielded first, followed by non-linear items, each in their order "
+"in the spine, so the position of an item may differ from its position in the"
+" OPF. To get the items in OPF order, iterate over "
+":code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` and use "
+":attr:`manifest_id_map` to get the names. See also: :attr:`spine_iter` and "
+":attr:`spine_names`."
+msgstr "En iterator som returnerar sökvägen för varje post i bokens läsordning. Först kommer de linjära posterna och sedan de icke-linjära, i båda fallen i den ordning de har i bokens läsordning. En post kan därför ha en annan position än i OPF-filen. Om du vill hämta posterna i OPF-filens ordning itererar du över :code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` och använder :attr:`manifest_id_map` för att hämta namnen. Se även :attr:`spine_iter` och :attr:`spine_names`."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.spine_iter:1
 msgid ""
 "An iterator that yields item, name is_linear for every item in the books' "
 "spine. item is the lxml element, name is the canonical file name and "
-"is_linear is True if the item is linear. See also: :attr:`spine_names` and "
+"is_linear is True if the item is linear. Linear items are yielded first, "
+"followed by non-linear items, each in their order in the spine, so the "
+"position of an item may differ from its position in the OPF. To get the "
+"items in OPF order, iterate over "
+":code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` and use "
+":attr:`manifest_id_map` to get the names. See also: :attr:`spine_names` and "
 ":attr:`spine_items`."
-msgstr "En iterator som för varje post i bokens läsordning returnerar ``item, name, is_linear``. ``item`` är lxml-elementet, ``name`` det kanoniska filnamnet och ``is_linear`` är True om posten är linjär. Se även :attr:`spine_names` och :attr:`spine_items`."
+msgstr "En iterator som returnerar item, name och is_linear för varje post i bokens läsordning. item är lxml-elementet, name är det kanoniska filnamnet och is_linear är True om posten är linjär. Först kommer de linjära posterna och sedan de icke-linjära, i båda fallen i den ordning de har i bokens läsordning. En post kan därför ha en annan position än i OPF-filen. Om du vill hämta posterna i OPF-filens ordning itererar du över :code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` och använder :attr:`manifest_id_map` för att hämta namnen. Se även :attr:`spine_names` och :attr:`spine_items`."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.spine_names:1
 msgid ""
 "An iterator yielding name and is_linear for every item in the books' spine. "
-"See also: :attr:`spine_iter` and :attr:`spine_items`."
-msgstr "En iterator som returnerar name och is_linear för varje post i bokens läsordning. Se även: :attr:`spine_iter` och :attr:`spine_items`."
+"Linear items are yielded first, followed by non-linear items, each in their "
+"order in the spine, so the position of an item may differ from its position "
+"in the OPF. To get the items in OPF order, iterate over "
+":code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` and use "
+":attr:`manifest_id_map` to get the names. See also: :attr:`spine_iter` and "
+":attr:`spine_items`."
+msgstr "En iterator som returnerar name och is_linear för varje post i bokens läsordning. Först kommer de linjära posterna och sedan de icke-linjära, i båda fallen i den ordning de har i bokens läsordning. En post kan därför ha en annan position än i OPF-filen. Om du vill hämta posterna i OPF-filens ordning itererar du över :code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` och använder :attr:`manifest_id_map` för att hämta namnen. Se även :attr:`spine_iter` och :attr:`spine_items`."
 
 #: ../../../__w/calibre/calibre/manual/polish.rst:36
 msgid "Parsed files and stylesheets"
@@ -627,11 +661,17 @@ msgstr "En mappning från gamla kanoniska namn till nya kanoniska namn. Till exe
 msgid ""
 "A callable that takes two arguments ``(name, anchor)`` and returns a new "
 "anchor. This is useful if you need to change the anchors in HTML files. By "
-"default, it does nothing."
-msgstr "Ett anropbart objekt som tar argumenten ``(name, anchor)`` och returnerar ett nytt ankare. Det är användbart när ankare i HTML-filer behöver ändras. Som standard gör objektet ingenting."
+"default, it does nothing. For links that are only a fragment, such as "
+"``#anchor``, it is called with the name of the file containing the link. For"
+" links that include a file name, it is called with the canonical name of the"
+" target file, but only if that name is in ``link_map``. To change such "
+"anchors without renaming the target file, map its name to itself, for "
+"example: :code:`{'text/chapter.html': 'text/chapter.html'}`. To change "
+"anchors without renaming any files, :func:`replace_ids` is simpler."
+msgstr "Ett anropbart objekt som tar de två argumenten ``(name, anchor)`` och returnerar ett nytt ankare. Det är användbart om du behöver ändra ankare i HTML-filer. Som standard gör objektet ingenting. För länkar som bara består av ett fragment, till exempel ``#anchor``, anropas objektet med namnet på filen som innehåller länken. För länkar som innehåller ett filnamn anropas det med målfilens kanoniska namn, men bara om namnet finns i ``link_map``. Om du vill ändra sådana ankare utan att byta namn på målfilen mappar du filnamnet till sig självt, till exempel :code:`{'text/chapter.html': 'text/chapter.html'}`. Om du vill ändra ankare utan att byta namn på några filer är det enklare att använda :func:`replace_ids`."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/replace.pydocstring
-#: of calibre.ebooks.oeb.polish.replace.replace_links:7
+#: of calibre.ebooks.oeb.polish.replace.replace_links:13
 msgid "If False, links are not replaced in the OPF file."
 msgstr "Om värdet är False ersätts inga länkar i OPF-filen."
 
@@ -664,16 +704,22 @@ msgstr "Formatering och automatisk rättning av tolkningsfel"
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/pretty.pydocstring
 #: of calibre.ebooks.oeb.polish.pretty.fix_html:1
 msgid ""
-"Fix any parsing errors in the HTML represented as a string in raw. Fixing is"
-" done using the HTML5 parsing algorithm."
-msgstr "Åtgärda eventuella tolkningsfel i HTML-koden som representeras av strängen i raw. Rättningen görs med HTML5:s tolkningsalgoritm."
+"Fix any parsing errors in the HTML represented as a string in raw. The HTML "
+"is first parsed as XML. If that fails or the root element is not ``<html>`` "
+"in the XHTML namespace, the HTML5 parsing algorithm is used instead. This "
+"means that markup that is well-formed XML but invalid HTML, such as nested "
+"paragraphs, is not fixed."
+msgstr "Rätta eventuella tolkningsfel i HTML-koden som anges som en sträng i raw. Först tolkas koden som XML. Om det misslyckas eller rotelementet inte är ``<html>`` i XHTML-namnrymden används HTML5:s tolkningsalgoritm i stället. Kod som är välformad XML men ogiltig HTML, till exempel nästlade stycken, rättas därför inte."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/pretty.pydocstring
 #: of calibre.ebooks.oeb.polish.pretty.fix_all_html:1
 msgid ""
-"Fix any parsing errors in all HTML files in the container. Fixing is done "
-"using the HTML5 parsing algorithm."
-msgstr "Åtgärda eventuella tolkningsfel i alla HTML-filer i behållaren. Rättningen görs med HTML5:s tolkningsalgoritm."
+"Fix any parsing errors in all HTML files in the container. The HTML is first"
+" parsed as XML. If that fails or the root element is not ``<html>`` in the "
+"XHTML namespace, the HTML5 parsing algorithm is used instead. This means "
+"that markup that is well-formed XML but invalid HTML, such as nested "
+"paragraphs, is not fixed."
+msgstr "Rätta eventuella tolkningsfel i behållarens alla HTML-filer. Först tolkas koden som XML. Om det misslyckas eller rotelementet inte är ``<html>`` i XHTML-namnrymden används HTML5:s tolkningsalgoritm i stället. Kod som är välformad XML men ogiltig HTML, till exempel nästlade stycken, rättas därför inte."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/pretty.pydocstring
 #: of calibre.ebooks.oeb.polish.pretty.pretty_html:1
@@ -730,16 +776,16 @@ msgstr "Dela upp filen som anges med namn vid den position som anges av loc_or_x
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/split.pydocstring
 #: of calibre.ebooks.oeb.polish.split.split:5
 msgid ""
-"Should be an XPath expression such as //h:div[@id=\"split_here\"]. Can also "
+"Should be an XPath expression such as ``//*[@id=\"split_here\"]``. Can also "
 "be a *loc* which is used internally to implement splitting in the preview "
 "panel."
-msgstr "Bör vara ett XPath-uttryck som //h:div[@id=\"split_here\"]. Kan också vara en *loc* som används internt för att genomföra uppdelningen i förhandsgranskningspanelen."
+msgstr "Bör vara ett XPath-uttryck, till exempel ``//*[@id=\"split_here\"]``. Det kan också vara en *loc*, som används internt för att dela filer i förhandsgranskningspanelen."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/split.pydocstring
 #: of calibre.ebooks.oeb.polish.split.split:8
 msgid ""
 "If True the split occurs before the identified element otherwise after it."
-msgstr "Om True sker uppdelningen före det identifierade elementet, annars efter det."
+msgstr "Om värdet är True sker uppdelningen före det identifierade elementet, annars efter det."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/split.pydocstring
 #: of calibre.ebooks.oeb.polish.split.split:9
@@ -758,7 +804,7 @@ msgstr "Dela den angivna filen på flera platser (alla taggar som matchar det an
 #: of calibre.ebooks.oeb.polish.split.multisplit:5
 msgid ""
 "If True the splits occur before the identified element otherwise after it."
-msgstr "Om True sker uppdelningarna före det identifierade elementet, annars efter det."
+msgstr "Om värdet är True sker uppdelningarna före det identifierade elementet, annars efter det."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/split.pydocstring
 #: of calibre.ebooks.oeb.polish.split.merge:1
@@ -814,10 +860,11 @@ msgstr "Ett valfritt anropbart objekt som tar ett enda argument. Det anropas med
 msgid ""
 "None or a dictionary that controls how the cover is set. The dictionary can "
 "have entries: **keep_aspect**: True or False  (Preserve aspect ratio of "
-"covers in EPUB) **no_svg**: True or False  (Use an SVG cover wrapper in the "
-"EPUB titlepage) **existing**: True or False  (``cover_path`` refers to an "
-"existing image in the book)"
-msgstr "None eller en ordbok som styr hur omslaget anges. Ordboken kan innehålla följande poster: **keep_aspect**: True eller False (bevara omslagets proportioner i EPUB), **no_svg**: True eller False (använd en SVG-omslutning för omslaget på EPUB-titelsidan), **existing**: True eller False (``cover_path`` hänvisar till en befintlig bild i boken)."
+"covers in EPUB) **no_svg**: True or False  (If True, use a HTML img element "
+"for the cover in the EPUB titlepage, otherwise wrap the cover image in SVG) "
+"**existing**: True or False  (``cover_path`` refers to an existing image in "
+"the book)"
+msgstr "None eller en ordbok som styr hur omslaget anges. Ordboken kan innehålla följande poster: **keep_aspect**: True eller False (bevara omslagets proportioner i EPUB), **no_svg**: True eller False (om värdet är True används ett img-element i HTML för omslaget på EPUB-bokens titelsida, annars bäddas omslagsbilden in i SVG), **existing**: True eller False (``cover_path`` hänvisar till en befintlig bild i boken)."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/cover.pydocstring
 #: of calibre.ebooks.oeb.polish.cover.mark_as_cover:1
@@ -832,7 +879,7 @@ msgstr "Markera den angivna HTML-filen som titelsidan för EPUB:en."
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/cover.pydocstring
 #: of calibre.ebooks.oeb.polish.cover.mark_as_titlepage:3
 msgid "If True the HTML file is moved to the start of the spine"
-msgstr "Om True flyttas HTML-filen till början av läsordningen"
+msgstr "Om värdet är True flyttas HTML-filen till början av läsordningen"
 
 #: ../../../__w/calibre/calibre/manual/polish.rst:126
 msgid "Working with CSS"
@@ -866,23 +913,23 @@ msgstr "Ett valfritt anropbart objekt som tar ett enda argument. Det anropas med
 msgid ""
 "If True, class attributes in the HTML that do not match any CSS rules are "
 "also removed."
-msgstr "Om True tas klassattribut i HTML som inte matchar några CSS-regler också bort."
+msgstr "Om värdet är True tas klassattribut i HTML som inte matchar några CSS-regler också bort."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/css.pydocstring
 #: of calibre.ebooks.oeb.polish.css.remove_unused_css:5
 msgid "If True, rules with identical selectors are merged."
-msgstr "Om True slås regler med identiska väljare samman."
+msgstr "Om värdet är True slås regler med identiska väljare samman."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/css.pydocstring
 #: of calibre.ebooks.oeb.polish.css.remove_unused_css:6
 msgid "If True, rules with identical properties are merged."
-msgstr "Om True slås regler med identiska egenskaper samman."
+msgstr "Om värdet är True slås regler med identiska egenskaper samman."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/css.pydocstring
 #: of calibre.ebooks.oeb.polish.css.remove_unused_css:7
 msgid ""
 "If True, stylesheets that are not referenced by any content are removed"
-msgstr "Om True tas stilmallar som inget innehåll refererar till bort"
+msgstr "Om värdet är True tas alla stilmallar utan hänvisningar från innehållet bort"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/css.pydocstring
 #: of calibre.ebooks.oeb.polish.css.filter_css:1
@@ -928,12 +975,14 @@ msgstr "Skapa innehållsförteckning från filer i boken."
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/toc.pydocstring
 #: of calibre.ebooks.oeb.polish.toc.create_inline_toc:1
 msgid ""
-"Create an inline (HTML) Table of Contents from an existing NCX Table of "
-"Contents."
-msgstr "Skapa en inbäddad innehållsförteckning (HTML) från en befintlig NCX-innehållsförteckning."
+"Create an inline (HTML) Table of Contents from the existing Table of "
+"Contents of the book. For EPUB 2 books, this is the NCX. For EPUB 3 books, "
+"the navigation document is used, falling back to the NCX if the navigation "
+"document has no entries."
+msgstr "Skapa en inbäddad innehållsförteckning i HTML från bokens befintliga innehållsförteckning. För EPUB 2-böcker används NCX-filen. För EPUB 3-böcker används navigeringsdokumentet. Om det saknar poster används NCX-filen i stället."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/toc.pydocstring
-#: of calibre.ebooks.oeb.polish.toc.create_inline_toc:3
+#: of calibre.ebooks.oeb.polish.toc.create_inline_toc:6
 msgid "The title for this table of contents."
 msgstr "Titel för denna innehållsförteckning."
 
@@ -988,12 +1037,12 @@ msgstr "Ange ett unikt namn som kommer att användas som nyckel"
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/plugin.pydocstring
 #: of calibre.gui2.tweak_book.plugin.Tool.allowed_in_toolbar:1
 msgid "If True the user can choose to place this tool in the plugins toolbar"
-msgstr "Om True kan användaren välja att placera verktyget i verktygsfältet för insticksmoduler"
+msgstr "Om värdet är True kan användaren välja att placera verktyget i verktygsfältet för insticksmoduler"
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/plugin.pydocstring
 #: of calibre.gui2.tweak_book.plugin.Tool.allowed_in_menu:1
 msgid "If True the user can choose to place this tool in the plugins menu"
-msgstr "Om True kan användaren välja att placera verktyget i menyn för insticksmoduler"
+msgstr "Om värdet är True kan användaren välja att placera verktyget i menyn för insticksmoduler"
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/plugin.pydocstring
 #: of calibre.gui2.tweak_book.plugin.Tool.toolbar_button_popup_mode:1
@@ -1080,7 +1129,7 @@ msgid ""
 msgstr "Skapa en QAction som kommer att läggas till antingen i insticksmodulsverktygsfältet eller insticksmodulsmenyn beroende på ``for_toolbar``. Till exempel::"
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/plugin.pydocstring
-#: of calibre.gui2.tweak_book.plugin.Tool.create_action:19
+#: of calibre.gui2.tweak_book.plugin.Tool.create_action:20
 msgid "Method :meth:`register_shortcut`."
 msgstr "Metod :meth:`register_shortcut`."
 
@@ -1112,7 +1161,7 @@ msgstr "Uppdatera alla komponenter i användargränssnittet så att de återspeg
 msgid ""
 "If True, the book will be marked as modified, so the user will be prompted "
 "to save it when quitting."
-msgstr "Om True kommer boken att markeras som ändrad, så användaren kommer att uppmanas att spara den vid avslutning."
+msgstr "Om värdet är True markeras boken som ändrad. Användaren uppmanas då att spara den när programmet avslutas."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/boss.pydocstring
 #: of calibre.gui2.tweak_book.boss.Boss.close_editor:1
@@ -1142,12 +1191,15 @@ msgstr "Öppna filen som anges med name i en redigerare"
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/boss.pydocstring
 #: of calibre.gui2.tweak_book.boss.Boss.edit_file:3
 msgid ""
-"The media type of the file, for example, ``'text/html'``. If not specified "
-"it is guessed from the file extension."
-msgstr "Filens medietyp, till exempel ``'text/html'``. Om den inte anges härleds den från filändelsen."
+"The editor syntax to use for the file, one of ``'html'``, ``'css'``, "
+"``'xml'``, ``'javascript'``, ``'text'`` or ``'raster_image'``. A media type,"
+" for example, ``'text/html'`` is also accepted and converted to the "
+"corresponding syntax. If not specified it is guessed from the file "
+"extension."
+msgstr "Den syntax som redigeraren ska använda för filen. Ange något av värdena ``'html'``, ``'css'``, ``'xml'``, ``'javascript'``, ``'text'`` eller ``'raster_image'``. Du kan också ange en medietyp, till exempel ``'text/html'``, som då omvandlas till motsvarande syntax. Om ingen syntax anges härleds den från filändelsen."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/boss.pydocstring
-#: of calibre.gui2.tweak_book.boss.Boss.edit_file:4
+#: of calibre.gui2.tweak_book.boss.Boss.edit_file:7
 msgid "A template to initialize the opened editor with"
 msgstr "En mall för att initiera den öppnade redigeraren med"
 
@@ -1192,7 +1244,7 @@ msgstr "Visa ändringarna i boken från dess senaste kontrollpunktstillstånd"
 msgid ""
 "If True the diff dialog will have a button to allow the user to revert all "
 "changes"
-msgstr "Om True kommer skillnadsdialogrutan att ha en knapp som låter användaren återställa alla ändringar"
+msgstr "Om värdet är True finns det en knapp i dialogrutan som visar skillnaderna så att användaren kan ångra alla ändringar"
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/boss.pydocstring
 #: of calibre.gui2.tweak_book.boss.Boss.show_current_diff:4

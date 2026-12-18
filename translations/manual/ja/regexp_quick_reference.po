@@ -12,9 +12,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: calibre 9.18.0\n"
+"Project-Id-Version: calibre 9.20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-12 07:53+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2017-12-15 03:02+0000\n"
 "Last-Translator: akihiko tanae (tanaeakihiko), 2026\n"
 "Language-Team: Japanese (https://app.transifex.com/calibre/teams/19337/ja/)\n"
@@ -54,14 +54,14 @@ msgid "Examples:"
 msgstr "例:"
 
 #: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:21
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:52
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:241
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:271
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:54
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:265
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:295
 msgid "**Representation**"
 msgstr "**表現**"
 
 #: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:21
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:52
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:54
 msgid "**Class**"
 msgstr "**クラス**"
 
@@ -129,144 +129,159 @@ msgstr "すべての文字 (外国のアクセント文字を含む)。クラス
 msgid "Example::"
 msgstr "例::"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:49
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:51
 msgid "Shorthand character classes"
 msgstr "文字クラスの略記法"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:55
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:57
 msgid "``\\d``"
 msgstr "``\\d``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:55
-msgid "A digit (same as ``[0-9]``)"
-msgstr "10 進数字 (``[0-9]`` と同等)"
-
 #: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:57
+msgid "A Unicode decimal digit. Use ``[0-9]`` to match only ASCII digits"
+msgstr "Unicode の 10 進数字。ASCII の数字だけにマッチさせるには ``[0-9]`` を使用"
+
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:59
 msgid "``\\D``"
 msgstr "``\\D``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:57
-msgid "Any non-numeric character (same as ``[^0-9]``)"
-msgstr "非 10 進数字 (``[^0-9]`` と同等)"
-
 #: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:59
+msgid "Any character that is not a Unicode decimal digit"
+msgstr "Unicode の 10 進数字以外の文字"
+
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:61
 msgid "``\\w``"
 msgstr "``\\w``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:59
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:61
 msgid ""
-"An alphanumeric character (``[a-zA-Z0-9]``) including characters with accent"
-" mark and ligatures"
-msgstr "単語構成文字 (``[a-zA-Z0-9]``) アクセント記号や合字を含む"
+"A Unicode word character, including letters, decimal digits, combining marks"
+" and connector punctuation such as the underscore. Use ``[a-zA-Z0-9_]`` to "
+"match only ASCII word characters"
+msgstr ""
+"Unicode の単語構成文字。あらゆる文字体系の文字、10 進数字、結合文字、アンダースコアなどの連結句読点を含みます。ASCII "
+"の単語構成文字だけにマッチさせるには ``[a-zA-Z0-9_]`` を使用"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:62
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:65
 msgid "``\\W``"
 msgstr "``\\W``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:62
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:65
 msgid "Any “non-word” character"
 msgstr "非単語構成文字"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:64
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:67
 msgid "``\\s``"
 msgstr "``\\s``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:64
-msgid "Space, non-breaking space, tab, carriage return"
-msgstr "空白、ノンブレークスペース、タブ、改行"
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:67
+msgid ""
+"Any whitespace character, including space, non-breaking space, tab, carriage"
+" return and line feed (newline)"
+msgstr "スペース、ノンブレークスペース、タブ、復帰、改行を含む、すべての空白文字"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:66
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:70
 msgid "``\\S``"
 msgstr "``\\S``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:66
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:70
 msgid "Any “non-whitespace” character"
 msgstr "非空白文字"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:68
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:72
+msgid "``\\h``"
+msgstr "``\\h``"
+
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:72
+msgid ""
+"Horizontal whitespace, such as space, non-breaking space and tab, but not "
+"line breaks. Useful to replace spaces while preserving line breaks"
+msgstr "スペース、ノンブレークスペース、タブなどの水平方向の空白文字。改行は含みません。改行を残したままスペースを置換するのに便利です"
+
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:75
 msgid "``.``"
 msgstr "``.``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:68
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:75
 msgid ""
 "Any character except newline. Use the “dot all” checkbox or the ``(?s)`` "
 "regexp modifier to include the newline character."
 msgstr ""
 "改行を除いた任意の文字。改行文字を含めるには「DOT ALL」のチェックボックスを使用するか、正規表現修飾子 ``(?s)`` を使用してください。"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:73
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:80
 msgid "The quantifiers"
 msgstr "量指定子"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:76
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:83
 msgid "**Quantifier**"
 msgstr "**量指定子**"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:76
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:83
 msgid "**Number of occurrences of the expression preceding the quantifier**"
 msgstr "**量指定子の前に置かれる式の出現回数**"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:79
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:86
 msgid "``?``"
 msgstr "``?``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:79
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:86
 msgid "0 or 1 occurrence of the expression. Same as ``{0,1}``"
 msgstr "expression の 0 回または 1 回の出現。``{0,1}`` と同等"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:81
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:88
 msgid "``+``"
 msgstr "``+``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:81
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:88
 msgid "1 or more occurrences of the expression. Same as ``{1,}``"
 msgstr "expression の 1 回以上の出現。``{1,}`` と同等"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:83
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:90
 msgid "``*``"
 msgstr "``*``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:83
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:90
 msgid "0, 1 or more occurrences of the expression. Same as ``{0,}``"
 msgstr "expression の 0 回以上の出現。``{0,}`` と同等"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:85
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:92
 msgid "``{n}``"
 msgstr "``{n}``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:85
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:92
 msgid "Exactly n occurrences of the expression"
 msgstr "expression のちょうど n 回の出現"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:87
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:94
 msgid "``{min,max}``"
 msgstr "``{min,max}``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:87
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:94
 msgid "Number of occurrences between the minimum and maximum values included"
 msgstr "出現の回数が min 以上 max 以下"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:89
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:96
 msgid "``{min,}``"
 msgstr "``{min,}``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:89
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:96
 msgid "Number of occurrences between the minimum value included and infinity"
 msgstr "出現の回数が min 以上 (上限なし)"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:91
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:98
 msgid "``{,max}``"
 msgstr "``{,max}``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:91
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:98
 msgid "Number of occurrences between 0 and the maximum value included"
 msgstr "出現の回数が 0 以上 max 以下"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:97
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:104
 msgid "Greed"
 msgstr "貪欲"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:99
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:106
 msgid ""
 "By default, with quantifiers, the regular expression engine is greedy: it "
 "extends the selection as much as possible. This often causes surprises, at "
@@ -276,45 +291,44 @@ msgstr ""
 "デフォルトでは、量指定子を使用したときに、正規表現エンジンは貪欲です。つまり選択範囲を可能な限り広げます。最初のうちは、しばしばびっくりするような結果になります。量指定子の後ろに"
 " ``?`` をつけると、怠惰になります。同じ式の中に 2 つを同時に入れることは避けてください。予測できない結果となる可能性があります。"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:104
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:111
 msgid ""
 "Beware of nesting quantifiers, for example, the pattern ``(a*)*``, as it "
 "exponentially increases processing time."
 msgstr ""
 "量指定子を入れ子にしないよう気を付けてください。たとえばパターン ``(a*)*`` のような使い方をすると、処理時間が指数関数的に増加してしまいます。"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:108
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:115
 msgid "Alternation"
 msgstr "選択子"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:110
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:117
 msgid ""
 "The ``|`` character in a regular expression is a logical ``OR``. It means "
 "that either the preceding or the following expression can match."
 msgstr "正規表現の中の ``|`` 文字は、論理 ``OR`` です。これは前の式または後ろの式のいずれかがマッチすればよいという意味になります。"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:114
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:121
 msgid "Exclusion"
 msgstr "除外"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:116
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:123
 msgid "Method 1"
 msgstr "方法 1"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:118
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:125
 msgid "``pattern_to_exclude(*SKIP)(*FAIL)|pattern_to_select``"
 msgstr "``pattern_to_exclude(*SKIP)(*FAIL)|pattern_to_select``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:120
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:127
 msgid "Example:"
 msgstr "例:"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:122
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:129
 msgid "``\"Blabla\"(*SKIP)(*FAIL)|Blabla``"
 msgstr "``\"Blabla\"(*SKIP)(*FAIL)|Blabla``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:124
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:132
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:131
 msgid ""
 "selects Blabla, in the strings Blabla or \"Blabla or Blabla\", but not in "
 "\"Blabla\"."
@@ -322,62 +336,81 @@ msgstr ""
 "これは Blabla または \"Blabla or Blabla\" の文字列中の Blabla を選択しますが、\"Blabla\" "
 "では選択しません。"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:126
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:133
 msgid "Method 2"
 msgstr "方法 2"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:128
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:135
 msgid "``pattern_to_exclude\\K|(pattern_to_select)``"
 msgstr "``pattern_to_exclude\\K|(pattern_to_select)``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:130
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:137
 msgid "``\"Blabla\"\\K|(Blabla)``"
 msgstr "``\"Blabla\"\\K|(Blabla)``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:135
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:139
+msgid ""
+"captures Blabla, in the strings Blabla or \"Blabla or Blabla\", but not in "
+"\"Blabla\". Note that, unlike Method 1, the first alternative still produces"
+" a match: ``\\K`` resets the start of the match to its end, leaving an empty"
+" match right after the excluded text. So this method is not suitable for "
+"replacing text. For example, using :guilabel:`Replace all` with ``X`` on the"
+" text ``\"Blabla\" Blabla`` gives ``\"Blabla\"X X`` rather than ``\"Blabla\""
+" X``. Use Method 1 to exclude text from replacement."
+msgstr ""
+"これは Blabla または \"Blabla or Blabla\" の文字列中の Blabla をキャプチャしますが、\"Blabla\" "
+"ではキャプチャしません。なお、方法 1 とは異なり、最初の選択肢でもマッチは生じます。``\\K`` "
+"はマッチの開始位置をその終わりにリセットするため、除外したテキストの直後に空のマッチが残ります。そのため、この方法はテキストの置換には向いていません。たとえば、テキスト"
+" ``\"Blabla\" Blabla`` に ``X`` で :guilabel:`すべて置換` を使うと、``\"Blabla\" X`` "
+"ではなく ``\"Blabla\"X X`` になります。置換からテキストを除外するには方法 1 を使ってください。"
+
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:148
 msgid "Anchors"
 msgstr "アンカー"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:137
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:150
 msgid ""
 "An anchor is a way to match a logical location in a string, rather than a "
 "character. The most useful anchors for text processing are:"
 msgstr "アンカーは、文字ではなく、文字列の論理的な位置にマッチさせる方法です。テキスト処理に最も役立つアンカーは次のものです:"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:140
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:153
 msgid "``\\b``"
 msgstr "``\\b``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:141
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:154
 msgid ""
-"Designates a word boundary, i.e. a transition from space to non-space "
-"character. For example, you can use ``\\bsurd`` to match ``the surd`` but "
-"not ``absurd``."
+"Designates a word boundary, i.e. a transition between a word character (see "
+"``\\w`` above) and a non-word character such as a space or punctuation, "
+"without consuming any character. For example, you can use ``\\bsurd`` to "
+"match ``the surd`` or ``(surd)`` but not ``absurd``. To require a preceding "
+"whitespace character, use ``(?<=\\s)surd``."
 msgstr ""
-"単語の区切り、すなわち空白から非空白への遷移。たとえば ``\\bsurd`` は ``the surd`` にマッチしますが ``absurd`` "
-"にはマッチしません。"
+"単語の区切り、すなわち単語構成文字 (上記の ``\\w`` を参照) と、空白や句読点などの非単語構成文字との間の遷移で、文字は消費しません。たとえば"
+" ``\\bsurd`` は ``the surd`` や ``(surd)`` にマッチしますが ``absurd`` "
+"にはマッチしません。前に空白文字があることを必須にするには ``(?<=\\s)surd`` を使用します。"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:145
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:160
 msgid "``^``"
 msgstr "``^``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:146
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:161
 msgid "Matches the start of a line (in multi-line mode, which is the default)"
 msgstr "行の先頭にマッチ (複数行モードの場合。デフォルトは複数行モード)"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:149
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:164
 msgid "``$``"
 msgstr "``$``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:150
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:165
 msgid "Matches the end of a line (in multi-line mode, which is the default)"
 msgstr "行の末尾にマッチ (複数行モードの場合。デフォルトは複数行モード)"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:152
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:167
 msgid "``\\K``"
 msgstr "``\\K``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:153
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:168
 msgid ""
 "Resets the start position of the selection to its position in the pattern. "
 "Some regexp engines (but not calibre) do not allow lookbehind of variable "
@@ -389,15 +422,15 @@ msgstr ""
 "特に量指定子を指定した場合に、可変長の後読みが許されていません。このようなエンジンで ``\\K`` "
 "が利用できる場合には、可変長の肯定後読みと同等のものを書くことによってこの制限を取り除けます。"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:160
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:175
 msgid "Groups"
 msgstr "グループ"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:162
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:177
 msgid "``(expression)``"
 msgstr "``(expression)``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:163
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:178
 msgid ""
 "Capturing group, which stores the selection and can be recalled later in the"
 " *search* or *replace* patterns with ``\\n``, where ``n`` is the sequence "
@@ -406,19 +439,19 @@ msgstr ""
 "グループをキャプチャします。グループには選択範囲が格納され、後で *検索* や *置換* のパターンとして ``\\n`` で参照できます。``n`` "
 "はキャプチャグループの連番 (読む順に 1 から数えます) です"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:167
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:182
 msgid "``(?:expression)``"
 msgstr "``(?:expression)``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:168
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:183
 msgid "Group that does not capture the selection"
 msgstr "選択範囲をキャプチャしないグループ化"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:170
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:185
 msgid "``(?>expression)``"
 msgstr "``(?>expression)``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:171
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:186
 msgid ""
 "Atomic Group: As soon as the expression is satisfied, the regexp engine "
 "passes, and if the rest of the pattern fails, it will not backtrack to try "
@@ -427,21 +460,21 @@ msgstr ""
 "アトミックグループ: expression が満たされたら即座に正規表現エンジンが処理を抜け、もし残りのパターンが失敗した場合には、その "
 "expression の他の組み合わせを試すためのバックトラッキングを行いません。アトミックグループはキャプチャしません。"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:176
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:191
 msgid "``(?|expression)``"
 msgstr "``(?|expression)``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:177
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:192
 msgid ""
 "Branch reset group: the branches of the alternations included in the "
 "expression share the same group numbers"
 msgstr "ブランチリセットグループ: expression に含まれる代替のブランチが同じグループ番号を共有します"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:180
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:195
 msgid "``(?<name>expression)``"
 msgstr "``(?<name>expression)``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:181
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:196
 msgid ""
 "Group named “name”. The selection can be recalled later in the *search* "
 "pattern by ``(?P=name)`` and in the *replace* by ``\\g<name>``. Two "
@@ -450,52 +483,52 @@ msgstr ""
 "“name” という名前のグループ。選択範囲は後で *検索* パターンからは ``(?P=name)`` として、 *置換* では "
 "``\\g<name>`` として呼び出すことができます。2 つの別のグループが同じ名前を使用できます。"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:187
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:202
 msgid "Lookarounds"
 msgstr "前後読み"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:190
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:205
 msgid "**Lookaround**"
 msgstr "**前後読み**"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:190
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:241
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:205
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:265
 msgid "**Meaning**"
 msgstr "**意味**"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:193
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:208
 msgid "``?=``"
 msgstr "``?=``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:193
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:208
 msgid "Positive lookahead (to be placed after the selection)"
 msgstr "肯定先読み (選択部分の後ろの位置)"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:196
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:211
 msgid "``?!``"
 msgstr "``?!``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:196
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:211
 msgid "Negative lookahead (to be placed after the selection)"
 msgstr "否定先読み (選択部分の後ろの位置)"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:199
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:214
 msgid "``?<=``"
 msgstr "``?<=``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:199
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:214
 msgid "Positive lookbehind (to be placed before the selection)"
 msgstr "肯定後読み (選択部分の前の位置)"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:202
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:217
 msgid "``?<!``"
 msgstr "``?<!``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:202
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:217
 msgid "Negative lookbehind (to be placed before the selection)"
 msgstr "否定後読み (選択部分の前の位置)"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:206
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:221
 msgid ""
 "Lookaheads and lookbehinds do not consume characters, they are zero length "
 "and do not capture. They are atomic groups: as soon as the assertion is "
@@ -504,7 +537,7 @@ msgid ""
 msgstr ""
 "先読みと後読みは文字を消費せず、長さゼロでキャプチャされません。どちらもアトミックグループです。条件が満たされると即座に正規表現エンジンは処理を抜け、もし残りのパターンが失敗した場合には、前後読みの内側で他の組み合わせを試すためのバックトラッキングを行いません。"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:211
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:226
 msgid ""
 "When looking for multiple matches in a string, at the starting position of "
 "each match attempt, a lookbehind can inspect the characters before the "
@@ -513,16 +546,23 @@ msgid ""
 "other hand, ``\\d\\K\\d`` can only select 2, because the starting position "
 "after the first selection is immediately before 3, and there are not enough "
 "digits for a second match. Similarly, ``\\d(\\d)`` only captures 2. In "
-"calibre's regexp engine practice, the positive lookbehind behaves in the "
-"same way, and selects only 2, contrary to theory."
+"practice, in the calibre editor, successive forward :guilabel:`Find` "
+"operations with the positive lookbehind select only 2. However, when the "
+"full text is searched at once, as with :guilabel:`Count` or "
+":guilabel:`Replace all`, the lookbehind matches both 2 and 3, as in theory. "
+"For example, replacing all matches of ``(?<=\\d)\\d`` with X gives 1XX, "
+"while doing the same with ``\\d\\K\\d`` gives 1X3."
 msgstr ""
 "文字列の中で複数のマッチを検索するとき、それぞれのマッチを試行する最初の位置で、後読みは現在の位置の前にある文字を検査できます。したがって 123 "
 "という文字列で、``(?<=\\d)\\d`` というパターン (前に数字がついている数字) は、理論的には 2 と 3 "
 "を選択するはずです。一方、``\\d\\K\\d`` は 2 しか選択できません。なぜなら最初の選択の後の開始位置は 3 の直前であり、2 "
-"番目のマッチに十分な長さの数字がないためです。同様に、``\\d(\\d)`` は 2 しかキャプチャしません。calibre "
-"の正規表現エンジンのやり方では、肯定後読みも同じように動作し、理論に反して 2 しか選択しません。"
+"番目のマッチに十分な長さの数字がないためです。同様に、``\\d(\\d)`` は 2 しかキャプチャしません。実際には、calibre のエディタで "
+":guilabel:`検索` を前方に繰り返し実行すると、肯定後読みは 2 しか選択しません。ただし、:guilabel:`カウント` や "
+":guilabel:`すべて置換` のようにテキスト全体を一度に検索する場合は、理論どおり 2 と 3 "
+"の両方にマッチします。たとえば、``(?<=\\d)\\d`` に一致するものをすべて X に置換すると 1XX "
+"になりますが、``\\d\\K\\d`` で同じことを行うと 1X3 になります。"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:221
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:240
 msgid ""
 "Groups can be placed inside lookarounds, but capture is rarely useful. "
 "Nevertheless, if it is useful, it will be necessary to be very careful in "
@@ -534,48 +574,61 @@ msgstr ""
 "前後読みの内側にグループを配置することも可能ですが、キャプチャが役に立つことは滅多にありません。それでももし有用である場合には、後読みの中での量指定子の使用にはとても慎重になるべきです。貪欲さとバックトラックがないことが重なって、びっくりするようなキャプチャになることがあります。このような理由から、肯定後読みのキャプチャグループの中に量指定子"
 " (さらに悪いことには複数の量指定子) がある場合には、肯定後読みではなく ``\\K`` を使用してください。"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:228
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:247
 msgid "Example of negative lookahead:"
 msgstr "否定先読みの例:"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:230
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:249
 msgid "``(?![^<>{}]*[>}])``"
 msgstr "``(?![^<>{}]*[>}])``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:232
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:251
 msgid ""
-"Placed at the end of the pattern prevents selecting within a tag or a style "
-"embedded in the file."
-msgstr "パターンの最後に配置すると、ファイルに埋め込まれたタグまたはスタイル内での選択が抑止されます。"
+"Placed at the end of the pattern, it tries to prevent selecting within a tag"
+" or a style embedded in the file. Note that this is only a heuristic: an "
+"opening curly brace stops the lookahead before it reaches the closing "
+"delimiter. For example, with ``red(?![^<>{}]*[>}])``, the word ``red`` is "
+"still matched in the CSS selector ``.red { font-weight: bold; }`` and in the"
+" attribute of ``<p title=\"red {sample}\">``. So check the matches before "
+"using :guilabel:`Replace all` on a whole file. To replace words only in "
+"prose, you can mark the text to search in, and search only within the "
+":guilabel:`Marked text`."
+msgstr ""
+"パターンの最後に配置すると、ファイルに埋め込まれたタグまたはスタイル内での選択を防ごうとします。ただし、これは経験則にすぎないことに注意してください。開き波カッコがあると、先読みは閉じ区切りに達する前に止まります。たとえば"
+" ``red(?![^<>{}]*[>}])`` では、CSS セレクター ``.red { font-weight: bold; }`` や ``<p"
+" title=\"red {sample}\">`` の属性の中の ``red`` はマッチしてしまいます。そのため、ファイル全体で "
+":guilabel:`すべて置換` "
+"を使う前にマッチを確認してください。地の文の単語だけを置換するには、検索するテキストをマークし、:guilabel:`マーク中のテキスト` "
+"の中だけを検索します。"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:234
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:258
 msgid ""
 "Whenever possible, it is always better to \"anchor\" the lookarounds, to "
 "reduce the number of steps necessary to obtain the result."
 msgstr "可能な限り、結果を得るのに必要なステップ数を減らすために、前後読みを「アンカー」する方がよいでしょう。"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:238
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:262
 msgid "Recursion"
 msgstr "再帰"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:244
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:268
 msgid "``(?R)``"
 msgstr "``(?R)``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:244
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:268
 msgid "Recursion of the entire pattern"
 msgstr "パターン全体の再帰"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:247
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:271
 msgid "``(?1)``"
 msgstr "``(?1)``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:247
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:271
 msgid ""
 "Recursion of the only pattern of the numbered capturing group, here group 1"
 msgstr "番号で指定されたキャプチャグループのパターンのみの再帰。ここではグループ 1"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:251
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:275
 msgid ""
 "Recursion is calling oneself. This is useful for balanced queries, such as "
 "quoted strings, which can contain embedded quoted strings. Thus, if during "
@@ -585,63 +638,63 @@ msgid ""
 msgstr ""
 "再帰とは自分自身を呼び出すことです。これは均衡のあるクエリで役に立ちます。たとえば引用符で囲まれた文字列を埋めこむことのできる引用符つきの文字列などです。このように、二重引用符に囲まれた文字列の処理中に、二重引用符で囲まれた新しい文字列に当たってしまったとき、どうすればよいかもうお分かりでしょうが、自分自身を呼び出すのです。そうするとこのようなパターンになります::"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:259
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:283
 msgid ""
 "To select a string between double quotation marks without stopping on an "
 "embedded string::"
 msgstr "二重引用符で囲まれた文字列を、その中に埋めこまれた文字列で止まらずに選択するには、次のようにします::"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:263
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:287
 msgid ""
 "This template can also be used to modify pairs of tags that can be embedded,"
 " such as ``<div>`` tags."
 msgstr "このテンプレートは、入れ子にできる一組みのタグ、たとえば ``<div>`` タグの変更にも使用できます。"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:268
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:292
 msgid "Special characters"
 msgstr "特殊文字"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:271
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:295
 msgid "**Character**"
 msgstr "**文字**"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:274
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:298
 msgid "``\\t``"
 msgstr "``\\t``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:274
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:298
 msgid "tabulation"
 msgstr "タブ文字"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:277
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:301
 msgid "``\\n``"
 msgstr "``\\n``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:277
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:301
 msgid "line break"
 msgstr "改行"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:280
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:304
 msgid "``\\x20``"
 msgstr "``\\x20``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:280
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:304
 msgid "(breakable) space"
 msgstr "(改行可能な) 空白文字"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:283
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:307
 msgid "``\\xa0``"
 msgstr "``\\xa0``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:283
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:307
 msgid "no-break space"
 msgstr "ノンブレークスペース"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:288
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:312
 msgid "Meta-characters"
 msgstr "メタ文字"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:290
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:314
 msgid ""
 "Meta-characters are those that have a special meaning for the regexp engine."
 " Of these, twelve must be preceded by an escape character, the backslash "
@@ -652,13 +705,22 @@ msgstr ""
 "個の文字は、特殊文字として使用せずに通常の文字として扱うためには前にエスケープ文字、すなわちバックスラッシュ (``\\``) "
 "をつける必要があります::"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:296
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:320
 msgid ""
 "Seven other meta-characters do not need to be preceded by a backslash (but "
 "can be without any other consequence)::"
 msgstr "残りの 7 個のメタ文字はバックスラッシュを前に付ける必要はありません (付けても特に影響はありません)::"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:302
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:325
+msgid ""
+"The exception is when curly braces form a repetition count. In ``x{2}``, the"
+" braces specify a repetition count and the pattern matches ``xx``. To search"
+" for the literal text ``x{2}``, use ``x\\{2\\}``."
+msgstr ""
+"例外は、波カッコが繰り返し回数を表す場合です。``x{2}`` では波カッコは繰り返し回数を指定し、パターンは ``xx`` "
+"にマッチします。文字どおりのテキスト ``x{2}`` を検索するには ``x\\{2\\}`` を使います。"
+
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:330
 msgid ""
 "Special characters lose their status if they are used inside a class "
 "(between brackets ``[]``). The closing bracket and the dash have a special "
@@ -668,13 +730,13 @@ msgstr ""
 "特殊文字はクラス内 (角カッコ ``[]`` の内側) "
 "では特殊文字ではなくなります。閉じカッコとダッシュはクラス内で特殊文字となります。クラスの外側では、ダッシュは単なる文字となりますが、閉じカッコはメタ文字のままです。"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:307
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:335
 msgid ""
 "The slash (/) and the number sign (or hash character) (#) are not meta-"
 "characters, they don’t need to be escaped."
 msgstr "スラッシュ (/) および 番号記号 (またはハッシュ文字) (#) はメタ文字ではないため、エスケープする必要はありません。"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:310
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:338
 msgid ""
 "In some tools, like regex101.com with the Python engine, double quotes have "
 "the special status of separator, and must be escaped, or the options "
@@ -684,23 +746,23 @@ msgstr ""
 "のような一部のツールでは、二重引用符は特別な意味を持つ区切り文字のため、エスケープするかオプションを変更する必要があります。calibre "
 "のエディタでは、その必要はありません。"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:315
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:343
 msgid "Modes"
 msgstr "モード"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:317
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:345
 msgid "``(?s)``"
 msgstr "``(?s)``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:318
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:346
 msgid "Causes the dot (``.``) to match newline characters as well"
 msgstr "ドット (``.``) に改行文字もマッチさせます"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:320
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:348
 msgid "``(?m)``"
 msgstr "``(?m)``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:321
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:349
 msgid ""
 "Makes the ``^`` and ``$`` anchors match the start and end of lines instead "
 "of the start and end of the entire string."

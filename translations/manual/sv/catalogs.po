@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-16 15:05+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:34+0000\n"
 "Last-Translator: Jonatan Nyberg, 2026\n"
 "Language-Team: Swedish (http://app.transifex.com/calibre/calibre/language/sv/)\n"
@@ -45,8 +45,8 @@ msgid ""
 "criteria in the main window. With a single book selected, all books in your "
 "library will be candidates for inclusion in the generated catalog. "
 "Individual books may be excluded by various criteria; see the "
-":ref:`excluded_genres` section below for more information."
-msgstr "Om du vill katalogisera *hela* biblioteket tar du bort alla sök- och filtreringsvillkor i huvudfönstret. När en enda bok är markerad kan alla böcker i biblioteket tas med i den skapade katalogen. Enskilda böcker kan uteslutas utifrån olika villkor; se avsnittet :ref:`excluded_genres` nedan för mer information."
+":ref:`excluded_books` section below for more information."
+msgstr "Om du vill katalogisera *hela* biblioteket tar du bort alla sök- och filtreringsvillkor i huvudfönstret. När en enda bok är markerad kan alla böcker i biblioteket tas med i katalogen. Enskilda böcker kan uteslutas utifrån olika villkor. Läs mer i avsnittet :ref:`excluded_books` nedan."
 
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:17
 msgid ""
@@ -93,9 +93,12 @@ msgstr "Katalog: alternativ för automatisk överföring till enhet"
 
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:34
 msgid ""
-"Enabling :guilabel:`Send catalog to device automatically` will download the "
-"generated catalog to a connected device upon completion."
-msgstr "Om du aktiverar :guilabel:`Överför katalog till enhet automatiskt` överförs katalogen till en ansluten enhet när den är färdig."
+"Enabling :guilabel:`Send catalog to device automatically` will send the "
+"generated catalog to a connected device upon completion, or the next time "
+"you connect a device. This requires :guilabel:`Add catalog to library` to "
+"also be enabled. If :guilabel:`Add catalog to library` is disabled, calibre "
+"asks where to save the catalog and does not send it to the device."
+msgstr "Om du aktiverar :guilabel:`Överför katalog till enhet automatiskt` överförs katalogen till en ansluten enhet så snart den är klar eller nästa gång du ansluter en enhet. Det kräver att även :guilabel:`Lägg till katalog i bibliotek` är aktiverat. Om :guilabel:`Lägg till katalog i bibliotek` är avaktiverat frågar calibre var du vill spara katalogen och överför den inte till enheten."
 
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:37
 msgid "Included sections"
@@ -135,10 +138,11 @@ msgstr ":guilabel:`Genrer` – enskilda genrer presenterade i en lista, sorterad
 
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:49
 msgid ""
-":guilabel:`Recently Added` - all books, sorted in reverse chronological "
-"order. List includes books added in the last 30 days, then a month-by-month "
-"listing of added books."
-msgstr ":guilabel:`Nyligen tillagda` – alla böcker, sorterade i omvänd kronologisk ordning. Listan visar först böcker som lagts till de senaste 30 dagarna, därefter tillagda böcker månad för månad."
+":guilabel:`Recently Added` - a list of books added in the last 30 days, "
+"newest first, followed by a month-by-month listing of all books, starting "
+"with the most recent month. Within each month, books are grouped by author. "
+"Recently added books appear in both lists."
+msgstr ":guilabel:`Nyligen tillagda` – en lista över böcker som lagts till de senaste 30 dagarna, med de senast tillagda först. Därefter listas alla böcker månad för månad med den senaste månaden först. Inom varje månad grupperas böckerna efter författare. Nyligen tillagda böcker finns med i båda listorna."
 
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:50
 msgid ""
@@ -200,19 +204,19 @@ msgid ""
 "are ignored."
 msgstr "Den första matchande regeln bestämmer prefixet. Inaktiverade eller ofullständiga regler ignoreras."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:72
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:74
 msgid "Excluded books"
 msgstr "Exkluderade böcker"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:74
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:76
 msgid "Excluded books in catalog"
 msgstr "Exkluderade böcker i katalogen"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:78
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:80
 msgid "Exclusion rules allow you to specify books that will not be cataloged."
 msgstr "Med exkluderingsregler kan du ange vilka böcker som inte ska katalogiseras."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:80
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:82
 msgid ""
 "The checkbox in the first column enables the rule. :guilabel:`Name` is a "
 "rule name that you provide. :guilabel:`Field` is either :guilabel:`Tags` or "
@@ -221,38 +225,47 @@ msgid ""
 "will be excluded from the generated catalog."
 msgstr "Kryssrutan i den första kolumnen aktiverar regeln. :guilabel:`Namn` är ett regelnamn som du anger. :guilabel:`Fält` är antingen :guilabel:`Taggar` eller en anpassad kolumn i biblioteket. :guilabel:`Värde` är det innehåll i :guilabel:`Fält` som ska matchas. När en exkluderingsregel är uppfylld utesluts boken från den skapade katalogen."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:82
-msgid "Two exclusion rules have been specified in the example above:"
-msgstr "Två exkluderingsregler har specificerats i exemplet ovan:"
-
 #: ../../../__w/calibre/calibre/manual/catalogs.rst:84
+msgid "Two exclusion rules have been specified in the example above:"
+msgstr "I exemplet ovan har två exkluderingsregler angetts."
+
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:86
 msgid ""
 "The :guilabel:`Catalogs` rule specifies that any book with a "
 ":guilabel:`Catalog` tag will be excluded from the generated catalog."
-msgstr ":guilabel:`Kataloger`-regeln anger att alla böcker med en :guilabel:`Katalog`-tagg kommer att exkluderas från den genererade katalogen."
+msgstr "Regeln :guilabel:`Kataloger` utesluter alla böcker som har taggen :guilabel:`Katalog` från den skapade katalogen."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:85
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:87
 msgid ""
 "The :guilabel:`Archived` Books rule specifies that any book with a value of "
 ":guilabel:`Archived` in the custom column :guilabel:`Status` will be "
 "excluded from the generated catalog."
-msgstr "Regeln :guilabel:`Arkiverade böcker` anger att varje bok med värdet :guilabel:`Arkiverad` i den anpassade kolumnen :guilabel:`Status` utesluts från den skapade katalogen."
+msgstr "Regeln :guilabel:`Arkiverade böcker` utesluter böcker med värdet :guilabel:`Archived` (arkiverad) i den anpassade kolumnen :guilabel:`Status` från den skapade katalogen."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:87
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:89
+msgid ""
+"For a custom column, :guilabel:`Value` is a case-insensitive regular "
+"expression that can match part of the value. For example, the pattern "
+"``Archived`` also matches ``Not archived``. To exclude only books whose "
+":guilabel:`Status` is exactly ``Archived``, use ``^Archived$`` as the "
+"pattern."
+msgstr "För en anpassad kolumn är :guilabel:`Värde` ett reguljärt uttryck som inte skiljer mellan stora och små bokstäver och som kan matcha en del av värdet. Mönstret ``Archived`` matchar till exempel även ``Not archived``. Om du bara vill utesluta böcker där :guilabel:`Status` är exakt ``Archived`` använder du mönstret ``^Archived$``."
+
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:91
 msgid ""
 "All rules are evaluated for every book. Disabled or incomplete rules are "
 "ignored."
 msgstr "Alla regler utvärderas för varje bok. Inaktiverade eller ofullständiga regler ignoreras."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:92
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:96
 msgid "Excluded genres"
 msgstr "Exkluderade genrer"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:94
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:98
 msgid "Excluded genres in catalog"
 msgstr "Exkluderade genrer i katalogen"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:98
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:102
 msgid ""
 "When the catalog is generated, tags in your database are used as genres. For"
 " example, you may use the tags ``Fiction`` and ``Nonfiction``. These tags "
@@ -261,41 +274,45 @@ msgid ""
 "in every genre section for which it has a corresponding tag."
 msgstr "När katalogen skapas används taggarna i databasen som genrer. Du kan till exempel använda taggarna ``Fiction`` och ``Nonfiction`` för skönlitteratur respektive facklitteratur. Taggarna blir genrer i den skapade katalogen, där böckerna listas under respektive genre utifrån sina taggar. En bok listas i varje genreavsnitt som den har en motsvarande tagg för."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:100
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:104
 msgid ""
 "You may be using certain tags for other purposes, perhaps a + to indicate a "
 "read book, or a bracketed tag like ``[Amazon Freebie]`` to indicate a book's"
 " source. The :guilabel:`Excluded genres` regex allows you to specify tags "
 "that you don't want used as genres in the generated catalog. The default "
-"exclusion regex pattern ``\\[.+\\]\\+`` excludes any tags of the form "
-"``[tag]``, as well as excluding ``+``, the default tag for read books, from "
-"being used as genres in the generated catalog."
-msgstr "Du kanske använder vissa taggar för andra ändamål, till exempel + för att markera en läst bok eller en tagg inom hakparenteser, som ``[Amazon Freebie]``, för att ange bokens källa. Med det reguljära uttrycket för :guilabel:`Exkluderade genrer` kan du ange taggar som inte ska användas som genrer i den skapade katalogen. Standarduttrycket ``\\[.+\\]\\+`` utesluter taggar av formen ``[tag]`` samt ``+``, standardtaggen för lästa böcker, från att användas som genrer i katalogen."
+"exclusion regex pattern ``\\[.+\\]|^\\+$`` excludes any tags containing text"
+" in square brackets, such as ``[tag]``, as well as excluding ``+``, the "
+"default tag for read books, from being used as genres in the generated "
+"catalog."
+msgstr "Du kanske använder vissa taggar för andra ändamål, till exempel + för att markera en läst bok eller en tagg inom hakparenteser som ``[Amazon Freebie]`` för att ange bokens källa. Med det reguljära uttrycket under :guilabel:`Exkluderade genrer` anger du vilka taggar som inte ska användas som genrer i den genererade katalogen. Standardmönstret ``\\[.+\\]|^\\+$`` utesluter taggar som innehåller text inom hakparenteser, till exempel ``[tag]``. Det utesluter också ``+``, standardtaggen för lästa böcker."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:102
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:106
 msgid ""
-"You can also use an exact tag name in a regex. For example, ``[Amazon "
-"Freebie]`` or ``[Project Gutenberg]``. If you want to list multiple exact "
-"tags for exclusion, put a pipe (vertical bar) character between them: "
-"``[Amazon Freebie]|[Project Gutenberg]``."
-msgstr "Du kan också använda ett exakt taggnamn i ett reguljärt uttryck, till exempel ``[Amazon Freebie]`` eller ``[Project Gutenberg]``. Om du vill utesluta flera exakta taggar sätter du ett lodstreck mellan dem: ``[Amazon Freebie]|[Project Gutenberg]``."
+"You can also use an exact tag name in a regex. Note that the regex matches "
+"anywhere in a tag, so to match only the exact tag, anchor the pattern with "
+"``^`` and ``$``. Also, characters that have a special meaning in regular "
+"expressions, such as square brackets, must be escaped with a backslash. For "
+"example, ``^\\[Amazon Freebie\\]$`` or ``^\\[Project Gutenberg\\]$``. If you"
+" want to list multiple exact tags for exclusion, put a pipe (vertical bar) "
+"character between them: ``^\\[(?:Amazon Freebie|Project Gutenberg)\\]$``."
+msgstr "Du kan också ange ett exakt taggnamn i ett reguljärt uttryck. Uttrycket kan matcha var som helst i taggen. Förankra det därför med ``^`` och ``$`` om bara den exakta taggen ska matcha. Tecken som har särskild betydelse i reguljära uttryck, till exempel hakparenteser, måste föregås av ett omvänt snedstreck. Exempel: ``^\\[Amazon Freebie\\]$`` eller ``^\\[Project Gutenberg\\]$``. För att utesluta flera exakta taggar skiljer du alternativen åt med ett lodrätt streck: ``^\\[(?:Amazon Freebie|Project Gutenberg)\\]$``."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:104
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:108
 msgid ""
 ":guilabel:`Results of regex` shows you which tags will be excluded when the "
 "catalog is built, based on the tags in your database and the regex pattern "
 "you enter. The results are updated as you modify the regex pattern."
 msgstr ":guilabel:`Resultat av regex` visar vilka taggar som utesluts när katalogen skapas, utifrån taggarna i databasen och det reguljära uttryck du anger. Resultaten uppdateras när du ändrar uttrycket."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:107
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:111
 msgid "Other options"
 msgstr "Andra alternativ"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:109
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:113
 msgid "Other options for catalog"
 msgstr "Andra alternativ för katalogen"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:113
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:117
 msgid ""
 ":guilabel:`Catalog cover` specifies whether to generate a new cover or use "
 "an existing cover. It is possible to create a custom cover for your catalogs"
@@ -304,7 +321,7 @@ msgid ""
 "existing cover`. Otherwise, select :guilabel:`Generate new cover`."
 msgstr ":guilabel:`Katalogomslag` anger om ett nytt omslag ska skapas eller om ett befintligt omslag ska användas. Du kan skapa ett eget omslag för katalogerna – se :ref:`custom_catalog_covers` för mer information. Om du har skapat ett eget omslag som du vill återanvända väljer du :guilabel:`Använd befintligt omslag`. Välj annars :guilabel:`Skapa nytt omslag`."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:115
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:119
 msgid ""
 ":guilabel:`Extra Description note` specifies a custom column's contents to "
 "be inserted into the Description page, next to the cover thumbnail. For "
@@ -314,7 +331,7 @@ msgid ""
 "<https://www.mobileread.com/forums/showpost.php?p=1335767&postcount=395>`_."
 msgstr ":guilabel:`Extra beskrivningsanteckning` anger en anpassad kolumn vars innehåll ska infogas på beskrivningssidan bredvid omslagsminiatyrbilden. Du kan till exempel visa datumet då du senast läste en bok med hjälp av den anpassade kolumnen :guilabel:`Senast läst`. För avancerad användning av beskrivningsanteckningar, se `det här inlägget i calibre-forumet <https://www.mobileread.com/forums/showpost.php?p=1335767&postcount=395>`_."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:117
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:121
 msgid ""
 ":guilabel:`Thumb width` specifies a width preference for cover thumbnails "
 "included with Descriptions pages. Thumbnails are cached to improve "
@@ -325,7 +342,7 @@ msgid ""
 "catalog will take advantage of the thumbnail cache."
 msgstr ":guilabel:`Bredd på miniatyrbild` anger önskad bredd för de omslagsminiatyrbilder som visas på beskrivningssidorna. Miniatyrbilderna cachelagras för att förbättra prestandan. Testa olika bredder genom att först generera en katalog med bara några få böcker. När du har hittat den bredd du föredrar kan du generera hela katalogen. Första gången en katalog genereras med en ny miniatyrbildsbredd går det långsammare, men efterföljande genereringar kan använda miniatyrbildscachen."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:119
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:123
 msgid ""
 ":guilabel:`Merge with comments` specifies a custom column whose content will"
 " be non-destructively merged with the comments metadata during catalog "
@@ -337,11 +354,11 @@ msgid ""
 "composite``."
 msgstr ":guilabel:`Slå samman med kommentarer` anger en anpassad kolumn vars innehåll slås samman med kommentarsmetadata när katalogen skapas, utan att befintliga data förstörs. Du kan till exempel ha en anpassad kolumn :guilabel:`Författarbiografi` vars innehåll du vill lägga till efter kommentarsmetadata. Du kan välja att infoga kolumnens innehåll *före eller efter* kommentarsavsnittet och även skilja av det tillagda innehållet med en horisontell linje. De tillåtna anpassade kolumntyperna är ``text, comments, and composite``."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:124
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:128
 msgid "Custom catalog covers"
 msgstr "Anpassade katalogomslag"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:128
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:132
 msgid ""
 "|cc| With the `Generate Cover plugin "
 "<https://www.mobileread.com/forums/showthread.php?t=124219>`_ installed, you"
@@ -349,15 +366,15 @@ msgid ""
 ":guilabel:`Preferences > Advanced > Plugins > Get new plugins`."
 msgstr "|cc| Med `insticksmodulen Generate Cover <https://www.mobileread.com/forums/showthread.php?t=124219>`_ installerad kan du skapa anpassade omslag för din katalog. För att installera insticksmodulen, gå till :guilabel:`Inställningar > Avancerat > Insticksmoduler > Skaffa nya insticksmoduler`."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:126
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:130
 msgid "cc"
 msgstr "cc"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:132
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:136
 msgid "Additional help resources"
 msgstr "Ytterligare hjälpresurser"
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:134
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:138
 msgid ""
 "For more information on calibre's Catalog feature, see the MobileRead forum "
 "sticky `Creating Catalogs - Start here "
@@ -366,7 +383,7 @@ msgid ""
 "submit a bug report."
 msgstr "Mer information om calibres katalogfunktion finns i den fästa forumtråden `Creating Catalogs - Start here <https://www.mobileread.com/forums/showthread.php?t=118556>`_ på MobileRead. Där kan du läsa om hur du anpassar katalogmallarna och skickar in en felrapport."
 
-#: ../../../__w/calibre/calibre/manual/catalogs.rst:136
+#: ../../../__w/calibre/calibre/manual/catalogs.rst:140
 msgid ""
 "To ask questions or discuss calibre's Catalog feature with other users, "
 "visit the MobileRead forum `Library Management "

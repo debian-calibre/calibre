@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SMTP" "1" "joulukuuta 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SMTP" "1" "joulukuuta 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-smtp \- calibre-smtp
 .INDENT 0.0
@@ -40,23 +40,25 @@ calibre\-smtp [options] [from to text]
 .UNINDENT
 .UNINDENT
 .sp
-Lähetä sähköpostia SMTP\-protokollaa käyttäen. \fBcalibre\-smtp\fP on kaksi toimintatapaa.
-Compose \-tilassa määritetään from to ja text, ja näitä käytetään sähköpostin rakentamiseen ja lähettämiseen.
-Suodatintilassa \fBcalibre\-smtp\fP lukee täydellisen sähköposti\-
-viestin STDIN:stä ja lähettää sen.
+Send mail using the SMTP protocol. \fBcalibre\-smtp\fP has two modes of operation. In the
+compose mode you specify from to and text and these are used to build and
+send an email message. In the filter mode, \fBcalibre\-smtp\fP reads a complete email
+message from STDIN and sends it.
 .sp
-text on sähköpostiviestin runko.
-Jos textiä ei määritetä, täydellinen sähköpostiviesti luetaan STDINistä.
-from on lähettäjän sähköpostiosoite ja to on
-vastaanottajan sähköpostiosoite. Kun STDIN:stä luetaan kokonainen sähköpostiviesti, from ja to
-käytetään vain SMTP\-neuvottelussa, eikä viestin otsikoita muuteta.
+text is the body of the email message.
+If text is not specified, a complete email message is read from STDIN.
+from is the email address of the sender and to is the email address
+of the recipient. When a complete email is read from STDIN, from and to
+are optional and are only used in the SMTP negotiation, the message headers
+are not modified. If they are not specified, the sender is read from the
+From header and the recipients from the To, Cc and Bcc headers of the message.
 .sp
 Aina kun annat \fBcalibre\-smtp\fP:lle argumentteja, joissa on välilyöntejä, sulje argumentit lainausmerkkeihin. Esimerkiksi: \(dq/some path/with spaces\(dq
 .SH [VALINNAT]
 .INDENT 0.0
 .TP
 .B \-\-fork, \-f
-Haarukoi ja lähetä viesti taustalla. Jos käytät tätä vaihtoehtoa, sinun tulisi käyttää myös \fB\-\-outbox\-vaihtoehtoa,\fP jotta voit käsitellä toimitusvirheitä.
+Haarukoi ja lähetä viesti taustalla. Jos käytät tätä vaihtoehtoa, sinun tulisi käyttää myös \fB\-\-outbox\-vaihtoehtoa\fP, jotta voit käsitellä toimitusvirheitä.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -76,7 +78,7 @@ Polku maildir\-kansioon, johon tallennetaan epäonnistuneet sähköpostiviestit.
 .INDENT 0.0
 .TP
 .B \-\-timeout, \-t
-Yhteyden aikakatkaisu
+Timeout for connection, in seconds. Default is to wait indefinitely.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -103,7 +105,7 @@ Sähköpostin aihe
 .UNINDENT
 .SS SMTP RELAY
 .sp
-Vaihtoehdot SMTP\-välityspalvelimen käyttämiseen sähköpostin lähettämisessä. calibre yrittää lähettää sähköpostin suoraan, ellei \-\-relay ole määritetty.
+Vaihtoehdot SMTP\-välityspalvelimen käyttämiseen sähköpostin lähettämisessä. calibre yrittää lähettää sähköpostin suoraan, ellei \fB\-\-relay\fP ole määritetty.
 .INDENT 0.0
 .TP
 .B \-\-cafile

@@ -34,8 +34,8 @@ blog into an e-book, we rely on the :term:`RSS` feed of the blog::
 I got the RSS URL by looking under "Subscribe to" at the bottom of the blog
 page and choosing :guilabel:`Posts->Atom`. To make calibre download the feeds and convert
 them into an e-book, you should right click the :guilabel:`Fetch news` button
-and then the :guilabel:`Add a custom news source` menu item and then the
-:guilabel:`New Recipe` button. A dialog similar to that shown below should open up.
+and then the :guilabel:`Add or edit a custom news source` menu item and then the
+:guilabel:`New recipe` button. A dialog similar to that shown below should open up.
 
 .. image:: images/custom_news.png
     :align: center
@@ -46,9 +46,12 @@ The next two fields (:guilabel:`Oldest article` and :guilabel:`Max. number of ar
 
 To add the feeds to the recipe, enter the feed title and the feed URL and click
 the :guilabel:`Add feed` button. Once you have added the feed, simply click the
-:guilabel:`Save` button and you're done! Close the dialog.
+:guilabel:`Save` button and you're done!
 
-To test your new :term:`recipe`, click the :guilabel:`Fetch news` button and in the :guilabel:`Custom news sources` sub-menu click :guilabel:`calibre Blog`. After a couple of minutes, the newly downloaded e-book of blog posts will appear in the main library view (if you have your reader connected, it will be put onto the reader instead of into the library). Select it and hit the :guilabel:`View` button to read!
+To test your new :term:`recipe`, select the saved recipe and click
+:guilabel:`Download this recipe`. When the download finishes, the newly
+downloaded e-book of blog posts will appear in your calibre library. Select it
+and hit the :guilabel:`View` button to read!
 
 The reason this worked so well, with so little effort is that the blog provides *full-content* :term:`RSS` feeds, i.e., the article content is embedded in the feed itself. For most news sources that provide news in this fashion, with *full-content* feeds, you don't need any more effort to convert them to e-books. Now we will look at a news source that does not provide full content feeds. In such feeds, the full article is a webpage and the feed only contains a link to the webpage with a short summary of the article.
 
@@ -59,8 +62,8 @@ bbc.co.uk
 
 Let's try the following two feeds from *The BBC*:
 
-    #. News Front Page: https://newsrss.bbc.co.uk/rss/newsonline_world_edition/front_page/rss.xml
-    #. Science/Nature: https://newsrss.bbc.co.uk/rss/newsonline_world_edition/science/nature/rss.xml
+    #. News Front Page: https://feeds.bbci.co.uk/news/rss.xml
+    #. Science & Environment: https://feeds.bbci.co.uk/news/science_and_environment/rss.xml
 
 Follow the procedure outlined in :ref:`calibre_blog` above to create a recipe for *The BBC* (using the feeds above). Looking at the downloaded e-book, we see that calibre has done a creditable job of extracting only the content you care about from each article's webpage. However, the extraction process is not perfect. Sometimes it leaves in undesirable content like menus and navigation aids or it removes content that should have been left alone, like article headings. In order, to have perfect content extraction, we will need to customize the fetch process, as described in the next section.
 
@@ -172,7 +175,7 @@ A reasonably complex real life example that exposes more of the :term:`API` of `
                    dict(name=['script', 'noscript', 'style'])]
        encoding = 'cp1252'
        no_stylesheets = True
-       extra_css = 'h1 {font: sans-serif large;}\n.byline {font:monospace;}'
+       extra_css = 'h1 {font: large sans-serif;}\n.byline {font-family: monospace;}'
 
        def get_browser(self):
            br = BasicNewsRecipe.get_browser(self)
@@ -192,16 +195,14 @@ A reasonably complex real life example that exposes more of the :term:`API` of `
 
            articles = {}
            key = None
-           ans = []
            for div in soup.findAll(True,
                 attrs={'class':['section-headline', 'story', 'story headline']}):
 
-                if ''.join(div['class']) == 'section-headline':
+                if 'section-headline' in div['class']:
                     key = string.capwords(feed_title(div))
                     articles[key] = []
-                    ans.append(key)
 
-                elif ''.join(div['class']) in ['story', 'story headline']:
+                elif 'story' in div['class']:
                     a = div.find('a', href=True)
                     if not a:
                         continue
@@ -222,7 +223,7 @@ A reasonably complex real life example that exposes more of the :term:`API` of `
                                   dict(title=title, url=url, date=pubdate,
                                        description=description,
                                        content=''))
-           ans = self.sort_index_by(ans, {'The Front Page':-1, 'Dining In, Dining Out':1, 'Obituaries':2})
+           ans = self.sort_index_by(list(articles), {'The Front Page':-1, 'Dining In, Dining Out':1, 'Obituaries':2})
            ans = [(key, articles[key]) for key in ans if key in articles]
            return ans
 
@@ -244,11 +245,11 @@ This sets the displayed time on the front page of the created e-book to be in th
 
 Then we see a group of directives to cleanup the downloaded :term:`HTML`::
 
-    remove_tags_before = dict(name='h1')
-    remove_tags_after  = dict(id='footer')
+    remove_tags_before = dict(id='article')
+    remove_tags_after  = dict(id='article')
     remove_tags = ...
 
-These remove everything before the first ``<h1>`` tag and everything after the first tag whose id is ``footer``. See :attr:`remove_tags <calibre.web.feeds.news.BasicNewsRecipe.remove_tags>`, :attr:`remove_tags_before <calibre.web.feeds.news.BasicNewsRecipe.remove_tags_before>`, :attr:`remove_tags_after <calibre.web.feeds.news.BasicNewsRecipe.remove_tags_after>`.
+These remove everything before and after the first tag whose id is ``article``, leaving only that tag and its contents. Then ``remove_tags`` removes unwanted tags, such as the ones whose id is ``footer``, from what remains. See :attr:`remove_tags <calibre.web.feeds.news.BasicNewsRecipe.remove_tags>`, :attr:`remove_tags_before <calibre.web.feeds.news.BasicNewsRecipe.remove_tags_before>`, :attr:`remove_tags_after <calibre.web.feeds.news.BasicNewsRecipe.remove_tags_after>`.
 
 The next interesting feature is::
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-17 16:44+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:35+0000\n"
 "Last-Translator: தமிழ் நேரம் <tamilneram247@gmail.com>, 2024\n"
 "Language-Team: Tamil (http://app.transifex.com/calibre/calibre/language/ta/)\n"
@@ -58,8 +58,9 @@ msgstr "முன்னொட்டு `//` என்றால் *ஆவணத�
 #: ../../../__w/calibre/calibre/manual/xpath.rst:33
 msgid ""
 "If you want to search for tags at a particular level in the document, change"
-" the prefix::"
-msgstr "ஆவணத்தில் ஒரு குறிப்பிட்ட மட்டத்தில் குறிச்சொற்களைத் தேட விரும்பினால், முன்னொட்டை மாற்றவும் ::"
+" the prefix. For example, to select ``<p>`` tags that are children of "
+"``<div>`` tags that are children of the ``<body>`` tag::"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:39
 msgid ""
@@ -84,77 +85,107 @@ msgstr ""
 msgid ""
 "There are several new features in this XPath expression. The first is the "
 "use of the wildcard ``*``. It means *match any tag*. Now look at the test "
-"expression ``name()='h1' or name()='h2'``. :term:`name()` is an example of a"
-" *built-in function*. It simply evaluates to the name of the tag. So by "
-"using it, we can select tags whose names are either `h1` or `h2`. Note that "
-"the :term:`name()` function ignores namespaces so that there is no need for "
-"the ``h:`` prefix. XPath has several useful built-in functions. A few more "
-"will be introduced in this tutorial."
-msgstr "இந்த ஃபாதை வெளிப்பாட்டில் பல புதிய நற்பொருத்தங்கள் உள்ளன. முதலாவது காட்டுஅட்டையின் பயன்பாடு ``*``. இதன் பொருள் *எந்தக் குறிச்சொல்லுடன் பொருந்துகிறது*. இப்போது சோதனை வெளிப்பாடு `` பெயர்()='த1' அல்லது பெயர்()='த2'``. :கால:`பெயர்()` என்பது *உள்ளமைக்கப்பட்ட செயல்பாட்டின் ஒரு எடுத்துக்காட்டு*. இது வெறுமனே குறிச்சொல்லின் பெயரை மதிப்பீடு செய்கிறது. எனவே அதைப் பயன்படுத்துவதன் மூலம், `த1` அல்லது `த2` என்ற பெயர்கள் குறிச்சொற்களைத் தேர்ந்தெடுக்கலாம். :கால:`பெயர்()` செயல்பாடு பெயர்வெளிகளைப் புறக்கணிக்கிறது, இதனால் ``த:`` முன்னொட்டு தேவையில்லை. ஃபாதை பல பயனுள்ள உள்ளமைக்கப்பட்ட செயல்பாடுகளைக் கொண்டுள்ளது. இந்தத் தனிக்கற்கையில் இன்னும் சில அறிமுகப்படுத்தப்படும்."
+"expression ``self::h:h1 or self::h:h2``. ``self::h:h1`` is true when the tag"
+" being tested is itself an ``<h1>`` tag, so the predicate selects tags that "
+"are either `h1` or `h2`. Note that the ``h:`` prefix is needed here, just as"
+" in the earlier examples."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:62
+#: ../../../__w/calibre/calibre/manual/xpath.rst:59
+msgid ""
+"You might be tempted to use the built-in function :term:`name()` for this "
+"instead, as in ``name()='h1'``. However, :term:`name()` evaluates to the "
+"name of the tag *as written in the document*, which can include a namespace "
+"prefix, such as ``x:h1``, so such tests can miss tags. XPath has several "
+"useful built-in functions. A few more will be introduced in this tutorial."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/xpath.rst:66
 msgid "Selecting by attributes"
 msgstr "பண்புகளால் தேர்ந்தெடுப்பது"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:64
+#: ../../../__w/calibre/calibre/manual/xpath.rst:68
 msgid ""
-"To select tags based on their attributes, the use of predicates is "
-"required::"
-msgstr "அவற்றின் பண்புகளின் அடிப்படையில் குறிச்சொற்களைத் தேர்ந்தெடுக்க, கணிப்புகளின் பயன்பாடு தேவை::"
+"To select tags based on their attributes, the use of predicates is required."
+" To select all tags that have a ``style`` attribute::"
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:70
+#: ../../../__w/calibre/calibre/manual/xpath.rst:73
+msgid "To select all tags that have ``class=\"chapter\"``::"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/xpath.rst:77
+msgid "To select all ``<h1>`` tags that have ``class=\"bookTitle\"``::"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/xpath.rst:81
 msgid ""
 "Here, the ``@`` operator refers to the attributes of the tag. You can use "
-"some of the `XPath built-in functions`_ to perform more sophisticated "
-"matching on attribute values."
-msgstr "இங்கே, ``@`` செயற்குறி குறிச்சொல்லின் பண்புகளைக் குறிக்கிறது. பண்புக்கூறு மதிப்புகளில் புதிய பொருத்தத்தை செய்ய நீங்கள் `ஃபாதை உள்ளமைக்கப்பட்ட செயல்பாடுகள்`_ ஐப் பயன்படுத்தலாம்."
+"some of the :ref:`XPath built-in functions <xpath-built-in-functions>` to "
+"perform more sophisticated matching on attribute values."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:76
+#: ../../../__w/calibre/calibre/manual/xpath.rst:86
+msgid ""
+"When XPath expressions are used for conversion options such as chapter "
+"detection or the start reading at position, they are evaluated against the "
+"*input* document, before calibre flattens the CSS. CSS flattening rewrites "
+"class names, so the class names you see in the converted output (things like"
+" ``calibre1``) do not exist yet when your expression runs. Copy class names "
+"from the input document, not from the converted book. If in doubt, match on "
+"tag names and text content instead, as these are not changed by the "
+"conversion."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/xpath.rst:97
 msgid "Selecting by tag content"
 msgstr "குறிச்சொல் உள்ளடக்கத்தால் தேர்ந்தெடுக்கிறது"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:78
+#: ../../../__w/calibre/calibre/manual/xpath.rst:99
 msgid ""
 "Using XPath, you can even select tags based on the text they contain. The "
 "best way to do this is to use the power of *regular expressions* via the "
-"built-in function :term:`re:test()`::"
-msgstr "ஃபாதையைப் பயன்படுத்தி, அவற்றில் உள்ள உரையின் அடிப்படையில் குறிச்சொற்களைத் தேர்ந்தெடுக்கலாம். இதைச் செய்வதற்கான சிறந்த வழி, உள்ளமைக்கப்பட்ட செயல்பாடு வழியாக *வழக்கமான வெளிப்பாடுகளின்* பலத்தைப் பயன்படுத்துவதாகும் :சொல்:`வவெ:சோதனை()`::"
+"built-in function :term:`re:test()`. For example, to select ``<h2>`` tags "
+"that contain the words chapter or section::"
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:84
+#: ../../../__w/calibre/calibre/manual/xpath.rst:105
 msgid ""
 "Here the ``.`` operator refers to the contents of the tag, just as the ``@``"
 " operator referred to its attributes."
 msgstr "இங்கே ``.`` செயற்குறி குறிச்சொல்லின் உள்ளடக்கங்களைக் குறிக்கிறது, ``@`` செயற்குறி அதன் பண்புகளைக் குறிப்பிடுவது போல."
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:90
+#: ../../../__w/calibre/calibre/manual/xpath.rst:111
 msgid "Sample e-book"
 msgstr "மாதிரி மின் புத்தகம்"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:96
+#: ../../../__w/calibre/calibre/manual/xpath.rst:119
 msgid "XPath built-in functions"
 msgstr "ஃபாதை உள்ளமைக்கப்பட்ட செயல்பாடுகள்"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:99
+#: ../../../__w/calibre/calibre/manual/xpath.rst:122
 msgid "name()"
 msgstr "பெயர்()"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:101
-msgid "The name of the current tag."
-msgstr "தற்போதைய குறிச்சொல்லின் பெயர்."
+#: ../../../__w/calibre/calibre/manual/xpath.rst:124
+msgid ""
+"The name of the current tag, as written in the document. Note that this can "
+"include a namespace prefix, for example: ``x:h1``."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:102
+#: ../../../__w/calibre/calibre/manual/xpath.rst:126
 msgid "contains()"
 msgstr "கொண்டுள்ளது()"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:104
+#: ../../../__w/calibre/calibre/manual/xpath.rst:128
 msgid "``contains(s1, s2)`` returns `true` if s1 contains s2."
 msgstr "``கொண்டுள்ளது(ச1, ச2)`` ச1 ச2 ஐக் கொண்டிருந்தால் `உண்மை` திரும்பும்."
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:105
+#: ../../../__w/calibre/calibre/manual/xpath.rst:129
 msgid "re:test()"
 msgstr "வவெ:சோதனை()"
 
-#: ../../../__w/calibre/calibre/manual/xpath.rst:107
+#: ../../../__w/calibre/calibre/manual/xpath.rst:131
 msgid ""
 "``re:test(src, pattern, flags)`` returns `true` if the string `src` matches "
 "the regular expression `pattern`. A particularly useful flag is ``i``, it "

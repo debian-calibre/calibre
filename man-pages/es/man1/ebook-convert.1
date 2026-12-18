@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-CONVERT" "1" "diciembre 04, 2026" "9.20.0" "calibre"
+.TH "EBOOK-CONVERT" "1" "diciembre 18, 2026" "9.21.0" "calibre"
 .SH NAME
 ebook-convert \- ebook-convert
 .INDENT 0.0
@@ -62,10 +62,6 @@ A continuación se muestran las opciones comunes a todas las conversiones,
 seguidas de las opciones específicas para cada formato de entrada y salida.
 .INDENT 0.0
 .IP \(bu 2
-OPCIONES DE ENTRADA
-.IP \(bu 2
-OPCIONES DE SALIDA
-.IP \(bu 2
 APARIENCIA
 .IP \(bu 2
 PROCESAMIENTO HEURÍSTICO
@@ -79,6 +75,90 @@ DETECCIÓN DE ESTRUCTURA
 METADATOS
 .IP \(bu 2
 DEPURACIÓN
+.IP \(bu 2
+AZW4 Input Options
+.IP \(bu 2
+CHM Input Options
+.IP \(bu 2
+Comic Input Options
+.IP \(bu 2
+DJVU Input Options
+.IP \(bu 2
+DOCX Input Options
+.IP \(bu 2
+EPUB Input Options
+.IP \(bu 2
+FB2 Input Options
+.IP \(bu 2
+HTLZ Input Options
+.IP \(bu 2
+HTML Input Options
+.IP \(bu 2
+LIT Input Options
+.IP \(bu 2
+LRF Input Options
+.IP \(bu 2
+MOBI Input Options
+.IP \(bu 2
+ODT Input Options
+.IP \(bu 2
+PDB Input Options
+.IP \(bu 2
+PDF Input Options
+.IP \(bu 2
+PML Input Options
+.IP \(bu 2
+RB Input Options
+.IP \(bu 2
+RTF Input Options
+.IP \(bu 2
+Recipe Input Options
+.IP \(bu 2
+SNB Input Options
+.IP \(bu 2
+TCR Input Options
+.IP \(bu 2
+TXT Input Options
+.IP \(bu 2
+AZW3 Output Options
+.IP \(bu 2
+DOCX Output Options
+.IP \(bu 2
+EPUB Output Options
+.IP \(bu 2
+FB2 Output Options
+.IP \(bu 2
+HTML Output Options
+.IP \(bu 2
+HTMLZ Output Options
+.IP \(bu 2
+KEPUB Output Options
+.IP \(bu 2
+LIT Output Options
+.IP \(bu 2
+LRF Output Options
+.IP \(bu 2
+MOBI Output Options
+.IP \(bu 2
+OEB Output Options
+.IP \(bu 2
+PDB Output Options
+.IP \(bu 2
+PDF Output Options
+.IP \(bu 2
+PML Output Options
+.IP \(bu 2
+RB Output Options
+.IP \(bu 2
+RTF Output Options
+.IP \(bu 2
+SNB Output Options
+.IP \(bu 2
+TCR Output Options
+.IP \(bu 2
+TXT Output Options
+.IP \(bu 2
+TXTZ Output Options
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -105,99 +185,23 @@ Especificar el perfil de salida. El perfil de salida le dice al sistema de conve
 .B \-\-version
 mostrar el número de versión del programa y terminar
 .UNINDENT
-.SH OPCIONES DE ENTRADA
-.sp
-Opciones para controlar el procesado del archivo de entrada mobi
-.INDENT 0.0
-.TP
-.B \-\-input\-encoding
-Especificar la codificación del documento de entrada. Esta opción tiene preferencia sobre la codificación que pueda declarar el propio documento. Es particularmente útil para documentos que no declaran ninguna codificación, o que lo hacen incorrectamente.
-.UNINDENT
-.SH OPCIONES DE SALIDA
-.sp
-Opciones para controlar el procesado de la salida epub
-.INDENT 0.0
-.TP
-.B \-\-dont\-split\-on\-page\-breaks
-Desactivar la división en los saltos de página. Normalmente los archivos de entrada se dividen automáticamente en dos archivos en cada salto de página. Esto genera un libro electrónico que se procesa más rápidamente y con menos recursos. Sin embargo, la división es un proceso lento y, si el archivo de entrada contiene muchos saltos de página, es mejor desactivar la división.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-flatten
-Esta opción es necesaria sólo si pretende usar el EPUB con FBReaderJ. Con esta opción se simplificará el sistema de archivos dentro del EPUB, poniendo todos los archivos en el nivel superior.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-inline\-toc
-Insertar un índice que aparecerá como parte del contenido principal del libro.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-max\-image\-size
-El tamaño máximo de la imagen (ancho x alto). Un valor de profile significa que se utiliza el tamaño de pantalla del perfil de salida. Un valor de none significa que no se especifica ningún tamaño máximo. Por ejemplo, un valor de 100x200 hará que todas las imágenes se redimensionen para que su anchura no sea superior a 100 píxeles y su altura no sea superior a 200 píxeles. Tenga en cuenta que esto sólo afecta al tamaño de los propios archivos de imagen. Cualquier imagen puede tener un tamaño diferente dependiendo del estilo que se le aplique en el documento.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-toc\-at\-end
-Colocar el índice insertado al final del libro en lugar de al principio.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-version
-La versión de EPUB del archivo que se genera. EPUB 2 es la más ampliamente compatible, use EPUB 3 sólo si sabe que lo necesita.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-extract\-to
-Extraer los contenidos del libro generado a la carpeta especificada. Los contenidos de la carpeta  primero son eliminados, así que tenga cuidado.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-flow\-size
-Dividir todos los archivos HTML mayores de este tamaño (en kB). Esto es necesario porque algunos lectores ePub no pueden manejar archivos muy grandes. El valor predeterminado de 260KB es el tamaño requerido por Adobe Digital Editions. Establecer en 0 para desactivar la división por tamaño.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-no\-default\-epub\-cover
-Normalmente, si el archivo de entrada no tiene portada y no especifica una, se generará una portada con el título, autores, etc. Esta opción desactiva la generación de esta portada.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-no\-svg\-cover
-No usar SVG para la portada del libro. Use esta opción si el EPUB va a usarse en un dispositivo que no soporta SVG, como el iPhone o el JetBook Lite. Sin esta opción, dichos dispositivos mostrarán la portada como una página en blanco.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-preserve\-cover\-aspect\-ratio
-Cuando se utilice una portada con un archivo en formato SVG esta opción hace que la portada se escale para cubrir el área disponible de pantalla, pero conserva su relación de aspecto (la relación entre la anchura y la altura). Esto supone que puede haber márgenes blancos a los lados o arriba y abajo de la imagen, pero la imagen no se distorsionará. Sin esta opción la imagen puede distorsionarse ligeramente pero no tendrá margenes en blanco.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-pretty\-print
-Si se indica, el complemento de salida intentará crear una salida que sea lo más humanamente legible posible. Puede no tener ningún efecto sobre algunos complementos de salida.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-toc\-title
-Título para cualquier índice generado en el texto.
-.UNINDENT
 .SH APARIENCIA
 .sp
 Opciones para controlar el aspecto de la salida
 .INDENT 0.0
 .TP
 .B \-\-asciiize
-Transliterar caracteres Unicode a la representación ASCII. Tenga cuidado al usar esta opción, ya que reemplazará los caracteres Unicode con ASCII. Por ejemplo, sustituirá «Pelé» por «Pele». Tenga en cuenta también que en los casos en los que existen múltiples representaciones para un carácter determinado (por ejemplo, caracteres compartidos por la escritura china y japonesa) se usará la representación basada en el idioma de la interfaz de calibre.
+Transliterate Unicode characters to an ASCII representation. Use with care because this will replace Unicode characters with ASCII. For instance it will replace \fB\(dq\fPPelé\fB\(dq\fP with \fB\(dq\fPPele\fB\(dq\fP\&. Only text is transliterated, attribute values such as link targets and IDs are left unchanged. Also, note that in cases where there are multiple representations of a character (characters shared by Chinese and Japanese for instance) the representation based on the current calibre interface language will be used.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-base\-font\-size
-The base font size in pts. All font sizes in the produced book will be rescaled based on this size. By choosing a larger size you can make the fonts in the output bigger and vice versa. By default, when the value is zero, the base font size is chosen based on the output profile you chose, except for PDF output, where the default font size from the PDF output options is used.
+Tamaño de letra base en pt. Todos los tamaños de letra en el libro generado se pondrán en relación a este tamaño. Si elige un tamaño mayor, hará que todas las letras de salida sean más grandes, o al contrario. De manera predeterminada, cuando el valor es cero, el tamaño de letra base se decide basándose en el perfil de salida seleccionado, excepto para salida PDF, donde se usa el tamaño de letra predeterminado de las opciones de salida PDF.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-change\-justification
-Cambiar la justificación del texto. El valor «left» hace que el texto justificado en el origen quede alineado a la izquierda (no justificado). El valor «justify» hace que el texto no justificado quede justificado. El valor «original» (el predeterminado) no altera la justificación del archivo de origen. Tenga en cuenta que no todos los formatos de salida admiten justificación.
+Change text justification. A value of \fB\(dq\fPleft\fB\(dq\fP converts all justified text in the source to left aligned (i.e. unjustified) text. A value of \fB\(dq\fPjustify\fB\(dq\fP converts all left aligned text to justified. Text with other alignments, such as centered or right aligned text, is not changed. A value of \fB\(dq\fPoriginal\fB\(dq\fP (the default) does not change justification in the source file. Note that only some output formats support justification.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -237,12 +241,12 @@ Correspondencia entre los tamaños de letra de CSS y tamaños en pt. Un ejemplo 
 .INDENT 0.0
 .TP
 .B \-\-insert\-blank\-line
-Insertar una línea en blanco entre párrafos. No funcionará si el archivo de origen no define párrafos (etiquetas <p> o <div>).
+Insert a blank line between paragraphs. The top and bottom padding and borders of paragraphs are removed. Will not work if the source file does not use paragraphs (<p> or <div> tags).
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-insert\-blank\-line\-size
-Establece la altura de las líneas en blanco que se insertan (en unidades em). La altura de las líneas entre los párrafos será el doble del valor que se introduzca aquí.
+Set the height of the inserted blank lines (in em). This is used as the top and bottom margins of every paragraph. As the margins of adjacent paragraphs normally overlap, the space between paragraphs will usually be the value set here.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -257,7 +261,7 @@ Altura de línea en pt. Controla el espacio entre líneas consecutivas de texto.
 .INDENT 0.0
 .TP
 .B \-\-linearize\-tables
-Algunos documentos mal diseñados usan tablas para controlar la disposición del texto en la página. Cuando se convierten estos documentos suelen dar lugar a texto que se sale de la página y otros problemas. Esta opción extrae el contenido de las tablas y lo presenta de manera lineal.
+Some badly designed documents use tables to control the layout of text on the page. When converted these documents often have text that runs off the page and other artifacts. This option will extract the content from the tables and present it in a linear fashion. Note that for MOBI output, this only affects the old MOBI 6 part of the file, tables are kept in the newer KF8 part. Use AZW3 output to linearize tables in KF8 books.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -267,12 +271,12 @@ Establecer el margen inferior en pt. El valor predeterminado es 5.0. Un número 
 .INDENT 0.0
 .TP
 .B \-\-margin\-left
-Establecer el margen izquierdo en pt. El valor predeterminado es 5.0. Un número negativo desactiva esta opción (se mantendrá el margen existente en el documento original). Nota: Los formatos basados en páginas, como PDF y DOCX tienen sus propias configuraciones de margen que tienen prioridad.
+Set the left margin in pts. Default is 5.0. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: Page oriented formats such as PDF and DOCX have their own margin settings that take precedence. However, for PDF output, this margin is still applied to the text, in addition to the PDF page margin.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-margin\-right
-Establecer el margen derecho en pt. El valor predeterminado es 5.0. Un número negativo desactiva esta opción (se mantendrá el margen existente en el documento original). Nota: Los formatos basados en páginas, como PDF y DOCX tienen sus propias configuraciones de margen que tienen prioridad.
+Set the right margin in pts. Default is 5.0. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: Page oriented formats such as PDF and DOCX have their own margin settings that take precedence. However, for PDF output, this margin is still applied to the text, in addition to the PDF page margin.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -287,12 +291,12 @@ La altura mínima de la línea, como porcentaje del tamaño de letra calculado p
 .INDENT 0.0
 .TP
 .B \-\-remove\-paragraph\-spacing
-Eliminar el espacio entre párrafos. También establece sangrado en cada párrafo de 1,5em. La eliminación del espacio no funciona si el archivo de origen no define párrafos (etiquetas <p> o <div>).
+Remove spacing between paragraphs. Also sets an indent on paragraphs of 1.5em, except for centered and right aligned paragraphs. The top and bottom padding and borders of paragraphs are also removed. Spacing removal will not work if the source file does not use paragraphs (<p> or <div> tags).
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-remove\-paragraph\-spacing\-indent\-size
-Cuando calibre elimina las líneas en blanco entre párrafos, automáticamente establece una sangría para que se distingan bien los párrafos. Esta opción controla la anchura de esta sangría (en unidades em). Si asigna un valor negativo se usará la sangría especificada en el documento de entrada, es decir, calibre no cambia la sangría.
+When calibre removes blank lines between paragraphs, it automatically sets a paragraph indent, to ensure that paragraphs can be easily distinguished. This option controls the width of that indent (in em). If you set this value negative, then the indent specified in the input document is used, that is, calibre does not change the indentation. For plain TXT output, paragraphs are always indented with a tab, regardless of this setting.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -321,55 +325,51 @@ Convertir comillas, raya y puntos suspensivos tipográficos a sus equivalentes m
 .UNINDENT
 .SH PROCESAMIENTO HEURÍSTICO
 .sp
-Modificar el texto y estructura del documento usando patrones comunes. Desactivado de manera predeterminada. Use \-\-enable\-heuristics para activarlo. Las acciones individuales pueden desactivarse con las opciones \-\-disable\-
-.nf
-*
-.fi
-\&.
+Modificar el texto y estructura del documento usando patrones comunes. Desactivado de manera predeterminada. Use \fB\-\-enable\-heuristics\fP para activarlo. Las acciones individuales pueden desactivarse con las opciones \fB\-\-disable\-*\fP\&.
 .INDENT 0.0
 .TP
 .B \-\-disable\-dehyphenate
-Analizar las palabras con guión en todo el documento. El propio documento se utiliza como un diccionario para determinar si cada guión debe mantenerse o eliminarse.
+Disable the following action: Analizar las palabras con guión en todo el documento. El propio documento se utiliza como un diccionario para determinar si cada guión debe mantenerse o eliminarse.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-delete\-blank\-paragraphs
-Eliminar los párrafos vacíos del documento cuando existen entre otros párrafos
+Disable the following action: Eliminar los párrafos vacíos del documento cuando existen entre otros párrafos
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-fix\-indents
-Convertir los sangrías creados a partir de varios espacios duros en sangrados en código CSS.
+Disable the following action: Convertir los sangrías creados a partir de varios espacios duros en sangrados en código CSS.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-format\-scene\-breaks
-Los marcadores de salto de escena alineados a la izquierda se centrarán. Los saltos de escena con múltiples líneas en blanco se sustituirán por líneas horizontales.
+Disable the following action: Los marcadores de salto de escena alineados a la izquierda se centrarán. Los saltos de escena con múltiples líneas en blanco se sustituirán por líneas horizontales.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-italicize\-common\-cases
-Buscar palabras y patrones que denotan cursiva y ponerlos en cursiva.
+Disable the following action: Buscar palabras y patrones que denotan cursiva y ponerlos en cursiva.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-markup\-chapter\-headings
-Detectar cabeceras y subcabeceras de capítulos sin formato y convertirlas en etiquetas h2 y h3. Esta configuración no creará un índice, pero se puede utilizar junto con la detección de estructura para crear uno.
+Disable the following action: Detectar cabeceras y subcabeceras de capítulos sin formato y convertirlas en etiquetas h2 y h3. Esta configuración no creará un índice, pero se puede utilizar junto con la detección de estructura para crear uno.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-renumber\-headings
-Busca secuencias de etiquetas <h1> o <h2>. Las etiquetas se renumeran para evitar la división en el medio de una cabecera de capítulo.
+Disable the following action: Busca secuencias de etiquetas <h1> o <h2>. Las etiquetas se renumeran para evitar la división en el medio de una cabecera de capítulo.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-unwrap\-lines
-Unir líneas basándose en la puntuación y otros indicios de formato.
+Disable the following action: Unir líneas basándose en la puntuación y otros indicios de formato.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-enable\-heuristics
-Activar el procesado heurístico. Esta opción debe estar activada para que se pueda realizar cualquier tipo de procesado heurístico.
+Enable heuristic processing. This option must be set for any heuristic processing to take place. Note that each HTML file in the book is checked separately and heuristic processing is skipped for files with fewer than 50 words, even in a longer book.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -383,11 +383,11 @@ Sustituir saltos de escena por el texto especificado. De manera predeterminada s
 .UNINDENT
 .SH BUSCAR Y SUSTITUIR
 .sp
-Modificar el texto y la estructura del documento utilizando patrones definidos por el usuario.
+Modify the document text and structure using user defined patterns. The rules from \fB\-\-search\-replace\fP are run first, in the order they appear in the file. Then the numbered rules are run in the order 3, 2, 1, regardless of their position on the command line. Each rule acts on the result of the preceding rules.
 .INDENT 0.0
 .TP
 .B \-\-search\-replace
-Ruta a un archivo que contiene expresiones regulares de búsqueda y sustitución. El archivo debe contener líneas alternas de expresiones regulares seguidas por patrones de sustitución (que pueden ser líneas en blanco). La expresión regular debe ajustarse a la sintaxis de expresiones regulares de Python y el archivo debe estar codificado como UTF\-8.
+Path to a file containing search and replace regular expressions. The file must contain alternating lines of regular expression followed by replacement pattern (which can be an empty line). Empty lines where a regular expression is expected are ignored. The regular expression must be in the Python regex syntax and the file must be UTF\-8 encoded.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -430,7 +430,7 @@ Cuando una etiqueta <img> no tiene atributo «alt», se comprueba si el archivo 
 .INDENT 0.0
 .TP
 .B \-\-chapter
-Expresión XPath para detectar títulos de capítulo. El comportamiento predeterminado es considerar como títulos de capítulo las etiquetas <h1> o <h2> que contengan las palabras «chapter», «book», «section», «prologue», «epilogue» o «part», así como cualquier etiqueta que tenga class=\fB\(dq\fPchapter\fB\(dq\fP\&. La expresión debe dar como resultado una lista de elementos. Para desactivar la detección de capítulos use la expresión «/». Véase el Cursillo de XPath en el Manual de usuario de calibre para obtener más ayuda sobre el uso de esta opción.
+An XPath expression to detect chapter titles. The default is to consider <h1> or <h2> tags that contain the whole words \fB\(dq\fPchapter\fB\(dq\fP, \fB\(dq\fPbook\fB\(dq\fP, \fB\(dq\fPsection\fB\(dq\fP, \fB\(dq\fPprolog\fB\(dq\fP, \fB\(dq\fPprologue\fB\(dq\fP, \fB\(dq\fPepilogue\fB\(dq\fP or \fB\(dq\fPpart\fB\(dq\fP as chapter titles as well as any tags that have class=\fB\(dq\fPchapter\fB\(dq\fP\&. The expression used must evaluate to a list of elements. To disable chapter detection, use the expression \fB\(dq\fP/\fB\(dq\fP\&. See the XPath Tutorial in the calibre User Manual for further help on using this feature.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -440,7 +440,7 @@ Especificar cómo marcar los capítulos detectados. Con el valor «pagebreak», 
 .INDENT 0.0
 .TP
 .B \-\-disable\-remove\-fake\-margins
-Algunos documentos especifican los márgenes de página añadiendo márgenes a la izquierda y derecha de cada párrafo, calibre intentará detectar y eliminar estos márgenes. A veces esto puede ocasionar que se eliminen márgenes que deberían mantenerse. En tal caso, puede desactivar la eliminación.
+Disable the following action: Algunos documentos especifican los márgenes de página añadiendo márgenes a la izquierda y derecha de cada párrafo, calibre intentará detectar y eliminar estos márgenes. A veces esto puede ocasionar que se eliminen márgenes que deberían mantenerse. En tal caso, puede desactivar la eliminación.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -450,7 +450,7 @@ Incluir los metadatos al principio del libro. Útil para lectores de libros elec
 .INDENT 0.0
 .TP
 .B \-\-page\-breaks\-before
-Una expresión XPath. Se insertan saltos de página antes de los elementos especificados. Para desactivarlo use la expresión: /
+An XPath expression. Page breaks are inserted before the specified elements. Note that no page break is inserted before an <h1> or <h2> tag that immediately follows another <h1> or <h2> tag with only whitespace between them. To disable use the expression: /
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -493,7 +493,7 @@ Expresión XPath que especifica todas las etiquetas que deben añadirse en el te
 .INDENT 0.0
 .TP
 .B \-\-max\-toc\-links
-Número máximo de enlaces a incluir dentro del índice. El valor 0 desactiva esta opción. Valor predeterminado: 50. Los enlaces sólo se agregan al índice si se deteca un número de capítulos menor que el umbral específicado.
+Maximum number of links to insert into the TOC. A positive value limits how many links are added. Zero allows any number of links. To skip link collection, set the chapter threshold to zero. Default is: 50. Links are only added to the TOC if less than the threshold number of chapters were detected.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -508,12 +508,12 @@ Eliminar entradas del índice cuyos títulos se corresponden con la expresión r
 .INDENT 0.0
 .TP
 .B \-\-toc\-threshold
-Si se detectan menos capítulos que este número, entonces se añaden enlaces al índice. Valor predeterminado: 6
+If fewer than this number of chapters is added to the Table of Contents, then links are added to the Table of Contents. Note that if detected chapters are not added to the Table of Contents, this count is zero. Default: 6
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-use\-auto\-toc
-Normalmente, si el archivo de origen tiene un índice, se usa éste en vez del autogenerado. Con esta opción siempre se usará el autogenerado.
+Normally, if the source file already has a Table of Contents, it is used in preference to the auto\-generated one. With this option, the auto\-generated one is used instead, unless it has fewer than two entries and the original one has more than two entries.
 .UNINDENT
 .SH METADATOS
 .sp
@@ -591,7 +591,7 @@ Establecer etiquetas para el libro. Debe ser una lista separada por comas.
 .INDENT 0.0
 .TP
 .B \-\-timestamp
-Establecer la fecha y hora del libro (ya no se usa)
+Set the book timestamp. For MOBI and AZW3 output, this is used as the publication date if no publication date is available. Use \fB\-\-pubdate\fP to specify the publication date explicitly.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -609,12 +609,1144 @@ Opciones para ayudar con la depuración de la conversión
 .INDENT 0.0
 .TP
 .B \-\-debug\-pipeline, \-d
-Guardar la salida de las distintas etapas del proceso de conversión en la carpeta especificada. Útil si no está seguro de en qué punto del proceso de conversión está ocurriendo un error.
+Save the output from different stages of the conversion pipeline to the specified folder. Useful if you are unsure at which stage of the conversion process a bug is occurring. Use a new, empty folder, as any existing input, parsed, structure and processed sub\-folders in it will be deleted and any existing README.txt file will be overwritten.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-verbose, \-v
 Nivel de detalles. Emplear varias veces para obtener más detalles. Si se emplea dos veces se mostrarán todos los detalles, con una vez se mostrarán detalles intermedios y si no se emplea los detalles serán mínimos.
+.UNINDENT
+.SH AZW4 INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Especificar la codificación del documento de entrada. Esta opción tiene preferencia sobre la codificación que pueda declarar el propio documento. Es particularmente útil para documentos que no declaran ninguna codificación, o que lo hacen incorrectamente. Se ignora para entrada TXTZ, que siempre lee como UTF\-8.
+.UNINDENT
+.SH CHM INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Especificar la codificación del documento de entrada. Esta opción tiene preferencia sobre la codificación que pueda declarar el propio documento. Es particularmente útil para documentos que no declaran ninguna codificación, o que lo hacen incorrectamente. Se ignora para entrada TXTZ, que siempre lee como UTF\-8.
+.UNINDENT
+.SH COMIC INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-colors
+Reducir el número de colores usados en la imagen. Esto sólo funciona si elige PNG como formato de salida. Es útil para reducir el tamaño de archivo. Póngalo a cero para desactivarlo. El valor máximo es 256. De manera predeterminada está desactivado.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-comic\-image\-size
+Specify the image size as width x height pixels, for example: 123x321. Normally, an image size is automatically calculated from the output profile, this option overrides it. Note that images are not resized if either dimension of the resized image would be 3000 pixels or larger.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-despeckle
+Activa eliminación de artefactos (despeckle). Reduce el ruido de artefactos en imágenes. Puede incrementar bastante el tiempo de procesado.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-disable\-trim
+Desactivar el recortado de páginas de historietas. Para algunas historietas, el recortado puede eliminar contenido además de bordes.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-add\-comic\-pages\-to\-toc
+Al convertir un archivo CBC no añadir enlaces a cada página en el índice. Esto sólo se aplica si el Índice tiene más de una sección
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-grayscale
+No convertir la imagen a escalas de grises (blanco y negro)
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-normalize
+Deshabilitar normalizar (mejora el contraste) el rango de color para imágenes. Predeterminado: desactivado
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-sharpen
+Deshabilitar enfocar.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Especificar la codificación del documento de entrada. Esta opción tiene preferencia sobre la codificación que pueda declarar el propio documento. Es particularmente útil para documentos que no declaran ninguna codificación, o que lo hacen incorrectamente. Se ignora para entrada TXTZ, que siempre lee como UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-aspect\-ratio
+Mantener la proporción de la imagen. El valor predeterminado es rellenar la pantalla.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-landscape
+Don\fB\(aq\fPt split landscape images into two portrait images. Instead, rotate them 90 degrees counterclockwise.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-process
+Dejar imágenes sin procesar
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-sort
+Don\fB\(aq\fPt sort the files found in the comic alphabetically by name. Instead sort them by their modification time as stored in the comic archive, oldest first.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-output\-format
+El formato al que se convierten las imágenes en los libros creados. Puede hacer pruebas para ver qué formato proporciona una mejor relación entre tamaño y calidad para su dispositivo.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-right2left
+Usado para publicaciones de derecha a izquierda como Mangas. Hace que las páginas apaisadas sean divididas en páginas verticales de derecha a izquierda.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-wide
+Keep aspect ratio and scale image using screen height as image width for viewing in landscape mode. Note that 25 pixels are added to the screen height when calculating the image width, to account for the status bar on some devices. Ignored if \fB\-\-keep\-aspect\-ratio\fP is also set.
+.UNINDENT
+.SH DJVU INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Especificar la codificación del documento de entrada. Esta opción tiene preferencia sobre la codificación que pueda declarar el propio documento. Es particularmente útil para documentos que no declaran ninguna codificación, o que lo hacen incorrectamente. Se ignora para entrada TXTZ, que siempre lee como UTF\-8.
+.UNINDENT
+.SH DOCX INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-docx\-inline\-subsup
+Evitar que subíndices y superíndices afecten a la separación entre renglones
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-cover
+Normalmente, si se encuentra una imagen grande al principio del documento, lo que parece una portada, se eliminará del documento y se usará como portada para el libro electrónico creado. Esta opción desactiva dicho comportamiento.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-pagebreaks\-between\-notes
+Do not insert a page break after every footnote or endnote.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Especificar la codificación del documento de entrada. Esta opción tiene preferencia sobre la codificación que pueda declarar el propio documento. Es particularmente útil para documentos que no declaran ninguna codificación, o que lo hacen incorrectamente. Se ignora para entrada TXTZ, que siempre lee como UTF\-8.
+.UNINDENT
+.SH EPUB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Especificar la codificación del documento de entrada. Esta opción tiene preferencia sobre la codificación que pueda declarar el propio documento. Es particularmente útil para documentos que no declaran ninguna codificación, o que lo hacen incorrectamente. Se ignora para entrada TXTZ, que siempre lee como UTF\-8.
+.UNINDENT
+.SH FB2 INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Especificar la codificación del documento de entrada. Esta opción tiene preferencia sobre la codificación que pueda declarar el propio documento. Es particularmente útil para documentos que no declaran ninguna codificación, o que lo hacen incorrectamente. Se ignora para entrada TXTZ, que siempre lee como UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-fb2\-toc
+No incluir un índice al principio del libro
+.UNINDENT
+.SH HTLZ INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Especificar la codificación del documento de entrada. Esta opción tiene preferencia sobre la codificación que pueda declarar el propio documento. Es particularmente útil para documentos que no declaran ninguna codificación, o que lo hacen incorrectamente. Se ignora para entrada TXTZ, que siempre lee como UTF\-8.
+.UNINDENT
+.SH HTML INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-allow\-local\-files\-outside\-root
+Normalmente, sólo se permiten recursos enlazados por el archivo HTML o sus descendientes si están en una subcarpeta del archivo HTML original. Esta opción permite incluir archivos locales de cualquier ubicación del equipo. Esto puede ser un riesgo de seguridad si está convirtiendo HTML no fiable y piensa distribuir el resultado de la conversión.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-breadth\-first
+Hacer una búsqueda en anchura de los enlaces en archivos HTML. Normalmente se hace una búsqueda en profundidad.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-package
+Normally this input plugin re\-arranges all the input files into a standard folder hierarchy. Only use this option if you know what you are doing as it can result in various nasty side effects in the rest of the conversion pipeline. This option is only supported when the input is an OPF file, not an HTML file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Especificar la codificación del documento de entrada. Esta opción tiene preferencia sobre la codificación que pueda declarar el propio documento. Es particularmente útil para documentos que no declaran ninguna codificación, o que lo hacen incorrectamente. Se ignora para entrada TXTZ, que siempre lee como UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-levels
+Niveles de recursión máximos para rastrear enlaces en archivos HTML. No debe ser negativo. El valor 0 implica que no se seguirá ningún enlace en el archivo HTML raíz. El valor predeterminado es 5.
+.UNINDENT
+.SH LIT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Especificar la codificación del documento de entrada. Esta opción tiene preferencia sobre la codificación que pueda declarar el propio documento. Es particularmente útil para documentos que no declaran ninguna codificación, o que lo hacen incorrectamente. Se ignora para entrada TXTZ, que siempre lee como UTF\-8.
+.UNINDENT
+.SH LRF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Especificar la codificación del documento de entrada. Esta opción tiene preferencia sobre la codificación que pueda declarar el propio documento. Es particularmente útil para documentos que no declaran ninguna codificación, o que lo hacen incorrectamente. Se ignora para entrada TXTZ, que siempre lee como UTF\-8.
+.UNINDENT
+.SH MOBI INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Especificar la codificación del documento de entrada. Esta opción tiene preferencia sobre la codificación que pueda declarar el propio documento. Es particularmente útil para documentos que no declaran ninguna codificación, o que lo hacen incorrectamente. Se ignora para entrada TXTZ, que siempre lee como UTF\-8.
+.UNINDENT
+.SH ODT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Especificar la codificación del documento de entrada. Esta opción tiene preferencia sobre la codificación que pueda declarar el propio documento. Es particularmente útil para documentos que no declaran ninguna codificación, o que lo hacen incorrectamente. Se ignora para entrada TXTZ, que siempre lee como UTF\-8.
+.UNINDENT
+.SH PDB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Especificar la codificación del documento de entrada. Esta opción tiene preferencia sobre la codificación que pueda declarar el propio documento. Es particularmente útil para documentos que no declaran ninguna codificación, o que lo hacen incorrectamente. Se ignora para entrada TXTZ, que siempre lee como UTF\-8.
+.UNINDENT
+.SH PDF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Especificar la codificación del documento de entrada. Esta opción tiene preferencia sobre la codificación que pueda declarar el propio documento. Es particularmente útil para documentos que no declaran ninguna codificación, o que lo hacen incorrectamente. Se ignora para entrada TXTZ, que siempre lee como UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-images
+No extraer las imágenes del documento
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-engine
+El motor de PDF a usar, el motor \fB\(dq\fPcalibre\fB\(dq\fP es el recomendado porque tiene eliminación automática de encabezados y pies de página. El motor \fB\(dq\fPimages\fB\(dq\fP no extrae ningún texto, sino que convierte cada página en una imagen, tal como se ve en el PDF. Úselo para libros escaneados que no tienen texto o cuya maquetación de deba cambiar. Posibilidades: calibre, pdftohtml, images
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-regex
+Regular expression to remove lines at the bottom of a page. This tests the last line of a page. If it matches and is removed, the previous line is also tested, so up to two lines at the bottom of a page can be removed. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-skip
+Skip text whose top edge is below the specified vertical position, in pixels, measured from the top of a page. Images are not removed. Negative numbers mean auto\-detect and remove footers, zero means do not remove footers and positive numbers mean remove footers that start below that many pixels from the top of the page. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-regex
+Regular expression to remove lines at the top of a page. This tests the first line of a page. If it matches and is removed, the next line is also tested, so up to two lines at the top of a page can be removed. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-skip
+Skip text whose top edge is above the specified position, in pixels, measured from the top of a page. Images are not removed. Negative numbers mean auto\-detect and remove headers, zero means do not remove headers and positive numbers mean remove headers that appear above that many pixels from the top of the page. Works only with the new PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-image\-size
+El tamaño, en píxeles, del lado más largo de las imágenes de página. Cero significa que el tamaño de las imágenes depende del tamaño de las páginas en el PDF, a 150 píxeles por pulgada. Funciona sólo con el motor \fB\(dq\fPimages\fB\(dq\fP\&. Predeterminado: 1600
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-unwrap\-factor
+Scale used to determine the length at which a line should be unwrapped. Valid values are a decimal between 0 and 1. With the calibre engine, it is a fraction of the page width, or of the column width on pages split into columns, a line must be longer than this to be joined to the next line. With the pdftohtml engine, it is a position in the distribution of line lengths, with 0.5 being the median. The default is 0.45. Lower it to unwrap shorter lines.
+.UNINDENT
+.SH PML INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Especificar la codificación del documento de entrada. Esta opción tiene preferencia sobre la codificación que pueda declarar el propio documento. Es particularmente útil para documentos que no declaran ninguna codificación, o que lo hacen incorrectamente. Se ignora para entrada TXTZ, que siempre lee como UTF\-8.
+.UNINDENT
+.SH RB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Especificar la codificación del documento de entrada. Esta opción tiene preferencia sobre la codificación que pueda declarar el propio documento. Es particularmente útil para documentos que no declaran ninguna codificación, o que lo hacen incorrectamente. Se ignora para entrada TXTZ, que siempre lee como UTF\-8.
+.UNINDENT
+.SH RTF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-ignore\-wmf
+Omitir imágenes WMF en lugar de sustituirlas por marcadores de posición.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Especificar la codificación del documento de entrada. Esta opción tiene preferencia sobre la codificación que pueda declarar el propio documento. Es particularmente útil para documentos que no declaran ninguna codificación, o que lo hacen incorrectamente. Se ignora para entrada TXTZ, que siempre lee como UTF\-8.
+.UNINDENT
+.SH RECIPE INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-download\-recipe
+No descargar la última versión de las fórmulas predefinidas del servidor de calibre
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Especificar la codificación del documento de entrada. Esta opción tiene preferencia sobre la codificación que pueda declarar el propio documento. Es particularmente útil para documentos que no declaran ninguna codificación, o que lo hacen incorrectamente. Se ignora para entrada TXTZ, que siempre lee como UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-lrf
+Optimize fetching for subsequent conversion to LRF.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-password
+Contraseña para sitios que requieren registro para acceder al contenido.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-recipe\-specific\-option
+Opciones específicas de la fórmula. La sintaxis es nombre_opción:valor. Por ejemplo: \fB\-\-recipe\-specific\-option\fP\fB=date:2030\-11\-30\fP\&. Puede especificarse varias veces para asignar distintas opciones. Para ver una lista de todas las opciones disponibles para una fórmula, usar \fB\-\-recipe\-specific\-option\fP\fB=list\fP\&.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-test
+Useful for recipe development. Forces max_articles_per_feed to 2 and downloads at most 2 feeds. You can change the number of feeds and articles by supplying optional arguments. For example: \fB\-\-test\fP 3 1 will download at most 3 feeds and only 1 article per feed. Note that the feed limit only restricts which feeds articles are downloaded from. For recipes that specify a list of RSS feeds, every feed in the list is still fetched and parsed.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-username
+Nombre de usuario para los sitios que requieren registro para acceder a su contenido.
+.UNINDENT
+.SH SNB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Especificar la codificación del documento de entrada. Esta opción tiene preferencia sobre la codificación que pueda declarar el propio documento. Es particularmente útil para documentos que no declaran ninguna codificación, o que lo hacen incorrectamente. Se ignora para entrada TXTZ, que siempre lee como UTF\-8.
+.UNINDENT
+.SH TCR INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Especificar la codificación del documento de entrada. Esta opción tiene preferencia sobre la codificación que pueda declarar el propio documento. Es particularmente útil para documentos que no declaran ninguna codificación, o que lo hacen incorrectamente. Se ignora para entrada TXTZ, que siempre lee como UTF\-8.
+.UNINDENT
+.SH TXT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-formatting\-type
+Formatting used within the document. * auto: Decidir automáticamente qué procesador de formato usar * plain: Sin formato * heuristic: Determinar heurísticamente los encabezados de capítulo, cursivas, etc. * textile: Usar el lenguaje de marcado Textile * markdown: Usar el lenguaje de marcado Markdown Note that for input files with the extensions .md, .markdown and .textile, the formatting type associated with the extension is always used, regardless of this setting. To treat such a file as plain text, rename it to have the .txt extension. To learn more about Markdown see \%<https://\:daringfireball\:.net/\:projects/\:markdown/>
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Especificar la codificación del documento de entrada. Esta opción tiene preferencia sobre la codificación que pueda declarar el propio documento. Es particularmente útil para documentos que no declaran ninguna codificación, o que lo hacen incorrectamente. Se ignora para entrada TXTZ, que siempre lee como UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-markdown\-extensions
+Enable extensions to Markdown syntax. Extensions are formatting that is not part of the standard Markdown format. The extensions enabled by default: footnotes, tables, toc. The meta extension is always enabled, to read book metadata such as the title and authors from the start of the document. If your document starts with a line such as \fB\(dq\fPNote: Read this first\fB\(dq\fP, put a blank line before it to keep it in the text of the book. To learn more about Markdown extensions, see \%<https://\:python-markdown\:.github\:.io/\:extensions/> This should be a comma separated list of extensions to enable: * abbr: Abreviaturas * admonition: Admitir advertencias * attr_list: Añadir atributo a las etiquetas HTML * codehilite: Añadir resaltado de código mediante Pygments * def_list: Listas de definiciones * extra: Activa varias extensiones comunes * fenced_code: Sintaxis de bloque de código alternativa * footnotes: Notas a pie de página * legacy_attrs: Usar atributos de elemento anticuados * legacy_em: Usar control anticuado de guiones bajos para palabras conectadas * meta: Metadatos en el documento * nl2br: Tratar saltos de línea como saltos forzados * sane_lists: No permitir el mezclado de tipos de listas * smarty: Usar el analizador interno smartypants de Markdown * tables: Soportar tablas * toc: Generar un índice * wikilinks: Enlaces con estilo wiki
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-paragraph\-type
+Estructura de párrafos que se asumirá. El valor «off» es útil para documentos con formato Markdown o TexTile. Las opciones son: * auto: Intenta detectar automáticamente el tipo de párrafo * block: Trata una línea en blanco como salto de párrafo * single: Asume que cada línea es un párrafo * print: Supone que cada línea que comienza con más de 2 espacios o una pestaña comienza un párrafo * unformatted: La mayoría de las líneas tienen saltos de líneas, hay pocas o ninguna línea en blanco o sangrías * off: No modificar la estructura de párrafos
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-spaces
+Normally extra spaces are condensed into a single space. With this option all spaces will be displayed. Do not use this with Markdown that has indented code blocks, as they will no longer be recognized as code.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-in\-remove\-indents
+Generalmente se mantienen los espacios en blanco al principio de cada línea. Con esta opción se eliminarán.
+.UNINDENT
+.SH AZW3 OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-compress
+Deshabilitar la compresión de los contenidos del archivo.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extraer los contenidos del archivo generado AZW3 a la carpeta especificada. Los contenidos de la carpeta  primero son eliminados, así que tenga cuidado.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-toc\-at\-start
+Al añadir un índice al libro, hacerlo al principio del libro y no al final. No recomendado.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-toc
+No añadir un índice al libro. Resulta útil si el libro ya tiene su propio índice.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefer\-author\-sort
+When present, generate a sort name from the name of each author, such as Doe, Jane for Jane Doe, and use it as the author. The value of the author sort field is not used.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si se indica, el complemento de salida intentará crear una salida que sea lo más humanamente legible posible. Puede no tener ningún efecto sobre algunos complementos de salida.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-share\-not\-sync
+Activar la compartición del contenido del libro a través de Facebook, etc. en el Kindle. ADVERTENCIA: El uso de esta opción hace que no se sincronice automáticamente la última posición en múltiples dispositivos. Quéjese a Amazon.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Título para cualquier índice generado en el texto.
+.UNINDENT
+.SH DOCX OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-docx\-custom\-page\-size
+Tamaño personalizado para el documento. Usar el formato anchura x altura, por ejemplo «123x321», para especificar la anchura y altura (en pt). Tiene preferencia sobre cualquier tamaño de página especificado.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-cover
+No instertar la portada del libro como una imagen al inicio del documento. Si usa esta opción, la portada del libro no se usará.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-toc
+No insertar el índice como una página al inicio del documento.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-notes
+Cómo escribir notas al pie y notas finales. Con footnotes se convierten en notas al pie nativas de Word, con endnotes en notas finales nativas de Word y con links se dejan como enlaces al texto de las notas. Las notas se detectan usando marcado semántico, si existe, o enlaces en superíndice cuyo destino enlaza a ellos de vuelta. El valor predeterminado es footnotes.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-bottom
+El tamaño del margen de página inferior, en pt. El valor predeterminado es 72pt. Sustituye la configuración genérica de margen de página inferior, a no ser que se establezca a cero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-left
+The size of the left page margin, in pts. Default is 72pt. Overrides the common left page margin setting, unless set to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-right
+El tamaño del margen de página derecho, en pt. El valor predeterminado es 72pt. Sustituye la configuración genérica de margen de página derecho, a no ser que se establezca a cero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-top
+El tamaño del margen de página superior, en pt. El valor predeterminado es 72pt. Sustituye la configuración genérica de margen de página superior, a no ser que se establezca a cero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-size
+El tamaño de la página. El predeterminado es tamaño carta. Las posibilidades son [\fB\(aq\fPa0\fB\(aq\fP, \fB\(aq\fPa1\fB\(aq\fP, \fB\(aq\fPa2\fB\(aq\fP, \fB\(aq\fPa3\fB\(aq\fP, \fB\(aq\fPa4\fB\(aq\fP, \fB\(aq\fPa5\fB\(aq\fP, \fB\(aq\fPa6\fB\(aq\fP, \fB\(aq\fPb0\fB\(aq\fP, \fB\(aq\fPb1\fB\(aq\fP, \fB\(aq\fPb2\fB\(aq\fP, \fB\(aq\fPb3\fB\(aq\fP, \fB\(aq\fPb4\fB\(aq\fP, \fB\(aq\fPb5\fB\(aq\fP, \fB\(aq\fPb6\fB\(aq\fP, \fB\(aq\fPlegal\fB\(aq\fP, \fB\(aq\fPletter\fB\(aq\fP]
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extraer los contenidos del archivo generado DOCX a la carpeta especificada. Los contenidos de la carpeta  primero son eliminados, así que tenga cuidado.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+Mantener la proporción de la imagen de portada, en lugar de hacer que rellene completamente la página.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si se indica, el complemento de salida intentará crear una salida que sea lo más humanamente legible posible. Puede no tener ningún efecto sobre algunos complementos de salida.
+.UNINDENT
+.SH EPUB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-split\-on\-page\-breaks
+Desactivar la división en los saltos de página. Normalmente los archivos de entrada se dividen automáticamente en dos archivos en cada salto de página. Esto genera un libro electrónico que se procesa más rápidamente y con menos recursos. Sin embargo, la división es un proceso lento y, si el archivo de entrada contiene muchos saltos de página, es mejor desactivar la división.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-flatten
+Esta opción es necesaria sólo si pretende usar el EPUB con FBReaderJ. Con esta opción se simplificará el sistema de archivos dentro del EPUB, poniendo todos los archivos en el nivel superior.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-inline\-toc
+Insert an inline Table of Contents that will appear as part of the main book content. It is only inserted if the Table of Contents has at least two entries, counting entries at all levels.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-max\-image\-size
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-toc\-at\-end
+Colocar el índice insertado al final del libro en lugar de al principio.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-version
+La versión de EPUB del archivo que se genera. EPUB 2 es la más ampliamente compatible, use EPUB 3 sólo si sabe que lo necesita.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful. If the path points to a file, the conversion fails without changing the file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-flow\-size
+Dividir todos los archivos HTML mayores de este tamaño (en kB). Esto es necesario porque algunos lectores ePub no pueden manejar archivos muy grandes. El valor predeterminado de 260KB es el tamaño requerido por Adobe Digital Editions. Establecer en 0 para desactivar la división por tamaño.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-default\-epub\-cover
+Normalmente, si el archivo de entrada no tiene portada y no especifica una, se generará una portada con el título, autores, etc. Esta opción desactiva la generación de esta portada.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-svg\-cover
+No usar SVG para la portada del libro. Use esta opción si el EPUB va a usarse en un dispositivo que no soporta SVG, como el iPhone o el JetBook Lite. Sin esta opción, dichos dispositivos mostrarán la portada como una página en blanco.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+Cuando se utilice una portada con un archivo en formato SVG esta opción hace que la portada se escale para cubrir el área disponible de pantalla, pero conserva su relación de aspecto (la relación entre la anchura y la altura). Esto supone que puede haber márgenes blancos a los lados o arriba y abajo de la imagen, pero la imagen no se distorsionará. Sin esta opción la imagen puede distorsionarse ligeramente pero no tendrá margenes en blanco.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si se indica, el complemento de salida intentará crear una salida que sea lo más humanamente legible posible. Puede no tener ningún efecto sobre algunos complementos de salida.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Título para cualquier índice generado en el texto.
+.UNINDENT
+.SH FB2 OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-fb2\-genre
+Género para el libro. Las opciones son: sf_history, sf_action, sf_epic, sf_heroic, sf_detective, sf_cyberpunk, sf_space, sf_social, sf_horror, sf_humor, sf_fantasy, sf, det_classic, det_police, det_action, det_irony, det_history, det_espionage, det_crime, det_political, det_maniac, det_hard, thriller, detective, prose_classic, prose_history, prose_contemporary, prose_counter, prose_rus_classic, prose_su_classics, love_contemporary, love_history, love_detective, love_short, love_erotica, adv_western, adv_history, adv_indian, adv_maritime, adv_geo, adv_animal, adventure, child_tale, child_verse, child_prose, child_sf, child_det, child_adv, child_education, children, poetry, dramaturgy, antique_ant, antique_european, antique_russian, antique_east, antique_myths, antique, sci_history, sci_psychology, sci_culture, sci_religion, sci_philosophy, sci_politics, sci_business, sci_juris, sci_linguistic, sci_medicine, sci_phys, sci_math, sci_chem, sci_biology, sci_tech, science, comp_www, comp_programming, comp_hard, comp_soft, comp_db, comp_osnet, computers, ref_encyc, ref_dict, ref_ref, ref_guide, reference, nonf_biography, nonf_publicism, nonf_criticism, design, nonfiction, religion_rel, religion_esoterics, religion_self, religion, humor_anecdote, humor_prose, humor_verse, humor, home_cooking, home_pets, home_crafts, home_entertain, home_health, home_garden, home_diy, home_sport, home_sex, home   Vea: \%<http://\:www\:.fictionbook\:.org/\:index\:.php/\:Eng:FictionBook_2\:.1_genres> para una lista completa con descripciones.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si se indica, el complemento de salida intentará crear una salida que sea lo más humanamente legible posible. Puede no tener ningún efecto sobre algunos complementos de salida.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sectionize
+Especifica cómo se crean las secciones:  * nothing: Una sola sección  * files: Sección por archivo  * toc: Sección por entrada en el índice Si la generación basada en el índice falla, ajuste las opciones de «Detección de estructura» o «Índice» (active «Forzar el uso del índice generado automáticamente»).
+.UNINDENT
+.SH HTML OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extraer el contenido del archivo ZIP generado en la carpeta especificado. ADVERTENCIA: Todo el contenido de la carpeta se borrará.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si se indica, el complemento de salida intentará crear una salida que sea lo más humanamente legible posible. Puede no tener ningún efecto sobre algunos complementos de salida.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-css
+Archivo CSS usado para la salida en lugar del CSS predeterminado
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-html
+Plantilla empleada para generar el contenido HTML del libro en lugar de la plantilla predeterminada. En formato Mustache.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-html\-index
+Plantilla empleada para generar el archivo de índice HTML en lugar de la plantilla predeterminada. En formato Mustache.
+.UNINDENT
+.SH HTMLZ OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-class\-style
+Cómo manejar el CSS cuando se usa css\-type = \fB\(aq\fPclass\fB\(aq\fP\&. El valor predeterminado es «external». external: Usar un archivo CSS externo inline: Usar una etiqueta <style> en el archivo HTML
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-css\-type
+Especifica cómo se trata el CSS. El valor predeterminado es «class». class: Usar clases CSS inline: Usar el atributo de estilo inline: Usar etiquetas HTML siempre que sea posible
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-title\-filename
+Si se activa esta opción el nombre del archivo HTML dentro del HTMLZ se basará en el título del libro.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si se indica, el complemento de salida intentará crear una salida que sea lo más humanamente legible posible. Puede no tener ningún efecto sobre algunos complementos de salida.
+.UNINDENT
+.SH KEPUB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-split\-on\-page\-breaks
+Desactivar la división en los saltos de página. Normalmente los archivos de entrada se dividen automáticamente en dos archivos en cada salto de página. Esto genera un libro electrónico que se procesa más rápidamente y con menos recursos. Sin embargo, la división es un proceso lento y, si el archivo de entrada contiene muchos saltos de página, es mejor desactivar la división.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful. If the path points to a file, the conversion fails without changing the file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-flow\-size
+Dividir todos los archivos HTML mayores de este tamaño (en kB). Esto es necesario porque algunos dispositivos no pueden manejar archivos muy grandes. Establecer a 0 para desactivar la división basada en tamaño.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-affect\-hyphenation
+Modify how hyphenation is performed for this book. Note that hyphenation does not perform well for all languages, as it depends on the dictionaries present on the device, which are not always of the highest quality. Without this option, the other hyphenation options have no effect.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-disable\-hyphenation
+Override all hyphenation settings in book, forcefully disabling hyphenation completely. Only works if the option to modify hyphenation is also enabled.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-limit\-lines
+Número máximos de líneas con guión consecutivas.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars
+Minimum word length to hyphenate, in characters. Only works if the option to modify hyphenation is also enabled.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars\-after
+Número mínimo de caracteres después del guión.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars\-before
+Numero mínimo de caracteres antes del guión.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-max\-image\-size
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-prefer\-justification
+El motor KEPUB en Kobo tiene un fallo cuando se activa la justificación del texto. O no justifica el texto correctamente o cuando se crea un resaltado habrá huecos entre resaltados colindantes. De manera predeterminada, calibre genera archivos KEPUB que evitan los huecos entre resaltados, a costa de una peor justificación. Esta opción hace lo contrario. Use esta opción si usa justificación del texto al leer en el dispositivo Kobo.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si se indica, el complemento de salida intentará crear una salida que sea lo más humanamente legible posible. Puede no tener ningún efecto sobre algunos complementos de salida.
+.UNINDENT
+.SH LIT OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si se indica, el complemento de salida intentará crear una salida que sea lo más humanamente legible posible. Puede no tener ningún efecto sobre algunos complementos de salida.
+.UNINDENT
+.SH LRF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-enable\-autorotation
+Rotate landscape images 90 degrees counterclockwise if they are wider than the available text area.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header
+Añadir un encabezado en todas las páginas, poniendo título y autor.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header\-format
+Establecer el formato del encabezado. %a se reemplaza por el autor y %t por el título. Valor predeterminado: %t by %a
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header\-separation
+Añadir espacio adicional bajo el encabezado. Valor predeterminado: 0 pt.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-minimum\-indent
+Sangrado mínimo para párrafos (el sangrado de la primera línea de cada párrafo) en pt. Valor predeterminado: 0
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mono\-family
+Tipo de letra monoespaciada para incrustar
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si se indica, el complemento de salida intentará crear una salida que sea lo más humanamente legible posible. Puede no tener ningún efecto sobre algunos complementos de salida.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-render\-tables\-as\-images
+Esta opción no tiene efecto
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sans\-family
+Tipo de letra sans\-serif para incrustar
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-serif\-family
+Tipo de letra serif para incrustar
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-text\-size\-multiplier\-for\-rendered\-tables
+Esta opción no tiene efecto
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-wordspace
+Set the space between words in pts. For text larger than 12pt, one quarter of the font size is used instead. Default is 2.5
+.UNINDENT
+.SH MOBI OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-compress
+Deshabilitar la compresión de los contenidos del archivo.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extraer los contenidos del archivo generado MOBI a la carpeta especificada. Los contenidos de la carpeta  primero son eliminados, así que tenga cuidado.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-file\-type
+De manera predeterminada calibre genera archivos MOBI que contienen el antiguo formato MOBI 6. Este formato es compatible con todos los dispositivos, pero modificando esta opción puede hacer que calibre genere archivos mobi que contengan tanto el formato MOBI 6 como el nuevo formato KF8, o sólo el formato KF8. KF8 tiene más posibilidades que MOBI 6, pero sólo funciona con los Kindle más modernos. Valores permitidos: old, both, new
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-ignore\-margins
+Prevent left margins in the input document from being converted to blockquote indentation in the MOBI 6 output. Vertical spacing is still preserved. This option has no effect on the KF8 part of the book.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-keep\-original\-images
+By default calibre converts all images to JPEG format in the output MOBI file. This is for maximum compatibility as some older MOBI viewers have problems with other image formats. This option tells calibre not to do this. Useful if your document contains lots of GIF/PNG images that become very large when converted to JPEG. Note that PNG images are still converted to GIF for Kindle compatibility, which can reduce the number of colors in them to 256 or fewer.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-toc\-at\-start
+Al añadir un índice al libro, hacerlo al principio del libro y no al final. No recomendado.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-toc
+No añadir un índice al libro. Resulta útil si el libro ya tiene su propio índice.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-personal\-doc
+Etiqueta para los archivos MOBI que se marcarán como documentos personales. Esta opción no tiene efecto en la conversión. Se usa al enviar archivos MOBI a un dispositivo. Si el archivo que se envia tiene la etiqueta especificada, se marcará como un documento personal al enviarse al Kindle. Use el valor * para marcar todos los libros.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefer\-author\-sort
+When present, generate a sort name from the name of each author, such as Doe, Jane for Jane Doe, and use it as the author. The value of the author sort field is not used.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si se indica, el complemento de salida intentará crear una salida que sea lo más humanamente legible posible. Puede no tener ningún efecto sobre algunos complementos de salida.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-share\-not\-sync
+Activar la compartición del contenido del libro a través de Facebook, etc. en el Kindle. ADVERTENCIA: El uso de esta opción hace que no se sincronice automáticamente la última posición en múltiples dispositivos. Quéjese a Amazon.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Título para cualquier índice generado en el texto.
+.UNINDENT
+.SH OEB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si se indica, el complemento de salida intentará crear una salida que sea lo más humanamente legible posible. Puede no tener ningún efecto sobre algunos complementos de salida.
+.UNINDENT
+.SH PDB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-format, \-f
+Formato para usar dentro del contenedor PDB. Las opciones son: doc, ereader, ztxt
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Añadir índice al principio del libro.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdb\-output\-encoding
+Especificar la codificación del documento de salida. El valor predeterminado es cp1252. Nota: Esta opción no tiene efecto en todos los formatos.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si se indica, el complemento de salida intentará crear una salida que sea lo más humanamente legible posible. Puede no tener ningún efecto sobre algunos complementos de salida.
+.UNINDENT
+.SH PDF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-custom\-size
+Tamaño personalizado para el documento. Usar el formato anchura x altura, por ejemplo «123x321», para especificar la anchura y altura. Tiene preferencia sobre cualquier tamaño de página especificado.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-paper\-size
+The size of the paper. This size will be overridden by a valid custom size or, when the option to use the page size of the output profile is enabled, by the size of a non default output profile. Default is letter. Choices are a0, a1, a2, a3, a4, a5, a6, b0, b1, b2, b3, b4, b5, b6, legal, letter
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-add\-toc
+Añadir un índice al final del PDF con números de página. Es útil si desea imprimir el PDF. Si el PDF está destinado para uso electrónico, use el Esquema del PDF en su lugar.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-default\-font\-size
+El tamaño de letra predeterminado (en píxeles). Cuando el tamaño de letra base en la sección Apariencia es cero, se usa este valor como tamaño de letra base, es decir el tamaño de la mayor parte del texto del documento. Cuando el tamaño de letra base tiene otro valor, se usa ese valor para el texto.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-template
+An HTML template used to generate pies de página on every page. The strings _PAGENUM_, _TITLE_, _AUTHOR_ and _SECTION_ will be replaced by their current values. The cover page, if any, is skipped and not counted, so the first page after it is page 1.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-template
+An HTML template used to generate cabeceras on every page. The strings _PAGENUM_, _TITLE_, _AUTHOR_ and _SECTION_ will be replaced by their current values. The cover page, if any, is skipped and not counted, so the first page after it is page 1.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-hyphenate
+Dividir palabras largas al final de un renglón. Esto puede hacer que el margen derecho del texto sea más uniforme. Tenga en cuenta que dependiendo del tipo de letra usado, esta opción puede estropear la copa de texto del archivo PDF.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mark\-links
+Recuadrar todos los enlaces en rojo, útil para depurar.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mono\-family
+El tipo de letra usado para la familia genérica «monospace». Sólo funcionará si el tipo de letra está disponible para todo el sistema.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mono\-font\-size
+El tamaño de letra predeterminado para texto de espacio fijo (en píxeles)
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-no\-cover
+No instertar la portada del libro como una imagen al inicio del documento. Si usa esta opción, la portada del libro no se usará.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-odd\-even\-offset
+Desplazar el texto horizontalmente la cantidad especificada (en pt). En las páginas con numeración impar, se desplaza a la derecha y en páginas pares a la izquierda. Use números negativos para el efecto contrario. Tenga en cuenta que esta opción se ignora en páginas con márgenes menores que el desplazamiento especificado. El desplazamiento se efectúa estableciendo el CropBox PDF, no todos los visores obedecen al CropBox.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-bottom
+El tamaño del margen de página inferior, en pt. El valor predeterminado es 72pt. Sustituye la configuración genérica de margen de página inferior, a no ser que se establezca a cero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-left
+The size of the left page margin, in pts. Default is 72pt. Overrides the common left page margin setting, unless set to zero. Note that the common left margin is still applied to the body of the text, in addition to this page margin. To have only this page margin, set the common left margin to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-right
+The size of the right page margin, in pts. Default is 72pt. Overrides the common right page margin setting, unless set to zero. Note that the common right margin is still applied to the body of the text, in addition to this page margin. To have only this page margin, set the common right margin to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-top
+El tamaño del margen de página superior, en pt. El valor predeterminado es 72pt. Sustituye la configuración genérica de margen de página superior, a no ser que se establezca a cero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-number\-map
+Ajusta los números de página, como sea necesario. La sintaxis es una expresión de JavaScript para el número de página. Por ejemplo, \fB\(dq\fPif (n < 3) 0; else n \- 3;\fB\(dq\fP, donde n es el número de la página actual.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-numbers
+Add page numbers to the bottom of every page in the generated PDF file, except the cover. If you specify a footer template, it will take precedence over this option.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-sans\-family
+El tipo de letra usado para la familia genérica «sans\-serif». Sólo funcionará si el tipo de letra está disponible para todo el sistema.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-serif\-family
+El tipo de letra usado para la familia genérica «serif». Sólo funcionará si el tipo de letra está disponible para todo el sistema.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-standard\-font
+La familia de tipo de letra utilizada para representar tipos de letra sin familia especificada.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-use\-document\-margins
+Usar los márgenes de página especificados en el documento de entrada mediante las reglas CSS @page. Esto hará que los márgenes especificado en las opciones de conversión no tengan efecto. Si el documento no especifica márgenes de página, se usarán las opciones de conversión.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+Mantener la proporción de la imagen, en lugar de hacer que rellene completamente la primera página del archivo PDF generado.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si se indica, el complemento de salida intentará crear una salida que sea lo más humanamente legible posible. Puede no tener ningún efecto sobre algunos complementos de salida.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Título para el índice generado.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-uncompressed\-pdf
+Generar un PDF sin comprimir, útil para depurar.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-unit, \-u
+La unidad de medida para los tamaños de página. El valor predeterminado es pulgadas. Las opciones son millimeter, centimeter, point, inch, pica, didot, cicero, devicepixel Nota: ¡Esto no anula la unidad de los márgenes!
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-profile\-size
+En lugar de usar el tamaño de página especificado en las opciones de salida PDF, usar el tamaño de página correspondiente al perfil de salida actual. Es útil si quiere generar un PDF para un dispositivo específico.
+.UNINDENT
+.SH PML OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-full\-image\-depth
+No reducir el tamaño o la profundidad de color de las imágenes. Normalmente el tamaño y profundidad de color de las imágenes se reduce para acomodarse a aplicaciones que no pueden convertir imágenes por sí mismas, como Dropbook.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Añadir índice al principio del libro.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pml\-output\-encoding
+Especificar la codificación del documento de salida. El valor predeterminado es cp1252.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si se indica, el complemento de salida intentará crear una salida que sea lo más humanamente legible posible. Puede no tener ningún efecto sobre algunos complementos de salida.
+.UNINDENT
+.SH RB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Añadir índice al principio del libro.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si se indica, el complemento de salida intentará crear una salida que sea lo más humanamente legible posible. Puede no tener ningún efecto sobre algunos complementos de salida.
+.UNINDENT
+.SH RTF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si se indica, el complemento de salida intentará crear una salida que sea lo más humanamente legible posible. Puede no tener ningún efecto sobre algunos complementos de salida.
+.UNINDENT
+.SH SNB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si se indica, el complemento de salida intentará crear una salida que sea lo más humanamente legible posible. Puede no tener ningún efecto sobre algunos complementos de salida.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-dont\-indent\-first\-line
+Especifique si desea o no insertar dos espacios para sangrar la primera línea de cada párrafo.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-full\-screen
+Use the full screen size of the output profile instead of the comic screen size as the maximum size of images. Only images larger than the maximum size are shrunk, so depending on the output profile, this can result in smaller images.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-hide\-chapter\-name
+Especificar si se desea o no ocultar el título de cada capítulo. Esto es útil para formatos de salida que incluyen sólo imágenes (como historietas).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-insert\-empty\-line
+Especifique si desea insertar o no una línea en blanco entre dos párrafos.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-max\-line\-length
+El número máximo de caracteres por línea. Esto divide la línea en el primer espacio antes del valor especificado. Si no se encuentra ningún espacio, la linea se divide en el espacio siguiente y su longitud excederá el valor especificado. El valor mínimo es de 25 caracteres. Usar 0 para desactivar la división de líneas.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-output\-encoding
+This option is ignored. SNB files are always encoded in UTF\-8.
+.UNINDENT
+.SH TCR OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si se indica, el complemento de salida intentará crear una salida que sea lo más humanamente legible posible. Puede no tener ningún efecto sobre algunos complementos de salida.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-tcr\-output\-encoding
+Especificar la codificación del documento de salida. El valor predeterminado es utf\-8.
+.UNINDENT
+.SH TXT OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-force\-max\-line\-length
+Force splitting on the max\-line\-length value when no space is present. Also allows max\-line\-length to be below the minimum. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Add Table of Contents to beginning of the book. Only works with plain formatting, it is ignored for Markdown and Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-color
+No eliminar el color del texto en la salida. Esto sólo es útil cuando el formato de salida TXT es «textile». Textile es el único formato que permite establecer el color del texto. Si no se especifica esta opción no se definirá un color de texto y el color mostrado será el predeterminado por el lector (generalmente negro).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-image\-references
+Keep image references in Markdown or Textile output. For example, Markdown output can include a reference to an embedded image. Use TXTZ output to package the image files with the text. Plain text does not support image references.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-links
+Do not remove links within the document. This is only useful with Markdown or Textile output because links are always removed with plain text output. With Markdown formatting, only links to external URLs and email addresses are kept, as links to locations inside the document cannot be preserved.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-line\-length
+The maximum number of characters per line. This splits on the first space before the specified value. If no space is found the line will be broken at the space after and will exceed the specified value. Also, there is a minimum of 25 characters. Use 0 to disable line splitting. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-newline, \-n
+Tipo de salto de línea a utilizar. Las opciones son[\fB\(aq\fPold_mac\fB\(aq\fP, \fB\(aq\fPsystem\fB\(aq\fP, \fB\(aq\fPunix\fB\(aq\fP, \fB\(aq\fPwindows\fB\(aq\fP]. El valor predeterminado del \fB\(aq\fPsistema\fB\(aq\fP\&. Use \fB\(aq\fPold_mac\fB\(aq\fP para compatibilidad con Mac OS 9 y versiones anteriores. Para macOS use \fB\(aq\fPunix\fB\(aq\fP\&. \fB\(aq\fPsistema\fB\(aq\fP se establecerá de forma predeterminada en el tipo de nueva línea utilizado por este sistema operativo.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si se indica, el complemento de salida intentará crear una salida que sea lo más humanamente legible posible. Puede no tener ningún efecto sobre algunos complementos de salida.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-encoding
+Specify the character encoding of the output document. The default is utf\-8. Note that calibre always reads TXTZ files as utf\-8, so use the default for TXTZ files that you want to convert with calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-formatting
+Formato usado en el documento * plain: Texto simple * markdown: Texto con formato Markdown * textile: Texto con formato Textile
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-alt\-text\-for\-images
+Replace images with the text from the alt attribute, if any. With Markdown or Textile output, this is ignored if the option to keep image references is specified. With plain text output, which does not support image references, it always applies.
+.UNINDENT
+.SH TXTZ OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-force\-max\-line\-length
+Force splitting on the max\-line\-length value when no space is present. Also allows max\-line\-length to be below the minimum. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Add Table of Contents to beginning of the book. Only works with plain formatting, it is ignored for Markdown and Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-color
+No eliminar el color del texto en la salida. Esto sólo es útil cuando el formato de salida TXT es «textile». Textile es el único formato que permite establecer el color del texto. Si no se especifica esta opción no se definirá un color de texto y el color mostrado será el predeterminado por el lector (generalmente negro).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-image\-references
+Keep image references in Markdown or Textile output. For example, Markdown output can include a reference to an embedded image. Use TXTZ output to package the image files with the text. Plain text does not support image references.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-links
+Do not remove links within the document. This is only useful with Markdown or Textile output because links are always removed with plain text output. With Markdown formatting, only links to external URLs and email addresses are kept, as links to locations inside the document cannot be preserved.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-line\-length
+The maximum number of characters per line. This splits on the first space before the specified value. If no space is found the line will be broken at the space after and will exceed the specified value. Also, there is a minimum of 25 characters. Use 0 to disable line splitting. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-newline, \-n
+Tipo de salto de línea a utilizar. Las opciones son[\fB\(aq\fPold_mac\fB\(aq\fP, \fB\(aq\fPsystem\fB\(aq\fP, \fB\(aq\fPunix\fB\(aq\fP, \fB\(aq\fPwindows\fB\(aq\fP]. El valor predeterminado del \fB\(aq\fPsistema\fB\(aq\fP\&. Use \fB\(aq\fPold_mac\fB\(aq\fP para compatibilidad con Mac OS 9 y versiones anteriores. Para macOS use \fB\(aq\fPunix\fB\(aq\fP\&. \fB\(aq\fPsistema\fB\(aq\fP se establecerá de forma predeterminada en el tipo de nueva línea utilizado por este sistema operativo.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Si se indica, el complemento de salida intentará crear una salida que sea lo más humanamente legible posible. Puede no tener ningún efecto sobre algunos complementos de salida.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-encoding
+Specify the character encoding of the output document. The default is utf\-8. Note that calibre always reads TXTZ files as utf\-8, so use the default for TXTZ files that you want to convert with calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-formatting
+Formato usado en el documento * plain: Texto simple * markdown: Texto con formato Markdown * textile: Texto con formato Textile
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-alt\-text\-for\-images
+Replace images with the text from the alt attribute, if any. With Markdown or Textile output, this is ignored if the option to keep image references is specified. With plain text output, which does not support image references, it always applies.
 .UNINDENT
 .SH Author
 Kovid Goyal

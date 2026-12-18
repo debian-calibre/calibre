@@ -28,28 +28,30 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SMTP" "1" "Disember 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SMTP" "1" "Disember 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-smtp \- calibre-smtp
 .INDENT 0.0
 .INDENT 3.5
 .sp
 .EX
-calibre\-smtp [options] [dari teks]
+calibre\-smtp [options] [from to text]
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Hantar mel menggunakan protokol SMTP. \fBcalibre\-smtp\fP mempunyai dua mod
-operasi. Dalam mod gubah anda nyatakan daripada dan teks serta ia
-digunakan untuk bina dan hantar mesej emel. Dalam mod penapis,
-\fBcalibre\-smtp\fP membaca mesej emel lengkap dari STDIN dan hantar ia.
+Send mail using the SMTP protocol. \fBcalibre\-smtp\fP has two modes of operation. In the
+compose mode you specify from to and text and these are used to build and
+send an email message. In the filter mode, \fBcalibre\-smtp\fP reads a complete email
+message from STDIN and sends it.
 .sp
-teks ialah badan mesej emel.
-Jika teks tidak dinyataka, satu mesej emel lengkap dibaca dari STDIN.
-from ialah alamat emel pengirim dan to ialah alamat emel penerima.
-Bila satu emel lengkap telah dibaca dari STDIN, from dan to hanya
-digunakan dalam perundingan SMTP, pengepala mesej tidak diubahsuai.
+text is the body of the email message.
+If text is not specified, a complete email message is read from STDIN.
+from is the email address of the sender and to is the email address
+of the recipient. When a complete email is read from STDIN, from and to
+are optional and are only used in the SMTP negotiation, the message headers
+are not modified. If they are not specified, the sender is read from the
+From header and the recipients from the To, Cc and Bcc headers of the message.
 .sp
 Whenever you pass arguments to \fBcalibre\-smtp\fP that have spaces in them, enclose the arguments in quotation marks. For example: \(dq/some path/with spaces\(dq
 .SH [PILIHAN]
@@ -76,7 +78,7 @@ Laluan ke folder maildir untuk menyimpan mesej emel yang gagal.
 .INDENT 0.0
 .TP
 .B \-\-timeout, \-t
-Had masa tamat untuk sambungan
+Timeout for connection, in seconds. Default is to wait indefinitely.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -103,7 +105,7 @@ Subjek emel
 .UNINDENT
 .SS SMTP RELAY
 .sp
-Pilih untuk guna pelayan geganti SMTP untuk menghantar mel. Calibre akan cuba menghantar emel secara langsung melainkan \-\-relay dinyatakan.
+Pilih untuk guna pelayan geganti SMTP untuk menghantar mel. Calibre akan cuba menghantar emel secara langsung melainkan \fB\-\-relay\fP dinyatakan.
 .INDENT 0.0
 .TP
 .B \-\-cafile

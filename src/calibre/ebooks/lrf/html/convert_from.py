@@ -560,13 +560,6 @@ class HTMLConverter:
         return prop, pprop
 
     def parse_file(self, soup: bs4.BeautifulSoup) -> TocTarget:
-        def get_valid_block(page: Page) -> TocTarget | None:
-            for item in page.contents:
-                if isinstance(item, (Canvas, TextBlock, ImageBlock, RuledLine)):
-                    if isinstance(item, TextBlock) and not item.contents:
-                        continue
-                    return item
-
         if not self.current_page:
             self.current_page = self.book.create_page()
         self.current_block = self.book.create_text_block()
@@ -1074,7 +1067,7 @@ class HTMLConverter:
         if self.autorotation and width > pwidth and width > height:
             pt = PersistentTemporaryFile(suffix='_html2lrf_rotated_image_.' + encoding.lower())
             try:
-                im = im.rotate(90)
+                im = im.rotate(90, expand=True)
                 im.save(pt.name, encoding)
                 path = pt.name
                 self.rotated_images[path] = pt
@@ -1225,7 +1218,7 @@ class HTMLConverter:
 
     def font_properties(self, css: CSSProps) -> tuple[dict[str, AttrValue], str, str | None]:
         """
-        Convert the font propertiess in css to the Xylog equivalents. If the CSS
+        Convert the font properties in css to the Xylog equivalents. If the CSS
         does not contain a particular font property, the default from self.book.defaultTextStyle
         is used. Assumes 1em = 10pt
         @return: dict, key, variant. The dict contains the Xlog equivalents. key indicates
@@ -1624,7 +1617,7 @@ class HTMLConverter:
             elif tagname in ['style', 'link']:
                 ncss, npcss = {}, {}
                 if tagname == 'style':
-                    text = ''.join([str(i) for i in tag.findAll(text=True)])  # ty: ignore[missing-argument, unknown-argument] bs4 types findAll() as taking one positional argument
+                    text = ''.join([str(i) for i in tag.find_all(string=True)])
                     css, pcss = self.parse_css(text)
                     ncss.update(css)
                     npcss.update(pcss)

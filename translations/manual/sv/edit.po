@@ -19,7 +19,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 02:55+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2016-02-29 11:58+0000\n"
 "Last-Translator: Merarom <merarom@yahoo.es>, 2016\n"
 "Language-Team: Swedish (http://app.transifex.com/calibre/calibre/language/sv/)\n"
@@ -882,7 +882,7 @@ msgstr ":guilabel:`Kontrollpunkter` låter dig markera ett visst tillstånd i bo
 msgid ""
 "You can create a checkpoint via :guilabel:`Edit->Create checkpoint`. And go "
 "back to a previous checkpoint with :guilabel:`Edit->Revert to ...`"
-msgstr "Du kan skapa en kontrollpunkt via :guilabel:`Redigera->Skapa kontrollpunkt`. Och gå tillbaka till en tidigare kontrollpunkt med :guilabel:`Redigera->Återställ till ...`"
+msgstr "Skapa en kontrollpunkt med :guilabel:`Redigera->Skapa kontrollpunkt` och gå tillbaka till en tidigare kontrollpunkt med :guilabel:`Redigera->Återställ till ...`."
 
 #: ../../../__w/calibre/calibre/manual/edit.rst:586
 msgid ""
@@ -890,7 +890,7 @@ msgid ""
 "mechanism when editing individual files. Checkpoints are needed for when "
 "changes are spread over multiple files in the book or when you wish to be "
 "able to revert a large group of related changes as a whole."
-msgstr "Kontrollpunktsfunktionen är utöver den normala ångra/gör om-mekanismen vid redigering av enskilda filer. Kontrollpunkter behövs när ändringar är spridda över flera filer i boken eller när du vill kunna återställa en stor grupp relaterade ändringar som helhet."
+msgstr "Kontrollpunkter kompletterar de vanliga funktionerna för att ångra och göra om ändringar i enskilda filer. De är användbara när du gör ändringar i flera filer i boken eller vill kunna ångra många relaterade ändringar på en gång."
 
 #: ../../../__w/calibre/calibre/manual/edit.rst:591
 msgid ""
@@ -902,15 +902,27 @@ msgid ""
 "undoing all changes since that checkpoint was created."
 msgstr "Du kan se en lista över tillgängliga kontrollpunkter via :guilabel:`Visa->Kontrollpunkter`. Jämför bokens aktuella tillstånd med en kontrollpunkt med verktyget :ref:`diff` genom att markera kontrollpunkten och klicka på :guilabel:`Jämför`. Knappen :guilabel:`Återställ till` återställer boken till den valda kontrollpunkten och ångrar alla ändringar som gjorts sedan den skapades."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:599
+#: ../../../__w/calibre/calibre/manual/edit.rst:598
+msgid ""
+"Note that checkpoints are temporary. They are not saved with the book, so "
+"when you close the book and open it again, you start with a new, empty list "
+"of checkpoints. The editor keeps at most 100 states in the list, including "
+"the current state, older checkpoints, whether created by you or "
+"automatically, are discarded once this limit is reached. Also, if you revert"
+" to a checkpoint and then create a new checkpoint, all checkpoints that came"
+" after the one you reverted to are discarded. To keep a version of the book "
+"for later use, save a copy of it with :guilabel:`File->Save a copy`."
+msgstr "Kontrollpunkterna är tillfälliga. De sparas inte med boken, så när du stänger boken och öppnar den igen är listan över kontrollpunkter tom. Redigeraren behåller högst 100 tillstånd i listan, inklusive det aktuella tillståndet. När gränsen nås tas de äldsta kontrollpunkterna bort, oavsett om du har skapat dem själv eller om de har skapats automatiskt. Om du går tillbaka till en tidigare kontrollpunkt och sedan skapar en ny försvinner alla kontrollpunkter som låg efter den du gick tillbaka till. Om du vill behålla en version av boken för senare bruk sparar du en kopia med :guilabel:`Arkiv->Spara en kopia`."
+
+#: ../../../__w/calibre/calibre/manual/edit.rst:608
 msgid "The Live preview panel"
 msgstr "Panelen för realtidsförhandsgranskning"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:601
+#: ../../../__w/calibre/calibre/manual/edit.rst:610
 msgid "The Live preview panel showing a rendering of the current file"
 msgstr "Realtidsförhandsgranskningspanelen visar en återgivning av den aktuella filen"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:605
+#: ../../../__w/calibre/calibre/manual/edit.rst:614
 msgid ""
 "The live preview panel shows you the changes you are making live (with a "
 "second or two of delay). As you edit HTML or CSS files, the preview panel is"
@@ -920,9 +932,9 @@ msgid ""
 " cause the cursor in the editor to be positioned over the element you "
 "clicked. If you click a link pointing to another file in the book, that file"
 " will be opened in the edit and the preview panel, automatically."
-msgstr "Förhandsgranskningspanelen i realtid visar de ändringar du gör live (med en eller två sekunders fördröjning). När du redigerar HTML- eller CSS-filer uppdateras förhandsgranskningspanelen automatiskt för att återspegla dina ändringar. När du flyttar markören i redigeraren kommer förhandsgranskningspanelen att spåra dess plats och visa motsvarande plats i boken. Om du klickar i förhandsgranskningspanelen placeras markören i redigeraren över det element du klickade på. Om du klickar på en länk som pekar till en annan fil i boken öppnas den filen automatiskt i redigerings- och förhandsgranskningspanelen."
+msgstr "I panelen för realtidsförhandsgranskning ser du dina ändringar med någon sekunds fördröjning. När du redigerar HTML- eller CSS-filer uppdateras förhandsgranskningen automatiskt. När du flyttar markören i redigeraren visas motsvarande ställe i boken. Om du klickar på ett element i förhandsgranskningen flyttas markören till det elementet i redigeraren. Om du klickar på en länk till en annan fil i boken öppnas filen automatiskt både i redigeraren och i förhandsgranskningen."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:614
+#: ../../../__w/calibre/calibre/manual/edit.rst:623
 msgid ""
 "You can turn off the automatic syncing of position and live preview of "
 "changes -- by buttons under the preview panel. The live update of the "
@@ -931,7 +943,7 @@ msgid ""
 "render."
 msgstr "Du kan stänga av den automatiska synkroniseringen av position och realtidsförhandsgranskning av ändringar -- med knapparna under förhandsgranskningspanelen. Realtidsuppdateringen av förhandsgranskningspanelen sker bara när du inte aktivt skriver i redigeraren, för att inte distrahera eller sakta ner dig i väntan på att förhandsgranskningen ska återges."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:619
+#: ../../../__w/calibre/calibre/manual/edit.rst:628
 msgid ""
 "The preview panel shows you how the text will look when viewed. However, the"
 " preview panel is not a substitute for actually testing your book on an "
@@ -943,18 +955,18 @@ msgid ""
 "reader device or software emulator."
 msgstr "Förhandsgranskningspanelen visar hur texten återges, men ersätter inte testning på en riktig läsenhet. Den klarar både mer och mindre än en sådan enhet. Den tolererar fel och slarvig uppmärkning mycket bättre än de flesta läsenheter, men visar inte sidmarginaler, sidbrytningar eller inbäddade teckensnitt som använder alias för teckensnittsnamn. Använd förhandsgranskningen under arbetet och kontrollera sedan den färdiga boken på en riktig läsenhet eller i en programvaruemulator."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:628
+#: ../../../__w/calibre/calibre/manual/edit.rst:637
 msgid ""
 "The preview panel does not support embedded fonts if the name of the font "
 "inside the font file does not match the name in the CSS @font-face rule. You"
 " can use the Check Book tool to quickly find and fix any such problem fonts."
 msgstr "Förhandsgranskningspanelen stöder inte inbäddade teckensnitt om namnet på teckensnittet inne i teckensnittsfilen inte matchar namnet i \"CSS @font-face\"-regeln. Du kan använda verktyget Kontrollera bok för att snabbt hitta och åtgärda eventuella problemteckensnitt."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:634
+#: ../../../__w/calibre/calibre/manual/edit.rst:643
 msgid "Splitting HTML files"
 msgstr "Dela upp HTML-filer"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:638
+#: ../../../__w/calibre/calibre/manual/edit.rst:647
 msgid ""
 "One, perhaps non-obvious, use of the preview panel is to split long HTML "
 "files. While viewing the file you want to split, click the :guilabel:`Split "
@@ -965,18 +977,18 @@ msgid ""
 "be performed."
 msgstr "Förhandsgranskningspanelen kan också användas för att dela upp långa HTML-filer, även om det kanske inte är uppenbart. Öppna filen som ska delas och klicka på knappen :guilabel:`Delningsläge` under förhandsgranskningspanelen |spmb|. Flytta sedan muspekaren till platsen där du vill dela filen. En tjock grön linje visar exakt var delningen kommer att ske. Klicka när du har hittat rätt plats så delas filen."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:636
+#: ../../../__w/calibre/calibre/manual/edit.rst:645
 msgid "spmb"
 msgstr "spmb"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:645
+#: ../../../__w/calibre/calibre/manual/edit.rst:654
 msgid ""
 "Splitting the file will automatically update all links and references that "
 "pointed into the bottom half of the file and will open the newly split file "
 "in an editor."
 msgstr "När filen delas uppdateras automatiskt alla länkar och hänvisningar till innehållet efter delningspunkten. Den nya filen öppnas i en redigerare."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:649
+#: ../../../__w/calibre/calibre/manual/edit.rst:658
 msgid ""
 "You can also split a single HTML file at multiple locations automatically, "
 "by right clicking inside the file in the editor and choosing "
@@ -985,15 +997,15 @@ msgid ""
 "on."
 msgstr "Du kan även automatiskt dela upp en HTML-fil på flera platser. Högerklicka i filen i redigeraren och välj :guilabel:`Dela upp på flera platser`. Då kan du enkelt dela en stor fil vid alla rubriktaggar, alla taggar med en viss klass och så vidare."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:659
+#: ../../../__w/calibre/calibre/manual/edit.rst:668
 msgid "The Live CSS panel"
 msgstr "Panelen CSS i realtid"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:661
+#: ../../../__w/calibre/calibre/manual/edit.rst:670
 msgid "The Live CSS panel showing the styles for the current element"
 msgstr "Panelen CSS i realtid visar stilarna för det aktuella elementet"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:666
+#: ../../../__w/calibre/calibre/manual/edit.rst:675
 msgid ""
 "The :guilabel:`Live CSS` panel shows you all the style rules that apply to "
 "the tag you are currently editing. The name of tag, along with its line "
@@ -1001,7 +1013,7 @@ msgid ""
 "rules."
 msgstr "Panelen :guilabel:`CSS i realtid` visar alla stilregler som tillämpas på taggen du redigerar. Taggens namn och radnummer i redigeraren visas, följt av en lista med matchande stilregler."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:670
+#: ../../../__w/calibre/calibre/manual/edit.rst:679
 msgid ""
 "It is a great way to quickly see which style rules apply to any tag. The "
 "view also has clickable links (in blue), which take you directly to the "
@@ -1010,30 +1022,30 @@ msgid ""
 "rules that are inherited from parent tags are shown."
 msgstr "Här kan du snabbt se vilka stilregler som gäller för en tagg. Vyn har även blå klickbara länkar som tar dig direkt till platsen där stilen definierades om du vill ändra reglerna. Både regler som gäller direkt för taggen och regler som ärvs från överordnade taggar visas."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:676
+#: ../../../__w/calibre/calibre/manual/edit.rst:685
 msgid ""
 "The panel also shows you what the finally calculated styles for the tag are."
 " Properties in the list that are superseded by higher priority rules are "
 "shown with a line through them."
 msgstr "Panelen visar också de slutligt beräknade stilarna för taggen. Egenskaper som åsidosätts av regler med högre prioritet visas överstrukna."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:680
+#: ../../../__w/calibre/calibre/manual/edit.rst:689
 msgid "You can enable the Live CSS panel via :guilabel:`View->Live CSS`."
 msgstr "Du kan aktivera panelen CSS i realtid via :guilabel:`Visa->CSS i realtid`."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:687
+#: ../../../__w/calibre/calibre/manual/edit.rst:696
 msgid "Miscellaneous tools"
 msgstr "Diverse verktyg"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:689
+#: ../../../__w/calibre/calibre/manual/edit.rst:698
 msgid "There are a few more tools that can be useful while you edit the book."
 msgstr "Det finns några fler verktyg som kan vara användbara när du redigerar boken."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:692
+#: ../../../__w/calibre/calibre/manual/edit.rst:701
 msgid "The Table of Contents view"
 msgstr "Innehållsförteckningsvyn"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:694
+#: ../../../__w/calibre/calibre/manual/edit.rst:703
 msgid ""
 "The Table of Contents view shows you the current table of contents in the "
 "book. Double clicking on any entry opens the place that entry points to in "
@@ -1042,19 +1054,19 @@ msgid ""
 ":guilabel:`View->Table of Contents`."
 msgstr "Innehållsförteckningsvyn visar aktuell innehållsförteckning i boken. Genom att dubbelklicka på en post öppnas den plats som posten hänvisar till i en redigerare. Du kan högerklicka för att redigera innehållsförteckningen, uppdatera vyn eller fälla ut/ihop alla poster. Åtkomst till denna vy via :guilabel:`Visa->Innehållsförteckning`."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:701
+#: ../../../__w/calibre/calibre/manual/edit.rst:710
 msgid "Checking the spelling of words in the book"
 msgstr "Kontrollera stavning av ord i boken"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:703
+#: ../../../__w/calibre/calibre/manual/edit.rst:712
 msgid "You can run a spelling checker via :guilabel:`Tools->Check spelling`."
 msgstr "Du kan köra en stavningskontroll via :guilabel:`Verktyg->Kontrollera stavning`."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:705
+#: ../../../__w/calibre/calibre/manual/edit.rst:714
 msgid "The Check spelling tool"
 msgstr "Verktyget Kontrollera stavning"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:710
+#: ../../../__w/calibre/calibre/manual/edit.rst:719
 msgid ""
 "Words are shown with the number of times they occur in the book and the "
 "language the word belongs to. Language information is taken from the books "
@@ -1065,14 +1077,14 @@ msgid ""
 "English::"
 msgstr "För varje ord visas antalet förekomster i boken och det språk som ordet tillhör. Språkinformationen hämtas från bokens metadata och ``lang``-attributen i HTML-filerna. Därför fungerar stavningskontrollen bra även i böcker med text på flera språk. I följande HTML-utdrag kontrolleras till exempel ordet color med amerikansk engelska och ordet colour med brittisk engelska::"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:720
+#: ../../../__w/calibre/calibre/manual/edit.rst:729
 msgid ""
 "You can double click a word to highlight the next occurrence of that word in"
 " the editor. This is useful if you wish to manually edit the word, or see "
 "what context it is in."
 msgstr "Du kan dubbelklicka på ett ord för att markera nästa förekomst av det ordet i redigeraren. Detta är användbart om du vill manuellt redigera ordet eller se vilket sammanhang det är i."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:724
+#: ../../../__w/calibre/calibre/manual/edit.rst:733
 msgid ""
 "To change a word, simply double click one of the suggested alternative "
 "spellings on the right, or type in your own corrected spelling and click the"
@@ -1082,7 +1094,7 @@ msgid ""
 "menu."
 msgstr "För att ändra ett ord dubbelklickar du på en av de föreslagna stavningarna till höger eller skriver in en egen rättning och klickar på knappen :guilabel:`Ändra det valda ordet till`. Då ersätts alla förekomster av ordet i boken. Du kan också högerklicka på ett ord i huvudlistan och ändra det via snabbmenyn."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:730
+#: ../../../__w/calibre/calibre/manual/edit.rst:739
 msgid ""
 "You can have the spelling checker ignore a word for the current session by "
 "clicking the :guilabel:`Ignore` button. You can also add a word to the user "
@@ -1091,7 +1103,7 @@ msgid ""
 "dictionary you want the word added to."
 msgstr "Du kan låta stavningskontrollen ignorera ett ord under den aktuella sessionen genom att klicka på :guilabel:`Ignorera`. Lägg till ordet i en användarordbok genom att klicka på :guilabel:`Lägg till ord i ordbok`. Stavningskontrollen stöder flera användarordböcker, så du kan välja vilken ordet ska läggas till i."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:736
+#: ../../../__w/calibre/calibre/manual/edit.rst:745
 msgid ""
 "You can also have the spelling checker display all the words in your book, "
 "not just the incorrectly spelled ones. This is useful to see what words are "
@@ -1099,7 +1111,7 @@ msgid ""
 "individual words."
 msgstr "Du kan också låta stavningskontrollen visa alla ord i din bok, inte bara de felaktigt stavade. Detta är användbart för att se vilka ord som är vanligast i din bok och för att göra en enkel sökning och ersätta enskilda ord."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:741
+#: ../../../__w/calibre/calibre/manual/edit.rst:750
 msgid ""
 "If you make any changes to the book by editing files while the spell check "
 "tool is open, you should click the :guilabel:`Refresh` button in the Spell "
@@ -1107,18 +1119,18 @@ msgid ""
 "you could lose the changes you have made in the editor."
 msgstr "Om du gör några ändringar i boken genom att redigera filer medan verktyget stavningskontroll är öppet, ska du klicka på knappen :guilabel:`Uppdatera` i verktyget Stavningskontroll. Om du inte gör detta och fortsätter att använda verktyget Stavningskontroll, kan du förlora de ändringar du har gjort i redigeraren."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:747
+#: ../../../__w/calibre/calibre/manual/edit.rst:756
 msgid ""
 "To exclude an individual file from being spell checked when running the "
 "spell check tool, you can use the :guilabel:`Exclude files` button or add "
 "the following comment just under the opening tag in the file::"
 msgstr "Om en enskild fil ska undantas från stavningskontrollen kan du använda knappen :guilabel:`Uteslut filer` eller lägga till följande kommentar direkt under den inledande taggen i filen::"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:755
+#: ../../../__w/calibre/calibre/manual/edit.rst:764
 msgid "Adding new dictionaries"
 msgstr "Lägga till nya ordböcker"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:757
+#: ../../../__w/calibre/calibre/manual/edit.rst:766
 msgid ""
 "The spelling checker comes with builtin dictionaries for the English and "
 "Spanish languages. You can install your own dictionaries via "
@@ -1128,11 +1140,11 @@ msgid ""
 "Extensions repository <https://extensions.libreoffice.org/?Tags%5B%5D=50>`_."
 msgstr "Stavningskontrollen har inbyggda ordböcker för engelska och spanska. Du kan installera egna via :guilabel:`Inställningar->Inställningar för redigerare->Hantera stavningsordböcker`. Stavningskontrollen kan använda ordböcker från LibreOffice i .oxt-format. Du kan hämta dem från `LibreOffices tilläggsförråd <https://extensions.libreoffice.org/?Tags%5B%5D=50>`_."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:766
+#: ../../../__w/calibre/calibre/manual/edit.rst:775
 msgid "Checking the grammar of the book"
 msgstr "Kontrollera grammatiken i boken"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:768
+#: ../../../__w/calibre/calibre/manual/edit.rst:777
 msgid ""
 "As you edit HTML files, grammar, style and typography issues are underlined "
 "in the code view. Right click on an underlined issue to replace its text "
@@ -1145,7 +1157,7 @@ msgid ""
 ":guilabel:`Preferences->Editor settings`."
 msgstr "När du redigerar HTML-filer markeras grammatiska, stilistiska och typografiska problem med understrykningar i kodvyn. Högerklicka på ett understruket problem för att ersätta texten med en av de föreslagna rättningarna, ignorera problemet under den aktuella sessionen, helt sluta kontrollera den typen av problem eller visa en förklaring till det. Om du håller muspekaren över ett problem visas en beskrivning av det. Tryck på :kbd:`Shift+F8` för att hoppa till nästa problem i den aktuella filen. Endast texten ändras, så formatering som fetstil och kursiv stil bevaras. Du kan stänga av understrykningarna i :guilabel:`Inställningar->Inställningar för redigerare`."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:777
+#: ../../../__w/calibre/calibre/manual/edit.rst:786
 msgid ""
 "You can see all the issues in the book with :guilabel:`Tools->Check grammar`"
 " (:kbd:`Shift+F7`). Select an issue to see an explanation of it and the "
@@ -1158,7 +1170,7 @@ msgid ""
 "are not errors, such as wordiness."
 msgstr "Du kan se alla problem i boken med :guilabel:`Verktyg->Kontrollera grammatik` (:kbd:`Shift+F7`). Välj ett problem för att se en förklaring och de föreslagna ersättningarna. Klicka sedan på :guilabel:`Ändra` för att rätta det eller på :guilabel:`Visa i redigeraren` för att redigera texten själv. Listan över problem kan filtreras efter text och problemtyp. Problem kan ignoreras under den aktuella sessionen. Regler som hittar problem du inte är intresserad av kan inaktiveras och aktiveras igen med knappen :guilabel:`Hantera inaktiverade regler`. Alternativet :guilabel:`Stilkontroll` letar även efter stilistiska problem som inte är fel, till exempel onödigt mångordiga formuleringar."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:787
+#: ../../../__w/calibre/calibre/manual/edit.rst:796
 msgid ""
 "Grammar checking works for many languages. As with spell checking, the "
 "language of the text comes from the book's metadata and ``lang`` attributes "
@@ -1168,20 +1180,21 @@ msgid ""
 "download it, or with the :guilabel:`Check grammar` tool."
 msgstr "Grammatikkontrollen fungerar för många språk. Precis som vid stavningskontrollen hämtas textens språk från bokens metadata och ``lang``-attributen i HTML-filerna, så att böcker med text på flera språk kontrolleras korrekt. De data som behövs för att kontrollera ett språk hämtas första gången de behövs, antingen genom att du högerklickar i redigeraren och väljer att hämta dem eller med verktyget :guilabel:`Kontrollera grammatik`."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:794
+#: ../../../__w/calibre/calibre/manual/edit.rst:803
 msgid ""
 "For English, there is also a :guilabel:`Deep check` option, which checks "
 "every sentence with a neural network as well. This finds errors that the "
 "rules miss, but is slower and needs the neural network to be downloaded. "
-"Once downloaded, the neural network is also used to put the best suggestions"
-" for corrections first."
-msgstr "För engelska finns även alternativet :guilabel:`Fördjupad kontroll`, som dessutom kontrollerar varje mening med ett neuralt nätverk. Detta hittar fel som reglerna missar, men är långsammare och kräver att det neurala nätverket hämtas. När nätverket har hämtats används det också för att placera de bästa rättningsförslagen först."
+"Very long sentences are not checked by the neural network. Once downloaded, "
+"the neural network is also used to put the best suggestions for corrections "
+"first."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:801
+#: ../../../__w/calibre/calibre/manual/edit.rst:810
 msgid "Suggestions for rewriting sentences"
 msgstr "Förslag på omformuleringar av meningar"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:803
+#: ../../../__w/calibre/calibre/manual/edit.rst:812
 msgid ""
 "For English text, a neural network can suggest rewrites of sentences, to fix"
 " grammar, make them more fluent or clearer, simpler or more formal, or to "
@@ -1195,7 +1208,7 @@ msgid ""
 "grammar` tool, for the sentence containing the selected issue."
 msgstr "För engelsk text kan ett neuralt nätverk föreslå omformuleringar av meningar för att rätta grammatiken, förbättra flytet, göra dem tydligare, enklare eller mer formella, eller uttrycka samma sak med andra ord. Högerklicka på en mening och välj :guilabel:`Föreslå omformuleringar av meningen` (:kbd:`Ctrl+Shift+F8`) för att se förslag för den. Du kan också öppna panelen :guilabel:`Visa->Förslag på omformuleringar` för att se förslag för den mening som markören befinner sig i när du flyttar runt i texten. Ändringarna i varje förslag markeras. Klicka på :guilabel:`Tillämpa` för att omformulera meningen med bibehållen formatering. Du kan välja vilka typer av förslag som ska visas. Förslag finns även i verktyget :guilabel:`Kontrollera grammatik`, för den mening som innehåller det valda problemet."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:814
+#: ../../../__w/calibre/calibre/manual/edit.rst:823
 msgid ""
 "The neural network is downloaded the first time it is needed, it is large, "
 "about a gigabyte. Generating suggestions is faster on a GPU. By default the "
@@ -1204,11 +1217,11 @@ msgid ""
 "in :guilabel:`Preferences->Editor settings`."
 msgstr "Det neurala nätverket hämtas första gången det behövs. Det är stort, ungefär en gigabyte. Det går snabbare att generera förslag med en grafikprocessor. Som standard används grafikprocessorn om den stöds och är snabbare än processorn. Då hämtas versioner av det neurala nätverket för båda. Du kan ändra detta i :guilabel:`Inställningar->Inställningar för redigerare`."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:822
+#: ../../../__w/calibre/calibre/manual/edit.rst:831
 msgid "Inserting special characters"
 msgstr "Infoga specialtecken"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:824
+#: ../../../__w/calibre/calibre/manual/edit.rst:833
 msgid ""
 "You can insert characters that are difficult to type by using the "
 ":guilabel:`Edit->Insert special character` tool. This shows you all Unicode "
@@ -1219,7 +1232,7 @@ msgid ""
 "Search and replace tool."
 msgstr "Du kan infoga tecken som är svåra att skriva med hjälp av verktyget :guilabel:`Redigera->Infoga specialtecken`. Detta visar alla Unicode-tecken, klicka på det tecken du vill skriva. Om du håller :kbd:`Ctrl` medan du klickar stängs fönstret efter att det valda tecknet har infogats. Det här verktyget kan användas för att infoga specialtecken i huvudtexten eller i något annat område i användargränssnittet, till exempel verktyget Sök och ersätt."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:832
+#: ../../../__w/calibre/calibre/manual/edit.rst:841
 msgid ""
 "Because there are a lot of characters, you can define your own "
 ":guilabel:`Favorite` characters, that will be shown first. Simply right "
@@ -1230,7 +1243,7 @@ msgid ""
 "favorites around."
 msgstr "Eftersom det finns många tecken kan du välja ut :guilabel:`Favoriter` som visas först. Högerklicka på ett tecken för att lägga till det som favorit. Högerklicka på ett tecken i favoriterna för att ta bort det därifrån. Du kan också ändra tecknens ordning genom att klicka på :guilabel:`Ordna om favoriter` och sedan dra och släppa tecknen."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:839
+#: ../../../__w/calibre/calibre/manual/edit.rst:848
 msgid ""
 "You can also directly type in special characters using the keyboard. To do "
 "this, you type the Unicode code for the character (in hexadecimal) and then "
@@ -1238,10 +1251,14 @@ msgid ""
 " the corresponding character. For example, to type ÿ you would type ff and "
 "then :kbd:`Alt+X`. To type a non-breaking space you would use a0 and then "
 ":kbd:`Alt+X`, to type the horizontal ellipsis you would use 2026 and "
-":kbd:`Alt+X` and so on."
-msgstr "Du kan också skriva specialtecken direkt med tangentbordet. Skriv tecknets Unicode-kod i hexadecimal form och tryck sedan på :kbd:`Alt+X` för att omvandla koden till motsvarande tecken. För att skriva ÿ skriver du till exempel ff och sedan :kbd:`Alt+X`. För ett hårt blanksteg skriver du a0 och sedan :kbd:`Alt+X`, och för en horisontell ellips skriver du 2026 och sedan :kbd:`Alt+X` och så vidare."
+":kbd:`Alt+X` and so on. Note that if the character before the code is itself"
+" a hexadecimal digit (0-9 or a letter from A to F), it may be treated as "
+"part of the code. In that case, select just the code before pressing "
+":kbd:`Alt+X`. For example, to insert a non-breaking space after the number "
+"1, type 1a0, select just the a0 and then press :kbd:`Alt+X`."
+msgstr "Du kan också skriva specialtecken direkt med tangentbordet. Skriv tecknets Unicode-kod i hexadecimal form och tryck sedan på :kbd:`Alt+X` för att omvandla koden till motsvarande tecken. För att skriva ÿ skriver du till exempel ff och trycker på :kbd:`Alt+X`. För ett hårt mellanslag skriver du a0 och trycker på :kbd:`Alt+X`. För ett uteslutningstecken (…) skriver du 2026 och trycker på :kbd:`Alt+X`. Om tecknet före koden också är en hexadecimal siffra (0–9 eller en bokstav från A till F) kan det tolkas som en del av koden. Markera i så fall bara koden innan du trycker på :kbd:`Alt+X`. Om du till exempel vill infoga ett hårt mellanslag efter siffran 1 skriver du 1a0, markerar bara a0 och trycker sedan på :kbd:`Alt+X`."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:847
+#: ../../../__w/calibre/calibre/manual/edit.rst:860
 msgid ""
 "Finally, you can type in special characters by using HTML named entities. "
 "For example, typing &nbsp; will be replaced by a non breaking space when you"
@@ -1249,11 +1266,11 @@ msgid ""
 "colon."
 msgstr "Du kan också skriva specialtecken med namngivna HTML-entiteter. Skriver du till exempel &nbsp; ersätts det med ett hårt blanksteg när du skriver semikolonet. Ersättningen sker först när semikolonet skrivs."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:852
+#: ../../../__w/calibre/calibre/manual/edit.rst:865
 msgid "The code inspector view"
 msgstr "Kodinspektörsvyn"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:854
+#: ../../../__w/calibre/calibre/manual/edit.rst:867
 msgid ""
 "This view shows you the HTML coding and CSS that applies to the current "
 "element of interest. You open it by right clicking a location in the preview"
@@ -1265,11 +1282,11 @@ msgid ""
 "ability to live edit inside the Inspector is under development."
 msgstr "Den här vyn visar HTML-koden och CSS-reglerna för det aktuella elementet. Öppna den genom att högerklicka på en plats i förhandsgranskningen och välja :guilabel:`Inspektera`. Här kan du se elementets HTML-kod och de CSS-stilar som tillämpas på det. Du kan även redigera stilarna dynamiskt och omedelbart se effekten. Dessa ändringar påverkar inte bokens innehåll utan låter dig snabbt experimentera. Möjligheten att redigera i realtid i inspektören är under utveckling."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:864
+#: ../../../__w/calibre/calibre/manual/edit.rst:877
 msgid "Checking external links"
 msgstr "Kontrollera externa länkar"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:866
+#: ../../../__w/calibre/calibre/manual/edit.rst:879
 msgid ""
 "You can use this tool to check all links in your book that point to external"
 " websites. The tool will try to visit every externally linked website, and "
@@ -1277,11 +1294,11 @@ msgid ""
 "for you to fix."
 msgstr "Du kan använda detta verktyg för att kontrollera alla länkar i din bok som hänvisar till externa webbplatser. Verktyget kommer att försöka besöka varje externt länkad webbplats, och om besöket misslyckas, kommer det att rapportera alla trasiga länkar i ett behändigt format för dig att åtgärda."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:873
+#: ../../../__w/calibre/calibre/manual/edit.rst:886
 msgid "Downloading external resources"
 msgstr "Hämta externa resurser"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:875
+#: ../../../__w/calibre/calibre/manual/edit.rst:888
 msgid ""
 "You can use this tool to automatically download any images/stylesheets/etc. "
 "in the book that are not bundled with the book (i.e. they have URLs pointing"
@@ -1290,11 +1307,11 @@ msgid ""
 " to them to use the downloaded files."
 msgstr "Det här verktyget hämtar automatiskt bilder, stilmallar och andra resurser som används i boken men inte medföljer den, utan har URL:er som pekar till internet. Verktyget hittar alla sådana resurser, hämtar dem, lägger till dem i boken och uppdaterar alla hänvisningar så att de använder de hämtade filerna."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:883
+#: ../../../__w/calibre/calibre/manual/edit.rst:896
 msgid "Arranging files into folders by type"
 msgstr "Ordna filer i mappar efter typ"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:885
+#: ../../../__w/calibre/calibre/manual/edit.rst:898
 msgid ""
 "Often when editing EPUB files that you get from somewhere, you will find "
 "that the files inside the EPUB are arranged haphazardly, in different sub-"
@@ -1304,11 +1321,11 @@ msgid ""
 " the EPUB, it does not change how they are displayed in the File browser."
 msgstr "När du redigerar EPUB-filer från olika källor är filerna inuti EPUB-filen ofta oregelbundet ordnade i undermappar. Det här verktyget flyttar automatiskt alla filer till undermappar efter filtyp. Du öppnar det via :guilabel:`Verktyg->Ordna i mappar`. Verktyget ändrar bara hur filerna är ordnade inuti EPUB-filen, inte hur de visas i filhanteraren."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:893
+#: ../../../__w/calibre/calibre/manual/edit.rst:906
 msgid "Importing files in other e-book formats as EPUB"
 msgstr "Importera filer i andra e-bokformat som EPUB"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:895
+#: ../../../__w/calibre/calibre/manual/edit.rst:908
 msgid ""
 "The editor includes the ability to import files in some other e-book formats"
 " directly as a new EPUB, without going through a full conversion. This is "
@@ -1317,11 +1334,11 @@ msgid ""
 " as a new book`."
 msgstr "Redigeraren inkluderar möjligheten att importera filer i vissa andra e-bokformat direkt som en ny EPUB, utan att gå igenom en full konvertering. Detta är särskilt användbart för att direkt skapa EPUB-filer från dina egna handredigerade HTML-filer. Du kan göra detta via :guilabel:`Arkiv->Importera en HTML- eller DOCX-fil som en ny bok`."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:908
+#: ../../../__w/calibre/calibre/manual/edit.rst:921
 msgid "The Reports tool"
 msgstr "Rapportverktyget"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:910
+#: ../../../__w/calibre/calibre/manual/edit.rst:923
 msgid ""
 "The editor includes a nice *Reports* tool (via :guilabel:`Tools->Reports`) "
 "that shows summaries of the files, images, links, words, characters and "
@@ -1333,35 +1350,35 @@ msgid ""
 "where the link points."
 msgstr "Redigeraren har ett praktiskt verktyg, *Rapporter*, som nås via :guilabel:`Verktyg->Rapporter`. Det visar sammanfattningar av de filer, bilder, länkar, ord, tecken och stilar som används i boken. Varje rad är klickbar. Dubbelklicka på en rad för att gå till den plats där posten används eller definieras. I vyn :guilabel:`Länkar` kan du till exempel dubbelklicka på en post i kolumnen :guilabel:`Källa` för att gå till länkens definition, eller i kolumnen :guilabel:`Mål` för att gå till dess destination."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:918
+#: ../../../__w/calibre/calibre/manual/edit.rst:931
 msgid "The Reports tool with information and statistics about the book"
 msgstr "Rapportverktyget med information och statistik om boken"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:925
+#: ../../../__w/calibre/calibre/manual/edit.rst:938
 msgid "Special features in the code editor"
 msgstr "Speciella funktioner i kodredigeraren"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:927
+#: ../../../__w/calibre/calibre/manual/edit.rst:940
 msgid ""
 "The calibre HTML editor is very powerful. It has many features that make "
 "editing of HTML (and CSS) easier."
 msgstr "calibre-HTML-redigeraren är mycket kraftfull. Den har många funktioner som gör redigering av HTML (och CSS) enklare."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:931
+#: ../../../__w/calibre/calibre/manual/edit.rst:944
 msgid "Syntax highlighting"
 msgstr "Syntaxmarkering"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:933
+#: ../../../__w/calibre/calibre/manual/edit.rst:946
 msgid ""
 "The HTML editor has very sophisticated syntax highlighting. Features "
 "include:"
 msgstr "HTML-redigeraren har mycket sofistikerad syntaxmarkering. Funktioner inkluderar:"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:935
+#: ../../../__w/calibre/calibre/manual/edit.rst:948
 msgid "The text inside bold, italic and heading tags is made bold/italic"
 msgstr "Text inuti taggar för fetstil, kursiv stil och rubriker visas med fetstil eller kursiv stil"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:936
+#: ../../../__w/calibre/calibre/manual/edit.rst:949
 msgid ""
 "As you move your cursor through the HTML, the matching HTML tags are "
 "highlighted, and you can jump to the opening or closing tag with the "
@@ -1369,45 +1386,45 @@ msgid ""
 "select the contents of a tag with :kbd:`Ctrl+Alt+T` or :kbd:`Ctrl+Shift+T`."
 msgstr "När du flyttar markören i HTML-koden markeras matchande HTML-taggar. Du kan hoppa till den inledande eller avslutande taggen med kortkommandona :kbd:`Ctrl+{` och :kbd:`Ctrl+}`. Du kan också markera innehållet i en tagg med :kbd:`Ctrl+Alt+T` eller :kbd:`Ctrl+Shift+T`."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:941
+#: ../../../__w/calibre/calibre/manual/edit.rst:954
 msgid "Invalid HTML is highlighted with a red underline"
 msgstr "Ogiltig HTML markeras med en röd understrykning"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:942
+#: ../../../__w/calibre/calibre/manual/edit.rst:955
 msgid ""
 "Spelling errors in the text inside HTML tags and attributes such as title "
 "are highlighted. The spell checking is language aware, based on the value of"
 " the ``lang`` attribute of the current tag and the overall book language."
 msgstr "Stavfel markeras i texten inuti HTML-taggar och attribut som title. Stavningskontrollen tar hänsyn till språket utifrån den aktuella taggens ``lang``-attribut och bokens övergripande språk."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:945
+#: ../../../__w/calibre/calibre/manual/edit.rst:958
 msgid "CSS embedded inside ``<style>`` tags is highlighted"
 msgstr "CSS som är inbäddad i ``<style>``-taggar syntaxmarkeras"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:946
+#: ../../../__w/calibre/calibre/manual/edit.rst:959
 msgid ""
 "Special characters that can be hard to distinguish such as non-breaking "
 "spaces, different types of hyphens, etc. are highlighted."
 msgstr "Specialtecken som kan vara svåra att skilja åt, till exempel hårda blanksteg och olika typer av bindestreck, markeras."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:948
+#: ../../../__w/calibre/calibre/manual/edit.rst:961
 msgid ""
 "Links to other files in ``<a>`` tags, ``<img>`` and ``<link>`` tags all have"
 " the filenames highlighted. If the filename they point to does not exist, "
 "the filename is marked with a red underline."
 msgstr "Filnamnen i länkar till andra filer i ``<a>``-, ``<img>``- och ``<link>``-taggar markeras. Om filen som länken hänvisar till inte finns markeras filnamnet med en röd understrykning."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:953
+#: ../../../__w/calibre/calibre/manual/edit.rst:966
 msgid "Context sensitive help"
 msgstr "Kontextkänslig hjälp"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:955
+#: ../../../__w/calibre/calibre/manual/edit.rst:968
 msgid ""
 "You can right click on an HTML tag name or a CSS property name to get help "
 "for that tag or property."
 msgstr "Du kan högerklicka på ett HTML-taggnamn eller ett CSS-egenskapsnamn för att få hjälp för den taggen eller egenskapen."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:957
+#: ../../../__w/calibre/calibre/manual/edit.rst:970
 msgid ""
 "You can also hold down the :kbd:`Ctrl` key and click on any filename inside "
 "a link tag to open that file in the editor automatically. Similarly, "
@@ -1415,18 +1432,18 @@ msgid ""
 " matches the tag and class."
 msgstr "Du kan hålla ner :kbd:`Ctrl` och klicka på ett filnamn i en länktagg för att öppna filen i redigeraren. Om du håller ner :kbd:`Ctrl` och klickar på ett klassnamn kommer du till den första stilregeln som matchar taggen och klassen."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:961
+#: ../../../__w/calibre/calibre/manual/edit.rst:974
 msgid ""
 "Right clicking a class name in an HTML file will allow you to rename the "
 "class, changing all occurrences of the class throughout the book and all its"
 " stylesheets."
 msgstr "Högerklicka på ett klassnamn i en HTML-fil för att byta namn på klassen. Alla förekomster av klassen i hela boken och dess stilmallar ändras då."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:968
+#: ../../../__w/calibre/calibre/manual/edit.rst:981
 msgid "Auto-complete"
 msgstr "Automatisk komplettering"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:970
+#: ../../../__w/calibre/calibre/manual/edit.rst:983
 msgid ""
 "When editing an e-book, one of the most tedious tasks is creating links to "
 "other files inside the book, or to CSS stylesheets, or images. You have to "
@@ -1434,7 +1451,7 @@ msgid ""
 "has auto-complete to make that easier."
 msgstr "När du redigerar en e-bok är en av de tråkigaste uppgifterna att skapa länkar till andra filer i boken, eller till CSS-stilmallar eller bilder. Du måste räkna ut rätt filnamn och relativ sökväg till filen. Redigeraren kompletterar automatiskt för att göra det lättare."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:975
+#: ../../../__w/calibre/calibre/manual/edit.rst:988
 msgid ""
 "As you type a filename, the editor automatically pops up suggestions. Simply"
 " use the :kbd:`Tab` key to select the correct file name. The editor even "
@@ -1444,7 +1461,7 @@ msgid ""
 "the right anchor."
 msgstr "När du skriver ett filnamn visar redigeraren automatiskt förslag. Använd :kbd:`Tab` för att välja rätt filnamn. Redigeraren föreslår även länkar till ankare i andra HTML-filer. När du skriver tecknet ``#`` visas alla ankare i målfilen tillsammans med ett kort textutdrag som hjälper dig att välja rätt."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:981
+#: ../../../__w/calibre/calibre/manual/edit.rst:994
 msgid ""
 "Note that unlike most other completion systems, the editor's completion "
 "system uses subsequence matching. This means that you can type just two or "
@@ -1456,11 +1473,11 @@ msgid ""
 " system, you will find it saves you a lot of time and effort."
 msgstr "Till skillnad från de flesta andra kompletteringssystem använder redigerarens system delsekvensmatchning. Det betyder att du kan skriva bara två eller tre bokstäver från olika delar av filnamnet för att komplettera det. Om du till exempel vill ange ``../images/arrow1.png`` kan du skriva ``ia1`` och trycka på :kbd:`Tab` för att komplettera filnamnet. Vid sökning efter träffar prioriterar systemet bokstäver i början av ett ord eller direkt efter en sökvägsavskiljare. När du har vant dig vid systemet sparar det mycket tid och arbete."
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:991
+#: ../../../__w/calibre/calibre/manual/edit.rst:1004
 msgid "Snippets"
 msgstr "Kodavsnitt"
 
-#: ../../../__w/calibre/calibre/manual/edit.rst:993
+#: ../../../__w/calibre/calibre/manual/edit.rst:1006
 msgid ""
 "The calibre E-book editor supports *snippets*. A snippet is a piece of text "
 "that is either re-used often or contains a lot of redundant text. The editor"

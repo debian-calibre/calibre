@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-CONVERT" "1" "грудня 04, 2026" "9.20.0" "calibre"
+.TH "EBOOK-CONVERT" "1" "грудня 18, 2026" "9.21.0" "calibre"
 .SH NAME
 ebook-convert \- ebook-convert
 .INDENT 0.0
@@ -60,10 +60,6 @@ ebook\-convert myfile.input_format myfile.output_format \-h
 Нижче наведено параметри, які є спільними для усіх перетворень, а далі, параметри, які є специфічними для кожного з форматів вхідних та вихідних даних.
 .INDENT 0.0
 .IP \(bu 2
-ВХІДНІ ПАРАМЕТРИ
-.IP \(bu 2
-ВИХІДНІ ПАРАМЕТРИ
-.IP \(bu 2
 ВИГЛЯД І ПОВЕДІНКА
 .IP \(bu 2
 ЕВРИСТИЧНА ОБРОБКА
@@ -77,6 +73,90 @@ ebook\-convert myfile.input_format myfile.output_format \-h
 МЕТАДАНІ
 .IP \(bu 2
 ДІАГНОСТИКА
+.IP \(bu 2
+AZW4 Input Options
+.IP \(bu 2
+CHM Input Options
+.IP \(bu 2
+Comic Input Options
+.IP \(bu 2
+DJVU Input Options
+.IP \(bu 2
+DOCX Input Options
+.IP \(bu 2
+EPUB Input Options
+.IP \(bu 2
+FB2 Input Options
+.IP \(bu 2
+HTLZ Input Options
+.IP \(bu 2
+HTML Input Options
+.IP \(bu 2
+LIT Input Options
+.IP \(bu 2
+LRF Input Options
+.IP \(bu 2
+MOBI Input Options
+.IP \(bu 2
+ODT Input Options
+.IP \(bu 2
+PDB Input Options
+.IP \(bu 2
+PDF Input Options
+.IP \(bu 2
+PML Input Options
+.IP \(bu 2
+RB Input Options
+.IP \(bu 2
+RTF Input Options
+.IP \(bu 2
+Recipe Input Options
+.IP \(bu 2
+SNB Input Options
+.IP \(bu 2
+TCR Input Options
+.IP \(bu 2
+TXT Input Options
+.IP \(bu 2
+AZW3 Output Options
+.IP \(bu 2
+DOCX Output Options
+.IP \(bu 2
+EPUB Output Options
+.IP \(bu 2
+FB2 Output Options
+.IP \(bu 2
+HTML Output Options
+.IP \(bu 2
+HTMLZ Output Options
+.IP \(bu 2
+KEPUB Output Options
+.IP \(bu 2
+LIT Output Options
+.IP \(bu 2
+LRF Output Options
+.IP \(bu 2
+MOBI Output Options
+.IP \(bu 2
+OEB Output Options
+.IP \(bu 2
+PDB Output Options
+.IP \(bu 2
+PDF Output Options
+.IP \(bu 2
+PML Output Options
+.IP \(bu 2
+RB Output Options
+.IP \(bu 2
+RTF Output Options
+.IP \(bu 2
+SNB Output Options
+.IP \(bu 2
+TCR Output Options
+.IP \(bu 2
+TXT Output Options
+.IP \(bu 2
+TXTZ Output Options
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -103,99 +183,23 @@ ebook\-convert myfile.input_format myfile.output_format \-h
 .B \-\-version
 показати дані щодо версії програми і завершити роботу
 .UNINDENT
-.SH ВХІДНІ ПАРАМЕТРИ
-.sp
-Параметри для керування опрацюванням вхідного файла mobi
-.INDENT 0.0
-.TP
-.B \-\-input\-encoding
-Вкажіть кодування знаків для вхідного документа. Якщо кодування вказано тут, то це перезапише всі кодування, які мав документ в собі. Особливо придатно для документів, які не мають вказаного кодування, або ж мають вказане неправильне кодування.
-.UNINDENT
-.SH ВИХІДНІ ПАРАМЕТРИ
-.sp
-Параметри для керування опрацюванням вихідного файла epub
-.INDENT 0.0
-.TP
-.B \-\-dont\-split\-on\-page\-breaks
-Вимкнути розрізання на межах сторінок. Зазвичай, файли вхідних даних автоматично поділяються на два файли у місці кожної межі сторінки. Таким чином можна отримувати електронні книги, які швидше обробляються і потребують для читання менше ресурсів. Розрізання є доволі повільною процедурою, тому якщо у вашому файлі дуже багато меж сторінок, вам слід вимкнути розрізання на межі сторінок.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-flatten
-Цей пункт може знадобитися, лише якщо ви маєте намір використовувати EPUB для читання у FBReaderJ. Програма спростить файлову систему у EPUB, розташувавши всі файли на верхньому рівні.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-inline\-toc
-Вставити вбудований зміст, який буде показано як частину основного вмісту книги.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-max\-image\-size
-Максимальний розмір зображення (ширина x висота). Значення profile означає «використовувати розмір екрана з профілю виведення даних». Значення none означає, що максимальний розмір не встановлено. Наприклад, значення 100x200 призведе до того, що буде змінено розмір усіх зображень так, щоб їхня ширина не перевищувала 100 пікселів, а їхня висота не перевищувала 200 пікселів. Зауважте, що це стосується лише розміру самих файлів зображень. Будь\-яке  задане зображення може бути показано з використанням іншого розміру, залежно від стилю, який застосовано до нього у документі.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-toc\-at\-end
-Розташувати вбудований зміст наприкінці книги, а не на її початку.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-version
-Версія EPUB файла, який слід створити. EPUB 2 є найрозсповсюдженішим і найсуміснішим. Використовуйте версію EPUB 3, лише якщо справді цього потребуєте.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-extract\-to
-Видобути вміст створеної книги до вказаної теки. Перед видобуванням вміст теки буде вилучено, тому вам слід бути обережними.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-flow\-size
-Розділяти на частини усі файли HTML більшого розміру, аніж вказано тут (у кБ). Це необхідно, оскільки більшість пристроїв читання EPUB не можуть працювати з файлами великих розмірів. Типовий розмір у 260 кБ — це розмір, сумісний з Adobe Digital Editions. Встановіть значення 0, щоб вимкнути поділ на основі розміру.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-no\-default\-epub\-cover
-Зазвичай, якщо у файлі вхідних даних не міститься зображення обкладинки, а ви не вказали цього зображення явно, буде створено стандартну обкладинка з назвою, іменем автора тощо. За допомогою цього пункту можна вимкнути створення таких обкладинок.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-no\-svg\-cover
-Не використовувати зображення SVG для обкладинок книжок. Позначте цей пункт, якщо створений файл EPUB буде використано на пристрої, на якому не передбачено підтримки SVG, зокрема на iPhone або JetBook Lite. Якщо цей пункт не буде позначено, на таких пристроях обкладинку буде показано як порожню сторінку.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-preserve\-cover\-aspect\-ratio
-Якщо буде позначено цей пункт, у разі використання зображення обкладинки у форматі SVG масштаб буде підібрано так, щоб зображення займало максимальну площу екрана, але без зміни співвідношення його розмірів (відношення ширини до висоти). Це може призвести до появи білих смуг з боків або згори і знизу, але зображення не буде викривлено. Якщо пункт не буде позначено, можливі невеликі викривлення, але білих смуг навколо зображення не буде.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-pretty\-print
-Якщо вказано, додаток виведення даних спробує створити зручні для читання виведені дані. Може не мати жодного ефекту для деяких додатків виведення даних.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-toc\-title
-Заголовок для будь\-якого згенерованого вбудованого змісту.
-.UNINDENT
 .SH ВИГЛЯД І ПОВЕДІНКА
 .sp
 Параметри для керування за зовнішнім виглядом вихідного файла
 .INDENT 0.0
 .TP
 .B \-\-asciiize
-Перетворити символи Unicode на символи ASCII. Будьте обережні з використанням цієї можливості, оскільки всі символи Unicode буде замінено на символи ASCII. Наприклад, «Pelé» буде замінено на «Pele». Крім того, зауважте, що якщо у певного символу є декілька представлень (наприклад, спільні символи китайської та японської мов), представлення буде виконано відповідно до поточної мови інтерфейсу calibre.
+Transliterate Unicode characters to an ASCII representation. Use with care because this will replace Unicode characters with ASCII. For instance it will replace \fB\(dq\fPPelé\fB\(dq\fP with \fB\(dq\fPPele\fB\(dq\fP\&. Only text is transliterated, attribute values such as link targets and IDs are left unchanged. Also, note that in cases where there are multiple representations of a character (characters shared by Chinese and Japanese for instance) the representation based on the current calibre interface language will be used.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-base\-font\-size
-The base font size in pts. All font sizes in the produced book will be rescaled based on this size. By choosing a larger size you can make the fonts in the output bigger and vice versa. By default, when the value is zero, the base font size is chosen based on the output profile you chose, except for PDF output, where the default font size from the PDF output options is used.
+Розмір основного шрифту у пунктах. На основі цього розміру буде визначено масштаб всіх інших шрифтів у книзі. Якщо буде вибрано більший розмір, всі шрифти у результаті будуть більшими. Типово, коли значенням є нуль, розмір основного шрифту буде вибрано на основі вибраного вами профілю виведення даних, окрім виведення до PDF, де буде використано типовий розмір шрифту у параметрах виведення до PDF.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-change\-justification
-Змінити текст вирівнювання. У разі визначення значення «Ліворуч» перетворює всі вирівняні фрагменти тексту на вирівняні ліворуч (тобто невирівняні) фрагменти. У разі визначення значення «Вирівняти» перетворює всі невирівняні фрагменти на вирівняні. У разі визначення значення «Оригінал» (типове) початкове вирівнювання тексту не буде змінено. Зауважте, що можливість вирівнювання передбачено лише у деяких з форматів виведення даних.
+Change text justification. A value of \fB\(dq\fPleft\fB\(dq\fP converts all justified text in the source to left aligned (i.e. unjustified) text. A value of \fB\(dq\fPjustify\fB\(dq\fP converts all left aligned text to justified. Text with other alignments, such as centered or right aligned text, is not changed. A value of \fB\(dq\fPoriginal\fB\(dq\fP (the default) does not change justification in the source file. Note that only some output formats support justification.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -235,12 +239,12 @@ The base font size in pts. All font sizes in the produced book will be rescaled 
 .INDENT 0.0
 .TP
 .B \-\-insert\-blank\-line
-Вставте порожній рядок між абзацами. Не буде працювати, якщо вихідний файл не використовує абзаци (<p> або <div> теґи).
+Insert a blank line between paragraphs. The top and bottom padding and borders of paragraphs are removed. Will not work if the source file does not use paragraphs (<p> or <div> tags).
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-insert\-blank\-line\-size
-Встановити висоту вставлених порожніх рядків (у em). Висота рядків між абзацами буде вдвічі більшою за вказане тут значення.
+Встановити висоту вставлених порожніх рядків (у em). Це значення буде використано як верхній і нижній відступи кожного абзацу. Оскільки відступи сусідніх абзаців зазвичай перекриваються, проміжок між абзацами, як правило, дорівнюватиме встановленому тут значенню.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -255,7 +259,7 @@ The base font size in pts. All font sizes in the produced book will be rescaled 
 .INDENT 0.0
 .TP
 .B \-\-linearize\-tables
-У деяких документах з вадами у форматуванні таблиці використовуються для керування компонуванням тексту на сторінці. Під час перетворення таких документів часто текст виповзає за сторінку або виникають інші помітні помилки у форматуванні. За допомогою цього пункту можна наказати програмі видобути вміст з таблиць і показати його у звичайному послідовному представленні.
+Some badly designed documents use tables to control the layout of text on the page. When converted these documents often have text that runs off the page and other artifacts. This option will extract the content from the tables and present it in a linear fashion. Note that for MOBI output, this only affects the old MOBI 6 part of the file, tables are kept in the newer KF8 part. Use AZW3 output to linearize tables in KF8 books.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -265,12 +269,12 @@ The base font size in pts. All font sizes in the produced book will be rescaled 
 .INDENT 0.0
 .TP
 .B \-\-margin\-left
-Вкажіть ширину лівого поля сторінки у пунктах. Типове значення — 5.0. Визначення від’ємного значення призведе до того, що поля просто не буде (поля, визначені у початковому документі, буде збережено). Примітка: у форматах із жорстким розбиттям на сторінки, зокрема PDF і DOCX, використовуються власні параметри полів, які мають вищий пріоритет за ці.
+Set the left margin in pts. Default is 5.0. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: Page oriented formats such as PDF and DOCX have their own margin settings that take precedence. However, for PDF output, this margin is still applied to the text, in addition to the PDF page margin.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-margin\-right
-Вкажіть ширину правого поля сторінки у пунктах. Типове значення — 5.0. Визначення від’ємного значення призведе до того, що поля просто не буде (поля, визначені у початковому документі, буде збережено). Примітка: у форматах із жорстким розбиттям на сторінки, зокрема PDF і DOCX, використовуються власні параметри полів, які мають вищий пріоритет за ці.
+Set the right margin in pts. Default is 5.0. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: Page oriented formats such as PDF and DOCX have their own margin settings that take precedence. However, for PDF output, this margin is still applied to the text, in addition to the PDF page margin.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -285,12 +289,12 @@ The base font size in pts. All font sizes in the produced book will be rescaled 
 .INDENT 0.0
 .TP
 .B \-\-remove\-paragraph\-spacing
-Вилучати інтервали між абзацами. Також встановити відступ абзацу у значення 1,5 em. Вилучення інтервалів не працюватиме, якщо у файлі початкових даних не використовуються абзаци (теґи <p> і <div>).
+Remove spacing between paragraphs. Also sets an indent on paragraphs of 1.5em, except for centered and right aligned paragraphs. The top and bottom padding and borders of paragraphs are also removed. Spacing removal will not work if the source file does not use paragraphs (<p> or <div> tags).
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-remove\-paragraph\-spacing\-indent\-size
-Під час вилучення calibre порожніх рядків між абзацами для полегшення читання автоматично встановлюється відступ абзацу. За допомогою цього пункту можна змінити ширину цього відступу (у одиницях em). Якщо встановити це значення від\fB\(aq\fPємним, використовуватиметься відступ, вказаний у початковому документі, тобто calibre його не змінюватиме.
+When calibre removes blank lines between paragraphs, it automatically sets a paragraph indent, to ensure that paragraphs can be easily distinguished. This option controls the width of that indent (in em). If you set this value negative, then the indent specified in the input document is used, that is, calibre does not change the indentation. For plain TXT output, paragraphs are always indented with a tab, regardless of this setting.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -319,55 +323,51 @@ The base font size in pts. All font sizes in the produced book will be rescaled 
 .UNINDENT
 .SH ЕВРИСТИЧНА ОБРОБКА
 .sp
-Внести зміни до тексту або структури документа за допомогою типових взірців. Типово вимкнено. Скористайтеся \-\-enable\-heuristics, щоб увімкнути. Окремі дії можна буде вимкнути за допомогою параметрів \-\-disable\-
-.nf
-*
-.fi
-\&.
+Внести зміни до тексту або структури документа за допомогою типових взірців. Типово вимкнено. Скористайтеся \fB\-\-enable\-heuristics\fP, щоб увімкнути. Окремі дії можна буде вимкнути за допомогою параметрів \fB\-\-disable\-*\fP\&.
 .INDENT 0.0
 .TP
 .B \-\-disable\-dehyphenate
-Виконати аналіз слів з дефісами у документі. Для визначення дії, яку слід виконати з дефісом (зберегти чи вилучити) як словник використовуватиметься сам текст документа.
+Disable the following action: Виконати аналіз слів з дефісами у документі. Для визначення дії, яку слід виконати з дефісом (зберегти чи вилучити) як словник використовуватиметься сам текст документа.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-delete\-blank\-paragraphs
-Вилучити з документа порожні абзаци, якщо їх розташовано між будь\-якими іншими абзацами
+Disable the following action: Вилучити з документа порожні абзаци, якщо їх розташовано між будь\-якими іншими абзацами
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-fix\-indents
-Перетворити відступи, створені за допомогою декількох нероздільних об’єктів пробілів, у відступи, відповідні таблиці стилів CSS.
+Disable the following action: Перетворити відступи, створені за допомогою декількох нероздільних об’єктів пробілів, у відступи, відповідні таблиці стилів CSS.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-format\-scene\-breaks
-Вирівняні ліворуч роздільники сцен буде вирівняно за центром. Гнучкі розриви сцен декількома порожніми рядками буде замінено горизонтальними лініями.
+Disable the following action: Вирівняні ліворуч роздільники сцен буде вирівняно за центром. Гнучкі розриви сцен декількома порожніми рядками буде замінено горизонтальними лініями.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-italicize\-common\-cases
-Знайти типові слова та взірці, які позначають курсив, і відтворити курсив у тексті.
+Disable the following action: Знайти типові слова та взірці, які позначають курсив, і відтворити курсив у тексті.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-markup\-chapter\-headings
-Виявити неформатовані заголовки і підзаголовки глав. Ці заголовки буде замінено теґами h2 і h3. Позначення цього пункту не призведе до створення змісту, але ним можна скористатися у поєднанні з пунктом виявлення структури для створення змісту.
+Disable the following action: Виявити неформатовані заголовки і підзаголовки глав. Ці заголовки буде замінено теґами h2 і h3. Позначення цього пункту не призведе до створення змісту, але ним можна скористатися у поєднанні з пунктом виявлення структури для створення змісту.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-renumber\-headings
-Шукати послідовності з теґів <h1> або <h2>. Такі теґи має бути перенумеровано, щоб запобігти поділу тексту посередині заголовків глави.
+Disable the following action: Шукати послідовності з теґів <h1> або <h2>. Такі теґи має бути перенумеровано, щоб запобігти поділу тексту посередині заголовків глави.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-unwrap\-lines
-Скасувати перенесення рядків на основі пунктуації та іншого форматування.
+Disable the following action: Скасувати перенесення рядків на основі пунктуації та іншого форматування.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-enable\-heuristics
-Увімкнути евристичну обробку. Цей пункт має бути позначено, щоб програма могла виконувати будь\-яку евристичну обробку.
+Enable heuristic processing. This option must be set for any heuristic processing to take place. Note that each HTML file in the book is checked separately and heuristic processing is skipped for files with fewer than 50 words, even in a longer book.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -381,11 +381,11 @@ The base font size in pts. All font sizes in the produced book will be rescaled 
 .UNINDENT
 .SH ПОШУК З ЗАМІНОЮ
 .sp
-Внести зміни до тексту або структури документа за допомогою визначених користувачем взірців.
+Modify the document text and structure using user defined patterns. The rules from \fB\-\-search\-replace\fP are run first, in the order they appear in the file. Then the numbered rules are run in the order 3, 2, 1, regardless of their position on the command line. Each rule acts on the result of the preceding rules.
 .INDENT 0.0
 .TP
 .B \-\-search\-replace
-Шлях до файла, який містить формальні вирази для пошуку із заміною. У файлі мають міститися один за одним рядки, у одному з яких має бути вказано формальний вираз, а у іншому — шаблон заміни (може бути порожнім). У формальному виразі має бути використано синтаксичні правила побудови формальних виразів Python. Слід також використовувати у файлі кодування UTF\-8.
+Path to a file containing search and replace regular expressions. The file must contain alternating lines of regular expression followed by replacement pattern (which can be an empty line). Empty lines where a regular expression is expected are ignored. The regular expression must be in the Python regex syntax and the file must be UTF\-8 encoded.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -428,7 +428,7 @@ The base font size in pts. All font sizes in the produced book will be rescaled 
 .INDENT 0.0
 .TP
 .B \-\-chapter
-Вираз XPath для виявлення заголовків глав. Типово теґи <h1> або <h2>, які містять слова «chapter», «book», «section», «prologue», «epilogue» або «part», а також теґи, що містять class=\fB\(dq\fPchapter\fB\(dq\fP, вважатимуться теґами заголовків глав. Вказаний вираз має оброблятися як список елементів. Щоб вимкнути виявлення глав, скористайтеся виразом «/». Докладніший опис цієї можливості можна знайти у настановах щодо XPath у підручнику користувача calibre.
+An XPath expression to detect chapter titles. The default is to consider <h1> or <h2> tags that contain the whole words \fB\(dq\fPchapter\fB\(dq\fP, \fB\(dq\fPbook\fB\(dq\fP, \fB\(dq\fPsection\fB\(dq\fP, \fB\(dq\fPprolog\fB\(dq\fP, \fB\(dq\fPprologue\fB\(dq\fP, \fB\(dq\fPepilogue\fB\(dq\fP or \fB\(dq\fPpart\fB\(dq\fP as chapter titles as well as any tags that have class=\fB\(dq\fPchapter\fB\(dq\fP\&. The expression used must evaluate to a list of elements. To disable chapter detection, use the expression \fB\(dq\fP/\fB\(dq\fP\&. See the XPath Tutorial in the calibre User Manual for further help on using this feature.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -438,7 +438,7 @@ The base font size in pts. All font sizes in the produced book will be rescaled 
 .INDENT 0.0
 .TP
 .B \-\-disable\-remove\-fake\-margins
-У деяких документах поля сторінки визначаються за допомогою лівого і правого поля для кожного з абзаців. calibre намагатиметься виявити і вилучити такі поля. Іноді може призвести до вилучення полів, які не слід вилучати. У такому разі ви можете вимкнути вилучення.
+Disable the following action: У деяких документах поля сторінки визначаються за допомогою лівого і правого поля для кожного з абзаців. calibre намагатиметься виявити і вилучити такі поля. Іноді може призвести до вилучення полів, які не слід вилучати. У такому разі ви можете вимкнути вилучення.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -448,7 +448,7 @@ The base font size in pts. All font sizes in the produced book will be rescaled 
 .INDENT 0.0
 .TP
 .B \-\-page\-breaks\-before
-Вираз XPath. Розриви сторінок буде вставлено до вказаних елементів. Щоб вимкнути, вкажіть такий вираз: /
+An XPath expression. Page breaks are inserted before the specified elements. Note that no page break is inserted before an <h1> or <h2> tag that immediately follows another <h1> or <h2> tag with only whitespace between them. To disable use the expression: /
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -491,7 +491,7 @@ The base font size in pts. All font sizes in the produced book will be rescaled 
 .INDENT 0.0
 .TP
 .B \-\-max\-toc\-links
-Максимальна кількість посилань, які буде додано до змісту. 0 вимикає додавання. Типове значення: 50. Посилання буде додано до змісту, лише якщо буде виявлено меншу за вказану кількість глав.
+Максимальна кількість посилань, які буде додано до змісту. Додатне значення обмежує кількість доданих посилань. Нуль дозволяє додавати будь\-яку кількість посилань. Щоб пропустити збирання посилань, встановіть порогове значення для розділу у нуль. Типове значення: 50. Посилання буде додано до змісту, лише якщо буде виявлено меншу за вказану кількість глав.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -506,12 +506,12 @@ The base font size in pts. All font sizes in the produced book will be rescaled 
 .INDENT 0.0
 .TP
 .B \-\-toc\-threshold
-Якщо буде знайдено менше цієї кількості розділів, то посилання будуть встановлені на сторінку змісту. Типове значення: 6
+If fewer than this number of chapters is added to the Table of Contents, then links are added to the Table of Contents. Note that if detected chapters are not added to the Table of Contents, this count is zero. Default: 6
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-use\-auto\-toc
-Зазвичай, якщо файл джерела вже містить дані змісту, його пріоритет буде вищим за пріоритет автоматично створеного змісту. Якщо буде використано цей пункт, завжди використовуватиметься автоматично створений зміст.
+Зазвичай, якщо файл джерела вже містить дані змісту, його пріоритет буде вищим за пріоритет автоматично створеного змісту. Якщо буде використано цей пункт, завжди використовуватиметься автоматично створений зміст, хіба що у ньому буде менше двох записів, тоді як у початковому — більше двох.
 .UNINDENT
 .SH МЕТАДАНІ
 .sp
@@ -589,7 +589,7 @@ The base font size in pts. All font sizes in the produced book will be rescaled 
 .INDENT 0.0
 .TP
 .B \-\-timestamp
-Встановити часову позначку для книги (більше ніде не використовується)
+Set the book timestamp. For MOBI and AZW3 output, this is used as the publication date if no publication date is available. Use \fB\-\-pubdate\fP to specify the publication date explicitly.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -607,12 +607,1144 @@ The base font size in pts. All font sizes in the produced book will be rescaled 
 .INDENT 0.0
 .TP
 .B \-\-debug\-pipeline, \-d
-Зберігати виведені дані на різних кроках перетворення до вказаної теки. Корисно, якщо ви не впевнені, на якому кроці сталася помилка.
+Save the output from different stages of the conversion pipeline to the specified folder. Useful if you are unsure at which stage of the conversion process a bug is occurring. Use a new, empty folder, as any existing input, parsed, structure and processed sub\-folders in it will be deleted and any existing README.txt file will be overwritten.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-verbose, \-v
 Рівень докладності. Вкажіть декілька разів, якщо рівень слід збільшити. Двом параметрам відповідає максимальний рівень докладності, одному — середній рівень. Якщо параметр не вказано, рівень докладності буде найнижчим.
+.UNINDENT
+.SH AZW4 INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Вкажіть кодування символів вхідного документа. Якщо цей параметр задано, він матиме пріоритет над будь\-яким кодуванням, зазначеним у самому документі. Це особливо корисно для документів, у яких кодування не вказано або вказано помилково. Для вхідних файлів у форматі TXTZ цей параметр буде проігноровано: вони завжди зчитуються у кодуванні UTF\-8.
+.UNINDENT
+.SH CHM INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Вкажіть кодування символів вхідного документа. Якщо цей параметр задано, він матиме пріоритет над будь\-яким кодуванням, зазначеним у самому документі. Це особливо корисно для документів, у яких кодування не вказано або вказано помилково. Для вхідних файлів у форматі TXTZ цей параметр буде проігноровано: вони завжди зчитуються у кодуванні UTF\-8.
+.UNINDENT
+.SH COMIC INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-colors
+Зменшити кількість кольорів на зображенні. Це працює, лише якщо дані буде записано у форматі PNG. Корисно для зменшення розміру файлів. Встановіть нульове значення, щоб вимкнути. Максимальне значення — 256. Типово вимкнено.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-comic\-image\-size
+Вкажіть розмір зображення у пікселях у форматі «Ширина х Висота», наприклад 123x321. Зазвичай, розмір зображення автоматично визначається на основі профілю виведення даних, цей пункт призведе до його перевизначення. Зауважте, що розмір зображень не буде змінено, якщо будь\-яка з розмірностей масштабованого зображення перевищить 3000 пікселів.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-despeckle
+Дозволити усування небажаних крапок. Зменшує крапковий шум. Може значно збільшити час опрацювання.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-disable\-trim
+Вимкнути обрізання сторінок коміксів. В деяких коміксах у разі позначення цього пункту разом з полями може бути вилучено частину зображення.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-add\-comic\-pages\-to\-toc
+Під час перетворення CBC не додавати посилання на кожну сторінку до змісту. Зауважте, що це стосується переліків змісту, у яких буде більше одного розділу.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-grayscale
+Не перетворювати зображення в градації сірого (чорний і білий)
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-normalize
+Вимкнути нормалізацію (покращення контрасту) кольорової гамми для зображень. Типово вимкнено.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-sharpen
+Вимкнути збільшення різкості.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Вкажіть кодування символів вхідного документа. Якщо цей параметр задано, він матиме пріоритет над будь\-яким кодуванням, зазначеним у самому документі. Це особливо корисно для документів, у яких кодування не вказано або вказано помилково. Для вхідних файлів у форматі TXTZ цей параметр буде проігноровано: вони завжди зчитуються у кодуванні UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-aspect\-ratio
+Не змінювати співвідношення розмірів картинки. Типово на весь екран.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-landscape
+Don\fB\(aq\fPt split landscape images into two portrait images. Instead, rotate them 90 degrees counterclockwise.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-process
+Не обробляти зображення
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-sort
+Не упорядковувати файли, знайдені в коміксі, за назвою в алфавітному порядку. Натомість упорядкувати їх за часом зміни (як зазначено в архіві коміксу) — від найстаріших до найновіших.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-output\-format
+Формат зображень у створеній книзі. Ви можете підібрати потрібний вам формат з оптимальним розміром і відображенням на вашому пристрої.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-right2left
+Використовується для публікацій справа наліво, зокрема манги (японські комікси). Альбомні сторінки розділюються на портретні справа наліво.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-wide
+Keep aspect ratio and scale image using screen height as image width for viewing in landscape mode. Note that 25 pixels are added to the screen height when calculating the image width, to account for the status bar on some devices. Ignored if \fB\-\-keep\-aspect\-ratio\fP is also set.
+.UNINDENT
+.SH DJVU INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Вкажіть кодування символів вхідного документа. Якщо цей параметр задано, він матиме пріоритет над будь\-яким кодуванням, зазначеним у самому документі. Це особливо корисно для документів, у яких кодування не вказано або вказано помилково. Для вхідних файлів у форматі TXTZ цей параметр буде проігноровано: вони завжди зчитуються у кодуванні UTF\-8.
+.UNINDENT
+.SH DOCX INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-docx\-inline\-subsup
+Показувати верхні і нижні індекси так, щоб вони не збільшували висоту рядка
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-cover
+Зазвичай, якщо у документі є велике зображення на початку, яке схоже на обкладинку, це зображення буде вилучено з самого документа і використано як обкладинка для створеної електронної книги За допомогою цього пункту можна вимкнути подібну обробку зображень програмою.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-pagebreaks\-between\-notes
+Do not insert a page break after every footnote or endnote.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Вкажіть кодування символів вхідного документа. Якщо цей параметр задано, він матиме пріоритет над будь\-яким кодуванням, зазначеним у самому документі. Це особливо корисно для документів, у яких кодування не вказано або вказано помилково. Для вхідних файлів у форматі TXTZ цей параметр буде проігноровано: вони завжди зчитуються у кодуванні UTF\-8.
+.UNINDENT
+.SH EPUB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Вкажіть кодування символів вхідного документа. Якщо цей параметр задано, він матиме пріоритет над будь\-яким кодуванням, зазначеним у самому документі. Це особливо корисно для документів, у яких кодування не вказано або вказано помилково. Для вхідних файлів у форматі TXTZ цей параметр буде проігноровано: вони завжди зчитуються у кодуванні UTF\-8.
+.UNINDENT
+.SH FB2 INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Вкажіть кодування символів вхідного документа. Якщо цей параметр задано, він матиме пріоритет над будь\-яким кодуванням, зазначеним у самому документі. Це особливо корисно для документів, у яких кодування не вказано або вказано помилково. Для вхідних файлів у форматі TXTZ цей параметр буде проігноровано: вони завжди зчитуються у кодуванні UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-fb2\-toc
+Не вставляти «Зміст» на початку книги
+.UNINDENT
+.SH HTLZ INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Вкажіть кодування символів вхідного документа. Якщо цей параметр задано, він матиме пріоритет над будь\-яким кодуванням, зазначеним у самому документі. Це особливо корисно для документів, у яких кодування не вказано або вказано помилково. Для вхідних файлів у форматі TXTZ цей параметр буде проігноровано: вони завжди зчитуються у кодуванні UTF\-8.
+.UNINDENT
+.SH HTML INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-allow\-local\-files\-outside\-root
+Зазвичай, ресурси, які пов\fB\(aq\fPязано із файлом HTML, або його дочірні елементи буде дозволено, лише якщо вони зберігаються у підтеці початкового файла HTML. За допомогою цього пункту можна дозволити включення локальних файлів з будь\-якого місця на комп\fB\(aq\fPютері. Це може становити загрозу безпеці системи, якщо ви перетворюєте неперевірений HTML і маєте намір поширювати результат перетворення.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-breadth\-first
+Переходити спочатку за посиланнями за шириною ієрархії HTML. Зазвичай перехід спочатку здійснюється за глибиною посилань.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-package
+Зазвичай, цей додаток обробки вхідних даних створює стандартну ієрархію тек. Користуйтеся цим параметром, лише якщо добре усвідомлюєте результати ваших дій, оскільки його використання може призвести до небажаних наслідків на інших етапах перетворення. Підтримку цього параметра передбачено лише тоді, коли вхідним файлом є файл OPF, а не файл HTML.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Вкажіть кодування символів вхідного документа. Якщо цей параметр задано, він матиме пріоритет над будь\-яким кодуванням, зазначеним у самому документі. Це особливо корисно для документів, у яких кодування не вказано або вказано помилково. Для вхідних файлів у форматі TXTZ цей параметр буде проігноровано: вони завжди зчитуються у кодуванні UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-levels
+Максимальна кількість рівнів рекурсії під час переходу за посиланнями у файлах HTML. Має бути невід’ємним. Значення 0 відповідає переходу за посиланнями у кореневому файлі HTML. Типовим значенням є 5.
+.UNINDENT
+.SH LIT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Вкажіть кодування символів вхідного документа. Якщо цей параметр задано, він матиме пріоритет над будь\-яким кодуванням, зазначеним у самому документі. Це особливо корисно для документів, у яких кодування не вказано або вказано помилково. Для вхідних файлів у форматі TXTZ цей параметр буде проігноровано: вони завжди зчитуються у кодуванні UTF\-8.
+.UNINDENT
+.SH LRF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Вкажіть кодування символів вхідного документа. Якщо цей параметр задано, він матиме пріоритет над будь\-яким кодуванням, зазначеним у самому документі. Це особливо корисно для документів, у яких кодування не вказано або вказано помилково. Для вхідних файлів у форматі TXTZ цей параметр буде проігноровано: вони завжди зчитуються у кодуванні UTF\-8.
+.UNINDENT
+.SH MOBI INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Вкажіть кодування символів вхідного документа. Якщо цей параметр задано, він матиме пріоритет над будь\-яким кодуванням, зазначеним у самому документі. Це особливо корисно для документів, у яких кодування не вказано або вказано помилково. Для вхідних файлів у форматі TXTZ цей параметр буде проігноровано: вони завжди зчитуються у кодуванні UTF\-8.
+.UNINDENT
+.SH ODT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Вкажіть кодування символів вхідного документа. Якщо цей параметр задано, він матиме пріоритет над будь\-яким кодуванням, зазначеним у самому документі. Це особливо корисно для документів, у яких кодування не вказано або вказано помилково. Для вхідних файлів у форматі TXTZ цей параметр буде проігноровано: вони завжди зчитуються у кодуванні UTF\-8.
+.UNINDENT
+.SH PDB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Вкажіть кодування символів вхідного документа. Якщо цей параметр задано, він матиме пріоритет над будь\-яким кодуванням, зазначеним у самому документі. Це особливо корисно для документів, у яких кодування не вказано або вказано помилково. Для вхідних файлів у форматі TXTZ цей параметр буде проігноровано: вони завжди зчитуються у кодуванні UTF\-8.
+.UNINDENT
+.SH PDF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Вкажіть кодування символів вхідного документа. Якщо цей параметр задано, він матиме пріоритет над будь\-яким кодуванням, зазначеним у самому документі. Це особливо корисно для документів, у яких кодування не вказано або вказано помилково. Для вхідних файлів у форматі TXTZ цей параметр буде проігноровано: вони завжди зчитуються у кодуванні UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-images
+Не витягувати зображення з документа
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-engine
+Рушій для обробки файлів PDF: рекомендовано використовувати рушій «calibre», оскільки він автоматично вилучає верхні та нижні колонтитули. Рушій «images» не видобуває текст, а натомість перетворює кожну сторінку на зображення — саме так, як вона виглядає у PDF\-файлі. Використовуйте його для відсканованих книг, які не містять текстового шару або в яких не можна змінювати оформлення. Варіанти: calibre, pdftohtml, images
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-regex
+Формальний вираз для вилучення рядків наприкінці сторінки. Буде перевірено останній рядок сторінки. Якщо рядок відповідає умові і його буде вилучено, буде перевірено попередній рядок; таким чином, наприкінці сторінки можна вилучити до двох рядків. Працює лише з рушієм обробки PDF calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-skip
+Skip text whose top edge is below the specified vertical position, in pixels, measured from the top of a page. Images are not removed. Negative numbers mean auto\-detect and remove footers, zero means do not remove footers and positive numbers mean remove footers that start below that many pixels from the top of the page. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-regex
+Формальний вираз для вилучення рядків на початку сторінки. Буде перевірено перший рядок сторінки. Якщо рядок відповідає умові і його буде вилучено, буде перевірено наступний рядок; таким чином, на початку сторінки можна вилучити до двох рядків. Працює лише з рушієм обробки PDF calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-skip
+Skip text whose top edge is above the specified position, in pixels, measured from the top of a page. Images are not removed. Negative numbers mean auto\-detect and remove headers, zero means do not remove headers and positive numbers mean remove headers that appear above that many pixels from the top of the page. Works only with the new PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-image\-size
+Розмір (у пікселях) довшої сторони зображень сторінок. Значення «нуль» означає, що розмір зображень залежатиме від розміру сторінок у файлі PDF (з розрахунку 150 пікселів на дюйм). Працює лише з рушієм обробки «images». Типове значення: 1600
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-unwrap\-factor
+Коефіцієнт, який буде використано для визначення довжини, при якій рядок має бути об’єднаний із наступним. Допустимі значення — десятковий дріб від 0 до 1. У рушії calibre це частка від ширини сторінки (або ширини колонки, якщо сторінка розбита на колонки): щоб рядок було об’єднано з наступним, він має бути довшим за це значення. У рушії pdftohtml це показник у розподілі довжин рядків, де 0,5 відповідає медіані. Типове значення — 0,45. Зменште його, щоб програма об\fB\(aq\fPєднувала коротші рядки.
+.UNINDENT
+.SH PML INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Вкажіть кодування символів вхідного документа. Якщо цей параметр задано, він матиме пріоритет над будь\-яким кодуванням, зазначеним у самому документі. Це особливо корисно для документів, у яких кодування не вказано або вказано помилково. Для вхідних файлів у форматі TXTZ цей параметр буде проігноровано: вони завжди зчитуються у кодуванні UTF\-8.
+.UNINDENT
+.SH RB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Вкажіть кодування символів вхідного документа. Якщо цей параметр задано, він матиме пріоритет над будь\-яким кодуванням, зазначеним у самому документі. Це особливо корисно для документів, у яких кодування не вказано або вказано помилково. Для вхідних файлів у форматі TXTZ цей параметр буде проігноровано: вони завжди зчитуються у кодуванні UTF\-8.
+.UNINDENT
+.SH RTF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-ignore\-wmf
+Ігнорувати зображення WMF, замінюючи їх на зображення\-замінник.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Вкажіть кодування символів вхідного документа. Якщо цей параметр задано, він матиме пріоритет над будь\-яким кодуванням, зазначеним у самому документі. Це особливо корисно для документів, у яких кодування не вказано або вказано помилково. Для вхідних файлів у форматі TXTZ цей параметр буде проігноровано: вони завжди зчитуються у кодуванні UTF\-8.
+.UNINDENT
+.SH RECIPE INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-download\-recipe
+Не отримувати найсвіжішу версію вбудованих рецептів з сервера calibre
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Вкажіть кодування символів вхідного документа. Якщо цей параметр задано, він матиме пріоритет над будь\-яким кодуванням, зазначеним у самому документі. Це особливо корисно для документів, у яких кодування не вказано або вказано помилково. Для вхідних файлів у форматі TXTZ цей параметр буде проігноровано: вони завжди зчитуються у кодуванні UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-lrf
+Optimize fetching for subsequent conversion to LRF.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-password
+Пароль до сайтів, на яких для доступу до даних потрібна реєстрація.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-recipe\-specific\-option
+Специфічні для рецепта параметри. Синтаксис — назва_параметра:значення. Приклад: \fB\-\-recipe\-specific\-option\fP\fB=date:2030\-11\-30\fP\&. Можна вказувати декілька разів, щоб встановити значення декількох параметрів. Щоб переглянути список усіх доступних параметрів рецепта, скористайтеся \fB\-\-recipe\-specific\-option\fP\fB=list\fP\&.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-test
+Useful for recipe development. Forces max_articles_per_feed to 2 and downloads at most 2 feeds. You can change the number of feeds and articles by supplying optional arguments. For example: \fB\-\-test\fP 3 1 will download at most 3 feeds and only 1 article per feed. Note that the feed limit only restricts which feeds articles are downloaded from. For recipes that specify a list of RSS feeds, every feed in the list is still fetched and parsed.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-username
+Ім’я користувача на сайтах, на яких для доступу до даних потрібна реєстрація.
+.UNINDENT
+.SH SNB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Вкажіть кодування символів вхідного документа. Якщо цей параметр задано, він матиме пріоритет над будь\-яким кодуванням, зазначеним у самому документі. Це особливо корисно для документів, у яких кодування не вказано або вказано помилково. Для вхідних файлів у форматі TXTZ цей параметр буде проігноровано: вони завжди зчитуються у кодуванні UTF\-8.
+.UNINDENT
+.SH TCR INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Вкажіть кодування символів вхідного документа. Якщо цей параметр задано, він матиме пріоритет над будь\-яким кодуванням, зазначеним у самому документі. Це особливо корисно для документів, у яких кодування не вказано або вказано помилково. Для вхідних файлів у форматі TXTZ цей параметр буде проігноровано: вони завжди зчитуються у кодуванні UTF\-8.
+.UNINDENT
+.SH TXT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-formatting\-type
+Форматування, яке використано у документі. * auto: Автоматично визначити обробник форматування * plain: Без форматування * heuristic: Використовувати евристику для визначення заголовків розділів, курсиву тощо. * textile: Використовувати мову розмітки Textile * markdown: Використовувати мову розмітки Markdown Зверніть увагу: для вхідних файлів із суфіксом назви .md, .markdown та .textile завжди застосовується тип форматування, що відповідає цьому суфіксу, незалежно від цього параметра. Щоб обробити такий файл як звичайний текст, змініть його суфікс назви на .txt. Щоб дізнатися більше про Markdown, див. \%<https://\:daringfireball\:.net/\:projects/\:markdown/>
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Вкажіть кодування символів вхідного документа. Якщо цей параметр задано, він матиме пріоритет над будь\-яким кодуванням, зазначеним у самому документі. Це особливо корисно для документів, у яких кодування не вказано або вказано помилково. Для вхідних файлів у форматі TXTZ цей параметр буде проігноровано: вони завжди зчитуються у кодуванні UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-markdown\-extensions
+Enable extensions to Markdown syntax. Extensions are formatting that is not part of the standard Markdown format. The extensions enabled by default: footnotes, tables, toc. The meta extension is always enabled, to read book metadata such as the title and authors from the start of the document. If your document starts with a line such as \fB\(dq\fPNote: Read this first\fB\(dq\fP, put a blank line before it to keep it in the text of the book. To learn more about Markdown extensions, see \%<https://\:python-markdown\:.github\:.io/\:extensions/> This should be a comma separated list of extensions to enable: * abbr: Абревіатури * admonition: Підтримка зауважень * attr_list: Додати атрибут до теґів HTML * codehilite: Додати підсвічування коду за допомогою Pygments * def_list: Списки визначень * extra: Вмикає різноманітні загальні розширення * fenced_code: Альтернативний синтаксис блоку коду * footnotes: Виноски * legacy_attrs: Використовувати застарілі атрибути елементів * legacy_em: Застаріла обробка підкреслювання для з\fB\(aq\fPєднаних слів * meta: Метадані у документі * nl2br: Символи нового рядка — жорсткі розриви * sane_lists: Заборонити змішувати типи списків * smarty: Вбудований обробник smartypants Markdown * tables: Підтримка таблиць * toc: Створити список змісту * wikilinks: Посилання у стилі вікі
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-paragraph\-type
+Припущення щодо структури абзаців. Значенням «off» можна скористатися для форматованих документів у Markdown або Textile. Можливі варіанти: * auto: Спробувати автоматично визначати тип абзацу * block: Вважати порожній рядок розривом абзацу * single: Вважати кожен окремий рядок абзацом * print: Вважати кожен рядок, який починається з 2 або більше пробілів або табуляції, абзацом * unformatted: Більшість рядків переносяться жорстко, мало або немає порожніх рядків або відступів * off: Не змінювати структури абзаців
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-spaces
+Normally extra spaces are condensed into a single space. With this option all spaces will be displayed. Do not use this with Markdown that has indented code blocks, as they will no longer be recognized as code.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-in\-remove\-indents
+Зазвичай, зайві пробіл на початку рядка не вилучаються. Якщо буде позначено цей пункт, програма вилучатиме такі пробіли.
+.UNINDENT
+.SH AZW3 OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-compress
+Вимкнути стиснення вмісту файлів.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Видобути вміст створеного файла AZW3 до вказаної теки. Перед видобуванням вміст теки буде вилучено, тому вам слід бути обережними.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-toc\-at\-start
+Коли до книги додається зміст, додавати його на початку книги замість кінця. Не рекомендується.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-toc
+Не додавати зміст до книги. Корисно, якщо книга вже має сторінку змісту.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefer\-author\-sort
+When present, generate a sort name from the name of each author, such as Doe, Jane for Jane Doe, and use it as the author. The value of the author sort field is not used.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Якщо вказано, додаток виведення даних спробує створити зручні для читання виведені дані. Може не мати жодного ефекту для деяких додатків виведення даних.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-share\-not\-sync
+Увімкнути спільне використання даних за допомогою Facebook тощо на Kindle. Попередження: використання цієї можливості означає, що позиція читання книги не буде автоматично синхронізуватися на всіх пристроях для читання. Скарги надсилайте до Amazon.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Заголовок для будь\-якого згенерованого вбудованого змісту.
+.UNINDENT
+.SH DOCX OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-docx\-custom\-page\-size
+Нетиповий розмір сторінки документа. Формат: ширинаxвисота. Приклад: «123x321» — ширина і висота (у точках). Перевизначає будь\-які вказані значення розмірів аркуша.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-cover
+Не вставляти зображення обкладинки книги на початку документа. Якщо ви скористаєтеся цим параметром, зображення обкладинки буде просто відкинуто.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-toc
+Не вставляти зміст, як сторінку, на початку документа.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-notes
+Як виводити підрядкові та кінцеві примітки. За допомогою footnotes вони перетворюються на стандартні підрядкові примітки Word, за допомогою endnotes — на стандартні кінцеві примітки Word, а за допомогою links залишаються гіперпосиланнями на текст приміток. Примітки розпізнаються на основі семантичної розмітки (якщо вона є) або за допомогою надрядкових посилань, які ведуть назад до місця їх розташування. Типове значення — footnotes.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-bottom
+Ширина нижнього поля сторінки у пунктах. Типовою є 72 пт. Має пріоритет над типовим значенням параметра ширини нижнього поля.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-left
+Ширина лівого поля сторінки у пунктах. Типовою є 72 пт. Має пріоритет над типовим значенням параметра ширини лівого поля.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-right
+Ширина правого поля сторінки у пунктах. Типовою є 72 пт. Має пріоритет над типовим значенням параметра ширини правого поля.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-top
+Ширина верхнього поля сторінки у пунктах. Типовою є 72 пт. Має пріоритет над типовим значенням параметра ширини верхнього поля.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-size
+Розмір аркуша. Типовим є letter (лист). Можливі варіанти: [\fB\(aq\fPa0\fB\(aq\fP, \fB\(aq\fPa1\fB\(aq\fP, \fB\(aq\fPa2\fB\(aq\fP, \fB\(aq\fPa3\fB\(aq\fP, \fB\(aq\fPa4\fB\(aq\fP, \fB\(aq\fPa5\fB\(aq\fP, \fB\(aq\fPa6\fB\(aq\fP, \fB\(aq\fPb0\fB\(aq\fP, \fB\(aq\fPb1\fB\(aq\fP, \fB\(aq\fPb2\fB\(aq\fP, \fB\(aq\fPb3\fB\(aq\fP, \fB\(aq\fPb4\fB\(aq\fP, \fB\(aq\fPb5\fB\(aq\fP, \fB\(aq\fPb6\fB\(aq\fP, \fB\(aq\fPlegal\fB\(aq\fP, \fB\(aq\fPletter\fB\(aq\fP]
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Видобути вміст створеного файла DOCX до вказаної теки. Перед видобуванням вміст теки буде вилучено, тому вам слід бути обережними.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+Зберегти співвідношення сторін зображення обкладинки, замість того, щоб розтягувати зображення на усю сторінку.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Якщо вказано, додаток виведення даних спробує створити зручні для читання виведені дані. Може не мати жодного ефекту для деяких додатків виведення даних.
+.UNINDENT
+.SH EPUB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-split\-on\-page\-breaks
+Вимкнути розрізання на межах сторінок. Зазвичай, файли вхідних даних автоматично поділяються на два файли у місці кожної межі сторінки. Таким чином можна отримувати електронні книги, які швидше обробляються і потребують для читання менше ресурсів. Розрізання є доволі повільною процедурою, тому якщо у вашому файлі дуже багато меж сторінок, вам слід вимкнути розрізання на межі сторінок.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-flatten
+Цей пункт може знадобитися, лише якщо ви маєте намір використовувати EPUB для читання у FBReaderJ. Програма спростить файлову систему у EPUB, розташувавши всі файли на верхньому рівні.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-inline\-toc
+Insert an inline Table of Contents that will appear as part of the main book content. It is only inserted if the Table of Contents has at least two entries, counting entries at all levels.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-max\-image\-size
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-toc\-at\-end
+Розташувати вбудований зміст наприкінці книги, а не на її початку.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-version
+Версія EPUB файла, який слід створити. EPUB 2 є найрозсповсюдженішим і найсуміснішим. Використовуйте версію EPUB 3, лише якщо справді цього потребуєте.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful. If the path points to a file, the conversion fails without changing the file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-flow\-size
+Розділяти на частини усі файли HTML більшого розміру, аніж вказано тут (у кБ). Це необхідно, оскільки більшість пристроїв читання EPUB не можуть працювати з файлами великих розмірів. Типовий розмір у 260 кБ — це розмір, сумісний з Adobe Digital Editions. Встановіть значення 0, щоб вимкнути поділ на основі розміру.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-default\-epub\-cover
+Зазвичай, якщо у файлі вхідних даних не міститься зображення обкладинки, а ви не вказали цього зображення явно, буде створено стандартну обкладинка з назвою, іменем автора тощо. За допомогою цього пункту можна вимкнути створення таких обкладинок.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-svg\-cover
+Не використовувати зображення SVG для обкладинок книжок. Позначте цей пункт, якщо створений файл EPUB буде використано на пристрої, на якому не передбачено підтримки SVG, зокрема на iPhone або JetBook Lite. Якщо цей пункт не буде позначено, на таких пристроях обкладинку буде показано як порожню сторінку.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+Якщо буде позначено цей пункт, у разі використання зображення обкладинки у форматі SVG масштаб буде підібрано так, щоб зображення займало максимальну площу екрана, але без зміни співвідношення його розмірів (відношення ширини до висоти). Це може призвести до появи білих смуг з боків або згори і знизу, але зображення не буде викривлено. Якщо пункт не буде позначено, можливі невеликі викривлення, але білих смуг навколо зображення не буде.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Якщо вказано, додаток виведення даних спробує створити зручні для читання виведені дані. Може не мати жодного ефекту для деяких додатків виведення даних.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Заголовок для будь\-якого згенерованого вбудованого змісту.
+.UNINDENT
+.SH FB2 OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-fb2\-genre
+Жанр книги. Варіанти: sf_history, sf_action, sf_epic, sf_heroic, sf_detective, sf_cyberpunk, sf_space, sf_social, sf_horror, sf_humor, sf_fantasy, sf, det_classic, det_police, det_action, det_irony, det_history, det_espionage, det_crime, det_political, det_maniac, det_hard, thriller, detective, prose_classic, prose_history, prose_contemporary, prose_counter, prose_rus_classic, prose_su_classics, love_contemporary, love_history, love_detective, love_short, love_erotica, adv_western, adv_history, adv_indian, adv_maritime, adv_geo, adv_animal, adventure, child_tale, child_verse, child_prose, child_sf, child_det, child_adv, child_education, children, poetry, dramaturgy, antique_ant, antique_european, antique_russian, antique_east, antique_myths, antique, sci_history, sci_psychology, sci_culture, sci_religion, sci_philosophy, sci_politics, sci_business, sci_juris, sci_linguistic, sci_medicine, sci_phys, sci_math, sci_chem, sci_biology, sci_tech, science, comp_www, comp_programming, comp_hard, comp_soft, comp_db, comp_osnet, computers, ref_encyc, ref_dict, ref_ref, ref_guide, reference, nonf_biography, nonf_publicism, nonf_criticism, design, nonfiction, religion_rel, religion_esoterics, religion_self, religion, humor_anecdote, humor_prose, humor_verse, humor, home_cooking, home_pets, home_crafts, home_entertain, home_health, home_garden, home_diy, home_sport, home_sex, home   Див. \%<http://\:www\:.fictionbook\:.org/\:index\:.php/\:Eng:FictionBook_2\:.1_genres> повний список описів.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Якщо вказано, додаток виведення даних спробує створити зручні для читання виведені дані. Може не мати жодного ефекту для деяких додатків виведення даних.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sectionize
+Визначає спосіб створення розділів:  * nothing: Єдиний розділ  * files: Розділ на кожен файл  * toc: Розділ на кожен запис у «Змісті» Якщо не вдасться створити розділи на основі «Змісту», виправте параметри «Виявлення структури» і/або «Змісту» (позначте пункт «Примусово використати автоматично створений зміст»).
+.UNINDENT
+.SH HTML OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Видобути вміст створеного файла ZIP до вказаної теки. Попередження: перед видобуванням вміст теки буде вилучено.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Якщо вказано, додаток виведення даних спробує створити зручні для читання виведені дані. Може не мати жодного ефекту для деяких додатків виведення даних.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-css
+Файл CSS, який буде використано для виведеня даних замість типового CSS.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-html
+Шаблон, який буде використано для створення даних HTML книги замість типового шаблону. У форматі Mustache.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-html\-index
+Шаблон, який буде використано для створення файла індексу HTML замість типового шаблону. У форматі Mustache.
+.UNINDENT
+.SH HTMLZ OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-class\-style
+Визначити спасіб обробки CSS, якщо використовується css\-type = \fB\(aq\fPclass\fB\(aq\fP\&. Типовим є external. external: Використати зовнішній файл CSS inline: Використати теґ <style> у файлі HTML
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-css\-type
+Визначити спосіб обробки CSS. Типовим є class. class: Використовувати класи CSS inline: Використати атрибут стилю tag: Де можливо, використовувати теґи HTML
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-title\-filename
+Якщо буде позначено цей пункт, назву файла HTML у архіві HTMLZ буде вибрано відповідно до назви книги.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Якщо вказано, додаток виведення даних спробує створити зручні для читання виведені дані. Може не мати жодного ефекту для деяких додатків виведення даних.
+.UNINDENT
+.SH KEPUB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-split\-on\-page\-breaks
+Вимкнути розрізання на межах сторінок. Зазвичай, файли вхідних даних автоматично поділяються на два файли у місці кожної межі сторінки. Таким чином можна отримувати електронні книги, які швидше обробляються і потребують для читання менше ресурсів. Розрізання є доволі повільною процедурою, тому якщо у вашому файлі дуже багато меж сторінок, вам слід вимкнути розрізання на межі сторінок.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful. If the path points to a file, the conversion fails without changing the file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-flow\-size
+Розділяти на частини усі файли HTML більшого розміру, аніж вказано тут (у кБ). Це необхідно, оскільки деякі пристрої не можуть працювати із файлами великих розмірів. Встановіть значення 0, щоб вимкнути поділ на основі розміру.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-affect\-hyphenation
+Змінити спосіб обробки перенесення слів у цій книзі. Зауважте, що перенесення добре працює не для усіх мов, оскільки залежить від словників на пристрої, які не завжди є найвищої якості. Без цього параметра, інші варіанти перенесення слів не працюватимуть.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-disable\-hyphenation
+Перевизначити усі параметри перенесення слів у книзі, повністю вимкнувши перенесення слів. Працюватиме, лише якщо також увімкнено зміну перенесення слів.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-limit\-lines
+Максимальна кількість послідовних рядків з перенесеннями.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars
+Мінімальна довжина слова для перенесення, у символах. Працює, лише якщо також увімкнено зміну перенесення слів.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars\-after
+Мінімальна кількість символів після дефіса.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars\-before
+Мінімальна кількість символів до дефіса.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-max\-image\-size
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-prefer\-justification
+В обробнику KEPUB на Kobo міститься помилка, яка проявляється, якщо увімкнено вирівнювання тексту. Він або неправильно вирівнює текст, або під час позначення з\fB\(aq\fPявляться прогалини між сусідніми позначеними частинами тексту. Типово, calibre створює KEPUB, у якому уникатиме прогалин у позначеному, але вирівнювання тексту при цьому буде гіршим. Цей пункт надає змогу усунути цей компроміс. Скористайтеся цим пунктом, якщо ви використовуєте вирівнювання під час читання на вашому пристрої Kobo.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Якщо вказано, додаток виведення даних спробує створити зручні для читання виведені дані. Може не мати жодного ефекту для деяких додатків виведення даних.
+.UNINDENT
+.SH LIT OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Якщо вказано, додаток виведення даних спробує створити зручні для читання виведені дані. Може не мати жодного ефекту для деяких додатків виведення даних.
+.UNINDENT
+.SH LRF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-enable\-autorotation
+Rotate landscape images 90 degrees counterclockwise if they are wider than the available text area.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header
+Додати у верхній колонтитул назву і автора.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header\-format
+Встановити формат заголовка. %a буде замінено за ім’я автора, а %t на назву книги. Типовим форматом є %t by %a
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header\-separation
+Додати додаткові пробіли перед заголовком. Типове значення — 0 пунктів.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-minimum\-indent
+Мінімальний відступ абзацу (відступ першого рядка абзацу) у пунктах. Типовим є такий відступ: 0
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mono\-family
+Гарнітура моноширинних шрифтів, яку слід вбудувати
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Якщо вказано, додаток виведення даних спробує створити зручні для читання виведені дані. Може не мати жодного ефекту для деяких додатків виведення даних.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-render\-tables\-as\-images
+Цей параметр ні на що не впливає
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sans\-family
+Гарнітура шрифтів без засічок, яку слід вбудувати
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-serif\-family
+Гарнітура шрифтів з засічками, яку слід вбудувати
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-text\-size\-multiplier\-for\-rendered\-tables
+Цей параметр ні на що не впливає
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-wordspace
+Set the space between words in pts. For text larger than 12pt, one quarter of the font size is used instead. Default is 2.5
+.UNINDENT
+.SH MOBI OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-compress
+Вимкнути стиснення вмісту файлів.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Видобути вміст створеного файла MOBI до вказаної теки. Перед видобуванням вміст теки буде вилучено, тому вам слід бути обережними.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-file\-type
+Типово, calibre створює файли MOBI, що містять дані у застарілому форматі MOBI 6. Дані у такому форматі можна читати на всіх пристроях. Втім, за допомогою цього пункту ви можете наказати calibre створювати файли MOBI, що міститимуть дані у форматі MOBI 6 і новому форматі KF8, або лише у новому форматі KF8. KF8 має ширші можливості за MOBI 6, але дані у цьому форматі можна прочитати лише на новіших Kindle.: Можливі значення: old, both, new
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-ignore\-margins
+Prevent left margins in the input document from being converted to blockquote indentation in the MOBI 6 output. Vertical spacing is still preserved. This option has no effect on the KF8 part of the book.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-keep\-original\-images
+By default calibre converts all images to JPEG format in the output MOBI file. This is for maximum compatibility as some older MOBI viewers have problems with other image formats. This option tells calibre not to do this. Useful if your document contains lots of GIF/PNG images that become very large when converted to JPEG. Note that PNG images are still converted to GIF for Kindle compatibility, which can reduce the number of colors in them to 256 or fewer.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-toc\-at\-start
+Коли до книги додається зміст, додавати його на початку книги замість кінця. Не рекомендується.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-toc
+Не додавати зміст до книги. Корисно, якщо книга вже має сторінку змісту.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-personal\-doc
+Мітка для позначення файлів MOBI з особистими даними. Використання цього параметра не впливає на перетворення. Він використовується лише для надсилання файлів MOBI на пристрій. Якщо у файла, який ви надсилаєте, є відповідна мітка, його буде позначено як особистий документ під час надсилання на Kindle. Скористайтеся значенням * для встановлення відповідності усім книгам.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefer\-author\-sort
+When present, generate a sort name from the name of each author, such as Doe, Jane for Jane Doe, and use it as the author. The value of the author sort field is not used.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Якщо вказано, додаток виведення даних спробує створити зручні для читання виведені дані. Може не мати жодного ефекту для деяких додатків виведення даних.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-share\-not\-sync
+Увімкнути спільне використання даних за допомогою Facebook тощо на Kindle. Попередження: використання цієї можливості означає, що позиція читання книги не буде автоматично синхронізуватися на всіх пристроях для читання. Скарги надсилайте до Amazon.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Заголовок для будь\-якого згенерованого вбудованого змісту.
+.UNINDENT
+.SH OEB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Якщо вказано, додаток виведення даних спробує створити зручні для читання виведені дані. Може не мати жодного ефекту для деяких додатків виведення даних.
+.UNINDENT
+.SH PDB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-format, \-f
+Формат для використання всередині контейнера PDB. Можливі варіанти:doc, ereader, ztxt
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Додати зміст на початку книги.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdb\-output\-encoding
+Вкажіть кодування обробленого документа. Типовим кодуванням є cp1252. Зауваження: підтримку цього пункту передбачено не у всіх форматах.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Якщо вказано, додаток виведення даних спробує створити зручні для читання виведені дані. Може не мати жодного ефекту для деяких додатків виведення даних.
+.UNINDENT
+.SH PDF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-custom\-size
+Нетиповий розмір сторінки документа. Формат: ширинаxвисота. Приклад: «123x321» — ширина і висота. Перевизначає будь\-які вказані значення розмірів аркуша.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-paper\-size
+Розмір паперу. Цей розмір буде перевизначено коректним нетиповим розміром або — якщо позначено пункт використання розміру сторінки профілю виведення — розміром з профілю виведення профілю, відмінним від стандартного. Типовим значенням є letter. Можливі варіанти: a0, a1, a2, a3, a4, a5, a6, b0, b1, b2, b3, b4, b5, b6, legal, letter
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-add\-toc
+Додати наприкінці PDF список змісту з номерами сторінок. Корисно, якщо ви маєте намір надрукувати PDF. Якщо PDF призначається лише для перегляду на електронних пристроях, скористайтеся краще електронним змістом у PDF.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-default\-font\-size
+Типовий розмір шрифту (у пікселях). Якщо базовий розмір шрифту в розділі «Вигляд та поведінка» дорівнює нулю, це значення використовується як базовий розмір шрифту — тобто як розмір основної частини тексту в документі. Якщо ж базовий розмір шрифту задано, для тексту використовується саме він.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-template
+An HTML template used to generate верхні колонтитули on every page. The strings _PAGENUM_, _TITLE_, _AUTHOR_ and _SECTION_ will be replaced by their current values. The cover page, if any, is skipped and not counted, so the first page after it is page 1.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-template
+An HTML template used to generate нижні колонтитули on every page. The strings _PAGENUM_, _TITLE_, _AUTHOR_ and _SECTION_ will be replaced by their current values. The cover page, if any, is skipped and not counted, so the first page after it is page 1.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-hyphenate
+Переносити довгі слова наприкінці рядків. Таким чином можна надати тексту на правому полі красивішого вигляду. Зауважте, що, залежно від використаних шрифтів, цей параметр може зашкодити правильному копіюванню тексту з файла PDF.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mark\-links
+Додавати до всіх посилань червону рамку. Корисне для усування вад.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mono\-family
+Сімейство шрифтів, яке буде використано для показу моноширинних символів. Працюватиме, лише якщо відповідний шрифт встановлено на загальносистемному рівні.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mono\-font\-size
+Типовий розмір символів для моноширинного шрифту (у пікселях)
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-no\-cover
+Не вставляти зображення обкладинки книги на початку документа. Якщо ви скористаєтеся цим параметром, зображення обкладинки буде просто відкинуто.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-odd\-even\-offset
+Зсунути текст у горизонтальному напрямку на вказаний відступ (у пунктах). На непарних сторінках зсув відбуватиметься праворуч, а на парних — ліворуч. Щоб отримати зсув у протилежному напрямку, скористайтеся від\fB\(aq\fPємними значеннями. Зауважте, що значення цього параметра буде проігноровано на сторінках, де поля будуть меншими за вказаний зсув. Зсування буде виконано за допомогою встановлення CropBox у PDF. Втім, значення CropBox враховуються під час обробки далеко не усіма програмами.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-bottom
+Ширина нижнього поля сторінки у пунктах. Типовою є 72 пт. Має пріоритет над типовим значенням параметра ширини нижнього поля.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-left
+The size of the left page margin, in pts. Default is 72pt. Overrides the common left page margin setting, unless set to zero. Note that the common left margin is still applied to the body of the text, in addition to this page margin. To have only this page margin, set the common left margin to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-right
+The size of the right page margin, in pts. Default is 72pt. Overrides the common right page margin setting, unless set to zero. Note that the common right margin is still applied to the body of the text, in addition to this page margin. To have only this page margin, set the common right margin to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-top
+Ширина верхнього поля сторінки у пунктах. Типовою є 72 пт. Має пріоритет над типовим значенням параметра ширини верхнього поля.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-number\-map
+Скоригувати, якщо потрібно, номери сторінок. Синтаксична конструкція мовою JavaScript для номера сторінки. Приклад: «if (n < 3) 0; else n \- 3;», де n — номер поточної сторінки.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-numbers
+Add page numbers to the bottom of every page in the generated PDF file, except the cover. If you specify a footer template, it will take precedence over this option.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-sans\-family
+Сімейство шрифтів, яке буде використано для показу символів без засічок. Працюватиме, лише якщо відповідний шрифт встановлено на загальносистемному рівні.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-serif\-family
+Сімейство шрифтів, яке буде використано для показу символів із засічками. Працюватиме, лише якщо відповідний шрифт встановлено на загальносистемному рівні.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-standard\-font
+Тип гарнітури шрифту, який буде використано для показу тексту, для якого не визначено гарнітуру шрифту.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-use\-document\-margins
+Використовувати поля сторінки, вказані у вхідному документі за допомогою правил CSS @page. Вибір цього варіанта обробки призведе до ігнорування параметрів полів, вказаних у параметрах перетворення. Якщо у документів не визначено полів сторінки, буде використано, як резервні, параметри перетворення.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+Зберегти співвідношення сторін обкладинки, замість того, щоб розтягнути її до розміру першої сторінки створеного PDF.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Якщо вказано, додаток виведення даних спробує створити зручні для читання виведені дані. Може не мати жодного ефекту для деяких додатків виведення даних.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Заголовок створеного списку змісту
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-uncompressed\-pdf
+Створити PDF без стискання. Корисно для діагностування вад.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-unit, \-u
+Одиниця виміру розмірів сторінки. Типовою одиницею є дюйм. Можливі варіанти: millimeter, centimeter, point, inch, pica, didot, cicero, devicepixel. Значення цього параметра не змінює значення відповідного параметра для полів сторінки!
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-profile\-size
+Замість використання розміру аркуша, вказаного у параметрах «Вивід у PDF», використовувати розмір аркуша, що відповідає поточному профілю виведення. Корисно, якщо ви хочете створити PDF для перегляду на певному пристрої.
+.UNINDENT
+.SH PML OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-full\-image\-depth
+Не зменшувати розмірів та глибини кольорів зображень. Розміри і глибина кольорів зображень зазвичай зменшуються з метою врахування особливостей програм, які не можуть виконувати перетворення зображень самостійно, зокрема Dropbook.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Додати зміст на початку книги.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pml\-output\-encoding
+Вкажіть кодування вихідного документа. Типово — CP1252.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Якщо вказано, додаток виведення даних спробує створити зручні для читання виведені дані. Може не мати жодного ефекту для деяких додатків виведення даних.
+.UNINDENT
+.SH RB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Додати зміст на початку книги.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Якщо вказано, додаток виведення даних спробує створити зручні для читання виведені дані. Може не мати жодного ефекту для деяких додатків виведення даних.
+.UNINDENT
+.SH RTF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Якщо вказано, додаток виведення даних спробує створити зручні для читання виведені дані. Може не мати жодного ефекту для деяких додатків виведення даних.
+.UNINDENT
+.SH SNB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Якщо вказано, додаток виведення даних спробує створити зручні для читання виведені дані. Може не мати жодного ефекту для деяких додатків виведення даних.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-dont\-indent\-first\-line
+Вкажіть, чи слід вставляти два пробіли для визначення відступу першого рядка кожного абзацу.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-full\-screen
+Use the full screen size of the output profile instead of the comic screen size as the maximum size of images. Only images larger than the maximum size are shrunk, so depending on the output profile, this can result in smaller images.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-hide\-chapter\-name
+Вкажіть, чи слід ховати заголовок розділу для кожного розділу. Корисно для виводу даних, що складаються лише з зображень (наприклад коміксів).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-insert\-empty\-line
+Вкажіть, чи слід вставляти порожній рядок між двома абзацами.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-max\-line\-length
+Максимальна кількість символів на рядок. Розбиття буде здійснено на першому пробілі перед вказаним значенням. Якщо жодного пробілу не буде знайдено, рядок буде розбито на першому пробілі після вказаного значення, отже довжина перевищуватиме вказане значення. Крім того, передбачено мінімум, що складає 25 символів. Значення 0 вимикає розбиття.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-output\-encoding
+Цей параметр буде проігноровано. Кодуванням файлів SNB завжди є UTF\-8.
+.UNINDENT
+.SH TCR OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Якщо вказано, додаток виведення даних спробує створити зручні для читання виведені дані. Може не мати жодного ефекту для деяких додатків виведення даних.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-tcr\-output\-encoding
+Вкажіть кодування вихідного документа. Типово використовується UTF\-8.
+.UNINDENT
+.SH TXT OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-force\-max\-line\-length
+Виконати примусовий поділ на рядки на символів максимальної довжини рядка, якщо у рядку немає пробілів. Крім того, надає змогу використовувати значення максимальної довжини рядка, менше за мінімальне. Стосується лише звичайного форматування; для форматування Markdown і Textile буде проігноровано.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Add Table of Contents to beginning of the book. Only works with plain formatting, it is ignored for Markdown and Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-color
+Не вилучати даних щодо кольору шрифтів з виведених даних. Корисно, лише якщо форматування виведення тексту встановлено у значення textile. Textile — єдине форматування, у якому передбачено підтримку кольорів шрифтів. Якщо цей параметр не вказано, шрифти кольорів не буде встановлено, типово буде використано колір показу пристрою для читання (типовим кольором є чорний).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-image\-references
+У форматах Markdown або Textile можна зберігати посилання на зображення. Наприклад, у форматі Markdown може бути посилання на вбудоване зображення. Скористайтеся форматом TXTZ, щоб об’єднати файли зображень із текстом. У звичайному тексті підтримки посилань на зображення не передбачено.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-links
+Не вилучати посилання в документі. Це має сенс лише у випадку використання форматів Markdown або Textile, оскільки при експортуванні до звичайного тексту посилання завжди буде вилучено. У форматі Markdown зберігаються лише посилання на зовнішні адреси та електронні адреси, оскільки посилання на місця всередині самого документа зберегти неможливо.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-line\-length
+Максимальна кількість символів на рядок. Розбиття буде здійснено на першому пробілі перед вказаним значенням. Якщо жодного пробілу не буде знайдено, рядок буде розбито на першому пробілі після вказаного значення, отже довжина перевищуватиме вказане значення. Крім того, передбачено мінімум, що складає 25 символів. Значення 0 вимикає розбиття. Стосується лише звичайного форматування; для форматування Markdown і Textile буде проігноровано.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-newline, \-n
+Символ розриву рядків, яким слід користуватися. Варіанти: [\fB\(aq\fPold_mac\fB\(aq\fP, \fB\(aq\fPsystem\fB\(aq\fP, \fB\(aq\fPunix\fB\(aq\fP, \fB\(aq\fPwindows\fB\(aq\fP]. Типовим є «system». Скористайтеся варіантом «old_mac» для сумісності з Mac OS 9 та попередніми версіями. Для macOS скористайтеся варіантом «unix». У разі використання «system» буде використано типовий символ розриву рядка, що використовується у вашій операційній системі.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Якщо вказано, додаток виведення даних спробує створити зручні для читання виведені дані. Може не мати жодного ефекту для деяких додатків виведення даних.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-encoding
+Specify the character encoding of the output document. The default is utf\-8. Note that calibre always reads TXTZ files as utf\-8, so use the default for TXTZ files that you want to convert with calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-formatting
+Форматування у документі. * plain: Звичайний текст * markdown: Текст у форматуванні Markdown * textile: Текст у форматуванні Textile
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-alt\-text\-for\-images
+Replace images with the text from the alt attribute, if any. With Markdown or Textile output, this is ignored if the option to keep image references is specified. With plain text output, which does not support image references, it always applies.
+.UNINDENT
+.SH TXTZ OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-force\-max\-line\-length
+Виконати примусовий поділ на рядки на символів максимальної довжини рядка, якщо у рядку немає пробілів. Крім того, надає змогу використовувати значення максимальної довжини рядка, менше за мінімальне. Стосується лише звичайного форматування; для форматування Markdown і Textile буде проігноровано.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Add Table of Contents to beginning of the book. Only works with plain formatting, it is ignored for Markdown and Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-color
+Не вилучати даних щодо кольору шрифтів з виведених даних. Корисно, лише якщо форматування виведення тексту встановлено у значення textile. Textile — єдине форматування, у якому передбачено підтримку кольорів шрифтів. Якщо цей параметр не вказано, шрифти кольорів не буде встановлено, типово буде використано колір показу пристрою для читання (типовим кольором є чорний).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-image\-references
+У форматах Markdown або Textile можна зберігати посилання на зображення. Наприклад, у форматі Markdown може бути посилання на вбудоване зображення. Скористайтеся форматом TXTZ, щоб об’єднати файли зображень із текстом. У звичайному тексті підтримки посилань на зображення не передбачено.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-links
+Не вилучати посилання в документі. Це має сенс лише у випадку використання форматів Markdown або Textile, оскільки при експортуванні до звичайного тексту посилання завжди буде вилучено. У форматі Markdown зберігаються лише посилання на зовнішні адреси та електронні адреси, оскільки посилання на місця всередині самого документа зберегти неможливо.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-line\-length
+Максимальна кількість символів на рядок. Розбиття буде здійснено на першому пробілі перед вказаним значенням. Якщо жодного пробілу не буде знайдено, рядок буде розбито на першому пробілі після вказаного значення, отже довжина перевищуватиме вказане значення. Крім того, передбачено мінімум, що складає 25 символів. Значення 0 вимикає розбиття. Стосується лише звичайного форматування; для форматування Markdown і Textile буде проігноровано.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-newline, \-n
+Символ розриву рядків, яким слід користуватися. Варіанти: [\fB\(aq\fPold_mac\fB\(aq\fP, \fB\(aq\fPsystem\fB\(aq\fP, \fB\(aq\fPunix\fB\(aq\fP, \fB\(aq\fPwindows\fB\(aq\fP]. Типовим є «system». Скористайтеся варіантом «old_mac» для сумісності з Mac OS 9 та попередніми версіями. Для macOS скористайтеся варіантом «unix». У разі використання «system» буде використано типовий символ розриву рядка, що використовується у вашій операційній системі.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Якщо вказано, додаток виведення даних спробує створити зручні для читання виведені дані. Може не мати жодного ефекту для деяких додатків виведення даних.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-encoding
+Specify the character encoding of the output document. The default is utf\-8. Note that calibre always reads TXTZ files as utf\-8, so use the default for TXTZ files that you want to convert with calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-formatting
+Форматування у документі. * plain: Звичайний текст * markdown: Текст у форматуванні Markdown * textile: Текст у форматуванні Textile
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-alt\-text\-for\-images
+Replace images with the text from the alt attribute, if any. With Markdown or Textile output, this is ignored if the option to keep image references is specified. With plain text output, which does not support image references, it always applies.
 .UNINDENT
 .SH Author
 Kovid Goyal

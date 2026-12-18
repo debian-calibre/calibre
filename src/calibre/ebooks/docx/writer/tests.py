@@ -591,6 +591,26 @@ class TestNotes(BaseTest):
                 self.assertTrue([p for p in body if text in p], text)
             self.assertTrue([p for p in body if 'First note in shared paragraph' in p and 'Second note' in p])
 
+    def test_leading_decimal_in_note(self) -> None:
+        docx, tdir = self.convert(
+            '<html><body><p>Measurement <a role="doc-noteref" id="r1" href="#n1">1</a></p>'
+            '<p role="doc-footnote" id="n1"><a role="doc-backlink" href="#r1">1</a> .75 mm at the centre.</p></body></html>',
+            suffix='html',
+        )
+        with tdir:
+            self.assertEqual(self.notes(self.parts(docx)['word/footnotes.xml']), {'1': [' .75 mm at the centre.']})
+
+    def test_superscript_backlink(self) -> None:
+        docx, tdir = self.convert(
+            '<html><body><p>Main story<sup><a role="doc-noteref" id="r1" href="#n1">1</a></sup> continues.</p>'
+            '<p role="doc-footnote" id="n1"><sup><a role="doc-backlink" href="#r1">1</a></sup> Note text.</p></body></html>',
+            suffix='html',
+        )
+        with tdir:
+            parts = self.parts(docx)
+            self.assertEqual(self.notes(parts['word/footnotes.xml']), {'1': [' Note text.']})
+            self.assertIn('Main story continues.', self.paragraphs(parts['word/document.xml']))
+
     def test_docx_html_docx_roundtrip(self) -> None:
         from calibre.ebooks.conversion.plumber import Plumber
 
@@ -621,6 +641,152 @@ class TestNotes(BaseTest):
             # The Notes section created by DOCX Input must not be present
             self.assertNotIn('Notes', body)
             self.assertFalse([p for p in body if '\u2190' in p])
+
+
+def note_pr(tag: str, restart: str | None = None, start: int | None = None, fmt: str | None = None) -> str:
+    ans = '' if fmt is None else f'<w:numFmt w:val="{fmt}"/>'
+    ans += '' if start is None else f'<w:numStart w:val="{start}"/>'
+    ans += '' if restart is None else f'<w:numRestart w:val="{restart}"/>'
+    return f'<w:{tag}>{ans}</w:{tag}>' if ans else ''
+
+
+def fpr(restart: str | None = None, start: int | None = None, fmt: str | None = None) -> str:
+    return note_pr('footnotePr', restart, start, fmt)
+
+
+def epr(restart: str | None = None, start: int | None = None, fmt: str | None = None) -> str:
+    return note_pr('endnotePr', restart, start, fmt)
+
+
+class TestNoteNumbering(unittest.TestCase):
+    W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
+    R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
+
+    def convert(self, *sections: str | tuple[str, str], settings: str = '') -> tuple[list[str], list[str]]:
+        """Convert a DOCX file with the specified sections. Each section is a
+        string of note references, f for a footnote, e for an endnote, c for a
+        footnote with a custom mark and n for a footnote that references an endnote,
+        optionally paired with the XML for the section's note properties.
+        settings is the XML for the document wide note properties. Returns
+        the text of the note references and the note bodies in the notes
+        section, in order."""
+        from calibre.ebooks.docx.to_html import Convert
+
+        ns = f'xmlns:w="{self.W}" xmlns:r="{self.R}"'
+        body: list[str] = []
+        notes: dict[str, list[str]] = {'f': [], 'e': []}
+        for i, section in enumerate(sections):
+            refs, props = (section, '') if isinstance(section, str) else section
+            for kind in refs:
+                tag = 'endnote' if kind == 'e' else 'footnote'
+                fid = sum(map(len, notes.values())) + 1
+                ref, note_text = f'<w:{tag}Reference w:id="{fid}"/>', f'<w:t>{tag} {fid}</w:t>'
+                if kind == 'c':  # custom mark in the same run as the reference
+                    ref = f'<w:{tag}Reference w:customMarkFollows="1" w:id="{fid}"/><w:t>*</w:t>'
+                elif kind == 'n':  # a note that references an endnote
+                    nid = fid + 1
+                    notes['e'].append(f'<w:endnote w:id="{nid}"><w:p><w:r><w:t>endnote {nid}</w:t></w:r></w:p></w:endnote>')
+                    note_text += f'<w:endnoteReference w:id="{nid}"/>'
+                body.append(f'<w:p><w:r><w:t>Text {fid}</w:t></w:r><w:r>{ref}</w:r></w:p>')
+                notes['f' if tag == 'footnote' else 'e'].append(f'<w:{tag} w:id="{fid}"><w:p><w:r>{note_text}</w:r></w:p></w:{tag}>')
+            sect = f'<w:sectPr>{props}</w:sectPr>'
+            body.append(sect if i == len(sections) - 1 else f'<w:p><w:pPr>{sect}</w:pPr></w:p>')
+        rel = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
+        files = {
+            '[Content_Types].xml': (
+                '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+                '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+                '<Default Extension="xml" ContentType="application/xml"/></Types>'
+            ),
+            '_rels/.rels': (
+                '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                f'<Relationship Id="rId1" Type="{rel}/officeDocument" Target="word/document.xml"/></Relationships>'
+            ),
+            'word/_rels/document.xml.rels': (
+                '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                f'<Relationship Id="rId1" Type="{rel}/footnotes" Target="footnotes.xml"/>'
+                f'<Relationship Id="rId2" Type="{rel}/endnotes" Target="endnotes.xml"/>'
+                f'<Relationship Id="rId3" Type="{rel}/settings" Target="settings.xml"/></Relationships>'
+            ),
+            'word/document.xml': f'<w:document {ns}><w:body>{"".join(body)}</w:body></w:document>',
+            'word/footnotes.xml': f'<w:footnotes {ns}>{"".join(notes["f"])}</w:footnotes>',
+            'word/endnotes.xml': f'<w:endnotes {ns}>{"".join(notes["e"])}</w:endnotes>',
+            'word/settings.xml': f'<w:settings {ns}>{settings}</w:settings>',
+        }
+        with TemporaryDirectory() as tdir:
+            path = Path(tdir) / 'input.docx'
+            with ZipFile(path, 'w') as zf:
+                for name, data in files.items():
+                    zf.writestr(name, data)
+            dest = Path(tdir) / 'output'
+            dest.mkdir()
+            Convert(str(path), dest_dir=str(dest), log=DevNull(), detect_cover=False)()
+            root = parse((dest / 'index.html').read_bytes(), return_root=True)
+        refs = root.xpath('//*[local-name()="a" and @role="doc-noteref"]')
+        anchors = [a.get('href') for a in refs]
+        self.assertEqual(len(set(anchors)), len(anchors), 'Note anchors must be unique')
+        # Every note links back to its reference, and shows the same text
+        texts = {a.get('href')[1:]: ''.join(a.itertext()) for a in refs}
+        listed = []
+        for dl in root.xpath('//*[local-name()="dl" and @id]'):
+            backlink = dl.xpath('./*[local-name()="dt"]/*[local-name()="a"]')[0]
+            self.assertEqual(''.join(backlink.itertext()), '←' + texts[dl.get('id')])
+            listed.append(''.join(dl.xpath('./*[local-name()="dd"]')[0].itertext()).strip())
+        return [''.join(a.itertext()) for a in refs], listed
+
+    def numbers(self, *sections: str | tuple[str, str], settings: str = '') -> list[str]:
+        return self.convert(*sections, settings=settings)[0]
+
+    def test_footnote_numbering(self) -> None:
+        # Continuous numbering by default
+        self.assertEqual(self.numbers('ff', 'ff'), ['1', '2', '3', '4'])
+        # Document wide restart in every section
+        self.assertEqual(self.numbers('ff', 'fff', settings=fpr('eachSect')), ['1', '2', '1', '2', '3'])
+        # Section level properties override document wide ones
+        self.assertEqual(self.numbers(('ff', fpr('eachSect')), ('ff', fpr('eachSect')), ('f', fpr('continuous'))), ['1', '2', '1', '2', '3'])
+        self.assertEqual(self.numbers('ff', ('ff', fpr('continuous')), settings=fpr('eachSect')), ['1', '2', '3', '4'])
+        # Restarting on every page is not possible in reflowable output, so
+        # restart in every section, since sections start on a new page
+        self.assertEqual(self.numbers('ff', 'ff', settings=fpr('eachPage')), ['1', '2', '1', '2'])
+        # Tracked changes to section properties are ignored
+        changed = f'<w:sectPrChange w:id="1" w:author="x"><w:sectPr>{fpr("continuous")}</w:sectPr></w:sectPrChange>'
+        self.assertEqual(self.numbers(('f', fpr('eachSect')), ('f', fpr('eachSect') + changed), 'f'), ['1', '1', '2'])
+        # Numbering starts at numStart, both initially and when restarting
+        self.assertEqual(self.numbers('ff', 'ff', settings=fpr(start=5)), ['5', '6', '7', '8'])
+        self.assertEqual(self.numbers('ff', 'ff', settings=fpr('eachSect', 3)), ['3', '4', '3', '4'])
+        # Number formats, which can change per section
+        self.assertEqual(self.numbers('ff', ('ff', fpr(fmt='upperLetter')), settings=fpr(fmt='lowerRoman')), ['i', 'ii', 'C', 'D'])
+
+    def test_endnote_numbering(self) -> None:
+        # Footnotes and endnotes are numbered independently, endnotes use
+        # lower case roman numerals by default and are listed after footnotes
+        refs, listed = self.convert('fef', 'ef')
+        self.assertEqual(refs, ['1', 'i', '2', 'ii', '3'])
+        self.assertEqual(listed, ['footnote 1', 'footnote 3', 'footnote 5', 'endnote 2', 'endnote 4'])
+        # Endnote properties are independent of footnote properties
+        self.assertEqual(self.numbers('fe', 'fe', settings=fpr('eachSect') + epr(fmt='decimal')), ['1', '1', '1', '2'])
+        self.assertEqual(self.numbers('fe', ('fe', epr('eachSect', fmt='upperRoman'))), ['1', 'i', '2', 'I'])
+        self.assertEqual(self.numbers('ee', settings=epr(start=4, fmt='lowerLetter')), ['d', 'e'])
+        # Notes with custom marks do not use up a number and the custom mark
+        # is not duplicated in the text
+        refs, listed = self.convert('fcf')
+        self.assertEqual(refs, ['1', '*', '2'])
+        self.assertEqual(listed, ['footnote 1', 'footnote 2', 'footnote 3'])
+        # A note referenced from inside another note is not lost
+        refs, listed = self.convert('fnf')
+        self.assertEqual(refs, ['1', '2', '3', 'i'])
+        self.assertEqual(listed, ['footnote 1', 'footnote 2i', 'footnote 4', 'endnote 3'])
+
+    def test_number_formats(self) -> None:
+        from calibre.ebooks.docx.footnotes import format_note_number as f
+
+        self.assertEqual([f(n, 'lowerLetter') for n in (1, 26, 27, 53)], ['a', 'z', 'aa', 'aaa'])
+        self.assertEqual([f(n, 'chicago') for n in (1, 2, 3, 4, 5, 8)], ['*', '†', '‡', '§', '**', '§§'])
+        self.assertEqual([f(n, 'decimalZero') for n in (1, 10)], ['01', '10'])
+        self.assertEqual([f(n, 'upperRoman') for n in (4, 0)], ['IV', '0'])
+        self.assertEqual([f(n, 'decimalEnclosedCircle') for n in (1, 20, 21)], ['\u2460', '\u2473', '21'])
+        self.assertEqual(f(10, 'decimalFullWidth'), '\uff11\uff10')
+        self.assertEqual(f(7, 'ordinalText'), '7')
 
 
 class TestDocProps(unittest.TestCase):
@@ -671,7 +837,21 @@ class TestDocProps(unittest.TestCase):
             with self.subTest(keywords=keywords):
                 self.assertEqual(self.read_tags(self.core_properties(keywords)), expected)
 
+    def test_no_cover_option_docx_to_docx(self) -> None:
+        # docx_no_cover is an option for both DOCX input and output
+        from calibre.ebooks.conversion.plumber import Plumber
+
+        with TemporaryDirectory() as tdir:
+            src = Path(tdir) / 'input.docx'
+            src.write_bytes(b'')
+            plumber = Plumber(str(src), str(Path(tdir) / 'output.docx'), DevNull())
+            plumber.merge_ui_recommendations([('docx_no_cover', True, 3)])
+            plumber.setup_options()
+            self.assertTrue(plumber.opts.docx_no_cover)
+
 
 def find_tests() -> unittest.TestSuite:
     loader = unittest.defaultTestLoader
-    return unittest.TestSuite(loader.loadTestsFromTestCase(cls) for cls in (TestHyperlinks, TestWhitespace, TestStyles, TestNotes, TestDocProps))
+    return unittest.TestSuite(
+        loader.loadTestsFromTestCase(cls) for cls in (TestHyperlinks, TestWhitespace, TestStyles, TestNotes, TestNoteNumbering, TestDocProps)
+    )

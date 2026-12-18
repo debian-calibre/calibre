@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SMTP" "1" "12월 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SMTP" "1" "12월 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-smtp \- calibre-smtp
 .INDENT 0.0
@@ -40,26 +40,20 @@ calibre\-smtp [options] [from to text]
 .UNINDENT
 .UNINDENT
 .sp
-SMTP 프로토콜을 사용해 메일을 보냅니다. :command:
-.nf
-\(ga
-.fi
-calibre\-smtp\(ga에는 두 가지 동작 모드가 있습니다. 작성 모드에서는 from, to, text를 지정하며, 이것들로 이메일 메시지를 만들어 보냅니다. 필터 모드에서는 :command:
-.nf
-\(ga
-.fi
-calibre\-smtp\(ga가 STDIN에서 완전한 이메일 메시지를 읽어 전송합니다.
+Send mail using the SMTP protocol. \fBcalibre\-smtp\fP has two modes of operation. In the
+compose mode you specify from to and text and these are used to build and
+send an email message. In the filter mode, \fBcalibre\-smtp\fP reads a complete email
+message from STDIN and sends it.
 .sp
-text는 이메일 메시지 본문입니다.
-text를 지정하지 않으면 STDIN에서 완전한 이메일 메시지를 읽습니다.
-from은 발신자 이메일 주소이고 to는 수신자 이메일 주소입니다.
-STDIN에서 완전한 이메일을 읽을 때는 from과 to는 SMTP 협상에만 사용되며 메시지 헤더는 수정되지 않습니다.
+text is the body of the email message.
+If text is not specified, a complete email message is read from STDIN.
+from is the email address of the sender and to is the email address
+of the recipient. When a complete email is read from STDIN, from and to
+are optional and are only used in the SMTP negotiation, the message headers
+are not modified. If they are not specified, the sender is read from the
+From header and the recipients from the To, Cc and Bcc headers of the message.
 .sp
-:command:
-.nf
-\(ga
-.fi
-calibre\-smtp\(ga에 공백이 포함된 인수를 전달할 때는 항상 인수를 따옴표로 묶으십시오. 예: \(dq/some path/with spaces\(dq
+calibre\-smtp에 공백이 포함된 인수를 전달할 때는 항상 인수를 따옴표로 묶으십시오. 예: \(dq/some path/with spaces\(dq
 .SH [옵션]
 .INDENT 0.0
 .TP
@@ -88,7 +82,7 @@ localhost의 호스트 이름입니다. SMTP 서버에 연결할 때 사용합�
 .INDENT 0.0
 .TP
 .B \-\-timeout, \-t
-연결 대기시간 초과
+Timeout for connection, in seconds. Default is to wait indefinitely.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -115,7 +109,11 @@ localhost의 호스트 이름입니다. SMTP 서버에 연결할 때 사용합�
 .UNINDENT
 .SS SMTP RELAY
 .sp
-메일 전송에 SMTP 릴레이 서버를 사용하는 옵션입니다. \-\-relay가 지정되지 않으면 calibre는 이메일을 직접 전송하려고 시도합니다.
+메일 전송에 SMTP 릴레이 서버를 사용하는 옵션입니다. 
+.nf
+\(ga\(ga
+.fi
+\-\-relay\(ga\(ga가 지정되지 않으면 calibre는 이메일을 직접 전송하려고 시도합니다.
 .INDENT 0.0
 .TP
 .B \-\-cafile

@@ -54,7 +54,7 @@ from calibre.gui2.library.annotations import ChapterGroup, Details, render_notes
 from calibre.gui2.library.annotations import Export as ExportBase
 from calibre.gui2.viewer import get_boss, link_prefix_for_location_links
 from calibre.gui2.viewer.config import get_session_pref, vprefs
-from calibre.gui2.viewer.search import SearchInput
+from calibre.gui2.viewer.search import SearchInput, match_spans
 from calibre.gui2.viewer.shortcuts import get_shortcut_for
 from calibre.gui2.widgets2 import Dialog
 from calibre.utils.localization import _, ngettext
@@ -404,6 +404,7 @@ class Highlights(QTreeWidget):
         self.itemActivated.connect(self.item_activated)
         self.currentItemChanged.connect(self.current_item_changed)
         self.uuid_map: dict[str, tuple[int, int]] = {}
+        self.unanchored_uuids: frozenset[str] = frozenset()
         self.section_font = QFont(self.font())
         self.section_font.setItalic(True)
         self.gesture_manager = GestureManager(self)
@@ -523,13 +524,7 @@ class Highlights(QTreeWidget):
             self.addTopLevelItem(section)
             section.setExpanded(not preserve_state or sec['key'] in expanded_chapters)
             for itemnum, h in enumerate(sec['items']):
-                txt = h.get('highlighted_text')
-                txt = txt.replace('\n', ' ')
-                if h.get('notes'):
-                    txt = '•' + txt
-                if len(txt) > 100:
-                    txt = txt[:100] + '…'
-                item = QTreeWidgetItem(section, [txt], 2)
+                item = QTreeWidgetItem(section, [self.text_for_highlight(h)], 2)
                 item.setFlags(Qt.ItemFlag.ItemIsSelectable | Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemNeverHasChildren)
                 item.setData(0, highlight_role, h)
                 try:
@@ -542,11 +537,41 @@ class Highlights(QTreeWidget):
                 if dec is None:
                     dec = self.default_decoration
                 item.setData(0, Qt.ItemDataRole.DecorationRole, dec)
-                if ts := h.get('timestamp'):
-                    item.setData(0, Qt.ItemDataRole.ToolTipRole, render_timestamp(ts))
+                item.setData(0, Qt.ItemDataRole.ToolTipRole, self.tooltip_for_highlight(h))
                 self.uuid_map[h['uuid']] = secnum, itemnum
                 self.num_of_items += 1
         self.apply_filters()
+
+    def text_for_highlight(self, h: dict) -> str:
+        txt: str = h.get('highlighted_text') or ''
+        txt = txt.replace('\n', ' ')
+        if h.get('notes'):
+            txt = '•' + txt
+        if len(txt) > 100:
+            txt = txt[:100] + '…'
+        if h.get('uuid') in self.unanchored_uuids:
+            txt = '⚠ ' + txt
+        return txt
+
+    def tooltip_for_highlight(self, h: dict) -> str | None:
+        parts = []
+        if h.get('uuid') in self.unanchored_uuids:
+            parts.append(_('The highlighted text was not found in the book, it may have been changed by editing the book'))
+        if ts := h.get('timestamp'):
+            parts.append(render_timestamp(ts))
+        return '\n\n'.join(parts) or None
+
+    def set_unanchored(self, uuids: Iterable[str]) -> None:
+        uuids = frozenset(uuids)
+        if uuids == self.unanchored_uuids:
+            return
+        changed = uuids ^ self.unanchored_uuids
+        self.unanchored_uuids = uuids
+        for item in self.iteritems():
+            h = item.data(0, highlight_role)
+            if h['uuid'] in changed:
+                item.setText(0, self.text_for_highlight(h))
+                item.setData(0, Qt.ItemDataRole.ToolTipRole, self.tooltip_for_highlight(h))
 
     def sorted_highlights(self, highlights: Iterable[dict]) -> list[dict]:
         def_idx = 999999999999999
@@ -596,7 +621,6 @@ class Highlights(QTreeWidget):
         return self.num_of_items
 
     def find_query(self, query: Search) -> bool:
-        pat = query.regex
         items = tuple(self.iteritems())
         count = len(items)
         cr = -1
@@ -610,14 +634,14 @@ class Highlights(QTreeWidget):
         if query.backwards:
             if cr < 0:
                 cr = count
-            indices = chain(range(cr - 1, -1, -1), range(count - 1, cr, -1))
+            indices = chain(range(cr - 1, -1, -1), range(count - 1, cr - 1, -1))
         else:
             if cr < 0:
                 cr = -1
             indices = chain(range(cr + 1, count), range(cr + 1))
         for i in indices:
             h = items[i].data(0, highlight_role)
-            if pat.search(h['highlighted_text']) is not None or pat.search(h.get('notes') or '') is not None:
+            if any(next(match_spans(text, query), None) is not None for text in (h['highlighted_text'], h.get('notes') or '')):
                 self.set_current_row(*self.uuid_map[h['uuid']])
                 return True
         return False
@@ -798,6 +822,7 @@ class HighlightsPanel(QWidget):
         h.change_style_requested.connect(self.change_style_of_selected)
         self.load = h.load
         self.refresh = h.refresh
+        self.set_unanchored = h.set_unanchored
 
         self.h = h = QHBoxLayout()
 

@@ -138,10 +138,9 @@ class TXTMLizer:
         # Replace bad characters.
         text = text.replace('\xa0', ' ')
 
-        # Replace tabs, vertical tags and form feeds with single space.
-        text = text.replace('\t+', ' ')
-        text = text.replace('\v+', ' ')
-        text = text.replace('\f+', ' ')
+        # Replace vertical tabs and form feeds with single space. Tabs are
+        # kept as they are used for paragraph indentation.
+        text = re.sub(r'[\v\f]+', ' ', text)
 
         # Single line paragraph.
         text = re.sub(r'(?<=.)\n(?=.)', ' ', text)
@@ -179,7 +178,7 @@ class TXTMLizer:
             lines = text.splitlines()
             for line in lines:
                 while len(line) > max_length:
-                    space = line.rfind(' ', 0, max_length)
+                    space = line.rfind(' ', 0, max_length + 1)
                     if space != -1:
                         # Space was found.
                         short_lines.append(line[:space])
@@ -328,5 +327,36 @@ def find_tests() -> unittest.TestSuite:
             self.assertEqual(lines, ['foo', 'bar', 'baz', 'xy', 'z'])
             lines = [l.strip() for l in convert(html, ('remove_paragraph_spacing', True, 3)).splitlines() if l.strip()]
             self.assertEqual(lines, ['foo', 'bar', 'baz', 'xy', 'z'])
+
+        def test_txt_plus_after_tab(self) -> None:
+            html = '<html><body><p>+358 123</p><p>A&#9;+ B</p></body></html>'
+            for recs in ((), (('remove_paragraph_spacing', True, 3),)):
+                lines = [l.strip() for l in convert(html, *recs).splitlines() if l.strip()]
+                self.assertEqual(lines, ['+358 123', 'A\t+ B'])
+
+        def test_txt_max_line_length(self) -> None:
+            html = '<html><body><p>ABCDE FGHIJ KLMNO</p></body></html>'
+            text = convert(html, ('max_line_length', 5, 3), ('force_max_line_length', True, 3))
+            self.assertEqual(text.strip().splitlines(), ['ABCDE', 'FGHIJ', 'KLMNO'])
+
+        def test_textile_abbr(self) -> None:
+            html = '<html><body><p>Ask <abbr>NASA</abbr> or <abbr title="Example">EX</abbr> today.</p></body></html>'
+            text = convert(html, ('txt_output_formatting', 'textile', 3))
+            self.assertIn('Ask NASA or EX(Example) today.', text)
+
+        def test_markdown_image_alt(self) -> None:
+            html = '<html><body><p>A <img src="x.png"> B <img src="x.png" alt="R ]"></p></body></html>'
+            text = convert(html, ('txt_output_formatting', 'markdown', 3), ('keep_image_references', True, 3))
+            self.assertIn(r'A ![](x.png) B ![R \]](x.png)', text)
+            text = convert(html, ('txt_output_formatting', 'markdown', 3), ('use_alt_text_for_images', True, 3))
+            self.assertIn(r' B R \]', text)
+
+        def test_textile_image_alt(self) -> None:
+            html = '<html><body><p>Before <img src="x.png" alt="red square"> after.</p></body></html>'
+            text = convert(html, ('txt_output_formatting', 'textile', 3), ('use_alt_text_for_images', True, 3))
+            self.assertIn('Before red square after.', text)
+            self.assertNotIn('!', text)
+            text = convert(html, ('txt_output_formatting', 'textile', 3), ('keep_image_references', True, 3))
+            self.assertIn('!x.png(red square)!', text)
 
     return unittest.defaultTestLoader.loadTestsFromTestCase(TXTOutputTest)

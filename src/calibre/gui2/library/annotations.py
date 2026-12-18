@@ -1957,7 +1957,6 @@ class DetailsPanel(QWidget):
     open_annotation = pyqtSignal(object, object, object)
     show_book = pyqtSignal(object, object)
     edit_annotation = pyqtSignal(object, object)
-    delete_annotation = pyqtSignal(object)
 
     def __init__(self, parent: QWidget | None) -> None:
         QWidget.__init__(self, parent)
@@ -1978,11 +1977,6 @@ class DetailsPanel(QWidget):
         if self.current_result is not None:
             r = self.current_result
             self.open_annotation.emit(r['book_id'], r['format'], r['annotation'])
-
-    def delete_result(self) -> None:
-        if self.current_result is not None:
-            r = self.current_result
-            self.delete_annotation.emit(r['id'])
 
     def edit_result(self) -> None:
         if self.current_result is not None:
@@ -2167,7 +2161,6 @@ class AnnotationsBrowser(Dialog):
         s.addWidget(dp)
         dp.open_annotation.connect(self.do_open_annotation)
         dp.show_book.connect(self.show_book)
-        dp.delete_annotation.connect(self.delete_annotation)
         dp.edit_annotation.connect(self.edit_annotation)
         bp.current_result_changed.connect(dp.show_result)
 
@@ -2224,9 +2217,6 @@ class AnnotationsBrowser(Dialog):
             db.delete_annotations(ids)
             self.browse_panel.refresh()
 
-    def delete_annotation(self, annot_id: int) -> None:
-        self.delete_annotations(frozenset({annot_id}))
-
     def edit_annotation(self, annot_id: int, annot: JSONDict) -> int | None:
         if annot.get('type') != 'highlight':
             return error_dialog(
@@ -2263,7 +2253,8 @@ class AnnotationsBrowser(Dialog):
             from calibre.gui2.ui import Main
 
             assert isinstance(gui, Main)
-            self.browse_panel.selection_changed(gui.library_view.get_selected_ids(as_set=True))
+            self.current_restriction = gui.library_view.get_selected_ids(as_set=True)
+            self.browse_panel.selection_changed(self.current_restriction)
 
     def reinitialize(self, restrict_to_book_ids: Iterable[int] | None = None) -> None:
 

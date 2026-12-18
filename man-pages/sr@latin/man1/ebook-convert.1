@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-CONVERT" "1" "децембар 04, 2026" "9.20.0" "calibre"
+.TH "EBOOK-CONVERT" "1" "децембар 18, 2026" "9.21.0" "calibre"
 .SH NAME
 ebook-convert \- ebook-convert
 .INDENT 0.0
@@ -68,10 +68,6 @@ Ispod su opcije koje su zajedničke za sve konverzije, praćene
 opcijama specifičnim za svaki ulazni i izlazni format.
 .INDENT 0.0
 .IP \(bu 2
-ULAZNE MOGUĆNOSTI
-.IP \(bu 2
-IZLAZNE MOGUĆNOSTI
-.IP \(bu 2
 IZGLED I PONAŠANJE
 .IP \(bu 2
 HEURISTIČKA OBRADA
@@ -85,6 +81,90 @@ SADRŽAJ
 METAPODACI
 .IP \(bu 2
 OTKLANJANJE GREŠAKA
+.IP \(bu 2
+AZW4 Input Options
+.IP \(bu 2
+CHM Input Options
+.IP \(bu 2
+Comic Input Options
+.IP \(bu 2
+DJVU Input Options
+.IP \(bu 2
+DOCX Input Options
+.IP \(bu 2
+EPUB Input Options
+.IP \(bu 2
+FB2 Input Options
+.IP \(bu 2
+HTLZ Input Options
+.IP \(bu 2
+HTML Input Options
+.IP \(bu 2
+LIT Input Options
+.IP \(bu 2
+LRF Input Options
+.IP \(bu 2
+MOBI Input Options
+.IP \(bu 2
+ODT Input Options
+.IP \(bu 2
+PDB Input Options
+.IP \(bu 2
+PDF Input Options
+.IP \(bu 2
+PML Input Options
+.IP \(bu 2
+RB Input Options
+.IP \(bu 2
+RTF Input Options
+.IP \(bu 2
+Recipe Input Options
+.IP \(bu 2
+SNB Input Options
+.IP \(bu 2
+TCR Input Options
+.IP \(bu 2
+TXT Input Options
+.IP \(bu 2
+AZW3 Output Options
+.IP \(bu 2
+DOCX Output Options
+.IP \(bu 2
+EPUB Output Options
+.IP \(bu 2
+FB2 Output Options
+.IP \(bu 2
+HTML Output Options
+.IP \(bu 2
+HTMLZ Output Options
+.IP \(bu 2
+KEPUB Output Options
+.IP \(bu 2
+LIT Output Options
+.IP \(bu 2
+LRF Output Options
+.IP \(bu 2
+MOBI Output Options
+.IP \(bu 2
+OEB Output Options
+.IP \(bu 2
+PDB Output Options
+.IP \(bu 2
+PDF Output Options
+.IP \(bu 2
+PML Output Options
+.IP \(bu 2
+RB Output Options
+.IP \(bu 2
+RTF Output Options
+.IP \(bu 2
+SNB Output Options
+.IP \(bu 2
+TCR Output Options
+.IP \(bu 2
+TXT Output Options
+.IP \(bu 2
+TXTZ Output Options
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -111,89 +191,13 @@ Navedite izlazni profil. Izlazni profil govori sistemu za konverziju kako da opt
 .B \-\-version
 prikaži broj verzije programa i izađi
 .UNINDENT
-.SH ULAZNE MOGUĆNOSTI
-.sp
-Mogućnosti koje kontrolišu obradu ulazne mobi datoteke
-.INDENT 0.0
-.TP
-.B \-\-input\-encoding
-Odredite kodni raspored ulaznog dokumenta. Ako je podešeno ova mogućnost će zameniti sve kodne rasporede označene u samom dokumentu. Ovo je posebno korisno za dokumente koji u sebi ne sadrže nijedan kodni raspored, ili u kojima su naznake kodnog rasporeda neispravne
-.UNINDENT
-.SH IZLAZNE MOGUĆNOSTI
-.sp
-Podešavanja koja kontrolišu rezultat obrade epub
-.INDENT 0.0
-.TP
-.B \-\-dont\-split\-on\-page\-breaks
-Isključi deljenje na prelomima stranica. Obično se ulazne datoteke automatski dele na svakom prelomu stranice u dve datoteke. Ovo daje izlaznu e\-knjigu koja se može brže obraditi i sa manje resursa. Međutim, deljenje je sporo i ako vaša izvorna datoteka sadrži veoma veliki broj preloma stranica, trebalo bi da isključite deljenje na prelomima stranica.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-flatten
-Ovo podešavanje je potrebno samo ako nameravate da koristite EPUB format s FBReaderJ. Ovo će \fB\(dq\fPizravnati\fB\(dq\fP datoteke sistema u EPUBu i postaviti sve datoteke na najviši nivo hijerarhije.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-inline\-toc
-Umetni ugrađeni sadržaj koji će se pojaviti kao deo glavnog teksta knjige.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-max\-image\-size
-Maksimalna veličina slike (širina x visina). Vrednost profile znači da se koristi veličina ekrana iz izlaznog profila. Vrednost none znači da maksimalna veličina nije navedena. Na primer, vrednost 100x200 će prouzrokovati da se svim slikama promeni veličina tako da njihova širina ne bude veća od 100 piksela, a visina ne veća od 200 piksela. Imajte na umu da ovo utiče samo na veličinu samih datoteka slika. Bilo koja slika može biti prikazana u drugoj veličini u zavisnosti od stilizacije koja joj je primenjena u dokumentu.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-toc\-at\-end
-Stavi umetnuti ugrađeni sadržaj na kraj knjige umesto na početak.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-epub\-version
-Verzija EPUB datoteke za generisanje. EPUB 2 je najšire kompatibilan, koristite EPUB 3 samo ako znate da vam je zaista potreban.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-extract\-to
-Raspakuj sadržaj generisane knjige u navedenu fasciklu. Sadržaj fascikle se prvo briše, pa budite oprezni.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-flow\-size
-Podeli sve HTML datoteke veće od ove veličine (u KB). Ovo je neophodno jer većina EPUB čitača ne može da obradi velike datoteke. Podrazumevana vrednost od 260KB je veličina potrebna za Adobe Digital Editions. Postavite na 0 da onemogućite deljenje na osnovu veličine.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-no\-default\-epub\-cover
-Obično, ako ulazna datoteka nema naslovnu stranu, a vi niste definisali svoju, biće napravljena podrazumevana naslovna strana koja sadrži naslov, autore, itd. Ova mogućnost onemogućava pravljenje podrazumevane naslovne strane.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-no\-svg\-cover
-Ne koristi SVG format za korice knjige. Koristite ovu mogućnost ako će vaša EPUB knjiga biti korišćena na uređaju koji ne podržava SVG format, kao što je iPhone, ili JetBook Lite. Bez korišćenja ove mogućnosti ovakvi uređaji će umesto korica prikazati praznu stranu.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-preserve\-cover\-aspect\-ratio
-Kada se koristi SVG korice ova mogućnost će mu promeniti veličinu srazmerno raspoloživoj veličini ekrana, čuvajući originalne razmere (odnos širine i visine). Ovo znači da će se možda pojaviti beline u vrhu, ili na dnu strane, ali slika neće biti izobličena. Bez ove mogućnosti slika može biti delimično izobličena, ali neće biti belina po ivicama.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-pretty\-print
-Ako je izabrano, dodatak će pokušati da napravi što čitljiviji izlaz za korisnika. Ovo ne mora da ima uticaj na sve izabrane dodatke.
-.UNINDENT
-.INDENT 0.0
-.TP
-.B \-\-toc\-title
-Naslov za bilo koji generisani ugrađeni sadržaj.
-.UNINDENT
 .SH IZGLED I PONAŠANJE
 .sp
 Podešavanja koja kontrolišu izgled rezultata obrade
 .INDENT 0.0
 .TP
 .B \-\-asciiize
-Preslovi Unicode karaktere u ASCII reprezentaciju. Koristite pažljivo jer će ovo zameniti Unicode karaktere sa ASCII. Na primer, zameniće \fB\(dq\fPPelé\fB\(dq\fP sa \fB\(dq\fPPele\fB\(dq\fP\&. Takođe, imajte na umu da će se u slučajevima kada postoji više reprezentacija karaktera (karakteri koje dele kineski i japanski na primer) koristiti reprezentacija zasnovana na trenutnom jeziku interfejsa programa calibre.
+Transliterate Unicode characters to an ASCII representation. Use with care because this will replace Unicode characters with ASCII. For instance it will replace \fB\(dq\fPPelé\fB\(dq\fP with \fB\(dq\fPPele\fB\(dq\fP\&. Only text is transliterated, attribute values such as link targets and IDs are left unchanged. Also, note that in cases where there are multiple representations of a character (characters shared by Chinese and Japanese for instance) the representation based on the current calibre interface language will be used.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -203,7 +207,7 @@ The base font size in pts. All font sizes in the produced book will be rescaled 
 .INDENT 0.0
 .TP
 .B \-\-change\-justification
-Promeni poravnanje teksta. Vrednost \fB\(dq\fPLevo\fB\(dq\fP prevodi sav i levo i desno poravnat tekst u levo poravnat (tj. neporavnat). Vrednost \fB\(dq\fPPoravnaj\fB\(dq\fP prevodi sav neporavnat tekst u tekst poravnat i levo i desno. Vrednost \fB\(dq\fPIzvorno\fB\(dq\fP ne menja poravnanje. Obratite pažnju da samo neki formati podržavaju poravnanje teksta.
+Change text justification. A value of \fB\(dq\fPleft\fB\(dq\fP converts all justified text in the source to left aligned (i.e. unjustified) text. A value of \fB\(dq\fPjustify\fB\(dq\fP converts all left aligned text to justified. Text with other alignments, such as centered or right aligned text, is not changed. A value of \fB\(dq\fPoriginal\fB\(dq\fP (the default) does not change justification in the source file. Note that only some output formats support justification.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -243,12 +247,12 @@ Veza između naziva tipova slova u CSS opisu i veličine slova u štamparskim ta
 .INDENT 0.0
 .TP
 .B \-\-insert\-blank\-line
-Ubaci prazan red između pasusa. Ne radi ako ulazna datoteka ne koristi pasuse (odrednice <p>, ili <div>oznake).
+Insert a blank line between paragraphs. The top and bottom padding and borders of paragraphs are removed. Will not work if the source file does not use paragraphs (<p> or <div> tags).
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-insert\-blank\-line\-size
-Podesite visinu umetnutih praznih redova (u em). Visina linija između pasusa biće dvostruko veća od vrednosti podešene ovde.
+Set the height of the inserted blank lines (in em). This is used as the top and bottom margins of every paragraph. As the margins of adjacent paragraphs normally overlap, the space between paragraphs will usually be the value set here.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -263,7 +267,7 @@ Visina reda u štamparskim tačkama. Kontroliše razmak između redova. Odnosi s
 .INDENT 0.0
 .TP
 .B \-\-linearize\-tables
-Neki loše stvoreni dokumenti koriste tabele da bi odredili izgled teksta na strani. Posle pretvaranja ovakvih dokumenata tekst često izlazi van granica strane, a mogući su i drugi vizuelni problemi. Izborom ove mogućnosti sadržina tabela će biti predstavljena linearno kako bi se izbegli gore navedeni problemi.
+Some badly designed documents use tables to control the layout of text on the page. When converted these documents often have text that runs off the page and other artifacts. This option will extract the content from the tables and present it in a linear fashion. Note that for MOBI output, this only affects the old MOBI 6 part of the file, tables are kept in the newer KF8 part. Use AZW3 output to linearize tables in KF8 books.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -273,12 +277,12 @@ Postavi donju marginu u pts. Podrazumevano je 5.0. Postavljanje ovoga na manje o
 .INDENT 0.0
 .TP
 .B \-\-margin\-left
-Postavi levu marginu u pts. Podrazumevano je 5.0. Postavljanje ovoga na manje od nule će uzrokovati da margina ne bude postavljena (podešavanje margine u originalnom dokumentu će biti sačuvano). Napomena: Formati orijentisani na stranice kao što su PDF i DOCX imaju sopstvena podešavanja margina koja imaju prioritet.
+Set the left margin in pts. Default is 5.0. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: Page oriented formats such as PDF and DOCX have their own margin settings that take precedence. However, for PDF output, this margin is still applied to the text, in addition to the PDF page margin.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-margin\-right
-Postavi desnu marginu u pts. Podrazumevano je 5.0. Postavljanje ovoga na manje od nule će uzrokovati da margina ne bude postavljena (podešavanje margine u originalnom dokumentu će biti sačuvano). Napomena: Formati orijentisani na stranice kao što su PDF i DOCX imaju sopstvena podešavanja margina koja imaju prioritet.
+Set the right margin in pts. Default is 5.0. Setting this to less than zero will cause no margin to be set (the margin setting in the original document will be preserved). Note: Page oriented formats such as PDF and DOCX have their own margin settings that take precedence. However, for PDF output, this margin is still applied to the text, in addition to the PDF page margin.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -293,12 +297,12 @@ Minimalna visina reda, data kao procenat od izračunate veličine slova. calibre
 .INDENT 0.0
 .TP
 .B \-\-remove\-paragraph\-spacing
-Ukloni dodatni razmak između pasusa. Takođe uvuci sve pasuse za 1.5em. Uklanjanje razmaka neće raditi ako ulazna datoteka ne koristi pasuse (odrednice <p>, ili <div>oznake).
+Remove spacing between paragraphs. Also sets an indent on paragraphs of 1.5em, except for centered and right aligned paragraphs. The top and bottom padding and borders of paragraphs are also removed. Spacing removal will not work if the source file does not use paragraphs (<p> or <div> tags).
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-remove\-paragraph\-spacing\-indent\-size
-Kada calibre uklanja prazne redove između pasusa, automatski postavlja uvlačenje pasusa, kako bi se osiguralo da se pasusi mogu lako razlikovati. Ova opcija kontroliše širinu tog uvlačenja (u em). Ako ovu vrednost postavite na negativnu, onda se koristi uvlačenje navedeno u ulaznom dokumentu, odnosno calibre ne menja uvlačenje.
+When calibre removes blank lines between paragraphs, it automatically sets a paragraph indent, to ensure that paragraphs can be easily distinguished. This option controls the width of that indent (in em). If you set this value negative, then the indent specified in the input document is used, that is, calibre does not change the indentation. For plain TXT output, paragraphs are always indented with a tab, regardless of this setting.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -327,55 +331,51 @@ Pretvori ukrasne navodnike, crtice i tri tačke u njihove obične ekvivalente.
 .UNINDENT
 .SH HEURISTIČKA OBRADA
 .sp
-Izmenite tekst i strukturu dokumenta koristeći uobičajene obrasce. Podrazumevano je onemogućeno. Koristite \-\-enable\-heuristics da omogućite. Pojedinačne akcije se mogu onemogućiti pomoću opcija \-\-disable\-
-.nf
-*
-.fi
-\&.
+Izmenite tekst i strukturu dokumenta koristeći uobičajene obrasce. Podrazumevano je onemogućeno. Koristite \fB\-\-enable\-heuristics\fP da omogućite. Pojedinačne akcije se mogu onemogućiti pomoću opcija \fB\-\-disable\-*\fP\&.
 .INDENT 0.0
 .TP
 .B \-\-disable\-dehyphenate
-Analiziraj reči sa crticom u celom dokumentu. Sam dokument se koristi kao rečnik da bi se odredilo da li crtice treba zadržati ili ukloniti.
+Disable the following action: Analiziraj reči sa crticom u celom dokumentu. Sam dokument se koristi kao rečnik da bi se odredilo da li crtice treba zadržati ili ukloniti.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-delete\-blank\-paragraphs
-Ukloni prazne pasuse iz dokumenta ako se nalaze između svakog drugog pasusa.
+Disable the following action: Ukloni prazne pasuse iz dokumenta ako se nalaze između svakog drugog pasusa.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-fix\-indents
-Uključi uvlačenje sačinjeno od višestrukih razmaka u CSS uvlačenje.
+Disable the following action: Uključi uvlačenje sačinjeno od višestrukih razmaka u CSS uvlačenje.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-format\-scene\-breaks
-Levo poravnati markeri za prelom scene se centriraju. Zameni meke prelome scena koji koriste više praznih linija horizontalnim linijama.
+Disable the following action: Levo poravnati markeri za prelom scene se centriraju. Zameni meke prelome scena koji koriste više praznih linija horizontalnim linijama.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-italicize\-common\-cases
-Traži uobičajene reči i šablone koje označavaju iskošeno i pretvori ih u iskošeno.
+Disable the following action: Traži uobičajene reči i šablone koje označavaju iskošeno i pretvori ih u iskošeno.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-markup\-chapter\-headings
-Otkrij neformatirane naslove poglavlja i podnaslove. Promeni ih u h1 i h2 oznake. Ova mogućnost neće napraviti sadržaj, osim ako se koristi zajedno s izborom za otkrivanje strukture dokumenta.
+Disable the following action: Otkrij neformatirane naslove poglavlja i podnaslove. Promeni ih u h1 i h2 oznake. Ova mogućnost neće napraviti sadržaj, osim ako se koristi zajedno s izborom za otkrivanje strukture dokumenta.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-renumber\-headings
-Traži pojave uzastopnih <h1> ili <h2> tagova. Tagovi se ponovo numerišu da bi se sprečilo deljenje na sredini naslova poglavlja.
+Disable the following action: Traži pojave uzastopnih <h1> ili <h2> tagova. Tagovi se ponovo numerišu da bi se sprečilo deljenje na sredini naslova poglavlja.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-disable\-unwrap\-lines
-Spoj redove koristeći interpunkciju i druge tragove oblikovanja.
+Disable the following action: Spoj redove koristeći interpunkciju i druge tragove oblikovanja.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-enable\-heuristics
-Omogući heurističku obradu. Ova mogućnost mora biti uključena da bi bila izvršena heuristička obrada.
+Enable heuristic processing. This option must be set for any heuristic processing to take place. Note that each HTML file in the book is checked separately and heuristic processing is skipped for files with fewer than 50 words, even in a longer book.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -389,11 +389,11 @@ Zameni prelome scena navedenim tekstom. Podrazumevano se koristi tekst iz ulazno
 .UNINDENT
 .SH PRETRAGA I ZAMENA
 .sp
-Izmeni tekst i strukturu dokumenta upotrebom korisničkih šablona
+Modify the document text and structure using user defined patterns. The rules from \fB\-\-search\-replace\fP are run first, in the order they appear in the file. Then the numbered rules are run in the order 3, 2, 1, regardless of their position on the command line. Each rule acts on the result of the preceding rules.
 .INDENT 0.0
 .TP
 .B \-\-search\-replace
-Putanja do datoteke koja sadrži regularne izraze za pretragu i zamenu. Datoteka mora sadržati naizmenične linije regularnog izraza praćene obrascem za zamenu (koji može biti prazna linija). Regularni izraz mora biti u Python regex sintaksi, a datoteka mora biti UTF\-8 kodirana.
+Path to a file containing search and replace regular expressions. The file must contain alternating lines of regular expression followed by replacement pattern (which can be an empty line). Empty lines where a regular expression is expected are ignored. The regular expression must be in the Python regex syntax and the file must be UTF\-8 encoded.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -436,7 +436,7 @@ Kada <img> oznaka nema alt atribut, proveri povezanu datoteku slike za metapodat
 .INDENT 0.0
 .TP
 .B \-\-chapter
-XPath izraz za detekciju naslova poglavlja. Podrazumevano je da se <h1> ili <h2> oznake koje sadrže reči \fB\(dq\fPchapter\fB\(dq\fP, \fB\(dq\fPbook\fB\(dq\fP, \fB\(dq\fPsection\fB\(dq\fP, \fB\(dq\fPprologue\fB\(dq\fP, \fB\(dq\fPepilogue\fB\(dq\fP ili \fB\(dq\fPpart\fB\(dq\fP smatraju naslovima poglavlja, kao i sve oznake koje imaju class=\fB\(dq\fPchapter\fB\(dq\fP\&. Korišćeni izraz mora da se evaluira u listu elemenata. Da biste onemogućili detekciju poglavlja, koristite izraz \fB\(dq\fP/\fB\(dq\fP\&. Pogledajte XPath uputstvo u calibre korisničkom priručniku za dodatnu pomoć o korišćenju ove funkcije.
+An XPath expression to detect chapter titles. The default is to consider <h1> or <h2> tags that contain the whole words \fB\(dq\fPchapter\fB\(dq\fP, \fB\(dq\fPbook\fB\(dq\fP, \fB\(dq\fPsection\fB\(dq\fP, \fB\(dq\fPprolog\fB\(dq\fP, \fB\(dq\fPprologue\fB\(dq\fP, \fB\(dq\fPepilogue\fB\(dq\fP or \fB\(dq\fPpart\fB\(dq\fP as chapter titles as well as any tags that have class=\fB\(dq\fPchapter\fB\(dq\fP\&. The expression used must evaluate to a list of elements. To disable chapter detection, use the expression \fB\(dq\fP/\fB\(dq\fP\&. See the XPath Tutorial in the calibre User Manual for further help on using this feature.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -446,7 +446,7 @@ Navedite kako će se označiti otkrivena poglavlja. Navođenje \fB\(dq\fPpagebre
 .INDENT 0.0
 .TP
 .B \-\-disable\-remove\-fake\-margins
-Neki dokumenti određuju margine stranice navođenjem leve i desne margine na svakom pojedinačnom pasusu. calibre će pokušati da detektuje i ukloni ove margine. Ponekad ovo može dovesti do uklanjanja margina koje nije trebalo ukloniti. U tom slučaju možete onemogućiti uklanjanje.
+Disable the following action: Neki dokumenti određuju margine stranice navođenjem leve i desne margine na svakom pojedinačnom pasusu. calibre će pokušati da detektuje i ukloni ove margine. Ponekad ovo može dovesti do uklanjanja margina koje nije trebalo ukloniti. U tom slučaju možete onemogućiti uklanjanje.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -456,7 +456,7 @@ Umetni metapodatke knjige na početak knjige. Ovo je korisno ako vaš čitač e\
 .INDENT 0.0
 .TP
 .B \-\-page\-breaks\-before
-XPath izraz. Prelomi stranica se ubacuju pre navedenih elemenata. Da biste onemogućili, koristite izraz: /
+An XPath expression. Page breaks are inserted before the specified elements. Note that no page break is inserted before an <h1> or <h2> tag that immediately follows another <h1> or <h2> tag with only whitespace between them. To disable use the expression: /
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -499,7 +499,7 @@ XPath izraz koji navodi sve oznake koje treba dodati u Sadržaj na trećem nivou
 .INDENT 0.0
 .TP
 .B \-\-max\-toc\-links
-Najveći broj odrednica koje će biti dodate u sadržaj. Postavi na 0 da onemogućiš ovu mogućnost. Podrazumeva se: 50. Odrednice se dodaju u sadržaj samo ako je broj otkrivenih poglavlja manji od zadatog.
+Maximum number of links to insert into the TOC. A positive value limits how many links are added. Zero allows any number of links. To skip link collection, set the chapter threshold to zero. Default is: 50. Links are only added to the TOC if less than the threshold number of chapters were detected.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -514,12 +514,12 @@ Isključi odrednice iz sadržaja ako njihovi naslovi odgovaraju zadatom regularn
 .INDENT 0.0
 .TP
 .B \-\-toc\-threshold
-Ako se otkrije manje od ovog broja poglavlja, ona će biti dodata u sadržaj. Podrazumeva se: 6
+If fewer than this number of chapters is added to the Table of Contents, then links are added to the Table of Contents. Note that if detected chapters are not added to the Table of Contents, this count is zero. Default: 6
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-use\-auto\-toc
-Obično, ako ulazna datoteka već ima sadržaj, on će biti korišćen umesto automatski napravljenog. Izborom ove mogućnosti možete da učinite da se uvek koristi automatski napravljen sadržaj.
+Normally, if the source file already has a Table of Contents, it is used in preference to the auto\-generated one. With this option, the auto\-generated one is used instead, unless it has fewer than two entries and the original one has more than two entries.
 .UNINDENT
 .SH METAPODACI
 .sp
@@ -597,7 +597,7 @@ Izaberi etikete za knjigu. Lista razdvojena zarezima.
 .INDENT 0.0
 .TP
 .B \-\-timestamp
-Postavi vremensku oznaku knjige (više se nigde ne koristi)
+Set the book timestamp. For MOBI and AZW3 output, this is used as the publication date if no publication date is available. Use \fB\-\-pubdate\fP to specify the publication date explicitly.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -615,12 +615,1144 @@ Podešavanja koja pomažu da ispravite greške pri pretvaranju
 .INDENT 0.0
 .TP
 .B \-\-debug\-pipeline, \-d
-Sačuvaj izlaz iz različitih faza procesa konverzije u navedenu fasciklu. Korisno ako niste sigurni u kojoj fazi procesa konverzije se javlja greška.
+Save the output from different stages of the conversion pipeline to the specified folder. Useful if you are unsure at which stage of the conversion process a bug is occurring. Use a new, empty folder, as any existing input, parsed, structure and processed sub\-folders in it will be deleted and any existing README.txt file will be overwritten.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-verbose, \-v
 Nivo opširnosti. Navedite više puta za veću opširnost. Navođenje dva puta će rezultirati potpunom opširnošću, jednom srednjom opširnošću, a nula puta najmanjom opširnošću.
+.UNINDENT
+.SH AZW4 INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH CHM INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH COMIC INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-colors
+Smanjite broj boja koje se koriste na slici. Ovo radi samo ako izaberete PNG izlazni format. Korisno je za smanjenje veličine datoteka. Postavite na nulu da biste isključili. Maksimalna vrednost je 256. Podrazumevano je isključeno.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-comic\-image\-size
+Specify the image size as width x height pixels, for example: 123x321. Normally, an image size is automatically calculated from the output profile, this option overrides it. Note that images are not resized if either dimension of the resized image would be 3000 pixels or larger.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-despeckle
+Uključi omekšavanje slike. Smanjuje šum mrljica. Može da dovede do značajno dužeg vremena obrade.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-disable\-trim
+Onemogući opsecanje strana stripa. Za neke stripove opsecanje može da ukloni i sadržaj, a ne samo okvire.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-add\-comic\-pages\-to\-toc
+Prilikom konvertovanja CBC\-a nemojte dodavati veze ka svakoj stranici u sadržaj. Imajte na umu da se ovo primenjuje samo ako sadržaj ima više od jednog odeljka
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-grayscale
+Nemoj da prebacuješ slike u crno\-bele
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-normalize
+Onemogući normalizaciju (poboljšanje kontrasta) opsega boja za slike. Podrazumeva se: isključeno
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-sharpen
+onemoguć izoštravanje.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-aspect\-ratio
+Sačuvaj odnos širine i visine slike. Podrazumevano je popunjavanje ekrana.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-landscape
+Don\fB\(aq\fPt split landscape images into two portrait images. Instead, rotate them 90 degrees counterclockwise.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-process
+Ne obrađuj ovu sliku
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-sort
+Don\fB\(aq\fPt sort the files found in the comic alphabetically by name. Instead sort them by their modification time as stored in the comic archive, oldest first.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-output\-format
+Format u koji se konvertuju slike u kreiranoj e\-knjizi. Možete eksperimentisati da vidite koji format vam daje optimalnu veličinu i izgled na vašem uređaju.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-right2left
+Koristi se za izdanja štampana s desna na levo, kao na primer manga. Vodoravne strane će biti podeljene na uspravne s desna na levo.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-wide
+Keep aspect ratio and scale image using screen height as image width for viewing in landscape mode. Note that 25 pixels are added to the screen height when calculating the image width, to account for the status bar on some devices. Ignored if \fB\-\-keep\-aspect\-ratio\fP is also set.
+.UNINDENT
+.SH DJVU INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH DOCX INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-docx\-inline\-subsup
+Iscrtaj eksponente i indekse tako da ne utiču na visinu reda
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-cover
+Obično, ako je na početku dokumenta prisutna velika slika koja izgleda kao naslovnica, ona će biti uklonjena iz dokumenta i iskorišćena kao naslovnica za kreiranu e\-knjigu. Ova opcija isključuje to ponašanje.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-pagebreaks\-between\-notes
+Do not insert a page break after every footnote or endnote.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH EPUB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH FB2 INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-fb2\-toc
+Ne ubacuj sadržaj na početak knjige
+.UNINDENT
+.SH HTLZ INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH HTML INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-allow\-local\-files\-outside\-root
+Obično će resursi na koje HTML datoteka ili njeni podređeni elementi upućuju biti dozvoljeni samo ako se nalaze u podfascikli originalne HTML datoteke. Ova opcija omogućava uključivanje lokalnih datoteka sa bilo koje lokacije na vašem računaru. Ovo može predstavljati bezbednosni rizik ako konvertujete nepouzdani HTML i očekujete da distribuirate rezultat konverzije.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-breadth\-first
+Prati sve HTML veze prvo po širini. Obično se veze prate prvo po dubini.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-dont\-package
+Normally this input plugin re\-arranges all the input files into a standard folder hierarchy. Only use this option if you know what you are doing as it can result in various nasty side effects in the rest of the conversion pipeline. This option is only supported when the input is an OPF file, not an HTML file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-levels
+Najveća dubina rekurzije kada se prate veze u HTML datoteci. Mora biti ne\-negativna. Vrednost 0 sprečava praćenje bilo koje veze iz osnovne HTML datoteke. Podrazumeva se 5.
+.UNINDENT
+.SH LIT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH LRF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH MOBI INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH ODT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH PDB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH PDF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-images
+Ne izdvajaj slike iz dokumenta
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-engine
+PDF mehanizam koji će se koristiti. Preporučuje se mehanizam \fB\(dq\fPcalibre\fB\(dq\fP jer automatski uklanja zaglavlja i podnožja. Mehanizam \fB\(dq\fPimages\fB\(dq\fP ne izdvaja tekst, već svaku stranicu pretvara u sliku koja izgleda kao u PDF\-u. Koristite ga za skenirane knjige koje nemaju tekstualni sloj ili čiji raspored ne treba menjati. Mogući izbori: calibre, pdftohtml, images
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-regex
+Regular expression to remove lines at the bottom of a page. This tests the last line of a page. If it matches and is removed, the previous line is also tested, so up to two lines at the bottom of a page can be removed. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-skip
+Skip text whose top edge is below the specified vertical position, in pixels, measured from the top of a page. Images are not removed. Negative numbers mean auto\-detect and remove footers, zero means do not remove footers and positive numbers mean remove footers that start below that many pixels from the top of the page. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-regex
+Regular expression to remove lines at the top of a page. This tests the first line of a page. If it matches and is removed, the next line is also tested, so up to two lines at the top of a page can be removed. Works only with the calibre PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-skip
+Skip text whose top edge is above the specified position, in pixels, measured from the top of a page. Images are not removed. Negative numbers mean auto\-detect and remove headers, zero means do not remove headers and positive numbers mean remove headers that appear above that many pixels from the top of the page. Works only with the new PDF engine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-image\-size
+Veličina duže strane slika stranica, u pikselima. Nula znači da veličina slika zavisi od veličine stranica u PDF\-u, pri rezoluciji od 150 piksela po inču. Radi samo sa mehanizmom images. Podrazumevano: 1600
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-unwrap\-factor
+Scale used to determine the length at which a line should be unwrapped. Valid values are a decimal between 0 and 1. With the calibre engine, it is a fraction of the page width, or of the column width on pages split into columns, a line must be longer than this to be joined to the next line. With the pdftohtml engine, it is a position in the distribution of line lengths, with 0.5 being the median. The default is 0.45. Lower it to unwrap shorter lines.
+.UNINDENT
+.SH PML INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH RB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH RTF INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-ignore\-wmf
+Ignoriši WMF slike umesto da ih zameniš rezervnom slikom.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH RECIPE INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-download\-recipe
+Ne preuzimaj najnovije izdanje ugrađenih recepata sa calibre servera
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-lrf
+Optimize fetching for subsequent conversion to LRF.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-password
+Lozinka za sajtove koji zahtevaju pristup sadržaju.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-recipe\-specific\-option
+Opcije specifične za recept. Sintaksa je ime_opcije:vrednost. Na primer: \fB\-\-recipe\-specific\-option\fP\fB=date:2030\-11\-30\fP\&. Može se navesti više puta za postavljanje različitih opcija. Da biste videli listu svih dostupnih opcija za recept, koristite \fB\-\-recipe\-specific\-option\fP\fB=list\fP\&.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-test
+Useful for recipe development. Forces max_articles_per_feed to 2 and downloads at most 2 feeds. You can change the number of feeds and articles by supplying optional arguments. For example: \fB\-\-test\fP 3 1 will download at most 3 feeds and only 1 article per feed. Note that the feed limit only restricts which feeds articles are downloaded from. For recipes that specify a list of RSS feeds, every feed in the list is still fetched and parsed.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-username
+Korisničko ime za sajtove koji zahtevaju prijavljivanje za pristup sadržaju.
+.UNINDENT
+.SH SNB INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH TCR INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.SH TXT INPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-formatting\-type
+Formatting used within the document. * auto: Automatski odluči koji procesor formatiranja koristiti * plain: Bez formatiranja * heuristic: Koristi heuristiku za određivanje naslova poglavlja, kurziva, itd. * textile: Koristi Textile jezik za označavanje * markdown: Koristi Markdown jezik za označavanje Note that for input files with the extensions .md, .markdown and .textile, the formatting type associated with the extension is always used, regardless of this setting. To treat such a file as plain text, rename it to have the .txt extension. To learn more about Markdown see \%<https://\:daringfireball\:.net/\:projects/\:markdown/>
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-input\-encoding
+Specify the character encoding of the input document. If set this option will override any encoding declared by the document itself. Particularly useful for documents that do not declare an encoding or that have erroneous encoding declarations. Ignored for TXTZ input, which is always read as UTF\-8.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-markdown\-extensions
+Enable extensions to Markdown syntax. Extensions are formatting that is not part of the standard Markdown format. The extensions enabled by default: footnotes, tables, toc. The meta extension is always enabled, to read book metadata such as the title and authors from the start of the document. If your document starts with a line such as \fB\(dq\fPNote: Read this first\fB\(dq\fP, put a blank line before it to keep it in the text of the book. To learn more about Markdown extensions, see \%<https://\:python-markdown\:.github\:.io/\:extensions/> This should be a comma separated list of extensions to enable: * abbr: Skraćenice * admonition: Podrži napomene * attr_list: Dodaj atribut HTML oznakama * codehilite: Dodaj isticanje koda preko Pygments\-a * def_list: Liste definicija * extra: Omogućava razna uobičajena proširenja * fenced_code: Alternativna sintaksa bloka koda * footnotes: Fusnote * legacy_attrs: Koristi zastarele atribute elemenata * legacy_em: Koristi zastarelo rukovanje donjom crtom za povezane reči * meta: Metapodaci u dokumentu * nl2br: Tretiraj nove redove kao tvrde prelome * sane_lists: Ne dozvoli mešanje tipova lista * smarty: Koristi Markdown\-ov interni smartypants parser * tables: Podrži tabele * toc: Generiši sadržaj * wikilinks: Veze u Wiki stilu
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-paragraph\-type
+Struktura pasusa koja se pretpostavlja. Vrednost \fB\(dq\fPoff\fB\(dq\fP je korisna za formatirane dokumente kao što su Markdown ili Textile. Opcije su: * auto: Pokušaj automatsko prepoznavanje tipa pasusa * block: Tretiraj prazan red kao prelom pasusa * single: Pretpostavi da je svaki red pasus * print:  Pretpostavi da svaki red koji počinje sa 2+ razmaka ili tabulatorom započinje pasus * unformatted: Većina redova ima tvrde prelome, malo/nema praznih redova ili uvlačenja * off: Ne menjaj strukturu pasusa
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-spaces
+Normally extra spaces are condensed into a single space. With this option all spaces will be displayed. Do not use this with Markdown that has indented code blocks, as they will no longer be recognized as code.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-in\-remove\-indents
+Normalno se dodatni razmaci zadržavaju na početku linije. Sa ovom opcijom će razmaci biti uklonjeni.
+.UNINDENT
+.SH AZW3 OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-compress
+Onemogući komprimovanje sadržaja datoteke.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Raspakuj sadržaj generisane AZW3 datoteke u navedenu fasciklu. Sadržaj fascikle se prvo briše, pa budite oprezni.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-toc\-at\-start
+Kada se dodaje sadržaj, dodaje se na početak knjige umesto na kraj. Nije preporučeno.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-toc
+Ne dodaj sadržaj u knjigu. Korisno ako knjiga već ima sopstveni sadržaj.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefer\-author\-sort
+When present, generate a sort name from the name of each author, such as Doe, Jane for Jane Doe, and use it as the author. The value of the author sort field is not used.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ako je izabrano, dodatak će pokušati da napravi što čitljiviji izlaz za korisnika. Ovo ne mora da ima uticaj na sve izabrane dodatke.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-share\-not\-sync
+Omogući deljenje sadržaja knjige putem Facebook\-a itd. na Kindle uređaju. UPOZORENJE: Ako koristite ovu funkciju, poslednja pročitana pozicija knjige neće se automatski sinhronizovati između više uređaja. Žalite se Amazonu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Naslov za bilo koji generisani ugrađeni sadržaj.
+.UNINDENT
+.SH DOCX OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-docx\-custom\-page\-size
+Prilagođena veličina dokumenta. Koristite format širina x visina, na primer: \fI123x321\fP da odredite širinu i visinu (u pt). Ovo zamenjuje svaku navedenu veličinu stranice.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-cover
+Ne umeći naslovnicu knjige kao sliku na početku dokumenta. Ako koristite ovu opciju, naslovnica knjige će biti odbačena.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-no\-toc
+Ne umeći sadržaj kao stranicu na početku dokumenta.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-notes
+Način prikazivanja fusnota i završnih napomena u izlaznom dokumentu. Uz footnotes pretvaraju se u standardne fusnote u Wordu, uz endnotes u standardne završne napomene u Wordu, a uz links ostaju hiperveze ka tekstu napomena. Napomene se prepoznaju na osnovu semantičkih oznaka, ako postoje, a u suprotnom na osnovu veza u eksponentu čija odredišta sadrže povratne veze na njih. Podrazumevano je footnotes.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-bottom
+Veličina donje margine stranice, u pt. Podrazumevano je 72pt. Zamenjuje uobičajeno podešavanje donje margine stranice, osim ako je postavljeno na nulu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-left
+The size of the left page margin, in pts. Default is 72pt. Overrides the common left page margin setting, unless set to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-right
+Veličina desne margine stranice, u pt. Podrazumevano je 72pt. Zamenjuje uobičajeno podešavanje desne margine stranice, osim ako je postavljeno na nulu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-margin\-top
+Veličina gornje margine stranice, u pt. Podrazumevano je 72pt. Zamenjuje uobičajeno podešavanje gornje margine stranice, osim ako je postavljeno na nulu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-docx\-page\-size
+Veličina stranice. Podrazumevano je letter. Izbori su [\fB\(aq\fPa0\fB\(aq\fP, \fB\(aq\fPa1\fB\(aq\fP, \fB\(aq\fPa2\fB\(aq\fP, \fB\(aq\fPa3\fB\(aq\fP, \fB\(aq\fPa4\fB\(aq\fP, \fB\(aq\fPa5\fB\(aq\fP, \fB\(aq\fPa6\fB\(aq\fP, \fB\(aq\fPb0\fB\(aq\fP, \fB\(aq\fPb1\fB\(aq\fP, \fB\(aq\fPb2\fB\(aq\fP, \fB\(aq\fPb3\fB\(aq\fP, \fB\(aq\fPb4\fB\(aq\fP, \fB\(aq\fPb5\fB\(aq\fP, \fB\(aq\fPb6\fB\(aq\fP, \fB\(aq\fPlegal\fB\(aq\fP, \fB\(aq\fPletter\fB\(aq\fP]
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Raspakuj sadržaj generisane DOCX datoteke u navedenu fasciklu. Sadržaj fascikle se prvo briše, pa budite oprezni.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+Zadrži odnos stranica slike naslovnice umesto razvlačenja da pokrije celu stranicu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ako je izabrano, dodatak će pokušati da napravi što čitljiviji izlaz za korisnika. Ovo ne mora da ima uticaj na sve izabrane dodatke.
+.UNINDENT
+.SH EPUB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-split\-on\-page\-breaks
+Isključi deljenje na prelomima stranica. Obično se ulazne datoteke automatski dele na svakom prelomu stranice u dve datoteke. Ovo daje izlaznu e\-knjigu koja se može brže obraditi i sa manje resursa. Međutim, deljenje je sporo i ako vaša izvorna datoteka sadrži veoma veliki broj preloma stranica, trebalo bi da isključite deljenje na prelomima stranica.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-flatten
+Ovo podešavanje je potrebno samo ako nameravate da koristite EPUB format s FBReaderJ. Ovo će \fB\(dq\fPizravnati\fB\(dq\fP datoteke sistema u EPUBu i postaviti sve datoteke na najviši nivo hijerarhije.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-inline\-toc
+Insert an inline Table of Contents that will appear as part of the main book content. It is only inserted if the Table of Contents has at least two entries, counting entries at all levels.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-max\-image\-size
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-toc\-at\-end
+Stavi umetnuti ugrađeni sadržaj na kraj knjige umesto na početak.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-epub\-version
+Verzija EPUB datoteke za generisanje. EPUB 2 je najšire kompatibilan, koristite EPUB 3 samo ako znate da vam je zaista potreban.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful. If the path points to a file, the conversion fails without changing the file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-flow\-size
+Podeli sve HTML datoteke veće od ove veličine (u KB). Ovo je neophodno jer većina EPUB čitača ne može da obradi velike datoteke. Podrazumevana vrednost od 260KB je veličina potrebna za Adobe Digital Editions. Postavite na 0 da onemogućite deljenje na osnovu veličine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-default\-epub\-cover
+Obično, ako ulazna datoteka nema naslovnu stranu, a vi niste definisali svoju, biće napravljena podrazumevana naslovna strana koja sadrži naslov, autore, itd. Ova mogućnost onemogućava pravljenje podrazumevane naslovne strane.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-svg\-cover
+Ne koristi SVG format za korice knjige. Koristite ovu mogućnost ako će vaša EPUB knjiga biti korišćena na uređaju koji ne podržava SVG format, kao što je iPhone, ili JetBook Lite. Bez korišćenja ove mogućnosti ovakvi uređaji će umesto korica prikazati praznu stranu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+Kada se koristi SVG korice ova mogućnost će mu promeniti veličinu srazmerno raspoloživoj veličini ekrana, čuvajući originalne razmere (odnos širine i visine). Ovo znači da će se možda pojaviti beline u vrhu, ili na dnu strane, ali slika neće biti izobličena. Bez ove mogućnosti slika može biti delimično izobličena, ali neće biti belina po ivicama.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ako je izabrano, dodatak će pokušati da napravi što čitljiviji izlaz za korisnika. Ovo ne mora da ima uticaj na sve izabrane dodatke.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Naslov za bilo koji generisani ugrađeni sadržaj.
+.UNINDENT
+.SH FB2 OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-fb2\-genre
+Žanr za knjigu. Izaberi: sf_history, sf_action, sf_epic, sf_heroic, sf_detective, sf_cyberpunk, sf_space, sf_social, sf_horror, sf_humor, sf_fantasy, sf, det_classic, det_police, det_action, det_irony, det_history, det_espionage, det_crime, det_political, det_maniac, det_hard, thriller, detective, prose_classic, prose_history, prose_contemporary, prose_counter, prose_rus_classic, prose_su_classics, love_contemporary, love_history, love_detective, love_short, love_erotica, adv_western, adv_history, adv_indian, adv_maritime, adv_geo, adv_animal, adventure, child_tale, child_verse, child_prose, child_sf, child_det, child_adv, child_education, children, poetry, dramaturgy, antique_ant, antique_european, antique_russian, antique_east, antique_myths, antique, sci_history, sci_psychology, sci_culture, sci_religion, sci_philosophy, sci_politics, sci_business, sci_juris, sci_linguistic, sci_medicine, sci_phys, sci_math, sci_chem, sci_biology, sci_tech, science, comp_www, comp_programming, comp_hard, comp_soft, comp_db, comp_osnet, computers, ref_encyc, ref_dict, ref_ref, ref_guide, reference, nonf_biography, nonf_publicism, nonf_criticism, design, nonfiction, religion_rel, religion_esoterics, religion_self, religion, humor_anecdote, humor_prose, humor_verse, humor, home_cooking, home_pets, home_crafts, home_entertain, home_health, home_garden, home_diy, home_sport, home_sex, home   Vidi: \%<http://\:www\:.fictionbook\:.org/\:index\:.php/\:Eng:FictionBook_2\:.1_genres> za kompletnu listu sa opisima.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ako je izabrano, dodatak će pokušati da napravi što čitljiviji izlaz za korisnika. Ovo ne mora da ima uticaj na sve izabrane dodatke.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sectionize
+Odredite kako se kreiraju odeljci:  * ništa: Jedan odeljak  * datoteke: Odeljak po datoteci  * sadržaj: Odeljak po stavci u sadržaju Ako generisanje na osnovu sadržaja ne uspe, prilagodite podešavanja za „Detekcija strukture“ i/ili „Sadržaj“ (uključite „Prisili korišćenje automatski generisanog sadržaja“).
+.UNINDENT
+.SH HTML OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Raspakuj sadržaj generisane ZIP datoteke u navedenu fasciklu. UPOZORENJE: Sadržaj fascikle će biti obrisan.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ako je izabrano, dodatak će pokušati da napravi što čitljiviji izlaz za korisnika. Ovo ne mora da ima uticaj na sve izabrane dodatke.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-css
+CSS datoteka koja se koristi za izlaz umesto podrazumevanog CSS\-a.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-html
+Šablon koji se koristi za generisanje HTML sadržaja knjige umesto podrazumevanog šablona. U Mustache formatu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-template\-html\-index
+Šablon koji se koristi za generisanje HTML indeksne datoteke umesto podrazumevanog šablona. U Mustache formatu.
+.UNINDENT
+.SH HTMLZ OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-class\-style
+Kako rukovati CSS\-om kada se koristi css\-type = \fB\(aq\fPclass\fB\(aq\fP\&. Podrazumevano je external. external: Koristi spoljnu CSS datoteku inline: Koristi <style> tag u HTML datoteci
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-css\-type
+Odredite rukovanje CSS\-om. Podrazumevano je class. class: Koristi CSS klase inline: Koristi atribut style tag: Koristi HTML tagove gde god je moguće
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-htmlz\-title\-filename
+Ako je postavljeno, ova opcija uzrokuje da se ime HTML datoteke unutar HTMLZ arhive bazira na naslovu knjige.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ako je izabrano, dodatak će pokušati da napravi što čitljiviji izlaz za korisnika. Ovo ne mora da ima uticaj na sve izabrane dodatke.
+.UNINDENT
+.SH KEPUB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-split\-on\-page\-breaks
+Isključi deljenje na prelomima stranica. Obično se ulazne datoteke automatski dele na svakom prelomu stranice u dve datoteke. Ovo daje izlaznu e\-knjigu koja se može brže obraditi i sa manje resursa. Međutim, deljenje je sporo i ako vaša izvorna datoteka sadrži veoma veliki broj preloma stranica, trebalo bi da isključite deljenje na prelomima stranica.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Extract the contents of the generated book to the specified folder. The contents of the folder are first deleted, so be careful. If the path points to a file, the conversion fails without changing the file.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-flow\-size
+Podeli sve HTML datoteke veće od ove veličine (u KB). Ovo je neophodno jer neki uređaji ne mogu da obrade velike datoteke. Postavite na 0 da biste onemogućili deljenje na osnovu veličine.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-affect\-hyphenation
+Modify how hyphenation is performed for this book. Note that hyphenation does not perform well for all languages, as it depends on the dictionaries present on the device, which are not always of the highest quality. Without this option, the other hyphenation options have no effect.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-disable\-hyphenation
+Override all hyphenation settings in book, forcefully disabling hyphenation completely. Only works if the option to modify hyphenation is also enabled.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-limit\-lines
+Maksimalan broj uzastopnih prelomljenih redova.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars
+Minimum word length to hyphenate, in characters. Only works if the option to modify hyphenation is also enabled.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars\-after
+Minimalan broj karaktera posle crtice.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-hyphenation\-min\-chars\-before
+Minimalan broj karaktera pre crtice.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-max\-image\-size
+The maximum image size (width x height). A value of profile means use the screen size from the output profile, minus the page margins. A value of none means no maximum size is specified. For example, a value of 100x200 will cause all images to be resized so that their width is no more than 100 pixels and their height is no more than 200 pixels. Note that this only affects the size of the actual image files themselves. Any given image may be rendered at a different size depending on the styling applied to it in the document.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepub\-prefer\-justification
+KEPUB iscrtavač na Kobo uređajima ima grešku kada je uključeno poravnanje teksta. Ili neće pravilno poravnati tekst ili će prilikom isticanja biti praznina između susednih istaknutih delova teksta. Podrazumevano, calibre generiše KEPUB koji izbegava praznine pri isticanju na račun lošijeg poravnanja teksta. Ova opcija preokreće taj kompromis. Koristite ovu opciju ako koristite poravnanje prilikom čitanja na vašem Kobo uređaju.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ako je izabrano, dodatak će pokušati da napravi što čitljiviji izlaz za korisnika. Ovo ne mora da ima uticaj na sve izabrane dodatke.
+.UNINDENT
+.SH LIT OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ako je izabrano, dodatak će pokušati da napravi što čitljiviji izlaz za korisnika. Ovo ne mora da ima uticaj na sve izabrane dodatke.
+.UNINDENT
+.SH LRF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-enable\-autorotation
+Rotate landscape images 90 degrees counterclockwise if they are wider than the available text area.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header
+Dodaj zaglavlje na svim stranicama sa naslovom i autorom.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header\-format
+Postavi format za zaglavlje. %a će biti zamenjeno imenom autora, a %t naslovom. Podrazumeva se %t by %a
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-header\-separation
+Dodaj razmak ispod zaglavlja. Podrazumeva se 0 štamparskih tačaka.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-minimum\-indent
+Najmanje uvlačenje prvog reda pasusa u štamparskim tačkama. Podrazumeva se: 0
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mono\-family
+Porodica štampanih slova za ugradnju
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ako je izabrano, dodatak će pokušati da napravi što čitljiviji izlaz za korisnika. Ovo ne mora da ima uticaj na sve izabrane dodatke.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-render\-tables\-as\-images
+Ova opcija nema efekta
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-sans\-family
+Porodica sans\-serif slova za ugradnju
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-serif\-family
+Porodica serif slova za ugradnju
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-text\-size\-multiplier\-for\-rendered\-tables
+Ova opcija nema efekta
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-wordspace
+Set the space between words in pts. For text larger than 12pt, one quarter of the font size is used instead. Default is 2.5
+.UNINDENT
+.SH MOBI OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-dont\-compress
+Onemogući komprimovanje sadržaja datoteke.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-extract\-to
+Raspakuj sadržaj generisane MOBI datoteke u navedenu fasciklu. Sadržaj fascikle se prvo briše, pa budite oprezni.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-file\-type
+Podrazumevano, calibre generiše MOBI datoteke koje sadrže stari MOBI 6 format. Ovaj format je kompatibilan sa svim uređajima. Međutim, promenom ovog podešavanja, možete reći programu calibre da generiše MOBI datoteke koje sadrže i MOBI 6 i novi KF8 format, ili samo novi KF8 format. KF8 ima više funkcija od MOBI 6, ali radi samo sa novijim Kindle uređajima. Dozvoljene vrednosti: old, both, new
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-ignore\-margins
+Prevent left margins in the input document from being converted to blockquote indentation in the MOBI 6 output. Vertical spacing is still preserved. This option has no effect on the KF8 part of the book.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-keep\-original\-images
+By default calibre converts all images to JPEG format in the output MOBI file. This is for maximum compatibility as some older MOBI viewers have problems with other image formats. This option tells calibre not to do this. Useful if your document contains lots of GIF/PNG images that become very large when converted to JPEG. Note that PNG images are still converted to GIF for Kindle compatibility, which can reduce the number of colors in them to 256 or fewer.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-mobi\-toc\-at\-start
+Kada se dodaje sadržaj, dodaje se na početak knjige umesto na kraj. Nije preporučeno.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-no\-inline\-toc
+Ne dodaj sadržaj u knjigu. Korisno ako knjiga već ima sopstveni sadržaj.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-personal\-doc
+Oznaka za MOBI datoteke koje treba označiti kao lične dokumente. Ova opcija nema efekta na konverziju. Koristi se samo prilikom slanja MOBI datoteka na uređaj. Ako datoteka koja se šalje ima navedenu oznaku, biće označena kao lični dokument prilikom slanja na Kindle. Koristite vrednost * da obuhvatite sve knjige.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-prefer\-author\-sort
+When present, generate a sort name from the name of each author, such as Doe, Jane for Jane Doe, and use it as the author. The value of the author sort field is not used.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ako je izabrano, dodatak će pokušati da napravi što čitljiviji izlaz za korisnika. Ovo ne mora da ima uticaj na sve izabrane dodatke.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-share\-not\-sync
+Omogući deljenje sadržaja knjige putem Facebook\-a itd. na Kindle uređaju. UPOZORENJE: Ako koristite ovu funkciju, poslednja pročitana pozicija knjige neće se automatski sinhronizovati između više uređaja. Žalite se Amazonu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Naslov za bilo koji generisani ugrađeni sadržaj.
+.UNINDENT
+.SH OEB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ako je izabrano, dodatak će pokušati da napravi što čitljiviji izlaz za korisnika. Ovo ne mora da ima uticaj na sve izabrane dodatke.
+.UNINDENT
+.SH PDB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-format, \-f
+Format za korišćenje unutar PDB kontejnera. Opcije su: doc, ereader, ztxt
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Dodaj sadržaj na početak knjige.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdb\-output\-encoding
+Navedi kodni raspored za izlazni dokument. Podrazumeva se cp1252. Beleška: Ova mogućnost nije podržana u svim formatima.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ako je izabrano, dodatak će pokušati da napravi što čitljiviji izlaz za korisnika. Ovo ne mora da ima uticaj na sve izabrane dodatke.
+.UNINDENT
+.SH PDF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-custom\-size
+Prilagođena veličina dokumenta. Koristite format širina x visina npr. \fI123x321\fP da odredite širinu i visinu. Ovo nadjačava svaku navedenu veličinu papira.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-paper\-size
+The size of the paper. This size will be overridden by a valid custom size or, when the option to use the page size of the output profile is enabled, by the size of a non default output profile. Default is letter. Choices are a0, a1, a2, a3, a4, a5, a6, b0, b1, b2, b3, b4, b5, b6, legal, letter
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-add\-toc
+Dodaj sadržaj na kraju PDF\-a koji navodi brojeve stranica. Korisno ako želite da odštampate PDF. Ako je ovaj PDF namenjen za elektronsku upotrebu, umesto toga koristite PDF Outline.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-default\-font\-size
+The default font size (in pixels). When the base font size in the Look & feel section is zero, this is used as the base font size, i.e. the size of the bulk of the text in the document. When the base font size is set, it is used for the text instead.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-footer\-template
+An HTML template used to generate podnožja on every page. The strings _PAGENUM_, _TITLE_, _AUTHOR_ and _SECTION_ will be replaced by their current values. The cover page, if any, is skipped and not counted, so the first page after it is page 1.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-header\-template
+An HTML template used to generate zaglavlja on every page. The strings _PAGENUM_, _TITLE_, _AUTHOR_ and _SECTION_ will be replaced by their current values. The cover page, if any, is skipped and not counted, so the first page after it is page 1.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-hyphenate
+Prelomi dugačke reči na kraju redova. Ovo može dati tekstu na desnoj margini ravnomerniji izgled. Imajte na umu da u zavisnosti od korišćenih fontova ova opcija može pokvariti kopiranje teksta iz PDF datoteke.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mark\-links
+Uokviri sve linkove crvenim okvirom, korisno za otklanjanje grešaka.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mono\-family
+Porodica fontova koja se koristi za iscrtavanje monospace fontova. Radiće samo ako je font dostupan na nivou celog sistema.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-mono\-font\-size
+Podrazumevana veličina fonta za monospace tekst (u pikselima)
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-no\-cover
+Ne umeći naslovnicu knjige kao sliku na početku dokumenta. Ako koristite ovu opciju, naslovnica knjige će biti odbačena.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-odd\-even\-offset
+Pomeri tekst horizontalno za navedeni pomeraj (u pt). Na neparnim stranicama se pomera udesno, a na parnim ulevo. Koristite negativne brojeve za suprotan efekat. Imajte na umu da se ovo podešavanje ignoriše na stranicama gde su margine manje od navedenog pomeraja. Pomeranje se vrši podešavanjem PDF CropBox\-a, ne poštuje svaki softver CropBox.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-bottom
+Veličina donje margine stranice, u pt. Podrazumevano je 72pt. Zamenjuje uobičajeno podešavanje donje margine stranice, osim ako je postavljeno na nulu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-left
+The size of the left page margin, in pts. Default is 72pt. Overrides the common left page margin setting, unless set to zero. Note that the common left margin is still applied to the body of the text, in addition to this page margin. To have only this page margin, set the common left margin to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-right
+The size of the right page margin, in pts. Default is 72pt. Overrides the common right page margin setting, unless set to zero. Note that the common right margin is still applied to the body of the text, in addition to this page margin. To have only this page margin, set the common right margin to zero.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-margin\-top
+Veličina gornje margine stranice, u pt. Podrazumevano je 72pt. Zamenjuje uobičajeno podešavanje gornje margine stranice, osim ako je postavljeno na nulu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-number\-map
+Prilagodi brojeve stranica, po potrebi. Sintaksa je JavaScript izraz za broj stranice. Na primer, \fB\(dq\fPif (n < 3) 0; else n \- 3;\fB\(dq\fP, gde je n trenutni broj stranice.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-page\-numbers
+Add page numbers to the bottom of every page in the generated PDF file, except the cover. If you specify a footer template, it will take precedence over this option.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-sans\-family
+Porodica fontova koja se koristi za iscrtavanje sans\-serifnih fontova. Radiće samo ako je font dostupan na nivou celog sistema.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-serif\-family
+Porodica fontova koja se koristi za iscrtavanje serifnih fontova. Radiće samo ako je font dostupan na nivou celog sistema.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-standard\-font
+Tip porodice fontova koji se koristi za iscrtavanje fonta za koji nije navedena porodica fontova.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pdf\-use\-document\-margins
+Koristi margine stranice navedene u ulaznom dokumentu preko @page CSS pravila. Ovo će prouzrokovati ignorisanje margina navedenih u podešavanjima konverzije. Ako dokument ne navodi margine stranice, podešavanja konverzije će se koristiti kao rezerva.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-preserve\-cover\-aspect\-ratio
+Zadrži odnos širine i visine korica, umesto razvlačenja da popuni celu prvu stranicu generisanog PDF\-a.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ako je izabrano, dodatak će pokušati da napravi što čitljiviji izlaz za korisnika. Ovo ne mora da ima uticaj na sve izabrane dodatke.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-toc\-title
+Naslov za generisani sadržaj.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-uncompressed\-pdf
+Generiši nekompresovan PDF, korisno za otklanjanje grešaka.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-unit, \-u
+Jedinica mere za veličine stranica. Podrazumevano je inč. Opcije su millimeter, centimeter, point, inch, pica, didot, cicero, devicepixel Napomena: Ovo ne nadjačava jedinicu za margine!
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-profile\-size
+Umesto korišćenja veličine papira navedene u opcijama za PDF izlaz, koristi veličinu papira koja odgovara trenutnom izlaznom profilu. Korisno ako želite da generišete PDF za pregled na određenom uređaju.
+.UNINDENT
+.SH PML OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-full\-image\-depth
+Ne smanjuj broj boja na slikama. Veličina i broj boja će biti automatski smanjeni da se prilagode programima koji ne mogu sami da pretvore slike, kao na primer Dropbook.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Dodaj sadržaj na početak knjige.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pml\-output\-encoding
+Odredi kodni raspored za izlazni dokument. Podrazumeva se cp1252.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ako je izabrano, dodatak će pokušati da napravi što čitljiviji izlaz za korisnika. Ovo ne mora da ima uticaj na sve izabrane dodatke.
+.UNINDENT
+.SH RB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Dodaj sadržaj na početak knjige.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ako je izabrano, dodatak će pokušati da napravi što čitljiviji izlaz za korisnika. Ovo ne mora da ima uticaj na sve izabrane dodatke.
+.UNINDENT
+.SH RTF OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ako je izabrano, dodatak će pokušati da napravi što čitljiviji izlaz za korisnika. Ovo ne mora da ima uticaj na sve izabrane dodatke.
+.UNINDENT
+.SH SNB OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ako je izabrano, dodatak će pokušati da napravi što čitljiviji izlaz za korisnika. Ovo ne mora da ima uticaj na sve izabrane dodatke.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-dont\-indent\-first\-line
+Navedite da li da se prvi red pasusa uvuče sa dva razmaka.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-full\-screen
+Use the full screen size of the output profile instead of the comic screen size as the maximum size of images. Only images larger than the maximum size are shrunk, so depending on the output profile, this can result in smaller images.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-hide\-chapter\-name
+Odredi da li da se sakrije naziv poglavlja. Ovo je korisno ako su izlaz samo slike (npr. za stripove).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-insert\-empty\-line
+Navedite da li će se dodavati prazan red između pasusa.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-max\-line\-length
+Najveći broj znakova u redu. Red će biti prelomljen kod prvog razmaka pre navedene vrednosti. Ako nije pronađen nijedan razmak, red će biti prelomljen na mestu prvog razmaka posle navedene vrednosti i biće duži od nje. Takođe, podrazumevani minimum je 25 znakova. Navedite 0 da sprečite prelom redova.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-snb\-output\-encoding
+This option is ignored. SNB files are always encoded in UTF\-8.
+.UNINDENT
+.SH TCR OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ako je izabrano, dodatak će pokušati da napravi što čitljiviji izlaz za korisnika. Ovo ne mora da ima uticaj na sve izabrane dodatke.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-tcr\-output\-encoding
+Odredi kodni raspored za izlazni dokument. Podrazumeva se utf\-8.
+.UNINDENT
+.SH TXT OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-force\-max\-line\-length
+Force splitting on the max\-line\-length value when no space is present. Also allows max\-line\-length to be below the minimum. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Add Table of Contents to beginning of the book. Only works with plain formatting, it is ignored for Markdown and Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-color
+Ne uklanjaj boju fonta iz izlaza. Ovo je korisno samo kada je formatiranje TXT izlaza postavljeno na textile. Textile je jedino formatiranje koje podržava postavljanje boje fonta. Ako ova opcija nije navedena, boja fonta neće biti postavljena i podrazumevaće se boja koju prikazuje čitač (uglavnom je to crna).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-image\-references
+Keep image references in Markdown or Textile output. For example, Markdown output can include a reference to an embedded image. Use TXTZ output to package the image files with the text. Plain text does not support image references.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-links
+Do not remove links within the document. This is only useful with Markdown or Textile output because links are always removed with plain text output. With Markdown formatting, only links to external URLs and email addresses are kept, as links to locations inside the document cannot be preserved.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-line\-length
+The maximum number of characters per line. This splits on the first space before the specified value. If no space is found the line will be broken at the space after and will exceed the specified value. Also, there is a minimum of 25 characters. Use 0 to disable line splitting. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-newline, \-n
+Tip preloma reda koji se koristi. Opcije su [\fB\(aq\fPold_mac\fB\(aq\fP, \fB\(aq\fPsystem\fB\(aq\fP, \fB\(aq\fPunix\fB\(aq\fP, \fB\(aq\fPwindows\fB\(aq\fP]. Podrazumevano je \fB\(aq\fPsystem\fB\(aq\fP\&. Koristite \fB\(aq\fPold_mac\fB\(aq\fP za kompatibilnost sa Mac OS 9 i ranijim verzijama. Za macOS koristite \fB\(aq\fPunix\fB\(aq\fP\&. \fB\(aq\fPsystem\fB\(aq\fP će podrazumevano koristiti tip preloma reda koji koristi ovaj operativni sistem.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ako je izabrano, dodatak će pokušati da napravi što čitljiviji izlaz za korisnika. Ovo ne mora da ima uticaj na sve izabrane dodatke.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-encoding
+Specify the character encoding of the output document. The default is utf\-8. Note that calibre always reads TXTZ files as utf\-8, so use the default for TXTZ files that you want to convert with calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-formatting
+Formatiranje korišćeno unutar dokumenta. * plain: Običan tekst * markdown: Tekst formatiran kao Markdown * textile: Tekst formatiran kao Textile
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-alt\-text\-for\-images
+Replace images with the text from the alt attribute, if any. With Markdown or Textile output, this is ignored if the option to keep image references is specified. With plain text output, which does not support image references, it always applies.
+.UNINDENT
+.SH TXTZ OUTPUT OPTIONS
+.INDENT 0.0
+.TP
+.B \-\-force\-max\-line\-length
+Force splitting on the max\-line\-length value when no space is present. Also allows max\-line\-length to be below the minimum. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inline\-toc
+Add Table of Contents to beginning of the book. Only works with plain formatting, it is ignored for Markdown and Textile.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-color
+Ne uklanjaj boju fonta iz izlaza. Ovo je korisno samo kada je formatiranje TXT izlaza postavljeno na textile. Textile je jedino formatiranje koje podržava postavljanje boje fonta. Ako ova opcija nije navedena, boja fonta neće biti postavljena i podrazumevaće se boja koju prikazuje čitač (uglavnom je to crna).
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-image\-references
+Keep image references in Markdown or Textile output. For example, Markdown output can include a reference to an embedded image. Use TXTZ output to package the image files with the text. Plain text does not support image references.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-keep\-links
+Do not remove links within the document. This is only useful with Markdown or Textile output because links are always removed with plain text output. With Markdown formatting, only links to external URLs and email addresses are kept, as links to locations inside the document cannot be preserved.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-max\-line\-length
+The maximum number of characters per line. This splits on the first space before the specified value. If no space is found the line will be broken at the space after and will exceed the specified value. Also, there is a minimum of 25 characters. Use 0 to disable line splitting. Only applies to plain formatting, it is ignored for Markdown and Textile formatting.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-newline, \-n
+Tip preloma reda koji se koristi. Opcije su [\fB\(aq\fPold_mac\fB\(aq\fP, \fB\(aq\fPsystem\fB\(aq\fP, \fB\(aq\fPunix\fB\(aq\fP, \fB\(aq\fPwindows\fB\(aq\fP]. Podrazumevano je \fB\(aq\fPsystem\fB\(aq\fP\&. Koristite \fB\(aq\fPold_mac\fB\(aq\fP za kompatibilnost sa Mac OS 9 i ranijim verzijama. Za macOS koristite \fB\(aq\fPunix\fB\(aq\fP\&. \fB\(aq\fPsystem\fB\(aq\fP će podrazumevano koristiti tip preloma reda koji koristi ovaj operativni sistem.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-pretty\-print
+Ako je izabrano, dodatak će pokušati da napravi što čitljiviji izlaz za korisnika. Ovo ne mora da ima uticaj na sve izabrane dodatke.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-encoding
+Specify the character encoding of the output document. The default is utf\-8. Note that calibre always reads TXTZ files as utf\-8, so use the default for TXTZ files that you want to convert with calibre.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-txt\-output\-formatting
+Formatiranje korišćeno unutar dokumenta. * plain: Običan tekst * markdown: Tekst formatiran kao Markdown * textile: Tekst formatiran kao Textile
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-use\-alt\-text\-for\-images
+Replace images with the text from the alt attribute, if any. With Markdown or Textile output, this is ignored if the option to keep image references is specified. With plain text output, which does not support image references, it always applies.
 .UNINDENT
 .SH Author
 Kovid Goyal

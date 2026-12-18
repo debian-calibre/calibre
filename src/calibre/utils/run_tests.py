@@ -8,6 +8,7 @@ import importlib.resources
 import itertools
 import json
 import os
+import platform
 import queue
 import sys
 import tempfile
@@ -43,6 +44,9 @@ if TYPE_CHECKING:
 
 
 is_ci = os.environ.get('CI', '').lower() == 'true'
+# There is no Windows ARM64 build of the Camoufox browser, the x86_64 build
+# runs under emulation and the tests using it are too flaky on CI
+skip_camoufox_tests = is_ci and iswindows and platform.machine().lower() == 'arm64'
 
 # Below this many tests, skip worker processes and run in-process instead.
 _PARALLEL_MIN = 32
@@ -213,7 +217,7 @@ class PipeTestResult(unittest.TestResult):
 
     def __init__(self, write_fd: int) -> None:
         super().__init__()
-        self._out = open(write_fd, 'w', buffering=1, closefd=True)  # ruff: ignore[open-file-with-context-handler]
+        self._out = open(write_fd, 'w', buffering=1, closefd=True)  # ruff: ignore[open-file-without-context-manager]
         self._start: dict[str, float] = {}
         self._qapplication_reported = False
 
@@ -316,8 +320,6 @@ def _worker_entry(write_fd_or_handle: int) -> None:
         faulthandler.register(signal.SIGUSR1, all_threads=True)
     os.set_inheritable(write_fd, False)
     debug(False)
-    from calibre.utils.run_tests import PipeTestResult, find_tests, init_env, itertests
-
     init_env()
     tests: dict[str, unittest.TestCase] | None = None
     result = PipeTestResult(write_fd)
@@ -866,6 +868,9 @@ def find_tests(which_tests: Collection[str] | None = None, exclude_tests: Collec
         from calibre.ebooks.docx.writer.utils import test_convert_color
 
         a(test_convert_color(return_tests=True))
+        from calibre.ebooks.docx.images import test_linked_images
+
+        a(test_linked_images(return_tests=True))
         from calibre.ebooks.docx.writer.tests import find_tests
 
         a(find_tests())
@@ -890,12 +895,13 @@ def find_tests(which_tests: Collection[str] | None = None, exclude_tests: Collec
         from calibre.web.automate.test_download_deps import find_tests
 
         a(find_tests())
-        from calibre.web.automate.test_camoufox import find_tests
+        if not skip_camoufox_tests:
+            from calibre.web.automate.test_camoufox import find_tests
 
-        a(find_tests())
-        from calibre.web.automate.test_recipes import find_tests
+            a(find_tests())
+            from calibre.web.automate.test_recipes import find_tests
 
-        a(find_tests())
+            a(find_tests())
         from calibre.web.automate.test_metadata import find_tests
 
         a(find_tests())
@@ -909,6 +915,9 @@ def find_tests(which_tests: Collection[str] | None = None, exclude_tests: Collec
         a(run_tests(return_tests=True))
     if ok('ebooks'):
         from calibre.ebooks.mobi.writer2.resources import find_tests
+
+        a(find_tests())
+        from calibre.ebooks.chm.tests import find_tests
 
         a(find_tests())
         from calibre.ebooks.mobi.utils import find_tests
@@ -935,10 +944,31 @@ def find_tests(which_tests: Collection[str] | None = None, exclude_tests: Collec
         from calibre.ebooks.conversion.plugins.fb2_input import find_tests
 
         a(find_tests())
+        from calibre.ebooks.conversion.plugins.html_output import find_tests
+
+        a(find_tests())
+        from calibre.ebooks.htmlz.oeb2html import find_tests
+
+        a(find_tests())
         from calibre.ebooks.txt.txtml import find_tests
 
         a(find_tests())
+        from calibre.ebooks.fb2.fb2ml import find_tests
+
+        a(find_tests())
         from calibre.ebooks.oeb.transforms.structure import find_tests
+
+        a(find_tests())
+        from calibre.ebooks.oeb.transforms.rescale import find_tests
+
+        a(find_tests())
+        from calibre.ebooks.oeb.transforms.metadata import find_tests
+
+        a(find_tests())
+        from calibre.ebooks.oeb.transforms.jacket import find_tests
+
+        a(find_tests())
+        from calibre.ebooks.rb.writer import find_tests
 
         a(find_tests())
         from calibre.ebooks.rtf.rtfml import find_tests
@@ -948,6 +978,12 @@ def find_tests(which_tests: Collection[str] | None = None, exclude_tests: Collec
 
         a(find_tests())
         from calibre.ebooks.metadata.rtf import find_tests
+
+        a(find_tests())
+        from calibre.ebooks.metadata.mobi import find_tests
+
+        a(find_tests())
+        from calibre.ebooks.metadata.extz import find_tests
 
         a(find_tests())
         from calibre.ebooks.metadata.html import find_tests
@@ -983,10 +1019,22 @@ def find_tests(which_tests: Collection[str] | None = None, exclude_tests: Collec
         from calibre.gui2.viewer.search import find_tests
 
         a(find_tests())
+        from calibre.gui2.viewer.page_flip import find_tests
+
+        a(find_tests())
         from calibre.gui2.library.test_annotations import find_tests
 
         a(find_tests())
+        from calibre.gui2.library.book_look import find_tests
+
+        a(find_tests())
         from calibre.gui2.tweak_book.test_undo import find_tests
+
+        a(find_tests())
+        from calibre.gui2.tweak_book.text_search import find_tests
+
+        a(find_tests())
+        from calibre.gui2.tweak_book.diff.whitespace import find_tests
 
         a(find_tests())
         from calibre.gui2.tweak_book.editor.syntax.css import find_tests
@@ -1004,6 +1052,9 @@ def find_tests(which_tests: Collection[str] | None = None, exclude_tests: Collec
         from calibre.gui2.add import find_tests
 
         a(find_tests())
+        from calibre.gui2.ui import find_tests
+
+        a(find_tests())
         from calibre.ebooks.html_entities import find_tests
 
         a(find_tests())
@@ -1017,6 +1068,15 @@ def find_tests(which_tests: Collection[str] | None = None, exclude_tests: Collec
 
         a(find_tests())
         from calibre.ebooks.pdf.page_images_test import find_tests
+
+        a(find_tests())
+        from calibre.ebooks.covers_test import find_tests
+
+        a(find_tests())
+        from calibre.ebooks.djvu.render_test import find_tests
+
+        a(find_tests())
+        from calibre.ebooks.djvu.djvu_test import find_tests
 
         a(find_tests())
         from calibre.spell.dictionary import find_tests
@@ -1073,6 +1133,9 @@ def find_tests(which_tests: Collection[str] | None = None, exclude_tests: Collec
         from calibre.ebooks.metadata.test_author_sort import find_tests
 
         a(find_tests())
+        from calibre.ebooks.metadata.sources.cli_test import find_tests
+
+        a(find_tests())
         from calibre.ebooks.metadata.tag_mapper import find_tests
 
         a(find_tests())
@@ -1091,6 +1154,15 @@ def find_tests(which_tests: Collection[str] | None = None, exclude_tests: Collec
         from calibre.utils.localization_test import find_tests
 
         a(find_tests())
+        from calibre.utils.formatter_functions_test import find_tests
+
+        a(find_tests())
+        from calibre.web.feeds.test_news import find_tests
+
+        a(find_tests())
+        from calibre.web.fetch.test_simple import find_tests
+
+        a(find_tests())
         from calibre.utils.html2text import find_tests
 
         a(find_tests())
@@ -1101,6 +1173,9 @@ def find_tests(which_tests: Collection[str] | None = None, exclude_tests: Collec
 
         a(find_tests())
         from calibre.ebooks.compression.palmdoc import find_tests
+
+        a(find_tests())
+        from calibre.ebooks.compression.tcr import find_tests
 
         a(find_tests())
         from calibre.gui2.viewer.convert_book import find_tests
@@ -1134,6 +1209,9 @@ def find_tests(which_tests: Collection[str] | None = None, exclude_tests: Collec
 
         a(find_tests())
         from calibre.gui2.dialogs.disabled_confirmations import find_tests
+
+        a(find_tests())
+        from calibre.gui2.dialogs.bulk_search_replace import find_tests
 
         a(find_tests())
         if iswindows:

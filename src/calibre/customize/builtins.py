@@ -8,6 +8,7 @@ from calibre.ai.anthropic import AnthropicAI
 from calibre.ai.google import GoogleAI
 from calibre.ai.grok import GrokAI
 from calibre.ai.lm_studio import LMStudioAI
+from calibre.ai.nvidia import NvidiaAI
 from calibre.ai.ollama import OllamaAI
 from calibre.ai.open_router import OpenRouterAI
 from calibre.ai.openai import OpenAI
@@ -184,6 +185,17 @@ class CHMMetadataReader(MetadataReaderPlugin):
         from calibre.ebooks.chm.metadata import get_metadata
 
         return get_metadata(stream)
+
+
+class DJVUMetadataReader(MetadataReaderPlugin):
+    name = 'Read DJVU metadata'
+    file_types = {'djvu', 'djv'}
+    description = _('Read metadata from %s files') % 'DJVU'
+
+    def get_metadata(self, stream: IO[bytes], type: str) -> Metadata:
+        from calibre.ebooks.metadata.djvu import get_metadata
+
+        return get_metadata(stream, cover=not self.quick)
 
 
 class EPUBMetadataReader(MetadataReaderPlugin):
@@ -471,6 +483,7 @@ class EPUBMetadataWriter(MetadataWriterPlugin):
             stream,
             mi,
             apply_null=self.apply_null,
+            null_fields=self.null_fields,
             force_identifiers=self.force_identifiers,
             ftype=type,
             add_missing_cover='disable-add-missing-cover' != q or type == 'kepub',
@@ -491,7 +504,7 @@ class FB2MetadataWriter(MetadataWriterPlugin):
     def set_metadata(self, stream: IO[bytes], mi: Metadata, type: str) -> None:
         from calibre.ebooks.metadata.fb2 import set_metadata
 
-        set_metadata(stream, mi, apply_null=self.apply_null)
+        set_metadata(stream, mi, apply_null=self.apply_null, null_fields=self.null_fields)
 
 
 class HTMLZMetadataWriter(MetadataWriterPlugin):
@@ -503,7 +516,7 @@ class HTMLZMetadataWriter(MetadataWriterPlugin):
     def set_metadata(self, stream: IO[bytes], mi: Metadata, type: str) -> None:
         from calibre.ebooks.metadata.extz import set_metadata
 
-        set_metadata(stream, mi)
+        set_metadata(stream, mi, apply_null=self.apply_null, null_fields=self.null_fields)
 
 
 class LRFMetadataWriter(MetadataWriterPlugin):
@@ -526,7 +539,7 @@ class MOBIMetadataWriter(MetadataWriterPlugin):
     def set_metadata(self, stream: IO[bytes], mi: Metadata, type: str) -> None:
         from calibre.ebooks.metadata.mobi import set_metadata
 
-        set_metadata(stream, mi)
+        set_metadata(stream, mi, apply_null=self.apply_null, null_fields=self.null_fields)
 
 
 class PDBMetadataWriter(MetadataWriterPlugin):
@@ -550,7 +563,10 @@ class PDFMetadataWriter(MetadataWriterPlugin):
     def set_metadata(self, stream: IO[bytes], mi: Metadata, type: str) -> None:
         from calibre.ebooks.metadata.pdf import set_metadata
 
-        set_metadata(stream, mi)
+        # Only null_fields, the XMP packet already replaces all the fields,
+        # and with apply_null the creator of most PDFs would be removed, as
+        # few books have a book producer
+        set_metadata(stream, mi, null_fields=self.null_fields)
 
 
 class RTFMetadataWriter(MetadataWriterPlugin):
@@ -561,7 +577,7 @@ class RTFMetadataWriter(MetadataWriterPlugin):
     def set_metadata(self, stream: IO[bytes], mi: Metadata, type: str) -> None:
         from calibre.ebooks.metadata.rtf import set_metadata
 
-        set_metadata(stream, mi)
+        set_metadata(stream, mi, apply_null=self.apply_null, null_fields=self.null_fields)
 
 
 class TOPAZMetadataWriter(MetadataWriterPlugin):
@@ -585,7 +601,7 @@ class TXTZMetadataWriter(MetadataWriterPlugin):
     def set_metadata(self, stream: IO[bytes], mi: Metadata, type: str) -> None:
         from calibre.ebooks.metadata.extz import set_metadata
 
-        set_metadata(stream, mi)
+        set_metadata(stream, mi, apply_null=self.apply_null, null_fields=self.null_fields)
 
 
 class ODTMetadataWriter(MetadataWriterPlugin):
@@ -596,7 +612,7 @@ class ODTMetadataWriter(MetadataWriterPlugin):
     def set_metadata(self, stream: IO[bytes], mi: Metadata, type: str) -> None:
         from calibre.ebooks.metadata.odt import set_metadata
 
-        return set_metadata(stream, mi)
+        return set_metadata(stream, mi, apply_null=self.apply_null, null_fields=self.null_fields)
 
 
 class DocXMetadataWriter(MetadataWriterPlugin):
@@ -607,7 +623,7 @@ class DocXMetadataWriter(MetadataWriterPlugin):
     def set_metadata(self, stream: IO[bytes], mi: Metadata, type: str) -> None:
         from calibre.ebooks.metadata.docx import set_metadata
 
-        return set_metadata(stream, mi)
+        return set_metadata(stream, mi, apply_null=self.apply_null, null_fields=self.null_fields)
 
 
 plugins += [x for x in list(locals().values()) if isinstance(x, type) and x.__name__.endswith('MetadataWriter')]
@@ -1880,6 +1896,16 @@ class StoreFeedbooksStore(StoreBase):
     formats = ['EPUB', 'MOBI', 'PDF']
 
 
+class StoreFiresideFolioStore(StoreBase):
+    name = 'Fireside Folio'
+    description = 'Free public domain and openly licensed books, comics and classic magazines, from Standard Ebooks, Project Gutenberg, Wikisource and others.'
+    actual_plugin = 'calibre.gui2.store.stores.fireside_folio_plugin:FiresideFolioStore'
+
+    drm_free_only = True
+    headquarters = 'US'
+    formats = ['EPUB', 'KEPUB', 'PDF']
+
+
 class StoreGoogleBooksStore(StoreBase):
     name = 'Google Books'
     description = 'Google Books'
@@ -2119,6 +2145,7 @@ plugins += [
     StoreEbooksGratuitsStore,
     StoreEmpikStore,
     StoreFeedbooksStore,
+    StoreFiresideFolioStore,
     StoreGoogleBooksStore,
     StoreGutenbergStore,
     StoreKoboStore,
@@ -2143,7 +2170,7 @@ plugins += [
 
 # }}}
 
-plugins.extend((OpenRouterAI, GoogleAI, AnthropicAI, OllamaAI, LMStudioAI, OpenAI, OpenAICompatible, GrokAI, VeniceAI))
+plugins.extend((OpenRouterAI, GoogleAI, AnthropicAI, OllamaAI, LMStudioAI, OpenAI, OpenAICompatible, GrokAI, VeniceAI, NvidiaAI))
 
 if __name__ == '__main__':
     # Test load speed

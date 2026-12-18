@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SMTP" "1" "december 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SMTP" "1" "december 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-smtp \- calibre-smtp
 .INDENT 0.0
@@ -40,16 +40,18 @@ calibre\-smtp [options] [from to text]
 .UNINDENT
 .UNINDENT
 .sp
-Skicka e\-post med SMTP\-protokollet. \fBcalibre\-smtp\fP har två arbetslägen. I
-skrivläget anger du from, to och text, som används för att skapa och
-skicka ett e\-postmeddelande. I filterläget läser \fBcalibre\-smtp\fP ett fullständigt
-e\-postmeddelande från STDIN och skickar det.
+Skicka e\-post med SMTP. \fBcalibre\-smtp\fP har två lägen. I skrivläget anger du from,
+to och text för att skapa och skicka ett e\-postmeddelande. I filterläget
+läser \fBcalibre\-smtp\fP ett fullständigt e\-postmeddelande från standardindata och
+skickar det.
 .sp
-text är e\-postmeddelandets brödtext.
-Om text inte anges läses ett fullständigt e\-postmeddelande från STDIN.
+text är meddelandets brödtext. Om text utelämnas läses ett fullständigt
+meddelande från standardindata.
 from är avsändarens e\-postadress och to är mottagarens e\-postadress.
-När ett fullständigt e\-postmeddelande läses från STDIN används from och to
-endast vid SMTP\-förhandlingen. Meddelandets rubrikfält ändras inte.
+När ett fullständigt meddelande läses från standardindata är from och to
+valfria. De används bara vid SMTP\-förhandlingen. Meddelandets rubrikfält
+ändras inte. Om from och to utelämnas hämtas avsändaren från meddelandets
+From\-fält och mottagarna från fälten To, Cc och Bcc.
 .sp
 När du skickar argument som innehåller blanksteg till \fBcalibre\-smtp\fP ska du omge argumenten med citattecken. Till exempel: \(dq/some path/with spaces\(dq
 .SH [ALTERNATIV]
@@ -76,7 +78,7 @@ Sökväg till mappen maildir för att lagra misslyckade leveranser av postmeddel
 .INDENT 0.0
 .TP
 .B \-\-timeout, \-t
-Tidsbegränsning för förbindelse
+Tidsgräns för anslutningen i sekunder. Som standard väntar programmet utan tidsgräns.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -103,7 +105,7 @@ Fil att bifoga till e\-posten
 .UNINDENT
 .SS SMTP RELAY
 .sp
-Alternativ vid användning av en SMTP\-reläserver för att skicka post. calibre kommer försöka skicka direkt om inte \-\-relay anges.
+Alternativ vid användning av en SMTP\-reläserver för att skicka post. calibre kommer försöka skicka direkt om inte \fB\-\-relay\fP anges.
 .INDENT 0.0
 .TP
 .B \-\-cafile

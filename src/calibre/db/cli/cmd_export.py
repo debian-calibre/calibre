@@ -2,8 +2,10 @@
 # License: GPLv3 Copyright: 2017, Kovid Goyal <kovid at kovidgoyal.net>
 
 import os
+import sys
 from typing import TYPE_CHECKING, cast
 
+from calibre import prints
 from calibre.db.cli import integers_from_string
 from calibre.db.constants import DATA_FILE_PATTERN
 from calibre.db.errors import NoSuchFormat
@@ -70,13 +72,23 @@ def option_parser(get_parser: Callable[[str], OptionParser], args: Sequence[str]
 Export the books specified by ids (a comma separated list) to the filesystem.
 The export operation saves all formats of the book, its cover and metadata (in
 an OPF file). Any extra data files associated with the book are also saved.
-You can get id numbers from the search command.
+You can get id numbers from the search command. Note that if the filename
+template produces the same path for different books, for example because of the
+conversion of non-English characters to ASCII, the files of later books will
+overwrite earlier ones. Include {id} in the template to avoid this.
 '''
         )
     )
     parser.add_option('--all', default=False, action='store_true', help=_('Export all books in database, ignoring the list of ids.'))
     parser.add_option('--to-dir', default='.', help=(_('Export books to the specified folder. Default is') + ' %default'))
-    parser.add_option('--single-dir', default=False, action='store_true', help=_('Export all books into a single folder'))
+    parser.add_option(
+        '--single-dir',
+        default=False,
+        action='store_true',
+        help=_(
+            'Export all books into a single folder. Any data files associated with a book are saved into a sub-folder with the same name as the book files.'
+        ),
+    )
     parser.add_option('--progress', default=False, action='store_true', help=_('Report progress'))
     c = config()
     for pref in ['asciiize', 'update_metadata', 'write_opf', 'save_cover', 'save_extra_files']:
@@ -158,7 +170,14 @@ def main(opts: Values, args: list[str], dbctx: DBContext) -> int:
     dest, opts, length = sanitize_args(dest, opts)
     total = len(book_ids)
     for i, book_id in enumerate(book_ids):
-        export(opts, dbctx, book_id, dest, dbproxy, length, i == 0)
+        failed, book_id, title = export(opts, dbctx, book_id, dest, dbproxy, length, i == 0)
+        if failed:
+            if opts.progress:
+                print()
+            prints(
+                _('No e-book files exported for the book {0} ({1}), as none of the requested formats are available').format(book_id, title),
+                file=sys.stderr,
+            )
         if opts.progress:
             num = i + 1
             print(f'\r  {num / total:.1%} [{num}/{total}]', end=' ' * 20)

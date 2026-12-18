@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "EBOOK-POLISH" "1" "december 04, 2026" "9.20.0" "calibre"
+.TH "EBOOK-POLISH" "1" "december 18, 2026" "9.21.0" "calibre"
 .SH NAME
 ebook-polish \- ebook-polish
 .INDENT 0.0
@@ -58,12 +58,12 @@ När du skickar argument som innehåller blanksteg till \fBebook\-polish\fP ska 
 .INDENT 0.0
 .TP
 .B \-\-add\-soft\-hyphens, \-H
-Lägg till mjuka bindestreck i alla ord i boken. Detta gör att boken kan visas bättre med marginaljusterad text på läsenheter som inte stöder avstavning.
+Lägg till mjuka bindestreck i alla ord i boken. Det ger snyggare marginaljusterad text i läsprogram som saknar stöd för avstavning. Ord avstavas bara om det finns en avstavningsordlista för ordets språk. Bokens språk används om inget annat anges med attributet lang i texten. Text i vissa taggar, till exempel pre och code, avstavas inte.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-cleanup
-Rensa bokens interna struktur. Följande åtgärder utförs: Reparera fel i HTML\-koden i bokens alla HTML\-filer, till exempel taggar som inte har avslutats. Det motsvarar verktyget Reparera HTML \- alla filer i calibres e\-bokredigerare. Ta bort alla bilder som varken används i någon av bokens HTML\-filer eller i någon av de stilmallar som HTML\-filerna använder. Omslagsbilden behålls alltid. Kontrollera boken och rätta automatiskt alla fel som går att åtgärda på det sättet. Det motsvarar att köra Kontrollera bok i calibres e\-bokredigerare och sedan välja Försök att rätta till alla korrigerbara fel automatiskt. Regler som du har valt att hoppa över i redigerarens verktyg Kontrollera bok hoppas över även här. Fel som inte kan rättas automatiskt listas i rapporten. Formatera koden i bokens alla HTML\-, CSS\- och XML\-filer så att den blir lättare att läsa och redigera. Det motsvarar verktyget Försköna alla filer i calibres e\-bokredigerare. Den här åtgärden formaterar om bokens kod och kan även byta namn på filer. Den ändrar därför bokens interna struktur i större utsträckning än de andra åtgärderna.
+Rensa upp i bokens interna struktur. Följande åtgärder utförs: Rätta fel i HTML\-koden i alla bokens HTML\-filer, till exempel taggar som inte har avslutats. Detta motsvarar verktyget Reparera HTML \- alla filer i calibres e\-bokredigerare. Ta bort alla bilder som varken bokens HTML\-filer eller deras stilmallar hänvisar till. Omslagsbilden och bilder som utgör sidor i boken, till exempel SVG\-filer i läsordningen, behålls alltid tillsammans med de bilder de hänvisar till. Kontrollera om boken innehåller fel och rätta alla fel som kan åtgärdas automatiskt. Detta motsvarar att köra Kontrollera bok i calibres e\-bokredigerare och sedan välja Försök rätta alla fel som kan åtgärdas automatiskt. Regler som du har valt att hoppa över i redigerarens verktyg Kontrollera bok hoppas över även här. Fel som inte kan rättas automatiskt listas i rapporten. Försköna alla HTML\-, CSS\- och XML\-filer i boken så att de blir lättare att läsa och redigera. Detta motsvarar verktyget Försköna alla filer i calibres e\-bokredigerare. Det här alternativet ändrar bokens interna struktur betydligt mer än de övriga åtgärderna eftersom det formaterar om koden och kan byta namn på filer.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -83,7 +83,7 @@ Hämta externa resurser som bilder, stilmallar etc. som pekar på URL:er i stäl
 .INDENT 0.0
 .TP
 .B \-\-embed\-fonts, \-e
-Bädda in alla teckensnitt som refereras i dokumentet och som inte redan är inbäddade. Detta kommer att skanna din dator efter teckensnitt, och om de finns, kommer de att  bäddas in i dokumentet. Se till att du har rätt licens för att bädda in teckensnitt som används i detta dokument.
+Bädda in alla teckensnitt som dokumentet hänvisar till och som inte redan är inbäddade. calibre söker efter teckensnitten på datorn och bäddar in dem som hittas i dokumentet. Om CSS\-egenskapen font\-family innehåller en lista över teckensnitt bäddas bara det första in. Om det inte hittas bäddas inte heller reservteckensnitten längre fram i listan in. Kontrollera att du har licens att bädda in teckensnitten som används i dokumentet.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -98,7 +98,7 @@ Infoga en metadatasida i början av boken med alla bokens metadata, såsom titel
 .INDENT 0.0
 .TP
 .B \-\-opf, \-o
-Sökväg till en OPF\-fil. Metadata i boken uppdateras från OPF\-filen.
+Sökväg till en OPF\-fil. Bokens metadata ersätts med metadata från OPF\-filen. Fält som saknas i OPF\-filen, till exempel utgivare, taggar eller kommentarer, töms därför. Om boken har en metadatasida skapas den på nytt utifrån de nya metadatauppgifterna. Eventuella manuella ändringar på sidan skrivs då över.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -108,27 +108,27 @@ Ta bort en tidigare infogad metadatasida.
 .INDENT 0.0
 .TP
 .B \-\-remove\-soft\-hyphens
-Ta bort mjuka bindestreck från all text i boken.
+Ta bort mjuka bindestreck från all text i bokens HTML\-filer. Attributvärden, till exempel bildernas alternativtexter, ändras inte. Text i andra filer, till exempel SVG\-bilder, metadata och innehållsförteckningen i NCX\-format, lämnas också oförändrad.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-remove\-unused\-css, \-u
-Ta bort alla oanvända CSS\-regler från stilmallar och <style>\-taggar. Vissa böcker  skapade från produktionsmallar kan ha ett stort antal extra CSS\-regler som inte matchar något faktiskt innehåll. Dessa extra regler kan sakta ner läsenheter som behöver analysera dem alla.
+Ta bort alla oanvända CSS\-regler från stilmallar och <style>\-taggar. Böcker som skapats utifrån produktionsmallar kan innehålla många extra CSS\-regler som inte matchar något i boken. Sådana regler kan göra läsningen långsammare på enheter som måste tolka alla regler. Stilmallar som ingen fil i boken hänvisar till tas bort helt.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-smarten\-punctuation, \-p
-Konvertera bindestreck, ellipser, citattecken, flera bindestreck i följd etc. till deras typografiskt korrekta motsvarigheter. Observera att algoritmen ibland kan skapa felaktiga resultat, särskilt när enkla citattecken i början av sammandragningar är inblandade.
+Ersätt streck, tre punkter i följd, citattecken, upprepade bindestreck med mera med deras typografiska motsvarigheter. Resultatet kan ibland bli fel, särskilt när ett sammandraget ord inleds med en apostrof.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-subset\-fonts, \-f
-Att skapa delmängder av teckensnitt innebär att man reducerar ett inbäddat teckensnitt så att det endast innehåller de tecken som används från det teckensnittet i boken. Detta minskar storleken på teckensnittsfilerna (halvering av teckensnittsfilstorlekar är vanligt). Till exempel, om boken använder ett specifikt teckensnitt för rubriker, kommer delmängdsskapandet att reducera teckensnittet så att det endast innehåller de tecken som finns i själva rubrikerna i boken. Eller om boken bäddar in de feta och kursiva versionerna av ett teckensnitt, men fet och kursiv text är relativt sällsynt, eller helt saknas, kan teckensnitten för fet och kursiv stil antingen reduceras till bara några få tecken eller tas bort helt. Den enda nackdelen med att skapa delmängder av teckensnitt är att om du vid ett senare tillfälle bestämmer dig för att lägga till mer text i dina böcker kanske den nyligen tillagda texten inte täcks av delmängdsteckensnittet.
+När du skapar en delmängd av ett inbäddat teckensnitt behålls bara de tecken i teckensnittet som används i boken. Det minskar storleken på teckensnittsfilerna avsevärt. Ofta blir filerna hälften så stora. Om boken till exempel använder ett särskilt teckensnitt för rubriker behålls bara de tecken som förekommer i bokens rubriker. Om teckensnittets feta och kursiva varianter är inbäddade i boken men sällan används kan de minskas till bara några få tecken. Varianter som inte används alls kan tas bort helt. Den enda nackdelen är att om du senare lägger till text i boken kan vissa tecken i den nya texten saknas i det inbäddade teckensnittet.
 .UNINDENT
 .INDENT 0.0
 .TP
 .B \-\-upgrade\-book, \-U
-Uppgradera bokens interna strukturer om möjligt. Exempelvis uppgraderas EPUB 2\-böcker till EPUB 3\-böcker.
+Uppgradera bokens interna struktur om möjligt. Till exempel uppgraderas böcker i EPUB 2\-format till EPUB 3. Vid uppgraderingen till EPUB 3 tas den äldre innehållsförteckningen i NCX\-format bort och ersätts med ett navigeringsdokument för EPUB 3. Om du vill behålla NCX\-filen för äldre läsenheter använder du i stället verktyget Uppgradera bokens interna struktur i calibres bokredigerare.
 .UNINDENT
 .INDENT 0.0
 .TP

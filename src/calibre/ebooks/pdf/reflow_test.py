@@ -15,11 +15,13 @@ justified line, which does not line up from one row to the next.
 import os
 import random
 import re
+import sys
 import unittest
 from typing import TYPE_CHECKING
+from unittest.mock import patch
 
-from calibre.ebooks.pdf.reflow import Image, Page, PDFDocument, align_page_margins, line_and_para_space
-from calibre.ptempfile import TemporaryDirectory
+from calibre.ebooks.pdf.reflow import DEFAULT_TITLE, Image, Page, PDFDocument, align_page_margins, html_title, line_and_para_space
+from calibre.ptempfile import TemporaryDirectory, base_dir
 from calibre.utils.icu import logical_to_visual
 
 if TYPE_CHECKING:
@@ -454,7 +456,7 @@ class TestPageBoundaries(unittest.TestCase):
 
     BODY = 'Some ordinary text that fills up most of the width of a line'
 
-    def convert(self, pages: Sequence[Sequence[FontFragment]]) -> str:
+    def convert(self, pages: Sequence[Sequence[FontFragment]], pdf_path: str = '') -> str:
         """
         Convert a document whose pages are lists of (left, top, width, text,
         font) fragments, returning the generated HTML.
@@ -481,7 +483,7 @@ class TestPageBoundaries(unittest.TestCase):
             cwd = os.getcwd()
             os.chdir(tdir)
             try:
-                PDFDocument(''.join(parts).encode('utf-8'), opts, default_log)
+                PDFDocument(''.join(parts).encode('utf-8'), opts, default_log, pdf_path)
                 with open('index.html', encoding='utf-8') as f:
                     return f.read()
             finally:
@@ -495,6 +497,26 @@ class TestPageBoundaries(unittest.TestCase):
         if page_number:
             ans.append((892, 1212, 15 * len(str(num)), str(num), 0))
         return ans
+
+    def test_title_is_the_file_name_without_folders(self) -> None:
+        pages = [self.text_page(2)]
+        html = self.convert(pages, os.path.join(os.sep, 'home', 'someone', 'Books', 'Tom & Jerry.pdf'))
+        self.assertIn('<title>Tom &amp; Jerry</title>', html)
+        self.assertNotIn('someone', html)
+        with patch.object(sys, 'argv', ['ebook-convert', os.path.join(os.sep, 'home', 'someone', 'book.pdf')]):
+            html = self.convert(pages)
+        self.assertIn('<title>Converted Ebook</title>', html)
+        self.assertNotIn('someone', html)
+
+    def test_title_falls_back_for_temporary_and_nameless_files(self) -> None:
+        books = os.path.join(os.sep, 'home', 'someone', 'Books')
+        # The GUI converts a copy in the calibre temporary folder, whose random name means nothing
+        self.assertEqual(html_title(os.path.join(base_dir(), 'tmpk3x9_a.pdf')), DEFAULT_TITLE)
+        for name in ('.pdf', '.PDF', ' .pdf'):
+            self.assertEqual(html_title(os.path.join(books, name)), DEFAULT_TITLE, name)
+        self.assertEqual(html_title(books + os.sep), 'Books')
+        self.assertEqual(html_title(os.path.join(books, '.hidden.pdf')), 'hidden')
+        self.assertEqual(html_title(os.path.join(books, 'My.Book.v2.PDF')), 'My.Book.v2')
 
     def test_bare_page_numbers_are_removed(self) -> None:
         html = self.convert([self.text_page(i + 2) for i in range(6)])
@@ -1151,6 +1173,65 @@ class TestPageBoundaries(unittest.TestCase):
     def assert_not_heading(self, html: str, text: str) -> None:
         self.assertIn(text, html)
         self.assertNotRegex(html, rf'<h[1-6][^>]*>[^\n]*{re.escape(text)}')
+
+    def test_titles_in_other_scripts_are_headings(self) -> None:
+        # Titles at the top of a page are centered or in capitals in all alphabets, not only in English letters
+        for title, left in (
+            ('Žalioji šviesa', 750),
+            ('ŽALIOJI ŠVIESA', 337),
+            ('Z\u030cALIOJI S\u030cVIESA', 337),
+            ('ГЛАВА ПЕРВАЯ', 337),
+            ('Ο Κύκλωπας', 750),
+            ('DIE GROßE REISE', 337),
+            ('L\u2019ÉTRANGER', 337),
+            ('AUJOURD\u2019HUI', 750),
+            ('М\u02bcЯТА', 337),
+            ('PREMIÈRE\xa0PARTIE', 337),
+            ('Jean\u2010Paul', 750),
+        ):
+            with self.subTest(title=title):
+                page = [(left, 223, 300, title, 0)] + self.body_lines(300, 8)
+                self.assert_heading(self.convert([page]), title)
+
+    def test_headings_are_chapters(self) -> None:
+        # calibre finds chapters for the Table of Contents by English words such as Chapter, or by this class
+        for title, tag in (('Žalioji šviesa', 'h2'), ('Part One', 'h1')):
+            with self.subTest(title=title):
+                page = [(750, 223, 300, title, 0)] + self.body_lines(300, 8)
+                self.assertRegex(self.convert([page]), rf'<{tag} class="chapter"[^>]*>[^\n]*{re.escape(title)}')
+        page = self.body_lines(223, 8)
+        self.assertNotIn('class="chapter"', self.convert([page]))
+        # A heading right after another one, on the same page or the next, is
+        # not a chapter, so that calibre does not put a page break between them
+        for pages in (
+            [[(750, 223, 300, 'Part One', 0), (700, 280, 400, 'Chapter One', 0)] + self.body_lines(350, 8)],
+            [self.body_lines(223, 8) + [(750, 600, 300, 'Part One', 0)], [(700, 223, 400, 'Chapter One', 0)] + self.body_lines(300, 8)],
+        ):
+            with self.subTest(pages=len(pages)):
+                html = self.convert(pages)
+                self.assertRegex(html, r'<h1 class="chapter"[^>]*>Part One')
+                self.assertRegex(html, r'<h2(?! class="chapter")[^>]*>Chapter One')
+
+    def test_lines_that_are_not_titles(self) -> None:
+        # Poems in scripts without capital letters are often centered, and a line without letters is a scene break, so they stay paragraphs
+        for title, left in (
+            ('žalioji šviesa', 337),
+            ('глава первая', 337),
+            ('- - -', 750),
+            ('½', 750),
+            ('第一章', 750),
+            ('第一章NASA', 337),
+            ('第一章NASA', 750),
+            # Apostrophes used as quotation marks, not within a word
+            ('\u2019NO\u2019', 337),
+            ('\u2019Tis', 750),
+        ):
+            with self.subTest(title=title):
+                page = [(left, 223, 300, title, 0)] + self.body_lines(300, 8)
+                self.assert_not_heading(self.convert([page]), title)
+        # A centered Hebrew line, which pdftohtml gives in visual order
+        page = [(750, 223, 300, 'םירישה ריש', 0)] + self.body_lines(300, 8)
+        self.assert_not_heading(self.convert([page]), 'שיר השירים')
 
     def test_title_split_into_fragments_is_a_heading(self) -> None:
         # Such as a bold "Chapter 1:" followed by the title in a regular font

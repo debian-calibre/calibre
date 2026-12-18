@@ -9,9 +9,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: calibre 9.3.0\n"
+"Project-Id-Version: calibre 9.20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-21 03:43+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2017-12-15 03:02+0000\n"
 "Last-Translator: தமிழ் நேரம் <tamilneram247@gmail.com>, 2026\n"
 "Language-Team: Tamil (https://app.transifex.com/calibre/teams/19337/ta/)\n"
@@ -55,14 +55,14 @@ msgid "Examples:"
 msgstr "எடுத்துக்காட்டுகள்:"
 
 #: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:21
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:52
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:241
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:271
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:54
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:265
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:295
 msgid "**Representation**"
 msgstr "** பிரதிநிதித்துவம் **"
 
 #: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:21
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:52
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:54
 msgid "**Class**"
 msgstr "**வர்க்கம்**"
 
@@ -142,67 +142,78 @@ msgstr ""
 msgid "Example::"
 msgstr "உதாரணமாக::"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:49
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:51
 msgid "Shorthand character classes"
 msgstr "சுருக்கெழுத்து எழுத்து வகுப்புகள்"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:55
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:57
 msgid "``\\d``"
 msgstr "`` \\ d``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:55
-msgid "A digit (same as ``[0-9]``)"
-msgstr "ஒரு இலக்க (`[0-9]` `போன்றவை)"
-
 #: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:57
+msgid "A Unicode decimal digit. Use ``[0-9]`` to match only ASCII digits"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:59
 msgid "``\\D``"
 msgstr "`` \\ D``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:57
-msgid "Any non-numeric character (same as ``[^0-9]``)"
-msgstr "எந்த நோயுற்ற தன்மை அல்லாத எழுத்து (`` [^0-9] ``)"
-
 #: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:59
+msgid "Any character that is not a Unicode decimal digit"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:61
 msgid "``\\w``"
 msgstr "`` \\ w``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:59
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:61
 msgid ""
-"An alphanumeric character (``[a-zA-Z0-9]``) including characters with accent"
-" mark and ligatures"
+"A Unicode word character, including letters, decimal digits, combining marks"
+" and connector punctuation such as the underscore. Use ``[a-zA-Z0-9_]`` to "
+"match only ASCII word characters"
 msgstr ""
-"உச்சரிப்பு குறி மற்றும் தசைநார்கள் கொண்ட எழுத்துக்கள் உட்பட ஒரு எண்ணெழுத்து "
-"எழுத்து (`` [a-za-z0-9] ``)"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:62
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:65
 msgid "``\\W``"
 msgstr "`` \\ W``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:62
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:65
 msgid "Any “non-word” character"
 msgstr "எந்த “சொல் அல்லாத” பாத்திரம்"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:64
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:67
 msgid "``\\s``"
 msgstr "`` \\ s``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:64
-msgid "Space, non-breaking space, tab, carriage return"
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:67
+msgid ""
+"Any whitespace character, including space, non-breaking space, tab, carriage"
+" return and line feed (newline)"
 msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:66
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:70
 msgid "``\\S``"
 msgstr "`` \\ S``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:66
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:70
 msgid "Any “non-whitespace” character"
 msgstr "எந்த “வெண்மையான அல்லாத” பாத்திரம்"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:68
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:72
+msgid "``\\h``"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:72
+msgid ""
+"Horizontal whitespace, such as space, non-breaking space and tab, but not "
+"line breaks. Useful to replace spaces while preserving line breaks"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:75
 msgid "``.``"
 msgstr "`` .``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:68
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:75
 msgid ""
 "Any character except newline. Use the “dot all” checkbox or the ``(?s)`` "
 "regexp modifier to include the newline character."
@@ -210,84 +221,84 @@ msgstr ""
 "நியூலைன் தவிர வேறு எந்த கதாபாத்திரமும். நியூலைன் எழுத்தை சேர்க்க “டாட் ஆல்” "
 "தேர்வுப்பெட்டி அல்லது `` (? கள்) `` regexp மாற்றியமைப்பைப் பயன்படுத்தவும்."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:73
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:80
 msgid "The quantifiers"
 msgstr "அளவு"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:76
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:83
 msgid "**Quantifier**"
 msgstr "** அளவு **"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:76
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:83
 msgid "**Number of occurrences of the expression preceding the quantifier**"
 msgstr ""
 "** குவாண்டிஃபையருக்கு முந்தைய வெளிப்பாட்டின் நிகழ்வுகளின் எண்ணிக்கை **"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:79
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:86
 msgid "``?``"
 msgstr "``? ``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:79
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:86
 msgid "0 or 1 occurrence of the expression. Same as ``{0,1}``"
 msgstr "0 அல்லது 1 வெளிப்பாட்டின் நிகழ்வு. `` {0,1} ``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:81
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:88
 msgid "``+``"
 msgstr "``+``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:81
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:88
 msgid "1 or more occurrences of the expression. Same as ``{1,}``"
 msgstr "வெளிப்பாட்டின் 1 அல்லது அதற்கு மேற்பட்ட நிகழ்வுகள். `` {1,} ``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:83
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:90
 msgid "``*``"
 msgstr "``*``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:83
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:90
 msgid "0, 1 or more occurrences of the expression. Same as ``{0,}``"
 msgstr "வெளிப்பாட்டின் 0, 1 அல்லது அதற்கு மேற்பட்ட நிகழ்வுகள். `` {0,} ``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:85
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:92
 msgid "``{n}``"
 msgstr "`{n}` `"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:85
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:92
 msgid "Exactly n occurrences of the expression"
 msgstr "வெளிப்பாட்டின் சரியாக n நிகழ்வுகள்"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:87
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:94
 msgid "``{min,max}``"
 msgstr "`` {நிமிடம், அதிகபட்சம்} ``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:87
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:94
 msgid "Number of occurrences between the minimum and maximum values included"
 msgstr ""
 "சேர்க்கப்பட்ட குறைந்தபட்ச மற்றும் அதிகபட்ச மதிப்புகளுக்கு இடையிலான "
 "நிகழ்வுகளின் எண்ணிக்கை"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:89
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:96
 msgid "``{min,}``"
 msgstr "`` {நிமிடம்,} ``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:89
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:96
 msgid "Number of occurrences between the minimum value included and infinity"
 msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:91
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:98
 msgid "``{,max}``"
 msgstr "`` {, அதிகபட்சம்} ``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:91
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:98
 msgid "Number of occurrences between 0 and the maximum value included"
 msgstr ""
 "0 மற்றும் அதிகபட்ச மதிப்புக்கு இடையிலான நிகழ்வுகளின் எண்ணிக்கை "
 "சேர்க்கப்பட்டுள்ளது"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:97
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:104
 msgid "Greed"
 msgstr "பேராசை"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:99
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:106
 msgid ""
 "By default, with quantifiers, the regular expression engine is greedy: it "
 "extends the selection as much as possible. This often causes surprises, at "
@@ -299,7 +310,7 @@ msgstr ""
 "ஏற்படுத்துகிறது. ``? `` சோம்பேறியாக மாற்ற ஒரு அளவைப் பின்பற்றுகிறது. ஒரே "
 "வெளிப்பாட்டில் இரண்டை வைப்பதைத் தவிர்க்கவும், இதன் விளைவாக கணிக்க முடியாதது."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:104
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:111
 msgid ""
 "Beware of nesting quantifiers, for example, the pattern ``(a*)*``, as it "
 "exponentially increases processing time."
@@ -307,11 +318,11 @@ msgstr ""
 "கூடு கட்டும் அளவுகோல்களைப் பற்றி ஜாக்கிரதை, எடுத்துக்காட்டாக, `` (அ*)*`` "
 "என்ற முறை, இது செயலாக்க நேரத்தை அதிவேகமாக அதிகரிக்கிறது."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:108
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:115
 msgid "Alternation"
 msgstr "மாற்றீடு"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:110
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:117
 msgid ""
 "The ``|`` character in a regular expression is a logical ``OR``. It means "
 "that either the preceding or the following expression can match."
@@ -319,28 +330,27 @@ msgstr ""
 "வழக்கமான வெளிப்பாட்டில் உள்ள `` | `` எழுத்து ஒரு தர்க்கரீதியான `` அல்லது``. "
 "இதன் பொருள் முந்தைய அல்லது பின்வரும் வெளிப்பாடு பொருந்தக்கூடும்."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:114
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:121
 msgid "Exclusion"
 msgstr "விலக்கு"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:116
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:123
 msgid "Method 1"
 msgstr "முறை 1"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:118
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:125
 msgid "``pattern_to_exclude(*SKIP)(*FAIL)|pattern_to_select``"
 msgstr "`` `pattern_to_exclude (*SKIP) (*தோல்வி) | Pattern_to_Select``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:120
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:127
 msgid "Example:"
 msgstr "உதாரணமாக:"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:122
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:129
 msgid "``\"Blabla\"(*SKIP)(*FAIL)|Blabla``"
 msgstr "`` \"பிளாப்லா\" (*ஸ்கிப்) (*தோல்வி) | பிளாப்லா``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:124
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:132
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:131
 msgid ""
 "selects Blabla, in the strings Blabla or \"Blabla or Blabla\", but not in "
 "\"Blabla\"."
@@ -348,23 +358,34 @@ msgstr ""
 "பிளாப்லா அல்லது \"பிளப்லா அல்லது பிளப்லா\" இன் சரங்களில் பிளாப்லாவைத் "
 "தேர்ந்தெடுக்கிறது, ஆனால் \"பிளாப்லா\" இல் இல்லை."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:126
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:133
 msgid "Method 2"
 msgstr "முறை 2"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:128
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:135
 msgid "``pattern_to_exclude\\K|(pattern_to_select)``"
 msgstr "`` `pattern_to_exclude \\ k | (pattern_to_select)` `"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:130
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:137
 msgid "``\"Blabla\"\\K|(Blabla)``"
 msgstr "`` \"பிளாப்லா\" \\ கே | (பிளாப்லா) ``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:135
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:139
+msgid ""
+"captures Blabla, in the strings Blabla or \"Blabla or Blabla\", but not in "
+"\"Blabla\". Note that, unlike Method 1, the first alternative still produces"
+" a match: ``\\K`` resets the start of the match to its end, leaving an empty"
+" match right after the excluded text. So this method is not suitable for "
+"replacing text. For example, using :guilabel:`Replace all` with ``X`` on the"
+" text ``\"Blabla\" Blabla`` gives ``\"Blabla\"X X`` rather than ``\"Blabla\""
+" X``. Use Method 1 to exclude text from replacement."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:148
 msgid "Anchors"
 msgstr "நங்கூரர்கள்"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:137
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:150
 msgid ""
 "An anchor is a way to match a logical location in a string, rather than a "
 "character. The most useful anchors for text processing are:"
@@ -373,45 +394,44 @@ msgstr ""
 "ஒரு சரம் பொருத்துவதற்கான ஒரு வழியாகும். உரை செயலாக்கத்திற்கு மிகவும் பயனுள்ள"
 " நங்கூரங்கள்:"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:140
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:153
 msgid "``\\b``"
 msgstr "`` \\ b``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:141
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:154
 msgid ""
-"Designates a word boundary, i.e. a transition from space to non-space "
-"character. For example, you can use ``\\bsurd`` to match ``the surd`` but "
-"not ``absurd``."
+"Designates a word boundary, i.e. a transition between a word character (see "
+"``\\w`` above) and a non-word character such as a space or punctuation, "
+"without consuming any character. For example, you can use ``\\bsurd`` to "
+"match ``the surd`` or ``(surd)`` but not ``absurd``. To require a preceding "
+"whitespace character, use ``(?<=\\s)surd``."
 msgstr ""
-"ஒரு சொல் எல்லையை நியமிக்கிறது, அதாவது விண்வெளியில் இருந்து விண்வெளி அல்லாத "
-"எழுத்துக்கு மாறுதல். எடுத்துக்காட்டாக, `` சர்ப்`` உடன் பொருந்த `` \\ bsurd``"
-" ஐப் பயன்படுத்தலாம், ஆனால் `` அபத்தமானது`."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:145
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:160
 msgid "``^``"
 msgstr "``^``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:146
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:161
 msgid "Matches the start of a line (in multi-line mode, which is the default)"
 msgstr ""
 "ஒரு வரியின் தொடக்கத்துடன் பொருந்துகிறது (மல்டி-லைன் பயன்முறையில், இது "
 "இயல்புநிலை)"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:149
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:164
 msgid "``$``"
 msgstr "`` $ ``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:150
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:165
 msgid "Matches the end of a line (in multi-line mode, which is the default)"
 msgstr ""
 "ஒரு வரியின் முடிவுடன் பொருந்துகிறது (மல்டி-லைன் பயன்முறையில், இது "
 "இயல்புநிலை)"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:152
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:167
 msgid "``\\K``"
 msgstr "`` \\ K``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:153
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:168
 msgid ""
 "Resets the start position of the selection to its position in the pattern. "
 "Some regexp engines (but not calibre) do not allow lookbehind of variable "
@@ -425,15 +445,15 @@ msgstr ""
 "நீளத்தின் நேர்மறையான தேடலுக்கு சமமானதை எழுதுவதன் மூலம் இந்த வரம்பை அகற்றவும்"
 " இது உங்களை அனுமதிக்கிறது."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:160
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:175
 msgid "Groups"
 msgstr "குழுக்கள்"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:162
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:177
 msgid "``(expression)``"
 msgstr "`` (வெளிப்பாடு) ``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:163
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:178
 msgid ""
 "Capturing group, which stores the selection and can be recalled later in the"
 " *search* or *replace* patterns with ``\\n``, where ``n`` is the sequence "
@@ -443,19 +463,19 @@ msgstr ""
 "வடிவங்களை `` \\ n`` உடன் நினைவுபடுத்துகிறது, அங்கு `` n`` என்பது கைப்பற்றும்"
 " குழுவின் வரிசை எண் (வாசிப்பில் 1 இல் தொடங்குகிறது ஒழுங்கு)"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:167
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:182
 msgid "``(?:expression)``"
 msgstr "`` (?: வெளிப்பாடு) ``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:168
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:183
 msgid "Group that does not capture the selection"
 msgstr "தேர்வைக் கைப்பற்றாத குழு"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:170
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:185
 msgid "``(?>expression)``"
 msgstr "`` (?> வெளிப்பாடு) ``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:171
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:186
 msgid ""
 "Atomic Group: As soon as the expression is satisfied, the regexp engine "
 "passes, and if the rest of the pattern fails, it will not backtrack to try "
@@ -465,11 +485,11 @@ msgstr ""
 "செல்கிறது, மீதமுள்ள முறை தோல்வியுற்றால், வெளிப்பாட்டுடன் மற்ற சேர்க்கைகளை "
 "முயற்சிக்க இது பின்வாங்காது. அணு குழுக்கள் பிடிக்கவில்லை."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:176
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:191
 msgid "``(?|expression)``"
 msgstr "`` (? | வெளிப்பாடு) ``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:177
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:192
 msgid ""
 "Branch reset group: the branches of the alternations included in the "
 "expression share the same group numbers"
@@ -477,11 +497,11 @@ msgstr ""
 "கிளை மீட்டமைப்புக் குழு: வெளிப்பாட்டில் சேர்க்கப்பட்ட மாற்றங்களின் கிளைகள் "
 "ஒரே குழு எண்களைப் பகிர்ந்து கொள்ளுங்கள்"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:180
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:195
 msgid "``(?<name>expression)``"
 msgstr "`` (? <பெயர்> வெளிப்பாடு) ``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:181
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:196
 msgid ""
 "Group named “name”. The selection can be recalled later in the *search* "
 "pattern by ``(?P=name)`` and in the *replace* by ``\\g<name>``. Two "
@@ -491,52 +511,52 @@ msgstr ""
 "மற்றும் * மாற்றத்தில் * `\\ g <amane>` `மூலம் நினைவுபடுத்தலாம். இரண்டு "
 "வெவ்வேறு குழுக்கள் ஒரே பெயரைப் பயன்படுத்தலாம்."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:187
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:202
 msgid "Lookarounds"
 msgstr "தேடல்கள்"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:190
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:205
 msgid "**Lookaround**"
 msgstr "** தேடல் **"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:190
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:241
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:205
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:265
 msgid "**Meaning**"
 msgstr "** பொருள் **"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:193
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:208
 msgid "``?=``"
 msgstr "``? = ``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:193
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:208
 msgid "Positive lookahead (to be placed after the selection)"
 msgstr "நேர்மறையான பார்வை (தேர்வுக்குப் பிறகு வைக்கப்பட வேண்டும்)"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:196
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:211
 msgid "``?!``"
 msgstr "``?! ``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:196
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:211
 msgid "Negative lookahead (to be placed after the selection)"
 msgstr "எதிர்மறை லுக்காஹெட் (தேர்வுக்குப் பிறகு வைக்கப்பட வேண்டும்)"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:199
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:214
 msgid "``?<=``"
 msgstr "``? <= ``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:199
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:214
 msgid "Positive lookbehind (to be placed before the selection)"
 msgstr "நேர்மறை தேடல் (தேர்வுக்கு முன் வைக்கப்பட வேண்டும்)"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:202
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:217
 msgid "``?<!``"
 msgstr "``? <! ``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:202
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:217
 msgid "Negative lookbehind (to be placed before the selection)"
 msgstr "எதிர்மறை தேடல் (தேர்வுக்கு முன் வைக்கப்பட வேண்டும்)"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:206
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:221
 msgid ""
 "Lookaheads and lookbehinds do not consume characters, they are zero length "
 "and do not capture. They are atomic groups: as soon as the assertion is "
@@ -548,7 +568,7 @@ msgstr ""
 " ரீஜெக்ஸ்ப் எஞ்சின் கடந்து செல்கிறது, மீதமுள்ள முறை தோல்வியுற்றால், மற்ற "
 "சேர்க்கைகளை முயற்சிக்க இது தேடலுக்குள் பின்வாங்காது."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:211
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:226
 msgid ""
 "When looking for multiple matches in a string, at the starting position of "
 "each match attempt, a lookbehind can inspect the characters before the "
@@ -557,20 +577,15 @@ msgid ""
 "other hand, ``\\d\\K\\d`` can only select 2, because the starting position "
 "after the first selection is immediately before 3, and there are not enough "
 "digits for a second match. Similarly, ``\\d(\\d)`` only captures 2. In "
-"calibre's regexp engine practice, the positive lookbehind behaves in the "
-"same way, and selects only 2, contrary to theory."
+"practice, in the calibre editor, successive forward :guilabel:`Find` "
+"operations with the positive lookbehind select only 2. However, when the "
+"full text is searched at once, as with :guilabel:`Count` or "
+":guilabel:`Replace all`, the lookbehind matches both 2 and 3, as in theory. "
+"For example, replacing all matches of ``(?<=\\d)\\d`` with X gives 1XX, "
+"while doing the same with ``\\d\\K\\d`` gives 1X3."
 msgstr ""
-"ஒரு சரத்தில் பல போட்டிகளைத் தேடும்போது, ஒவ்வொரு போட்டி முயற்சியின் தொடக்க "
-"நிலையிலும், ஒரு தேடல் தற்போதைய நிலைக்கு முன் எழுத்துக்களை ஆய்வு செய்யலாம். "
-"ஆகையால், சரம் 123 இல், `` (? <= \\ D) \\ d`` (ஒரு இலக்கத்திற்கு முந்தைய ஒரு "
-"இலக்க), கோட்பாட்டில், 2 மற்றும் 3 ஐத் தேர்ந்தெடுக்க வேண்டும். `` \\ D \\ K "
-"\\ d`` \\ ஐ மட்டுமே தேர்ந்தெடுக்க முடியும், ஏனென்றால் முதல் தேர்வுக்குப் "
-"பிறகு தொடக்க நிலை 3 க்கு முன்பே உள்ளது, மேலும் இரண்டாவது போட்டிக்கு போதுமான "
-"இலக்கங்கள் இல்லை. இதேபோல், `` \\ d (\\ d) `` `2 ஐ மட்டுமே பிடிக்கிறது 2. "
-"காலிபரின் ரெஜெக்ஸ் எஞ்சின் நடைமுறையில், நேர்மறையான தேடல் ஒரே வழியில் "
-"செயல்படுகிறது, மேலும் கோட்பாட்டிற்கு மாறாக 2 ஐ மட்டுமே தேர்ந்தெடுக்கிறது."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:221
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:240
 msgid ""
 "Groups can be placed inside lookarounds, but capture is rarely useful. "
 "Nevertheless, if it is useful, it will be necessary to be very careful in "
@@ -587,21 +602,28 @@ msgstr ""
 "கொண்டிருக்கும்போது (அல்லது மோசமான, பல) நேர்மறையான தேடலைக் காட்டிலும் `` \\ "
 "k`` ஐப் பயன்படுத்தவும்."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:228
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:247
 msgid "Example of negative lookahead:"
 msgstr "எதிர்மறை தோற்றத்தின் எடுத்துக்காட்டு:"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:230
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:249
 msgid "``(?![^<>{}]*[>}])``"
 msgstr "`` (?! [^<> {}]*[>}]) ``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:232
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:251
 msgid ""
-"Placed at the end of the pattern prevents selecting within a tag or a style "
-"embedded in the file."
+"Placed at the end of the pattern, it tries to prevent selecting within a tag"
+" or a style embedded in the file. Note that this is only a heuristic: an "
+"opening curly brace stops the lookahead before it reaches the closing "
+"delimiter. For example, with ``red(?![^<>{}]*[>}])``, the word ``red`` is "
+"still matched in the CSS selector ``.red { font-weight: bold; }`` and in the"
+" attribute of ``<p title=\"red {sample}\">``. So check the matches before "
+"using :guilabel:`Replace all` on a whole file. To replace words only in "
+"prose, you can mark the text to search in, and search only within the "
+":guilabel:`Marked text`."
 msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:234
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:258
 msgid ""
 "Whenever possible, it is always better to \"anchor\" the lookarounds, to "
 "reduce the number of steps necessary to obtain the result."
@@ -609,29 +631,29 @@ msgstr ""
 "முடிந்த போதெல்லாம், தோற்றங்களை \"நங்கூரமிடுவது\", முடிவைப் பெறுவதற்குத் "
 "தேவையான படிகளின் எண்ணிக்கையை குறைக்க எப்போதும் நல்லது."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:238
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:262
 msgid "Recursion"
 msgstr "மறுநிகழ்வு"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:244
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:268
 msgid "``(?R)``"
 msgstr "`` (? R) ``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:244
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:268
 msgid "Recursion of the entire pattern"
 msgstr "முழு வடிவத்தின் மறுநிகழ்வு"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:247
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:271
 msgid "``(?1)``"
 msgstr "`` (? 1) ``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:247
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:271
 msgid ""
 "Recursion of the only pattern of the numbered capturing group, here group 1"
 msgstr ""
 "எண்ணப்பட்ட கைப்பற்றும் குழுவின் ஒரே வடிவத்தின் மறுநிகழ்வு, இங்கே குழு 1"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:251
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:275
 msgid ""
 "Recursion is calling oneself. This is useful for balanced queries, such as "
 "quoted strings, which can contain embedded quoted strings. Thus, if during "
@@ -647,7 +669,7 @@ msgstr ""
 "எங்களுக்குத் தெரியும், நாங்கள் நம்மை அழைக்கிறோம். பின்னர் எங்களுக்கு ஒரு "
 "முறை உள்ளது ::"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:259
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:283
 msgid ""
 "To select a string between double quotation marks without stopping on an "
 "embedded string::"
@@ -655,7 +677,7 @@ msgstr ""
 "உட்பொதிக்கப்பட்ட சரத்தை நிறுத்தாமல் இரட்டை மேற்கோள் மதிப்பெண்களுக்கு இடையில்"
 " ஒரு சரத்தைத் தேர்ந்தெடுக்க ::"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:263
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:287
 msgid ""
 "This template can also be used to modify pairs of tags that can be embedded,"
 " such as ``<div>`` tags."
@@ -663,51 +685,51 @@ msgstr ""
 "`` <viv> `` குறிச்சொற்கள் போன்ற உட்பொதிக்கக்கூடிய குறிச்சொற்களை மாற்றவும் "
 "இந்த வார்ப்புரு பயன்படுத்தப்படலாம்."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:268
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:292
 msgid "Special characters"
 msgstr "சிறப்பு எழுத்துக்கள்"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:271
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:295
 msgid "**Character**"
 msgstr "** எழுத்து **"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:274
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:298
 msgid "``\\t``"
 msgstr "`` \\ t``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:274
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:298
 msgid "tabulation"
 msgstr "அட்டவணை"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:277
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:301
 msgid "``\\n``"
 msgstr "`` \\ n``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:277
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:301
 msgid "line break"
 msgstr "வரி இடைவெளி"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:280
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:304
 msgid "``\\x20``"
 msgstr "`` \\ x20``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:280
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:304
 msgid "(breakable) space"
 msgstr "(உடைக்கக்கூடிய) இடம்"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:283
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:307
 msgid "``\\xa0``"
 msgstr "`` \\ xa0``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:283
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:307
 msgid "no-break space"
 msgstr "பிரேக் ஸ்பேஸ் இல்லை"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:288
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:312
 msgid "Meta-characters"
 msgstr "மெட்டா-கதாபாத்திரங்கள்"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:290
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:314
 msgid ""
 "Meta-characters are those that have a special meaning for the regexp engine."
 " Of these, twelve must be preceded by an escape character, the backslash "
@@ -719,7 +741,7 @@ msgstr ""
 "(`` \\ ``), அவர்களின் சிறப்புப் பொருளை இழந்து மீண்டும் ஒரு வழக்கமான தன்மையாக"
 " மாற வேண்டும் ::"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:296
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:320
 msgid ""
 "Seven other meta-characters do not need to be preceded by a backslash (but "
 "can be without any other consequence)::"
@@ -727,7 +749,14 @@ msgstr ""
 "மற்ற ஏழு மெட்டா-கதாபாத்திரங்கள் பின்சாய்வுக்குறிப்புக்கு முன்னதாக இருக்க "
 "வேண்டிய அவசியமில்லை (ஆனால் வேறு எந்த விளைவுகளும் இல்லாமல் இருக்கலாம்) ::"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:302
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:325
+msgid ""
+"The exception is when curly braces form a repetition count. In ``x{2}``, the"
+" braces specify a repetition count and the pattern matches ``xx``. To search"
+" for the literal text ``x{2}``, use ``x\\{2\\}``."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:330
 msgid ""
 "Special characters lose their status if they are used inside a class "
 "(between brackets ``[]``). The closing bracket and the dash have a special "
@@ -739,7 +768,7 @@ msgstr ""
 " கோடு ஒரு வகுப்பில் ஒரு சிறப்பு அந்தஸ்தைக் கொண்டுள்ளன. வகுப்பிற்கு வெளியே, "
 "கோடு ஒரு எளிய நேரடி, நிறைவு அடைப்புக்குறி ஒரு மெட்டா-பாத்திரமாக உள்ளது."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:307
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:335
 msgid ""
 "The slash (/) and the number sign (or hash character) (#) are not meta-"
 "characters, they don’t need to be escaped."
@@ -747,7 +776,7 @@ msgstr ""
 "ஸ்லாஷ் (/) மற்றும் எண் அடையாளம் (அல்லது ஹாஷ் எழுத்து) (#) "
 "மெட்டா-கதாபாத்திரங்கள் அல்ல, அவை தப்பிக்க தேவையில்லை."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:310
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:338
 msgid ""
 "In some tools, like regex101.com with the Python engine, double quotes have "
 "the special status of separator, and must be escaped, or the options "
@@ -758,23 +787,23 @@ msgstr ""
 "அல்லது விருப்பங்கள் மாற்றப்பட வேண்டும். காலிபரின் ஆசிரியரில் இது அப்படி "
 "இல்லை."
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:315
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:343
 msgid "Modes"
 msgstr "முறைகள்"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:317
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:345
 msgid "``(?s)``"
 msgstr "`` (? கள்) ``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:318
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:346
 msgid "Causes the dot (``.``) to match newline characters as well"
 msgstr "டாட் (`` .``) நியூலைன் எழுத்துக்களையும் பொருத்த காரணமாகிறது"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:320
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:348
 msgid "``(?m)``"
 msgstr "`` (? மீ) ``"
 
-#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:321
+#: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:349
 msgid ""
 "Makes the ``^`` and ``$`` anchors match the start and end of lines instead "
 "of the start and end of the entire string."

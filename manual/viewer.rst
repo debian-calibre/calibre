@@ -63,7 +63,10 @@ the E-book viewer controls or pressing :kbd:`Ctrl+B`. When viewing EPUB format b
 these bookmarks are actually saved in the EPUB file itself. You can add
 bookmarks, then send the file to a friend.  When they open the file, they will
 be able to see your bookmarks. You can turn off this behavior in the
-:guilabel:`Miscellaneous` section of the viewer preferences.
+:guilabel:`Miscellaneous` section of the viewer preferences. Note that
+highlights, including any notes attached to them, and the last read position
+are also saved in the file. Turning off this behavior only stops future updates,
+it does not remove the annotations already saved in the file.
 
 
 Table of Contents
@@ -88,9 +91,13 @@ can enter these locations under :guilabel:`Go to->Location` in the viewer
 controls. To jump halfway through the book, enter ``50%``. Decimal percentages
 such as ``37.5%`` also work.
 
-There is a URL you can copy to the clipboard and paste into other programs
-or documents. Clicking on this URL will open the book in the calibre E-book viewer at
-the current location.
+If the book is part of a calibre library, there is also a :guilabel:`URL for
+this position` you can copy to the clipboard and paste into other programs or
+documents. Clicking on this URL will open the book in the calibre E-book viewer
+at the current location. For a book opened from outside a calibre library, no
+such URL is available. Instead, you can copy the :guilabel:`Current location`
+value, and later, after opening the same book, enter it in :guilabel:`Go
+to->Location` to return to that location.
 
 If you click on links inside the e-book to take you to different parts of the
 book, such as an endnote, you can use the :guilabel:`Back` and
@@ -107,8 +114,11 @@ made up of the section and paragraph numbers.
 
 You can use this number to unambiguously refer to parts of the books when
 discussing it with friends or referring to it in other works. You can enter
-these numbers in the :guilabel:`Go to function` to navigate to a particular
-reference location.
+these numbers in :guilabel:`Go to->Location` to navigate to a particular
+reference location, by prefixing them with ``ref:``. For example, if
+:guilabel:`Reference mode` shows ``2.3`` beside a paragraph, enter ``ref:2.3``
+in :guilabel:`Go to->Location` to return to that paragraph. Without the prefix,
+the number is interpreted as a book position instead.
 
 
 Highlighting text
@@ -147,6 +157,8 @@ available reading modes, navigation features and hazards such as flashing
 content. If the book supplies no information about hazards, the viewer reports
 that separately from an explicit declaration of no hazards.
 
+.. _viewer_read_aloud:
+
 Read aloud
 ------------
 
@@ -164,6 +176,13 @@ bed, click the moon icon in the :guilabel:`Read aloud` bar and choose how long
 to read for. When the time is up, reading pauses and you can continue from
 the same place by clicking :guilabel:`Resume reading`. Click the moon icon
 again to see when reading will pause, change the time or turn the timer off.
+
+While reading is paused, you can select text to look it up, highlight it and
+so on, by dragging over it with the mouse or by long pressing on a word. The
+selection bar is shown for the selected text, press :kbd:`L` to look it up.
+Press :kbd:`Esc` to clear the selection, then continue reading from where you
+paused by clicking :guilabel:`Resume reading`. Clicking or tapping on a word
+still continues reading from that word.
 
 You can also read aloud highlighted passages by adding the :guilabel:`Read aloud` button to
 the selection bar in the viewer preferences under :guilabel:`Selection
@@ -188,20 +207,29 @@ Available modes are:
    is searched for anywhere. All punctuation, accents and spaces are ignored.
    For example, the search: ``Pena`` will match all of the following:
    ``penal, pen a, pen.a and Peña``. If you select the :guilabel:`Case sensitive` box
-   then accents, spaces and punctuation are no longer ignored.
+   then accents, spaces and punctuation are no longer ignored. However, even
+   then, straight quotation marks in the search text also match curly
+   quotation marks and spaces match any run of whitespace, including
+   non-breaking spaces. Use :guilabel:`Regex` mode to distinguish these
+   characters.
 
 #. :guilabel:`Whole words` - Searches for whole words. So for example, the search
    ``pena`` will match the word ``Peña`` but not the word ``Penal``. As with
    :guilabel:`Contains` searches above, accents and punctuation are ignored
-   unless the :guilabel:`Case sensitive` box is checked.
+   unless the :guilabel:`Case sensitive` box is checked, and straight
+   quotation marks and spaces match their variants even when it is checked.
 
 #. :guilabel:`Nearby words` - Searches for whole words that are near each other. So for example,
    the search ``calibre cool`` will match places where the words ``calibre``
    and ``cool`` occur within sixty characters of each other. To change the
    number of characters add the new number to the end of the list of words. For
    instance, ``calibre cool awesome 120`` will match places where the three
-   words occur within 120 characters of each other. Note that punctuation and
-   accents are *not* ignored for these searches.
+   words occur with at most 120 characters between each word and the next one
+   in the text. Note that the limit applies to the gap between consecutive
+   matched words, so the first and last words can be further apart than the
+   limit. The words can occur in the text in any order, not necessarily the
+   order in which they are entered. Note that punctuation and accents are *not*
+   ignored for these searches.
 
 #. :guilabel:`Regex` - Interprets the search text as a *regular expression*.
    To learn more about using regular expressions, see :doc:`the tutorial
@@ -227,9 +255,13 @@ Press the letter on your keyboard to click the link. Pressing the :kbd:`Esc`
 key will abort the :guilabel:`Hints mode` without selecting any link.
 
 If more than thirty five links are on-screen then some of them will have
-multiple letters, in which case type the first and second, or the first and
-press :kbd:`Enter` to activate. You can also use the :kbd:`Backspace` key to
-undo a mistake in typing.
+multiple letters. Type the letters shown for the link you want, it is activated
+as soon as what you have typed matches only a single link. If the letters of a
+shorter hint are also the start of longer hints, press :kbd:`Enter` after
+typing them to activate the link with the shorter hint. For example, type
+:kbd:`1` and then :kbd:`Enter` to activate the link with the hint ``1`` and
+:kbd:`1` and then :kbd:`0` to activate the link with the hint ``10``. You can
+also use the :kbd:`Backspace` key to undo a mistake in typing.
 
 
 Customizing the look and feel of your reading experience
@@ -262,6 +294,11 @@ Dictionary lookup
 You can look up the meaning of words in the current book by double clicking
 or long tapping the word you want to lookup and then clicking the lookup button
 that looks like a library.
+
+You can also look up words while :guilabel:`Read aloud` is paused, without
+losing your place. Drag over the text or long press on the word, then click the
+lookup button or press :kbd:`L`. See :ref:`Read aloud <viewer_read_aloud>` for
+details.
 
 Custom lookup sources
 ^^^^^^^^^^^^^^^^^^^^^^

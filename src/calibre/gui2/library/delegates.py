@@ -22,10 +22,12 @@ from qt.core import (
     QFontInfo,
     QFontMetrics,
     QIcon,
+    QKeyEvent,
     QKeySequence,
     QLineEdit,
     QLocale,
     QMenu,
+    QObject,
     QPalette,
     QPixmap,
     QSize,
@@ -59,7 +61,7 @@ from calibre.utils.icu import sort_key
 from calibre.utils.localization import _
 
 if TYPE_CHECKING:
-    from qt.core import QAbstractItemModel, QContextMenuEvent, QKeyEvent, QModelIndex, QPainter
+    from qt.core import QAbstractItemModel, QContextMenuEvent, QModelIndex, QPainter
 
     from calibre.gui2.library.models import BooksModel
 
@@ -67,6 +69,23 @@ if TYPE_CHECKING:
 def books_model(index: QModelIndex) -> BooksModel:
     # The delegates in this module are only used with views of BooksModel
     return cast('BooksModel', index.model())
+
+
+def date_editor_tab_target(editor: QDateTimeEdit, ev: QKeyEvent) -> int:
+    # Return the index of the section a Tab/Shift+Tab key press should move to
+    # in the date editor, or -1 if it should move out of the editor instead
+    if ev.modifiers() & ~(Qt.KeyboardModifier.ShiftModifier | Qt.KeyboardModifier.KeypadModifier):
+        return -1
+    if ev.key() == Qt.Key.Key_Backtab or (ev.key() == Qt.Key.Key_Tab and ev.modifiers() & Qt.KeyboardModifier.ShiftModifier):
+        delta = -1
+    elif ev.key() == Qt.Key.Key_Tab:
+        delta = 1
+    else:
+        return -1
+    if editor.dateTime() == editor.minimumDateTime() and editor.specialValueText():
+        return -1  # Showing the Undefined text, there are no sections
+    section = editor.currentSectionIndex() + delta
+    return section if 0 <= section < editor.sectionCount() else -1
 
 
 class StyledItemDelegate(QStyledItemDelegate):
@@ -136,6 +155,17 @@ class StyledItemDelegate(QStyledItemDelegate):
 
     def set_editor_data(self, editor: QWidget | None, index: QModelIndex) -> None:
         raise NotImplementedError()
+
+    def eventFilter(self, obj: QObject | None, ev: QEvent | None) -> bool:
+        # Make Tab/Shift+Tab move between the sections of a date editor, the
+        # same as they do in the edit metadata dialogs, only moving to the
+        # next/previous cell when there are no more sections in that direction.
+        if isinstance(obj, QDateTimeEdit) and isinstance(ev, QKeyEvent) and ev.type() == QEvent.Type.KeyPress:
+            if (section := date_editor_tab_target(obj, ev)) > -1:
+                obj.setCurrentSectionIndex(section)
+                obj.setSelectedSection(obj.currentSection())
+                return True
+        return super().eventFilter(obj, ev)
 
     def setEditorData(self, editor: QWidget | None, index: QModelIndex) -> None:
         # This method exists because of the ignore_kb_mods_on_edit flag. The
@@ -443,8 +473,7 @@ class TextDelegate(StyledItemDelegate, EditableTextDelegate):  # {{{
             if self.auto_complete_function_name.startswith('all_'):
                 field = self.auto_complete_function_name[4:]
                 assert db is not None
-                if field in db.new_api.pref('categories_using_hierarchy', default=()):
-                    editor.set_hierarchy_separator('.')
+                editor.set_hierarchy_separator(db.new_api.hierarchy_separators().get(field, ''))
             complete_items = [i[1] for i in f()]
             editor.update_items_cache(complete_items)
         else:
@@ -507,8 +536,7 @@ class CompleteDelegate(StyledItemDelegate, EditableTextDelegate):  # {{{
             editor = EditWithComplete(parent)
             if col == 'tags':
                 editor.set_elide_mode(Qt.TextElideMode.ElideMiddle)
-            if col in db.new_api.pref('categories_using_hierarchy', default=()):
-                editor.set_hierarchy_separator('.')
+            editor.set_hierarchy_separator(db.new_api.hierarchy_separators().get(col, ''))
             editor.set_separator(self.sep)
             editor.set_clear_button_enabled(False)
             editor.set_space_before_sep(self.space_before_sep)
@@ -634,8 +662,7 @@ class CcTextDelegate(StyledItemDelegate, EditableTextDelegate):  # {{{
                 editor = EditWithComplete(parent)
             editor.set_separator(None)
             editor.set_clear_button_enabled(False)
-            if col in m.db.new_api.pref('categories_using_hierarchy', default=()):
-                editor.set_hierarchy_separator('.')
+            editor.set_hierarchy_separator(m.db.new_api.hierarchy_separators().get(col, ''))
             complete_items = sorted(m.db.all_custom(label=key), key=sort_key)
             editor.update_items_cache(complete_items)
         else:

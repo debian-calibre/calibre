@@ -28,7 +28,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SMTP" "1" "dezembro 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SMTP" "1" "dezembro 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-smtp \- calibre-smtp
 .INDENT 0.0
@@ -40,11 +40,18 @@ calibre\-smtp [options] [from to text]
 .UNINDENT
 .UNINDENT
 .sp
-Enviar email usando o protocolo SMTP. \fBcalibre\-smtp\fP tem dois modos de operação. No modo de composição você especifica destinatário (from) e texto (text)e estes são usados ​​para construir e enviar uma mensagem de email.
-No modo de filtro, \fBcalibre\-smtp\fP lê uma mensagem completa de email do STDIN e envia\-o.
+Send mail using the SMTP protocol. \fBcalibre\-smtp\fP has two modes of operation. In the
+compose mode you specify from to and text and these are used to build and
+send an email message. In the filter mode, \fBcalibre\-smtp\fP reads a complete email
+message from STDIN and sends it.
 .sp
-TEXT é o corpo da mensagem de email. Se o texto não for especificado, uma mensagem completa de email é lida de STDIN.
-FROM (De) é o endereço de email do remetente e TO (para) é o endereço de email do destinatário.  Quando um email completo é lido de STDIN, de e para são usados apenas ​​na negociação SMTP, sendo que os cabeçalhos das mensagens não são modificados.
+text is the body of the email message.
+If text is not specified, a complete email message is read from STDIN.
+from is the email address of the sender and to is the email address
+of the recipient. When a complete email is read from STDIN, from and to
+are optional and are only used in the SMTP negotiation, the message headers
+are not modified. If they are not specified, the sender is read from the
+From header and the recipients from the To, Cc and Bcc headers of the message.
 .sp
 Sempre que passar argumentos para o \fBcalibre\-smtp\fP que contenham espaços ponha\-os entre aspas. Por exemplo: \(dq/some path/with spaces\(dq
 .SH [OPÇÕES]
@@ -71,7 +78,7 @@ Caminho para o diretório maildir onde são armazenadas as mensagens de email qu
 .INDENT 0.0
 .TP
 .B \-\-timeout, \-t
-Tempo para a ligação foi ultrapassado
+Timeout for connection, in seconds. Default is to wait indefinitely.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -98,7 +105,7 @@ Assunto do email
 .UNINDENT
 .SS SMTP RELAY
 .sp
-Opções para usar um servidor de SMTP intermediário para enviar correio eletrónico. O Calibre tenta enviar o email diretamente a menos que a opção \-\-relay seja especificada.
+Opções para usar um servidor de SMTP intermediário para enviar correio eletrónico. O Calibre tenta enviar o email diretamente a menos que a opção \fB\-\-relay\fP seja especificada.
 .INDENT 0.0
 .TP
 .B \-\-cafile

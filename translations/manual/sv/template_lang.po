@@ -19,7 +19,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-16 15:05+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:34+0000\n"
 "Last-Translator: Sebastian Rasmussen <sebras@gmail.com>, 2018\n"
 "Language-Team: Swedish (http://app.transifex.com/calibre/calibre/language/sv/)\n"
@@ -79,8 +79,8 @@ msgid ""
 "``template expression`` consists of text and names in curly brackets "
 "(``{}``) that is replaced by the corresponding metadata from the book being "
 "processed. For example, the default template in calibre used for saving "
-"books to device has 4 ``template expressions``::"
-msgstr "En grundläggande mall består av ett eller flera ``malluttryck``. Ett ``malluttryck`` består av text och namn inom klammerparenteser (``{}``) som ersätts av motsvarande metadata från boken som bearbetas. Till exempel har standardmallen i calibre som används för att spara böcker till enheten fyra ``malluttryck``::"
+"books to disk has 4 ``template expressions``::"
+msgstr "En enkel mall består av ett eller flera ``malluttryck``. Ett ``malluttryck`` består av text och fältnamn inom klammerparenteser (``{}``). När mallen används ersätts fältnamnen inom klammerparenteserna med motsvarande metadata från boken. Standardmallen som calibre använder för att spara böcker på disk innehåller till exempel fyra ``malluttryck``::"
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:23
 msgid "For the book \"The Foundation\" by \"Isaac Asimov\" the template will become::"
@@ -109,7 +109,7 @@ msgid ""
 "custom series column named ``#myseries``, there will also be a column named "
 "``#myseries_index``. The standard series column's index is named "
 "``series_index``."
-msgstr "Ett ``malluttryck`` kan komma åt alla metadata som finns tillgängliga i calibre, inklusive anpassade kolumner (kolumner du skapar själv), genom att använda en kolumns ``lookup name``. För att hitta söknamnet för en `kolumn` (ibland kallad `fält`), håll muspekaren över kolumnrubriken i calibres boklista. Söknamn för anpassade kolumner börjar alltid med ``#``. För kolumner av serietyp finns det ett ytterligare fält med namnet ``#lookup name_index`` som är serieindexet för den boken i serien. Om du till exempel har en anpassad seriekolumn med namnet ``#myseries`` kommer det också att finnas en kolumn med namnet ``#myseries_index``. Standardseriekolumnens index heter ``series_index``."
+msgstr "Ett ``malluttryck`` kan använda en kolumns ``uppslagsnamn`` för att komma åt alla metadata i calibre, även i anpassade kolumner som du själv har skapat. En `kolumn` kallas ibland för ett `fält`. Håll muspekaren över kolumnrubriken i calibres boklista för att se uppslagsnamnet. Uppslagsnamnen för anpassade kolumner börjar alltid med ``#``. För seriekolumner finns ett extra fält med namnet ``#lookup name_index`` som anger bokens nummer i serien. Om du till exempel har en anpassad seriekolumn med namnet ``#myseries`` finns det också en kolumn med namnet ``#myseries_index``. Indexet för den inbyggda seriekolumnen heter ``series_index``."
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:37
 msgid "In addition to the standard column based fields, you also can use:"
@@ -197,10 +197,10 @@ msgstr "``{field:|prefix_text|suffix_text}``"
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:73
 msgid ""
 "This ``template expression`` says that if ``field`` has the value `XXXX` "
-"then the result will be `prefix_textXXXXXsuffix_text`. If ``field`` is empty"
-" (has no value) then the result will be the empty string (nothing) because "
+"then the result will be `prefix_textXXXXsuffix_text`. If ``field`` is empty "
+"(has no value) then the result will be the empty string (nothing) because "
 "the prefix and suffix are ignored. The prefix and suffix can contain blanks."
-msgstr "Detta ``malluttryck`` anger att om ``field`` har värdet `XXXX` blir resultatet `prefix_textXXXXXsuffix_text`. Om ``field`` är tomt (saknar värde) blir resultatet den tomma strängen, eftersom prefixet och suffixet ignoreras. Prefixet och suffixet kan innehålla mellanslag."
+msgstr "Om ``field`` har värdet `XXXX` ger detta ``malluttryck`` resultatet `prefix_textXXXXsuffix_text`. Om ``field`` är tomt (saknar värde) blir resultatet en tom sträng eftersom prefixet och suffixet ignoreras. Prefixet och suffixet kan innehålla mellanslag."
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:75
 msgid ""
@@ -222,16 +222,16 @@ msgid ""
 msgstr "Bindestreck inkluderas endast om boken har ett serieindex, vilket den bara har om den har en serie. Om du fortsätter med Foundation-exemplet igen kommer mallen att producera `Foundation - 1 - Second Foundation`."
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:83
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:293
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:469
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:294
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:474
 msgid "Notes:"
-msgstr "Anteckningar:"
+msgstr "Att tänka på:"
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:85
 msgid ""
 "You must include the colon after the ``lookup name`` if you are using a "
 "prefix or a suffix."
-msgstr "Du måste ta med kolonet efter ``söknamnet`` om du använder ett prefix eller suffix."
+msgstr "Du måste ta med kolonet efter ``uppslagsnamnet`` om du använder ett prefix eller suffix."
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:86
 msgid ""
@@ -314,7 +314,7 @@ msgid ""
 "ISBN, create the column and enter ``{identifiers:select(isbn)}`` in the "
 "template box. To display a column containing the values of two series custom"
 " columns, separated by a comma, use ``{#series1:||,}{#series2}``."
-msgstr "Mallar kan användas för att visa information som inte finns i calibre-metadata, eller för att visa metadata på ett annat sätt än calibres normala format. Du kanske till exempel vill visa ``ISBN``, ett fält som calibre inte visar. Du kan åstadkomma detta genom att skapa en anpassad kolumn med typen `Kolumn byggd från andra kolumner` (hädanefter kallad `sammansatta kolumner`) och tillhandahålla en mall för att generera den visade texten. Kolumnen visar resultatet av utvärderingen av mallen. För att till exempel visa ISBN, skapa kolumnen och ange ``{identifiers:select(isbn)}`` i mallrutan. För att visa en kolumn som innehåller värdena för två anpassade seriekolumner, separerade med ett kommatecken, använd ``{#series1:||,}{#series2}``."
+msgstr "Med mallar kan du visa uppgifter som saknas i calibres metadata eller visa metadata på ett annat sätt än vanligt. Du kanske till exempel vill visa ``ISBN``, ett fält som calibre inte visar. Skapa då en anpassad kolumn av typen `Kolumn som bygger på andra kolumner` och ange en mall för den text som ska visas. Sådana kolumner kallas i fortsättningen `sammansatta kolumner`. Kolumnen visar resultatet av att utvärdera mallen. Om du vill visa ISBN anger du ``{identifiers:select(isbn)}`` i mallrutan. Om du vill visa värdena från två anpassade seriekolumner med ett kommatecken emellan använder du ``{#series1:||,}{#series2}``."
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:115
 msgid "Composite columns can use any template option, including formatting."
@@ -338,10 +338,10 @@ msgid ""
 "send-to-device and save-to-disk operations. A plugboard permits you to "
 "specify a template to provide the data to write into the book's metadata. "
 "You can use plugboards to modify the following fields: authors, author_sort,"
-" language, publisher, tags, title, title_sort. This feature helps people who"
-" want to use different metadata in books on devices to solve sorting or "
-"display issues."
-msgstr "Metadatakopplingar används för att ändra metadata som skrivs till böcker vid åtgärderna ”Skicka till enhet” och ”Spara till disk”. Med en metadatakoppling kan du ange en mall som genererar de data som ska skrivas till bokens metadata. Du kan ändra följande fält: authors, author_sort, language, publisher, tags, title och title_sort. Funktionen är användbar när du vill använda andra metadata i böcker på enheter för att lösa sorterings- eller visningsproblem."
+" comments, language, publisher, series, series_index, tags, title, "
+"title_sort. This feature helps people who want to use different metadata in "
+"books on devices to solve sorting or display issues."
+msgstr "Med metadatakopplingar kan du ändra de metadata som skrivs till böcker när du använder ”Överför till enhet” eller ”Spara till disk”. I en metadatakoppling anger du en mall som ger de värden som ska skrivas till bokens metadata. Du kan ändra följande fält: authors, author_sort, comments, language, publisher, series, series_index, tags, title och title_sort. Det är användbart om du behöver andra metadata i böckerna på en enhet för att lösa problem med sortering eller visning."
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:125
 msgid ""
@@ -357,8 +357,9 @@ msgstr "När du skapar en metadatakoppling anger du vilket format och vilken enh
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:127
 msgid ""
 "Plugboards are quite flexible and can be written in Single Function Mode, "
-"Template Program Mode, General Program Mode, or Python Template mode."
-msgstr "Metadatakopplingar är mycket flexibla och kan skrivas i enkelt funktionsläge, mallprogramläge, allmänt programläge eller Python-malläge."
+"Template Program Mode or General Program Mode. Python Template Mode cannot "
+"be used in plugboards."
+msgstr "Metadatakopplingar är flexibla och kan skrivas i enkelt funktionsläge, mallprogramläge eller allmänt programläge. Du kan inte använda Python-malläge i metadatakopplingar."
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:129
 msgid ""
@@ -420,7 +421,7 @@ msgid ""
 " ``save to disk`` and ``send to device`` to create the file names. Instead, "
 "file names are constructed using the templates entered on the appropriate "
 "preferences window."
-msgstr "Metadatakopplingar påverkar metadata som skrivs in i boken när den sparas till disk eller skrivs till enheten. Metadatakopplingar påverkar inte metadata som används av ``spara till disk`` och ``skicka till enhet`` för att skapa filnamnen. I stället konstrueras filnamn med hjälp av mallar som anges i lämpliga inställningsfönster."
+msgstr "Metadatakopplingar påverkar vilka metadata som skrivs in i boken när du sparar den på disk eller överför den till enheten. De påverkar inte vilka metadata som används för att skapa filnamnen i ``Spara till disk`` och ``Överför till enhet``. Filnamnen skapas i stället med hjälp av de mallar som anges i respektive inställningsfönster."
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:148
 msgid "Using functions in templates - Single Function Mode"
@@ -453,9 +454,13 @@ msgid ""
 "Function names must always be followed by opening and closing parentheses. "
 "Some functions require extra values (arguments), and these go inside the "
 "parentheses. Arguments are separated by commas. Literal commas (commas as "
-"text, not argument separators) must be preceded by a backslash (``\\``) . "
-"The last (or only) argument cannot contain a textual closing parenthesis."
-msgstr "Funktionsnamn måste alltid följas av inledande och avslutande parenteser. Vissa funktioner kräver extra värden (argument), som anges inom parenteserna. Argument avgränsas med kommatecken. Bokstavliga kommatecken (kommatecken som text, inte argumentavgränsare) måste föregås av ett omvänt snedstreck (``\\``). Det sista (eller enda) argumentet får inte innehålla en avslutande parentes som text."
+"text, not argument separators) must be preceded by a backslash (``\\``), as "
+"in ``{tags:list_item(1,\\,)}``. The last argument cannot contain a textual "
+"closing parenthesis. The exception is functions that take only one argument "
+"in addition to the field value, such as ``list_count`` and ``ifempty``. For "
+"these the text between the parentheses is used unchanged, so commas and "
+"closing parentheses must not be escaped, as in ``{tags:list_count(,)}``."
+msgstr "Ett funktionsnamn måste alltid följas av en vänster- och en högerparentes. Vissa funktioner kräver ytterligare värden (argument) som anges inom parenteserna. Argumenten avgränsas med kommatecken. Ett kommatecken som ska tolkas som text i stället för som argumentavgränsare måste föregås av ett omvänt snedstreck (``\\``), som i ``{tags:list_item(1,\\,)}``. Det sista argumentet får inte innehålla en högerparentes som text. Ett undantag från dessa regler är funktioner som bara tar ett argument utöver fältvärdet, till exempel ``list_count`` och ``ifempty``. För dem används texten inom parenteserna oförändrad. Därför ska du inte sätta omvända snedstreck framför kommatecken eller högerparenteser, som i ``{tags:list_count(,)}``."
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:163
 msgid ""
@@ -541,12 +546,14 @@ msgstr "**Använda funktioner och formatering i samma mall**"
 msgid ""
 "Suppose you have an integer custom column ``#myint`` that you want displayed"
 " with leading zeros, as in ``003``. One way to do this is to use a format of"
-" ``0>3s``. However, by default if a number (integer or float) equals zero "
-"then the value is displayed as the empty string so zero values will produce "
-"the empty string, not ``000``. If you want to see ``000`` values then you "
-"use both the format string and the ``ifempty`` function to change the empty "
-"value back to a zero. The template would be::"
-msgstr "Anta att du har en anpassad heltalskolumn ``#myint`` som du vill visa med inledande nollor, exempelvis ``003``. Ett sätt är att använda formatet ``0>3s``. Som standard visas dock ett tal (heltal eller flyttal) som den tomma strängen om det är lika med noll, så nollvärden ger den tomma strängen och inte ``000``. Om du vill visa värdet ``000`` använder du både formatsträngen och funktionen ``ifempty`` för att ändra tillbaka det tomma värdet till noll. Mallen blir::"
+" ``0>3s``, as in ``{#myint:0>3s}``. This displays a zero value as ``000`` "
+"and leaves books with no value empty. However, when saving to disk or "
+"sending to device, a number (integer or float) that equals zero is converted"
+" to the empty string before formatting, so zero values will produce the "
+"empty string, not ``000``. If you want to see ``000`` in that case, or for "
+"books with no value, then use both the format string and the ``ifempty`` "
+"function to change the empty value to a zero. The template would be::"
+msgstr "Anta att du har en anpassad heltalskolumn ``#myint`` där du vill visa tal med inledande nollor, till exempel ``003``. Du kan använda formatet ``0>3s`` som i ``{#myint:0>3s}``. Då visas värdet noll som ``000``, medan fältet lämnas tomt för böcker som saknar värde. När du sparar till disk eller skickar till en enhet omvandlas dock tal (heltal eller flyttal) med värdet noll till en tom sträng före formateringen. Då blir resultatet en tom sträng i stället för ``000``. Om du vill visa ``000`` även i det fallet eller för böcker som saknar värde använder du formatsträngen tillsammans med funktionen ``ifempty`` för att ersätta det tomma värdet med en nolla. Mallen blir::"
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:233
 msgid ""
@@ -565,83 +572,83 @@ msgid ""
 "defined by the following grammar::"
 msgstr "`Allmänt programläge` (`GPM`) ersätter `malluttryck` med ett program skrivet i `mallspråket`. Språkets syntax definieras av följande grammatik::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:295
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:296
 msgid ""
 "a ``top_expression`` always has a value. The value of an ``expression_list``"
 " is the value of the last ``top_expression`` in the list. For example, the "
 "value of the expression list ``1;2;'foobar';3`` is ``3``."
 msgstr "ett ``top_expression`` har alltid ett värde. Värdet för en ``expression_list`` är värdet för den sista ``top_expression`` i listan. Värdet för uttryckslistan ``1;2;'foobar';3`` är till exempel ``3``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:296
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:297
 msgid "In a logical context, any non-empty value is ``True``"
 msgstr "I ett logiskt sammanhang är alla värden som inte är tomma ``True``"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:297
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:298
 msgid "In a logical context, the empty value is ``False``"
 msgstr "I ett logiskt sammanhang är det tomma värdet ``False``"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:298
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:299
 msgid ""
 "Strings and numbers can be used interchangeably. For example, ``10`` and "
 "``'10'`` are the same thing."
 msgstr "Strängar och tal kan användas omväxlande. Till exempel är ``10`` och ``'10'`` samma sak."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:299
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:300
 msgid ""
 "Comments are lines starting with a '#' character, possibly preceded by "
 "blanks or tabs."
 msgstr "Kommentarer är rader som börjar med tecknet '#', eventuellt föregånget av blanksteg eller tabbar."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:301
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:302
 msgid "**Operator precedence**"
 msgstr "**Operatorprioritet**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:303
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:304
 msgid ""
 "The operator precedence (order of evaluation) from highest (evaluated first)"
 " to lowest (evaluated last) is:"
 msgstr "Operatorernas prioritet (utvärderingsordning), från högst (utvärderas först) till lägst (utvärderas sist), är:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:305
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:306
 msgid ""
 "Function calls, constants, parenthesized expressions, statement expressions,"
 " assignment expressions, field references."
 msgstr "Funktionsanrop, konstanter, parentesuttryck, satsuttryck, tilldelningsuttryck, fältreferenser."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:306
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:307
 msgid ""
 "Unary plus (``+``) and minus (``-``). These operators evaluate right to "
 "left."
 msgstr "Unärt plus (``+``) och minus (``-``). Dessa operatorer utvärderas från höger till vänster."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:308
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:309
 msgid ""
 "These and all the other arithmetic operators return integers if the "
 "expression results in a fractional part equal to zero. For example, if an "
 "expression returns ``3.0`` it is changed to ``3``."
 msgstr "Dessa och alla andra aritmetiska operatorer returnerar heltal om uttryckets bråkdel är noll. Om ett uttryck till exempel returnerar ``3.0`` ändras det till ``3``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:309
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:310
 msgid ""
 "Multiply (``*``) and divide (``/``). These operators are associative and "
 "evaluate left to right. Use parentheses if you want to change the order of "
 "evaluation."
 msgstr "Multiplikation (``*``) och division (``/``). Dessa operatorer är associativa och utvärderas från vänster till höger. Använd parenteser om du vill ändra utvärderingsordningen."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:310
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:311
 msgid ""
 "Add (``+``) and subtract (``-``). These operators are associative and "
 "evaluate left to right."
 msgstr "Addition (``+``) och subtraktion (``-``). Dessa operatorer är associativa och utvärderas från vänster till höger."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:311
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:312
 msgid ""
 "Numeric and string comparisons. These operators return ``'1'`` if the "
 "comparison succeeds, otherwise the empty string (``''``). Comparisons are "
 "not associative: ``a < b < c`` is a syntax error."
 msgstr "Jämförelser av tal och strängar. Dessa operatorer returnerar ``'1'`` om jämförelsen lyckas, annars den tomma strängen (``''``). Jämförelser är inte associativa: ``a < b < c`` är ett syntaxfel."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:312
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:313
 msgid ""
 "String concatenation (``&``). The ``&`` operator returns a string formed by "
 "concatenating the left-hand and right-hand expressions. Example: ``'aaa' & "
@@ -649,13 +656,13 @@ msgid ""
 " to right."
 msgstr "Strängsammanslagning (``&``). Operatorn ``&`` returnerar en sträng som bildas genom att slå samman uttrycken till vänster och höger. Exempel: ``'aaa' & 'bbb'`` returnerar ``'aaabbb'``. Operatorn är associativ och utvärderas från vänster till höger."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:313
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:314
 msgid ""
 "Unary logical not (``!``). This operator returns ``'1'`` if the expression "
 "is False (evaluates to the empty string), otherwise ``''``."
 msgstr "Unärt logiskt icke (``!``). Operatorn returnerar ``'1'`` om uttrycket är False (utvärderas till den tomma strängen), annars ``''``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:314
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:315
 msgid ""
 "Logical and (``&&``). This operator returns '1' if both the left-hand and "
 "right-hand expressions are True, or the empty string ``''`` if either is "
@@ -663,7 +670,7 @@ msgid ""
 "circuiting <https://chortle.ccsu.edu/java5/Notes/chap40/ch40_2.html>`_."
 msgstr "Logiskt och (``&&``). Denna operator returnerar '1' om både uttrycket till vänster och uttrycket till höger är True, eller den tomma strängen ``''`` om något av dem är False. Den är associativ, utvärderas från vänster till höger och använder `kortslutningsutvärdering <https://chortle.ccsu.edu/java5/Notes/chap40/ch40_2.html>`_."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:315
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:316
 msgid ""
 "Logical or (``||``). This operator returns ``'1'`` if either the left-hand "
 "or right-hand expression is True, or ``''`` if both are False. It is "
@@ -673,23 +680,23 @@ msgid ""
 "expressions are True."
 msgstr "Logiskt eller (``||``). Denna operator returnerar ``'1'`` om antingen uttrycket till vänster eller uttrycket till höger är True, eller ``''`` om båda är False. Den är associativ, utvärderas från vänster till höger och använder `kortslutningsutvärdering <https://chortle.ccsu.edu/java5/Notes/chap40/ch40_2.html>`_. Det är ett `inklusivt eller` som returnerar ``'1'`` om både uttrycket till vänster och uttrycket till höger är True."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:317
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:318
 msgid "**Field references**"
 msgstr "**Fältreferenser**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:319
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:320
 msgid ""
 "A ``field_reference`` evaluates to the value of the metadata field named by "
 "lookup name that follows the ``$`` or ``$$``. Using ``$`` is equivalent to "
 "using the :ref:`ff_field` function. Using ``$$`` is equivalent to using the "
 ":ref:`ff_raw_field` function. Examples::"
-msgstr "En ``field_reference`` utvärderas till värdet i metadatafältet vars söknamn följer efter ``$`` eller ``$$``. Att använda ``$`` motsvarar att använda funktionen :ref:`ff_field`. Att använda ``$$`` motsvarar att använda funktionen :ref:`ff_raw_field`. Exempel::"
+msgstr "En ``field_reference`` ger värdet i det metadatafält vars uppslagsnamn följer efter ``$`` eller ``$$``. Att använda ``$`` motsvarar att använda funktionen :ref:`ff_field`. Att använda ``$$`` motsvarar att använda funktionen :ref:`ff_raw_field`. Exempel::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:326
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:327
 msgid "**If expressions**"
 msgstr "**if-uttryck**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:328
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:329
 msgid ""
 "``If`` expressions first evaluate the ``condition``. If the ``condition`` is"
 " True (a non-empty value) then the ``expression_list`` in the ``then`` "
@@ -705,55 +712,60 @@ msgid ""
 " if no expression list was evaluated."
 msgstr "``If``-uttryck utvärderar först ``condition``. Om ``condition`` är True (ett värde som inte är tomt) utvärderas ``expression_list`` i ``then``-satsen. Om det är False utvärderas, om de finns, ``expression_list`` i ``elif``- eller ``else``-satsen. Delarna ``elif`` och ``else`` är valfria. Orden ``if``, ``then``, ``elif``, ``else`` och ``fi`` är reserverade; du kan inte använda dem som identifierarnamn. Du kan lägga in radbrytningar och blanksteg där det är lämpligt. ``condition`` är ett ``top_expression``, inte en ``expression_list``; semikolon är inte tillåtna. ``expression_lists`` är sekvenser av ``top_expressions`` avgränsade med semikolon. Ett ``if``-uttryck returnerar resultatet av det sista ``top_expression`` i den ``expression_list`` som utvärderades, eller den tomma strängen om ingen uttryckslista utvärderades."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:330
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:331
 msgid "Examples::"
 msgstr "Exempel::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:343
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:344
 msgid "Nested ``if`` example::"
 msgstr "Exempel på nästlade ``if``-uttryck::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:356
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:357
 msgid ""
 "As said above, an ``if`` produces a value. This means that all the following"
 " are equivalent::"
 msgstr "Som nämnts ovan ger ett ``if``-uttryck ett värde. Det innebär att alla följande är likvärdiga::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:362
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:363
 msgid ""
 "For example, this program returns the value of the ``series`` column if the "
 "book has a series, otherwise the value of the ``title`` column::"
 msgstr "Det här programmet returnerar till exempel värdet i kolumnen ``series`` om boken ingår i en serie, annars värdet i kolumnen ``title``::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:366
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:367
 msgid "**For expressions**"
 msgstr "**for-uttryck**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:368
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:369
 msgid ""
 "The ``for`` expression iterates over a list of values, processing them one "
 "at a time. The ``list_expression`` must evaluate either to a metadata field "
 "``lookup name`` e.g., ``tags`` or ``#genre``, or to a list of values. The "
 ":ref:`ff_range` generates a list of numbers. If the result is a valid "
 "``lookup name`` then the field's value is fetched and the separator "
-"specified for that field type is used. If the result isn't a valid lookup "
-"name then it is assumed to be a list of values. The list is assumed to be "
-"separated by commas unless the optional keyword ``separator`` is supplied, "
-"in which case the list values must be separated by the result of evaluating "
-"the ``separator_expr``. A separator cannot be used if the list is generated "
-"by ``range()``. Each value in the list is assigned to the specified variable"
-" then the ``expression_list`` is evaluated. You can use ``break`` to jump "
-"out of the loop, and ``continue`` to jump to the beginning of the loop for "
-"the next iteration."
-msgstr "Uttrycket ``for`` itererar över en lista med värden och bearbetar dem ett i taget. ``list_expression`` måste utvärderas antingen till ett ``söknamn`` för ett metadatafält, till exempel ``tags`` eller ``#genre``, eller till en lista med värden. :ref:`ff_range` genererar en lista med tal. Om resultatet är ett giltigt ``söknamn`` hämtas fältets värde och avgränsaren som anges för fälttypen används. Om resultatet inte är ett giltigt söknamn antas det vara en lista med värden. Listan antas vara kommaavgränsad om inte det valfria nyckelordet ``separator`` anges; i så fall måste listvärdena avgränsas med resultatet av utvärderingen av ``separator_expr``. En avgränsare kan inte användas om listan genereras av ``range()``. Varje värde i listan tilldelas den angivna variabeln och därefter utvärderas ``expression_list``. Du kan använda ``break`` för att lämna loopen och ``continue`` för att gå till början av loopen inför nästa iteration."
+"specified for that field type is used. For ``identifiers`` the values are "
+"the identifier types such as ``isbn``, without the identifiers themselves. "
+"Use ``$identifiers`` as the ``list_expression`` to get ``type:value`` pairs."
+" If the result isn't a valid lookup name then it is assumed to be a list of "
+"values. The list is assumed to be separated by commas unless the optional "
+"keyword ``separator`` is supplied, in which case the list values must be "
+"separated by the result of evaluating the ``separator_expr``. The "
+"``separator_expr`` is a single expression, so an expression using operators "
+"must be enclosed in parentheses, as in ``separator (':' & ':')``. A "
+"separator cannot be used if the list is generated by ``range()``. Each value"
+" in the list is assigned to the specified variable then the "
+"``expression_list`` is evaluated. You can use ``break`` to jump out of the "
+"loop, and ``continue`` to jump to the beginning of the loop for the next "
+"iteration."
+msgstr "Uttrycket ``for`` går igenom en lista med värden och bearbetar dem ett i taget. Resultatet av ``list_expression`` måste vara antingen ett ``uppslagsnamn`` för ett metadatafält, till exempel ``tags`` eller ``#genre``, eller en lista med värden. Funktionen :ref:`ff_range` genererar en lista med tal. Om resultatet är ett giltigt ``uppslagsnamn`` hämtas fältets värde och den avgränsare som angetts för fälttypen används. För ``identifiers`` får du bara typerna av identifierare, till exempel ``isbn``, utan själva identifierarna. Ange ``$identifiers`` som ``list_expression`` om du vill få par av typen ``type:value``. Om resultatet inte är ett giltigt uppslagsnamn tolkas det som en lista med värden. Listan antas vara kommaavgränsad om du inte anger det valfria nyckelordet ``separator``. Om du anger det måste värdena i listan avgränsas med resultatet av ``separator_expr``. Eftersom ``separator_expr`` ska vara ett enda uttryck måste du omge uttryck som innehåller operatorer med parenteser, som i ``separator (':' & ':')``. Du kan inte ange en avgränsare om listan genereras av ``range()``. Varje värde i listan tilldelas den angivna variabeln och därefter utvärderas ``expression_list``. Använd ``break`` för att lämna loopen och ``continue`` för att gå direkt till nästa varv."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:370
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:371
 msgid ""
 "Example: This template removes the first hierarchical name for each value in"
 " Genre (``#genre``), constructing a list with the new names::"
 msgstr "Exempel: Den här mallen tar bort det första hierarkiska namnet från varje värde i Genre (``#genre``) och skapar en lista med de nya namnen::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:380
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:381
 msgid ""
 "If the original Genre is `History.Military, Science Fiction.Alternate "
 "History, ReadMe` then the template returns `Military, Alternate History, "
@@ -761,9 +773,9 @@ msgid ""
 "in bulk -> Search & replace` with :guilabel:`Search for` set to ``template``"
 " to strip off the first level of the hierarchy and assign the resulting "
 "value to Genre."
-msgstr "Om ursprungligt Genre är `History.Military, Science Fiction.Alternate History, ReadMe` returnerar mallen `Military, Alternate History, ReadMe`. Du kan använda mallen i calibres :guilabel:`Redigera metadata i grupp -> Sök och ersätt` med :guilabel:`Sök efter` inställt på ``template`` för att ta bort hierarkins första nivå och tilldela resultatet till Genre."
+msgstr "Om det ursprungliga värdet i Genre är `History.Military, Science Fiction.Alternate History, ReadMe` returnerar mallen `Military, Alternate History, ReadMe`. Du kan använda mallen i calibres :guilabel:`Redigera metadata i grupp -> Sök och ersätt` med :guilabel:`Sök efter` inställt på ``template`` för att ta bort hierarkins första nivå och tilldela resultatet till Genre."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:383
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:384
 msgid ""
 "Note: the last line in the template, ``new_tags``, isn't strictly necessary "
 "in this case because ``for`` returns the value of the last top_expression in"
@@ -772,46 +784,55 @@ msgid ""
 "``new_tags``."
 msgstr "Observera: den sista raden i mallen, ``new_tags``, är egentligen inte nödvändig i det här fallet, eftersom ``for`` returnerar värdet för den sista top_expression i uttryckslistan. Värdet av en tilldelning är värdet av dess uttryck, så värdet för ``for``-satsen är det som tilldelades ``new_tags``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:385
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:386
 msgid "**with expressions**"
 msgstr "**with-uttryck**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:387
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:388
 msgid "The ``with`` expression:"
 msgstr "Uttrycket ``with``:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:389
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:390
 msgid ""
 "changes the current book to the book with calibre book id (an integer) "
 "produced by evaluating the ``top_expression``."
 msgstr "byter den aktuella boken till boken med det calibre-bok-ID (ett heltal) som fås genom att utvärdera ``top_expression``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:390
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:391
 msgid "runs the ``expression_list``."
 msgstr "kör ``expression_list``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:391
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:392
 msgid "then resets the current book back to what it was."
 msgstr "återställer sedan den aktuella boken till den ursprungliga."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:393
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:394
 msgid ""
 "The ``with`` expression returns the result of the last ``top_expression`` in"
 " the evaluated ``expression_list``, or the empty string if no expression "
 "list was evaluated."
 msgstr "Uttrycket ``with`` returnerar resultatet av det sista ``top_expression`` i den ``expression_list`` som utvärderades, eller den tomma strängen om ingen uttryckslista utvärderades."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:396
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:397
+msgid ""
+"The ``with`` expression does not check that a book with the id exists. If it"
+" doesn't, the ``expression_list`` is still evaluated and the fields have "
+"default values, for example the title is ``Unknown``. If the id might refer "
+"to a deleted book, check that it exists first, for example with "
+"``book_count('id:' & id, 0)``."
+msgstr "Uttrycket ``with`` kontrollerar inte om det finns en bok med det angivna ID:t. Även om boken saknas utvärderas ``expression_list`` och fälten får sina standardvärden. Titeln blir till exempel ``Unknown`` (”Okänd” på svenska). Om ID:t kan avse en borttagen bok bör du först kontrollera att boken finns, till exempel med ``book_count('id:' & id, 0)``."
+
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:401
 msgid ""
 "For example, this template returns a list of the titles of each book "
 "selected in the GUI::"
 msgstr "Den här mallen returnerar till exempel en lista med titlarna på alla böcker som är markerade i det grafiska gränssnittet::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:408
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:413
 msgid "**Return stmt**"
 msgstr "**return-sats**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:410
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:415
 msgid ""
 "Return the value of the ``expression``. If executed in a function then it "
 "returns the value of the expression to the caller. If executed in the "
@@ -819,11 +840,11 @@ msgid ""
 "the value of the expression and exits the template."
 msgstr "Returnera värdet för ``expression``. Om satsen körs i en funktion returneras uttryckets värde till anroparen. Om den körs i det yttersta sammanhanget (mallen) anges mallens värde till uttryckets värde och mallen avslutas."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:412
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:417
 msgid "**Function definition**"
 msgstr "**Funktionsdefinition**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:414
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:419
 msgid ""
 "If you have repeated code in a template then you can put that code into a "
 "local function. The ``def`` keyword starts the definition. It is followed by"
@@ -831,48 +852,49 @@ msgid ""
 "function definition ends with the ``fed`` keyword."
 msgstr "Om du har upprepad kod i en mall kan du placera koden i en lokal funktion. Nyckelordet ``def`` inleder definitionen. Därefter följer funktionsnamnet, argumentlistan och sedan funktionens kod. Funktionsdefinitionen avslutas med nyckelordet ``fed``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:416
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:421
 msgid ""
 "Arguments are positional. When a function is called the supplied arguments "
 "are matched left to right against the defined parameters, with the value of "
 "the argument assigned to the parameter. It is an error to provide more "
 "arguments than defined parameters. Parameters can have default values, such "
-"as ``a = 25``. If an argument is not supplied for that parameter then the "
-"default value is used, otherwise the parameter is set to the empty string."
-msgstr "Argument är positionsberoende. När en funktion anropas matchas de angivna argumenten från vänster till höger mot de definierade parametrarna, och argumentets värde tilldelas parametern. Det är ett fel att ange fler argument än det finns definierade parametrar. Parametrar kan ha standardvärden, till exempel ``a = 25``. Om inget argument anges för parametern används standardvärdet. Om det inte finns något standardvärde sätts parametern till den tomma strängen."
+"as ``a = 25``. If an argument is not supplied for a parameter then the "
+"parameter is set to its default value, or to the empty string if it has no "
+"default value."
+msgstr "Argumentens ordning har betydelse. När en funktion anropas tilldelas parametrarna argumentens värden i tur och ordning från vänster till höger. Det är ett fel att ange fler argument än det finns definierade parametrar. Parametrar kan ha standardvärden, till exempel ``a = 25``. Om inget argument anges för en parameter får den sitt standardvärde. Saknas ett standardvärde får parametern en tom sträng som värde."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:418
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:423
 msgid "The ``return`` statement can be used in a local function."
 msgstr "Satsen ``return`` kan användas i en lokal funktion."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:420
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:425
 msgid "A function must be defined before it can be used."
 msgstr "En funktion måste definieras innan den kan användas."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:422
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:427
 msgid ""
 "Example: This template computes an approximate duration in years, months, "
 "and days from a number of days. The function ``to_plural()`` formats the "
 "computed values. Note that the example also uses the ``&`` operator::"
 msgstr "Exempel: Den här mallen beräknar en ungefärlig tidslängd i år, månader och dagar från ett antal dagar. Funktionen ``to_plural()`` formaterar de beräknade värdena. Observera att exemplet även använder operatorn ``&``::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:437
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:442
 msgid "**Relational operators**"
 msgstr "**Relationsoperatorer**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:439
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:444
 msgid ""
 "Relational operators return ``'1'`` if the comparison is true, otherwise the"
 " empty string (``''``)."
 msgstr "Relationsoperatorer returnerar ``'1'`` om jämförelsen är sann, annars den tomma strängen (``''``)."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:441
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:446
 msgid ""
 "There are two forms of relational operators: string comparisons and numeric "
 "comparisons."
 msgstr "Det finns två typer av relationsoperatorer: strängjämförelser och numeriska jämförelser."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:443
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:448
 msgid ""
 "String comparisons do case-insensitive string comparison using lexical "
 "order. The supported string comparison operators are ``==``, ``!=``, ``<``, "
@@ -883,7 +905,7 @@ msgid ""
 "right hand expression. The regular expressions are case-insensitive."
 msgstr "Strängjämförelser gör skiftlägesokänsliga jämförelser enligt lexikografisk ordning. De strängjämförelseoperatorer som stöds är ``==``, ``!=``, ``<``, ``<=``, ``>``, ``>=``, ``in``, ``inlist`` och ``inlist_field``. För operatorerna ``in``, ``inlist`` och ``inlist_field`` tolkas resultatet av uttrycket till vänster som ett mönster för reguljära uttryck. De är sanna om det reguljära uttrycket till vänster matchar värdet i uttrycket till höger. De reguljära uttrycken är skiftlägesokänsliga."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:446
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:451
 msgid ""
 "The ``inlist`` operator is true if the left hand regular expression matches "
 "any one of the items in the right hand list where the items in the list are "
@@ -897,7 +919,7 @@ msgid ""
 "``inlist`` because no string conversions or list constructions are done."
 msgstr "Operatorn ``inlist`` är sann om det reguljära uttrycket till vänster matchar något av objekten i listan till höger, där objekten är kommaavgränsade. Operatorn ``inlist_field`` är sann om det reguljära uttrycket till vänster matchar något av objekten i fältet (kolumnen) vars namn anges av uttrycket till höger, med den avgränsare som är definierad för fältet. Observera att ``inlist_field`` kräver att uttrycket till höger utvärderas till ett fältnamn, medan ``inlist`` kräver att uttrycket till höger utvärderas till en sträng med en kommaavgränsad lista. På grund av denna skillnad är ``inlist_field`` avsevärt snabbare än ``inlist``, eftersom inga strängkonverteringar eller listkonstruktioner görs."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:448
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:453
 msgid ""
 "The numeric comparison operators are ``==#``, ``!=#``, ``<#``, ``<=#``, "
 "``>#``, ``>=#``. The left and right expressions must evaluate to numeric "
@@ -905,24 +927,24 @@ msgid ""
 " and the empty string evaluate to the value zero."
 msgstr "De numeriska jämförelseoperatorerna är ``==#``, ``!=#``, ``<#``, ``<=#``, ``>#`` och ``>=#``. Uttrycken till vänster och höger måste utvärderas till numeriska värden med två undantag: både strängvärdet \"None\" (odefinierat fält) och den tomma strängen utvärderas till värdet noll."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:450
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:455
 msgid "Examples:"
 msgstr "Exempel:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:452
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:457
 msgid ""
 "``program: field('series') == 'foo'`` returns ``'1'`` if the book's series "
 "is `foo`, otherwise ``''``."
 msgstr "``program: field('series') == 'foo'`` returnerar ``'1'`` om bokens serie är `foo`, annars ``''``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:453
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:458
 msgid ""
 "``program: 'f.o' in field('series')`` returns ``'1'`` if the book's series "
 "matches the regular expression ``f.o`` (e.g., `foo`, `Off Onyx`, etc.), "
 "otherwise ``''``."
 msgstr "``program: 'f.o' in field('series')`` returnerar ``'1'`` om bokens serie matchar det reguljära uttrycket ``f.o`` (till exempel `foo`, `Off Onyx` och så vidare), annars ``''``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:454
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:459
 msgid ""
 "``program: 'science' inlist $#genre`` returns ``'1'`` if any of the values "
 "retrieved from the book's genres match the regular expression ``science``, "
@@ -930,7 +952,7 @@ msgid ""
 "``''``."
 msgstr "``program: 'science' inlist $#genre`` returnerar ``'1'`` om något av värdena som hämtas från bokens genrer matchar det reguljära uttrycket ``science``, till exempel `Science`, `History of Science` eller `Science Fiction`, annars ``''``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:455
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:460
 msgid ""
 "``program: '^science$' inlist $#genre`` returns ``'1'`` if any of the book's"
 " genres exactly match the regular expression ``^science$``, e.g., `Science`,"
@@ -938,21 +960,21 @@ msgid ""
 "don't match."
 msgstr "``program: '^science$' inlist $#genre`` returnerar ``'1'`` om någon av bokens genrer exakt matchar det reguljära uttrycket ``^science$``, till exempel `Science`, annars ``''``. Genrerna `History of Science` och `Science Fiction` matchar inte."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:456
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:461
 msgid ""
 "``program: 'asimov' inlist $authors`` returns ``'1'`` if any author matches "
 "the regular expression ``asimov``, e.g., `Asimov, Isaac` or `Isaac Asimov`, "
 "otherwise ``''``."
 msgstr "``program: 'asimov' inlist $authors`` returnerar ``'1'`` om någon författare matchar det reguljära uttrycket ``asimov``, till exempel `Asimov, Isaac` eller `Isaac Asimov`, annars ``''``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:457
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:462
 msgid ""
 "``program: 'asimov' inlist_field 'authors'`` returns ``'1'`` if any author "
 "matches the regular expression ``asimov``, e.g., `Asimov, Isaac` or `Isaac "
 "Asimov`, otherwise ``''``."
 msgstr "``program: 'asimov' inlist_field 'authors'`` returnerar ``'1'`` om någon författare matchar det reguljära uttrycket ``asimov``, till exempel `Asimov, Isaac` eller `Isaac Asimov`, annars ``''``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:458
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:463
 msgid ""
 "``program: 'asimov$' inlist_field 'authors'`` returns ``'1'`` if any author "
 "matches the regular expression ``asimov$``, e.g., `Isaac Asimov`, otherwise "
@@ -960,63 +982,63 @@ msgid ""
 "regular expression."
 msgstr "``program: 'asimov$' inlist_field 'authors'`` returnerar ``'1'`` om någon författare matchar det reguljära uttrycket ``asimov$``, till exempel `Isaac Asimov`, annars ``''``. Det matchar inte `Asimov, Isaac` på grund av ankaret ``$`` i det reguljära uttrycket."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:459
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:464
 msgid ""
 "``program: if field('series') != 'foo' then 'bar' else 'mumble' fi`` returns"
 " ``'bar'`` if the book's series is not `foo`. Otherwise it returns "
 "``'mumble'``."
 msgstr "``program: if field('series') != 'foo' then 'bar' else 'mumble' fi`` returnerar ``'bar'`` om bokens serie inte är `foo`. Annars returneras ``'mumble'``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:460
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:465
 msgid ""
 "``program: if field('series') == 'foo' || field('series') == '1632' then "
 "'yes' else 'no' fi`` returns ``'yes'`` if series is either `foo` or `1632`, "
 "otherwise ``'no'``."
 msgstr "``program: if field('series') == 'foo' || field('series') == '1632' then 'yes' else 'no' fi`` returnerar ``'yes'`` om serien är antingen `foo` eller `1632`, annars ``'no'``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:461
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:466
 msgid ""
 "``program: if '^(foo|1632)$' in field('series') then 'yes' else 'no' fi`` "
 "returns ``'yes'`` if series is either `foo` or `1632`, otherwise ``'no'``."
 msgstr "``program: if '^(foo|1632)$' in field('series') then 'yes' else 'no' fi`` returnerar ``'yes'`` om serien är antingen `foo` eller `1632`, annars ``'no'``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:462
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:467
 msgid ""
 "``program: if 11 > 2 then 'yes' else 'no' fi`` returns ``'no'`` because the "
 "``>`` operator does a lexical comparison."
 msgstr "``program: if 11 > 2 then 'yes' else 'no' fi`` returnerar ``'no'`` eftersom operatorn ``>`` gör en lexikografisk jämförelse."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:463
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:468
 msgid ""
 "``program: if 11 ># 2 then 'yes' else 'no' fi`` returns ``'yes'`` because "
 "the ``>#`` operator does a numeric comparison."
 msgstr "``program: if 11 ># 2 then 'yes' else 'no' fi`` returnerar ``'yes'`` eftersom operatorn ``>#`` gör en numerisk jämförelse."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:465
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:470
 msgid "**Functions in General Program Mode**"
 msgstr "**Funktioner i allmänt programläge**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:467
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:472
 msgid ""
 "See :ref:`template_functions_reference` for the list of functions built into"
 " the template language."
 msgstr "En lista över funktionerna som är inbyggda i mallspråket finns i :ref:`template_functions_reference`."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:471
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:476
 msgid ""
 "As opposed to :ref:`Single Function Mode <single_mode>`, in General Program "
 "Mode you must specify the first parameter ``value``."
 msgstr "Till skillnad från :ref:`enkelt funktionsläge <single_mode>` måste du i allmänt programläge ange den första parametern ``value``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:472
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:477
 msgid "All parameters are expression_lists (see the grammar above)."
 msgstr "Alla parametrar är expression_lists (se grammatiken ovan)."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:477
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:482
 msgid "More complex programs in template expressions - Template Program Mode"
 msgstr "Mer komplexa program i malluttryck – mallprogramläge"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:479
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:484
 msgid ""
 "`Template Program Mode` (`TPM`) is a blend of :ref:`General Program Mode "
 "<general_mode>` and :ref:`Single Function Mode <single_mode>`. `TPM` differs"
@@ -1028,7 +1050,7 @@ msgid ""
 " Program Mode expression list."
 msgstr "`Mallprogramläge` (`TPM`) är en blandning av :ref:`Allmänt programläge <general_mode>` och :ref:`Enkelt funktionsläge <single_mode>`. `TPM` skiljer sig från enkelt funktionsläge genom att det tillåter malluttryck som refererar till andra metadatafält, använder nästlade funktioner, ändrar variabler och utför aritmetik. Det skiljer sig från `Allmänt programläge` genom att mallen omges av tecknen ``{`` och ``}`` och inte börjar med ordet ``program:``. Programdelen av mallen är en uttryckslista i allmänt programläge."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:482
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:487
 msgid ""
 "Example: assume you want a template to show the series for a book if it has "
 "one, otherwise show the value of a custom field #genre. You cannot do this "
@@ -1037,44 +1059,44 @@ msgid ""
 "you can, as the following expression demonstrates::"
 msgstr "Exempel: anta att du vill att en mall ska visa en boks serie om den har en, annars värdet i det anpassade fältet #genre. Detta går inte i :ref:`enkelt funktionsläge <single_mode>` eftersom du inte kan referera till ett annat metadatafält inifrån ett malluttryck. I `TPM` går det, vilket följande uttryck visar::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:487
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:492
 msgid "The example shows several things:"
 msgstr "Exemplet visar flera saker:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:489
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:494
 msgid ""
 "`TPM` is used if the expression begins with ``:'`` and ends with ``'}``. "
 "Anything else is assumed to be in :ref:`Single Function Mode <single_mode>`."
 msgstr "`TPM` används om uttrycket börjar med ``:'`` och slutar med ``'}``. Allt annat antas vara i :ref:`enkelt funktionsläge <single_mode>`."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:491
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:496
 msgid ""
 "If the template contains a prefix and suffix, the expression ends with "
 "``'|`` where the ``|`` is the delimiter for the prefix. Example::"
 msgstr "Om mallen innehåller ett prefix och ett suffix slutar uttrycket med ``'|``, där ``|`` avgränsar prefixet. Exempel::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:495
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:500
 msgid ""
 "Functions must be given all their arguments. For example, the standard "
 "built-in functions must be given the initial parameter ``value``."
 msgstr "Funktioner måste få alla sina argument. De inbyggda standardfunktionerna måste till exempel få den inledande parametern ``value``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:496
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:501
 msgid ""
 "The variable ``$`` is usable as the ``value`` argument and stands for the "
 "value of the field named in the template, ``series`` in this case."
 msgstr "Variabeln ``$`` kan användas som argumentet ``value`` och står för värdet i fältet som anges i mallen, i det här fallet ``series``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:497
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:502
 msgid "white space is ignored and can be used anywhere within the expression."
 msgstr "blanksteg ignoreras och kan användas var som helst i uttrycket."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:498
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:503
 msgid ""
 "constant strings are enclosed in matching quotes, either ``'`` or ``\"``."
 msgstr "konstanta strängar omges av matchande citattecken, antingen ``'`` eller ``\"``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:500
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:505
 msgid ""
 "In `TPM`, using ``{`` and ``}`` characters in string literals can lead to "
 "errors or unexpected results because they confuse the template processor. It"
@@ -1084,11 +1106,11 @@ msgid ""
 "should use `General Program Mode`."
 msgstr "I `TPM` kan tecknen ``{`` och ``}`` i strängliteraler orsaka fel eller oväntade resultat, eftersom de förvirrar mallprocessorn. Den försöker tolka dem som gränser för malluttryck, inte som tecken. I vissa, men inte alla, fall kan du ersätta ``{`` med ``[[`` och ``}`` med `]]`. Råd: om programmet innehåller tecknen ``{`` och ``}`` bör du använda `Allmänt programläge`."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:505
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:510
 msgid "Python Template Mode"
 msgstr "Python-malläge"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:507
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:512
 msgid ""
 "Python Template Mode (PTM) lets you write templates using native Python and "
 "the `calibre API <https://manual.calibre-ebook.com/develop.html#api-"
@@ -1098,25 +1120,25 @@ msgid ""
 "know how to write code in Python using the calibre API."
 msgstr "Python-malläge (PTM) låter dig skriva mallar med vanlig Python och `calibre-API:et <https://manual.calibre-ebook.com/develop.html#api-documentation-for-various-parts-of-calibre>`_. Databas-API:et är sannolikt mest användbart; en utförligare genomgång ligger utanför den här manualens omfattning. PTM-mallar är snabbare och kan utföra mer komplicerade åtgärder, men du måste kunna skriva Python-kod som använder calibre-API:et."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:509
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:514
 msgid "A PTM template begins with:"
 msgstr "En PTM-mall börjar med:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:527
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:532
 msgid ""
 "You can add the above text to your template using the context menu, usually "
 "accessed with a right click. The comments are not significant and can be "
 "removed. You must use python indenting."
 msgstr "Du kan lägga till texten ovan i mallen med snabbmenyn, som vanligtvis öppnas med ett högerklick. Kommentarerna saknar betydelse och kan tas bort. Du måste använda indrag enligt Python-syntax."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:529
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:534
 msgid ""
 "The context object supports ``str(context)`` that returns a string of the "
 "context's contents, and ``context.attributes`` that returns a list of the "
 "attribute names in the context."
 msgstr "Kontextobjektet stöder ``str(context)``, som returnerar en sträng med kontextens innehåll, och ``context.attributes``, som returnerar en lista med namnen på kontextens attribut."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:531
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:536
 msgid ""
 "The ``context.funcs`` attribute allows calling Built-in and User template "
 "functions, and Stored GPM/Python templates, so that you can execute them "
@@ -1125,7 +1147,7 @@ msgid ""
 "name. Examples:"
 msgstr "Attributet ``context.funcs`` gör det möjligt att anropa inbyggda och användardefinierade mallfunktioner samt lagrade GPM-/Python-mallar, så att du kan köra dem direkt i koden. Funktionerna hämtas med sina namn. Om namnet krockar med ett Python-nyckelord lägger du till ett understreck i slutet av namnet. Exempel:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:538
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:543
 msgid ""
 "Here is an example of a PTM template that produces a list of all the authors"
 " for a series. The list is stored in a `Column built from other columns, "
@@ -1135,87 +1157,87 @@ msgid ""
 "To satisfy that requirement the template converts commas in author names to "
 "semicolons then builds a comma-separated list of authors. The authors are "
 "then sorted, which is why the template uses author_sort."
-msgstr "Följande är ett exempel på en PTM-mall som skapar en lista över alla författare i en serie. Listan lagras i en `Kolumn byggd från andra kolumner, fungerar som taggar`. Den visas i :guilabel:`Bokdetaljer` och alternativet :guilabel:`på separata rader` är markerat (under :guilabel:`Inställningar -> Utseende och känsla -> Bokdetaljer`). Det alternativet kräver att listan är kommaavgränsad. För att uppfylla kravet omvandlar mallen kommatecken i författarnamn till semikolon och bygger sedan en kommaavgränsad lista över författare. Författarna sorteras därefter, vilket är anledningen till att mallen använder author_sort."
+msgstr "Följande är ett exempel på en PTM-mall som skapar en lista över alla författare i en serie. Listan lagras i en kolumn av typen `Kolumn som bygger på andra kolumner och fungerar som taggar`. Den visas i :guilabel:`Bokdetaljer` och kolumnen är markerad i listan :guilabel:`Kategorier på separata rader` under :guilabel:`Inställningar->Utseende & känsla->Bokdetaljer`. Det alternativet kräver att listan är kommaavgränsad. För att uppfylla kravet omvandlar mallen kommatecken i författarnamn till semikolon och bygger sedan en kommaavgränsad lista över författare. Författarna sorteras därefter, vilket är anledningen till att mallen använder author_sort."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:559
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:565
 msgid "The output in :guilabel:`Book details` looks like this:"
 msgstr "Utmatningen i :guilabel:`Bokdetaljer` ser ut så här:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:561
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:567
 msgid "E-book conversion dialog"
 msgstr "Dialogruta för konvertering av e-bok"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:569
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:575
 msgid "Templates and URLs"
 msgstr "Mallar och URL:er"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:571
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:577
 msgid "You can use templates to construct URLs. Two cases are described here:"
 msgstr "Du kan använda mallar för att skapa URL:er. Två fall beskrivs här:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:573
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:579
 msgid "Custom column :guilabel:`Book details` search URLs"
 msgstr "Sök-URL:er för anpassade kolumner i :guilabel:`Bokdetaljer`"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:574
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:580
 msgid "The calibre URL scheme"
 msgstr "calibres URL-schema"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:576
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:582
 msgid "**Custom column book details search URLs**"
 msgstr "**Sök-URL:er för anpassade kolumner i Bokdetaljer**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:578
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:584
 msgid ""
 "When you create a custom column you can provide a URL to be used in "
 ":guilabel:`Book details` using a template. For example, if you have a custom"
 " column for `Translators` you can define a URL to take you to a site for "
 "translators. Book details search URLs can be provided for `Text`, "
 "`Enumerated`, `Series`, and `Column built from other column` column types."
-msgstr "När du skapar en anpassad kolumn kan du med hjälp av en mall ange en URL som ska användas i :guilabel:`Bokdetaljer`. Om du till exempel har en anpassad kolumn för `Översättare` kan du ange en URL som leder till en webbplats om översättare. Sök-URL:er i Bokdetaljer kan anges för kolumntyperna `Text`, `Uppräkning`, `Serie` och `Kolumn byggd från annan kolumn`."
+msgstr "När du skapar en anpassad kolumn kan du med hjälp av en mall ange en URL som ska användas i :guilabel:`Bokdetaljer`. Om du till exempel har en anpassad kolumn för `Översättare` kan du ange en URL som leder till en webbplats om översättare. Sök-URL:er i Bokdetaljer kan anges för kolumntyperna `Text`, `Uppräkning`, `Serie` och `Kolumn som bygger på andra kolumner`."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:580
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:586
 msgid ""
 "When an item with a `search template` is clicked in :guilabel:`Book details`"
 " the template is evaluated. It is provided the normal book metadata. It is "
 "also provided three additional fields:"
 msgstr "När du klickar på ett objekt som har en `sökmall` i :guilabel:`Bokdetaljer` utvärderas mallen. Den får bokens vanliga metadata och dessutom tre extra fält:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:582
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:588
 msgid "``item_value``: the value of the clicked item."
 msgstr "``item_value``: värdet för det klickade objektet."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:583
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:589
 msgid ""
 "``item_value_quoted``: the value of clicked item, URL-encoded. Special "
 "characters are escaped to make them valid in URLs and spaces are replaced by"
 " ``'+'`` (plus) signs."
 msgstr "``item_value_quoted``: värdet för det klickade objektet, URL-kodat. Specialtecken kodas så att de är giltiga i URL:er och blanksteg ersätts med ``'+'`` (plustecken)."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:584
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:590
 msgid ""
 "``item_value_no_plus``: the value of clicked item, URL-encoded. Special "
 "characters are escaped to make them valid in URLs and spaces are replaced by"
 " the ``%20``, not plus."
 msgstr "``item_value_no_plus``: värdet för det klickade objektet, URL-kodat. Specialtecken kodas så att de är giltiga i URL:er och blanksteg ersätts med ``%20``, inte med plustecken."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:586
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:592
 msgid ""
 "There are several ways to construct the URL. The following use Wikipedia as "
 "an example."
 msgstr "Det finns flera sätt att skapa URL:en. I följande exempel används Wikipedia."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:588
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:594
 msgid "The simplest is a basic template::"
 msgstr "Det enklaste är en grundläggande mall::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:592
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:598
 msgid ""
 "In some cases you might want to do more processing. There are four template "
 "functions you can use, depending on the complexity of the processing."
 msgstr "I vissa fall kanske du vill göra mer bearbetning. Det finns fyra mallfunktioner som du kan använda beroende på hur komplex bearbetningen är."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:599
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:605
 msgid ""
 "For example, assume you have a custom column `Translators` "
 "(``#translators``) where the names are `Last name, First name`. You might "
@@ -1223,41 +1245,41 @@ msgid ""
 "You can use the :ref:`ff_make_url` function to do this::"
 msgstr "Anta till exempel att du har en anpassad kolumn `Översättare` (``#translators``) där namnen har formen `Efternamn, Förnamn`. Du kan behöva omvandla namnet till `Förnamn Efternamn` när URL:en skapas. Du kan använda funktionen :ref:`ff_make_url` för detta::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:603
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:609
 msgid ""
 "If we assume that the translator's name is `Boy-Żeleński, Tadeusz` then the "
 "above template produces the link::"
 msgstr "Om vi antar att översättarens namn är `Boy-Żeleński, Tadeusz` skapar mallen ovan länken::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:607
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:613
 msgid ""
 "Note that the person's first name is now first, the space is now a plus, and"
 " that the non-English characters in the last name are URL-encoded."
 msgstr "Observera att personens förnamn nu står först, att blanksteget har blivit ett plustecken och att de icke-engelska tecknen i efternamnet är URL-kodade."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:609
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:615
 msgid ""
 "The functions :ref:`ff_make_url_extended`, :ref:`ff_query_string`, and "
 ":ref:`ff_encode_for_url` might be useful depending upon any additional "
 "processing complexity."
 msgstr "Funktionerna :ref:`ff_make_url_extended`, :ref:`ff_query_string` och :ref:`ff_encode_for_url` kan vara användbara beroende på hur komplicerad den ytterligare bearbetningen är."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:611
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:617
 msgid "**The calibre URL scheme**"
 msgstr "**calibres URL-schema**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:613
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:619
 msgid ""
 "Calibre supports several different URLs to navigate your calibre libraries. "
 "This section shows how to use templates to construct some of the URLs. See "
 ":doc:`url_scheme` for details on the URLs available."
 msgstr "calibre stöder flera olika URL:er för att navigera i dina calibre-bibliotek. Det här avsnittet visar hur mallar används för att skapa några av URL:erna. Information om tillgängliga URL:er finns i :doc:`url_scheme`."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:616
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:622
 msgid "Switch to a specific library. The syntax of this URL is::"
 msgstr "Byt till ett visst bibliotek. URL:ens syntax är::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:620
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:626
 msgid ""
 "``Library_Name`` must be replaced with the name of the calibre library you "
 "wish to open. The library name is shown in the title bar of the window. It "
@@ -1268,40 +1290,40 @@ msgid ""
 ":ref:`ff_to_hex` function, as in the following example::"
 msgstr "``Library_Name`` måste ersättas med namnet på det calibre-bibliotek du vill öppna. Biblioteksnamnet visas i fönstrets namnlist. Det är ett enkelt namn, inte sökvägen till biblioteket. Du måste skriva det exakt som det visas i namnlisten, inklusive skiftläge. Tecknet ``_`` (understreck) står för det aktuella biblioteket. Om namnet innehåller blanksteg eller specialtecken måste det hexkodas med funktionen :ref:`ff_to_hex`, som i följande exempel::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:628
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:634
 msgid "The template generates the URL::"
 msgstr "Mallen genererar URL:en::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:632
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:638
 msgid ""
 "You can replace the ``current_library_name()`` function with the actual name"
 " of the library, as in::"
 msgstr "Du kan ersätta funktionen ``current_library_name()`` med bibliotekets faktiska namn, som i::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:636
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:642
 msgid ""
 "Links to show books. These links select a book in the calibre library. The "
 "syntax for this URL is::"
 msgstr "Länkar för att visa böcker. Dessa länkar markerar en bok i calibre-biblioteket. URL:ens syntax är::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:640
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:646
 msgid ""
 "The ``book id`` is the numeric calibre id for the book, available to "
 "templates as ``$id``. As above, the library name might need to be hex "
 "encoded. Here is an example::"
 msgstr "``book id`` är bokens numeriska calibre-ID och är tillgängligt för mallar som ``$id``. Som ovan kan biblioteksnamnet behöva hexkodas. Här är ett exempel::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:645
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:651
 msgid "It produces the URL::"
 msgstr "Det ger URL:en::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:649
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:655
 msgid ""
 "Searching for books. These links search for books in the specified calibre "
 "library. The syntax for this URL is::"
 msgstr "Söka efter böcker. Dessa länkar söker efter böcker i det angivna calibre-biblioteket. URL:ens syntax är::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:654
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:660
 msgid ""
 "where `query` is any valid calibre search expression. You must hex encode "
 "any query containing spaces or special characters, which generally means all"
@@ -1310,38 +1332,38 @@ msgid ""
 "constructs a search URL for that expression::"
 msgstr "där `query` är ett giltigt calibre-sökuttryck. Du måste hexkoda alla frågor som innehåller blanksteg eller specialtecken, vilket i praktiken innebär de flesta. Calibre-sökuttrycket för att söka efter en hierarkisk tagg som börjar med 'AA' är till exempel ``tags:\"=.AA\"``. Den här mallen skapar en sök-URL för uttrycket::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:660
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:666
 msgid "The resulting URL is::"
 msgstr "Den resulterande URL:en är::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:664
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:670
 msgid ""
 "Here is an example of the same URL built using the "
-":ref:``ff_make_url_extended`` function instead of :ref:`ff_strcat`::"
-msgstr "Här är ett exempel på samma URL skapad med funktionen :ref:`ff_make_url_extended` i stället för :ref:`ff_strcat`::"
+":ref:`ff_make_url_extended` function instead of :ref:`ff_strcat`::"
+msgstr "Här är ett exempel på hur samma URL kan byggas med funktionen :ref:`ff_make_url_extended` i stället för :ref:`ff_strcat`::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:669
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:675
 msgid ""
 "Open a book details window on a book in some library. The syntax for this "
 "URL is::"
 msgstr "Öppna ett bokdetaljfönster för en bok i ett bibliotek. URL:ens syntax är::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:673
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:679
 msgid "An example template is::"
 msgstr "En exempelmall är::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:677
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:694
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:683
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:700
 msgid "which produces the URL::"
 msgstr "vilket ger URL:en::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:681
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:687
 msgid ""
 "Open the notes associated with an author/series/etc. The syntax of the URL "
 "is::"
 msgstr "Öppna anteckningarna som är kopplade till en författare, serie och så vidare. URL:ens syntax är::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:686
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:692
 msgid ""
 "``Field_Name`` is the lookup name of the field. If the field is a custom "
 "column then replace the ``#`` character with an underscore (``_``). "
@@ -1350,13 +1372,13 @@ msgid ""
 "normally use the second form, ``Hex_Encoded_Item_Name``. Here is a sample "
 "template that opens the note for the person ``Boy-Żeleński, Tadeusz`` in the"
 " field ``#authtest``::"
-msgstr "``Field_Name`` är fältets söknamn. Om fältet är en anpassad kolumn ersätter du tecknet ``#`` med ett understreck (``_``). ``Item_Id`` är det interna numeriska ID:t för värdet i fältet. Det finns ingen mallfunktion som returnerar ``Item_Id``, så mallar använder normalt den andra formen, ``Hex_Encoded_Item_Name``. Här är en exempelmall som öppnar anteckningen för personen ``Boy-Żeleński, Tadeusz`` i fältet ``#authtest``::"
+msgstr "``Field_Name`` är fältets uppslagsnamn. Om fältet är en anpassad kolumn ersätter du tecknet ``#`` med ett understreck (``_``). ``Item_Id`` är det interna numeriska ID:t för värdet i fältet. Det finns ingen mallfunktion som returnerar ``Item_Id``, så mallar använder normalt den andra formen, ``Hex_Encoded_Item_Name``. Här är en exempelmall som öppnar anteckningen för personen ``Boy-Żeleński, Tadeusz`` i fältet ``#authtest``::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:700
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:706
 msgid "Stored templates"
 msgstr "Lagrade mallar"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:702
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:708
 msgid ""
 "Both :ref:`General Program Mode <general_mode>` and :ref:`Python Template "
 "Mode <python_mode>` support saving templates and calling those templates "
@@ -1368,24 +1390,24 @@ msgid ""
 "template is named ``foo``:"
 msgstr "Både :ref:`Allmänt programläge <general_mode>` och :ref:`Python-malläge <python_mode>` stöder att mallar sparas och anropas från en annan mall, ungefär som lagrade funktioner. Du sparar mallar via :guilabel:`Inställningar -> Avancerat -> Mallfunktioner`. Mer information finns i dialogrutan. Du anropar en mall på samma sätt som en funktion och kan ange positionsargument. Ett argument kan vara vilket uttryck som helst. Exempel på hur en mall anropas, om den lagrade mallen heter ``foo``:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:704
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:710
 msgid "``foo()`` -- call the template passing no arguments."
 msgstr "``foo()`` – anropa mallen utan argument."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:705
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:711
 msgid ""
 "``foo(a, b)`` call the template passing the values of the two variables "
 "``a`` and ``b``."
 msgstr "``foo(a, b)`` – anropa mallen och skicka värdena för de två variablerna ``a`` och ``b``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:706
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:712
 msgid ""
 "``foo(if field('series') then field('series_index') else 0 fi)`` -- if the "
 "book has a ``series`` then pass the ``series_index``, otherwise pass the "
 "value ``0``."
 msgstr "``foo(if field('series') then field('series_index') else 0 fi)`` – om boken har en ``series`` skickas ``series_index``, annars skickas värdet ``0``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:708
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:714
 msgid ""
 "In GPM you retrieve the arguments passed in the call to the stored template "
 "using the ``arguments`` function. It both declares and initializes local "
@@ -1398,31 +1420,31 @@ msgid ""
 "``alternate``::"
 msgstr "I GPM hämtar du argumenten som skickades i anropet till den lagrade mallen med funktionen ``arguments``. Den både deklarerar och initierar lokala variabler, det vill säga parametrar. Variablerna är positionsberoende; de får värdet för parametern som anges på motsvarande position i anropet. Om motsvarande parameter inte anges i anropet tilldelar ``arguments`` variabeln det angivna standardvärdet. Om det inte finns något standardvärde sätts variabeln till den tomma strängen. Följande ``arguments``-funktion deklarerar till exempel två variabler, ``key`` och ``alternate``::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:712
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:718
 msgid "Examples, again assuming the stored template is named ``foo``:"
 msgstr "Exempel, fortfarande med antagandet att den lagrade mallen heter ``foo``:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:714
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:720
 msgid ""
 "``foo('#myseries')`` -- argument ``key`` is assigned the value "
 "``'myseries'`` and the argument ``alternate`` is assigned the default value "
 "``'series'``."
 msgstr "``foo('#myseries')`` – argumentet ``key`` tilldelas värdet ``'myseries'`` och argumentet ``alternate`` tilldelas standardvärdet ``'series'``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:715
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:721
 msgid ""
 "``foo('series', '#genre')`` the variable ``key`` is assigned the value "
 "``'series'`` and the variable ``alternate`` is assigned the value "
 "``'#genre'``."
 msgstr "``foo('series', '#genre')`` – variabeln ``key`` tilldelas värdet ``'series'`` och variabeln ``alternate`` värdet ``'#genre'``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:716
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:722
 msgid ""
 "``foo()`` -- the variable ``key`` is assigned the empty string and the "
 "variable ``alternate`` is assigned the value ``'series'``."
 msgstr "``foo()`` – variabeln ``key`` tilldelas den tomma strängen och variabeln ``alternate`` tilldelas värdet ``'series'``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:718
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:724
 msgid ""
 "In PTM the arguments are passed in the ``arguments`` parameter, which is a "
 "list of strings. There isn't any way to specify default values. You must "
@@ -1430,20 +1452,20 @@ msgid ""
 "arguments is what you expect."
 msgstr "I PTM skickas argumenten i parametern ``arguments``, som är en lista med strängar. Det går inte att ange standardvärden. Du måste kontrollera längden på listan ``arguments`` för att säkerställa att antalet argument är det förväntade."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:720
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:726
 msgid ""
 "An easy way to test stored templates is using the ``Template tester`` "
 "dialog. For ease of access give it a keyboard shortcut in "
 ":guilabel:`Preferences->Advanced->Keyboard shortcuts->Template tester`. "
 "Giving the ``Stored templates`` dialog a shortcut will help switching more "
 "rapidly between the tester and editing the stored template's source code."
-msgstr "Ett enkelt sätt att testa lagrade mallar är dialogrutan ``Malltestaren``. För att komma åt den snabbt ger du den ett kortkommando under :guilabel:`Inställningar -> Avancerat -> Kortkommandon -> Malltestaren`. Om du även ger dialogrutan ``Lagrade mallar`` ett kortkommando kan du snabbare växla mellan testaren och redigeringen av den lagrade mallens källkod."
+msgstr "I dialogrutan ``Malltestare`` kan du enkelt testa lagrade mallar. Om du vill öppna den snabbt kan du tilldela den ett kortkommando under :guilabel:`Inställningar->Avancerat->Kortkommandon->Malltestare`. Om du även ger dialogrutan ``Lagrade mallar`` ett kortkommando kan du snabbare växla mellan att testa en lagrad mall och att redigera dess källkod."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:723
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:729
 msgid "Providing additional information to templates"
 msgstr "Tillhandahålla ytterligare information till mallar"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:725
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:731
 msgid ""
 "A developer can choose to pass additional information to the template "
 "processor, such as application-specific book metadata or information about "
@@ -1451,11 +1473,11 @@ msgid ""
 "information and use it during the evaluation."
 msgstr "En utvecklare kan välja att skicka ytterligare information till mallprocessorn, till exempel programspecifika bokmetadata eller information om vad processorn ska göra. En mall kan komma åt informationen och använda den under utvärderingen."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:727
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:733
 msgid "**Developer: how to pass additional information**"
 msgstr "**Utvecklare: så skickar du ytterligare information**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:729
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:735
 msgid ""
 "The additional information is a Python dictionary containing pairs "
 "``variable_name: variable_value`` where the values must be strings. The "
@@ -1466,24 +1488,24 @@ msgid ""
 "underscore."
 msgstr "Den ytterligare informationen är en Python-ordlista med paren ``variable_name: variable_value``, där värdena måste vara strängar. Mallen kan komma åt ordlistan och skapa lokala mallvariabler med namnet ``variable_name`` och värdet ``variable_value``. Användaren kan inte ändra namnet, så det är bäst att använda namn som inte krockar med andra lokala mallvariabler, till exempel genom att inleda namnet med ett understreck."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:731
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:737
 msgid ""
 "This dictionary is passed to the template processor (the ``formatter``) "
 "using the named parameter ``global_vars=your_dict``. The full method "
 "signature is::"
 msgstr "Denna ordlista skickas till mallprocessorn (``formatter``) med den namngivna parametern ``global_vars=your_dict``. Den fullständiga metodsignaturen är::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:739
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:745
 msgid "**Template writer: how to access the additional information**"
 msgstr "**Mallförfattare: så kommer du åt den ytterligare informationen**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:741
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:747
 msgid ""
 "You access the additional information (the ``globals`` dictionary) in a "
 "template using the template function::"
 msgstr "Du kommer åt den ytterligare informationen (ordlistan ``globals``) i en mall med mallfunktionen::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:745
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:751
 msgid ""
 "where ``id`` is any legal variable name. This function checks whether the "
 "additional information provided by the developer contains the name. If it "
@@ -1495,13 +1517,13 @@ msgid ""
 "the local variable."
 msgstr "där ``id`` är ett giltigt variabelnamn. Funktionen kontrollerar om den ytterligare informationen som utvecklaren tillhandahöll innehåller namnet. Om den gör det tilldelas det angivna värdet till en lokal mallvariabel med det namnet. Om namnet inte finns i den ytterligare informationen och ett ``expression`` anges, utvärderas ``expression`` och resultatet tilldelas den lokala variabeln. Om varken ett värde eller ett uttryck anges tilldelar funktionen den tomma strängen (``''``) till den lokala variabeln."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:747
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:753
 msgid ""
 "A template can set a value in the ``globals`` dictionary using the template "
 "function::"
 msgstr "En mall kan ange ett värde i ordlistan ``globals`` med mallfunktionen::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:751
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:757
 msgid ""
 "This function sets the ``globals`` dictionary key:value pair ``id:value`` "
 "where ``value`` is the value of the template local variable ``id``. If that "
@@ -1509,11 +1531,11 @@ msgid ""
 "evaluating ``expression``."
 msgstr "Funktionen anger nyckel/värde-paret ``id:value`` i ordlistan ``globals``, där ``value`` är värdet för den lokala mallvariabeln ``id``. Om den lokala variabeln inte finns sätts ``value`` till resultatet av att utvärdera ``expression``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:754
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:760
 msgid "Notes on the difference between modes"
 msgstr "Anmärkningar om skillnaderna mellan lägena"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:756
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:762
 msgid ""
 "The three program modes, :ref:`Single Function Mode <single_mode>` (SFM), "
 ":ref:`Template Program Mode <template_mode>` (`TPM`), and :ref:`General "
@@ -1521,51 +1543,51 @@ msgid ""
 "be 'simple' so it hides a lot of programming language bits."
 msgstr "De tre programlägena, :ref:`Enkelt funktionsläge <single_mode>` (SFM), :ref:`Mallprogramläge <template_mode>` (`TPM`) och :ref:`Allmänt programläge <general_mode>` (`GPM`), fungerar på olika sätt. SFM är avsett att vara 'enkelt' och döljer därför många delar av programmeringsspråket."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:758
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:764
 msgid "Differences:"
 msgstr "Skillnader:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:760
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:766
 msgid ""
 "In SFM the value of the column is always passed as an 'invisible' first "
 "argument to a function included in the template."
 msgstr "I SFM skickas kolumnens värde alltid som ett 'osynligt' första argument till en funktion som ingår i mallen."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:761
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:767
 msgid ""
 "SFM doesn't support the difference between variables and strings; all values"
 " are strings."
 msgstr "SFM skiljer inte mellan variabler och strängar; alla värden är strängar."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:762
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:768
 msgid ""
 "The following SFM template returns either the series name or the string \"no"
 " series\"::"
 msgstr "Följande SFM-mall returnerar antingen serienamnet eller strängen \"no series\"::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:766
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:772
 msgid "The equivalent template in `TPM` is ::"
 msgstr "Motsvarande mall i `TPM` är::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:770
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:776
 msgid "The equivalent template in `GPM` is::"
 msgstr "Motsvarande mall i `GPM` är::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:774
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:780
 msgid ""
 "The first argument to ``ifempty`` is the value of the field ``series``. The "
 "second argument is the string ``no series``. In SFM the first argument, the "
 "value of the field, is automatically passed (the invisible argument)."
 msgstr "Det första argumentet till ``ifempty`` är värdet i fältet ``series``. Det andra argumentet är strängen ``no series``. I SFM skickas det första argumentet, fältets värde, automatiskt (det osynliga argumentet)."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:775
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:781
 msgid ""
 "Several template functions, for example ``booksize()`` and "
 "``current_library_name()``, take no arguments. Because of the 'invisible "
 "argument' you cannot use these functions in SFM."
 msgstr "Flera mallfunktioner, till exempel ``booksize()`` och ``current_library_name()``, tar inga argument. På grund av det 'osynliga argumentet' kan du inte använda dessa funktioner i SFM."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:776
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:782
 msgid ""
 "Nested functions, where a function calls another function to compute an "
 "argument, cannot be used in SFM. For example this template, intended to "
@@ -1573,17 +1595,17 @@ msgid ""
 "SFM::"
 msgstr "Nästlade funktioner, där en funktion anropar en annan funktion för att beräkna ett argument, kan inte användas i SFM. Följande mall, som är avsedd att returnera de första fem tecknen i serievärdet med versaler, fungerar till exempel inte i SFM::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:780
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:786
 msgid ""
 "`TPM` and `GPM` support nested functions. The above template in `TPM` would "
 "be::"
 msgstr "`TPM` och `GPM` stöder nästlade funktioner. Mallen ovan skulle i `TPM` vara::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:784
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:790
 msgid "In `GPM` it would be::"
 msgstr "I `GPM` skulle det vara::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:788
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:794
 msgid ""
 "As noted in the above :ref:`Template Program Mode <template_mode>` section, "
 "using ``{`` and ``}`` characters in `TPM` string literals can lead to errors"
@@ -1594,11 +1616,11 @@ msgid ""
 "`General Program Mode`."
 msgstr "Som anges i avsnittet :ref:`Mallprogramläge <template_mode>` ovan kan tecknen ``{`` och ``}`` i `TPM`-strängliteraler orsaka fel eller oväntade resultat, eftersom de förvirrar mallprocessorn. Den försöker tolka dem som mallgränser, inte som tecken. I vissa, men inte alla, fall kan du ersätta ``{`` med ``[[`` och ``}`` med `]]`. Om programmet innehåller tecknen ``{`` och ``}`` bör du i allmänhet använda `Allmänt programläge`."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:792
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:798
 msgid "User-defined Python template functions"
 msgstr "Användardefinierade Python-mallfunktioner"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:794
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:800
 msgid ""
 "You can add your own Python functions to the template processor. Such "
 "functions can be used in any of the three template programming modes. The "
@@ -1610,98 +1632,102 @@ msgid ""
 "template does."
 msgstr "Du kan lägga till egna Python-funktioner i mallprocessorn. Sådana funktioner kan användas i alla tre mallprogramlägen. Funktionerna läggs till via :guilabel:`Inställningar -> Avancerat -> Mallfunktioner`. Instruktioner visas i dialogrutan. Observera att du kan använda `Python-mallar` för ett liknande ändamål. Eftersom anrop av användardefinierade funktioner är snabbare än anrop av en Python-mall kan användardefinierade funktioner vara effektivare, beroende på hur komplicerad funktionen eller mallen är."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:797
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:803
 msgid "Special notes for using templates in different contexts"
 msgstr "Särskilda anmärkningar om att använda mallar i olika sammanhang"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:799
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:805
 msgid ""
 "In the GUI (:guilabel:`Columns made from other columns` and "
 ":guilabel:`Template searches`):"
 msgstr "I det grafiska gränssnittet (:guilabel:`Kolumner skapade från andra kolumner` och :guilabel:`Mallsökningar`):"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:801
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:807
 msgid "GPM templates work as before."
 msgstr "GPM-mallar fungerar som tidigare."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:802
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:808
 msgid "Python templates have full access to the calibre database."
 msgstr "Python-mallar har fullständig åtkomst till calibre-databasen."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:804
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:810
 msgid "In icon rules:"
 msgstr "I ikonregler:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:806
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:812
 msgid ""
 "icon rule templates have no book data so field-based functions such as "
 ":ref:`ff_format_date_field`, :ref:`ff_list_count_field`, and "
 ":ref:`ff_check_yes_no` won't work."
 msgstr "mallar för ikonregler har inga bokdata, så fältbaserade funktioner som :ref:`ff_format_date_field`, :ref:`ff_list_count_field` och :ref:`ff_check_yes_no` fungerar inte."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:808
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:814
 msgid "In the Content server:"
 msgstr "I Innehållsservern:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:810
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:816
 msgid ""
 "Templates have access to the new API but not the old API (LibraryDatabase)."
 msgstr "Mallar har åtkomst till det nya API:et men inte det gamla API:et (LibraryDatabase)."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:811
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:817
 msgid ""
 "Because of the above, the following formatter functions are not guaranteed "
 "to work in GPM templates (composite columns, icon rules, etc) and should be "
 "avoided if you use the content server:"
 msgstr "På grund av ovanstående är det inte garanterat att följande formateringsfunktioner fungerar i GPM-mallar (sammansatta kolumner, ikonregler och så vidare), och de bör undvikas om du använder Innehållsservern:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:813
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:819
 msgid ":ref:`ff_connected_device_name`"
 msgstr ":ref:`ff_connected_device_name`"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:814
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:820
 msgid ":ref:`ff_connected_device_uuid`"
 msgstr ":ref:`ff_connected_device_uuid`"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:815
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:821
 msgid ":ref:`ff_current_virtual_library_name`"
 msgstr ":ref:`ff_current_virtual_library_name`"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:816
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:822
 msgid ":ref:`ff_is_marked`"
 msgstr ":ref:`ff_is_marked`"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:817
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:823
 msgid ":ref:`ff_virtual_libraries`"
 msgstr ":ref:`ff_virtual_libraries`"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:820
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:826
 msgid "Special notes for save/send templates"
-msgstr "Särskilda anvisningar för mallar för sparande och sändning"
+msgstr "Särskilda anvisningar för mallar när du sparar till disk eller skickar till en enhet"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:822
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:828
 msgid ""
 "Special processing is applied when a template is used in a :guilabel:`Save "
 "to disk` or :guilabel:`Send to device` template. The values of the fields "
 "are cleaned, replacing characters that are special to file systems with "
 "underscores, including slashes. This means that field text cannot be used to"
-" create folders. However, slashes are not changed in prefix or suffix "
-"strings, so slashes in these strings will cause folders to be created. "
-"Because of this, you can create variable-depth folder structure."
-msgstr "Särskild bearbetning används när en mall används som mall för :guilabel:`Spara till disk` eller :guilabel:`Skicka till enhet`. Fältvärdena rensas genom att tecken som är speciella för filsystem, inklusive snedstreck, ersätts med understreck. Det innebär att fälttext inte kan användas för att skapa mappar. Snedstreck ändras däremot inte i prefix- eller suffixsträngar, så snedstreck i dessa strängar skapar mappar. Därför kan du skapa en mappstruktur med varierande djup."
+" create folders. This cleaning is not done for values obtained with "
+":ref:`ff_raw_field` or its ``$$`` shorthand, so slashes in those values will"
+" cause folders to be created. To prevent this, replace the slashes, for "
+"example with ``re(raw_field('title'), '/', '_')``. However, slashes are not "
+"changed in prefix or suffix strings, so slashes in these strings will cause "
+"folders to be created. Because of this, you can create variable-depth folder"
+" structure."
+msgstr "I mallar för :guilabel:`Spara till disk` och :guilabel:`Överför till enhet` behandlas fältvärdena på ett särskilt sätt. Tecken som har en särskild betydelse i filsystem, bland annat snedstreck, ersätts med understreck. Därför kan texten i ett fält normalt inte skapa mappar. Värden som hämtas med :ref:`ff_raw_field` eller kortformen ``$$`` rensas däremot inte på detta sätt. Snedstreck i sådana värden gör att mappar skapas. För att undvika det kan du ersätta snedstrecken, till exempel med ``re(raw_field('title'), '/', '_')``. Snedstreck i prefix och suffix lämnas också oförändrade och gör att mappar skapas. På så sätt kan du skapa en mappstruktur med varierande djup."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:824
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:830
 msgid ""
 "For example, assume we want the folder structure `series/series_index - "
 "title`, with the caveat that if series does not exist, then the title should"
 " be in the top folder. The template to do this is::"
-msgstr "Antag till exempel att vi vill ha mappstrukturen  `series/series_index - title`, med förbehållet att om serien inte finns, så bör titeln vara i översta mappen. Mallen för att göra detta är::"
+msgstr "Anta till exempel att du vill använda mappstrukturen `series/series_index - title`. Om boken inte ingår i någon serie ska den sparas under sin titel i mappen på översta nivån. Använd då följande mall::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:828
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:834
 msgid "The slash and the hyphen appear only if series is not empty."
 msgstr "Snedstrecket och bindestrecket visas bara om serien inte är tom."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:830
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:836
 msgid ""
 "The lookup function lets us do even fancier processing. For example, assume "
 "that if a book has a series, then we want the folder structure "
@@ -1711,61 +1737,61 @@ msgid ""
 "paths, depending on the value of series."
 msgstr "Funktionen lookup gör det möjligt att utföra ännu mer avancerad bearbetning. Anta till exempel att vi vill använda mappstrukturen `series/series index - title.fmt` om boken ingår i en serie. Om den inte ingår i en serie vill vi använda mappstrukturen `genre/author_sort/title.fmt`. Om boken saknar genre vill vi använda 'Unknown'. Vi vill alltså ha två helt olika sökvägar beroende på värdet för series."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:832
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:838
 msgid "To accomplish this, we:"
 msgstr "För att åstadkomma detta gör vi följande:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:834
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:840
 msgid ""
 "Create a composite field (give it lookup name #aa) containing "
 "``{series}/{series_index} - {title}``. If the series is not empty, then this"
 " template will produce `series/series_index - title`."
-msgstr "Skapa ett sammansatt fält (ge det söknamnet #aa) som innehåller ``{series}/{series_index} - {title}``. Om series inte är tomt skapar mallen `series/series_index - title`."
+msgstr "Skapa ett sammansatt fält med uppslagsnamnet #aa och innehållet ``{series}/{series_index} - {title}``. Om seriefältet har ett värde ger mallen resultatet `series/series_index - title`."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:835
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:841
 msgid ""
 "Create a composite field (give it lookup name #bb) containing "
 "``{#genre:ifempty(Unknown)}/{author_sort}/{title}``. This template produces "
 "`genre/author_sort/title`, where an empty genre is replaced with `Unknown`."
-msgstr "Skapa ett sammansatt fält (ge det söknamnet #bb) som innehåller ``{#genre:ifempty(Unknown)}/{author_sort}/{title}``. Mallen skapar `genre/author_sort/title`, där en tom genre ersätts med `Unknown`."
+msgstr "Skapa ett sammansatt fält med uppslagsnamnet #bb och innehållet ``{#genre:ifempty(Unknown)}/{author_sort}/{title}``. Mallen skapar `genre/author_sort/title`, där en tom genre ersätts med `Unknown`."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:836
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:842
 msgid ""
 "Set the save template to ``{series:lookup(.,#aa,#bb)}``. This template "
 "chooses composite field ``#aa`` if series is not empty and composite field "
 "``#bb`` if series is empty. We therefore have two completely different save "
 "paths, depending on whether or not `series` is empty."
-msgstr "Ange sparmallen som ``{series:lookup(.,#aa,#bb)}``. Mallen väljer det sammansatta fältet ``#aa`` om series inte är tomt och det sammansatta fältet ``#bb`` om series är tomt. Vi får därför två helt olika sökvägar beroende på om `series` är tomt eller inte."
+msgstr "Ange ``{series:lookup(.,#aa,#bb)}`` som mall för att spara till disk. Mallen väljer det sammansatta fältet ``#aa`` om seriefältet har ett värde och det sammansatta fältet ``#bb`` om seriefältet är tomt. Du får alltså två helt olika sökvägar beroende på om `series` är tomt eller inte."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:839
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:845
 msgid "Tips"
 msgstr "Tips"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:841
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:847
 msgid ""
 "Use the Template Tester to test templates. Add the tester to the context "
 "menu for books in the library and/or give it a keyboard shortcut."
 msgstr "Använd Malltestaren för att testa mallar. Lägg till testaren i snabbmenyn för böcker i biblioteket och/eller ge den ett kortkommando."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:842
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:848
 msgid ""
 "Templates can use other templates by referencing composite columns built "
 "with the desired template. Alternatively, you can use Stored Templates."
 msgstr "Mallar kan använda andra mallar genom att referera till sammansatta kolumner som bygger på den önskade mallen. Du kan också använda Lagrade mallar."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:843
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:849
 msgid ""
 "In a plugboard, you can set a field to empty (or whatever is equivalent to "
 "empty) by using the special template ``{}``. This template will always "
 "evaluate to an empty string."
-msgstr "I en metadatakoppling kan du ställa in ett fält till tomt (eller vad som motsvarar tomt) genom att använda den särskilda mallen ``{}``. Den här mallen kommer alltid att utvärderas till en tom sträng."
+msgstr "Du kan tömma ett fält i en metadatakoppling genom att använda den särskilda mallen ``{}``. Mallen ger alltid en tom sträng som resultat, vilket tolkas som det tomma värdet för den aktuella fälttypen."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:844
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:850
 msgid ""
 "The technique described above to show numbers even if they have a zero value"
 " works with the standard field series_index."
 msgstr "Den teknik som beskrivs ovan för att visa siffror även om de har ett nollvärde fungerar med standardfältet series_index."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:849
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:855
 msgid "Template function reference"
 msgstr "Mallfunktionsreferens"

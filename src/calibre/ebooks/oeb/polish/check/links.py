@@ -211,6 +211,30 @@ class Unmanifested(BadLink):
         return True
 
 
+class DanglingFallback(BadLink):
+    RULE_NAME = _('Fallback does not exist')
+    HELP = _(
+        'The fallback attribute of this manifest item refers to an item that does not exist in the manifest.'
+        ' Reading systems that need the fallback will not be able to display the item.'
+        ' You should either add the fallback item back to the book or remove the fallback attribute.'
+    )
+    INDIVIDUAL_FIX = _('Remove the fallback attribute')
+
+    def __init__(self, item_name: str, fallback_id: str, opf_name: str, lnum: int | None) -> None:
+        BadLink.__init__(self, _('The fallback {0} of {1} does not exist').format(fallback_id, item_name), opf_name, lnum)
+        self.fallback_id = fallback_id
+
+    def __call__(self, container: Container) -> bool:
+        changed = False
+        for item in container.opf_xpath('//opf:manifest/opf:item[@fallback]'):
+            if item.get('fallback') == self.fallback_id:
+                del item.attrib['fallback']
+                changed = True
+        if changed:
+            container.dirty(container.opf_name)
+        return changed
+
+
 class DanglingLink(BadLink):
     RULE_NAME = _('Linked resource does not exist')
 
@@ -328,9 +352,12 @@ def check_link_destination(container: Container, dest_map: dict[str, set[str]], 
             root = container.parsed(tname)
             if isinstance(root, etree._Element):
                 if tname not in dest_map:
-                    dest_map[tname] = set(root.xpath('//*/@id|//*/@name'))
+                    # Only anchor elements are link destinations via their name attribute
+                    dest_map[tname] = set(root.xpath('//*/@id|//*[local-name()="a"]/@name'))
                 purl = urlparse(href)
-                if purl.fragment and purl.fragment not in dest_map[tname]:
+                frag = purl.fragment
+                # Browsers try the fragment as is and then percent-decoded
+                if frag and frag not in dest_map[tname] and urlunquote(frag) not in dest_map[tname]:
                     errors.append(BadDestinationFragment(name, tname, a, purl.fragment))
             else:
                 errors.append(BadDestinationType(name, tname, a))
@@ -467,23 +494,43 @@ def check_links(container: Container) -> list[BaseError]:
     for idref in container.opf_xpath('//opf:spine/opf:itemref/@idref'):
         if (sname := manifest_id_map.get(idref)) and (sname := canonical(sname)) in container.mime_map:
             spine_docs.add(sname)
-    spine_styles = {tname for name in spine_docs for tname in links_map[name] if container.mime_map.get(tname, None) in OEB_STYLES}
-    num = -1
-    while len(spine_styles) > num:
-        # Handle import rules in stylesheets
-        num = len(spine_styles)
-        spine_styles |= {tname for name in spine_styles for tname in links_map[name] if container.mime_map.get(tname, None) in OEB_STYLES}
-    seen = set(OEB_DOCS) | set(OEB_STYLES)
-    spine_resources = {tname for name in spine_docs | spine_styles for tname in links_map[name] if container.mime_map[tname] not in seen}
-    # Resources referenced by SVG images, such as images in <image> elements,
-    # are used if the SVG image is used
-    pending = [name for name in spine_resources if container.mime_map[name] == SVG_MIME]
+    # Stylesheets and resources used by spine documents, by stylesheets they
+    # use, via import rules, and by SVG images they use, such as images in
+    # <image> elements and stylesheets imported in <style> elements
+    spine_styles: set[str] = set()
+    spine_resources: set[str] = set()
+    pending = list(spine_docs)
     while pending:
         for tname in links_map[pending.pop()]:
-            if tname not in spine_resources and container.mime_map[tname] not in seen:
-                spine_resources.add(tname)
-                if container.mime_map[tname] == SVG_MIME:
+            tmt = container.mime_map[tname]
+            if tmt in OEB_STYLES:
+                if tname not in spine_styles:
+                    spine_styles.add(tname)
                     pending.append(tname)
+            elif tmt not in OEB_DOCS and tname not in spine_resources:
+                spine_resources.add(tname)
+                if tmt == SVG_MIME:
+                    pending.append(tname)
+    # Resources that are manifest fallbacks of used items are used as well
+    fallback_map: dict[str, str] = {}
+    for item in container.opf_xpath('//opf:manifest/opf:item[@href and @fallback]'):
+        if (iname := container.href_to_name(item.get('href'), container.opf_name)) is None:
+            continue
+        iname = canonical(iname)
+        fid = item.get('fallback') or ''
+        if (fname := manifest_id_map.get(fid)) is None:
+            a(DanglingFallback(iname, fid, container.opf_name, item.sourceline))
+        else:
+            fallback_map[iname] = canonical(fname)
+    pending = list(spine_docs | spine_resources)
+    while pending:
+        fname = fallback_map.get(pending.pop())
+        if fname is not None and fname in container.mime_map and fname not in spine_resources and fname not in spine_docs:
+            if container.mime_map[fname] in OEB_DOCS:
+                spine_docs.add(fname)
+            else:
+                spine_resources.add(fname)
+            pending.append(fname)
     media_overlays = frozenset(locate_spine_media_overlays(container))
     unreferenced = set()
 
@@ -582,7 +629,7 @@ def check_external_links(
                                 ids = downloaded_html_ids[href] = get_html_ids(res.read())
                             except Exception:
                                 ids = downloaded_html_ids[href] = frozenset()
-                        if frag not in ids:
+                        if frag not in ids and urlunquote(frag) not in ids:
                             ans.append((locations, ValueError(f'HTML anchor {frag} not found on the page'), full_href))
                 res.close()
             finally:

@@ -27,7 +27,14 @@ from calibre.constants import iswindows, preferred_encoding
 from calibre.customize.ui import run_plugins_on_import, run_plugins_on_postadd, run_plugins_on_postdelete, run_plugins_on_postimport
 from calibre.db import SPOOL_SIZE, _get_next_series_num_for_list
 from calibre.db.annotations import merge_annotations
-from calibre.db.categories import CategoriesCache, CategoriesInvalidatingLock, get_categories, items_of_books
+from calibre.db.categories import (
+    DEFAULT_HIERARCHY_SEPARATOR,
+    CategoriesCache,
+    CategoriesInvalidatingLock,
+    get_categories,
+    hierarchy_separators_from_pref,
+    items_of_books,
+)
 from calibre.db.constants import COVER_FILE_NAME, DATA_DIR_NAME, NOTES_DIR_NAME, Pages
 from calibre.db.errors import BooksNotRemoved, NoSuchBook, NoSuchFormat
 from calibre.db.fields import IDENTITY, InvalidLinkTable, create_field
@@ -37,7 +44,7 @@ from calibre.db.locking import DowngradeLockError, LockingError, RWLockWrapper, 
 from calibre.db.notes.connect import copy_marked_up_text
 from calibre.db.page_count import MaintainPageCounts
 from calibre.db.search import Search
-from calibre.db.tables import VirtualTable
+from calibre.db.tables import VirtualTable, is_safe_file_name
 from calibre.db.utils import type_safe_sort_key_function
 from calibre.db.write import get_series_values, sqlite_datetime, uniq
 from calibre.ebooks import check_ebook_format
@@ -127,7 +134,7 @@ def write_api[T: types.FunctionType](f: T) -> T:
 
 def quiet_write_api[T: types.FunctionType](f: T) -> T:
     # Cache API methods that take the write lock but must not invalidate the whole
-    # cache of computed categories, so they use the quiet write lock instead, generaly
+    # cache of computed categories, so they use the quiet write lock instead, generally
     # when they cannot change any of the data the categories are computed from.
     # set_field, set_metadata, create_book_entry and move_format_from_trash are the
     # exceptions: they do change that data, but they report every change they make,
@@ -1065,6 +1072,17 @@ class Cache:
         Register a callback function that will be called after certain actions are
         taken on this database. The function must take three arguments:
         (:class:`EventType`, library_id, event_type_specific_data)
+
+        Note that only a weak reference to the callback is stored, so you must
+        keep a reference to the exact callback object for as long as you want it
+        to be called. In particular, for bound methods, store the method itself,
+        as every access of a method on an object creates a new bound method
+        object, for example::
+
+            self.listener = self.on_event
+            db.add_listener(self.listener)
+            ...
+            db.remove_listener(self.listener)
         """
         self.event_dispatcher.library_id = getattr(self, 'server_library_id', self.library_id)
         if check_already_added and event_callback_function in self.event_dispatcher:
@@ -1106,7 +1124,7 @@ class Cache:
 
         ``default_value`` is not used for title, title_sort, authors, author_sort
         and series_index. This is because these always have values in the db.
-        ``default_value`` is used for all custom columns.
+        ``default_value`` is used for all custom columns, except is_multiple ones.
 
         The returned value for is_multiple fields are always tuples, even when
         no values are found (in other words, default_value is ignored). The
@@ -1165,7 +1183,10 @@ class Cache:
     @read_api
     def all_field_for(self, field: str, book_ids: Iterable[int], default_value: object = None) -> dict[int, object]:
         "Same as field_for, except that it operates on multiple books at once"
-        field_obj = self.fields[field]
+        try:
+            field_obj = self.fields[field]
+        except KeyError:
+            return dict.fromkeys(book_ids, default_value)
         return {book_id: self._fast_field_for(field_obj, book_id, default_value=default_value) for book_id in book_ids}
 
     _all_field_for = all_field_for
@@ -1194,9 +1215,20 @@ class Cache:
         Return the ids (as a tuple) for the values that the field ``name`` has on the book
         identified by ``book_id``. If there are no values, or no such book, or
         no such field, an empty tuple is returned.
+
+        This is meant for fields whose values have numeric item ids, such as
+        authors, tags, series, publisher and many-one or many-many custom
+        columns. For one-one fields, such as title, the item id is the book
+        id itself. The ``formats`` and ``identifiers`` fields have no item
+        ids, for them this returns a tuple of format names and a dict
+        mapping identifier types to values, respectively. Use
+        :meth:`field_for` to get the format names or identifiers of a book.
         """
         try:
-            return self.fields[name].ids_for_book(book_id)
+            f = self.fields[name]
+            if not f.is_many and not self._has_id(book_id):
+                return ()
+            return f.ids_for_book(book_id)
         except KeyError, IndexError:
             return ()
 
@@ -1212,7 +1244,12 @@ class Cache:
         or the field does not exist.
         """
         try:
-            return self.fields[name].books_for(item_id)
+            f = self.fields[name]
+            if not f.is_many and not self._has_id(item_id):
+                return set()
+            # Return a copy so that callers modifying the result do not
+            # corrupt the cached item to books map
+            return set(f.books_for(item_id))
         except KeyError, IndexError:
             return set()
 
@@ -1370,7 +1407,7 @@ class Cache:
 
     @read_api
     def get_item_ids(self, field: str, item_names: Iterable[str], case_sensitive: bool = False) -> dict[str, int | None]:
-        "Return a dict mapping item_name to the item id or None"
+        "Return a dict mapping each of the specified item_names to the item id or None"
         field = self.fields[field]
         if hasattr(field, 'item_ids_for_names'):
             return field.item_ids_for_names(self.backend, item_names, case_sensitive)
@@ -1412,7 +1449,8 @@ class Cache:
     @read_api
     def author_data(self, author_ids: Iterable[int] | None = None) -> dict[int, dict[str, str]]:
         """
-        Return author data as a dictionary with keys: name, sort, link
+        Return a dictionary mapping each matching author id to a dictionary
+        with the keys: name, sort, link
 
         If no authors with the specified ids are found an empty dictionary is
         returned. If author_ids is None, data for all authors is returned.
@@ -1559,12 +1597,38 @@ class Cache:
             self.backend.prefs.set_namespaced(namespace, name, val)
             return
         self.backend.prefs.set(name, val)
-        if name in ('grouped_search_terms', 'virtual_libraries'):
+        if name in ('grouped_search_terms', 'virtual_libraries', 'categories_using_hierarchy', 'categories_hierarchy_separators'):
+            # Hierarchical searches use the hierarchy separators
             self._clear_search_caches()
         if name in dynamic_category_preferences:
             self._initialize_dynamic_categories()
 
     _set_pref = set_pref
+
+    @read_api
+    def hierarchy_separators(self) -> dict[str, str]:
+        """
+        Return a map of the keys of the hierarchical categories to the separator
+        between the levels of their items. Only the categories in the
+        ``categories_using_hierarchy`` preference are hierarchical.
+        """
+        p = self.backend.prefs
+        seps = hierarchy_separators_from_pref(p.get('categories_hierarchy_separators', {}))
+        hierarchical = p.get('categories_using_hierarchy', ()) or ()
+        return {k: seps.get(k, DEFAULT_HIERARCHY_SEPARATOR) for k in hierarchical if isinstance(k, str)}
+
+    _hierarchy_separators = hierarchy_separators
+
+    @read_api
+    def hierarchy_separator(self, field: str) -> str:
+        """
+        Return the separator between the levels of items in the specified
+        field. Fields that are not hierarchical use the default separator, the
+        period, in hierarchical searches.
+        """
+        return self._hierarchy_separators().get(field, DEFAULT_HIERARCHY_SEPARATOR)
+
+    _hierarchy_separator = hierarchy_separator
 
     @api
     def get_metadata(self, book_id: int, get_cover: bool = False, get_user_categories: bool = True, cover_as_data: bool = False) -> Metadata:
@@ -1642,15 +1706,17 @@ class Cache:
     ) -> bytes | str | SpooledTemporaryFile | QImage | QPixmap | None:
         """
         Return the cover image or None. By default, returns the cover as a
-        bytestring.
+        bytestring. With as_image=True or as_pixmap=True, a missing cover
+        returns a null QImage or QPixmap rather than None. Use isNull() to
+        check whether the returned object contains a cover.
 
         WARNING: Using as_path will copy the cover to a temp file and return
         the path to the temp file. You should delete the temp file when you are
         done with it.
 
         :param as_file: If True return the image as an open file object (a SpooledTemporaryFile)
-        :param as_image: If True return the image as a QImage object
-        :param as_pixmap: If True return the image as a QPixmap object
+        :param as_image: If True return the image as a QImage object, a null QImage if there is no cover
+        :param as_pixmap: If True return the image as a QPixmap object, a null QPixmap if there is no cover
         :param as_path: If True return the image as a path pointing to a
                         temporary file
         """
@@ -1719,7 +1785,8 @@ class Cache:
     ) -> bool:
         """
         Copy the cover to the file like object ``dest``. Returns False
-        if no cover exists or dest is the same file as the current cover.
+        if no cover exists or dest is the same file as the current cover
+        (for file objects this is detected using their file descriptor).
         dest can also be a path in which case the cover is
         copied to it if and only if the path is different from the current path (taking
         case sensitivity into account).
@@ -1847,9 +1914,18 @@ class Cache:
     def restore_original_format(self, book_id: int, original_fmt: str) -> bool:
         """Restore the specified format from the previously saved
         ORIGINAL_FORMAT, if any. Return True on success. The ORIGINAL_FORMAT is
-        deleted after a successful restore."""
+        deleted after a successful restore. Note that ``original_fmt`` must be
+        the name of the saved copy, not of the format to restore, for example::
+
+            cache.save_original_format(book_id, 'EPUB')
+            cache.restore_original_format(book_id, 'ORIGINAL_EPUB')
+
+        Returns False without changing anything if ``original_fmt`` does not
+        start with ``ORIGINAL_``."""
         original_fmt = original_fmt.upper()
-        fmt = original_fmt.partition('_')[2]
+        prefix, _, fmt = original_fmt.partition('_')
+        if prefix != 'ORIGINAL' or not fmt:
+            return False
         try:
             ofmt_name = self.fields['formats'].format_fname(book_id, original_fmt)
             path = self._get_book_path(book_id)
@@ -1919,7 +1995,7 @@ class Cache:
     ) -> bytes | str | SpooledTemporaryFile | None:
         """
         Return the e-book format as a bytestring or `None` if the format doesn't exist,
-        or we don't have permission to write to the e-book file.
+        its file is missing, or we don't have permission to write to the e-book file.
 
         :param as_file: If True the e-book format is returned as a file object. Note
                         that the file object is a SpooledTemporaryFile, so if what you want to
@@ -1929,7 +2005,7 @@ class Cache:
                         path to the temp file
         :param preserve_filename: If True and returning a path the filename is
                                   the same as that used in the library. Note that using
-                                  this means that repeated calls yield the same
+                                  this means that repeated calls for the same book yield the same
                                   temp file (which is re-created each time)
         """
         fmt = (fmt or '').upper()
@@ -1942,25 +2018,29 @@ class Cache:
                     except Exception:
                         return None
                     fname += ext
+                    library_id = self.library_id
 
-                bd = base_dir()
-                d = os.path.join(bd, 'format_abspath')
-                try:
-                    os.makedirs(d)
-                except Exception:
-                    pass
+                # Use a separate folder per book, so that formats of different
+                # books with the same file name do not overwrite each other
+                d = os.path.join(base_dir(), 'format_abspath', library_id, str(book_id))
+                os.makedirs(d, exist_ok=True)
                 ret = os.path.join(d, fname)
                 try:
-                    self.copy_format_to(book_id, fmt, ret)
+                    if not self.copy_format_to(book_id, fmt, ret):
+                        # The file of the format is missing
+                        return None
                 except NoSuchFormat:
                     return None
             else:
                 with PersistentTemporaryFile(ext) as pt:
                     try:
-                        self.copy_format_to(book_id, fmt, pt)
+                        copied = self.copy_format_to(book_id, fmt, pt)
                     except NoSuchFormat:
-                        return None
+                        copied = False
                     ret = pt.name
+                if not copied:
+                    os.remove(ret)
+                    return None
         elif as_file:
             with self.safe_read_lock:
                 try:
@@ -1971,8 +2051,10 @@ class Cache:
 
             ret = SpooledTemporaryFile(SPOOL_SIZE)
             try:
-                self.copy_format_to(book_id, fmt, ret)
+                copied = self.copy_format_to(book_id, fmt, ret)
             except NoSuchFormat:
+                copied = False
+            if not copied:
                 ret.close()
                 return None
             ret.seek(0)
@@ -1982,7 +2064,9 @@ class Cache:
         else:
             buf = BytesIO()
             try:
-                self.copy_format_to(book_id, fmt, buf)
+                if not self.copy_format_to(book_id, fmt, buf):
+                    # The file of the format is missing
+                    return None
             except NoSuchFormat:
                 return None
 
@@ -2125,7 +2209,8 @@ class Cache:
         :param book_ids: If not None, a set of book ids for which books will
             be searched instead of searching all books.
         """
-        return self._search_api(self, query, restriction, virtual_fields=virtual_fields, book_ids=book_ids, allow_templates=allow_templates)
+        # Return a copy as the result can be a set held in the search cache
+        return set(self._search_api(self, query, restriction, virtual_fields=virtual_fields, book_ids=book_ids, allow_templates=allow_templates))
 
     _search = search
 
@@ -2148,7 +2233,15 @@ class Cache:
     def books_in_virtual_library(
         self, vl: str | None, search_restriction: str | None = None, virtual_fields: dict[str, VirtualField] | None = None
     ) -> frozenset[int]:
-        "Return the set of books in the specified virtual library"
+        """
+        Return the set of books in the specified virtual library, further
+        restricted by ``search_restriction``, if specified. The virtual
+        library is looked up by its exact, case sensitive, name. If ``vl`` is
+        None or is not the name of an existing virtual library, it is ignored
+        and all books in the library (matching ``search_restriction``, if
+        any) are returned. To guard against this, check that ``vl`` is in
+        ``cache.pref('virtual_libraries', {})`` before using the result.
+        """
         vl = self._pref('virtual_libraries', {}).get(vl) if vl else None
         if not vl and not search_restriction:
             return self.all_book_ids()
@@ -2356,7 +2449,12 @@ class Cache:
 
     @quiet_write_api
     def mark_for_pages_recount(self, book_id: int = 0) -> None:
-        "Mark all books for recount of pages"
+        """
+        Mark the specified book for a recount of pages. If ``book_id`` is zero
+        or omitted, all books with existing page count records are marked.
+        This only sets the flag indicating that a scan is needed, use
+        :meth:`queue_pages_scan` to actually start a scan.
+        """
         if book_id:
             self.backend.execute(f'UPDATE books_pages_link SET needs_scan=1 WHERE book={int(book_id)}')
         else:
@@ -2628,7 +2726,10 @@ class Cache:
         force_changes is true. You must ensure that mi contains the values you
         want the book to have. Covers are always changed if a new cover is
         provided, but are never deleted. Also note that force_changes has no
-        effect on setting title or authors.
+        effect on setting title or authors. Custom columns are also special,
+        since None is how an empty custom column value is represented, custom
+        columns present in mi are always replaced if force_changes is True,
+        even if the value is None.
         """
         dirtied = set()
 
@@ -2802,7 +2903,7 @@ class Cache:
             # message in the GUI during the processing.
             npath = run_import_plugins(stream_or_path, fmt)
             fmt = os.path.splitext(npath)[-1].lower().replace('.', '').upper()
-            stream_or_path = open(make_long_path_useable(npath), 'rb')  # ruff: ignore[open-file-with-context-handler]
+            stream_or_path = open(make_long_path_useable(npath), 'rb')  # ruff: ignore[open-file-without-context-manager]
             needs_close = True
             fmt = check_ebook_format(stream_or_path, fmt)
 
@@ -2831,7 +2932,7 @@ class Cache:
             if hasattr(stream_or_path, 'read'):
                 stream = stream_or_path
             else:
-                stream = open(make_long_path_useable(stream_or_path), 'rb')  # ruff: ignore[open-file-with-context-handler]
+                stream = open(make_long_path_useable(stream_or_path), 'rb')  # ruff: ignore[open-file-without-context-manager]
                 needs_close = True
             try:
                 size, fname = self._do_add_format(book_id, fmt, stream, name)
@@ -2866,8 +2967,13 @@ class Cache:
         :return: A map of book id to set of formats actually deleted from the filesystem for that book
         """
         table = self.fields['formats'].table
-        formats_map = {book_id: frozenset((f or '').upper() for f in fmts) for book_id, fmts in formats_map.items()}
+        formats_map = {
+            book_id: frozenset((f or '').upper() for f in fmts).intersection(table.book_col_map.get(book_id, ())) for book_id, fmts in formats_map.items()
+        }
+        formats_map = {book_id: fmts for book_id, fmts in formats_map.items() if fmts}
         removed_map = {}
+        if not formats_map:
+            return removed_map
 
         for book_id, fmts in formats_map.items():
             for fmt in fmts:
@@ -3130,7 +3236,9 @@ class Cache:
 
         Returns a pair of lists: :code:`ids, duplicates`. ``ids`` contains the book ids for all newly created books in the
         database. ``duplicates`` contains the :code:`(mi, format_map)` for all books that already exist in the database
-        as per the simple duplicate detection heuristic used by :meth:`has_book`.
+        as per the simple duplicate detection heuristic used by :meth:`has_book`. Note that ``duplicates`` is only
+        populated when ``add_duplicates`` is False, in which case such books are skipped. With the default
+        ``add_duplicates=True``, matching books are added as new records and are included in ``ids``.
         """
         duplicates, ids = [], []
         for mi, format_map in books:
@@ -3220,7 +3328,8 @@ class Cache:
         """
         Rename items from a many-one or many-many field such as tags or series.
 
-        :param change_index: When renaming in a series-like field also change the series_index values.
+        :param change_index: When renaming in a series-like field, if the books are moved into an already
+            existing series, change their series_index values according to the series_index_auto_increment tweak.
         :param restrict_to_book_ids: An optional set of book ids for which the rename is to be performed, defaults to all books.
         """
         f = self.fields[field]
@@ -3247,6 +3356,8 @@ class Cache:
                     default_process_map[old_id] = new_name
                 elif books_to_process:
                     affected_books.update(books_to_process)
+                    existing_id = self._get_item_id(field, new_names[0])
+                    merging = existing_id is not None and existing_id != old_id
                     newvals = {}
                     for book_id in books_to_process:
                         # Get the current values, remove the one being renamed, then add
@@ -3276,9 +3387,16 @@ class Cache:
                                 traceback.print_exc()
                         else:
                             newvals[book_id] = new_names[0]
-                    # Allow case changes
-                    self._set_field(field, newvals)
+                    # Allow case changes. A case change alters the spelling of
+                    # the item for all books, so include those books as well.
+                    affected_books.update(self._set_field(field, newvals))
                     id_map[old_id] = self._get_item_id(field, new_names[0])
+                    if merging and change_index and hasattr(f, 'index_field') and tweaks['series_index_auto_increment'] != 'no_change':
+                        for book_id in newvals:
+                            self._set_field(
+                                f.index_field.name,
+                                {book_id: self._get_next_series_num_for(self._fast_field_for(f, book_id), field=field)},  # ty: ignore[invalid-argument-type]
+                            )
             if default_process_map:
                 ab, idm = self._rename_items(field, default_process_map, change_index=change_index)
                 affected_books.update(ab)
@@ -3331,6 +3449,9 @@ class Cache:
         optional set of books ids. If specified the items will only be removed
         from those books."""
         field = self.fields[field]
+        if not isinstance(item_ids, Collection):
+            # The ids are iterated over more than once
+            item_ids = tuple(item_ids)
         if restrict_to_book_ids is not None and not isinstance(restrict_to_book_ids, (MutableSet, AbstractSet)):
             restrict_to_book_ids = frozenset(restrict_to_book_ids)
         affected_books = field.table.remove_items(item_ids, self.backend, restrict_to_book_ids=restrict_to_book_ids)
@@ -3342,7 +3463,7 @@ class Cache:
             if not_dirtied:
                 self._mark_as_dirty(not_dirtied)
             self._clear_link_map_cache(affected_books)
-        self.event_dispatcher(EventType.items_removed, field, affected_books, item_ids)
+        self.event_dispatcher(EventType.items_removed, field.name, affected_books, item_ids)
         return affected_books
 
     _remove_items = remove_items
@@ -3364,7 +3485,10 @@ class Cache:
         """Get data for name. By default returns data for all book_ids, pass
         in a list of book ids if you only want some data. Returns a map of
         book_id to values. If a particular value could not be decoded, uses
-        default for it."""
+        default for it. Note that books that have no data for name are not
+        present in the returned map, except when a single book id is passed in,
+        in which case it is mapped to default. Use ``ans.get(book_id, default)``
+        to handle missing data."""
         return self.backend.get_custom_book_data(name, book_ids, default)
 
     _get_custom_book_data = get_custom_book_data
@@ -3372,7 +3496,15 @@ class Cache:
     @quiet_write_api
     def delete_custom_book_data(self, name: str, book_ids: Collection[int] = ()) -> None:
         """Delete data for name. By default deletes all data, if you only want
-        to delete data for some book ids, pass in a list of book ids."""
+        to delete data for some book ids, pass in a list of book ids.
+
+        Note that passing an empty collection of book ids also deletes the data
+        for name for every book. If you build the list of book ids from a
+        selection or search that could be empty, check it first, for example::
+
+            if selected_ids:
+                db.delete_custom_book_data(name, selected_ids)
+        """
         self.backend.delete_custom_book_data(name, book_ids)
 
     _delete_custom_book_data = delete_custom_book_data
@@ -3563,7 +3695,7 @@ class Cache:
             table = f.table
             lm = getattr(table, 'link_map', None)
             if lm is not None:
-                return lm.get(item_id)
+                return lm.get(item_id) or None
 
     _link_for = link_for
 
@@ -3575,12 +3707,14 @@ class Cache:
 
         Example: Assume author A has link X, author B has link Y, tag S has link
         F, and tag T has link G. If book 1 has author A and tag T,
-        this method returns {'authors':{'A':'X'}, 'tags':{'T', 'G'}}.
+        this method returns {'authors':{'A':'X'}, 'tags':{'T':'G'}}.
         If book 2's author is neither A nor B and has no tags, this method returns {}.
 
         :param book_id: the book id in question.
 
-        :return: {field: {field_value, link_value}, ...  for all fields with a field_value having a non-empty link value for that book
+        :return: A dictionary mapping each field name to a dictionary of item names and their non-empty links,
+                 of the form {field: {field_value: link_value, ...}, ...}, for all fields having a field_value with
+                 a non-empty link value for that book
 
         """
         if not self._has_id(book_id):
@@ -3753,15 +3887,20 @@ class Cache:
     @read_api
     def find_identical_books(self, mi: Metadata, search_restriction: str = '', book_ids: set[int] | None = None) -> set[int]:
         """Finds books that have a superset of the authors in mi and the same
-        title (title is fuzzy matched). See also :meth:`data_for_find_identical_books`."""
+        title (title is fuzzy matched). In addition, if both mi and the book
+        have languages, the languages must be the same, in the same order.
+        The language codes in mi are normalized and undefined languages are
+        ignored before the comparison. If either has no languages, the
+        languages are not compared. See also :meth:`data_for_find_identical_books`."""
         from calibre.db.utils import fuzzy_title
+        from calibre.utils.search_query_parser import exact_match_search
 
         identical_book_ids = set()
         langq = tuple(x for x in map(canonicalize_lang, mi.languages or ()) if x and x != 'und')
         if mi.authors:
             try:
                 quathors = mi.authors[:20]  # Too many authors causes parsing of the search expression to fail
-                query = ' and '.join('authors:"={}"'.format(a.replace('"', '')) for a in quathors)
+                query = ' and '.join(exact_match_search('authors', a) for a in quathors)
                 qauthors = mi.authors[20:]
             except ValueError:
                 return identical_book_ids
@@ -4429,7 +4568,9 @@ class Cache:
     @read_api
     def all_annotation_styles(self) -> dict[str, JSONDict]:
         """
-        Return a tuple of all built-in annotation styles.
+        Return a dictionary mapping style names to style definitions. It
+        includes all built-in annotation styles as well as custom styles
+        used by highlights that have not been removed.
         """
         return self.backend.all_annotation_styles()
 
@@ -4569,7 +4710,11 @@ class Cache:
         Set the per book storage for the specified book_id, format, user_type
         and user, unless the existing storage is newer than entry. Returns the
         storage in effect after the update. Clear the storage by passing an
-        entry with empty data.
+        entry with empty data. The keys and values in the data must be strings
+        and their total size must be at most
+        :data:`calibre.db.book_storage.MAX_BOOK_STORAGE_SIZE` UTF-16 code
+        units, otherwise :class:`calibre.db.book_storage.InvalidBookStorage`
+        is raised and the existing storage is left unchanged.
         """
         return self.backend.update_book_storage_for_book(book_id, fmt, entry, user_type, user)
 
@@ -4601,7 +4746,21 @@ class Cache:
     def add_extra_files(
         self, book_id: int, map_of_relpath_to_stream_or_path: Mapping[str, str | IO[bytes]], replace: bool = True, auto_rename: bool = False
     ) -> dict[str, bool]:
-        "Add extra data files"
+        """
+        Add extra data files. ``map_of_relpath_to_stream_or_path`` maps
+        relative paths inside the book folder to a readable stream or the path
+        to a file. Returns a map of the requested relative paths to True if
+        the file was added and False otherwise.
+
+        :param replace: If True (the default), an existing file at the requested path is
+            overwritten, regardless of the value of ``auto_rename``.
+        :param auto_rename: Only used when ``replace`` is False. If True and
+            a file already exists at the requested path, the new file is added
+            under a ``merge conflict`` sub-folder instead. If False, the file is
+            not added. To keep both files, pass ``replace=False, auto_rename=True``
+            and use :meth:`list_extra_files` to find the actual path of the
+            renamed file.
+        """
         path = self._get_book_path(book_id)
         added = {}
         for relpath, stream_or_path in map_of_relpath_to_stream_or_path.items():
@@ -4878,6 +5037,8 @@ def import_library(
                     with importer.start_file(fmtkey, _('Cover for %s') % title) as stream:
                         path = cache._get_book_path(book_id)
                         cache.backend.set_cover(book_id, path, stream, no_processing=True)  # ty: ignore[invalid-argument-type]
+                elif not is_safe_file_name('x.' + fmt):
+                    print(f'Ignoring invalid format {fmt!r} for book {book_id} in the exported library', file=sys.stderr)
                 else:
                     with importer.start_file(fmtkey, _('{0} format for {1}').format(fmt.upper(), title)) as stream:
                         size, fname = cache._do_add_format(book_id, fmt, stream, mtime=stream.mtime)  # ty: ignore[invalid-argument-type]

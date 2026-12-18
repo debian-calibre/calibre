@@ -136,6 +136,81 @@ class ListCategoriesTest(unittest.TestCase):
         lines = out.getvalue().splitlines()
         self.assertEqual(lines[1].split(), ['Authors', '3', '10'])
 
+    def test_list_output_honors_width(self) -> None:
+        from optparse import Values
+
+        data = [{'category': 'tags', 'tag_name': 'x' * 90, 'count': '1', 'rating': '0'}]
+
+        def longest_line(width: int) -> int:
+            out = StringIO()
+            with redirect_stdout(out):
+                do_list(['category', 'tag_name', 'count', 'rating'], data, Values({'width': width}))
+            return max(len(line.rstrip()) for line in out.getvalue().splitlines())
+
+        self.assertLessEqual(longest_line(40), 40)
+        self.assertGreater(longest_line(120), 90)
+
+
+class ListCategoriesRatingTest(BaseTest):
+    def test_list_categories_half_star_ratings(self) -> None:
+        from calibre.db.cli.cmd_list_categories import implementation, main, option_parser
+        from calibre.db.cli.main import get_parser
+
+        cache = self.init_cache()
+        cache.create_custom_column('score', 'Score', 'rating', False, display={'allow_half_stars': True})
+        cache.close()
+        cache = self.init_cache()
+        self.addCleanup(cache.close)
+        cache.set_field('#score', {1: 7, 2: 8})
+
+        class DBCtx(StubDBCtx):
+            def run(self, name: str, *args: object) -> object:
+                return implementation(cache, None)
+
+        opts, args = option_parser(get_parser, []).parse_args(['--categories', '#score'])
+        with redirect_stdout(StringIO()) as out:
+            main(opts, args, DBCtx())
+        rows = [line.split() for line in out.getvalue().splitlines()[1:]]
+        self.assertEqual(sorted((r[1], r[3]) for r in rows), [('3.5', '3.5'), ('4', '4')])
+
+
+class ListTest(BaseTest):
+    def test_list_title_sort(self) -> None:
+        from calibre.db.cli.cmd_list import implementation
+
+        cache = self.init_cache()
+        self.addCleanup(cache.close)
+        cache.set_field('sort', {1: 'Zzz', 2: 'Aaa', 3: 'Mmm'})
+        for name in ('title_sort', 'sort'):
+            with self.subTest(name=name):
+                ans = implementation(cache, None, ['title', name], name, True, None, -1)
+                assert not isinstance(ans, str), ans
+                self.assertEqual(ans['book_ids'], [2, 3, 1])
+                self.assertEqual(ans['data']['title_sort'], {1: 'Zzz', 2: 'Aaa', 3: 'Mmm'})
+                self.assertIn('title_sort', ans['fields'])
+        ans = implementation(cache, None, ['all'], None, True, None, -1)
+        assert not isinstance(ans, str), ans
+        self.assertIn('title_sort', ans['fields'])
+
+    def test_list_all_fields_with_template(self) -> None:
+        from calibre.db.cli.cmd_list import implementation, main, option_parser
+        from calibre.db.cli.main import get_parser
+
+        cache = self.init_cache()
+        self.addCleanup(cache.close)
+
+        class DBCtx(StubDBCtx):
+            def run(self, name: str, *args: object) -> object:
+                return implementation(cache, None, *args)  # ty: ignore[invalid-argument-type]
+
+        for fields in ('all', 'all,template'):
+            with self.subTest(fields=fields):
+                opts, args = option_parser(get_parser, []).parse_args(['--fields', fields, '--template', '{title}/xyz', '--for-machine', '--search', 'id:1'])
+                with redirect_stdout(StringIO()) as out:
+                    main(opts, args, DBCtx())
+                (book,) = json.loads(out.getvalue())
+                self.assertEqual(book['template'], f'{book["title"]}/xyz')
+
 
 class SetCustomTest(BaseTest):
     def test_set_custom_append_multiple_values(self) -> None:
@@ -159,6 +234,69 @@ class SetCustomTest(BaseTest):
                     ok, msg = implementation(db, None, column, 1, value, append)
                     self.assertTrue(ok, msg)
                     self.assertEqual(db.field_for(field, 1), expected)
+
+    def test_set_custom_invalid_enumeration_value(self) -> None:
+        from calibre.db.cli.cmd_set_custom import implementation
+
+        db = self.init_cache()
+        self.assertTrue(implementation(db, None, 'enum', 1, 'Two', False)[0])
+        for value in ('two', 'Unknown'):
+            ok, msg = implementation(db, None, 'enum', 1, value, False)
+            self.assertFalse(ok)
+            self.assertIn(value, msg)
+        self.assertEqual(db.field_for('#enum', 1), 'Two')
+        self.assertTrue(implementation(db, None, 'enum', 1, '', False)[0])
+        self.assertIsNone(db.field_for('#enum', 1))
+
+
+class SetMetadataTest(BaseTest):
+    def run_set_metadata(self, db: Cache, *args: str) -> None:
+        from calibre.db.cli.cmd_set_metadata import implementation, main, option_parser
+        from calibre.db.cli.main import get_parser
+
+        class DBCtx(StubDBCtx):
+            def run(self, name: str, *args: object) -> object:
+                return implementation(db, None, *args)  # ty: ignore[invalid-argument-type]
+
+        opts, cmd_args = option_parser(get_parser, []).parse_args(list(args))
+        with redirect_stdout(StringIO()):
+            main(opts, cmd_args, DBCtx())
+
+    def test_set_metadata_validates_fields_first(self) -> None:
+        from calibre.ebooks.metadata.book.base import Metadata
+        from calibre.ebooks.metadata.opf2 import metadata_to_opf
+
+        db = self.init_cache()
+        title = db.field_for('title', 1)
+        opf = os.path.join(self.mkdtemp(), 'test.opf')
+        with open(opf, 'wb') as f:
+            f.write(metadata_to_opf(Metadata('OPF title', ['OPF author'])))
+        # An invalid field must not leave the OPF metadata applied
+        with self.assertRaisesRegex(SystemExit, 'not a known field'):
+            self.run_set_metadata(db, '1', opf, '--field', 'tag:x')
+        self.assertEqual(db.field_for('title', 1), title)
+        # The fields override the OPF metadata
+        self.run_set_metadata(db, '1', opf, '--field', 'tags:x', '--field', 'title:Field title')
+        self.assertEqual(db.field_for('title', 1), 'Field title')
+        self.assertEqual(db.field_for('authors', 1), ('OPF author',))
+        self.assertEqual(db.field_for('tags', 1), ('x',))
+
+    def test_set_metadata_invalid_enumeration_value(self) -> None:
+        db = self.init_cache()
+        title = db.field_for('title', 1)
+        with self.assertRaisesRegex(SystemExit, 'Unknown value for #enum: Invalid'):
+            self.run_set_metadata(db, '1', '--field', '#enum:Invalid', '--field', 'title:Changed')
+        self.assertEqual(db.field_for('title', 1), title)
+        self.run_set_metadata(db, '1', '--field', '#enum:Two')
+        self.assertEqual(db.field_for('#enum', 1), 'Two')
+
+    def test_set_metadata_missing_cover(self) -> None:
+        db = self.init_cache()
+        title = db.field_for('title', 1)
+        missing = os.path.join(self.mkdtemp(), 'missing.jpg')
+        with self.assertRaisesRegex(SystemExit, 'missing.jpg'):
+            self.run_set_metadata(db, '1', '--field', f'cover:{missing}', '--field', 'title:Changed')
+        self.assertEqual(db.field_for('title', 1), title)
 
 
 class FTSSearchTest(BaseTest):
@@ -191,6 +329,11 @@ class FTSSearchTest(BaseTest):
         db.remove_books((1,))
         self.assertEqual(db.fts_indexing_progress()[:2], (0, 0))
         self.assertEqual(self.run_fts_search(db, 'test'), '')
+        # searching is allowed when exactly the threshold has been indexed
+        db.fts_indexing_progress = lambda: (1, 10, 0.0)
+        self.assertEqual(self.run_fts_search(db, '--indexing-threshold=90', 'test'), '')
+        with self.assertRaisesRegex(SystemExit, '1 files out of 10'):
+            self.run_fts_search(db, '--indexing-threshold=91', 'test')
 
 
 class NotesTest(BaseTest):
@@ -447,6 +590,47 @@ class RestoreDatabaseTest(BaseTest):
         # The original database must be left untouched
         self.assertFalse(os.path.exists(os.path.join(self.library_path, 'metadata_pre_restore.db')))
         self.assertEqual(self.restored_titles(), self.all_titles)
+
+
+class BackupMetadataTest(BaseTest):
+    def test_backup_metadata_failure_exit_status(self) -> None:
+        from calibre.db.cli.cmd_backup_metadata import main, option_parser
+        from calibre.db.cli.main import get_parser
+
+        db = self.init_legacy()
+        cache = db.new_api
+        book_ids = cache.all_book_ids()
+        bad_id = min(book_ids)
+
+        class DBCtx(StubDBCtx):
+            @property
+            def db(self) -> LibraryDatabase:
+                return db
+
+        def run() -> tuple[int, str]:
+            opts, args = option_parser(get_parser, []).parse_args(['--all'])
+            with redirect_stdout(StringIO()) as out, redirect_stderr(StringIO()) as err:
+                ret = main(opts, args, DBCtx())
+            return ret, out.getvalue() + err.getvalue()
+
+        ret, out = run()
+        self.assertEqual(ret, 0, out)
+        orig = cache.backend.write_backup
+        # Use get_book_path() as that is what Cache.write_backup() passes to
+        # the backend, with OS specific separators
+        bad_path = cache.get_book_path(bad_id)
+
+        def write_backup(path: str, raw: bytes) -> None:
+            if path == bad_path:
+                raise OSError('test failure')
+            orig(path, raw)
+
+        cache.backend.write_backup = write_backup
+        ret, out = run()
+        self.assertEqual(ret, 1, out)
+        # The other books are still processed
+        self.assertEqual(out.count(' failed'), 1, out)
+        self.assertEqual(len(book_ids) - 1, sum(f'% {i} - ' in out for i in book_ids), out)
 
 
 class ItemsTest(BaseTest):
@@ -805,11 +989,33 @@ class AnnotationsTest(BaseTest):
         hmap = {h['uuid']: h for h in db.annotations_map_for_book(1, 'FMT1')['highlight']}
         self.assertEqual(set(hmap), {'u', 'naive'})
         self.assertEqual(hmap['u']['highlighted_text'], 'Newer')
-        # Timestamps are stored in the UTC format used by the viewers and
-        # unknown fields are dropped
+        # Timestamps are stored in the UTC format used by the viewers, keeping
+        # microseconds, and unknown fields are dropped
         self.assertEqual(
-            hmap['naive'], {'type': 'highlight', 'uuid': 'naive', 'timestamp': '2026-01-02T03:04:05.678Z', 'style': {'kind': 'color', 'which': 'yellow'}}
+            hmap['naive'], {'type': 'highlight', 'uuid': 'naive', 'timestamp': '2026-01-02T03:04:05.678912Z', 'style': {'kind': 'color', 'which': 'yellow'}}
         )
+
+        # The newer bookmark wins even when the timestamps differ by less than
+        # a millisecond or are in different formats
+        def bookmark(pos: str, ts: str) -> dict[str, object]:
+            return {
+                'version': 1,
+                'type': 'calibre_annotation_collection',
+                'annotations': [annot(type='bookmark', title='Mark', pos=pos, pos_type='epubcfi', timestamp=ts)],
+            }
+
+        def pos() -> str:
+            return db.annotations_map_for_book(1, 'FMT1')['bookmark'][0]['pos']
+
+        for ts, imported, expected in (
+            ('2026-01-01T10:00:00.001100Z', '/1', '/1'),
+            ('2026-01-01T10:00:00.001900Z', '/2', '/2'),
+            ('2026-01-01T10:00:00.001Z', '/3', '/2'),
+            ('2026-01-01T10:00:00.001900+00:00', '/4', '/2'),
+            ('2026-01-01T10:00:00.002Z', '/5', '/5'),
+        ):
+            implementation(db, None, 'import', 1, 'FMT1', bookmark(imported, ts), 'local', 'viewer')
+            self.assertEqual(pos(), expected, ts)
 
     def test_annotations_import_users(self) -> None:
         from io import BytesIO
@@ -1005,11 +1211,13 @@ class SavedSearchesTest(BaseTest):
         for args, msg in (
             (('add', 'one'), 'must specify a name and a search string'),
             (('add', 'a"b', 'id:1'), 'cannot contain'),
+            (('add', 'one', 'id:1', 'or', 'id:2'), 'Too many arguments: or id:2'),
             (('remove',), 'must specify a name'),
             (('frob',), 'not recognized'),
         ):
             with self.subTest(args=args), self.assertRaisesRegex(SystemExit, msg):
                 self.run_saved_searches(db, *args)
+        self.assertIsNone(db.saved_search_lookup('one'))
 
 
 class DataFilesTest(BaseTest):
@@ -1553,19 +1761,60 @@ class VirtualLibrariesTest(BaseTest):
         )
 
 
+class ExportTest(BaseTest):
+    def test_export_updates_cover_without_saving_it(self) -> None:
+        from unittest.mock import patch
+
+        from calibre.library import save_to_disk
+
+        cache = self.init_cache()
+        self.addCleanup(cache.close)
+        root, opts, length = save_to_disk.sanitize_args(self.mkdtemp(), None)
+        opts.save_cover = opts.write_opf = False
+        with patch.object(save_to_disk, 'update_metadata') as update_metadata:
+            save_to_disk.do_save_book_to_disk(cache, 1, cache.get_metadata(1), {}, ('FMT1',), root, opts, length)
+        # The library cover must be used to update the metadata even when it is not saved separately
+        self.assertEqual(update_metadata.call_args.args[-1], cache.cover(1))
+        saved = [f for dirpath, dirnames, files in os.walk(root) for f in files]
+        self.assertTrue(saved)
+        self.assertFalse([f for f in saved if f.endswith('.jpg')])
+
+    def test_export_warns_about_missing_formats(self) -> None:
+        from calibre.db.cli.cmd_export import implementation, main, option_parser
+        from calibre.db.cli.main import get_parser
+
+        cache = self.init_cache()
+        self.addCleanup(cache.close)
+
+        class DBCtx(StubDBCtx):
+            def run(self, name: str, *args: object) -> object:
+                return implementation(cache, None, *args)  # ty: ignore[invalid-argument-type]
+
+        for formats, warned in (('FMT1', False), ('PDF', True)):
+            opts, args = option_parser(get_parser, []).parse_args(['--to-dir', self.mkdtemp(), '--formats', formats, '1'])
+            with redirect_stderr(StringIO()) as err:
+                self.assertEqual(main(opts, args, DBCtx()), 0)
+            self.assertEqual('none of the requested formats' in err.getvalue(), warned)
+
+
 def find_tests() -> unittest.TestSuite:
     loader = unittest.defaultTestLoader
     return unittest.TestSuite((
         loader.loadTestsFromTestCase(PrintCheckLibraryResultsTest),
         loader.loadTestsFromTestCase(ListCategoriesTest),
+        loader.loadTestsFromTestCase(ListCategoriesRatingTest),
+        loader.loadTestsFromTestCase(ListTest),
         loader.loadTestsFromTestCase(SetCustomTest),
+        loader.loadTestsFromTestCase(SetMetadataTest),
         loader.loadTestsFromTestCase(FTSSearchTest),
         loader.loadTestsFromTestCase(NotesTest),
         loader.loadTestsFromTestCase(RestoreDatabaseTest),
+        loader.loadTestsFromTestCase(BackupMetadataTest),
         loader.loadTestsFromTestCase(ItemsTest),
         loader.loadTestsFromTestCase(AnnotationsTest),
         loader.loadTestsFromTestCase(SavedSearchesTest),
         loader.loadTestsFromTestCase(TrashTest),
         loader.loadTestsFromTestCase(DataFilesTest),
         loader.loadTestsFromTestCase(VirtualLibrariesTest),
+        loader.loadTestsFromTestCase(ExportTest),
     ))

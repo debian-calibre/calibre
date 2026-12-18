@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-30 18:07+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:36+0000\n"
 "Last-Translator: Merarom <merarom@yahoo.es>, 2014\n"
 "Language-Team: Swedish (http://app.transifex.com/calibre/calibre/language/sv/)\n"
@@ -85,7 +85,7 @@ msgid ""
 "You can switch back to the full library at any time by once again clicking "
 "the :guilabel:`Virtual library` and selecting the entry named "
 ":guilabel:`<None>`."
-msgstr "Du kan när som helst växla tillbaka till hela biblioteket genom att klicka på :guilabel:`Virtuellt bibliotek` igen och välja posten :guilabel:`<None>`."
+msgstr "Du kan när som helst växla tillbaka till hela biblioteket genom att klicka på :guilabel:`Virtuellt bibliotek` igen och välja :guilabel:`<Ingen>`."
 
 #: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:47
 msgid ""
@@ -94,105 +94,126 @@ msgid ""
 "matched by that search. First, type in the search you want to use in the "
 "Search bar or build a search using the :guilabel:`Tag browser`. When you are"
 " happy with the returned results, click the :guilabel:`Virtual library` "
-"button, choose :guilabel:`Create library` and enter a name for the new "
-"Virtual library. The Virtual library will then be created based on the "
-"search you just typed in. Searches are very powerful, for examples of the "
+"button, choose :guilabel:`Create Virtual library` and enter a name for the "
+"new Virtual library. Check the :guilabel:`Search expression` before saving. "
+"It combines the currently selected Virtual library, any additional "
+"restriction and the contents of the Search bar with ``and``. If you want the"
+" Virtual library to be based only on the search you typed, edit the "
+"expression accordingly. Searches are very powerful, for examples of the "
 "kinds of things you can do with them, see :ref:`search_interface`."
-msgstr "Virtuella bibliotek baseras på *sökningar*. Du kan använda valfri sökning som grund för ett virtuellt bibliotek. Biblioteket innehåller bara de böcker som matchar sökningen. Skriv först sökningen i sökfältet eller skapa den med :guilabel:`Taggbläddraren`. När du är nöjd med resultatet klickar du på knappen :guilabel:`Virtuellt bibliotek`, väljer :guilabel:`Skapa bibliotek` och anger ett namn. Det virtuella biblioteket skapas sedan utifrån sökningen du just angav. Exempel på vad du kan göra med sökningar finns i :ref:`search_interface`."
+msgstr "Virtuella bibliotek bygger på *sökningar*. Du kan använda vilken sökning som helst som grund för ett virtuellt bibliotek. Biblioteket innehåller bara de böcker som matchar sökningen. Skriv först sökningen i sökfältet eller skapa den med hjälp av :guilabel:`Taggbläddrare`. När du är nöjd med resultatet klickar du på knappen :guilabel:`Virtuellt bibliotek`, väljer :guilabel:`Skapa virtuellt bibliotek` och anger ett namn på det nya virtuella biblioteket. Kontrollera fältet :guilabel:`Sökuttryck` innan du sparar. Där kombineras det valda virtuella biblioteket, eventuella ytterligare begränsningar och innehållet i sökfältet med operatorn ``and``. Redigera uttrycket om du vill att det virtuella biblioteket enbart ska bygga på sökningen du skrev. Du hittar exempel på hur du kan använda de många sökfunktionerna i :ref:`search_interface`."
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:58
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:60
 msgid "Examples of useful Virtual libraries"
 msgstr "Exempel på användbara virtuella bibliotek"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:60
-msgid "Books added to calibre in the last day::"
-msgstr "Böcker tillagda i calibre den senaste dagen::"
-
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:61
-msgid "date:>1daysago"
-msgstr "date:>1daysago"
-
 #: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:62
-msgid "Books added to calibre in the last month::"
-msgstr "Böcker tillagda i calibre den senaste månaden::"
+msgid "Books added to calibre today::"
+msgstr "Böcker som lagts till i calibre i dag::"
 
 #: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:63
+msgid "date:today"
+msgstr "date:today"
+
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:64
+msgid "Books added to calibre in the last 30 days, including today::"
+msgstr "Böcker som lagts till i calibre under de senaste 30 dagarna, inklusive i dag::"
+
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:65
 msgid "date:>30daysago"
 msgstr "date:>30daysago"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:64
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:66
+msgid "Books added to calibre in the previous calendar month::"
+msgstr "Böcker som lagts till i calibre under föregående kalendermånad::"
+
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:67
+msgid "date:lastmonth"
+msgstr "date:lastmonth"
+
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:68
 msgid "Books with a rating of 5 stars::"
 msgstr "Böcker med betyg på 5 stjärnor::"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:65
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:69
 msgid "rating:5"
 msgstr "rating:5"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:66
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:70
 msgid "Books with a rating of at least 4 stars::"
 msgstr "Böcker med betyg på minst 4 stjärnor::"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:67
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:71
 msgid "rating:>=4"
 msgstr "rating:>=4"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:68
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:72
 msgid "Books with no rating::"
 msgstr "Böcker utan betyg::"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:69
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:73
 msgid "rating:false"
 msgstr "rating:false"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:70
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:74
 msgid "Periodicals downloaded by the Fetch News function in calibre::"
 msgstr "Tidskrifter hämtade med funktionen Hämta nyheter i calibre::"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:71
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:75
 msgid "tags:=News and author:=calibre"
 msgstr "tags:=News and author:=calibre"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:72
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:77
+msgid ""
+"``News`` is the tag assigned when the news is downloaded with the English "
+"user interface. With other interface languages, the tag is translated, so "
+"substitute the tag actually shown in your library. If you downloaded news "
+"using different interface languages, combine the tags with ``or`` inside "
+"parentheses, for example: ``(tags:=News or tags:=Nyheter) and "
+"author:=calibre``"
+msgstr "Nyheter som hämtas med engelskt gränssnitt får taggen ``News``. På andra gränssnittsspråk översätts taggen, så använd den tagg som visas i ditt bibliotek. Om du har hämtat nyheter med olika gränssnittsspråk kan du kombinera taggarna med ``or`` inom parentes, till exempel ``(tags:=News or tags:=Nyheter) and author:=calibre``."
+
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:82
 msgid "Books with no tags::"
 msgstr "Böcker utan taggar::"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:73
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:83
 msgid "tags:false"
 msgstr "tags:false"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:74
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:84
 msgid "Books with no covers::"
 msgstr "Böcker utan omslag::"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:75
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:85
 msgid "cover:false"
 msgstr "cover:false"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:78
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:88
 msgid "Working with Virtual libraries"
 msgstr "Arbeta med virtuella bibliotek"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:80
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:90
 msgid ""
 "You can edit a previously created Virtual library or remove it, by clicking "
 "the :guilabel:`Virtual library` and choosing the appropriate action."
 msgstr "Du kan redigera eller ta bort ett tidigare skapat virtuellt bibliotek genom att klicka på :guilabel:`Virtuellt bibliotek` och välja motsvarande åtgärd."
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:83
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:93
 msgid ""
 "You can tell calibre that you always want to apply a particular Virtual "
 "library when the current library is opened, by going to "
 ":guilabel:`Preferences->Interface->Behavior`."
-msgstr "Du kan tala om för calibre att du alltid vill tillämpa ett visst virtuellt bibliotek när det aktuella biblioteket öppnas genom att gå till :guilabel:`Inställningar->Gränssnitt->Beteende`."
+msgstr "Om du vill att ett visst virtuellt bibliotek alltid ska vara aktivt när du öppnar det aktuella biblioteket kan du ange det under :guilabel:`Inställningar->Gränssnitt->Beteende`."
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:87
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:97
 msgid ""
 "You can quickly use the current search as a temporary Virtual library by "
 "clicking the :guilabel:`Virtual library` button and choosing the "
 ":guilabel:`*current search` entry."
 msgstr "Du kan använda den aktuella sökningen som ett tillfälligt virtuellt bibliotek genom att klicka på knappen :guilabel:`Virtuellt bibliotek` och välja posten :guilabel:`*aktuell sökning`."
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:91
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:101
 msgid ""
 "You can display all available Virtual libraries as tabs above the book list."
 " This is particularly handy if you like switching between Virtual libraries "
@@ -202,26 +223,26 @@ msgid ""
 "restored by right-clicking on the tab bar."
 msgstr "Du kan visa alla tillgängliga virtuella bibliotek som flikar ovanför boklistan. Det är särskilt praktiskt om du ofta växlar mellan dem. Klicka på knappen :guilabel:`Virtuellt bibliotek` och välj :guilabel:`Visa virtuella bibliotek som flikar`. Du kan ordna om flikarna genom att dra och släppa dem och stänga de flikar du inte vill se. Stängda flikar kan återställas genom att högerklicka på flikraden."
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:99
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:109
 msgid "Using Virtual libraries in searches"
 msgstr "Använda virtuella bibliotek i sökningar"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:101
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:111
 msgid ""
 "You can search for books that are in a Virtual library using the ``vl:`` "
 "prefix. For example, ``vl:Read`` will find all the books in the *Read* "
 "Virtual library. The search ``vl:Read and vl:\"Science Fiction\"`` will find"
 " all the books that are in both the *Read* and *Science Fiction* Virtual "
 "libraries."
-msgstr "Du kan söka efter böcker i ett virtuellt bibliotek med prefixet ``vl:``. Exempelvis hittar ``vl:Read`` alla böcker i det virtuella biblioteket *Read*. Sökningen ``vl:Read and vl:\"Science fiction\"`` hittar alla böcker som finns i både *Read* och *Science fiction*."
+msgstr "Du kan söka efter böcker i ett virtuellt bibliotek med prefixet ``vl:``. Exempelvis hittar ``vl:Read`` alla böcker i det virtuella biblioteket *Read*. Sökningen ``vl:Read and vl:\"Science Fiction\"`` hittar alla böcker som finns i både *Read* och *Science Fiction*."
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:106
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:116
 msgid ""
 "The value following ``vl:`` must be the name of a Virtual library. If the "
 "Virtual library name contains spaces then surround it with quotes."
 msgstr "Värdet efter ``vl:`` måste vara namnet på ett virtuellt bibliotek. Om namnet innehåller blanksteg ska det omges med citattecken."
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:109
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:119
 msgid ""
 "One use for a Virtual library search is in the Content server. In "
 ":guilabel:`Preferences->Sharing over the net->Require username and password`"
@@ -231,11 +252,11 @@ msgid ""
 "Virtual library."
 msgstr "En användning för en sökning i virtuella bibliotek är i innehållsservern. I :guilabel:`Inställningar->Dela över nätet->Kräv användarnamn och lösenord` kan du begränsa vilka calibre-bibliotek som är synliga för en användare. För varje synligt bibliotek kan du ange ett sökuttryck för att ytterligare begränsa vilka böcker som visas. Använd ``vl:\"Namn på virtuellt bibliotek\"`` för att begränsa böckerna till dem i ett virtuellt bibliotek."
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:116
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:126
 msgid "Using additional restrictions"
 msgstr "Använda ytterligare begränsningar"
 
-#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:118
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:128
 msgid ""
 "You can further restrict the books shown in a Virtual library by using "
 ":guilabel:`Additional restrictions`. An additional restriction is a saved "
@@ -246,4 +267,16 @@ msgid ""
 "books, you can click the :guilabel:`Virtual Library` button and choose the "
 ":guilabel:`Additional restriction` option to show only unread Historical "
 "Fiction books. To learn about saved searches, see :ref:`saved_searches`."
-msgstr "Du kan dessutom begränsa böckerna i ett virtuellt bibliotek med :guilabel:`Ytterligare begränsningar`. En ytterligare begränsning är en tidigare sparad sökning som tillämpas på det aktuella virtuella biblioteket. Om du exempelvis har ett virtuellt bibliotek med böcker taggade som :guilabel:`Historisk fiktion` och en sparad sökning efter olästa böcker kan du klicka på :guilabel:`Virtuellt bibliotek` och välja :guilabel:`Ytterligare begränsning` för att endast visa olästa historiska romaner. Mer information om sparade sökningar finns i :ref:`saved_searches`."
+msgstr "Du kan begränsa urvalet av böcker i ett virtuellt bibliotek ytterligare med :guilabel:`Ytterligare begränsning`. Du kan till exempel använda en tidigare sparad sökning som begränsning i det aktuella virtuella biblioteket. Anta att du har ett virtuellt bibliotek med böcker som har taggen :guilabel:`Historiska romaner` och en sparad sökning som visar olästa böcker. Klicka på :guilabel:`Virtuellt bibliotek` och välj den sparade sökningen under :guilabel:`Ytterligare begränsning` för att bara visa olästa historiska romaner. Läs mer om sparade sökningar i :ref:`saved_searches`."
+
+#: ../../../__w/calibre/calibre/manual/virtual_libraries.rst:138
+msgid ""
+"You can also use a search without saving it first. Type the search into the "
+"Search bar, then click the :guilabel:`Virtual library` button and choose "
+":guilabel:`Additional restriction->*current search`. Note that this is "
+"different from the :guilabel:`*current search` entry directly in the "
+":guilabel:`Virtual library` menu, which replaces the current Virtual library"
+" with a temporary one. To remove just the additional restriction, while "
+"keeping the current Virtual library, choose :guilabel:`Additional "
+"restriction-><None>`."
+msgstr "Du kan också använda en sökning utan att först spara den. Skriv sökningen i sökfältet, klicka på knappen :guilabel:`Virtuellt bibliotek` och välj :guilabel:`Ytterligare begränsning->*aktuell sökning`. Observera att alternativet :guilabel:`*aktuell sökning` direkt i menyn :guilabel:`Virtuellt bibliotek` i stället ersätter det aktuella virtuella biblioteket med ett tillfälligt. Om du bara vill ta bort den ytterligare begränsningen och behålla det aktuella virtuella biblioteket väljer du :guilabel:`Ytterligare begränsning-><Ingen>`."

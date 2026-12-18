@@ -18,7 +18,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-16 15:05+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:37+0000\n"
 "Last-Translator: Jonatan Nyberg, 2026\n"
 "Language-Team: Swedish (http://app.transifex.com/calibre/calibre/language/sv/)\n"
@@ -98,8 +98,11 @@ msgid ""
 "``CALIBRE_OVERRIDE_DATABASE_PATH`` - allows you to specify the full path to "
 "metadata.db. Using this variable you can have metadata.db be in a location "
 "other than the library folder. Useful if your library folder is on a "
-"networked drive that does not support file locking."
-msgstr "``CALIBRE_OVERRIDE_DATABASE_PATH`` - låter dig ange den fullständiga sökvägen till metadata.db. Med denna variabel kan du placera metadata.db på en annan plats än i biblioteksmappen. Användbart om biblioteksmappen ligger på en nätverksenhet som inte stöder fillåsning."
+"networked drive that does not support file locking. Note that the existing "
+"metadata.db is not moved or copied, you must do that yourself, otherwise a "
+"new, empty database is created. Switching libraries is disabled while this "
+"variable is set."
+msgstr "``CALIBRE_OVERRIDE_DATABASE_PATH`` - låter dig ange den fullständiga sökvägen till metadata.db. Med den här variabeln kan du placera metadata.db utanför biblioteksmappen. Det är användbart om biblioteksmappen ligger på en nätverksenhet som inte stöder fillåsning. Observera att du själv måste flytta eller kopiera den befintliga filen metadata.db till den nya platsen. Annars skapas en ny, tom databas. Så länge variabeln är inställd går det inte att byta bibliotek."
 
 #: ../../../__w/calibre/calibre/manual/customize.rst:42
 msgid ""
@@ -150,9 +153,11 @@ msgstr "``CALIBRE_USE_SYSTEM_THEME`` - som standard använder calibre sin egen i
 
 #: ../../../__w/calibre/calibre/manual/customize.rst:54
 msgid ""
-"``CALIBRE_SHOW_DEPRECATION_WARNINGS`` - causes calibre to print deprecation "
-"warnings to stdout. Useful for calibre developers."
-msgstr "``CALIBRE_SHOW_DEPRECATION_WARNINGS`` - får calibre att skriva ut varningar om föråldrade funktioner till stdout. Användbart för calibre-utvecklare."
+"``CALIBRE_SHOW_DEPRECATION_WARNINGS`` - leaves the handling of deprecation "
+"warnings to Python's warning filters, instead of calibre ignoring them. "
+"Warnings that are displayed normally go to stderr. Useful for calibre "
+"developers."
+msgstr "``CALIBRE_SHOW_DEPRECATION_WARNINGS`` – låter Pythons varningsfilter hantera varningar om föråldrade funktioner. Annars ignorerar calibre dem. De varningar som visas skrivs normalt till standardfelutmatningen (stderr). Användbart för calibre-utvecklare."
 
 #: ../../../__w/calibre/calibre/manual/customize.rst:55
 msgid ""
@@ -165,7 +170,7 @@ msgid ""
 "``CALIBRE_USE_SYSTEM_CERTIFICATES`` - make calibre use the system "
 "certificate store for SSL certificate verification instead of its own "
 "certificate store on Windows and macOS."
-msgstr "``CALIBRE_USE_SYSTEM_CERTIFICATES`` - få calibre att använda systemcertifikatarkivet för SSL-certifikatverifiering i stället för sitt eget certifikatarkiv i Windows och macOS."
+msgstr "``CALIBRE_USE_SYSTEM_CERTIFICATES`` - gör att calibre använder systemets certifikatarkiv i stället för sitt eget för att verifiera SSL-certifikat i Windows och macOS."
 
 #: ../../../__w/calibre/calibre/manual/customize.rst:57
 msgid "``CALIBRE_NO_ICONS_IN_MENUS`` - Disable icons in menus"
@@ -175,7 +180,7 @@ msgstr "``CALIBRE_NO_ICONS_IN_MENUS`` - Inaktivera ikoner i menyer"
 msgid ""
 "``QT_QPA_PLATFORM`` - On Linux set this to ``wayland`` to force calibre to "
 "use Wayland and ``xcb`` to force use of X11."
-msgstr "``QT_QPA_PLATFORM`` - Ställ in detta till ``wayland`` på Linux för att tvinga calibre att använda Wayland och ``xcb`` för att tvinga användning av X11."
+msgstr "``QT_QPA_PLATFORM`` - i Linux anger du ``wayland`` för att tvinga calibre att använda Wayland eller ``xcb`` för att tvinga fram X11."
 
 #: ../../../__w/calibre/calibre/manual/customize.rst:59
 msgid "``SYSFS_PATH`` - Use if sysfs is mounted somewhere other than /sys"

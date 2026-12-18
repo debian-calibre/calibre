@@ -1,0 +1,212 @@
+.\" Man page generated from reStructuredText
+.\" by the Docutils 0.22.4 manpage writer.
+.
+.
+.nr rst2man-indent-level 0
+.
+.de1 rstReportMargin
+\\$1 \\n[an-margin]
+level \\n[rst2man-indent-level]
+level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
+-
+\\n[rst2man-indent0]
+\\n[rst2man-indent1]
+\\n[rst2man-indent2]
+..
+.de1 INDENT
+.\" .rstReportMargin pre:
+. RS \\$1
+. nr rst2man-indent\\n[rst2man-indent-level] \\n[an-margin]
+. nr rst2man-indent-level +1
+.\" .rstReportMargin post:
+..
+.de UNINDENT
+. RE
+.\" indent \\n[an-margin]
+.\" old: \\n[rst2man-indent\\n[rst2man-indent-level]]
+.nr rst2man-indent-level -1
+.\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
+.in \\n[rst2man-indent\\n[rst2man-indent-level]]u
+..
+.TH "CALIBRE-DEBUG" "1" "nadale 18, 2026" "9.21.0" "calibre"
+.SH NAME
+calibre-debug \- calibre-debug
+.INDENT 0.0
+.INDENT 3.5
+.sp
+.EX
+calibre\-debug [optziones]
+.EE
+.UNINDENT
+.UNINDENT
+.sp
+Interfaches vàrias de lìnia de cumandu, ùtiles pro sa depuratzione de calibre. Chene optziones,
+custu cumandu aviat un\(aqintèrprete de Python incorporadu. Podes fintzas esecutare s\(aqinterfache gràfica
+printzipale de calibre, su Visualizadore de libros eletrònicos de calibre e su modificadore de calibre in modalidade de depuratzione.
+.sp
+Cuntenet fintzas interfaches pro vàrias partes de calibre chi non tenent
+ainas de lìnia de cumandu dedicadas, comente sa redutzione de sos caràteres, s\(aqaina pro cunfrontare libros eletrònicos e gasi
+sighende.
+.sp
+Podes fintzas impreare \fBcalibre\-debug\fP pro esecutare programmas autònomos (script). Pro lu fàghere, imprea·lu gasi:
+.INDENT 0.0
+.INDENT 3.5
+\fBcalibre\-debug\fP \-e myscript.py \fB\-\-\fP \fB\-\-option1\fP \fB\-\-option2\fP file1 file2 ...
+.UNINDENT
+.UNINDENT
+.sp
+Totu su chi b\(aqat a pustis de \fB\-\-\fP benit coladu a su programma. Podes fintzas impreare \fBcalibre\-debug\fP
+comente intèrprete in sa prima lìnia (#!) de sos programmas, gasi:
+.INDENT 0.0
+.INDENT 3.5
+#!/usr/bin/env \-S \fBcalibre\-debug\fP \-e \fB\-\-\fP \fB\-\-\fP
+.UNINDENT
+.UNINDENT
+.sp
+Cando colas a \fBcalibre\-debug\fP argumentos chi cuntenent ispàtzios, pone sos argumentos intre virguleddas. Pro esèmpiu: \(dq/some path/with spaces\(dq
+.SH [OPTZIONES]
+.INDENT 0.0
+.TP
+.B \-\-add\-simple\-plugin
+Annanghe un\fB\(aq\fPestensione simpre (est a nàrrere un\fB\(aq\fPestensione fata de unu documentu .py ebbia), indichende su percursu de su documentu py chi cuntenet su còdighe de s\fB\(aq\fPestensione.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-clear\-caches
+Isbòida sa cartella de sa memòria temporànea de calibre e iscantzella su navigadore Camoufox iscarrigadu e sos datos de browserforge, si bi sunt. Unu navigadore Camoufox frunidu dae su sistema non benit mai iscantzelladu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-command, \-c
+Esecuta còdighe Python.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-debug\-device\-driver, \-d
+Depura su reconnoschimentu de sos dispositivos
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-default\-programs
+Registra calibre in sos Programmas predefinidos de Windows o boga·nde sa registratzione. \fB\-\-default\-programs\fP\fB=(register|unregister)\fP
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-diff
+Esecuta s\fB\(aq\fPaina de calibre pro cunfrontare documentos. Pro esèmpiu: calibre\-debug \fB\-\-diff\fP documentu1 documentu2
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-edit\-book
+Avia s\fB\(aq\fPaina \fB\(dq\fPModìfica su libru\fB\(dq\fP de calibre in modalidade de depuratzione. Comente cun \-g, imprea \fB\-\-\fP pro colare argumentos de lìnia de cumandu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-exec\-file, \-e
+Esecuta su còdighe Python chi est in su documentu.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-explode\-book, \-x
+Explode the book into the specified folder. Usage: \-x file.epub output_dir Unpacks the book into the specified folder for editing. The files depend on the input format. For EPUB, AZW3 and HTMLZ files, these are HTML files and metadata, which you can edit using standard HTML editing tools. For DOCX files, edit the WordprocessingML in word/document.xml. Use an empty folder, as when imploding, all files in the folder are included in the book, even ones the book does not reference.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-export\-all\-calibre\-data
+Esporta totu sos datos de calibre (libros/impostatziones/estensiones). De sòlitu calibre ti at a pedire sa cartella de esportatzione e sas bibliotecas de esportare. Las podes fintzas indicare comente argumentos de lìnia de cumandu pro evitare sas preguntas. Imprea percursos assolutos pro sa cartella de esportatzione e pro sas bibliotecas. Sa paràula crae ispetziale \fB\(dq\fPall\fB\(dq\fP si podet impreare pro esportare totu sas bibliotecas. Esèmpios:    calibre\-debug \fB\-\-export\-all\-calibre\-data\fP  # pro s\fB\(aq\fPimpreu interativu   calibre\-debug \fB\-\-export\-all\-calibre\-data\fP /percursu/de/sa/cartella/de/esportatzione/bòida /percursu/de/sa/biblioteca/cartella1 /percursu/de/sa/biblioteca2   calibre\-debug \fB\-\-export\-all\-calibre\-data\fP /cartella/de/esportatzione all  # esporta totu sas bibliotecas connotas
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-gui, \-g
+Esecuta s\fB\(aq\fPinterfache gràfica cun sa depuratzione abilitada. S\fB\(aq\fPessida de depuratzione benit iscrita in s\fB\(aq\fPessida istandard (stdout) e in s\fB\(aq\fPessida de errore (stderr). Pro colare argumentos de lìnia de cumandu, imprea \fB\-\-\fP sighidu dae sos argumentos, pro esèmpiu: calibre\-debug \-g \fB\-\-\fP /percursu/de/su/libru
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-gui\-debug
+Esecuta s\fB\(aq\fPinterfache gràfica cun una consola de depuratzione, iscriende su registru in su percursu indicadu. Petzi pro impreu internu: imprea s\fB\(aq\fPoptzione \-g pro esecutare s\fB\(aq\fPinterfache gràfica in modalidade de depuratzione
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-help, \-h
+ammustra custu messàgiu de agiudu e essi
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-implode\-book, \-i
+Implode a previously exploded book. Usage: \-i output_dir file.epub Imports the book from the files in output_dir which must have been created by a previous call to \fB\-\-explode\-book\fP\&. Be sure to specify the same file type as was used when exploding. Note that all files in output_dir are included in the book.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-import\-calibre\-data
+Importa datos de calibre esportados in antis
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-inspect\-mobi, \-m
+Esàmina sos documentos MOBI in sos percursos indicados
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-kepubify
+Convert the specified EPUB file to KEPUB without doing a full conversion. This is what the Kobo driver does when sending files to the device. The output is saved next to the input, for example, book.epub is converted to book.kepub.epub. An existing output file is replaced.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-paths
+Ammustra sos percursos netzessàrios pro cunfigurare s\fB\(aq\fPambiente de calibre
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-run\-plugin, \-r
+Esecuta un\fB\(aq\fPestensione chi frunit un\fB\(aq\fPinterfache de lìnia de cumandu. Pro esèmpiu: calibre\-debug \-r \fB\(dq\fPNùmene de s\fB\(aq\fPestensione\fB\(dq\fP \fB\-\-\fP documentu1 \fB\-\-option1\fP Totu su chi b\fB\(aq\fPat a pustis de \fB\-\-\fP at a èssere coladu a s\fB\(aq\fPestensione comente argumentos.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-run\-test, \-t
+Esecuta sas proas indicadas. Imprea su valore ispetziale \fB\(dq\fPall\fB\(dq\fP pro esecutare totu sas proas. Si su nùmene de sa proa incumintzat cun unu puntu, benit cunsideradu comente su nùmene de unu mòdulu. Si su nùmene de sa proa incumintzat cun @, benit cunsideradu comente su nùmene de una categoria.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-run\-without\-debug
+No esecutes cun s\fB\(aq\fPindicadore DEBUG impostadu
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-shutdown\-running\-calibre, \-s
+Faghet serrare s\fB\(aq\fPistàntzia de calibre in esecutzione, si nde b\fB\(aq\fPat una. Tene contu chi, si b\fB\(aq\fPat traballos in esecutzione, ant a èssere firmados chene avisu: duncas imprea·la cun cautela.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-subset\-font, \-f
+Redui su caràtere indicadu. Imprea \fB\-\-\fP a pustis de custa optzione pro colare optziones a su programma de redutzione de sos caràteres.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-test\-build
+Proa sos mòdulos binàrios de sa versione compilada
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-un\-kepubify
+Convert the specified KEPUB file to EPUB without doing a full conversion. This is what the Kobo driver does when importing files from the device. The output is saved next to the input, for example, book.kepub.epub is converted to book.epub. An existing output file is replaced.
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-verify\-calibre\-data
+Verìfica cada documentu in una cartella esportada dae calibre, chene la ripristinare. Controllat sas partes de s\fB\(aq\fParchìviu e sas summas de verìfica de sos documentos. In casu de errore torrat un\fB\(aq\fPistadu de essida diferente dae zero
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-version
+ammustra su nùmeru de versione de su programma e essi
+.UNINDENT
+.INDENT 0.0
+.TP
+.B \-\-viewer, \-w
+Esecuta su Visualizadore de libros eletrònicos in modalidade de depuratzione. Comente cun \-g, imprea \fB\-\-\fP pro colare argumentos de lìnia de cumandu.
+.UNINDENT
+.SH Author
+Kovid Goyal
+.SH Copyright
+Kovid Goyal
+.\" End of generated man page.

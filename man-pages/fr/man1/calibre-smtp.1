@@ -28,14 +28,14 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SMTP" "1" "décembre 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SMTP" "1" "décembre 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-smtp \- calibre-smtp
 .INDENT 0.0
 .INDENT 3.5
 .sp
 .EX
-calibre\-smtp [options] [from to text]
+calibre\-smtp [options] [FROM TO TEXT]
 .EE
 .UNINDENT
 .UNINDENT
@@ -45,11 +45,13 @@ mode composer vous spécifiez l\(aqexpéditeur, le destinataire et le texte, ceu
 envoyer un  message électronique. Dans le mode filtre, \fBcalibre\-smtp\fP lit un message électronique complet
 depuis STDIN et l\(aqenvoie.
 .sp
-le texte est le corps du message.
+TEXT est le corps du message.
 Si le texte n\(aqest pas spécifié, un message complet est lu depuis STDIN.
 de est l\(aqadresse courriel de l\(aqexpéditeur et à est l\(aqadresse courriel
-du destinataire. Quand un courriel complet est lu depuis STDIN, de et à
-sont uniquement utilisés dans la négociation SMTP, l\(aqen\-tête de message n\(aqest pas modifié.
+du destinataire. Quand un courriel complet est lu depuis STDIN, FROM et TO sont optionnel
+et uniquement utilisés dans la négociation SMTP,  les en\-têtes du message
+ne sont pas modifiés. S\(aqils ne sont pas spécifiés, l\(aqexpéditeur est extrait de
+l\(aqen\-tête \(dqFrom\(dq et les destinataires des en\-têtes \(dqTo\(dq, \(dqCc\(dq et \(dqBcc\(dq du message.
 .sp
 Chaque fois que vous passez à \fBcalibre\-smtp\fP des arguments comportant des espaces,  entourez l’argument à l’aide de guillemets. Par exemple: \(dq/some path/with spaces\(dq
 .SH [OPTIONS]
@@ -76,7 +78,7 @@ Chemin vers le dossier maildir où enregistrer les courriels qui ont échoué.
 .INDENT 0.0
 .TP
 .B \-\-timeout, \-t
-Délai d\fB\(aq\fPattente pour la connexion
+Délai d\fB\(aq\fPexpiration de la connexion, en secondes. Par défaut, l\fB\(aq\fPattente est illimitée.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -103,7 +105,7 @@ Sujet du  courriel
 .UNINDENT
 .SS SMTP RELAY
 .sp
-Options pour utiliser un serveur de relais SMTP pour envoyer un courriel. calibre essayera d\(aqenvoyer un courriel directement à moins que \-\-relay est spécifié.
+Options pour utiliser un serveur de relais SMTP pour envoyer un courriel. calibre essayera d\(aqenvoyer un courriel directement à moins que \fB\-\-relay\fP est spécifié.
 .INDENT 0.0
 .TP
 .B \-\-cafile

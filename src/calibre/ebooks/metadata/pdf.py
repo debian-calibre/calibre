@@ -17,6 +17,8 @@ from calibre.utils.ipc.simple_worker import WorkerError, fork_job
 from calibre.utils.localization import _
 
 if TYPE_CHECKING:
+    from collections.abc import Collection
+
     from calibre.ebooks.metadata.book.base import Metadata
 
 
@@ -186,15 +188,6 @@ def render_all_pages(pdfpath: str, outputdir: str = '.', prefix: str = 'page-ima
         page_images(pdfpath, outputdir, last=None, prefix=prefix, scale_to=scale_to)
 
 
-def is_pdf_encrypted(path_to_pdf: str) -> bool:
-    pdfinfo = get_tools()[0]
-    raw = check_output(pdfinfo, path_to_pdf)
-    q = re.search(rb'^Encrypted:\s*(\S+)', raw, flags=re.MULTILINE)
-    if q is not None:
-        return q.group(1) == b'yes'
-    return False
-
-
 def get_metadata(stream: IO[bytes], cover: bool = True) -> Metadata:
     with TemporaryDirectory('_pdf_metadata_read') as pdfpath:
         stream.seek(0)
@@ -271,6 +264,6 @@ get_quick_metadata = partial(get_metadata, cover=False)
 from calibre.utils.podofo import set_metadata as podofo_set_metadata
 
 
-def set_metadata(stream: IO[bytes], mi: Metadata) -> None:
+def set_metadata(stream: IO[bytes], mi: Metadata, null_fields: Collection[str] = ()) -> None:
     stream.seek(0)
-    return podofo_set_metadata(stream, mi)
+    return podofo_set_metadata(stream, mi, null_fields=null_fields)

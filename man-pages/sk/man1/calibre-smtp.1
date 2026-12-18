@@ -28,28 +28,30 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SMTP" "1" "decembra 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SMTP" "1" "decembra 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-smtp \- calibre-smtp
 .INDENT 0.0
 .INDENT 3.5
 .sp
 .EX
-calibre\-smtp [voľby] [od komu text]
+calibre\-smtp [options] [from to text]
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-Odošle poštu pomocou protokolu SMTP. \fBcalibre\-smtp\fP má dva režimy prevádzky. V
-režime skladania zadáte od, komu a text a tieto sa použijú na vytvorenie a
-odoslanie e\-mailovej správy. V režime filtra \fBcalibre\-smtp\fP číta kompletnú e\-mailovú
-správu zo STDIN a odošle ju.
+Send mail using the SMTP protocol. \fBcalibre\-smtp\fP has two modes of operation. In the
+compose mode you specify from to and text and these are used to build and
+send an email message. In the filter mode, \fBcalibre\-smtp\fP reads a complete email
+message from STDIN and sends it.
 .sp
-text je telo e\-mailovej správy.
-Ak text nie je zadaný, kompletná e\-mailová správa sa načíta zo STDIN.
-od je e\-mailová adresa odosielateľa a komu je e\-mailová adresa
-príjemcu. Keď sa kompletný e\-mail číta zo STDIN, od a komu
-sa použijú iba pri vyjednávaní SMTP, hlavičky správy sa neupravujú.
+text is the body of the email message.
+If text is not specified, a complete email message is read from STDIN.
+from is the email address of the sender and to is the email address
+of the recipient. When a complete email is read from STDIN, from and to
+are optional and are only used in the SMTP negotiation, the message headers
+are not modified. If they are not specified, the sender is read from the
+From header and the recipients from the To, Cc and Bcc headers of the message.
 .sp
 Vždy, keď odovzdávate \fBcalibre\-smtp\fP argumenty obsahujúce medzery, uzavrite ich do úvodzoviek. Napríklad: \(dq/some path/with spaces\(dq
 .SH [MOŽNOSTI]
@@ -76,7 +78,7 @@ Cesta k priečinku maildir na uloženie neúspešných e\-mailových správ.
 .INDENT 0.0
 .TP
 .B \-\-timeout, \-t
-Časový limit pripojenia
+Timeout for connection, in seconds. Default is to wait indefinitely.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -103,7 +105,7 @@ Predmet emailu
 .UNINDENT
 .SS SMTP RELAY
 .sp
-Možnosti na použitie prenosového servera SMTP na odosielanie pošty. calibre sa pokúsi odoslať e\-mail priamo, pokiaľ nie je zadané \-\-relay.
+Možnosti na použitie prenosového servera SMTP na odosielanie pošty. calibre sa pokúsi odoslať e\-mail priamo, pokiaľ nie je zadané \fB\-\-relay\fP\&.
 .INDENT 0.0
 .TP
 .B \-\-cafile

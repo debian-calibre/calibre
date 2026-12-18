@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 11:20+0000\n"
+"POT-Creation-Date: 2026-12-16 23:02+0000\n"
 "PO-Revision-Date: 2014-06-17 08:36+0000\n"
 "Last-Translator: Andrei Stepanov, 2026\n"
 "Language-Team: Russian (http://app.transifex.com/calibre/calibre/language/ru/)\n"
@@ -123,14 +123,17 @@ msgid ""
 "saved in the EPUB file itself. You can add bookmarks, then send the file to "
 "a friend.  When they open the file, they will be able to see your bookmarks."
 " You can turn off this behavior in the :guilabel:`Miscellaneous` section of "
-"the viewer preferences."
-msgstr "Если вы, прочтя половину книги, закроете просмотрщик, он запомнит то место, где вы остановились, и вернётся к нему, когда вы откроете книгу в следующий раз. Также в книге можно делать закладки с помощью кнопки :guilabel:`Закладки` в меню управления просмотрщиком или сочетанием клавиш :kbd:`Ctrl+B`. Для книг в формате EPUB закладки сохраняются прямо в файле EPUB. Вы можете, добавив закладки, переслать файл друзьям. Когда они его откроют, то увидят и ваши закладки. Отключается эта возможность в разделе :guilabel:`Разное` в параметрах просмотрщика."
+"the viewer preferences. Note that highlights, including any notes attached "
+"to them, and the last read position are also saved in the file. Turning off "
+"this behavior only stops future updates, it does not remove the annotations "
+"already saved in the file."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:70
+#: ../../../__w/calibre/calibre/manual/viewer.rst:73
 msgid "Table of Contents"
 msgstr "Оглавление"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:72
+#: ../../../__w/calibre/calibre/manual/viewer.rst:75
 msgid ""
 "If the book you are reading defines a Table of Contents, you can access it "
 "by pressing the :guilabel:`Table of Contents` button. This will bring up a "
@@ -138,18 +141,18 @@ msgid ""
 "portion of the book."
 msgstr "Если в книге, которую вы читаете, есть оглавление, то получить к нему доступ можно, нажав кнопку :guilabel:`Оглавление`, после чего откроется список разделов книги. Нажав на любой из них, вы переместитесь в соответствующее место книги."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:79
+#: ../../../__w/calibre/calibre/manual/viewer.rst:82
 msgid "Navigating by location"
 msgstr "Навигация по местоположению"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:81
+#: ../../../__w/calibre/calibre/manual/viewer.rst:84
 msgid ""
 "E-books, unlike paper books, have no concept of pages. You can refer to "
 "precise locations in e-books using the :guilabel:`Go to->Location` "
 "functionality in the viewer controls."
 msgstr "Электронные книги, в отличие от бумажных, не имеют понятия о страницах. Вы можете ссылаться на точные места в электронных книгах с помощью функции :guilabel:`Перейти->Место` в элементах управления просмотрщиком."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:85
+#: ../../../__w/calibre/calibre/manual/viewer.rst:88
 msgid ""
 "You can use this location information to unambiguously refer to parts of the"
 " books when discussing it with friends or referring to it in other works. "
@@ -158,14 +161,18 @@ msgid ""
 "percentages such as ``37.5%`` also work."
 msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:91
+#: ../../../__w/calibre/calibre/manual/viewer.rst:94
 msgid ""
-"There is a URL you can copy to the clipboard and paste into other programs "
+"If the book is part of a calibre library, there is also a :guilabel:`URL for"
+" this position` you can copy to the clipboard and paste into other programs "
 "or documents. Clicking on this URL will open the book in the calibre E-book "
-"viewer at the current location."
-msgstr "Это URL-адрес, который вы можете скопировать в буфер обмена и вставить в другие программы или документы. Щелчок по этому URL-адресу откроет книгу в просмотрщике электронных книг calibre в текущем местоположении."
+"viewer at the current location. For a book opened from outside a calibre "
+"library, no such URL is available. Instead, you can copy the "
+":guilabel:`Current location` value, and later, after opening the same book, "
+"enter it in :guilabel:`Go to->Location` to return to that location."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:95
+#: ../../../__w/calibre/calibre/manual/viewer.rst:102
 msgid ""
 "If you click on links inside the e-book to take you to different parts of "
 "the book, such as an endnote, you can use the :guilabel:`Back` and "
@@ -173,11 +180,11 @@ msgid ""
 "These buttons behave just like those in a web browser."
 msgstr "Если вы нажмете на ссылки внутри электронной книги, чтобы перейти к различным частям книги, напр. к сноске, вы можете использовать кнопки :guilabel:`Назад` и :guilabel:`Вперед` в верхнем левом углу просмотрщика. Эти кнопки ведут себя так же, как кнопки в веб-браузере."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:101
+#: ../../../__w/calibre/calibre/manual/viewer.rst:108
 msgid "Reference mode"
 msgstr "Режим отсылок"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:103
+#: ../../../__w/calibre/calibre/manual/viewer.rst:110
 msgid ""
 "calibre also has a very handy :guilabel:`Reference mode`. You can turn it on"
 " by clicking the :guilabel:`Reference mode` button in the viewer controls.  "
@@ -185,19 +192,22 @@ msgid ""
 " start, made up of the section and paragraph numbers."
 msgstr "У calibre также есть очень удобный :guilabel:`Режим отсылок`. Вы можете включить его, нажав кнопку :guilabel:`Режим отсылок` в элементах управления просмотрщиком. Как только вы это сделаете, в начале каждого абзаца будет отображаться уникальный номер, состоящий из номеров разделов и абзацев."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:108
+#: ../../../__w/calibre/calibre/manual/viewer.rst:115
 msgid ""
 "You can use this number to unambiguously refer to parts of the books when "
 "discussing it with friends or referring to it in other works. You can enter "
-"these numbers in the :guilabel:`Go to function` to navigate to a particular "
-"reference location."
-msgstr "Этот номер используется, чтобы иметь точные отсылки к частям книг, когда обсуждаете их с друзьями или ссылаетесь на них в других работах. Вы можете вводить такие номера в поле :guilabel:`Перейти к`, чтобы переместиться к конкретному месту, на которое ссылаетесь."
+"these numbers in :guilabel:`Go to->Location` to navigate to a particular "
+"reference location, by prefixing them with ``ref:``. For example, if "
+":guilabel:`Reference mode` shows ``2.3`` beside a paragraph, enter "
+"``ref:2.3`` in :guilabel:`Go to->Location` to return to that paragraph. "
+"Without the prefix, the number is interpreted as a book position instead."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:115
+#: ../../../__w/calibre/calibre/manual/viewer.rst:125
 msgid "Highlighting text"
 msgstr "Выделение текста"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:117
+#: ../../../__w/calibre/calibre/manual/viewer.rst:127
 msgid ""
 "When you select text in the viewer, a little popup bar appears next to the "
 "selection. You can click the highlight button in that bar to create a "
@@ -210,21 +220,21 @@ msgid ""
 "selections."
 msgstr "Когда вы выделяете текст в средстве просмотра, рядом с выбранным фрагментом появляется небольшая всплывающая панель. Вы можете нажать кнопку выделения на этой панели, чтобы создать выделение. Вы можете добавлять заметки и изменять цвет выделения. На сенсорном экране нажмите и удерживайте слово, чтобы выбрать его и отобразить всплывающую панель. Находясь в режиме выделения, вы можете изменить выбранный текст, используя удобные ручки выбора на сенсорном экране. Перетащите маркеры к верхнему или нижнему полю для прокрутки при выборе. Вы также можете удерживать клавишу :kbd:`Shift+click` или :kbd:`right click`, чтобы расширить выделение, что особенно полезно для многостраничного выделения."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:126
+#: ../../../__w/calibre/calibre/manual/viewer.rst:136
 msgid ""
 "You can use the :guilabel:`Highlights` button in the viewer controls to show"
 " a separate panel with a list of all highlights in the book, sorted by "
 "chapter."
 msgstr "Вы можете использовать кнопку :guilabel:`Выделения` в элементах управления средства просмотра, чтобы отобразить отдельную панель со списком всех выделений в книге, отсортированных по главам."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:130
+#: ../../../__w/calibre/calibre/manual/viewer.rst:140
 msgid ""
 "You can browse *all highlights* in your entire calibre library by right "
 "clicking the :guilabel:`View` button and choosing :guilabel:`Browse "
 "annotations`."
 msgstr "Посмотреть *все выделения* в библиотеке calibre можно, щёлкнув правой кнопку :guilabel:`Просмотр` и выбрав :guilabel:`Просмотреть заметки`."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:134
+#: ../../../__w/calibre/calibre/manual/viewer.rst:144
 msgid ""
 "Finally, if you use the calibre Content server's in browser viewer, you can "
 "have the viewer sync its annotations with the browser viewer by going to "
@@ -233,11 +243,11 @@ msgid ""
 "special value ``*`` to sync with anonymous users."
 msgstr "Наконец, если вы пользуетесь браузерной читалкой контент-сервера calibre, то можете синхронизировать с ней заметки основной читалки, перейдя там в :guilabel:`Параметры->Разное` и введя имя пользователя читалки контент-сервера для синхронизации. Воспользуйтесь специальным значением ``*``, чтобы синхронизироваться с анонимными пользователями."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:142
+#: ../../../__w/calibre/calibre/manual/viewer.rst:152
 msgid "Accessibility information"
 msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:144
+#: ../../../__w/calibre/calibre/manual/viewer.rst:154
 msgid ""
 "For EPUB books, open :guilabel:`Go to->Metadata` in the viewer controls to "
 "see the book's declared accessibility information. This can include a "
@@ -246,12 +256,12 @@ msgid ""
 "viewer reports that separately from an explicit declaration of no hazards."
 msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:151
-#: ../../../__w/calibre/calibre/manual/viewer.rst:356
+#: ../../../__w/calibre/calibre/manual/viewer.rst:163
+#: ../../../__w/calibre/calibre/manual/viewer.rst:402
 msgid "Read aloud"
 msgstr "Чтение вслух"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:153
+#: ../../../__w/calibre/calibre/manual/viewer.rst:165
 msgid ""
 "The viewer can read book text aloud. To use it you can simply click the "
 ":guilabel:`Read aloud` button in the viewer controls to start reading book "
@@ -263,7 +273,7 @@ msgid ""
 " while :guilabel:`Read aloud` is active."
 msgstr "Просмотрщик может озвучивать текст книги. Чтобы использовать его, вы можете просто нажать кнопку :guilabel:`Читать вслух` в элементах управления средства просмотра. Слово, которое в данный момент читается, будет выделено. Речь синтезируется из текста с помощью служб вашей операционной системы для преобразования текста в речь или `Piper <https://github.com/rhasspy/piper>`__ (нейронный движок преобразования текста в речь). Вы можете изменить используемый голос, щелкнув по значку шестеренки на панели, которая отображается, когда опция :guilabel:`Читать вслух` активна."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:162
+#: ../../../__w/calibre/calibre/manual/viewer.rst:174
 msgid ""
 "To have reading pause by itself after a while, for example when listening in"
 " bed, click the moon icon in the :guilabel:`Read aloud` bar and choose how "
@@ -273,25 +283,35 @@ msgid ""
 " off."
 msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:168
+#: ../../../__w/calibre/calibre/manual/viewer.rst:180
+msgid ""
+"While reading is paused, you can select text to look it up, highlight it and"
+" so on, by dragging over it with the mouse or by long pressing on a word. "
+"The selection bar is shown for the selected text, press :kbd:`L` to look it "
+"up. Press :kbd:`Esc` to clear the selection, then continue reading from "
+"where you paused by clicking :guilabel:`Resume reading`. Clicking or tapping"
+" on a word still continues reading from that word."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/viewer.rst:187
 msgid ""
 "You can also read aloud highlighted passages by adding the :guilabel:`Read "
 "aloud` button to the selection bar in the viewer preferences under "
 ":guilabel:`Selection behavior`."
 msgstr "Вы также можете прочитать вслух выделенные отрывки, добавив кнопку :guilabel: `Читать вслух` на полосу выбора в настройках просмотрщика в разделе :guilabel:` Поведения выделения`."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:173
+#: ../../../__w/calibre/calibre/manual/viewer.rst:192
 msgid ""
 "Support for text-to-speech in browsers is very incomplete and bug-ridden so "
 "how well :guilabel:`Read aloud` will work in the in-browser viewer is "
 "dependent on how well the underlying browser supports text-to-speech."
 msgstr "Поддержка преобразования текста в речь в браузерах очень неполная и изобилует ошибками, поэтому то, насколько хорошо :guilabel:`Read aloud` будет работать в программе просмотра в браузере, зависит от того, насколько хорошо базовый браузер поддерживает преобразование текста в речь."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:179
+#: ../../../__w/calibre/calibre/manual/viewer.rst:198
 msgid "Searching the text"
 msgstr "Поиск текста"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:181
+#: ../../../__w/calibre/calibre/manual/viewer.rst:200
 msgid ""
 "The viewer has very powerful search capabilities. Press the :kbd:`Ctrl+F` "
 "key or access the viewer controls and click search. The simplest form of "
@@ -300,42 +320,50 @@ msgid ""
 "search input. Available modes are:"
 msgstr "Просмотрщик имеет очень мощные возможности поиска. Нажмите клавишу :kbd:`Ctrl+F` или откройте элементы управления просмотрщиком и щёлкните по поиску. Простейшая форма поиска — это просто поиск любого текста, который вы вводите в текстовое поле. Различные формы поиска выбираются в поле режима поиска под полем поиска. Доступные режимы:"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:187
+#: ../../../__w/calibre/calibre/manual/viewer.rst:206
 msgid ""
 ":guilabel:`Contains` - The simplest default mode. The text entered in the "
 "search box is searched for anywhere. All punctuation, accents and spaces are"
 " ignored. For example, the search: ``Pena`` will match all of the following:"
 " ``penal, pen a, pen.a and Peña``. If you select the :guilabel:`Case "
-"sensitive` box then accents, spaces and punctuation are no longer ignored."
-msgstr ":guilabel:`Содержит` - Самый простой режим по умолчанию. Текст, введенный в поле поиска, ищется где угодно. Все знаки препинания, ударения и пробелы игнорируются. Напр., поиск: ``Pena`` будет соответствовать всем следующим: ``penal, pen a, pen.a и Peña``. Если вы установите флажок :guilabel:`С учетом регистра`, акценты, пробелы и знаки препинания больше не будут игнорироваться."
+"sensitive` box then accents, spaces and punctuation are no longer ignored. "
+"However, even then, straight quotation marks in the search text also match "
+"curly quotation marks and spaces match any run of whitespace, including non-"
+"breaking spaces. Use :guilabel:`Regex` mode to distinguish these characters."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:193
+#: ../../../__w/calibre/calibre/manual/viewer.rst:216
 msgid ""
 ":guilabel:`Whole words` - Searches for whole words. So for example, the "
 "search ``pena`` will match the word ``Peña`` but not the word ``Penal``. As "
 "with :guilabel:`Contains` searches above, accents and punctuation are "
-"ignored unless the :guilabel:`Case sensitive` box is checked."
-msgstr ":guilabel:`Целые слова` - Поиск целых слов. Так, напр., при поиске ``pena`` будет найдено слово ``Peña``, но не слово ``Penal``. Как и в случае с поиском :guilabel:`Содержит`, указанным выше, акценты и знаки препинания игнорируются, если не установлен флажок :guilabel:`С учетом регистра`."
+"ignored unless the :guilabel:`Case sensitive` box is checked, and straight "
+"quotation marks and spaces match their variants even when it is checked."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:198
+#: ../../../__w/calibre/calibre/manual/viewer.rst:222
 msgid ""
 ":guilabel:`Nearby words` - Searches for whole words that are near each "
 "other. So for example, the search ``calibre cool`` will match places where "
 "the words ``calibre`` and ``cool`` occur within sixty characters of each "
 "other. To change the number of characters add the new number to the end of "
 "the list of words. For instance, ``calibre cool awesome 120`` will match "
-"places where the three words occur within 120 characters of each other. Note"
-" that punctuation and accents are *not* ignored for these searches."
-msgstr ":guilabel:`Соседние слова` - Ищет целые слова, которые находятся рядом друг с другом. Так, напр., поисковый запрос ``calibre cool`` будет соответствовать местам, где слова ``calibre`` и ``cool`` встречаются в пределах шестидесяти символов друг от друга. Чтобы изменить количество символов, добавьте новое число в конец списка слов. Напр., ``calibre cool awesome 120`` будет соответствовать местам, где три слова встречаются в пределах 120 символов друг от друга. Обратите внимание, что знаки препинания и диакритические знаки *не* игнорируются при таком поиске."
+"places where the three words occur with at most 120 characters between each "
+"word and the next one in the text. Note that the limit applies to the gap "
+"between consecutive matched words, so the first and last words can be "
+"further apart than the limit. The words can occur in the text in any order, "
+"not necessarily the order in which they are entered. Note that punctuation "
+"and accents are *not* ignored for these searches."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:206
+#: ../../../__w/calibre/calibre/manual/viewer.rst:234
 msgid ""
 ":guilabel:`Regex` - Interprets the search text as a *regular expression*. To"
 " learn more about using regular expressions, see :doc:`the tutorial "
 "<regexp>`."
 msgstr ":guilabel:`Regex` - Интерпретирует искомый текст как *регулярное выражение*. Чтобы узнать больше об использовании регулярных выражений, см. :doc:`учебник <regexp>`."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:210
+#: ../../../__w/calibre/calibre/manual/viewer.rst:238
 msgid ""
 "By default, the whole book is searched. To search only the chapter you are "
 "reading, change :guilabel:`Entire book` to :guilabel:`Current chapter` in "
@@ -347,11 +375,11 @@ msgid ""
 "position is before its first entry, the whole book is searched."
 msgstr "По умолчанию поиск выполняется по всей книге. Чтобы искать только в главе, которую вы читаете, измените :guilabel:`Вся книга` на :guilabel:`Текущая глава` в поле под полем режима поиска. Главой считается запись верхнего уровня в :guilabel:`Оглавлении`, содержащая текущую позицию, включая все её подразделы. Если в книге есть единственная запись верхнего уровня, содержащая все остальные, например для названия книги, вместо неё в качестве глав используются её подзаписи. Если в книге нет оглавления или текущая позиция находится перед его первой записью, поиск выполняется по всей книге."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:221
+#: ../../../__w/calibre/calibre/manual/viewer.rst:249
 msgid "Following links using only the keyboard"
 msgstr "Переход по ссылкам только с клавиатуры"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:223
+#: ../../../__w/calibre/calibre/manual/viewer.rst:251
 msgid ""
 "The E-book viewer has a :guilabel:`Hints mode` that allows you to click "
 "links in the text without using the mouse. Press the :kbd:`Alt+F` key and "
@@ -361,45 +389,50 @@ msgid ""
 "link."
 msgstr "В просмотрщике есть :guilabel: `Режим подсказок`, позволяющий вам нажимать ссылки в тексте без использования мыши. Нажмите клавишу :kbd:`Alt + F`, и все ссылки на текущем экране будут выделены цифрой или буквой над ними. Нажмите букву на клавиатуре, чтобы перейти по ссылке. Нажатие клавиши :kbd: `Esc` прервёт режим :guilabel:`Подсказки` без выбора какой-либо ссылки."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:229
+#: ../../../__w/calibre/calibre/manual/viewer.rst:257
 msgid ""
 "If more than thirty five links are on-screen then some of them will have "
-"multiple letters, in which case type the first and second, or the first and "
-"press :kbd:`Enter` to activate. You can also use the :kbd:`Backspace` key to"
-" undo a mistake in typing."
-msgstr "Если на экране более тридцати пяти ссылок, то некоторые из них будут иметь несколько букв. В этом случае введите первую и вторую или первую и нажмите :kbd:`Enter` для активации. Вы также можете использовать клавишу :kbd:`Backspace`, чтобы исправить ошибку при наборе текста."
+"multiple letters. Type the letters shown for the link you want, it is "
+"activated as soon as what you have typed matches only a single link. If the "
+"letters of a shorter hint are also the start of longer hints, press "
+":kbd:`Enter` after typing them to activate the link with the shorter hint. "
+"For example, type :kbd:`1` and then :kbd:`Enter` to activate the link with "
+"the hint ``1`` and :kbd:`1` and then :kbd:`0` to activate the link with the "
+"hint ``10``. You can also use the :kbd:`Backspace` key to undo a mistake in "
+"typing."
+msgstr ""
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:236
+#: ../../../__w/calibre/calibre/manual/viewer.rst:268
 msgid "Customizing the look and feel of your reading experience"
 msgstr "Настройка внешнего вида по вашим предпочтениям"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:238
+#: ../../../__w/calibre/calibre/manual/viewer.rst:270
 msgid ""
 "You can change font sizes on the fly by using :guilabel:`Font size` in the "
 "viewer controls or :kbd:`Ctrl++` or :kbd:`Ctrl+-` or holding the :kbd:`Ctrl`"
 " key and using the mouse wheel."
 msgstr "Размер шрифта можно менять на лету через :guilabel:`Размер шрифта` в меню управления просмотрщика, или сочетаниями клавиш :kbd:`Ctrl++` и :kbd:`Ctrl+-`, или, зажав клавишу :kbd:`Ctrl`, крутить колёсико мыши."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:242
+#: ../../../__w/calibre/calibre/manual/viewer.rst:274
 msgid ""
 "Colors can be changed in the :guilabel:`Colors` section of the viewer "
 "preferences."
 msgstr "Цвет можно изменить в разделе :guilabel:`Цвета` в параметрах просмотрщика."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:245
+#: ../../../__w/calibre/calibre/manual/viewer.rst:277
 msgid ""
 "You can change the number of pages displayed on the screen as well as page "
 "margins in :guilabel:`Page layout` in the viewer preferences."
 msgstr "Количество страниц на экране, а также размер полей можно изменить в разделе :guilabel:`Макет страницы` в параметрах просмотрщика."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:248
+#: ../../../__w/calibre/calibre/manual/viewer.rst:280
 msgid ""
 "You can display custom headers and footers such as time left to read, "
 "current chapter title, book position, etc. via the :guilabel:`Headers and "
 "footers` section of the viewer preferences."
 msgstr "Вы можете отображать пользовательские верхние и нижние колонтитулы, такие как оставшееся время для чтения, название текущей главы, положение книги и т. д., через раздел :guilabel:`Верхние и нижние колонтитулы` в настройках  просмотрщика."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:252
+#: ../../../__w/calibre/calibre/manual/viewer.rst:284
 msgid ""
 "More advanced customization can be achieved by the :guilabel:`Styles` "
 "settings. Here you can specify a background image to display under the text "
@@ -409,22 +442,30 @@ msgid ""
 "forums <https://www.mobileread.com/forums/showthread.php?t=51500>`_."
 msgstr "Более продвинутую настройку можно выполнить с помощью настроек :guilabel:`Стили`. Здесь вы можете указать фоновое изображение для отображения под текстом, а также таблицу стилей, которая будет применяться к каждой книге. Используя CSS, вы можете изменять стили абзаца, выравнивать текст и т. д. Примеры таблиц стилей от пользователей calibre, см. на `форумах <https://www.mobileread.com/forums/showthread.php?t=51500.>`_."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:260
+#: ../../../__w/calibre/calibre/manual/viewer.rst:292
 msgid "Dictionary lookup"
 msgstr "Поиск в словаре"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:262
+#: ../../../__w/calibre/calibre/manual/viewer.rst:294
 msgid ""
 "You can look up the meaning of words in the current book by double clicking "
 "or long tapping the word you want to lookup and then clicking the lookup "
 "button that looks like a library."
 msgstr "Вы можете узнать значение слов в текущей книге, дважды щелкнув или нажав и удерживая слово, которое вы хотите найти, а затем нажав кнопку поиска, которая выглядит как библиотека."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:267
+#: ../../../__w/calibre/calibre/manual/viewer.rst:298
+msgid ""
+"You can also look up words while :guilabel:`Read aloud` is paused, without "
+"losing your place. Drag over the text or long press on the word, then click "
+"the lookup button or press :kbd:`L`. See :ref:`Read aloud "
+"<viewer_read_aloud>` for details."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/viewer.rst:304
 msgid "Custom lookup sources"
 msgstr "Пользовательские источники поиска"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:269
+#: ../../../__w/calibre/calibre/manual/viewer.rst:306
 msgid ""
 "In addition to the built-in sources (such as Google dictionary and Wordnik),"
 " you can add your own. In the :guilabel:`Lookup` panel, click :guilabel:`Add"
@@ -434,7 +475,7 @@ msgid ""
 "that it is only used when the book matches."
 msgstr "Помимо встроенных источников (таких как словарь Google и Wordnik), вы можете добавлять свои собственные. На панели :guilabel:`Поиск` нажмите :guilabel:`Добавить источники`, затем :guilabel:`Добавить` и введите имя и шаблон URL-адреса. Заполнитель :code:`{word}` в URL-адресе заменяется выбранным словом во время поиска. Вы также можете ограничить источник определёнными языками из книг, чтобы они использовались только тогда, когда книга соответствует."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:276
+#: ../../../__w/calibre/calibre/manual/viewer.rst:313
 msgid ""
 "This can be used to point the viewer at any web dictionary that exposes a "
 "per-word URL, or at a local HTTP server running on your machine. For "
@@ -443,11 +484,11 @@ msgid ""
 " for using dictionaries that are not available online."
 msgstr "Это можно использовать, чтобы указать зрителю любой веб-словарь, который предоставляет URL-адрес для каждого слова, или локальный HTTP-сервер, работающий на вашем компьютере. Напр., шаблон URL-адреса типа :code:`http://127.0.0.1:8000/{word}` будет запрашивать сервер словарей, работающий локально, что полезно для чтения в автономном режиме или для использования словарей, которые недоступны в Интернете."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:284
+#: ../../../__w/calibre/calibre/manual/viewer.rst:321
 msgid "Copying text and images"
 msgstr "Копирование текста и изображений"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:286
+#: ../../../__w/calibre/calibre/manual/viewer.rst:323
 msgid ""
 "You can select text and images by dragging the content with your mouse and "
 "then right clicking and selecting :guilabel:`Copy` to copy to the clipboard."
@@ -455,22 +496,34 @@ msgid ""
 "and images."
 msgstr "Вы можете выбрать текст и изображения, перетаскивая содержимое мышью, а затем щёлкнув правой кнопкой мыши и выбрав :guilabel:`Копировать` для копирования в буфер обмена. Скопированный материал может быть вставлен в другое приложение в виде простого текста и изображений."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:292
+#: ../../../__w/calibre/calibre/manual/viewer.rst:329
 msgid "Zooming in on images"
 msgstr "Увеличение масштаба изображений"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:294
+#: ../../../__w/calibre/calibre/manual/viewer.rst:331
 msgid ""
 "You can zoom in to show an image at full size in a separate window by either"
 " double clicking or long tapping on it. You can also right click on it and "
 "choose :guilabel:`View image`."
 msgstr "Вы можете увеличить изображение, чтобы посмотреть его в полном размере в отдельном окне, двойным щелчком или долгим касанием. Также можно щёлкнуть по нему правой кнопкой мыши и выбрать :guilabel:`Рассмотреть изображение`."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:300
+#: ../../../__w/calibre/calibre/manual/viewer.rst:337
+msgid "Viewing large tables"
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/viewer.rst:339
+msgid ""
+"Tables cannot be reflowed, so in paged mode, large tables can get cut off. "
+"To see the entire table, right click on it and choose :guilabel:`View "
+"table`. This will show the table in a popup window that can be scrolled. "
+"Alternatively, switch to flow mode, in which tables are never cut off."
+msgstr ""
+
+#: ../../../__w/calibre/calibre/manual/viewer.rst:346
 msgid "Syncing with a paper edition of the current book"
 msgstr "Синхронизация с бумажным изданием текущей книги"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:302
+#: ../../../__w/calibre/calibre/manual/viewer.rst:348
 msgid ""
 "Some e-books, that have corresponding print editions, include metadata that "
 "marks the start of each paper page. For such e-books, the viewer allows you "
@@ -481,529 +534,529 @@ msgid ""
 "either the header or the footer."
 msgstr "Некоторые электронные книги, имеющие соответствующие печатные издания, включают метаданные, которые отмечают начало каждой бумажной страницы. Для таких электронных книг программа просмотра позволяет вам перейти на определенную страницу бумажного издания с помощью кнопки `Перейти к` в элементах управления программой просмотра. Вы также можете при желании отобразить бумажную страницу, соответствующую текущему местоположению в верхних или нижних колонтитулах книги, с помощью настроек просмотра, добавив :guilabel: `Страницы из бумажного издания` либо в верхний, либо в нижний колонтитул."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:313
+#: ../../../__w/calibre/calibre/manual/viewer.rst:359
 msgid "Keyboard shortcuts"
 msgstr "Горячие клавиши"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:315
+#: ../../../__w/calibre/calibre/manual/viewer.rst:361
 msgid ""
 "The viewer has extensive keyboard shortcuts, like the rest of calibre. They "
 "can be customised in the viewer :guilabel:`Preferences`. The default "
 "shortcuts are listed below:"
 msgstr "Просмотрщик имеет обширные сочетания клавиш, как и остальная часть calibre. Их можно настроить в :guilabel:`Настройки`. Умолчальные сочетания клавиш ниже:"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:319
+#: ../../../__w/calibre/calibre/manual/viewer.rst:365
 msgid "Keyboard shortcuts for the calibre E-book viewer"
 msgstr "Сочетания клавиш для просмотрщика calibre"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:323
+#: ../../../__w/calibre/calibre/manual/viewer.rst:369
 msgid "Keyboard shortcut"
 msgstr "Сочетание клавиш"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:324
+#: ../../../__w/calibre/calibre/manual/viewer.rst:370
 msgid "Action"
 msgstr "Действие"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:325
+#: ../../../__w/calibre/calibre/manual/viewer.rst:371
 msgid ":kbd:`Home, Ctrl+ArrowUp, Ctrl+ArrowLeft`"
 msgstr ":kbd:`Home, Ctrl+ArrowUp, Ctrl+ArrowLeft`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:326
+#: ../../../__w/calibre/calibre/manual/viewer.rst:372
 msgid "Scroll to the start of the current file in a multi-file book"
 msgstr "Прокрутка до начала текущего файла в книге, состоящей из нескольких файлов."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:327
+#: ../../../__w/calibre/calibre/manual/viewer.rst:373
 msgid ":kbd:`Ctrl+Home`"
 msgstr ":kbd:`Ctrl+Home`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:328
+#: ../../../__w/calibre/calibre/manual/viewer.rst:374
 msgid "Scroll to the beginning of the book"
 msgstr "Прокрутить до начала книги"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:329
+#: ../../../__w/calibre/calibre/manual/viewer.rst:375
 msgid ":kbd:`Ctrl+End`"
 msgstr ":kbd:`Ctrl+End`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:330
+#: ../../../__w/calibre/calibre/manual/viewer.rst:376
 msgid "Scroll to the end of the book"
 msgstr "Прокрутить до конца книги"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:331
+#: ../../../__w/calibre/calibre/manual/viewer.rst:377
 msgid ":kbd:`End, Ctrl+ArrowDown, Ctrl+ArrowRight`"
 msgstr ":kbd:`End, Ctrl+ArrowDown, Ctrl+ArrowRight`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:332
+#: ../../../__w/calibre/calibre/manual/viewer.rst:378
 msgid "Scroll to the end of the current file in a multi-file book"
 msgstr "Прокрутка до конца текущего файла в книге, состоящей из нескольких файлов."
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:333
+#: ../../../__w/calibre/calibre/manual/viewer.rst:379
 msgid ":kbd:`ArrowUp`"
 msgstr ":kbd:`ArrowUp`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:334
+#: ../../../__w/calibre/calibre/manual/viewer.rst:380
 msgid ""
 "Scroll backwards, smoothly in flow mode and by screen fulls in paged mode"
 msgstr "Прокрутить назад, плавно в потоковом режиме и на полный экран в страничном"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:335
+#: ../../../__w/calibre/calibre/manual/viewer.rst:381
 msgid ":kbd:`ArrowDown`"
 msgstr ":kbd:`ArrowDown`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:336
+#: ../../../__w/calibre/calibre/manual/viewer.rst:382
 msgid ""
 "Scroll forwards, smoothly in flow mode and by screen fulls in paged mode"
 msgstr "Прокрутить вперёд, плавно в потоковом режиме и на полный экран в страничном"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:337
+#: ../../../__w/calibre/calibre/manual/viewer.rst:383
 msgid ":kbd:`ArrowLeft`"
 msgstr ":kbd:`ArrowLeft`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:338
+#: ../../../__w/calibre/calibre/manual/viewer.rst:384
 msgid "Scroll leftwards by a little in flow mode and by a page in paged mode"
 msgstr "Прокрутить левее: слегка — в потоковом режиме и на страницу — в страничном"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:339
+#: ../../../__w/calibre/calibre/manual/viewer.rst:385
 msgid ":kbd:`ArrowRight`"
 msgstr ":kbd:`ArrowRight`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:340
+#: ../../../__w/calibre/calibre/manual/viewer.rst:386
 msgid "Scroll rightwards by a little in flow mode and by a page in paged mode"
 msgstr "Прокрутить правее: слегка — в потоковом режиме и на страницу — в страничном"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:341
+#: ../../../__w/calibre/calibre/manual/viewer.rst:387
 msgid ":kbd:`PageUp, Shift+Spacebar`"
 msgstr ":kbd:`PageUp, Shift+Spacebar`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:342
+#: ../../../__w/calibre/calibre/manual/viewer.rst:388
 msgid "Scroll backwards by screen-fulls"
 msgstr "Прокрутить на полный экран назад"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:343
+#: ../../../__w/calibre/calibre/manual/viewer.rst:389
 msgid ":kbd:`PageDown, Spacebar`"
 msgstr ":kbd:`PageDown, Spacebar`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:344
+#: ../../../__w/calibre/calibre/manual/viewer.rst:390
 msgid "Scroll forwards by screen-fulls"
 msgstr "Прокрутить на полный экран вперёд"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:345
+#: ../../../__w/calibre/calibre/manual/viewer.rst:391
 msgid ":kbd:`Ctrl+PageUp`"
 msgstr ":kbd:`Ctrl+PageUp`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:346
+#: ../../../__w/calibre/calibre/manual/viewer.rst:392
 msgid "Scroll to the previous section"
 msgstr "Перейти к предыдущему разделу"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:347
+#: ../../../__w/calibre/calibre/manual/viewer.rst:393
 msgid ":kbd:`Ctrl+PageDown`"
 msgstr ":kbd:`Ctrl+PageDown`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:348
+#: ../../../__w/calibre/calibre/manual/viewer.rst:394
 msgid "Scroll to the next section"
 msgstr "Перейти к следующему разделу"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:349
+#: ../../../__w/calibre/calibre/manual/viewer.rst:395
 msgid ":kbd:`Alt+ArrowLeft`"
 msgstr ":kbd:`Alt+ArrowLeft`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:350
+#: ../../../__w/calibre/calibre/manual/viewer.rst:396
 msgid "Back"
 msgstr "Назад"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:351
+#: ../../../__w/calibre/calibre/manual/viewer.rst:397
 msgid ":kbd:`Alt+ArrowRight`"
 msgstr ":kbd:`Alt+ArrowRight`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:352
+#: ../../../__w/calibre/calibre/manual/viewer.rst:398
 msgid "Forward"
 msgstr "Вперёд"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:353
+#: ../../../__w/calibre/calibre/manual/viewer.rst:399
 msgid ":kbd:`Ctrl+T`"
 msgstr ":kbd:`Ctrl+T`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:354
+#: ../../../__w/calibre/calibre/manual/viewer.rst:400
 msgid "Toggle Table of Contents"
 msgstr "Переключить оглавление"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:355
+#: ../../../__w/calibre/calibre/manual/viewer.rst:401
 msgid ":kbd:`Ctrl+S`"
 msgstr ":kbd:`Ctrl+S`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:357
+#: ../../../__w/calibre/calibre/manual/viewer.rst:403
 msgid ":kbd:`Alt+P`"
 msgstr ":kbd:`Alt+P`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:358
+#: ../../../__w/calibre/calibre/manual/viewer.rst:404
 msgid ""
 "Change settings quickly by creating and switching to :guilabel:`profiles`"
 msgstr "Быстро меняйте настройки, создавая и переключаясь на :guilabel:`profiles`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:359
+#: ../../../__w/calibre/calibre/manual/viewer.rst:405
 msgid ":kbd:`Alt+f`"
 msgstr ":kbd:`Alt+f`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:360
+#: ../../../__w/calibre/calibre/manual/viewer.rst:406
 msgid "Follow links with the keyboard"
 msgstr "Переходить по ссылкам с клавиатуры"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:361
+#: ../../../__w/calibre/calibre/manual/viewer.rst:407
 msgid ":kbd:`Ctrl+C`"
 msgstr ":kbd:`Ctrl+C`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:362
+#: ../../../__w/calibre/calibre/manual/viewer.rst:408
 msgid "Copy to clipboard"
 msgstr "Копировать в буфер"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:363
+#: ../../../__w/calibre/calibre/manual/viewer.rst:409
 msgid ":kbd:`Alt+C`"
 msgstr ":kbd:`Alt+C`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:364
+#: ../../../__w/calibre/calibre/manual/viewer.rst:410
 msgid "Copy current location to clipboard"
 msgstr "Копировать текущее местоположение в буфер обмена"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:365
+#: ../../../__w/calibre/calibre/manual/viewer.rst:411
 msgid ":kbd:`Ctrl+Shift+C`"
 msgstr ":kbd:`Ctrl+Shift+C`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:366
+#: ../../../__w/calibre/calibre/manual/viewer.rst:412
 msgid "Copy current location as calibre:// URL to clipboard"
 msgstr "Скопировать текущее местоположение как calibre:// URL в буфер обмена"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:367
+#: ../../../__w/calibre/calibre/manual/viewer.rst:413
 msgid ":kbd:`/, Ctrl+f, Cmd+f`"
 msgstr ":kbd:`/, Ctrl+f, Cmd+f`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:368
+#: ../../../__w/calibre/calibre/manual/viewer.rst:414
 msgid "Start search"
 msgstr "Начать поиск"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:369
+#: ../../../__w/calibre/calibre/manual/viewer.rst:415
 msgid ":kbd:`F3, Enter`"
 msgstr ":kbd:`F3, Enter`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:370
+#: ../../../__w/calibre/calibre/manual/viewer.rst:416
 msgid "Find next"
 msgstr "Найти следующее"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:371
+#: ../../../__w/calibre/calibre/manual/viewer.rst:417
 msgid ":kbd:`Shift+F3, Shift+Enter`"
 msgstr ":kbd:`Shift+F3, Shift+Enter`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:372
+#: ../../../__w/calibre/calibre/manual/viewer.rst:418
 msgid "Find previous"
 msgstr "Найти предыдущее"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:373
+#: ../../../__w/calibre/calibre/manual/viewer.rst:419
 msgid ":kbd:`Ctrl+Plus, Meta+Plus`"
 msgstr ":kbd:`Ctrl+Plus, Meta+Plus`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:374
+#: ../../../__w/calibre/calibre/manual/viewer.rst:420
 msgid "Increase font size"
 msgstr "Увеличить размер шрифта"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:375
+#: ../../../__w/calibre/calibre/manual/viewer.rst:421
 msgid ":kbd:`Ctrl+Minus, Meta+Minus`"
 msgstr " :kbd:`Ctrl+Minus, Meta+Minus`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:376
+#: ../../../__w/calibre/calibre/manual/viewer.rst:422
 msgid "Decrease font size"
 msgstr "Уменьшить размер шрифта"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:377
+#: ../../../__w/calibre/calibre/manual/viewer.rst:423
 msgid ":kbd:`Ctrl+0`"
 msgstr ":kbd:`Ctrl+0`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:378
+#: ../../../__w/calibre/calibre/manual/viewer.rst:424
 msgid "Restore default font size"
 msgstr "Восстановить размер шрифта по умолчанию"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:379
+#: ../../../__w/calibre/calibre/manual/viewer.rst:425
 msgid ":kbd:`Ctrl+]`"
 msgstr ":kbd:`Ctrl+]`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:380
+#: ../../../__w/calibre/calibre/manual/viewer.rst:426
 msgid "Increase number of pages per screen"
 msgstr "Увеличить количество страниц на экране"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:381
+#: ../../../__w/calibre/calibre/manual/viewer.rst:427
 msgid ":kbd:`Ctrl+[`"
 msgstr ":kbd:`Ctrl+[`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:382
+#: ../../../__w/calibre/calibre/manual/viewer.rst:428
 msgid "Decrease number of pages per screen"
 msgstr "Уменьшить количество страниц на экране"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:383
+#: ../../../__w/calibre/calibre/manual/viewer.rst:429
 msgid ":kbd:`Ctrl+Alt+C`"
 msgstr ":kbd:`Ctrl+Alt+C`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:384
+#: ../../../__w/calibre/calibre/manual/viewer.rst:430
 msgid "Make number of pages per screen automatic"
 msgstr "Автоматически определять количество страниц на экране"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:385
+#: ../../../__w/calibre/calibre/manual/viewer.rst:431
 msgid ":kbd:`F11, Ctrl+Shift+F`"
 msgstr ":kbd:`F11, Ctrl+Shift+F`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:386
+#: ../../../__w/calibre/calibre/manual/viewer.rst:432
 msgid "Toggle full screen"
 msgstr "Переключить полноэкранный режим"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:387
+#: ../../../__w/calibre/calibre/manual/viewer.rst:433
 msgid ":kbd:`Ctrl+M`"
 msgstr ":kbd:`Ctrl+M`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:388
+#: ../../../__w/calibre/calibre/manual/viewer.rst:434
 msgid "Toggle between Paged mode and Flow mode for text layout"
 msgstr "Переключиться между страничным и потоковым режимами"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:389
+#: ../../../__w/calibre/calibre/manual/viewer.rst:435
 msgid ":kbd:`Ctrl+W`"
 msgstr ":kbd:`Ctrl+W`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:390
+#: ../../../__w/calibre/calibre/manual/viewer.rst:436
 msgid "Toggle the scrollbar"
 msgstr "Переключить полосу прокрутки"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:391
+#: ../../../__w/calibre/calibre/manual/viewer.rst:437
 msgid ":kbd:`Ctrl+X`"
 msgstr ":kbd:`Ctrl+X`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:392
+#: ../../../__w/calibre/calibre/manual/viewer.rst:438
 msgid "Toggle the Reference mode"
 msgstr "Переключить режим отсылок"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:393
+#: ../../../__w/calibre/calibre/manual/viewer.rst:439
 msgid ":kbd:`Ctrl+B`"
 msgstr ":kbd:`Ctrl+B`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:394
+#: ../../../__w/calibre/calibre/manual/viewer.rst:440
 msgid "Show/hide bookmarks"
 msgstr "Показать/скрыть закладки"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:395
+#: ../../../__w/calibre/calibre/manual/viewer.rst:441
 msgid ":kbd:`Ctrl+Alt+B`"
 msgstr ":kbd:`Ctrl+Alt+B`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:396
+#: ../../../__w/calibre/calibre/manual/viewer.rst:442
 msgid "New bookmark"
 msgstr "Новая закладка"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:397
+#: ../../../__w/calibre/calibre/manual/viewer.rst:443
 msgid ":kbd:`Ctrl+N, Ctrl+E`"
 msgstr ":kbd:`Ctrl+N, Ctrl+E`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:398
+#: ../../../__w/calibre/calibre/manual/viewer.rst:444
 msgid "Show the book metadata"
 msgstr "Показать метаданные книги"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:399
+#: ../../../__w/calibre/calibre/manual/viewer.rst:445
 msgid ":kbd:`Ctrl+Alt+F5, Ctrl+Alt+R`"
 msgstr ":kbd:`Ctrl+Alt+F5, Ctrl+Alt+R`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:400
+#: ../../../__w/calibre/calibre/manual/viewer.rst:446
 msgid "Reload book"
 msgstr "Перезагрузить книгу"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:401
+#: ../../../__w/calibre/calibre/manual/viewer.rst:447
 msgid ":kbd:`Ctrl+Shift+ArrowRight`"
 msgstr ":kbd:`Ctrl+Shift+ArrowRight`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:402
+#: ../../../__w/calibre/calibre/manual/viewer.rst:448
 msgid "Alter the current selection forward by a word"
 msgstr "Изменить текущее выделение на слово вперёд"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:403
+#: ../../../__w/calibre/calibre/manual/viewer.rst:449
 msgid ":kbd:`Ctrl+Shift+ArrowLeft`"
 msgstr ":kbd:`Ctrl+Shift+ArrowLeft`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:404
+#: ../../../__w/calibre/calibre/manual/viewer.rst:450
 msgid "Alter the current selection backwards by a word"
 msgstr "Изменить текущее выделение на слово назад"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:405
+#: ../../../__w/calibre/calibre/manual/viewer.rst:451
 msgid ":kbd:`Shift+ArrowRight`"
 msgstr ":kbd:`Shift+ArrowRight`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:406
+#: ../../../__w/calibre/calibre/manual/viewer.rst:452
 msgid "Alter the current selection forward by a character"
 msgstr "Изменить текущий выбор вперед на символ"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:407
+#: ../../../__w/calibre/calibre/manual/viewer.rst:453
 msgid ":kbd:`Shift+ArrowLeft`"
 msgstr ":kbd:`Shift+ArrowLeft`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:408
+#: ../../../__w/calibre/calibre/manual/viewer.rst:454
 msgid "Alter the current selection backwards by a character"
 msgstr "Изменить текущий выбор назад на символ"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:409
+#: ../../../__w/calibre/calibre/manual/viewer.rst:455
 msgid ":kbd:`Shift+ArrowDown`"
 msgstr ":kbd:`Shift+ArrowDown`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:410
+#: ../../../__w/calibre/calibre/manual/viewer.rst:456
 msgid "Alter the current selection forward by a line"
 msgstr "Изменить текущий выбор на строку вперед"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:411
+#: ../../../__w/calibre/calibre/manual/viewer.rst:457
 msgid ":kbd:`Shift+Home`"
 msgstr ":kbd:`Shift+Home`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:412
+#: ../../../__w/calibre/calibre/manual/viewer.rst:458
 msgid "Extend the current selection to the start of the line"
 msgstr "Расширить текущий выбор до начала строки"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:413
+#: ../../../__w/calibre/calibre/manual/viewer.rst:459
 msgid ":kbd:`Shift+End`"
 msgstr ":kbd:`Shift+End`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:414
+#: ../../../__w/calibre/calibre/manual/viewer.rst:460
 msgid "Extend the current selection to the end of the line"
 msgstr "Расширить текущий выбор до конца строки"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:415
+#: ../../../__w/calibre/calibre/manual/viewer.rst:461
 msgid ":kbd:`Ctrl+A`"
 msgstr ":kbd:`Ctrl+A`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:416
+#: ../../../__w/calibre/calibre/manual/viewer.rst:462
 msgid "Select all"
 msgstr "Выделить всё"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:417
+#: ../../../__w/calibre/calibre/manual/viewer.rst:463
 msgid ":kbd:`Shift+ArrowUp`"
 msgstr ":kbd:`Shift+ArrowUp`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:418
+#: ../../../__w/calibre/calibre/manual/viewer.rst:464
 msgid "Alter the current selection backwards by a line"
 msgstr "Изменить текущий выбор назад на строку"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:419
+#: ../../../__w/calibre/calibre/manual/viewer.rst:465
 msgid ":kbd:`Ctrl+Shift+ArrowDown`"
 msgstr ":kbd:`Ctrl+Shift+ArrowDown`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:420
+#: ../../../__w/calibre/calibre/manual/viewer.rst:466
 msgid "Alter the current selection forward by a paragraph"
 msgstr "Изменить текущий выбор вперед на абзац"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:421
+#: ../../../__w/calibre/calibre/manual/viewer.rst:467
 msgid ":kbd:`Ctrl+Shift+ArrowUp`"
 msgstr ":kbd:`Ctrl+Shift+ArrowUp`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:422
+#: ../../../__w/calibre/calibre/manual/viewer.rst:468
 msgid "Alter the current selection backwards by a paragraph"
 msgstr "Изменить текущий выбор назад на абзац"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:423
+#: ../../../__w/calibre/calibre/manual/viewer.rst:469
 msgid ":kbd:`Esc, MenuKey`"
 msgstr ":kbd:`Esc, MenuKey`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:424
+#: ../../../__w/calibre/calibre/manual/viewer.rst:470
 msgid "Show the E-book viewer controls"
 msgstr "Показать элементы управления просмотрщиком электронных книг"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:425
+#: ../../../__w/calibre/calibre/manual/viewer.rst:471
 msgid ":kbd:`Ctrl+Comma, Ctrl+Esc, Meta+Esc, Meta+Comma`"
 msgstr ":kbd:`Ctrl+Comma, Ctrl+Esc, Meta+Esc, Meta+Comma`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:426
+#: ../../../__w/calibre/calibre/manual/viewer.rst:472
 msgid "Show E-book viewer preferences"
 msgstr "Показать параметры просмотрщика электронных книг"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:427
+#: ../../../__w/calibre/calibre/manual/viewer.rst:473
 msgid ":kbd:`Ctrl+G, ;, :`"
 msgstr ":kbd:`Ctrl+G, ;, :`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:428
+#: ../../../__w/calibre/calibre/manual/viewer.rst:474
 msgid "Go to a specified book location or position"
 msgstr "Перейти к определённому месту в книге"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:429
+#: ../../../__w/calibre/calibre/manual/viewer.rst:475
 msgid ":kbd:`Ctrl+Spacebar`"
 msgstr ":kbd:`Ctrl+Spacebar`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:430
+#: ../../../__w/calibre/calibre/manual/viewer.rst:476
 msgid "Toggle auto-scroll"
 msgstr "Переключить автопрокрутку"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:431
+#: ../../../__w/calibre/calibre/manual/viewer.rst:477
 msgid ":kbd:`Alt+ArrowUp`"
 msgstr ":kbd:`Alt+ArrowUp`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:432
+#: ../../../__w/calibre/calibre/manual/viewer.rst:478
 msgid "Auto scroll faster"
 msgstr "Ускорить автопрокрутку"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:433
+#: ../../../__w/calibre/calibre/manual/viewer.rst:479
 msgid ":kbd:`Alt+ArrowDown`"
 msgstr ":kbd:`Alt+ArrowDown`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:434
+#: ../../../__w/calibre/calibre/manual/viewer.rst:480
 msgid "Auto scroll slower"
 msgstr "Замедлить автопрокрутку"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:435
+#: ../../../__w/calibre/calibre/manual/viewer.rst:481
 msgid ":kbd:`Ctrl+I`"
 msgstr ":kbd:`Ctrl+I`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:436
+#: ../../../__w/calibre/calibre/manual/viewer.rst:482
 msgid "Show/hide Inspector"
 msgstr "Показать/скрыть инспектор"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:437
+#: ../../../__w/calibre/calibre/manual/viewer.rst:483
 msgid ":kbd:`Ctrl+L`"
 msgstr ":kbd:`Ctrl+L`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:438
+#: ../../../__w/calibre/calibre/manual/viewer.rst:484
 msgid "Show/hide the word lookup panel"
 msgstr "Показать/скрыть панель поиска слов"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:439
+#: ../../../__w/calibre/calibre/manual/viewer.rst:485
 msgid ":kbd:`Ctrl+Q (Cmd+Q on macOS)`"
 msgstr ":kbd:`Ctrl+Q (Cmd+Q on macOS)`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:440
+#: ../../../__w/calibre/calibre/manual/viewer.rst:486
 msgid "Quit"
 msgstr "Выйти"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:441
+#: ../../../__w/calibre/calibre/manual/viewer.rst:487
 msgid ":kbd:`Ctrl+P`"
 msgstr ":kbd:`Ctrl+P`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:442
+#: ../../../__w/calibre/calibre/manual/viewer.rst:488
 msgid "Print book to PDF"
 msgstr "Печать книги в PDF"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:443
+#: ../../../__w/calibre/calibre/manual/viewer.rst:489
 msgid ":kbd:`Ctrl+F11`"
 msgstr ":kbd:`Ctrl+F11`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:444
+#: ../../../__w/calibre/calibre/manual/viewer.rst:490
 msgid "Toggle the toolbar"
 msgstr "Переключить панель инструментов"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:445
+#: ../../../__w/calibre/calibre/manual/viewer.rst:491
 msgid ":kbd:`Ctrl+H`"
 msgstr ":kbd:`Ctrl+H`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:446
+#: ../../../__w/calibre/calibre/manual/viewer.rst:492
 msgid "Toggle the highlights panel"
 msgstr "Переключить панель выделений"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:447
+#: ../../../__w/calibre/calibre/manual/viewer.rst:493
 msgid ":kbd:`Ctrl+D`"
 msgstr ":kbd:`Ctrl+D`"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:448
+#: ../../../__w/calibre/calibre/manual/viewer.rst:494
 msgid "Edit this book"
 msgstr "Редактировать эту книгу"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:451
+#: ../../../__w/calibre/calibre/manual/viewer.rst:497
 msgid "Non re-flowable content"
 msgstr "Неперетекающий контент"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:453
+#: ../../../__w/calibre/calibre/manual/viewer.rst:499
 msgid ""
 "Some books have very wide content that cannot be broken up at page "
 "boundaries. For example tables or :code:`<pre>` tags. In such cases, you "
@@ -1013,11 +1066,11 @@ msgid ""
 "break up lines of text in :code:`<pre>` tags::"
 msgstr "Некоторые книги имеют очень широкий контент, который невозможно разбить по границам страницы. Напр., таблицы или теги :code:`<pre>`. В таких случаях вам следует переключить просмотрщик в *режим потока*, нажав :kbd:`Ctrl + M`, чтобы прочитать это содержимое. В качестве альтернативы можно добавить следующий CSS-код в раздел :guilabel:`Styles` настройках просмотрщика, для разбивания строк текста в тегах :code:`<pre>`::"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:464
+#: ../../../__w/calibre/calibre/manual/viewer.rst:510
 msgid "Designing your book to work well with the calibre E-book viewer"
 msgstr "Проектирование вашей книги для оптимальной работы в читалке Calibre"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:466
+#: ../../../__w/calibre/calibre/manual/viewer.rst:512
 msgid ""
 "The calibre E-book viewer will set the ``is-calibre-viewer`` class on the "
 "root element. So you can write CSS rules that apply only for it. "
@@ -1025,47 +1078,47 @@ msgid ""
 "element:"
 msgstr "Просмотрщик calibre установит класс ``is-calibre-viewer`` для корневого элемента. Поэтому можно написать правила CSS, применимые только к нему. Кроме того, просмотрщик установит следующие классы для элемента ``body``:"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:470
+#: ../../../__w/calibre/calibre/manual/viewer.rst:516
 msgid "``body.calibre-viewer-dark-colors``"
 msgstr "``body.calibre-viewer-dark-colors``"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:471
+#: ../../../__w/calibre/calibre/manual/viewer.rst:517
 msgid "Set when using a dark color scheme"
 msgstr "Устанавливается при использовании тёмной цветовой гаммы"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:473
+#: ../../../__w/calibre/calibre/manual/viewer.rst:519
 msgid "``body.calibre-viewer-light-colors``"
 msgstr "``body.calibre-viewer-light-colors``"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:474
+#: ../../../__w/calibre/calibre/manual/viewer.rst:520
 msgid "Set when using a light color scheme"
 msgstr "Устанавливается при использовании светлой цветовой гаммы"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:476
+#: ../../../__w/calibre/calibre/manual/viewer.rst:522
 msgid "``body.calibre-viewer-paginated``"
 msgstr "``body.calibre-viewer-paginated``"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:477
+#: ../../../__w/calibre/calibre/manual/viewer.rst:523
 msgid "Set when in paged mode"
 msgstr "Устанавливается в постраничном режиме"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:479
+#: ../../../__w/calibre/calibre/manual/viewer.rst:525
 msgid "``body.calibre-viewer-scrolling``"
 msgstr "``body.calibre-viewer-scrolling``"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:480
+#: ../../../__w/calibre/calibre/manual/viewer.rst:526
 msgid "Set when in flow (non-paginated) mode"
 msgstr "Устанавливается в потоковом режиме (без разбивки на страницы)"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:482
+#: ../../../__w/calibre/calibre/manual/viewer.rst:528
 msgid "``body.calibre-footnote-container``"
 msgstr "``body.calibre-footnote-container``"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:483
+#: ../../../__w/calibre/calibre/manual/viewer.rst:529
 msgid "Set when displaying a popup footnote"
 msgstr "Устанавливается при отображении всплывающей сноски"
 
-#: ../../../__w/calibre/calibre/manual/viewer.rst:485
+#: ../../../__w/calibre/calibre/manual/viewer.rst:531
 msgid ""
 "Finally, you can use the calibre color scheme colors via `CSS variables "
 "<https://developer.mozilla.org/en-"

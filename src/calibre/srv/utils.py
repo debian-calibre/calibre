@@ -24,7 +24,7 @@ from polyglot.binary import from_hex_unicode as decode_name  # ruff: ignore[unus
 from polyglot.builtins import as_unicode
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
+    from collections.abc import Callable, Iterator, Sequence
 
     from calibre.db.cache import Cache
     from calibre.prints import PrintKwargs
@@ -73,11 +73,6 @@ class MultiDict[V](dict[str, list[V]]):  # {{{
         for k, v in parse_qs(qs, keep_blank_values=True).items():
             dict.__setitem__(ans, as_unicode(k), [as_unicode(x) for x in v])
         return ans
-
-    def update_from_listdict(self, ld: Mapping[str, Iterable[V]]) -> None:
-        for key, values in ld.items():
-            for val in values:
-                self[key] = val
 
     def items(self, duplicates: bool = True) -> Iterator[tuple[str, V]]:  # ty: ignore[incompatible-method-override]
         f = dict.items
@@ -334,7 +329,7 @@ class RotatingStream:
             self.stream = share_open(self.filename, 'a', newline='')
         else:
             # see https://bugs.python.org/issue27805
-            self.stream = open(os.open(self.filename, os.O_WRONLY | os.O_APPEND | os.O_CREAT | os.O_CLOEXEC, mode=0o666), 'w')  # ruff: ignore[open-file-with-context-handler]
+            self.stream = open(os.open(self.filename, os.O_WRONLY | os.O_APPEND | os.O_CREAT | os.O_CLOEXEC, mode=0o666), 'w')  # ruff: ignore[open-file-without-context-manager]
         try:
             self.stream.tell()
         except OSError:

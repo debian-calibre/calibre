@@ -28,25 +28,30 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .\" new: \\n[rst2man-indent\\n[rst2man-indent-level]]
 .in \\n[rst2man-indent\\n[rst2man-indent-level]]u
 ..
-.TH "CALIBRE-SMTP" "1" "十二月 04, 2026" "9.20.0" "calibre"
+.TH "CALIBRE-SMTP" "1" "十二月 18, 2026" "9.21.0" "calibre"
 .SH NAME
 calibre-smtp \- calibre-smtp
 .INDENT 0.0
 .INDENT 3.5
 .sp
 .EX
-calibre\-smtp [选项] [from to和文本]
+calibre\-smtp [options] [from to text]
 .EE
 .UNINDENT
 .UNINDENT
 .sp
-使用SMTP协议发送邮件。\fBcalibre\-smtp\fP 有两种操作模型。在“撰写”模式中，
-您可以指定“from to ”和“正文”，它们用于撰写和发送电子邮件。在筛选
-模式下，\fBcalibre\-smtp\fP 从STDIN读取完整的电子邮件正文在内的信息并发送。
-\(aq文本\(aq是电子邮件的正文。
-如果未指定文本，则会从STDIN读取完整的含正文的电子邮件。“from”是发件人的
-电子邮件地址，“to ”是收件人的电子邮件地址。 当从STDIN读取完整的
-电子邮件内容时，仅在SMTP协商中使用“from”和“to”电子邮件，不修改邮件头。
+Send mail using the SMTP protocol. \fBcalibre\-smtp\fP has two modes of operation. In the
+compose mode you specify from to and text and these are used to build and
+send an email message. In the filter mode, \fBcalibre\-smtp\fP reads a complete email
+message from STDIN and sends it.
+.sp
+text is the body of the email message.
+If text is not specified, a complete email message is read from STDIN.
+from is the email address of the sender and to is the email address
+of the recipient. When a complete email is read from STDIN, from and to
+are optional and are only used in the SMTP negotiation, the message headers
+are not modified. If they are not specified, the sender is read from the
+From header and the recipients from the To, Cc and Bcc headers of the message.
 .sp
 每当您将包含空格的参数传递给%p程序时，请将参数放在引号中。例如: \(dq/some path/with spaces\(dq
 .SH [选项]
@@ -73,7 +78,7 @@ calibre\-smtp [选项] [from to和文本]
 .INDENT 0.0
 .TP
 .B \-\-timeout, \-t
-连接超时
+Timeout for connection, in seconds. Default is to wait indefinitely.
 .UNINDENT
 .INDENT 0.0
 .TP
@@ -100,7 +105,7 @@ calibre\-smtp [选项] [from to和文本]
 .UNINDENT
 .SS SMTP RELAY
 .sp
-使用SMTP中继服务器发送邮件的选项。calibre 将尝试直接发送电子邮件，除非指定了 \-\-relay。
+使用SMTP中继服务器发送邮件的选项。calibre 将尝试直接发送电子邮件，除非指定了 \fB\-\-relay\fP。
 .INDENT 0.0
 .TP
 .B \-\-cafile
